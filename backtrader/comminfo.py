@@ -668,7 +668,7 @@ class ComminfoFundingRate(CommInfoBase):
 
         # Get current funding rate
         try:
-            funding_rate = data.current_funding_rate[1]
+            funding_rate = data.current_funding_rate[0]
         except (IndexError, AttributeError):
             funding_rate = 0.0
 
