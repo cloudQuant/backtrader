@@ -651,26 +651,10 @@ class ComminfoFundingRate(CommInfoBase):
         return price * mult * margin
 
     def get_credit_interest(self, data, pos, dt):
-        """Calculate funding rate for Binance futures"""
-        size, price = pos.size, pos.price
-
-        # Calculate current position value
-        try:
-            current_price = data.mark_price_open[1]
-        except (IndexError, AttributeError):
-            try:
-                current_price = data.mark_price_close[0]
-            except (IndexError, AttributeError):
-                current_price = price
-
+        """Calculate funding rate for Binance futures using current-bar data."""
+        size = pos.size
+        current_price = data.mark_price_open[0]
         mult = self.get_param("mult")
         position_value = size * current_price * mult
-
-        # Get current funding rate
-        try:
-            funding_rate = data.current_funding_rate[0]
-        except (IndexError, AttributeError):
-            funding_rate = 0.0
-
-        total_funding_rate = funding_rate * position_value
-        return total_funding_rate
+        funding_rate = data.current_funding_rate[0]
+        return funding_rate * position_value

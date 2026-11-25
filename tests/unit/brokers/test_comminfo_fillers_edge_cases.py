@@ -4,7 +4,7 @@
 Covers:
 - P0: ComminfoDC.get_credit_interest uses total_seconds() instead of .seconds
 - P1: BarPointPerc division-by-zero guard when parts <= 0
-- P1: ComminfoFundingRate.get_credit_interest robust fallback chain
+- P1: ComminfoFundingRate.get_credit_interest uses current-bar data without fallbacks
 """
 
 import datetime
@@ -144,11 +144,11 @@ class TestBarPointPercDivisionByZero:
 
 
 # ---------------------------------------------------------------------------
-# P1: ComminfoFundingRate.get_credit_interest — robust fallback
+# P1: ComminfoFundingRate.get_credit_interest — current-bar data contract
 # ---------------------------------------------------------------------------
 
-class TestComminfoFundingRateFallback:
-    """Verify that mark_price fallback chain handles missing/empty attrs."""
+class TestComminfoFundingRateCurrentBar:
+    """Verify settlement consumes current-bar mark price and funding rate."""
 
     def _make_comm(self):
         return ComminfoFundingRate(
@@ -160,53 +160,41 @@ class TestComminfoFundingRateFallback:
     def _make_pos(self, size, price):
         return SimpleNamespace(size=size, price=price)
 
-    def test_fallback_to_price_when_no_mark_attrs(self):
-        """When data has no mark_price_* attrs, falls back to pos.price."""
+    def test_missing_mark_price_open_raises(self):
         comm = self._make_comm()
-        data = SimpleNamespace()  # no mark_price_open or mark_price_close
+        data = SimpleNamespace(current_funding_rate=[0.0001])
         pos = self._make_pos(size=10, price=50000.0)
 
-        # Should not raise; falls back to price
-        result = comm.get_credit_interest(data, pos, None)
-        # With no funding_rate attr, funding_rate=0.0 → result=0.0
-        assert result == 0.0
+        with pytest.raises(AttributeError):
+            comm.get_credit_interest(data, pos, None)
 
-    def test_fallback_when_mark_price_close_empty(self):
-        """When mark_price_close exists but is empty, falls back to price."""
+    def test_missing_current_bar_mark_price_raises(self):
         comm = self._make_comm()
-
-        # mark_price_open raises IndexError, mark_price_close is empty list
-        mark_open = MagicMock()
-        mark_open.__getitem__ = MagicMock(side_effect=IndexError)
-        mark_close = MagicMock()
-        mark_close.__getitem__ = MagicMock(side_effect=IndexError)
-
         data = SimpleNamespace(
-            mark_price_open=mark_open,
-            mark_price_close=mark_close,
+            mark_price_open=[],
+            current_funding_rate=[0.0001],
         )
         pos = self._make_pos(size=10, price=50000.0)
 
-        # Should not raise
-        result = comm.get_credit_interest(data, pos, None)
-        assert result == 0.0
+        with pytest.raises(IndexError):
+            comm.get_credit_interest(data, pos, None)
 
-    def test_uses_mark_price_open_when_available(self):
-        """When mark_price_open[1] is available, uses it."""
+    def test_missing_funding_rate_raises(self):
         comm = self._make_comm()
+        data = SimpleNamespace(mark_price_open=[51000.0])
+        pos = self._make_pos(size=10, price=50000.0)
 
-        mark_open = MagicMock()
-        mark_open.__getitem__ = MagicMock(return_value=51000.0)
-        funding = MagicMock()
-        funding.__getitem__ = MagicMock(return_value=0.0001)
+        with pytest.raises(AttributeError):
+            comm.get_credit_interest(data, pos, None)
 
+    def test_uses_current_bar_mark_price_and_funding_rate(self):
+        comm = self._make_comm()
         data = SimpleNamespace(
-            mark_price_open=mark_open,
-            current_funding_rate=funding,
+            mark_price_open=[51000.0],
+            current_funding_rate=[0.0001],
         )
         pos = self._make_pos(size=10, price=50000.0)
 
         result = comm.get_credit_interest(data, pos, None)
-        # funding_rate * size * current_price * mult
         expected = 0.0001 * 10 * 51000.0 * 1.0
         assert abs(result - expected) < 1e-6
