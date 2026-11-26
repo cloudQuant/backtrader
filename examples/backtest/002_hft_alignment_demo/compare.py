@@ -9,7 +9,7 @@ import argparse
 import json
 from dataclasses import asdict
 
-from backtrader.brokers.hft.binance_bbo_compare import compare_binance_bbo_strategy
+from backtrader.brokers.matching.binance_bbo_compare import compare_binance_bbo_strategy
 
 from common import add_common_arguments, missing_data, fill_counter, hftbacktest_blocked, resolve_paths
 

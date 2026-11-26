@@ -7,7 +7,7 @@ import time
 import backtrader as bt
 import pytest
 
-from backtrader.brokers.hft import QueueExchangeModel
+from backtrader.brokers.matching import QueueExchangeModel
 from backtrader.brokers.tickbroker import TickBroker
 from tests.test_utils.hft_scenarios import compare_scenario, get_hft_scenario_specs
 

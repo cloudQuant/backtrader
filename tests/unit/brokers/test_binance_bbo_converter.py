@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from backtrader.brokers.hft import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
+from backtrader.brokers.matching import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
 from backtrader.feeds.data_sources import read_orderbooks, read_ticks
 
 

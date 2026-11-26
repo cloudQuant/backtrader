@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from backtrader.brokers.hft import MatchingCore, QueueExchangeModel
+from backtrader.brokers.matching import MatchingCore, QueueExchangeModel
 from backtrader.events import OrderBookSnapshot, TickEvent
 from backtrader.order import Order
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from backtrader.brokers.hft import (
+from backtrader.brokers.matching import (
     APTQuoteBuilder,
     BasisAlphaQuoteBuilder,
     GLFTQuoteBuilder,

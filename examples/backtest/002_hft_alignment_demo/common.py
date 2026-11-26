@@ -10,7 +10,7 @@ import importlib
 from collections import Counter
 from pathlib import Path
 
-from backtrader.brokers.hft.examples import get_hftbacktest_demo_example_specs
+from backtrader.brokers.matching.examples import get_hftbacktest_demo_example_specs
 from backtrader.utils.paths import find_project_root
 
 DEFAULT_DATA_DIR = find_project_root(__file__) / "tests/datas/binance_bbo_demo"

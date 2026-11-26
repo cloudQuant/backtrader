@@ -240,7 +240,7 @@ class QueueExchangeModel(SimpleExchangeModel):
 
         Args:
             queue_model: Optional pre-built queue model. When ``None``, a
-                :class:`backtrader.brokers.hft.queue.ProbQueueModel` is
+                :class:`backtrader.brokers.matching.queue.ProbQueueModel` is
                 constructed from ``queue_model_power`` and ``lot_size``.
             queue_model_power: Power exponent forwarded to the default
                 :class:`ProbQueueModel` when ``queue_model`` is ``None``.

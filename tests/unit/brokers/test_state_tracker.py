@@ -1,7 +1,7 @@
 """Tests for StateTracker functionality."""
 import pytest
 
-from backtrader.brokers.hft import StateTracker
+from backtrader.brokers.matching import StateTracker
 
 
 def test_state_tracker_tracks_fill_aggregates_and_snapshot():

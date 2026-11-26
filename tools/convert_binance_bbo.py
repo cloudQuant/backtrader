@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from backtrader.brokers.hft import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
+from backtrader.brokers.matching import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
 
 
 def _build_parser() -> argparse.ArgumentParser:

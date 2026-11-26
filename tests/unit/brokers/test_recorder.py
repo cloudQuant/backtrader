@@ -1,5 +1,5 @@
 """Tests for Recorder functionality."""
-from backtrader.brokers.hft import Recorder
+from backtrader.brokers.matching import Recorder
 
 
 def test_recorder_records_snapshots_and_respects_maxlen():

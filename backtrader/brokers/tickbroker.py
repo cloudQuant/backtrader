@@ -16,7 +16,7 @@ Example:
 import collections
 
 from backtrader.broker import BrokerBase
-from backtrader.brokers.hft import FillRole, LatencyEngine, MatchingCore, Recorder, StateTracker
+from backtrader.brokers.matching import FillRole, LatencyEngine, MatchingCore, Recorder, StateTracker
 from backtrader.order import BuyOrder, Order, SellOrder
 from backtrader.parameters import ParameterDescriptor
 from backtrader.position import (

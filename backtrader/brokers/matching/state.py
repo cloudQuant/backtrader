@@ -58,7 +58,7 @@ class StateTracker:
                 to ``trading_volume``.
             commission: Commission charged for the fill, added to
                 ``fee``.
-            role: Optional :class:`backtrader.brokers.hft.exchange.FillRole`
+            role: Optional :class:`backtrader.brokers.matching.exchange.FillRole`
                 tag. The tracker ignores it; it is accepted so the
                 call site can pass the role verbatim.
 

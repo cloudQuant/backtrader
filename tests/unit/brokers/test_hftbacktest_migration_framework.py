@@ -6,7 +6,7 @@ Tests cover:
 - Quote builders emit correct quote grids
 - Framework builders accept runtime context and update order quantity
 """
-from backtrader.brokers.hft import build_input_manifest, build_quote_builder, get_hftbacktest_demo_example_specs, get_hftbacktest_example_spec, get_hftbacktest_example_specs
+from backtrader.brokers.matching import build_input_manifest, build_quote_builder, get_hftbacktest_demo_example_specs, get_hftbacktest_example_spec, get_hftbacktest_example_specs
 from backtrader.events import OrderBookSnapshot
 
 

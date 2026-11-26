@@ -1,7 +1,7 @@
 """Tests for latency models."""
 import pytest
 
-from backtrader.brokers.hft import ConstantLatencyModel, IntpLatencyModel, LatencyEngine
+from backtrader.brokers.matching import ConstantLatencyModel, IntpLatencyModel, LatencyEngine
 from backtrader.events import TickEvent
 
 

@@ -10,7 +10,7 @@ backtesting engine:
 * ``matching_core``: order matching, fill reporting and cancel
   results.
 * ``queue``: queue-position models used by
-  :class:`backtrader.brokers.hft.exchange.QueueExchangeModel`.
+  :class:`backtrader.brokers.matching.exchange.QueueExchangeModel`.
 * ``state`` / ``recorder``: per-symbol state tracking and bounded
   event recording.
 * ``binance_bbo``: Binance BBO zip-pair conversion and latency

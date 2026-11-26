@@ -8,7 +8,7 @@ from backtrader.comminfo import (
     ComminfoFuturesMixed,
     ComminfoFuturesPercent,
 )
-from backtrader.brokers.hft import QueueExchangeModel
+from backtrader.brokers.matching import QueueExchangeModel
 from backtrader.brokers.tickbroker import TickBroker
 from backtrader.events import OrderBookSnapshot, TickEvent
 from backtrader.order import Order

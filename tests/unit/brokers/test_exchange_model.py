@@ -2,8 +2,8 @@
 
 import pytest
 
-from backtrader.brokers.hft.exchange import FillRole, QueueExchangeModel, SimpleExchangeModel
-from backtrader.brokers.hft.queue import NoQueueModel, ProbQueueModel
+from backtrader.brokers.matching.exchange import FillRole, QueueExchangeModel, SimpleExchangeModel
+from backtrader.brokers.matching.queue import NoQueueModel, ProbQueueModel
 from backtrader.events import OrderBookSnapshot, TickEvent
 from backtrader.order import Order
 

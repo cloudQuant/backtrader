@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import argparse
 
-from backtrader.brokers.hft.binance_bbo_compare import compare_binance_bbo_strategy, comparison_to_json
-from backtrader.brokers.hft.examples import get_hftbacktest_example_specs
+from backtrader.brokers.matching.binance_bbo_compare import compare_binance_bbo_strategy, comparison_to_json
+from backtrader.brokers.matching.examples import get_hftbacktest_example_specs
 
 
 STRATEGY_NAMES = tuple(spec.name for spec in get_hftbacktest_example_specs())

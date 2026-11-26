@@ -1,7 +1,7 @@
 """Tests for TickBroker enhanced features."""
 import pytest
 
-from backtrader.brokers.hft import ConstantLatencyModel, QueueExchangeModel
+from backtrader.brokers.matching import ConstantLatencyModel, QueueExchangeModel
 from backtrader.brokers.tickbroker import TickBroker
 from backtrader.events import OrderBookSnapshot, TickEvent
 from backtrader.order import Order

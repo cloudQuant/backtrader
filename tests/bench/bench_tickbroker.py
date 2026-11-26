@@ -5,7 +5,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from backtrader.brokers.hft import ConstantLatencyModel, QueueExchangeModel
+from backtrader.brokers.matching import ConstantLatencyModel, QueueExchangeModel
 from backtrader.brokers.tickbroker import TickBroker
 from backtrader.events import OrderBookSnapshot, TickEvent
 from backtrader.order import Order

@@ -1,7 +1,7 @@
 """Tests for queue models in HFT broker."""
 import pytest
 
-from backtrader.brokers.hft.queue import NoQueueModel, ProbQueueModel
+from backtrader.brokers.matching.queue import NoQueueModel, ProbQueueModel
 from backtrader.events import OrderBookSnapshot, TickEvent
 
 

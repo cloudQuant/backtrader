@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 
-from backtrader.brokers.hft.binance_bbo_compare import engine_result_to_json, run_binance_bbo_hftbacktest_strategy
+from backtrader.brokers.matching.binance_bbo_compare import engine_result_to_json, run_binance_bbo_hftbacktest_strategy
 
 from common import add_common_arguments, missing_data, hftbacktest_blocked, resolve_paths
 

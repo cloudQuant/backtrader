@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from backtrader.brokers.hft import QueueExchangeModel, SimpleExchangeModel
+from backtrader.brokers.matching import QueueExchangeModel, SimpleExchangeModel
 from backtrader.brokers.mixbroker import MixBroker
 from backtrader.events import OrderBookSnapshot
 from backtrader.order import Order

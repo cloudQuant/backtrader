@@ -17,9 +17,9 @@ from typing import Iterator, Optional
 
 import numpy as np
 
-from backtrader.brokers.hft.examples import build_quote_builder, get_hftbacktest_example_spec
-from backtrader.brokers.hft.exchange import FillRole, OrderResult, QueueExchangeModel
-from backtrader.brokers.hft.queue import ProbQueueModel
+from backtrader.brokers.matching.examples import build_quote_builder, get_hftbacktest_example_spec
+from backtrader.brokers.matching.exchange import FillRole, OrderResult, QueueExchangeModel
+from backtrader.brokers.matching.queue import ProbQueueModel
 from backtrader.brokers.tickbroker import TickBroker
 from backtrader.order import Order
 

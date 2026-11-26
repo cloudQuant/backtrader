@@ -1,7 +1,7 @@
 """Tests for MatchingCore order indexing and management."""
 import pytest
 
-from backtrader.brokers.hft import ConstantLatencyModel, LatencyEngine, MatchingCore
+from backtrader.brokers.matching import ConstantLatencyModel, LatencyEngine, MatchingCore
 
 
 class DummyData:
