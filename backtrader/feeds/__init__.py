@@ -51,6 +51,9 @@ if _os.environ.get("BACKTRADER_LIGHT_IMPORT", "").strip().lower() not in {
     from .influxfeed import *
     from .mixed_channel import MixedChannel as MixedChannel
     from .mixed_channel import build_mixed_channel as build_mixed_channel
+    from ._iter75_feed import Iter75EventFeed as Iter75EventFeed
+    from .tickfeed import TickFeed as TickFeed
+    from .mixfeed import MixFeed as MixFeed
     from .mt4csv import *
     from .pandafeed import *
     from .quandl import *

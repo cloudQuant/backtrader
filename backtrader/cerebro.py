@@ -54,6 +54,7 @@ from . import errors, feeds, indicator, linebuffer, observers
 # Iteration 28: implementation mixins (imported under private aliases so the
 # star-export namespace of ``backtrader.cerebro`` stays unchanged).
 from ._cerebro.channel import ChannelMixin as _ChannelMixin
+from ._cerebro.eventrun import EventRunMixin as _EventRunMixin
 from ._cerebro.execution import ExecutionMixin as _ExecutionMixin
 from ._cerebro.lifecycle import RunLifecycleMixin as _RunLifecycleMixin
 from ._cerebro.notifications import NotificationMixin as _NotificationMixin
@@ -152,6 +153,7 @@ class Cerebro(
     _NotificationMixin,
     _RunLifecycleMixin,
     _ChannelMixin,
+    _EventRunMixin,
     _ExecutionMixin,
     _RunNextMixin,
     _RunOnceMixin,
@@ -791,6 +793,15 @@ class Cerebro(
         # If _dolive or live, need to set _dorunonce and _dopreload to False
         if self._dolive or self.p.live:
             # in this case, both preload and runonce must be off
+            self._dorunonce = False
+            self._dopreload = False
+
+        # Iteration 75: event feeds deliver observations through the pull
+        # protocol, not through data.load().  Preloading would consume events
+        # before strategies start and vectorized runonce would invent bar
+        # steps.  Historical event feeds still report islive() == False.
+        self._iter75_run = self._iter75_has_event_feeds()
+        if self._iter75_run:
             self._dorunonce = False
             self._dopreload = False
 

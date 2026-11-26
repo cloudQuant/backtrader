@@ -582,8 +582,12 @@ class ExecutionMixin:
                     validate_graph = getattr(type(strat), "_validate_research_ownership", None)
                     if validate_graph is not None:
                         validate_graph(strat)
+                # Iteration 75: event feeds run through the dedicated pull
+                # loop after all strategies have started.
+                if getattr(self, "_iter75_run", False):
+                    self._run_iter75_events(runstrats)
                 # If _dopreload and _dorunonce are True
-                if self._dopreload and self._dorunonce:
+                elif self._dopreload and self._dorunonce:
                     # If old data alignment and sync method, use _runonce_old, otherwise use _runonce
                     if self.p.oldsync:
                         self._runonce_old(runstrats)

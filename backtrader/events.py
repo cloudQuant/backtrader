@@ -30,9 +30,27 @@ import uuid
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass, field
 import datetime as _dt
+from enum import IntFlag
 from typing import Any, List, Optional, Tuple, cast
 
 _CLOCK_DOMAIN_ID = f"process-{os.getpid()}-{uuid.uuid4().hex}"
+
+
+class DataSubscription(IntFlag):
+    """Per-strategy market data subscription mask (iteration 75).
+
+    ``ALL`` means "every kind the assembled feed can deliver", which preserves
+    the traditional broad-cast behaviour for strategies that do not declare a
+    mask.  An explicit zero value or an unknown bit is rejected before any
+    source is opened.
+    """
+
+    BAR = 1
+    TICK = 2
+    ORDERBOOK = 4
+    FUNDING = 8
+    ALL = BAR | TICK | ORDERBOOK | FUNDING
+
 
 
 def _event_id() -> str:

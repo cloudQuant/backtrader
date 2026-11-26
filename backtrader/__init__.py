@@ -172,6 +172,7 @@ else:
     # Iteration 138: Tick-level backtesting and live trading
     from .events import (
         BarEvent,
+        DataSubscription,
         FundingEvent,
         MarketOrderBookEnvelope,
         OrderBookSnapshot,
