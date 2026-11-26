@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from backtrader.feeds._iter75_validator import LiveDataValidator
+from backtrader.feeds.data_validator import LiveDataValidator
 
 
 def test_live_validator_rejects_invalid_timestamp():

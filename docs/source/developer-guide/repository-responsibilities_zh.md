@@ -325,7 +325,7 @@
 | `research/` | 因子研究、面板与研究协议；计算仍服从引擎生命周期，下游分析通过既定外部接口接入，不复制其他项目的权威算法。 |
 | `strategies/factor_strategy.py` | 因子研究的 Backtrader 策略装配和同步网格采集；研究协议、因子、面板与 sink 仍归 `research/`，Cerebro 保持唯一调度。迭代 61 迁移和驱动修复已按用户确认的本地证据范围完成；旧 `research.FactorStrategy` 和 `research.factor_strategy` 路径按用户决定退役。 |
 | `plot/`、`bokeh/`、包内 `reports/` | 绘图后端和报告展示；可选展示依赖不应无故成为核心导入前提。 |
-| `channel.py`、`notifications/`、`events.py`、`timer.py` | 按现有公开合同处理事件分发、通知与定时，不自行引入第二套引擎。迭代 75 已删除旧 `channels/` 目录；历史文件解析与校验由 `feeds/_iter75_source.py` 承接，实时校验器由 `feeds/_iter75_validator.py` 承接，新增代码不得重新引入旧通道目录。 |
+| `channel.py`、`notifications/`、`events.py`、`timer.py` | 按现有公开合同处理事件分发、通知与定时，不自行引入第二套引擎。迭代 75 已删除旧 `channels/` 目录；历史文件解析与校验由 `feeds/data_sources.py` 承接，实时校验器由 `feeds/data_validator.py` 承接，新增代码不得重新引入旧通道目录。 |
 | `live_trading/`、`configs/`、`profiles.py` | 现有实盘配置及辅助能力、无凭据配置模板和配置投影；逐项确认支持状态，不存真实凭据。 |
 | `btrun/` | 包内受支持命令/运行装配入口；命令只协调受支持能力，不把业务实现锁进 CLI。 |
 | `mixins/`、`utils/`、`functions.py`、`mathsupport.py`、`flt.py`、`talib.py`、`tradingcal.py`、`writer.py` | 共享机制、数学/日期/外部库适配、交易日历和输出；优先放领域模块，仅在确有跨领域复用时放通用工具。 |

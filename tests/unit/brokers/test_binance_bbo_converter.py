@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from backtrader.brokers.hft import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
-from backtrader.feeds._iter75_source import read_orderbooks, read_ticks
+from backtrader.feeds.data_sources import read_orderbooks, read_ticks
 
 
 def _write_zip_csv(path: Path, member_name: str, rows):

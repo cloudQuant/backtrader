@@ -317,7 +317,7 @@ def main(argv=None) -> int:
     import sys
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
-    from _iter75_legacy_adapter import sources_from_legacy_channel
+    from legacy_channel_adapter import sources_from_legacy_channel
     from backtrader.stores.mixstore import MixStore
 
     sources = sources_from_legacy_channel(channel)

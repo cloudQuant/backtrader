@@ -161,7 +161,7 @@ def main():
     import sys
 
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from _iter75_memory import memory_source
+    from memory_sources import memory_source
 
     from backtrader.stores.mixstore import MixStore
 

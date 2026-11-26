@@ -7,8 +7,8 @@ import unittest
 import backtrader as bt
 from backtrader import DataSubscription
 from backtrader.events import TickEvent
-from backtrader.feeds._iter75_feed import Iter75EventFeed
-from backtrader.feeds._iter75_source import MergeCursor, SourceCursor, read_ticks
+from backtrader.feeds.event_feed import EventFeed
+from backtrader.feeds.data_sources import MergeCursor, SourceCursor, read_ticks
 from backtrader.stores.mixstore import MixStore
 from backtrader.stores.tickstore import TickStore
 
@@ -48,7 +48,7 @@ class _BadMask(_Counter):
     subscribe = 0
 
 
-class Iter75ContractsTest(unittest.TestCase):
+class EventContractsTest(unittest.TestCase):
     def test_a03_subscription_filters_per_strategy(self):
         store = TickStore(
             sources={

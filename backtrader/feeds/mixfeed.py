@@ -1,9 +1,9 @@
 """Iteration 75 mid-frequency Feed (public import path)."""
 
-from ._iter75_feed import Iter75EventFeed
+from .event_feed import EventFeed
 
 __all__ = ["MixFeed"]
 
 
-class MixFeed(Iter75EventFeed):
+class MixFeed(EventFeed):
     """Mid-frequency event feed for ``MixStore``."""

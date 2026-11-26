@@ -9,7 +9,7 @@ import os
 
 from .. import errors
 from ..brokers.tickbroker import TickBroker
-from ..feeds._iter75_source import MergeCursor, SourceCursor
+from ..feeds.data_sources import MergeCursor, SourceCursor
 from ..feeds.tickfeed import TickFeed
 from ..store import Store
 
@@ -95,7 +95,7 @@ class TickStore(Store):
 
     def stop(self):
         for feed in self._feeds.values():
-            cursor = getattr(feed, "_iter75_cursor", None)
+            cursor = getattr(feed, "_source_cursor", None)
             if cursor is not None:
                 cursor.close()
         super().stop()

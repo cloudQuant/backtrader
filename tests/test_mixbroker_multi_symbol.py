@@ -214,7 +214,7 @@ def test_mixbroker_multi_symbol_state_isolation_and_snapshot_queries():
 def test_mixbroker_multi_symbol_arbitrage_shares_account_and_preserves_global_order():
     """Test arbitrage shares account and preserves global order semantics."""
     from backtrader.stores.mixstore import MixStore
-    from tests.iter75_memory import memory_source
+    from tests.memory_sources import memory_source
 
     bundle = _build_pair_channels()
     sources = {

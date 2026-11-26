@@ -4,7 +4,7 @@ import os
 
 from .. import errors
 from ..brokers.mixbroker import MixBroker
-from ..feeds._iter75_source import MergeCursor, SourceCursor, TickBarCursor
+from ..feeds.data_sources import MergeCursor, SourceCursor, TickBarCursor
 from ..feeds.mixfeed import MixFeed
 from ..store import Store
 
@@ -109,7 +109,7 @@ class MixStore(Store):
 
     def stop(self):
         for feed in self._feeds.values():
-            cursor = getattr(feed, "_iter75_cursor", None)
+            cursor = getattr(feed, "_source_cursor", None)
             if cursor is not None:
                 cursor.close()
         super().stop()

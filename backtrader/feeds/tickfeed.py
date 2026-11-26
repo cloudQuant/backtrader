@@ -5,10 +5,10 @@ construction in one place.  This module is the documented import path for the
 public class.
 """
 
-from ._iter75_feed import Iter75EventFeed
+from .event_feed import EventFeed
 
 __all__ = ["TickFeed"]
 
 
-class TickFeed(Iter75EventFeed):
+class TickFeed(EventFeed):
     """High-frequency event feed for ``TickStore``."""

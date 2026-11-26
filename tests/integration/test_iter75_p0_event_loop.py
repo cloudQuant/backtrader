@@ -4,8 +4,8 @@ import unittest
 
 import backtrader as bt
 from backtrader.events import DataSubscription, TickEvent
-from backtrader.feeds._iter75_feed import Iter75EventFeed
-from backtrader.feeds._iter75_source import SourceCursor
+from backtrader.feeds.event_feed import EventFeed
+from backtrader.feeds.data_sources import SourceCursor
 
 
 class _ListSource:
@@ -51,7 +51,7 @@ class _ListCursor:
         return self.source.pop()
 
 
-class _ProbeFeed(Iter75EventFeed):
+class _ProbeFeed(EventFeed):
     pass
 
 

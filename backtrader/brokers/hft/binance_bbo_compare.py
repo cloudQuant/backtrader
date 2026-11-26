@@ -658,15 +658,15 @@ def _run_backtrader_strategy(
         sources={symbol: {"orderbook": str(orderbook_path)}},
     )
     _bbo_feed = _bbo_store.getdata(dataname=symbol, depth=1)
-    _bbo_feed._iter75_start()
+    _bbo_feed._start_event_source()
     def _iter_store_orderbooks():
         while True:
-            state, _item = _bbo_feed._iter75_peek()
+            state, _item = _bbo_feed._peek_event()
             if state == "EOF":
                 return
             if state != "event":
                 raise RuntimeError("unexpected iter75 state in BBO comparison")
-            _state, payload = _bbo_feed._iter75_pop()
+            _state, payload = _bbo_feed._pop_event()
             yield payload[1][0]
 
     local_orderbooks = _iter_store_orderbooks()

@@ -588,8 +588,8 @@ class ExecutionMixin:
                         validate_graph(strat)
                 # Iteration 75: event feeds run through the dedicated pull
                 # loop after all strategies have started.
-                if getattr(self, "_iter75_run", False):
-                    self._run_iter75_events(runstrats)
+                if getattr(self, "_use_event_feed_run", False):
+                    self._run_event_feeds(runstrats)
                 # If _dopreload and _dorunonce are True
                 elif self._dopreload and self._dorunonce:
                     # If old data alignment and sync method, use _runonce_old, otherwise use _runonce

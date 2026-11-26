@@ -794,8 +794,8 @@ class Cerebro(
         # protocol, not through data.load().  Preloading would consume events
         # before strategies start and vectorized runonce would invent bar
         # steps.  Historical event feeds still report islive() == False.
-        self._iter75_run = self._iter75_has_event_feeds()
-        if self._iter75_run:
+        self._use_event_feed_run = self._has_event_feeds()
+        if self._use_event_feed_run:
             self._dorunonce = False
             self._dopreload = False
 

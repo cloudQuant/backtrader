@@ -789,7 +789,7 @@ class BtApiFeed(BaseBtApiFeed):
         profile = self.p.event_profile
         if profile not in (None, "tick", "mix"):
             raise ValueError("event_profile must be None, 'tick' or 'mix'")
-        self._iter75_event_profile = profile
+        self._event_profile = profile
         regression_limit = self.p.event_time_regression_limit
         if type(regression_limit) is not int or regression_limit < 1:
             raise ValueError("event_time_regression_limit must be an int >= 1")
@@ -2317,7 +2317,7 @@ class BtApiFeed(BaseBtApiFeed):
         marker(event, reason)
 
     def _publish_bar(self, bar, *, live_source=False) -> bool:
-        if self._iter75_event_profile == "tick":
+        if self._event_profile == "tick":
             self._mark_live_bar_dropped(bar, "event_profile_tick_suppressed")
             return False
         if live_source:

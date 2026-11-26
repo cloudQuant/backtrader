@@ -107,10 +107,10 @@ def _gateway_store(tmp_path):
 
 def test_profile_values_and_default():
     feed = BtApiFeed(dataname="X")
-    assert feed._iter75_event_profile is None
+    assert feed._event_profile is None
     for profile in ("tick", "mix"):
         feed = BtApiFeed(dataname="X", event_profile=profile)
-        assert feed._iter75_event_profile == profile
+        assert feed._event_profile == profile
     with pytest.raises(ValueError, match="event_profile"):
         BtApiFeed(dataname="X", event_profile="live")
 
@@ -154,7 +154,7 @@ def test_direct_and_gateway_feeds_accept_same_profile(tmp_path):
     gateway = gateway_store.getdata(dataname="SA701", event_profile="tick")
     assert isinstance(direct, DirectBtApiFeed)
     assert isinstance(gateway, GatewayBtApiFeed)
-    assert direct._iter75_event_profile == gateway._iter75_event_profile == "tick"
+    assert direct._event_profile == gateway._event_profile == "tick"
 
 
 def test_gateway_profile_with_unsupported_capability_is_rejected(tmp_path):

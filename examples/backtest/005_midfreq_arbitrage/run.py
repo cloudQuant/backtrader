@@ -221,7 +221,7 @@ def build_demo_channel():
 def main():
     """Run the pair arbitrage demo strategy through Store/Feed/Broker."""
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from _iter75_memory import memory_source
+    from memory_sources import memory_source
     from backtrader.stores.mixstore import MixStore
 
     events = build_demo_channel()

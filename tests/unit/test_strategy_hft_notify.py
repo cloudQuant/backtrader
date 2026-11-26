@@ -65,7 +65,7 @@ def test_notify_orderbook_get_hft_data_can_submit_order_and_fill_on_next_tick():
     tick = TickEvent(timestamp=2.0, symbol=symbol, price=100.0, volume=2.0)
 
     from backtrader.stores.tickstore import TickStore
-    from tests.iter75_memory import memory_source
+    from tests.memory_sources import memory_source
 
     store = TickStore(
         sources={symbol: {"orderbook": memory_source([orderbook]), "tick": memory_source([tick])}}
@@ -112,7 +112,7 @@ def test_notify_tick_get_hft_data_returns_stable_per_symbol_references():
     btc_tick_2 = TickEvent(timestamp=3.0, symbol="BTC/USDT", price=101.0, volume=1.0)
 
     from backtrader.stores.tickstore import TickStore
-    from tests.iter75_memory import memory_source
+    from tests.memory_sources import memory_source
 
     store = TickStore(
         sources={

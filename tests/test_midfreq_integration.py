@@ -132,7 +132,7 @@ def test_midfreq_single_symbol_channel_run_uses_context_and_tick_execution():
     )
 
     from backtrader.stores.mixstore import MixStore
-    from tests.iter75_memory import memory_source
+    from tests.memory_sources import memory_source
 
     store = MixStore(
         sources={

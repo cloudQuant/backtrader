@@ -11,20 +11,20 @@ re-creates strategies.
 
 Feed pull protocol
 ------------------
-``_iter75_event_feed``
+``_is_event_feed``
     Class/instance marker opting into this loop.
-``_iter75_start()``
+``_start_event_source()``
     Open per-run cursors; idempotent per run.
-``_iter75_peek() -> (state, item)``
+``_peek_event() -> (state, item)``
     ``state`` is ``"event"``, ``"bar"``, ``"idle"``, ``"error"``, ``"EOF"``.
     For ``event`` the item is ``(sortkey, ("event", data, channel_type))``.
     For ``bar`` it is ``(sortkey, ("bar", dtnum, barevent))``.  Peeking must
     not mutate visible state.
-``_iter75_pop() -> (state, item)``
+``_pop_event() -> (state, item)``
     Consume the peeked head.
-``_iter75_commit_bar(dtnum, bar)``
+``_commit_bar(dtnum, bar)``
     Write a completed bar into native lines.
-``_iter75_stop()``
+``_stop_event_source()``
     Release per-run cursors.
 """
 
@@ -47,14 +47,14 @@ EOF = "EOF"
 class EventRunMixin:
     """Event feed execution half of Cerebro (iteration 75)."""
 
-    def _iter75_feeds(self):
-        return [d for d in self.datas if getattr(d, "_iter75_event_feed", False)]
+    def _event_feeds(self):
+        return [d for d in self.datas if getattr(d, "_is_event_feed", False)]
 
-    def _iter75_has_event_feeds(self):
-        feeds = self._iter75_feeds()
+    def _has_event_feeds(self):
+        feeds = self._event_feeds()
         return bool(feeds) and len(feeds) == len(self.datas)
 
-    def _iter75_broker_deliver(self):
+    def _deliver_broker_notifications(self):
         """Deliver broker notifications produced by one processed event."""
         broker = self._broker
         get_notification = getattr(broker, "get_notification", None)
@@ -80,7 +80,7 @@ class EventRunMixin:
                         notify(order)
 
     @staticmethod
-    def _iter75_subscription_bit(channel_type):
+    def _subscription_bit(channel_type):
         from ..events import DataSubscription
 
         return {
@@ -91,7 +91,7 @@ class EventRunMixin:
         }.get(channel_type)
 
     @staticmethod
-    def _iter75_subscription(strat):
+    def _subscription_mask(strat):
         from ..events import DataSubscription
 
         declared = getattr(strat, "subscribe", None)
@@ -110,16 +110,16 @@ class EventRunMixin:
             )
         return mask
 
-    def _iter75_dispatch_event(self, data, channel_type, feed):
+    def _dispatch_feed_event(self, data, channel_type, feed):
         """Broker processing and strategy notification for one observation."""
         processor = getattr(self._broker, "process_" + channel_type, None)
         if processor is not None:
             processor(data, data=feed)
-        self._iter75_broker_deliver()
+        self._deliver_broker_notifications()
 
         for strat in self.runningstrats:
-            bit = self._iter75_subscription_bit(channel_type)
-            if bit is not None and not (self._iter75_subscription(strat) & bit):
+            bit = self._subscription_bit(channel_type)
+            if bit is not None and not (self._subscription_mask(strat) & bit):
                 continue
             strat._event_count += 1
             if hasattr(strat, "_register_hft_data"):
@@ -136,19 +136,19 @@ class EventRunMixin:
                 strat._last_funding[getattr(data, "symbol", "")] = data
                 strat.notify_funding(data)
 
-    def _iter75_commit_batch(self, dtnum, entries):
+    def _commit_bar_batch(self, dtnum, entries):
         """Commit one strategy minute: lines, notify_bar, then one step."""
         for feed, bar in entries:
             processor = getattr(self._broker, "process_bar", None)
             if processor is not None:
                 processor(bar, data=feed)
-        self._iter75_broker_deliver()
+        self._deliver_broker_notifications()
 
-        barbit = self._iter75_subscription_bit("bar")
+        barbit = self._subscription_bit("bar")
         for feed, bar in entries:
-            feed._iter75_commit_bar(dtnum, bar)
+            feed._commit_bar(dtnum, bar)
             for strat in self.runningstrats:
-                if not (self._iter75_subscription(strat) & barbit):
+                if not (self._subscription_mask(strat) & barbit):
                     continue
                 strat._event_count += 1
                 if hasattr(strat, "_register_hft_data"):
@@ -157,16 +157,16 @@ class EventRunMixin:
                 strat._notify_bar_to_observers(bar)
 
         for strat in self.runningstrats:
-            if self._iter75_subscription(strat) & barbit:
+            if self._subscription_mask(strat) & barbit:
                 strat._next()
                 if self._event_stop:
                     return
 
-    def _run_iter75_events(self, runstrats):
+    def _run_event_feeds(self, runstrats):
         """Run the standard entry with event feeds until finite sources end."""
-        feeds = self._iter75_feeds()
+        feeds = self._event_feeds()
         for feed in feeds:
-            start = getattr(feed, "_iter75_start", None)
+            start = getattr(feed, "_start_event_source", None)
             if start is not None:
                 start()
 
@@ -181,7 +181,7 @@ class EventRunMixin:
             while not self._event_stop:
                 heads = []
                 for feed in feeds:
-                    state, item = feed._iter75_peek()
+                    state, item = feed._peek_event()
                     if state in (EOF, None):
                         continue
                     if state == "error":
@@ -201,10 +201,10 @@ class EventRunMixin:
 
                 if first_state == EVENT:
                     feed, state, item = chosen[0]
-                    popped_state, payload = feed._iter75_pop()
+                    popped_state, payload = feed._pop_event()
                     if popped_state != EVENT:
                         raise RuntimeError("iter75 pop changed event state")
-                    self._iter75_dispatch_event(payload[1][0], payload[1][1], feed)
+                    self._dispatch_feed_event(payload[1][0], payload[1][1], feed)
                 else:
                     # Bars at the same close time form one strategy minute even
                     # when their feed registration order differs.  Only feeds
@@ -213,11 +213,11 @@ class EventRunMixin:
                     batch = [h for h in heads if h[1] == BAR and h[2][1][0] == target]
                     entries = []
                     for feed, state, item in batch:
-                        popped_state, payload = feed._iter75_pop()
+                        popped_state, payload = feed._pop_event()
                         if popped_state != BAR:
                             raise RuntimeError("iter75 pop changed bar state")
                         entries.append((feed, payload[1][1]))
-                    self._iter75_commit_batch(target, entries)
+                    self._commit_bar_batch(target, entries)
         finally:
             self.p.quicknotify = previous_quicknotify
             for strat, previous in zip(runstrats, previous_strategy_quicknotify):
@@ -227,4 +227,4 @@ class EventRunMixin:
                 else:
                     strat._quicknotify = previous
 
-        self._iter75_broker_deliver()
+        self._deliver_broker_notifications()
