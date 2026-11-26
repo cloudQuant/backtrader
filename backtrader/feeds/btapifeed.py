@@ -707,6 +707,12 @@ class BtApiFeed(BaseBtApiFeed):
         ("dispatch_ticks", True),
         ("dispatch_orderbooks", True),
         ("dispatch_bars", True),
+        # Iteration 75: optional mode profile for the same strategy class on
+        # live Direct/Gateway feeds.  None keeps the established behavior.
+        # "tick" suppresses bar-driven strategy steps (no minute clock);
+        # "mix" keeps completed-bar steps.  The profile never grants write
+        # permission or substitutes missing source capabilities.
+        ("event_profile", None),
         ("orderbook_as_ticks", False),
         ("market_channels", None),
         ("orderbook_depth", None),
@@ -780,6 +786,10 @@ class BtApiFeed(BaseBtApiFeed):
                 keys are forwarded to the base class unchanged.
         """
         super().__init__(*args, **kwargs)
+        profile = self.p.event_profile
+        if profile not in (None, "tick", "mix"):
+            raise ValueError("event_profile must be None, 'tick' or 'mix'")
+        self._iter75_event_profile = profile
         regression_limit = self.p.event_time_regression_limit
         if type(regression_limit) is not int or regression_limit < 1:
             raise ValueError("event_time_regression_limit must be an int >= 1")
@@ -2307,6 +2317,9 @@ class BtApiFeed(BaseBtApiFeed):
         marker(event, reason)
 
     def _publish_bar(self, bar, *, live_source=False) -> bool:
+        if self._iter75_event_profile == "tick":
+            self._mark_live_bar_dropped(bar, "event_profile_tick_suppressed")
+            return False
         if live_source:
             store_failure = self._live_store_health_failure()
             if store_failure is not None:

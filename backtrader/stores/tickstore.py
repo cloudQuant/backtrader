@@ -44,10 +44,10 @@ class TickStore(Store):
                     "unsupported TickStore source keys for %s: %s" % (symbol, sorted(unknown))
                 )
             for kind, path in cfg.items():
-                factory = callable(path)
-                if not factory and (not isinstance(path, str) or not os.path.isfile(path)):
+                if not callable(path) and (not isinstance(path, str) or not os.path.isfile(path)):
                     raise errors.ConfigError(
-                        "TickStore source %s/%s is not a readable file" % (symbol, kind)
+                        "TickStore source %s/%s is not callable or a readable file"
+                        % (symbol, kind)
                     )
             out[str(symbol)] = dict(cfg)
         return out

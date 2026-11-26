@@ -651,9 +651,27 @@ def _run_backtrader_strategy(
         taker_commission=taker_commission,
         name=data.name,
     )
-    local_orderbooks = iter(
-        OrderBookChannel(symbol=symbol, dataname=str(orderbook_path), depth=1).load()
+    # Iteration 75: the BT side obtains its local orderbook stream through
+    # TickStore's source layer.  The nanosecond decision loop below is unchanged
+    # so comparison semantics remain identical to the pre-migration baseline.
+    from ...stores.tickstore import TickStore
+
+    _bbo_store = TickStore(
+        sources={symbol: {"orderbook": str(orderbook_path)}},
     )
+    _bbo_feed = _bbo_store.getdata(dataname=symbol, depth=1)
+    _bbo_feed._iter75_start()
+    def _iter_store_orderbooks():
+        while True:
+            state, _item = _bbo_feed._iter75_peek()
+            if state == "EOF":
+                return
+            if state != "event":
+                raise RuntimeError("unexpected iter75 state in BBO comparison")
+            _state, payload = _bbo_feed._iter75_pop()
+            yield payload[1][0]
+
+    local_orderbooks = _iter_store_orderbooks()
     next_local_orderbook = next(local_orderbooks, None)
     exchange_events = _iter_exchange_market_events(market_data_path, symbol)
     depth_probe = _create_depth_probe(market_data_path, tick_size=tick_size, lot_size=lot_size)

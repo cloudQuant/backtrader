@@ -3932,15 +3932,19 @@ class Strategy(StrategyBase):
                 **kwargs,
             )
             # Auto-notify signal to TradeLogger observers
-            signal_price = (
-                price
-                if price is not None
-                else (
-                    data.close[0]
-                    if hasattr(data, "close") and hasattr(data.close, "__getitem__")
-                    else 0
-                )
-            )
+            signal_price = price
+            if signal_price is None:
+                try:
+                    signal_price = (
+                        data.close[0]
+                        if hasattr(data, "close") and hasattr(data.close, "__getitem__")
+                        else 0
+                    )
+                except (IndexError, TypeError, ValueError):
+                    # Pure event feeds hold no bar lines; order submission in
+                    # notify_tick/notify_orderbook still carries a price through
+                    # the broker model.
+                    signal_price = 0
             self._notify_signal_to_observers("buy", abs(size), signal_price, data)
             return order
 
@@ -3999,15 +4003,19 @@ class Strategy(StrategyBase):
                 **kwargs,
             )
             # Auto-notify signal to TradeLogger observers
-            signal_price = (
-                price
-                if price is not None
-                else (
-                    data.close[0]
-                    if hasattr(data, "close") and hasattr(data.close, "__getitem__")
-                    else 0
-                )
-            )
+            signal_price = price
+            if signal_price is None:
+                try:
+                    signal_price = (
+                        data.close[0]
+                        if hasattr(data, "close") and hasattr(data.close, "__getitem__")
+                        else 0
+                    )
+                except (IndexError, TypeError, ValueError):
+                    # Pure event feeds hold no bar lines; order submission in
+                    # notify_tick/notify_orderbook still carries a price through
+                    # the broker model.
+                    signal_price = 0
             self._notify_signal_to_observers("sell", abs(size), signal_price, data)
             return order
 

@@ -165,6 +165,11 @@ class EventRunMixin:
     def _run_iter75_events(self, runstrats):
         """Run the standard entry with event feeds until finite sources end."""
         feeds = self._iter75_feeds()
+        context_getter = getattr(self._broker, "get_context", None)
+        if callable(context_getter):
+            context = context_getter()
+            for strat in runstrats:
+                strat.context = context
         for feed in feeds:
             start = getattr(feed, "_iter75_start", None)
             if start is not None:

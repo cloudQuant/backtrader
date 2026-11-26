@@ -55,9 +55,10 @@ class MixStore(Store):
                     "MixStore bar_mode=from_ticks requires tick only for %s" % symbol
                 )
             for kind, path in cfg.items():
-                if not isinstance(path, str) or not os.path.isfile(path):
+                if not callable(path) and (not isinstance(path, str) or not os.path.isfile(path)):
                     raise errors.ConfigError(
-                        "MixStore source %s/%s is not a readable file" % (symbol, kind)
+                        "MixStore source %s/%s is not callable or a readable file"
+                        % (symbol, kind)
                     )
             out[str(symbol)] = dict(cfg)
         return out

@@ -13,9 +13,8 @@ Usage:
 """
 
 import backtrader as bt
-from backtrader.channels.tick import TickChannel
-from backtrader.channel import StreamingEventQueue
 from backtrader.brokers.tickbroker import TickBroker
+from backtrader.stores.tickstore import TickStore
 from backtrader.utils.paths import data_path
 
 
@@ -106,20 +105,17 @@ def main():
         print("Generate test data first: python tools/generate_test_data.py --type tick")
         raise SystemExit(2) from None
 
-    # 1. Create tick channel + event queue
-    channel = TickChannel(symbol=symbol, dataname=str(data_file))
-    queue = StreamingEventQueue(channels=[channel], preload_window=5.0)
-
-    # 2. Set up Cerebro with TickBroker
+    # 1. Assemble the historical Store/Feed/Broker trio.
+    store = TickStore(sources={symbol: {"tick": str(data_file)}})
     cerebro = bt.Cerebro()
-    cerebro.setbroker(TickBroker(cash=100000.0, slippage_perc=0.0001))
+    cerebro.setbroker(store.getbroker(cash=100000.0, slippage_perc=0.0001))
+    cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(SimpleTickStrategy, symbol=symbol, window=100)
 
-    # 3. Run channel event loop
     print(f"Running tick backtest on {data_file}...")
     print(f"Initial cash: {cerebro.broker.getcash():.2f}")
 
-    results = cerebro.run(channel=queue)
+    results = cerebro.run()
 
     # 4. Report
     strat = results[0]

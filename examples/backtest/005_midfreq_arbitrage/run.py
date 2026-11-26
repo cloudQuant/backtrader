@@ -198,26 +198,49 @@ def build_demo_channel():
         )
     )
 
-    return build_mixed_channel(
-        tick_channels=[tick_a, tick_b],
-        orderbook_channels=[orderbook_a, orderbook_b],
-        bars=[bars_a, bars_b],
-        adaptive=False,
-        preload_window=10.0,
-    )
+    class _EventBundle:
+        pass
+
+    bundle = _EventBundle()
+    bundle.symbols = (symbol_a, symbol_b)
+    bundle.events = {
+        symbol_a: {
+            "tick": list(tick_a.load()),
+            "orderbook": list(orderbook_a.load()),
+            "bar": bars_a,
+        },
+        symbol_b: {
+            "tick": list(tick_b.load()),
+            "orderbook": list(orderbook_b.load()),
+            "bar": bars_b,
+        },
+    }
+    return bundle
 
 
 def main():
-    """Run the pair arbitrage demo strategy."""
+    """Run the pair arbitrage demo strategy through Store/Feed/Broker."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from _iter75_memory import memory_source
+    from backtrader.stores.mixstore import MixStore
+
+    events = build_demo_channel()
+    sources = {
+        symbol: {kind: memory_source(items) for kind, items in cfg.items()}
+        for symbol, cfg in events.events.items()
+    }
+    store = MixStore(sources=sources, bar_mode="external")
     cerebro = bt.Cerebro()
-    broker = MixBroker(cash=1000.0)
+    broker = store.getbroker(cash=1000.0)
     broker.setcommission(commission=0.0, name="BTC/USDT")
     broker.setcommission(commission=0.0, name="ETH/USDT")
     cerebro.setbroker(broker)
+    for symbol in events.symbols:
+        cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(PairArbitrageStrategy)
 
     print(f"initial cash: {broker.getcash():.2f}")
-    results = cerebro.run(channel=build_demo_channel())
+    results = cerebro.run()
     strat = results[0]
     print(f"final cash: {broker.getcash():.2f}")
     print(f"completed refs: {sorted(strat.completed_refs)}")

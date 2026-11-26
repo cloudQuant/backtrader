@@ -13,10 +13,9 @@ Usage:
 """
 
 import backtrader as bt
-from backtrader.channels.orderbook import OrderBookChannel
-from backtrader.channel import StreamingEventQueue
 from backtrader.brokers.impact_models import LinearImpactModel
 from backtrader.brokers.tickbroker import TickBroker
+from backtrader.stores.tickstore import TickStore
 from backtrader.utils.paths import data_path
 
 
@@ -115,15 +114,18 @@ def main():
         print("Generate test data first: python tools/generate_test_data.py --type orderbook")
         raise SystemExit(2) from None
 
-    # 1. Create orderbook channel + event queue
-    channel = OrderBookChannel(symbol=symbol, dataname=str(ob_file), depth=20)
-    queue = StreamingEventQueue(channels=[channel], preload_window=5.0)
+    # 1. Assemble the historical Store/Feed/Broker trio.
+    store = TickStore(sources={symbol: {"orderbook": str(ob_file)}})
 
-    # 2. Set up Cerebro with TickBroker. TickBroker handles order-book depth
-    # matching directly; enable_impact activates the supplied impact model.
+    # 2. TickBroker handles order-book depth matching; enable_impact activates
+    # the supplied impact model.
     impact_model = LinearImpactModel(coefficient=0.0005)
+    broker = store.getbroker(
+        cash=100000.0, impact_model=impact_model, enable_impact=True
+    )
     cerebro = bt.Cerebro()
-    cerebro.setbroker(TickBroker(cash=100000.0, impact_model=impact_model, enable_impact=True))
+    cerebro.setbroker(broker)
+    cerebro.adddata(store.getdata(dataname=symbol, depth=20), name=symbol)
     cerebro.addstrategy(OBSpreadStrategy, symbol=symbol)
 
     # 3. Run
@@ -131,7 +133,7 @@ def main():
     print(f"Initial cash: {cerebro.broker.getcash():.2f}")
     print("Market impact model: LinearImpactModel(coefficient=0.0005)")
 
-    results = cerebro.run(channel=queue)
+    results = cerebro.run()
 
     # 4. Report
     strat = results[0]

@@ -145,26 +145,51 @@ def build_demo_queue(symbol):
             volume=10.0,
         )
     )
-    return MixedChannel(
-        tick_channels=[tick_channel],
-        orderbook_channels=[orderbook_channel],
-        bars=[bars],
-        adaptive=False,
-        preload_window=10.0,
-    )
+    class _EventBundle:
+        pass
+
+    bundle = _EventBundle()
+    bundle.tick_events = list(tick_channel.load())
+    bundle.orderbook_events = list(orderbook_channel.load())
+    bundle.bar_events = bars
+    return bundle
 
 
 def main():
-    """Run the mid-frequency demo strategy."""
+    """Run the mid-frequency demo strategy through Store/Feed/Broker."""
+    import os
+    import sys
+
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from _iter75_memory import memory_source
+
+    from backtrader.stores.mixstore import MixStore
+
     symbol = "BTC/USDT"
+    events = build_demo_queue(symbol)
+    tick_events = events.tick_events
+    ob_events = events.orderbook_events
+    bar_events = events.bar_events
+
+    store = MixStore(
+        sources={
+            symbol: {
+                "tick": memory_source(tick_events),
+                "orderbook": memory_source(ob_events),
+                "bar": memory_source(bar_events),
+            }
+        },
+        bar_mode="external",
+    )
     cerebro = bt.Cerebro()
-    broker = MixBroker(cash=1000.0)
+    broker = store.getbroker(cash=1000.0)
     broker.setcommission(commission=0.0, name=symbol)
     cerebro.setbroker(broker)
+    cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(DemoStrategy, symbol=symbol)
 
     print(f"initial cash: {broker.getcash():.2f}")
-    results = cerebro.run(channel=build_demo_queue(symbol))
+    results = cerebro.run()
     strat = results[0]
     print(f"final cash: {broker.getcash():.2f}")
     print(f"order history: {broker.order_history}")

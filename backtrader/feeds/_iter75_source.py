@@ -189,10 +189,19 @@ class SourceCursor:
         self._closed = False
 
     def open(self):
-        reader = _READERS.get(self.kind)
-        if reader is None:
-            raise errors.DataError("unknown iter75 source kind: %s" % self.kind)
-        self._iterator = reader(self.path, self.symbol, **self.options)
+        if callable(self.path):
+            factory = self.path
+            produced = factory()
+            self._iterator = (
+                produced
+                if hasattr(produced, "__next__")
+                else iter(produced or ())
+            )
+        else:
+            reader = _READERS.get(self.kind)
+            if reader is None:
+                raise errors.DataError("unknown iter75 source kind: %s" % self.kind)
+            self._iterator = reader(self.path, self.symbol, **self.options)
         self._advance()
 
     def _advance(self):
