@@ -21,8 +21,6 @@ from backtrader.brokers.hft.examples import build_quote_builder, get_hftbacktest
 from backtrader.brokers.hft.exchange import FillRole, OrderResult, QueueExchangeModel
 from backtrader.brokers.hft.queue import ProbQueueModel
 from backtrader.brokers.tickbroker import TickBroker
-from backtrader.channels.orderbook import OrderBookChannel
-from backtrader.channels.tick import TickChannel
 from backtrader.order import Order
 
 from ...utils.log_message import get_logger
@@ -882,28 +880,6 @@ def _run_hftbacktest_strategy(
         num_trades=int(state.num_trades),
         fills=fills,
     )
-
-
-def _iter_market_events(orderbook_path, tick_path, symbol: str) -> Iterator[tuple[str, object]]:
-    orderbooks = iter(OrderBookChannel(symbol=symbol, dataname=str(orderbook_path), depth=1).load())
-    ticks = iter(TickChannel(symbol=symbol, dataname=str(tick_path)).load())
-    next_orderbook = next(orderbooks, None)
-    next_tick = next(ticks, None)
-    while next_orderbook is not None or next_tick is not None:
-        if next_tick is None:
-            yield "orderbook", next_orderbook
-            next_orderbook = next(orderbooks, None)
-            continue
-        if next_orderbook is None:
-            yield "tick", next_tick
-            next_tick = next(ticks, None)
-            continue
-        if next_orderbook.timestamp <= next_tick.timestamp:
-            yield "orderbook", next_orderbook
-            next_orderbook = next(orderbooks, None)
-        else:
-            yield "tick", next_tick
-            next_tick = next(ticks, None)
 
 
 def _iter_exchange_market_events(market_data_path, symbol: str) -> Iterator[tuple[str, object]]:

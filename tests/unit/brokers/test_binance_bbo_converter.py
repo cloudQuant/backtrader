@@ -8,8 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from backtrader.brokers.hft import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
-from backtrader.channels.orderbook import OrderBookChannel
-from backtrader.channels.tick import TickChannel
+from backtrader.feeds._iter75_source import read_orderbooks, read_ticks
 
 
 def _write_zip_csv(path: Path, member_name: str, rows):
@@ -88,8 +87,13 @@ def test_convert_binance_bbo_zip_pair_writes_hft_and_backtrader_outputs(tmp_path
     assert np.any((npz["ev"] & (1 << 31)) == (1 << 31))
     assert np.any((npz["ev"] & (1 << 30)) == (1 << 30))
 
-    ticks = list(TickChannel(symbol="ETH/USDT", dataname=str(result.backtrader_ticks_path)).load())
-    books = list(OrderBookChannel(symbol="ETH/USDT", dataname=str(result.backtrader_orderbook_path), depth=1).load())
+    ticks = [row[2] for row in read_ticks(str(result.backtrader_ticks_path), "ETH/USDT")]
+    books = [
+        row[2]
+        for row in read_orderbooks(
+            str(result.backtrader_orderbook_path), "ETH/USDT", depth=1
+        )
+    ]
 
     assert len(ticks) == 2
     assert ticks[0].direction == "sell"

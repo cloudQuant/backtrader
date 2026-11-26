@@ -109,7 +109,6 @@ else:
     from . import analyzers as analyzers
     from . import broker as broker
     from . import brokers as brokers
-    from . import channels as channels
     from . import commissions as commissions
     from . import commissions as comms
     from . import errors as errors

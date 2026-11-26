@@ -18,8 +18,6 @@ def _add_checkout_root() -> None:
 _add_checkout_root()
 
 import backtrader as bt
-from backtrader.channel import StreamingEventQueue
-from backtrader.channels.tick import TickChannel
 from backtrader.brokers.mixbroker import MixBroker
 from backtrader.events import BarEvent
 

@@ -2,11 +2,14 @@
 
 import pytest
 
-from backtrader.channels.funding import _parse_required_float as parse_funding_required_float
-from backtrader.channels.funding import _parse_optional_float as parse_funding_optional_float
-from backtrader.channels.orderbook import _parse_levels, _parse_required_float
-from backtrader.channels.tick import _parse_required_float as parse_tick_required_float
-from backtrader.channels.tick import _parse_optional_float as parse_tick_optional_float
+from backtrader.feeds._iter75_source import (
+    parse_levels as _parse_levels,
+    parse_optional_float as parse_funding_optional_float,
+    parse_optional_float as parse_tick_optional_float,
+    parse_required_float as _parse_required_float,
+    parse_required_float as parse_funding_required_float,
+    parse_required_float as parse_tick_required_float,
+)
 
 
 @pytest.mark.parametrize(

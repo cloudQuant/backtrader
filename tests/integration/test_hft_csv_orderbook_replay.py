@@ -5,9 +5,6 @@ from pathlib import Path
 import backtrader as bt
 import pytest
 
-from backtrader.channel import StreamingEventQueue
-from backtrader.channels.orderbook import OrderBookChannel
-from backtrader.channels.tick import TickChannel
 from backtrader.brokers.hft import QueueExchangeModel
 from backtrader.brokers.tickbroker import TickBroker
 

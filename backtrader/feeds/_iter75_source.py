@@ -40,6 +40,45 @@ def _finite(value):
         return False
 
 
+def parse_optional_float(value):
+    """Parse an optional finite float; empty/missing/non-finite yields None."""
+    if value is None or value == "":
+        return None
+    try:
+        number = float(value)
+    except (ValueError, TypeError):
+        return None
+    if not math.isfinite(number):
+        return None
+    return number
+
+
+def parse_required_float(value):
+    """Parse a finite float, raising ValueError on missing or non-finite."""
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("Non-finite float value: %s" % (value,))
+    return number
+
+
+def parse_levels(value):
+    """Parse orderbook levels from JSON text or a list of pairs."""
+    data = json.loads(value) if isinstance(value, str) else value
+    if not isinstance(data, list):
+        raise ValueError("Order book levels must be a list")
+    out = []
+    for pair in data:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError("Invalid order book level")
+        try:
+            out.append(
+                (parse_required_float(pair[0]), parse_required_float(pair[1]))
+            )
+        except TypeError as exc:
+            raise ValueError("Invalid order book level") from exc
+    return out
+
+
 def _require_columns(reader, required, path):
     if not reader.fieldnames:
         raise errors.DataError("iter75 source has no header: %s" % path)
@@ -91,20 +130,10 @@ def read_ticks(path, symbol, **kwargs):
 
 
 def _parse_levels(value):
-    if isinstance(value, str):
-        data = json.loads(value)
-    else:
-        data = value
-    if not isinstance(data, list):
-        raise ValueError("orderbook side must be a list")
-    out = []
-    for pair in data:
-        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+    out = parse_levels(value)
+    for price, size in out:
+        if price <= 0 or size < 0:
             raise ValueError("invalid orderbook level")
-        price, size = float(pair[0]), float(pair[1])
-        if not (_finite(price) and _finite(size)) or price <= 0 or size < 0:
-            raise ValueError("invalid orderbook level")
-        out.append((price, size))
     return out
 
 
