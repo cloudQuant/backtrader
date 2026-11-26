@@ -338,6 +338,41 @@ CryptoHFTData 加密货币历史数据
                # 处理有效数据
                self.process_data(data)
 
+高频与中频事件数据源
+--------------------
+
+tick / 盘口历史回测使用 ``TickStore``，tick / 盘口 + bar 的中频回测使用
+``MixStore``，两者都通过普通 ``cerebro.run()`` 运行：
+
+.. code-block:: python
+
+   import backtrader as bt
+
+   store = bt.stores.TickStore(sources={
+       "BTC/USDT": {
+           "tick": "tick_BTC_USDT.csv",
+           "orderbook": "orderbook_BTC_USDT.jsonl",
+       }
+   })
+   cerebro = bt.Cerebro(stdstats=False)
+   cerebro.setbroker(store.getbroker(cash=100000.0))
+   cerebro.adddata(store.getdata(dataname="BTC/USDT"), name="BTC/USDT")
+   cerebro.addstrategy(MyStrategy)
+   cerebro.run()
+
+策略用 ``notify_tick`` / ``notify_orderbook`` / ``notify_funding`` /
+``notify_bar`` 接收行情，用类属性 ``subscribe = bt.DataSubscription.TICK``
+等声明订阅。纯 tick 配置下数据线长度保持为 0，不会触发 ``next``。
+
+``MixStore`` 使用 ``bar_mode="external"`` 读取已收盘 bar，或使用
+``bar_mode="from_ticks", bar_seconds=60`` 从成交 tick 合成 bar。同一分钟内有
+bar 的品种先各发一次 ``notify_bar``，再合并为一次策略步进；缺柱品种保留上一根
+的值和时间。
+
+旧入口 ``cerebro.run(channel=...)`` 与外部 ``close_channel()`` 已按迭代 75
+需求删除，调用会直接报错。历史数据源现在统一使用上述 Store/Feed；实盘
+BtApi Feed 仍通过内部事件分发接口投递，不提供旧的运行入口。
+
 最佳实践
 --------
 

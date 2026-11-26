@@ -9,6 +9,13 @@ description: 完整的经纪商类 API 参考文档
 
 `Broker` 类负责 Backtrader 中的订单执行、持仓跟踪和资金管理。它在回测期间模拟经纪商行为，支持多种订单类型、佣金方案和保证金要求。
 
+## 撮合子系统（迭代 75）
+
+``backtrader.brokers.matching`` 是 ``TickBroker`` 使用的撮合子系统，包含撮合核心、
+交易所与队列位置模型、延迟模拟、状态跟踪和有界事件记录。它从
+``backtrader.brokers.hft`` 按职责重命名，公共符号仍由 ``backtrader.brokers`` 再导出。
+该包实现的是模拟撮合，不代表任何交易场所的账户权限或订单接受能力。
+
 ## 类定义
 
 ```python

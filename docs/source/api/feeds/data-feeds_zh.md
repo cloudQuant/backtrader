@@ -17,6 +17,23 @@ SDK 支持的市场 cohort 类型仍在 `feeds.__all__` 中并继续参与通配
 
 `BtApiFeed` 仍可显式或通过通配符导入，并在访问时懒加载。已弃用的 `BlazeData` 仍可通过 `backtrader.feeds.BlazeData` 或 `from backtrader.feeds import BlazeData` 使用；解析该名称会加载兼容模块并发出 `DeprecationWarning`。它不在通配符导出列表中，因此普通通配符导入不会触发该警告。
 
+## 事件数据源（迭代 75）
+
+高频与中频历史回测现在通过普通 ``cerebro.run()`` 使用 Store/Feed/Broker 三件套：
+
+- ``bt.stores.TickStore`` + ``bt.feeds.TickFeed`` + ``TickBroker``：tick / 盘口数据。
+- ``bt.stores.MixStore`` + ``bt.feeds.MixFeed`` + ``MixBroker``：tick / 盘口 + bar 数据。
+
+Tick Feed 通过 ``notify_tick`` / ``notify_orderbook`` / ``notify_funding`` 投递事件，
+数据线长度保持为 0，不会调用 ``next``。Mix Feed 按 bar 收盘时刻归组，即使某品种缺柱，
+每分钟也只推进一次策略。策略用 ``subscribe = bt.DataSubscription.TICK`` 等声明订阅；
+显式零值或未知位会在首个事件前拒绝。
+
+数据源可以是文件路径，也可以是每次运行返回新迭代器的可调用对象。旧入口
+``cerebro.run(channel=...)`` 与外部 ``close_channel()`` 已删除，调用会抛
+``ITER75_CHANNEL_RUN_ENTRY_REMOVED``。历史解析在 ``feeds/data_sources.py``，事件 Feed
+协议在 ``feeds/event_feed.py``。
+
 ## 类层次结构
 
 ```bash

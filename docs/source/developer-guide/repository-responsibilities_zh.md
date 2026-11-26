@@ -298,7 +298,7 @@
 | `feeds/replay_market_adapter.py` | `BtApiFeed` 只通过独立 `replay_market_tick_port` 接受 local replay，要求 `store=None`，并使用专属生命周期与原子 EVENT/EOF/final event-time watermark 合同；不会调用通用 Store start/register/subscribe/history。回放 tick/bar identity 不映射成 live generation/ingest cursor、receive clock/freshness 或下单资格。当前源码未行为验收。 |
 | `strategies/ctp_future.py` / `BtApiBroker` / `bt_api_py.futures_contract_lookup` | 策略经 Broker 和 Store 委托 SDK 查询主力与次主力；SDK 组合参考快照、日历和选择算法，BT `futures/` 保留框架日历、分钟网格、bundle 和换月投影。默认实时查询因新鲜度不可证明而不可用，显式参考模式不证明实时性；旧六个 `feeds/futures_*` 文件已退役，跨仓源码未做导入、发行或行为验收。 |
 | `bt_api_py.futures_snapshot_workflow` / `bt_api_py.futures_eod_projection` | SDK 持有中立快照采集工作流及 EOD 绑定、lease 检查和摘要；原生规则和日报解析归所选 provider。2026 日盘规则 review 为 HOLD，报告最新/定稿性及目录覆盖不完整；选择结果不证明当前行情或交易授权。 |
-| `broker.py`、`brokers/`、`order.py`、`position.py`、`trade.py`、`comminfo.py`、`commissions/`、`fillers.py` | Broker 合同与实现、订单/持仓/交易、费用及成交规则；实际服务能力和授权不应由名称或模拟结果推断。 |
+| `broker.py`、`brokers/`、`order.py`、`position.py`、`trade.py`、`comminfo.py`、`commissions/`、`fillers.py` | Broker 合同与实现、订单/持仓/交易、费用及成交规则；实际服务能力和授权不应由名称或模拟结果推断。`brokers/matching/` 是 `TickBroker` 的撮合子系统（撮合核心、交易所/队列模型、延迟、状态与记录）；迭代 75 已由 `brokers/hft/` 按职责重命名，其中的 Binance BBO 转换/对照与示例构造器仍属示例工具，不证明交易能力。 |
 | `commissions/option_premium.py` | `OptionPremiumCommInfo` 是中立单腿 premium 会计，只接收经 SDK `ExecutionRulesSnapshotPort` 验证的规则快照，不维护账户账本。CTP snapshot issuer/费用币种证明未注册，CTP fees 与卖方 pre-fee margin 保持 unavailable。 |
 | store.py、stores/ | Store 是非单例的实例级公共基类，每个实例独立持有生命周期、feed/broker 绑定和通知队列；LiveStoreBase(Store) 定义 live Store 必需接口，缺实现时显式抛 NotImplementedError。VChartFile 直接继承 Store；BtApiStore 经 LiveStoreBase 继承 Store，构造时先调用 Store.__init__，再初始化自身 API 状态、工厂和生命周期。backtrader.store.SingletonMixin 仅保留为通用 mixin 的旧导入别名，不参与任何 Store 的 MRO。普通 direct SDK client 的配置、懒工厂、执行配置移交和 client close 由 bt_api_py.direct_api_assembly.DirectApiAssembly 持有；Store→Cerebro 的 event waiter 和 SDK wake-callback 绑定状态由 backtrader.service.store_event_notifier.StoreEventNotifier 单独持有，Store 保留原引擎接口的薄委托。该结构改动尚未行为验收，见第 6 节。 |
 | `stores/_live_bar_queue.py` | 唯一持有 Backtrader completed-bar FIFO、容量、溢出计数与 sticky stale 状态；Store 只委托入队/出队/健康投影，Feed 通过 `has_pending_live_bar()` 查询。未知 symbol 的 `snapshot()`/`pop()` 会创建空队列，作为后续验收项保留；未做行为验收。 |
@@ -325,7 +325,7 @@
 | `research/` | 因子研究、面板与研究协议；计算仍服从引擎生命周期，下游分析通过既定外部接口接入，不复制其他项目的权威算法。 |
 | `strategies/factor_strategy.py` | 因子研究的 Backtrader 策略装配和同步网格采集；研究协议、因子、面板与 sink 仍归 `research/`，Cerebro 保持唯一调度。迭代 61 迁移和驱动修复已按用户确认的本地证据范围完成；旧 `research.FactorStrategy` 和 `research.factor_strategy` 路径按用户决定退役。 |
 | `plot/`、`bokeh/`、包内 `reports/` | 绘图后端和报告展示；可选展示依赖不应无故成为核心导入前提。 |
-| `channel.py`、`notifications/`、`events.py`、`timer.py` | 按现有公开合同处理事件分发、通知与定时，不自行引入第二套引擎。迭代 75 已删除旧 `channels/` 目录；历史文件解析与校验由 `feeds/data_sources.py` 承接，实时校验器由 `feeds/data_validator.py` 承接，新增代码不得重新引入旧通道目录。 |
+| `channel.py`、`notifications/`、`events.py`、`timer.py` | 按现有公开合同处理事件分发、通知与定时，不自行引入第二套引擎。迭代 75 已删除旧 `channels/` 目录与 `run(channel=...)` 入口；历史文件解析与校验由 `feeds/data_sources.py` 承接，事件 Feed 的拉取协议与 bar 提交由 `feeds/event_feed.py` 定义，实时校验器由 `feeds/data_validator.py` 承接。`Cerebro.dispatch_channel_event` 只作为实盘 Feed 的内部投递面保留，不是公开运行入口；新增代码不得重新引入旧通道目录。 |
 | `live_trading/`、`configs/`、`profiles.py` | 现有实盘配置及辅助能力、无凭据配置模板和配置投影；逐项确认支持状态，不存真实凭据。 |
 | `btrun/` | 包内受支持命令/运行装配入口；命令只协调受支持能力，不把业务实现锁进 CLI。 |
 | `mixins/`、`utils/`、`functions.py`、`mathsupport.py`、`flt.py`、`talib.py`、`tradingcal.py`、`writer.py` | 共享机制、数学/日期/外部库适配、交易日历和输出；优先放领域模块，仅在确有跨领域复用时放通用工具。 |

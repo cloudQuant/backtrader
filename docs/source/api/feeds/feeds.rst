@@ -64,6 +64,42 @@ Using CSV Data
        todate=datetime(2021, 1, 1)
    )
 
+Event Feeds (Tick / Orderbook / Mixed)
+--------------------------------------
+
+For high-frequency and mid-frequency historical backtests, use a Store/Feed/Broker
+trio with the ordinary ``cerebro.run()`` entry.  Event feeds deliver
+``notify_tick`` / ``notify_orderbook`` / ``notify_funding`` / ``notify_bar``
+observations before any bar line is written; pure tick feeds keep line length at
+zero and do not call ``next``.
+
+.. code-block:: python
+
+   import backtrader as bt
+
+   store = bt.stores.TickStore(sources={
+       "BTC/USDT": {
+           "tick": "tests/datas/tick_data/tick_BTC_USDT.csv",
+           "orderbook": "tests/datas/tick_data/orderbook_BTC_USDT.jsonl",
+       }
+   })
+   cerebro = bt.Cerebro(stdstats=False)
+   cerebro.setbroker(store.getbroker(cash=100_000))
+   cerebro.adddata(store.getdata(dataname="BTC/USDT"), name="BTC/USDT")
+   cerebro.addstrategy(MyStrategy)
+   cerebro.run()
+
+``MixStore`` adds completed-bar sources (``bar_mode="external"`` or
+``bar_mode="from_ticks", bar_seconds=60``) and groups bars by close time so a
+missing symbol does not block the other symbols' strategy step.  Sources may be
+file paths or callables returning a fresh iterator per run; the callable form is
+used by in-memory examples.
+
+Strategies declare subscriptions with ``subscribe`` (``bt.DataSubscription``);
+undeclared means all types, explicit zero or unknown bits are rejected before
+the first event.  The retired ``run(channel=...)`` entry is no longer available;
+``run(channel=...)`` raises ``ITER75_CHANNEL_RUN_ENTRY_REMOVED``.
+
 Using Pandas Data
 -----------------
 

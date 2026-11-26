@@ -367,6 +367,16 @@ Best Practices
           if size > 0:
               self.buy(size=size)
 
+Tick-Level and Matching Brokers
+-------------------------------
+
+``TickBroker`` and ``MixBroker`` simulate order matching from tick / orderbook
+events instead of bar closes.  Their matching engine lives in
+``backtrader.brokers.matching`` (renamed from ``backtrader.brokers.hft`` in
+iteration 75).  Use them through the Store/Feed/Broker trio with an ordinary
+``cerebro.run()``; see the Data Feeds guide for the event-feed assembly.  These
+brokers model simulated fills only and do not establish venue authority.
+
 See Also
 --------
 

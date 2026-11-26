@@ -228,28 +228,16 @@ drawdown = strat.analyzers.drawdown.get_analysis()
 cerebro.runstop()  # Request that the active run stops at its next safe check
 
 ```
-Request early termination of the currently active `cerebro.run()` call or external channel
-session. It is safe to call from a strategy callback or another thread (for example, a
-`threading.Timer`). Calls made before a run starts or after it has finished are ignored.
+Request early termination of the currently active `cerebro.run()` call. It is safe to call from
+a strategy callback or another thread (for example, a `threading.Timer`). Calls made before a run
+starts or after it has finished are ignored.
 
-`run(channel=True)` creates an external channel session: it returns its strategies immediately,
-but keeps the broker and strategies active for the caller's external event loop. Its owner thread
-must close that session after it has stopped dispatching callbacks:
-
-```python
-strategies = cerebro.run(channel=True)
-try:
-    # Drive strategies from an external event loop.
-    # A callback or another thread may call cerebro.runstop().
-    ...
-finally:
-    cerebro.close_channel()
-```
-
-For such a session, `runstop()` only latches the stop request; it never tears down brokers or
-strategies from a foreign thread. `close_channel()` performs that teardown and must be called by
-the same thread that started `run(channel=True)`. In contrast, `run(channel=iterable)` remains
-synchronous and tears itself down automatically after the iterable ends or observes `runstop()`.
+The old external channel session (`run(channel=True)` / `close_channel()`) and the iterable
+channel entry (`run(channel=iterable)`) were removed in iteration 75. Passing `channel` to
+`run()` now raises `ITER75_CHANNEL_RUN_ENTRY_REMOVED`. Historical tick, orderbook and mixed
+market data use the Store/Feed/Broker trio with an ordinary `cerebro.run()` — see the Data Feeds
+guide. Live BtApi feeds still deliver events through the internal `dispatch_channel_event`
+surface, which is not a public run entry.
 
 If reusing a Cerebro instance, cancel or generation-bind a Timer from the prior run before
 starting the next one. A callback that fires only after the next run has already begun is

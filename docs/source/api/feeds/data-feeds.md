@@ -17,6 +17,27 @@ SDK-backed market-cohort types remain in `feeds.__all__` and in wildcard imports
 
 `BtApiFeed` remains available through explicit or wildcard import and resolves lazily. Deprecated `BlazeData` remains available through `backtrader.feeds.BlazeData` or `from backtrader.feeds import BlazeData`; resolving it imports the compatibility module and emits `DeprecationWarning`. It is excluded from wildcard exports so a wildcard import does not emit that warning.
 
+## Event Feeds (Iteration 75)
+
+High-frequency and mid-frequency historical backtests now use the ordinary
+``cerebro.run()`` entry with a Store/Feed/Broker trio:
+
+- ``bt.stores.TickStore`` + ``bt.feeds.TickFeed`` + ``TickBroker`` for tick and orderbook data.
+- ``bt.stores.MixStore`` + ``bt.feeds.MixFeed`` + ``MixBroker`` for tick/orderbook plus bar data.
+
+Tick feeds deliver events through ``notify_tick`` / ``notify_orderbook`` /
+``notify_funding`` while line length stays at zero and ``next`` is not called.
+Mix feeds group completed bars by close time and step the strategy once per
+minute, even when one symbol has no bar. Strategies declare interest with
+``subscribe = bt.DataSubscription.TICK`` (etc.); explicit zero or unknown bits
+are rejected before the first event.
+
+Sources may be file paths or callables returning a fresh iterator per run. The
+old ``cerebro.run(channel=...)`` and external ``close_channel()`` entries were
+removed; they now raise ``ITER75_CHANNEL_RUN_ENTRY_REMOVED``. Historical parsing
+lives in ``feeds/data_sources.py``; the event feed protocol lives in
+``feeds/event_feed.py``.
+
 ## Class Hierarchy
 
 ```bash
