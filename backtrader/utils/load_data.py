@@ -4,11 +4,127 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
 
+from .date import normalize_utc_index, parse_utc_timestamp, require_utc_index
+
 _BASE_COLUMNS = ["open", "high", "low", "close", "volume", "openinterest"]
 _AUGMENT_COLUMNS = ("tick_volume", "real_volume", "spread")
+
+__all__ = [
+    "normalize_utc_index",
+    "require_utc_index",
+    "parse_utc_timestamp",
+    "copy_frame_with_owned_index",
+    "shallow_copy_frame",
+    "astype_frame",
+    "numeric_column",
+    "reject_infinite",
+    "validate_float_frame",
+    "validate_bool_frame",
+    "read_csv_frame",
+    "load_mt5_csv",
+    "augment_mt5_csv_columns",
+    "load_config",
+    "resolve_repo_paths",
+]
+
+
+def copy_frame_with_owned_index(frame):
+    """Deep-copy a DataFrame including an independently owned index."""
+    copied = frame.copy(deep=True)
+    copied.index = copied.index.copy(deep=True)
+    return copied
+
+
+def shallow_copy_frame(frame):
+    """Create an independent frame wrapper and axes while borrowing values."""
+    result = frame.copy(deep=False)
+    result.attrs = deepcopy(frame.attrs)
+    result.index = frame.index.copy(deep=False)
+    result.columns = frame.columns.copy(deep=False)
+    return result
+
+
+def astype_frame(frame, dtype, pd):
+    """Convert frame dtype while respecting pandas copy-on-write settings."""
+    try:
+        copy_on_write = pd.get_option("mode.copy_on_write")
+    except (AttributeError, KeyError):
+        copy_on_write = False
+    if copy_on_write is True:
+        return frame.astype(dtype)
+    return frame.astype(dtype, copy=False)
+
+
+def numeric_column(frame, name):
+    """Return a finite float64 column copy, mapping non-finite values to NaN."""
+    import numpy as np
+
+    values = frame[name].to_numpy(dtype="float64", copy=True) if name in frame else None
+    if values is None:
+        return None
+    values[~np.isfinite(values)] = np.nan
+    return values
+
+
+def reject_infinite(frame, *, name, error_factory):
+    """Raise the caller's error type if a frame contains infinite values."""
+    import numpy as np
+
+    if np.isinf(frame.to_numpy(dtype="float64", copy=False)).any():
+        raise error_factory("%s contains infinite values" % name)
+
+
+def validate_float_frame(frame, *, name, columns, index, pd,
+                         config_error_factory, dataset_error_factory):
+    """Validate and normalize a float panel frame using caller-owned errors."""
+    if not isinstance(frame, pd.DataFrame):
+        raise config_error_factory("%s must be a pandas DataFrame" % name)
+    if tuple(frame.columns) != tuple(columns):
+        raise config_error_factory(
+            "%s columns must be exactly the declared order %s" % (name, list(columns))
+        )
+    if not frame.index.equals(index):
+        raise dataset_error_factory("%s index must equal the panel grid index" % name)
+    result = shallow_copy_frame(frame)
+    if not all(dtype == "float64" for dtype in frame.dtypes):
+        result = astype_frame(result, "float64", pd)
+    result.index = pd.DatetimeIndex(index.copy(deep=False), name="close_time", freq=None)
+    result.columns = frame.columns.copy(deep=False)
+    values = result.to_numpy(dtype="float64", copy=False)
+    if (abs(values) == float("inf")).any():
+        raise dataset_error_factory("%s contains non-finite infinite values" % name)
+    return result
+
+
+def validate_bool_frame(frame, *, name, index, columns, pd,
+                        config_error_factory, dataset_error_factory):
+    """Validate and normalize a boolean panel frame using caller-owned errors."""
+    if not isinstance(frame, pd.DataFrame):
+        raise config_error_factory("%s must be a pandas DataFrame" % name)
+    if tuple(frame.columns) != tuple(columns):
+        raise config_error_factory("%s columns must be exactly the declared targets" % name)
+    if not frame.index.equals(index):
+        raise dataset_error_factory("%s index must cover the study window exactly" % name)
+    if frame.isna().any().any() or not all(
+        pd.api.types.is_bool_dtype(dtype) for dtype in frame.dtypes
+    ):
+        raise dataset_error_factory("%s must contain non-missing boolean values" % name)
+    result = shallow_copy_frame(frame)
+    if not all(dtype == "bool" for dtype in frame.dtypes):
+        result = astype_frame(result, bool, pd)
+    result.index = index.copy(deep=False)
+    result.columns = result.columns.copy(deep=False)
+    result.columns.name = None
+    return result
+
+
+def read_csv_frame(path, pd, *, dtype=None, float_precision="round_trip"):
+    """Read a CSV frame with the shared dtype/precision policy."""
+    return pd.read_csv(path, dtype=dtype, float_precision=float_precision)
 
 
 def resolve_repo_paths(node, repo=None, placeholder="{repo}"):

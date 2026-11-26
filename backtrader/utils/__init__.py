@@ -32,6 +32,17 @@ from .dateintern import num2dt as num2dt
 from .dateintern import num2time as num2time
 from .dateintern import time2num as time2num
 from .dateintern import tzparse as tzparse
+from .date import normalize_utc_index as normalize_utc_index
+from .date import parse_utc_timestamp as parse_utc_timestamp
+from .date import require_utc_index as require_utc_index
+from .load_data import astype_frame as astype_frame
+from .load_data import copy_frame_with_owned_index as copy_frame_with_owned_index
+from .load_data import numeric_column as numeric_column
+from .load_data import read_csv_frame as read_csv_frame
+from .load_data import reject_infinite as reject_infinite
+from .load_data import shallow_copy_frame as shallow_copy_frame
+from .load_data import validate_bool_frame as validate_bool_frame
+from .load_data import validate_float_frame as validate_float_frame
 from .get_metrics import STANDARD_METRIC_FIELDS as STANDARD_METRIC_FIELDS
 from .get_metrics import extract_backtest_metrics as extract_backtest_metrics
 from .get_metrics import get_backtest_metrics as get_backtest_metrics
@@ -57,6 +68,17 @@ __all__ = [
     "num2time",
     "time2num",
     "tzparse",
+    "normalize_utc_index",
+    "require_utc_index",
+    "parse_utc_timestamp",
+    "copy_frame_with_owned_index",
+    "shallow_copy_frame",
+    "astype_frame",
+    "numeric_column",
+    "reject_infinite",
+    "validate_float_frame",
+    "validate_bool_frame",
+    "read_csv_frame",
     "STANDARD_METRIC_FIELDS",
     "get_backtest_metrics",
     "extract_backtest_metrics",
