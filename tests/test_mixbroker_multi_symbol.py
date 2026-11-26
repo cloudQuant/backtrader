@@ -163,13 +163,23 @@ def _build_pair_channels():
         BarEvent(timestamp=23.05, symbol=symbol_b, open=10.0, high=10.5, low=9.5, close=10.0, volume=5.0)
     )
 
-    return build_mixed_channel(
-        tick_channels=[tick_a, tick_b],
-        orderbook_channels=[orderbook_a, orderbook_b],
-        bars=[bars_a, bars_b],
-        adaptive=False,
-        preload_window=10.0,
-    )
+    class _Bundle:
+        pass
+
+    bundle = _Bundle()
+    bundle.events = {
+        "BTC/USDT": {
+            "tick": list(tick_a.load()),
+            "orderbook": list(orderbook_a.load()),
+            "bar": bars_a,
+        },
+        "ETH/USDT": {
+            "tick": list(tick_b.load()),
+            "orderbook": list(orderbook_b.load()),
+            "bar": bars_b,
+        },
+    }
+    return bundle
 
 
 def test_mixbroker_multi_symbol_state_isolation_and_snapshot_queries():
@@ -203,14 +213,25 @@ def test_mixbroker_multi_symbol_state_isolation_and_snapshot_queries():
 @pytest.mark.priority_p1
 def test_mixbroker_multi_symbol_arbitrage_shares_account_and_preserves_global_order():
     """Test arbitrage shares account and preserves global order semantics."""
+    from backtrader.stores.mixstore import MixStore
+    from tests.iter75_memory import memory_source
+
+    bundle = _build_pair_channels()
+    sources = {
+        symbol: {kind: memory_source(items) for kind, items in cfg.items()}
+        for symbol, cfg in bundle.events.items()
+    }
+    store = MixStore(sources=sources, bar_mode="external")
     cerebro = bt.Cerebro()
-    broker = MixBroker(cash=1000.0)
+    broker = store.getbroker(cash=1000.0)
     broker.setcommission(commission=0.0, name="BTC/USDT")
     broker.setcommission(commission=0.0, name="ETH/USDT")
     cerebro.setbroker(broker)
+    for symbol in bundle.events:
+        cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(PairArbitrageStrategy, symbol_a="BTC/USDT", symbol_b="ETH/USDT")
 
-    results = cerebro.run(channel=_build_pair_channels())
+    results = cerebro.run()
     strat = results[0]
     data_a = type("Data", (), {"_name": "BTC/USDT", "symbol": "BTC/USDT"})()
     data_b = type("Data", (), {"_name": "ETH/USDT", "symbol": "ETH/USDT"})()

@@ -286,7 +286,17 @@ def main(argv=None) -> int:
         print(f"TradeLogger dir: {log_dir}")
     print(f"Initial cash: {cerebro.broker.getcash():.2f}")
 
-    results = cerebro.run(channel=channel)
+    # Iteration 75: translate the finite legacy channel into Store sources.
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+    from _iter75_legacy_adapter import sources_from_legacy_channel
+    from backtrader.stores.tickstore import TickStore
+
+    store = TickStore(sources=sources_from_legacy_channel(channel))
+    for symbol in store._sources:
+        cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
+    results = cerebro.run()
 
     strategy = results[0]
     broker = cerebro.broker

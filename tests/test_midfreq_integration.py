@@ -131,21 +131,27 @@ def test_midfreq_single_symbol_channel_run_uses_context_and_tick_execution():
         )
     )
 
-    queue = MixedChannel(
-        tick_channels=[tick_channel],
-        orderbook_channels=[orderbook_channel],
-        bars=[bars],
-        adaptive=False,
-        preload_window=10.0,
-    )
+    from backtrader.stores.mixstore import MixStore
+    from tests.iter75_memory import memory_source
 
+    store = MixStore(
+        sources={
+            symbol: {
+                "tick": memory_source(list(tick_channel.load())),
+                "orderbook": memory_source(list(orderbook_channel.load())),
+                "bar": memory_source(bars),
+            }
+        },
+        bar_mode="external",
+    )
     cerebro = bt.Cerebro()
-    broker = MixBroker(cash=1000.0)
+    broker = store.getbroker(cash=1000.0)
     broker.setcommission(commission=0.0, name=symbol)
     cerebro.setbroker(broker)
+    cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(MidFreqIntegrationStrategy, symbol=symbol)
 
-    results = cerebro.run(channel=queue)
+    results = cerebro.run()
     strat = results[0]
     data_obj = type("Data", (), {"_name": symbol, "symbol": symbol})()
 

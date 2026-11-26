@@ -103,16 +103,10 @@ def _runstop_scoped(run_method):
     @functools.wraps(run_method)
     def _wrapped(self, *args, **kwargs):
         token = self._open_run_scope()
-        retain_external_channel_scope = False
         try:
-            result = run_method(self, *args, **kwargs)
-            if kwargs.get("channel") is True:
-                self._retain_external_channel_scope(token, result)
-                retain_external_channel_scope = True
-            return result
+            return run_method(self, *args, **kwargs)
         finally:
-            if not retain_external_channel_scope:
-                self._end_run(token)
+            self._end_run(token)
 
     return _wrapped
 
@@ -827,26 +821,12 @@ class Cerebro(
         will affect the value of the standard parameters ``Cerebro`` was
         instantiated with.
 
-        If `cerebro` has no data **and** no ``channel`` is given, the method
-        will immediately bail out.
+        If `cerebro` has no data, the method will immediately bail out.
 
-        Extra keyword arguments
-        -----------------------
-        channel : iterable or True, optional
-            When provided the engine runs in **channel mode** instead of the
-            traditional bar-based mode.
-
-            * *iterable* – an ``Event`` stream (``StreamingEventQueue``,
-              ``LiveEventQueue``, or any iterable yielding ``Event``
-              objects).  Events are dispatched to the broker and then to
-              every strategy via their ``notify_*`` callbacks.
-            * ``True`` – strategies are instantiated and returned
-              immediately **without** entering an event loop.  This is
-              useful when an external async loop drives the data (e.g.
-              external market-data watchers calling ``strategy.notify_tick()``
-              directly).  Call ``cerebro.close_channel()`` from the same
-              thread when that external loop is done to tear down brokers and
-              strategies.
+        The old ``channel=...`` entry was removed in iteration 75 (requirement
+        7).  Historical event data uses Store/Feed/Broker with ordinary
+        ``run()``; live BtApi feeds still dispatch through the internal
+        ``dispatch_channel_event`` surface.
 
         It has different return values:
 
@@ -856,13 +836,18 @@ class Cerebro(
           - For Optimization: a list of lists which contain instances of the
             Strategy classes added with ``addstrategy``
         """
-        # --- channel mode ---------------------------------------------------
+        # --- removed channel entry (iteration 75, requirement 7) ------------
+        # The old ``run(channel=...)`` and external ``close_channel()`` entry
+        # is retired without a compatibility period.  Historical and live
+        # event feeds use Store/Feed/Broker with an ordinary ``run()`` instead.
+        # ``dispatch_channel_event`` remains as the internal Feed dispatch
+        # surface; it is not a public run entry.
         channel = kwargs.pop("channel", None)
-        if self._live_bar_cohort is not None and channel is not None:
-            raise ValueError("live bar cohorts require ordinary Cerebro feed mode")
         if channel is not None:
-            # _run_channel is dynamically typed; run() advertises -> list.
-            return self._run_channel(channel, **kwargs)
+            raise RuntimeError(
+                "ITER75_CHANNEL_RUN_ENTRY_REMOVED: use Store/Feed/Broker with "
+                "ordinary Cerebro.run() instead of run(channel=...)"
+            )
 
         # If no data, return empty list immediately
         if not self.datas:

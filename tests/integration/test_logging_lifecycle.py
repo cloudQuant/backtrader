@@ -330,8 +330,10 @@ def test_lifecycle_logging_does_not_require_sized_strategy_iterable(tmp_path, mo
     assert "strategies=unavailable" in info
 
 
-def test_channel_lifecycle_logging_starts_broker_before_cash_summary(tmp_path):
-    """Channel INFO logging uses broker cash only after broker.start()."""
+def test_channel_lifecycle_logging_entry_removed(tmp_path):
+    """Iteration 75 requirement 7: external channel run entry is removed."""
+    import pytest
+
     bt.configure_logging(
         level="INFO",
         log_dir=str(tmp_path / "logs"),
@@ -344,11 +346,9 @@ def test_channel_lifecycle_logging_starts_broker_before_cash_summary(tmp_path):
     cerebro.setbroker(broker)
     cerebro.addstrategy(bt.Strategy)
 
-    strategies = cerebro.run(channel=True)
-    assert strategies
-    assert broker.cash_phases and set(broker.cash_phases) == {"active"}
-    assert cerebro.close_channel() is True
-    assert broker.phase == "stopped"
+    with pytest.raises(RuntimeError, match="ITER75_CHANNEL_RUN_ENTRY_REMOVED"):
+        cerebro.run(channel=True)
+    assert broker.phase != "started"
 
 
 def test_empty_backbroker_notification_poll_does_not_write_debug_records(monkeypatch):

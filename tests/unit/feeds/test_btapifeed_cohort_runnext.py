@@ -496,7 +496,7 @@ def test_channel_mode_fails_before_starting_the_cohort():
         feed.store = store
         feed.p.store = store
 
-    with pytest.raises(ValueError, match="ordinary Cerebro feed mode"):
+    with pytest.raises(RuntimeError, match="ITER75_CHANNEL_RUN_ENTRY_REMOVED"):
         cerebro.run(channel=True)
 
     assert store.started is False

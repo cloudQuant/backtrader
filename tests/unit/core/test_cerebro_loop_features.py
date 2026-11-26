@@ -422,27 +422,24 @@ def _channel_events(symbol="SYM"):
     return events
 
 
-def test_ch1_channel_iterable():
+def test_ch1_channel_iterable_removed():
+    """Iteration 75 requirement 7: the old channel run entry is removed."""
+    import pytest
+
     cerebro = bt.Cerebro()
     cerebro.addstrategy(ChannelTraceStrategy)
-    strategies = cerebro.run(channel=_channel_events())
-    trace = list(strategies[0].trace)
-    _run_and_record_probe("ch1_channel_iterable", trace, {})
+    with pytest.raises(RuntimeError, match="ITER75_CHANNEL_RUN_ENTRY_REMOVED"):
+        cerebro.run(channel=_channel_events())
 
 
-def test_ch2_channel_true_external():
+def test_ch2_channel_true_external_removed():
+    """Iteration 75 requirement 7: external channel driving is removed."""
+    import pytest
+
     cerebro = bt.Cerebro()
     cerebro.addstrategy(ChannelTraceStrategy)
-    strategies = cerebro.run(channel=True)
-    assert cerebro._run_active
-    for event in _channel_events():
-        cerebro.dispatch_channel_event(event)
-    trace = list(strategies[0].trace)
-    closed = cerebro.close_channel()
-    assert closed is True
-    assert not cerebro._run_active
-    trace.append(("closed", closed))
-    _run_and_record_probe("ch2_channel_true_external", trace, {})
+    with pytest.raises(RuntimeError, match="ITER75_CHANNEL_RUN_ENTRY_REMOVED"):
+        cerebro.run(channel=True)
 
 
 # ---------------------------------------------------------------------------

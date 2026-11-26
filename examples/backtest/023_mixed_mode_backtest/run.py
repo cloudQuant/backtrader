@@ -150,22 +150,25 @@ def main(argv=None):
     output_dir = args.output_dir.expanduser().resolve()
     tick_file, bar_file = generate_demo_data(output_dir, symbol)
 
-    # 1. Create channel + event queue
-    channel = TickChannel(symbol=symbol, dataname=str(tick_file))
-    queue = StreamingEventQueue(
-        channels=[channel], bars=[load_bar_events(bar_file)], preload_window=5.0
+    # 1. Assemble MixStore/Feed/Broker from the generated files.
+    from backtrader.stores.mixstore import MixStore
+
+    store = MixStore(
+        sources={symbol: {"tick": str(tick_file), "bar": str(bar_file)}},
+        bar_mode="external",
     )
 
-    # 2. Set up Cerebro with MixBroker
+    # 2. Set up Cerebro with the Store's MixBroker
     cerebro = bt.Cerebro()
-    cerebro.setbroker(MixBroker(cash=100000.0))
+    cerebro.setbroker(store.getbroker(cash=100000.0))
+    cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(MixedStrategy, symbol=symbol)
 
     # 3. Run
     print("Running mixed-mode backtest...")
     print(f"Initial cash: {cerebro.broker.getcash():.2f}")
 
-    results = cerebro.run(channel=queue)
+    results = cerebro.run()
 
     # 4. Report
     strat = results[0]

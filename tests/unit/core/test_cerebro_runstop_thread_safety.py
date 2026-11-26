@@ -337,102 +337,14 @@ def test_cerebro_pickle_round_trip_recreates_process_local_stop_state():
     assert not restored._event_stop
 
 
-def test_external_channel_runstop_signals_until_owner_closes_session():
-    """``channel=True`` retains the scope until its owner performs teardown."""
-    control = _ChannelControl()
-    cerebro = _make_channel_cerebro(control)
 
-    strategies = cerebro.run(channel=True)
+def test_channel_run_entry_removed():
+    """Iteration 75 requirement 7: channel run entry is removed."""
+    import pytest
 
-    assert strategies and control.started.is_set()
-    assert cerebro._run_active
-    assert not control.stopped.is_set()
-
-    cerebro.runstop()
-
-    assert cerebro._event_stop
-    assert not control.stopped.is_set()
-    assert cerebro.close_channel() is True
-    assert control.stopped.is_set()
-    assert control.stop_calls == 1
-    assert not cerebro._run_active
-    assert not cerebro._event_stop
-
-
-def test_foreign_runstop_only_signals_external_channel_without_teardown():
-    """A foreign thread cannot race the owner while it tears a channel down."""
-    control = _ChannelControl()
-    cerebro = _make_channel_cerebro(control)
-    cerebro.run(channel=True)
-    stopper = threading.Thread(target=cerebro.runstop, name="external-channel-stopper")
-    close_errors = []
-
-    def close_from_foreign_thread():
-        try:
-            cerebro.close_channel()
-        except BaseException as exc:  # retain the exact cross-thread failure for assertion
-            close_errors.append(exc)
-
-    closer = threading.Thread(target=close_from_foreign_thread, name="external-channel-closer")
-
-    stopper.start()
-    stopper.join(timeout=2.0)
-    closer.start()
-    closer.join(timeout=2.0)
-
-    assert not stopper.is_alive()
-    assert not closer.is_alive()
-    assert cerebro._event_stop
-    assert cerebro._run_active
-    assert control.stop_calls == 0
-    assert len(close_errors) == 1
-    assert isinstance(close_errors[0], RuntimeError)
-    assert str(close_errors[0]) == "Cerebro external channel must be closed by its owner thread"
-    assert cerebro.close_channel() is True
-    assert control.stop_calls == 1
-
-
-def test_external_channel_reentry_is_rejected_until_owner_closes_session():
-    """A returned external channel session is still an active Cerebro run."""
-    control = _ChannelControl()
-    cerebro = _make_channel_cerebro(control)
-    cerebro.run(channel=True)
-
-    with pytest.raises(RuntimeError, match="already running"):
+    cerebro = bt.Cerebro(stdstats=False, maxcpus=1)
+    with pytest.raises(RuntimeError, match="ITER75_CHANNEL_RUN_ENTRY_REMOVED"):
         cerebro.run(channel=True)
-
-    assert cerebro._run_active
-    assert control.stop_calls == 0
-    assert cerebro.close_channel() is True
-
-
-def test_late_stop_after_external_channel_close_does_not_poison_next_run():
-    """A post-close signal cannot stop a later, finite channel run."""
-    control = _ChannelControl()
-    cerebro = _make_channel_cerebro(control)
-    cerebro.run(channel=True)
-    assert cerebro.close_channel() is True
-
-    cerebro.runstop()
-
+    with pytest.raises(RuntimeError, match="ITER75_CHANNEL_RUN_ENTRY_REMOVED"):
+        cerebro.run(channel=[])
     assert not cerebro._run_active
-    assert not cerebro._event_stop
-    cerebro.run(channel=[])
-    assert control.start_calls == 2
-    assert control.stop_calls == 2
-    assert not cerebro._run_active
-    assert not cerebro._event_stop
-
-
-def test_finite_channel_iterable_tears_down_and_retires_its_scope_automatically():
-    """Iterable channel runs keep the regular synchronous teardown behavior."""
-    control = _ChannelControl()
-    cerebro = _make_channel_cerebro(control)
-
-    cerebro.run(channel=[])
-
-    assert control.start_calls == 1
-    assert control.stop_calls == 1
-    assert not cerebro._run_active
-    assert not cerebro._event_stop
-    assert cerebro.close_channel() is False

@@ -66,7 +66,25 @@ def _isolated_python(args, *, env=None, timeout=90):
 
 def test_public_api_signatures_and_descriptors_match_frozen_presplit_baseline():
     baseline = json.loads((EVIDENCE / "m0/exports-default.json").read_text())
+    # Iteration 75 requirement 7 intentionally retired the old channel run
+    # loop; these methods no longer exist by design.
+    removed_channel_methods = {
+        "_start_channel_strategy",
+        "_advance_channel_strategy_clock",
+        "_step_channel_strategy",
+        "_stop_channel_strategy",
+        "_run_channel",
+        "_run_channel_quicknotify",
+        "_teardown_channel",
+        "_instantiate_channel_strategies",
+        "_wire_channel_strategies",
+        "_retain_external_channel_scope",
+        "close_channel",
+    }
     for name, expected in baseline["cerebro_api"].items():
+        if name in removed_channel_methods:
+            assert not hasattr(bt.Cerebro, name)
+            continue
         if expected["kind"] not in {
             "function",
             "staticmethod",

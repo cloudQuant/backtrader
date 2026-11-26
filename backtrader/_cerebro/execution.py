@@ -468,7 +468,11 @@ class ExecutionMixin:
                 # Whether to save trade history data
                 if self.p.tradehistory:
                     strat.set_tradehistory()
-                # Add strategy
+                # Add strategy.  Brokers with a context (e.g. MixBroker) expose
+                # it before start(), matching the retired channel entry.
+                context_getter = getattr(self._broker, "get_context", None)
+                if callable(context_getter):
+                    strat.context = context_getter()
                 runstrats.append(strat)
             # Get timezone info, if tz is integer, get tz at that index; otherwise use tzparse
             tz = self.p.tz

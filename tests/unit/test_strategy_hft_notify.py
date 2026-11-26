@@ -64,18 +64,20 @@ def test_notify_orderbook_get_hft_data_can_submit_order_and_fill_on_next_tick():
     )
     tick = TickEvent(timestamp=2.0, symbol=symbol, price=100.0, volume=2.0)
 
+    from backtrader.stores.tickstore import TickStore
+    from tests.iter75_memory import memory_source
+
+    store = TickStore(
+        sources={symbol: {"orderbook": memory_source([orderbook]), "tick": memory_source([tick])}}
+    )
     cerebro = bt.Cerebro()
-    broker = TickBroker(cash=1000.0)
+    broker = store.getbroker(cash=1000.0)
     broker.setcommission(commission=0.0, name=symbol)
     cerebro.setbroker(broker)
+    cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(NotifyOrderbookBuyStrategy, symbol=symbol)
 
-    result = cerebro.run(
-        channel=[
-            _event("orderbook", orderbook, 1),
-            _event("tick", tick, 2),
-        ]
-    )
+    result = cerebro.run()
     strategy = result[0]
 
     assert strategy.orderbook_seen == 1
@@ -109,17 +111,22 @@ def test_notify_tick_get_hft_data_returns_stable_per_symbol_references():
     eth_tick = TickEvent(timestamp=2.0, symbol="ETH/USDT", price=10.0, volume=1.0)
     btc_tick_2 = TickEvent(timestamp=3.0, symbol="BTC/USDT", price=101.0, volume=1.0)
 
+    from backtrader.stores.tickstore import TickStore
+    from tests.iter75_memory import memory_source
+
+    store = TickStore(
+        sources={
+            "BTC/USDT": {"tick": memory_source([btc_tick_1, btc_tick_2])},
+            "ETH/USDT": {"tick": memory_source([eth_tick])},
+        }
+    )
     cerebro = bt.Cerebro()
-    cerebro.setbroker(TickBroker(cash=1000.0))
+    cerebro.setbroker(store.getbroker(cash=1000.0))
+    for symbol in ("BTC/USDT", "ETH/USDT"):
+        cerebro.adddata(store.getdata(dataname=symbol), name=symbol)
     cerebro.addstrategy(MultiSymbolDataRefStrategy)
 
-    result = cerebro.run(
-        channel=[
-            _event("tick", btc_tick_1, 1),
-            _event("tick", eth_tick, 2),
-            _event("tick", btc_tick_2, 3),
-        ]
-    )
+    result = cerebro.run()
     strategy = result[0]
 
     assert set(strategy.refs) == {"BTC/USDT", "ETH/USDT"}

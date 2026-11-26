@@ -134,9 +134,6 @@ class RunLifecycleMixin:
         self._run_active = False
         self._run_scope_owner = None
         self._event_stop.clear()
-        self._external_channel_token = None
-        self._external_channel_runstrats = None
-        self._external_channel_closing = False
 
     def _end_run(self, token):
         """Retire only this caller's run-stop scope.
@@ -154,53 +151,7 @@ class RunLifecycleMixin:
                 return
             self._retire_run_scope_locked()
 
-    def _retain_external_channel_scope(self, token, runstrats):
-        """Keep a ``run(channel=True)`` session active until its owner closes it."""
-        with self._runstop_lock:
-            if (
-                not self._run_active
-                or self._run_scope_owner != threading.get_ident()
-                or self._run_scope_token != token
-            ):
-                raise RuntimeError("Cerebro external channel scope was not published by its owner")
-            self._external_channel_token = token
-            self._external_channel_runstrats = runstrats
-            self._external_channel_closing = False
 
-    def close_channel(self):
-        """Tear down an external ``run(channel=True)`` session on its owner thread.
-
-        ``runstop()`` only publishes a stop request.  The thread which called
-        ``run(channel=True)`` must call this method after its external driver
-        has stopped dispatching callbacks.  This keeps broker and strategy
-        teardown out of foreign Timer or worker threads.
-
-        Returns:
-            ``True`` if an external channel session was closed, otherwise
-            ``False`` when no such session is active.
-
-        Raises:
-            RuntimeError: If a different thread tries to close the active
-                external channel session.
-        """
-        with self._runstop_lock:
-            token = self._external_channel_token
-            if token is None or not self._run_active or self._run_scope_token != token:
-                return False
-            if self._run_scope_owner != threading.get_ident():
-                raise RuntimeError("Cerebro external channel must be closed by its owner thread")
-            if self._external_channel_closing:
-                return False
-
-            self._external_channel_closing = True
-            self._event_stop.set()
-            runstrats = self._external_channel_runstrats
-
-        try:
-            self._teardown_channel(runstrats)
-        finally:
-            self._end_run(token)
-        return True
 
     def wake_live_bar_cohort(self):
         """Wake an active cohort run without requesting that it stop.

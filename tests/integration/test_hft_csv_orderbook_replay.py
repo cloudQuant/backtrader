@@ -96,21 +96,19 @@ def test_tickbroker_replays_real_tick_csv_and_orderbook_jsonl(tmp_path):
     _copy_prefix(tick_src, tick_dst, rows=250)
     _copy_jsonl_prefix(ob_src, ob_dst, rows=120)
 
-    tick_channel = TickChannel(
-        symbol="BTC/USDT", dataname=str(tick_dst), validate=True, auto_fix=True
-    )
-    orderbook_channel = OrderBookChannel(
-        symbol="BTC/USDT", dataname=str(ob_dst), depth=20, validate=True, auto_fix=True
-    )
-    queue = StreamingEventQueue(channels=[orderbook_channel, tick_channel], preload_window=5.0)
+    from backtrader.stores.tickstore import TickStore
 
+    store = TickStore(
+        sources={"BTC/USDT": {"tick": str(tick_dst), "orderbook": str(ob_dst)}}
+    )
     cerebro = bt.Cerebro()
-    broker = TickBroker(cash=100000.0, exchange_model=QueueExchangeModel())
+    broker = store.getbroker(cash=100000.0, exchange_model=QueueExchangeModel())
     broker.setcommission(commission=0.0, name="BTC/USDT")
     cerebro.setbroker(broker)
+    cerebro.adddata(store.getdata(dataname="BTC/USDT", depth=20), name="BTC/USDT")
     cerebro.addstrategy(ReplayIntegrationStrategy, symbol="BTC/USDT")
 
-    results = cerebro.run(channel=queue)
+    results = cerebro.run()
     strat = results[0]
 
     data_obj = strat.get_hft_data("BTC/USDT")

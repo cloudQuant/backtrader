@@ -84,7 +84,7 @@ def _copy_jsonl_prefix(src: Path, dst: Path, rows: int):
             fdst.write(line)
 
 
-def _run_cerebro_with_timeout(cerebro, channel, timeout=5.0):
+def _run_cerebro_with_timeout(cerebro, timeout=5.0):
     timed_out = threading.Event()
 
     def _stop():
@@ -95,7 +95,7 @@ def _run_cerebro_with_timeout(cerebro, channel, timeout=5.0):
     stop_timer.daemon = True
     stop_timer.start()
     try:
-        return cerebro.run(channel=channel), timed_out.is_set()
+        return cerebro.run(), timed_out.is_set()
     finally:
         stop_timer.cancel()
 
@@ -115,22 +115,20 @@ def test_hft_quick_replay_baseline_under_15_seconds(tmp_path):
     _copy_csv_prefix(tick_src, tick_dst, rows=250)
     _copy_jsonl_prefix(orderbook_src, orderbook_dst, rows=120)
 
-    tick_channel = TickChannel(
-        symbol="BTC/USDT", dataname=str(tick_dst), validate=True, auto_fix=True
-    )
-    orderbook_channel = OrderBookChannel(
-        symbol="BTC/USDT", dataname=str(orderbook_dst), depth=20, validate=True, auto_fix=True
-    )
-    queue = StreamingEventQueue(channels=[orderbook_channel, tick_channel], preload_window=5.0)
+    from backtrader.stores.tickstore import TickStore
 
+    store = TickStore(
+        sources={"BTC/USDT": {"tick": str(tick_dst), "orderbook": str(orderbook_dst)}}
+    )
     cerebro = bt.Cerebro()
-    broker = TickBroker(cash=100000.0, exchange_model=QueueExchangeModel())
+    broker = store.getbroker(cash=100000.0, exchange_model=QueueExchangeModel())
     broker.setcommission(commission=0.0, name="BTC/USDT")
     cerebro.setbroker(broker)
+    cerebro.adddata(store.getdata(dataname="BTC/USDT", depth=20), name="BTC/USDT")
     cerebro.addstrategy(QuickReplayStrategy, symbol="BTC/USDT")
 
     start = time.perf_counter()
-    results, timed_out = _run_cerebro_with_timeout(cerebro, queue, timeout=5.0)
+    results, timed_out = _run_cerebro_with_timeout(cerebro, timeout=5.0)
     elapsed = time.perf_counter() - start
     strategy = results[0]
 
