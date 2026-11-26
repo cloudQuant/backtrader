@@ -10,7 +10,7 @@ Models:
 
 Example::
 
-    from backtrader.brokers.impact_models import SquareRootImpactModel
+    from backtrader.brokers.matching import SquareRootImpactModel
     model = SquareRootImpactModel(coefficient=0.1)
     impact = model.calculate_impact(price=50000, size=10.0)
 """

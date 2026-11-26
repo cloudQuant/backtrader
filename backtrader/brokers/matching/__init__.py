@@ -5,6 +5,7 @@ backtesting engine:
 
 * ``exchange``: maker/taker fill rules, queue models and
   :class:`OrderResult` containers.
+* ``impact_models``: optional market-impact models for orderbook fills.
 * ``latency``: feed/order-entry/order-response latency models and
   the priority-queue-driven :class:`LatencyEngine`.
 * ``matching_core``: order matching, fill reporting and cancel
@@ -44,6 +45,7 @@ from .examples import (
     get_hftbacktest_example_specs,
 )
 from .exchange import ExchangeModel, FillRole, OrderResult, QueueExchangeModel, SimpleExchangeModel
+from .impact_models import LinearImpactModel, MarketImpactModel, SquareRootImpactModel
 from .latency import ConstantLatencyModel, IntpLatencyModel, LatencyEngine, LatencyModel
 from .matching_core import CancelResult, FillReport, MatchingCore, MatchResult
 from .queue import NoQueueModel, ProbQueueModel
@@ -51,6 +53,9 @@ from .recorder import Recorder
 from .state import StateTracker
 
 __all__ = [
+    "MarketImpactModel",
+    "LinearImpactModel",
+    "SquareRootImpactModel",
     "LatencyModel",
     "ConstantLatencyModel",
     "IntpLatencyModel",

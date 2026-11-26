@@ -13,7 +13,7 @@ Usage:
 """
 
 import backtrader as bt
-from backtrader.brokers.impact_models import LinearImpactModel
+from backtrader.brokers.matching import LinearImpactModel
 from backtrader.brokers.tickbroker import TickBroker
 from backtrader.stores.tickstore import TickStore
 from backtrader.utils.paths import data_path
