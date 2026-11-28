@@ -232,8 +232,11 @@ def read_strategy_identity(strategy_dir):
     detail and maps its exceptions to the versioned neutral five-state
     vocabulary. ``PRESENT`` proves only that a well-formed local file was read.
     """
-    from bt_api_run_contract import IdentityRead, IdentityState, UnitIdentity
+    from types import SimpleNamespace as _Result
 
+    # Backtrader must not depend on an external contract distribution: the
+    # supervisor adapts this framework-owned result to its own neutral DTO.
+    # ``state`` is the stable vocabulary value shared by both sides.
     try:
         from .live_state import (
             LiveStateCorrupt,
@@ -242,22 +245,22 @@ def read_strategy_identity(strategy_dir):
             load_identity,
         )
     except Exception:  # noqa: BLE001 - optional framework import
-        return IdentityRead(IdentityState.UNKNOWN, code="identity_unavailable")
+        return _Result(state="unknown", identity=None, code="identity_unavailable")
     try:
         identity = load_identity(strategy_dir)
     except LiveStateNotInitialized:
-        return IdentityRead(IdentityState.NOT_INITIALIZED, code="identity_not_initialized")
+        return _Result(state="not_initialized", identity=None, code="identity_not_initialized")
     except LiveStateIdentityMismatch:
-        return IdentityRead(IdentityState.MISMATCH, code="identity_mismatch")
+        return _Result(state="mismatch", identity=None, code="identity_mismatch")
     except LiveStateCorrupt:
-        return IdentityRead(IdentityState.CORRUPT, code="identity_corrupt")
+        return _Result(state="corrupt", identity=None, code="identity_corrupt")
     except (ValueError, OSError):
-        return IdentityRead(IdentityState.UNKNOWN, code="identity_unavailable")
+        return _Result(state="unknown", identity=None, code="identity_unavailable")
     binding = identity.account_binding or {}
     account_hash = binding.get("account_hash") if isinstance(binding, dict) else None
-    return IdentityRead(
-        IdentityState.PRESENT,
-        UnitIdentity(
+    return _Result(
+        state="present",
+        identity=_Result(
             strategy_uuid=identity.strategy_uuid,
             hostname=identity.hostname,
             strategy_dir=identity.strategy_dir,

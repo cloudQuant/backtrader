@@ -63,10 +63,6 @@ setup(
         # configuration-first launcher, so its safe YAML parser is not a dev-only
         # dependency.
         "PyYAML>=5.4",
-        # iteration 77 D2: the run/stop/identity file contract is a core
-        # framework dependency; it is pure data (PyYAML only, Python >=3.8)
-        # and must not be hidden behind an optional extra.
-        "bt-api-run-contract>=0.1.7",
     ],
     extras_require={
         "dev": [
