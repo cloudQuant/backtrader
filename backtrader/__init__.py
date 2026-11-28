@@ -191,6 +191,7 @@ if not _LIGHT_IMPORT:
     __all__ = [name for name in globals() if not name.startswith("_")] + [  # noqa: F405
         "talib",
         "ServiceReadProxy",
+        "read_strategy_identity",
     ]
 
 
@@ -214,9 +215,55 @@ def __getattr__(name):
         module = _import_module(".service.service_read_proxy", __name__)
         globals()[name] = module.ServiceReadProxy
         return module.ServiceReadProxy
+    if name == "read_strategy_identity":
+        globals()[name] = read_strategy_identity
+        return read_strategy_identity
     raise AttributeError("module %r has no attribute %r" % (__name__, name))
+
+
+def read_strategy_identity(strategy_dir):
+    """Read one strategy's local identity into the neutral L2 DTO.
+
+    Iteration 77 D1/G1: this is the sanctioned read-only identity port used by
+    the supervisor. It keeps ``backtrader.live_state`` as an implementation
+    detail and maps its exceptions to the versioned neutral five-state
+    vocabulary. ``PRESENT`` proves only that a well-formed local file was read.
+    """
+    from bt_api_run_contract import IdentityRead, IdentityState, UnitIdentity
+
+    try:
+        from .live_state import (
+            LiveStateCorrupt,
+            LiveStateIdentityMismatch,
+            LiveStateNotInitialized,
+            load_identity,
+        )
+    except Exception:  # noqa: BLE001 - optional framework import
+        return IdentityRead(IdentityState.UNKNOWN, code="identity_unavailable")
+    try:
+        identity = load_identity(strategy_dir)
+    except LiveStateNotInitialized:
+        return IdentityRead(IdentityState.NOT_INITIALIZED, code="identity_not_initialized")
+    except LiveStateIdentityMismatch:
+        return IdentityRead(IdentityState.MISMATCH, code="identity_mismatch")
+    except LiveStateCorrupt:
+        return IdentityRead(IdentityState.CORRUPT, code="identity_corrupt")
+    except (ValueError, OSError):
+        return IdentityRead(IdentityState.UNKNOWN, code="identity_unavailable")
+    binding = identity.account_binding or {}
+    account_hash = binding.get("account_hash") if isinstance(binding, dict) else None
+    return IdentityRead(
+        IdentityState.PRESENT,
+        UnitIdentity(
+            strategy_uuid=identity.strategy_uuid,
+            hostname=identity.hostname,
+            strategy_dir=identity.strategy_dir,
+            account_hash=account_hash,
+        ),
+        code="identity_present",
+    )
 
 
 def __dir__():
     """Include lazily provided public attributes in interactive discovery."""
-    return sorted(set(globals()) | {"talib", "ServiceReadProxy"})
+    return sorted(set(globals()) | {"talib", "ServiceReadProxy", "read_strategy_identity"})
