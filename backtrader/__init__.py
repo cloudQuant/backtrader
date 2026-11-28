@@ -188,11 +188,11 @@ if not _LIGHT_IMPORT:
     # Preserve the default package's historical star-import surface. The
     # explicit ``talib`` export is resolved through __getattr__ only when a
     # caller requests it.
-    __all__ = [name for name in globals() if not name.startswith("_")] + [  # noqa: F405
-        "talib",
-        "ServiceReadProxy",
-        "read_strategy_identity",
-    ]
+    # Sanctioned lazy entries (talib, ServiceReadProxy, read_strategy_identity)
+    # are intentionally absent from __all__: `from backtrader import *` must not
+    # force-load optional subpackages. They remain discoverable via __dir__ and
+    # accessible through __getattr__.
+    __all__ = [name for name in globals() if not name.startswith("_")] + ["talib"]  # noqa: F405
 
 
 def __getattr__(name):
