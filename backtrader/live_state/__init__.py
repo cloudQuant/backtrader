@@ -42,6 +42,11 @@ from .identity import (
     rebind_identity,
     stamp_identity_mode,
 )
+from .identity_port import (
+    StrategyIdentityRead,
+    StrategyIdentitySnapshot,
+    read_strategy_identity,
+)
 from .legacy_export import (
     APPROVAL_AUTHORITY,
     GATEWAY_EXECUTION_ROUTING_DB_FILENAME,
@@ -95,6 +100,8 @@ __all__ = (
     "STATUS_UNKNOWN",
     "SequenceAllocator",
     "StrategyIdentity",
+    "StrategyIdentityRead",
+    "StrategyIdentitySnapshot",
     "StrategyStateDir",
     "WAITING_STATUSES",
     "WaitingOrderStore",
@@ -109,6 +116,7 @@ __all__ = (
     "load_identity",
     "read_audit",
     "read_json",
+    "read_strategy_identity",
     "rebind_identity",
     "stamp_identity_mode",
     "verify_mode_migration_preconditions",

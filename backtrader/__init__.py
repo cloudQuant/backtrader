@@ -188,14 +188,10 @@ if not _LIGHT_IMPORT:
     # Preserve the default package's historical star-import surface. The
     # explicit ``talib`` export is resolved through __getattr__ only when a
     # caller requests it.
-    # ``talib`` and ``ServiceReadProxy`` stay out of __all__ so star import
-    # cannot force-load optional subpackages; they remain reachable through
-    # __getattr__/__dir__. ``read_strategy_identity`` is an ordinary module
-    # function and is included explicitly because it is defined below this
-    # block; including it keeps __all__ consistent with the module namespace.
-    __all__ = [  # noqa: F405
-        name for name in globals() if not name.startswith("_")
-    ] + ["talib", "read_strategy_identity"]
+    # Sanctioned lazy entries stay out of __all__ so star import cannot
+    # force-load optional subpackages; they remain reachable through
+    # __getattr__/__dir__.
+    __all__ = [name for name in globals() if not name.startswith("_")] + ["talib"]  # noqa: F405
 
 
 def __getattr__(name):
@@ -206,9 +202,9 @@ def __getattr__(name):
     pulling an optional analytical dependency into every process, while
     preserving ``bt.talib`` and ``from backtrader import talib``.
 
-    ``ServiceReadProxy`` is the sanctioned read-only framework entry (iteration
-    77 D1). It is resolved lazily so a bare ``import backtrader`` does not load
-    the service/store execution stack.
+    ``ServiceReadProxy`` and ``read_strategy_identity`` are the sanctioned
+    read-only framework entries (iteration 77 D1). They are resolved lazily so
+    a bare ``import backtrader`` does not load the service/store execution stack.
     """
     if name == "talib":
         module = _import_module(".talib", __name__)
@@ -219,55 +215,10 @@ def __getattr__(name):
         globals()[name] = module.ServiceReadProxy
         return module.ServiceReadProxy
     if name == "read_strategy_identity":
-        globals()[name] = read_strategy_identity
-        return read_strategy_identity
+        module = _import_module(".live_state.identity_port", __name__)
+        globals()[name] = module.read_strategy_identity
+        return module.read_strategy_identity
     raise AttributeError("module %r has no attribute %r" % (__name__, name))
-
-
-def read_strategy_identity(strategy_dir):
-    """Read one strategy's local identity into the neutral L2 DTO.
-
-    Iteration 77 D1/G1: this is the sanctioned read-only identity port used by
-    the supervisor. It keeps ``backtrader.live_state`` as an implementation
-    detail and maps its exceptions to the versioned neutral five-state
-    vocabulary. ``PRESENT`` proves only that a well-formed local file was read.
-    """
-    from types import SimpleNamespace as _Result
-
-    # Backtrader must not depend on an external contract distribution: the
-    # supervisor adapts this framework-owned result to its own neutral DTO.
-    # ``state`` is the stable vocabulary value shared by both sides.
-    try:
-        from .live_state import (
-            LiveStateCorrupt,
-            LiveStateIdentityMismatch,
-            LiveStateNotInitialized,
-            load_identity,
-        )
-    except Exception:  # noqa: BLE001 - optional framework import
-        return _Result(state="unknown", identity=None, code="identity_unavailable")
-    try:
-        identity = load_identity(strategy_dir)
-    except LiveStateNotInitialized:
-        return _Result(state="not_initialized", identity=None, code="identity_not_initialized")
-    except LiveStateIdentityMismatch:
-        return _Result(state="mismatch", identity=None, code="identity_mismatch")
-    except LiveStateCorrupt:
-        return _Result(state="corrupt", identity=None, code="identity_corrupt")
-    except (ValueError, OSError):
-        return _Result(state="unknown", identity=None, code="identity_unavailable")
-    binding = identity.account_binding or {}
-    account_hash = binding.get("account_hash") if isinstance(binding, dict) else None
-    return _Result(
-        state="present",
-        identity=_Result(
-            strategy_uuid=identity.strategy_uuid,
-            hostname=identity.hostname,
-            strategy_dir=identity.strategy_dir,
-            account_hash=account_hash,
-        ),
-        code="identity_present",
-    )
 
 
 def __dir__():
