@@ -188,7 +188,10 @@ if not _LIGHT_IMPORT:
     # Preserve the default package's historical star-import surface. The
     # explicit ``talib`` export is resolved through __getattr__ only when a
     # caller requests it.
-    __all__ = [name for name in globals() if not name.startswith("_")] + ["talib"]  # noqa: F405
+    __all__ = [name for name in globals() if not name.startswith("_")] + [  # noqa: F405
+        "talib",
+        "ServiceReadProxy",
+    ]
 
 
 def __getattr__(name):
@@ -198,14 +201,22 @@ def __getattr__(name):
     this one namespace attribute lazy prevents a normal Backtrader import from
     pulling an optional analytical dependency into every process, while
     preserving ``bt.talib`` and ``from backtrader import talib``.
+
+    ``ServiceReadProxy`` is the sanctioned read-only framework entry (iteration
+    77 D1). It is resolved lazily so a bare ``import backtrader`` does not load
+    the service/store execution stack.
     """
     if name == "talib":
         module = _import_module(".talib", __name__)
         globals()[name] = module
         return module
+    if name == "ServiceReadProxy":
+        module = _import_module(".service.service_read_proxy", __name__)
+        globals()[name] = module.ServiceReadProxy
+        return module.ServiceReadProxy
     raise AttributeError("module %r has no attribute %r" % (__name__, name))
 
 
 def __dir__():
     """Include lazily provided public attributes in interactive discovery."""
-    return sorted(set(globals()) | {"talib"})
+    return sorted(set(globals()) | {"talib", "ServiceReadProxy"})
