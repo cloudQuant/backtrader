@@ -469,7 +469,7 @@ class LiveFactorSet:
         # Cerebro has activated for this cohort; its loader stages immutable
         # raw events, lets the cohort validate them before line writes, then
         # publishes the complete batch before strategy callbacks.
-        from ..feeds.btapifeed import BtApiFeed
+        from ..feeds.base_btapi_feed import BtApiFeed
 
         feeds = dict(datas)
         if any(not isinstance(name, str) or not name for name in feeds):

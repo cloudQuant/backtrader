@@ -18,7 +18,7 @@ pytest.importorskip("bt_api_py.market_tick_contracts")
 
 import backtrader as bt  # noqa: E402
 from backtrader.feeds import _btapi_cohort  # noqa: E402
-from backtrader.feeds.btapifeed import BtApiFeed  # noqa: E402
+from backtrader.feeds.base_btapi_feed import BtApiFeed  # noqa: E402
 from backtrader.feeds.market_tick_adapter import adapt_market_tick_event  # noqa: E402
 from bt_api_py import market_tick_contracts  # noqa: E402
 

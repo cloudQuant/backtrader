@@ -20,7 +20,7 @@ from bt_api_py.event_batch_handoff import EventIngressQueue  # noqa: E402
 
 from backtrader import Cerebro  # noqa: E402
 from backtrader.brokers.btapibroker import BtApiBroker  # noqa: E402
-from backtrader.feeds.btapifeed import BtApiFeed  # noqa: E402
+from backtrader.feeds.base_btapi_feed import BtApiFeed  # noqa: E402
 from backtrader.service.store_event_batch import (  # noqa: E402
     StoreEventBatchCoordinator,
     StoreEventBatchError,

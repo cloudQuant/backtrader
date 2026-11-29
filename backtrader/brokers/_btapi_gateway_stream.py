@@ -368,7 +368,7 @@ class GatewayExecutionStreamBrokerMixin:
         """Ask the exact Gateway feed to qualify its latest delivered live tick."""
         from ..feed import DataClone
         from ..feeds.base_btapi_feed import BaseBtApiFeed
-        from ..feeds.btapifeed import FeedTradeQualification
+        from ..feeds.base_btapi_feed import FeedTradeQualification
         from ..feeds.direct_btapi_feed import DirectBtApiFeed
 
         source = data.data if isinstance(data, DataClone) else data

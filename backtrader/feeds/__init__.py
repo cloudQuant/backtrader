@@ -92,7 +92,7 @@ _MARKET_COHORT_EXPORTS = frozenset(
 
 _OPTIONAL_FEED_EXPORT_MODULES = {
     "BaseBtApiFeed": ".base_btapi_feed",
-    "BtApiFeed": ".btapifeed",
+    "BtApiFeed": ".base_btapi_feed",
     "DirectBtApiFeed": ".direct_btapi_feed",
     "GatewayBtApiFeed": ".gateway_btapi_feed",
     "ReplayBtApiFeed": ".replay_btapi_feed",

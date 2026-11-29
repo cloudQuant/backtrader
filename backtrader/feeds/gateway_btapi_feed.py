@@ -8,7 +8,7 @@ from ..stores._btapi_errors import LiveCompositionError
 from ..stores.btapi_composition import LiveRunBinding, verify_run_binding
 from ._calendar_query_port import GatewayCalendarQueryPort
 from ._market_source_port import GatewayMarketSourcePort
-from .btapifeed import BtApiFeed
+from .base_btapi_feed import BtApiFeed
 
 __all__ = ["GatewayBtApiFeed"]
 

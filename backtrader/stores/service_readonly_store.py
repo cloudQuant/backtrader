@@ -72,7 +72,7 @@ class ServiceReadOnlyStore(LiveStoreBase):
         raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="readonly_store_forbids_broker")
 
     def getdata(self, *args: Any, **kwargs: Any) -> Any:
-        from ..feeds.btapifeed import BtApiFeed
+        from ..feeds.base_btapi_feed import BtApiFeed
 
         data_cls = kwargs.pop("data_cls", BtApiFeed)
         kwargs.setdefault("store", self)

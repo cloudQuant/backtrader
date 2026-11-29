@@ -71,7 +71,7 @@ _SDK_FIXTURE_TRANSITIVE_BLOBS = {
 }
 _BT_SOURCE_COMMIT = "32f55c0010a8882f05dc8aa237a288d48c3666d5"
 _BT_SOURCE_BLOBS = {
-    "backtrader/feeds/btapifeed.py": "b0febb8d85fe80557054fc2473a912aac5a79e4c",
+    "backtrader/feeds/base_btapi_feed.py": "95489d58c9fbd01b2807c312c2a5dbc1fb1ed48f",
     "backtrader/feeds/_market_source_port.py": "cbffca17ff316b26b744ea5fd543f0eafb139aa9",
     "backtrader/service/gateway_market_adapter.py": "39fc8e4a6de37cc43977a89232034c4a3f729c5f",
 }
@@ -795,7 +795,7 @@ def _run_synthetic_scenario(sdk_root: Path, temp_root: Path) -> None:
         GatewayMarketSubscriptionSettings,
     )
     import backtrader as bt
-    from backtrader.feeds.btapifeed import BtApiFeed
+    from backtrader.feeds.base_btapi_feed import BtApiFeed
     print("phase=backtrader_loaded", flush=True)
 
     temp_root.mkdir(parents=True, exist_ok=True)
@@ -953,8 +953,8 @@ def _run_synthetic_scenario(sdk_root: Path, temp_root: Path) -> None:
             "backtrader.feeds._market_source_port": _BT_SOURCE_BLOBS[
                 "backtrader/feeds/_market_source_port.py"
             ],
-            "backtrader.feeds.btapifeed": _BT_SOURCE_BLOBS[
-                "backtrader/feeds/btapifeed.py"
+            "backtrader.feeds.base_btapi_feed": _BT_SOURCE_BLOBS[
+                "backtrader/feeds/base_btapi_feed.py"
             ],
             "backtrader.service.gateway_market_adapter": _BT_SOURCE_BLOBS[
                 "backtrader/service/gateway_market_adapter.py"

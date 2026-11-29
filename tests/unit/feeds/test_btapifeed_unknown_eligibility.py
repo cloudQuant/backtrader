@@ -16,7 +16,7 @@ import pytest
 pytest.importorskip("bt_api_py")
 
 import backtrader as bt  # noqa: E402
-from backtrader.feeds.btapifeed import BtApiFeed  # noqa: E402
+from backtrader.feeds.base_btapi_feed import BtApiFeed  # noqa: E402
 
 _WHEN = dt.datetime(2026, 11, 2, 2, 0, tzinfo=dt.timezone.utc)
 

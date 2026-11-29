@@ -648,7 +648,7 @@ class Cerebro(
         ):
             raise ValueError("live cohort winddown requires a broker with next_without_bar=True")
 
-        from .feeds.btapifeed import BtApiFeed
+        from .feeds.base_btapi_feed import BtApiFeed
 
         if len(self.datas) != len(cohort.member_ids):
             raise ValueError("Cerebro feeds must exactly cover the registered cohort members")
