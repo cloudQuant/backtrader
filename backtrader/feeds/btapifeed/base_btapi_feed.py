@@ -26,65 +26,6 @@ from ._calendar_query_port import CalendarQueryPort
 from ._market_source_port import MarketSourcePort
 from ..livefeed import LiveFeedBase
 
-__all__ = ["BaseBtApiFeed"]
-
-
-class BaseBtApiFeed(LiveBarCohortFeedMixin, LiveFeedBase):
-    """Shared base class for ``BtApiFeed``, ``DirectBtApiFeed``, and ``GatewayBtApiFeed``."""
-
-    _run_binding: Optional[LiveRunBinding] = None
-    _market_source_port: Optional[MarketSourcePort] = None
-    _calendar_query_port: Optional[CalendarQueryPort] = None
-
-    @property
-    def run_binding(self) -> Optional[LiveRunBinding]:
-        return self._run_binding
-
-    @property
-    def live_mode(self) -> Optional[str]:
-        if self._run_binding is not None:
-            return self._run_binding.mode
-        if self._market_source_port is not None:
-            return self._market_source_port.mode
-        store = getattr(self, "store", None)
-        if store is not None:
-            return getattr(store, "live_mode", None)
-        return None
-
-    @property
-    def market_source_port(self) -> Optional[MarketSourcePort]:
-        return self._market_source_port
-
-    @property
-    def calendar_query_port(self) -> Optional[CalendarQueryPort]:
-        return self._calendar_query_port
-
-    def verify_run_binding_for(self, expected: LiveRunBinding) -> None:
-        verify_run_binding(expected, self._run_binding)
-
-    @staticmethod
-    def check_historical_warmup_active(feed: "BaseBtApiFeed") -> bool:
-        """Non-overridable helper mirroring ``BtApiFeed.historical_warmup_active``."""
-        if not isinstance(feed, BtApiFeed):
-            raise LiveCompositionError("MODE_CONFLICT", detail="feed_not_btapi")
-        return bool(BtApiFeed.historical_warmup_active(feed))
-
-    @staticmethod
-    def check_gateway_trade_qualification(
-        feed: "BaseBtApiFeed",
-        *,
-        expected_store: Any,
-        expected_instrument: Any,
-    ) -> Any:
-        """Non-overridable helper mirroring ``BtApiFeed.gateway_trade_qualification``."""
-        if not isinstance(feed, BtApiFeed):
-            raise LiveCompositionError("MODE_CONFLICT", detail="feed_not_btapi")
-        return BtApiFeed.gateway_trade_qualification(
-            feed,
-            expected_store=expected_store,
-            expected_instrument=expected_instrument,
-        )
-
 
 # ---------------------------------------------------------------------------
 # BtApiFeed implementation (moved from btapifeed.py, iteration 77 G3a/I77-20)
@@ -92,7 +33,7 @@ class BaseBtApiFeed(LiveBarCohortFeedMixin, LiveFeedBase):
 import collections
 from collections.abc import Mapping
 import copy
-from dataclasses import dataclass, replace
+from dataclasses import replace
 import datetime as _dt
 import math
 import threading
@@ -108,7 +49,6 @@ from ...utils import date2num
 from ...utils.log_message import get_logger, throttled_warning
 from .barrier import BarEvidence
 from .market_tick_adapter import (
-    MARKET_TICK_QUALIFICATION_REASONS,
     MarketTickAdapterError,
     adapt_market_tick_event,
     ingest_market_tick_event,
@@ -179,7 +119,77 @@ from ._btapi_feed_time import (  # noqa: F401
     _tick_timestamp,
 )
 
+__all__ = [
+    "BaseBtApiFeed",
+    "BtApiFeed",
+    "FeedGatewayCalendarBinding",
+    "FeedGatewayCalendarRangePolicy",
+    "FeedLineBarQuality",
+    "FeedTradeQualification",
+    "FeedTradingCalendarState",
+    "FeedTradingSession",
+    "FeedTradingWindowGap",
+    "FeedTradingWindows",
+]
+
 logger = get_logger(__name__)
+
+
+class BaseBtApiFeed(LiveBarCohortFeedMixin, LiveFeedBase):
+    """Shared base class for ``BtApiFeed``, ``DirectBtApiFeed``, and ``GatewayBtApiFeed``."""
+
+    _run_binding: Optional[LiveRunBinding] = None
+    _market_source_port: Optional[MarketSourcePort] = None
+    _calendar_query_port: Optional[CalendarQueryPort] = None
+
+    @property
+    def run_binding(self) -> Optional[LiveRunBinding]:
+        return self._run_binding
+
+    @property
+    def live_mode(self) -> Optional[str]:
+        if self._run_binding is not None:
+            return self._run_binding.mode
+        if self._market_source_port is not None:
+            return self._market_source_port.mode
+        store = getattr(self, "store", None)
+        if store is not None:
+            return getattr(store, "live_mode", None)
+        return None
+
+    @property
+    def market_source_port(self) -> Optional[MarketSourcePort]:
+        return self._market_source_port
+
+    @property
+    def calendar_query_port(self) -> Optional[CalendarQueryPort]:
+        return self._calendar_query_port
+
+    def verify_run_binding_for(self, expected: LiveRunBinding) -> None:
+        verify_run_binding(expected, self._run_binding)
+
+    @staticmethod
+    def check_historical_warmup_active(feed: "BaseBtApiFeed") -> bool:
+        """Non-overridable helper mirroring ``BtApiFeed.historical_warmup_active``."""
+        if not isinstance(feed, BtApiFeed):
+            raise LiveCompositionError("MODE_CONFLICT", detail="feed_not_btapi")
+        return bool(BtApiFeed.historical_warmup_active(feed))
+
+    @staticmethod
+    def check_gateway_trade_qualification(
+        feed: "BaseBtApiFeed",
+        *,
+        expected_store: Any,
+        expected_instrument: Any,
+    ) -> Any:
+        """Non-overridable helper mirroring ``BtApiFeed.gateway_trade_qualification``."""
+        if not isinstance(feed, BtApiFeed):
+            raise LiveCompositionError("MODE_CONFLICT", detail="feed_not_btapi")
+        return BtApiFeed.gateway_trade_qualification(
+            feed,
+            expected_store=expected_store,
+            expected_instrument=expected_instrument,
+        )
 
 
 class BtApiFeed(BaseBtApiFeed):
