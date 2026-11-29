@@ -424,7 +424,7 @@ def __init__(
     )):
         if store._gateway_mode or store._service_read_only or not store._sdk_mode:
             raise BtApiStoreError("calendar_configuration_requires_direct_sdk")
-        from ...service.trading_calendar_config import parse_direct_calendar_status
+        from .trading_calendar_config import parse_direct_calendar_status
         try:
             candidate, route_roots = parse_direct_calendar_status(
                 calendar_config, config_file=calendar_config_file,
