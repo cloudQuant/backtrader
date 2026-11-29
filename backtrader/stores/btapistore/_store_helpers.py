@@ -57,21 +57,21 @@ from ...execution.managed_execution import (
     require_managed_execution_adapter,
 )
 from ...execution.sdk_execution import SdkExecutionCoordinator
-from ...execution._store_execution_binding_registry import StoreExecutionBindingRegistry
-from ...execution.order_preflight import _StoreOrderPreflightContext
+from ._store_execution_binding_registry import StoreExecutionBindingRegistry
+from .order_preflight import _StoreOrderPreflightContext
 from ...execution.sdk_correlated_order_adapter import (
     SdkCorrelatedOrderAdapter,
     prepare_store_order_correlation as _prepare_store_order_correlation,
     resolve_store_order_request_context as _resolve_store_order_request_context,
 )
-from ...execution.store_route_policy import StoreRouteIdentityPolicy
-from ...execution.store_order_projection import (
+from .store_route_policy import StoreRouteIdentityPolicy
+from .store_order_projection import (
     extract_dataname as _project_dataname,
     order_to_payload as _project_order_to_payload,
     order_type_to_payload as _project_order_type_to_payload,
     project_broker_runtime_event as _project_broker_runtime_event,
 )
-from ...execution.command_completion_projection import unsent_command_completion as _project_unsent_completion
+from .command_completion_projection import unsent_command_completion as _project_unsent_completion
 from ._account_position_projection import (
     project_store_account_positions as _project_store_account_positions,
 )
@@ -81,29 +81,29 @@ from ._account_balance_projection import (
     project_sdk_account_push_values as _project_sdk_account_push_values,
     require_single_balance_currency as _require_single_balance_currency,
 )
-from ...execution.unverified_order_projection import (
+from .unverified_order_projection import (
     project_store_unverified_order_event as _project_store_unverified_order_event,
     record_store_unverified_execution_event as _record_store_unverified_execution_event,
 )
-from ...service.store_event_dispatch import (
+from .store_event_dispatch import (
     dispatch_store_sdk_event_locked as _dispatch_store_sdk_event_locked,
     dispatch_store_sdk_events_locked as _dispatch_store_sdk_events_locked,
     poll_store_sdk_events as _poll_store_sdk_events,
     preflight_store_sdk_event_batch as _preflight_store_sdk_event_batch,
     require_store_event_dispatch_contracts as _require_store_event_dispatch_contracts,
 )
-from ...execution.account_risk_state import (
+from .account_risk_state import (
     read_store_account_risk_snapshot as _read_store_account_risk_snapshot,
 )
 from ...service.bounded_metadata_probe import (
     run_store_metadata_probe as _run_store_metadata_probe,
 )
-from ...service.store_event_notifier import StoreEventNotifier
-from ...service.store_event_batch import (
+from .store_event_notifier import StoreEventNotifier
+from .store_event_batch import (
     StoreEventBatchCoordinator,
     StoreEventBatchError,
 )
-from ...service.store_lifecycle import (
+from .store_lifecycle import (
     ensure_store_api_ready as _ensure_store_api_ready,
     prepare_store_sdk_start as _prepare_store_sdk_start,
     start_store as _start_store,

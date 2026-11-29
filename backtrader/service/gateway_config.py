@@ -470,7 +470,7 @@ def start_gateway_store(store, *, data, broker, error_type):
         # The Feed's explicit adapter owns the Gateway subscription; Store
         # must never fall back to its direct MarketStreamPort path.
         from ..feeds.btapifeed.base_btapi_feed import BaseBtApiFeed
-        from ..feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
+        from ..feeds.direct_btapi_feed import DirectBtApiFeed
         enabled = getattr(data, "_gateway_market_enabled_for_store", None)
         if (not isinstance(data, BaseBtApiFeed) or isinstance(data, DirectBtApiFeed)
                 or not callable(enabled) or enabled(store) is not True):

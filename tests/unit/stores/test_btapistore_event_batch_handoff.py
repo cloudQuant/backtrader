@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from backtrader.service.store_event_batch import (
+from backtrader.stores.btapistore.store_event_batch import (
     StoreEventBatchCoordinator,
     StoreEventBatchError,
 )

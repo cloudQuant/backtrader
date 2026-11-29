@@ -180,7 +180,7 @@ def test_service_history_projection_keeps_typed_bar_completion():
 def test_store_dispatch_drops_forming_provider_bars():
     from types import SimpleNamespace
 
-    from backtrader.service.store_event_dispatch import drain_store_sdk_events_locked
+    from backtrader.stores.btapistore.store_event_dispatch import drain_store_sdk_events_locked
 
     counted, accepted = [], []
 
