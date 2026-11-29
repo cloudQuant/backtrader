@@ -1,0 +1,19 @@
+{
+ "outcome": "STOPPED",
+ "process": {
+  "boot_id": "boot-golden",
+  "command_digest": "digest-golden",
+  "create_time": "2026-01-01T00:00:00+00:00",
+  "pid": 4242
+ },
+ "rejection_code": null,
+ "run_id": "66666666-7777-4888-9999-000000000000",
+ "schema": "bt_api_run_summary/v1",
+ "startup_rejected": false,
+ "stop_requested_at_utc": "2026-01-01T11:59:00+00:00",
+ "stop_source": "stop_file",
+ "strategy_uuid": "11111111-2222-4333-8444-555555555555",
+ "unknown_unresolved": false,
+ "working_orders_unresolved": false,
+ "write_in_flight_unresolved": false
+}

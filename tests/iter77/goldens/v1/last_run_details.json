@@ -1,0 +1,51 @@
+{
+ "active_order_count": null,
+ "broker_status": "STOPPED",
+ "broker_summary": {
+  "orders": 0,
+  "status": "STOPPED"
+ },
+ "exception_type": null,
+ "exit_code": 0,
+ "heartbeat_interval_s": 0.05,
+ "heartbeat_sequence": 2,
+ "last_error_code": null,
+ "outcome": "STOPPED",
+ "pid": 4242,
+ "process_identity_source": "provided",
+ "reason": "stopped_clean",
+ "run_id": "66666666-7777-4888-9999-000000000000",
+ "schema": "backtrader.run_details/v1",
+ "stop_budget": {
+  "components": {
+   "cancel_request_s": null,
+   "cancel_wait_s": null,
+   "committed_write_wait_s": null,
+   "start_in_progress_s": null,
+   "startup_facts_retry_s": null,
+   "tail_s": null
+  },
+  "parameters": {
+   "direct_facts_timeout": null,
+   "direct_startup_facts_attempts": null,
+   "direct_startup_facts_retry_delay": null,
+   "direct_stop_write_timeout": null,
+   "stop_cancel_timeout": null
+  },
+  "proven": false,
+  "schema": "bt_stop_budget/v1",
+  "total_seconds": null,
+  "unproven_phases": [
+   "cancel_request",
+   "cancel_wait",
+   "committed_write_wait",
+   "start_in_progress",
+   "tail"
+  ]
+ },
+ "stop_requested_at_utc": "2026-01-01T11:59:00+00:00",
+ "stop_source": "stop_file",
+ "strategy_uuid": "11111111-2222-4333-8444-555555555555",
+ "unknown_unresolved_count": null,
+ "write_block_reasons": null
+}

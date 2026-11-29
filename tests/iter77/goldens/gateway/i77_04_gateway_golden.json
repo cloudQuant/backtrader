@@ -1,0 +1,89 @@
+{
+ "gateway_unavailable": [
+  {
+   "action": "open",
+   "allowed": false,
+   "code": "GATEWAY_READINESS_UNREACHABLE"
+  },
+  {
+   "action": "close",
+   "allowed": false,
+   "code": "GATEWAY_READINESS_UNREACHABLE"
+  },
+  {
+   "action": "cancel",
+   "allowed": false,
+   "code": "GATEWAY_READINESS_UNREACHABLE"
+  }
+ ],
+ "healthy_gate": [
+  {
+   "action": "open",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  },
+  {
+   "action": "close",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  },
+  {
+   "action": "close_today",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  },
+  {
+   "action": "cancel",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  }
+ ],
+ "monitor_stop_new": [
+  {
+   "action": "open",
+   "allowed": false,
+   "code": "GATEWAY_READINESS_COMPONENT_NOT_READY"
+  },
+  {
+   "action": "close",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  },
+  {
+   "action": "cancel",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  }
+ ],
+ "risk_unavailable": [
+  {
+   "action": "open",
+   "allowed": false,
+   "code": "GATEWAY_READINESS_COMPONENT_NOT_READY"
+  },
+  {
+   "action": "close",
+   "allowed": false,
+   "code": "GATEWAY_READINESS_COMPONENT_NOT_READY"
+  },
+  {
+   "action": "cancel",
+   "allowed": true,
+   "code": null,
+   "proof_generation": 1
+  }
+ ],
+ "shutdown_summary": {
+  "summary": {
+   "gateway_status": "NOT_STARTED",
+   "mode": "gateway",
+   "status": "UNKNOWN"
+  }
+ }
+}

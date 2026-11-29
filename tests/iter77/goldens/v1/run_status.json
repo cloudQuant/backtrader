@@ -1,0 +1,47 @@
+{
+ "active_order_count": null,
+ "budget_proven": false,
+ "datas": [],
+ "heartbeat_interval_s": 0.05,
+ "heartbeat_sequence": 2,
+ "last_error_code": null,
+ "main_loop_last_progress_utc": null,
+ "phase": "STOPPED",
+ "pid": 4242,
+ "run_id": "66666666-7777-4888-9999-000000000000",
+ "schema": "bt_api_run_status/v1",
+ "stop_budget": {
+  "components": {
+   "cancel_request_s": null,
+   "cancel_wait_s": null,
+   "committed_write_wait_s": null,
+   "start_in_progress_s": null,
+   "startup_facts_retry_s": null,
+   "tail_s": null
+  },
+  "parameters": {
+   "direct_facts_timeout": null,
+   "direct_startup_facts_attempts": null,
+   "direct_startup_facts_retry_delay": null,
+   "direct_stop_write_timeout": null,
+   "stop_cancel_timeout": null
+  },
+  "proven": false,
+  "schema": "bt_stop_budget/v1",
+  "total_seconds": null,
+  "unproven_phases": [
+   "cancel_request",
+   "cancel_wait",
+   "committed_write_wait",
+   "start_in_progress",
+   "tail"
+  ]
+ },
+ "stop_budget_s": null,
+ "stop_requested_at_utc": "2026-01-01T11:59:00+00:00",
+ "stop_source": "stop_file",
+ "strategy_uuid": "11111111-2222-4333-8444-555555555555",
+ "unknown_unresolved_count": null,
+ "updated_at_utc": "2026-01-01T12:00:00.000000+00:00",
+ "write_block_reasons": null
+}
