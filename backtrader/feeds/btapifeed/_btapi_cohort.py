@@ -13,8 +13,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType, SimpleNamespace
 
-from ..channel import EventPriority
-from ..utils import date2num
+from ...channel import EventPriority
+from ...utils import date2num
 
 _UTC = _dt.timezone.utc
 _COHORT_MISSING = object()
@@ -230,7 +230,7 @@ class LiveBarCohortFeedMixin:
     def _freeze_cohort_source(self, reason, message):
         """Freeze this epoch before an unsafe source event can be captured."""
         self._freeze_cohort_source_state(reason)
-        from ..research.live_cohort import LiveCohortFrozenError
+        from ...research.live_cohort import LiveCohortFrozenError
 
         raise LiveCohortFrozenError(message)
 

@@ -2304,7 +2304,7 @@ class BtApiStore(StoreManagedExecutionBridgeMixin, StoreReconciliationBridgeMixi
                 raise LiveCompositionError("RUN_BINDING_MISMATCH")
         data_cls = kwargs.pop("data_cls", self.DataCls)
         if data_cls is None:
-            from ..feeds.base_btapi_feed import BtApiFeed
+            from ..feeds.btapifeed.base_btapi_feed import BtApiFeed
 
             data_cls = BtApiFeed
 

@@ -2,7 +2,7 @@
 
 Iteration 60 (opts line) requirement 60.01-R5: before the market tick
 contracts are migrated, freeze the current observable behaviour of
-``backtrader.feeds.market_tick_adapter`` so that later steps can prove the
+``backtrader.feeds.btapifeed.market_tick_adapter`` so that later steps can prove the
 projection did not change. These tests construct qualified and unqualified
 SDK events from the public Base/SDK contracts only.
 """
@@ -18,7 +18,7 @@ market_tick_protocol = pytest.importorskip("bt_api_base.market_tick_protocol")
 market_protocol = pytest.importorskip("bt_api_base.market_protocol")
 pytest.importorskip("bt_api_py.market_tick_contracts")
 
-from backtrader.feeds.market_tick_adapter import (  # noqa: E402
+from backtrader.feeds.btapifeed.market_tick_adapter import (  # noqa: E402
     MarketTickAdapterError,
     adapt_market_tick_event,
     is_market_tick_event_candidate,

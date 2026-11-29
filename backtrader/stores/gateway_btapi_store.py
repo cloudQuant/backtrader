@@ -163,8 +163,8 @@ class GatewayBtApiStore(BtApiStore):
 
     def getdata(self, *args: Any, **kwargs: Any) -> Any:
         """Return a GatewayBtApiFeed bound to this Gateway Store."""
-        from ..feeds.direct_btapi_feed import DirectBtApiFeed
-        from ..feeds.gateway_btapi_feed import GatewayBtApiFeed
+        from ..feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
+        from ..feeds.btapifeed.gateway_btapi_feed import GatewayBtApiFeed
 
         data_cls = kwargs.get("data_cls", self.DataCls)
         if data_cls is None:

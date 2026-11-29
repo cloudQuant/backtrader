@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 import yaml
 
-from backtrader.feeds.base_btapi_feed import BtApiFeed
+from backtrader.feeds.btapifeed.base_btapi_feed import BtApiFeed
 from backtrader.service.gateway_market_adapter import GatewayMarketAdapter
 from backtrader.stores.btapistore import BtApiStore
 from bt_api_gateway.instrument_status_forwarding import GatewayInstrumentStatusProjection

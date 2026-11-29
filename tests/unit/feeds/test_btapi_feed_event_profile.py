@@ -11,7 +11,7 @@ import yaml
 import backtrader as bt
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 from backtrader.feeds import BtApiFeed, DirectBtApiFeed, GatewayBtApiFeed
-from backtrader.feeds._market_source_port import (
+from backtrader.feeds.btapifeed._market_source_port import (
     DirectMarketSourcePort,
     GatewayMarketSourcePort,
 )

@@ -14,7 +14,7 @@ from collections.abc import Mapping
 from typing import Any, Dict, Optional, Tuple
 from typing_extensions import Protocol, runtime_checkable
 
-from ..stores._btapi_errors import LiveCompositionError
+from ...stores._btapi_errors import LiveCompositionError
 
 __all__ = [
     "CALENDAR_PARAM_FIELDS",

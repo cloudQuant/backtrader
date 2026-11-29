@@ -367,9 +367,9 @@ class GatewayExecutionStreamBrokerMixin:
     def _gateway_require_trade_qualification(self, data, instrument):
         """Ask the exact Gateway feed to qualify its latest delivered live tick."""
         from ..feed import DataClone
-        from ..feeds.base_btapi_feed import BaseBtApiFeed
-        from ..feeds.base_btapi_feed import FeedTradeQualification
-        from ..feeds.direct_btapi_feed import DirectBtApiFeed
+        from ..feeds.btapifeed.base_btapi_feed import BaseBtApiFeed
+        from ..feeds.btapifeed.base_btapi_feed import FeedTradeQualification
+        from ..feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
 
         source = data.data if isinstance(data, DataClone) else data
         if (not isinstance(source, BaseBtApiFeed) or isinstance(source, DirectBtApiFeed)

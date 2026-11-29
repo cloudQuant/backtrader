@@ -71,8 +71,8 @@ _SDK_FIXTURE_TRANSITIVE_BLOBS = {
 }
 _BT_SOURCE_COMMIT = "32f55c0010a8882f05dc8aa237a288d48c3666d5"
 _BT_SOURCE_BLOBS = {
-    "backtrader/feeds/base_btapi_feed.py": "95489d58c9fbd01b2807c312c2a5dbc1fb1ed48f",
-    "backtrader/feeds/_market_source_port.py": "cbffca17ff316b26b744ea5fd543f0eafb139aa9",
+    "backtrader/feeds/btapifeed/base_btapi_feed.py": "5ce5472309492a4417fddd7c02c260b2511baa33",
+    "backtrader/feeds/btapifeed/_market_source_port.py": "01a9a2d97ab78351c668a877966d8eb1cf70d9d8",
     "backtrader/service/gateway_market_adapter.py": "39fc8e4a6de37cc43977a89232034c4a3f729c5f",
 }
 _RESULT_PREFIX = "ITER72_BT_GATEWAY_MARKET_FEED_RESULT="
@@ -795,7 +795,7 @@ def _run_synthetic_scenario(sdk_root: Path, temp_root: Path) -> None:
         GatewayMarketSubscriptionSettings,
     )
     import backtrader as bt
-    from backtrader.feeds.base_btapi_feed import BtApiFeed
+    from backtrader.feeds.btapifeed.base_btapi_feed import BtApiFeed
     print("phase=backtrader_loaded", flush=True)
 
     temp_root.mkdir(parents=True, exist_ok=True)
@@ -950,11 +950,11 @@ def _run_synthetic_scenario(sdk_root: Path, temp_root: Path) -> None:
             assert adapter._projector._source.connection_generation == 1
         loaded_sources_verified = _verify_loaded_source_bindings(sdk_root, bt_root)
         required_loaded_modules = {
-            "backtrader.feeds._market_source_port": _BT_SOURCE_BLOBS[
-                "backtrader/feeds/_market_source_port.py"
+            "backtrader.feeds.btapifeed._market_source_port": _BT_SOURCE_BLOBS[
+                "backtrader/feeds/btapifeed/_market_source_port.py"
             ],
-            "backtrader.feeds.base_btapi_feed": _BT_SOURCE_BLOBS[
-                "backtrader/feeds/base_btapi_feed.py"
+            "backtrader.feeds.btapifeed.base_btapi_feed": _BT_SOURCE_BLOBS[
+                "backtrader/feeds/btapifeed/base_btapi_feed.py"
             ],
             "backtrader.service.gateway_market_adapter": _BT_SOURCE_BLOBS[
                 "backtrader/service/gateway_market_adapter.py"

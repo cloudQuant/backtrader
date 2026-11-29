@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ..stores._btapi_errors import LiveCompositionError
-from ..stores.btapi_composition import LiveRunBinding, verify_run_binding
+from ...stores._btapi_errors import LiveCompositionError
+from ...stores.btapi_composition import LiveRunBinding, verify_run_binding
 from ._calendar_query_port import LocalCalendarQueryPort
 from ._market_source_port import DirectMarketSourcePort
 from .base_btapi_feed import BtApiFeed
@@ -23,7 +23,7 @@ class DirectBtApiFeed(BtApiFeed):
         if self.provider == "local_replay" or self.p.replay_market_tick_port is not None:
             raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="local_replay_on_direct_feed")
 
-        from ..stores.gateway_btapi_store import GatewayBtApiStore
+        from ...stores.gateway_btapi_store import GatewayBtApiStore
 
         if isinstance(self.store, GatewayBtApiStore) or getattr(
             self.store, "_gateway_mode", False

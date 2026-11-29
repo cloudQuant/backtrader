@@ -14,7 +14,7 @@ import pytest
 market_tick_protocol = pytest.importorskip("bt_api_base.market_tick_protocol")
 market_protocol = pytest.importorskip("bt_api_base.market_protocol")
 
-from backtrader.feeds.market_tick_adapter import (  # noqa: E402
+from backtrader.feeds.btapifeed.market_tick_adapter import (  # noqa: E402
     MarketTickAdapterError,
     ingest_market_tick_event,
     qualify_market_tick_event,

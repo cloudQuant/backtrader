@@ -31,11 +31,11 @@ from backtrader.feeds import (
     GatewayBtApiFeed,
     ReplayBtApiFeed,
 )
-from backtrader.feeds._calendar_query_port import (
+from backtrader.feeds.btapifeed._calendar_query_port import (
     GatewayCalendarQueryPort,
     LocalCalendarQueryPort,
 )
-from backtrader.feeds._market_source_port import (
+from backtrader.feeds.btapifeed._market_source_port import (
     GATEWAY_IDLE_POLL_SECONDS,
     DirectMarketSourcePort,
     GatewayMarketSourcePort,

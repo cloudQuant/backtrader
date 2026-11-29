@@ -28,16 +28,22 @@ Example:
 import importlib as _importlib
 import os as _os
 
-from .barrier import BarBarrierPolicy as BarBarrierPolicy
-from .barrier import BarBarrierReason as BarBarrierReason
-from .barrier import BarBarrierResult as BarBarrierResult
-from .barrier import BarEvidence as BarEvidence
-from .barrier import BarLeg as BarLeg
-from .barrier import ClockMapping as ClockMapping
-from .barrier import MinuteDecisionInput as MinuteDecisionInput
-from .barrier import MultiLegBarBarrier as MultiLegBarBarrier
-from .barrier import QuoteCutoffResult as QuoteCutoffResult
-from .barrier import validate_quote_against_bar as validate_quote_against_bar
+_BARRIER_EXPORT_MODULES = {
+    name: ".btapifeed.barrier"
+    for name in (
+        "BarBarrierPolicy",
+        "BarBarrierReason",
+        "BarBarrierResult",
+        "BarEvidence",
+        "BarLeg",
+        "ClockMapping",
+        "MinuteDecisionInput",
+        "MultiLegBarBarrier",
+        "QuoteCutoffResult",
+        "validate_quote_against_bar",
+    )
+}
+_BARRIER_EXPORTS = frozenset(_BARRIER_EXPORT_MODULES)
 if _os.environ.get("BACKTRADER_LIGHT_IMPORT", "").strip().lower() not in {
     "1",
     "true",
@@ -91,11 +97,11 @@ _MARKET_COHORT_EXPORTS = frozenset(
 )
 
 _OPTIONAL_FEED_EXPORT_MODULES = {
-    "BaseBtApiFeed": ".base_btapi_feed",
-    "BtApiFeed": ".base_btapi_feed",
-    "DirectBtApiFeed": ".direct_btapi_feed",
-    "GatewayBtApiFeed": ".gateway_btapi_feed",
-    "ReplayBtApiFeed": ".replay_btapi_feed",
+    "BaseBtApiFeed": ".btapifeed.base_btapi_feed",
+    "BtApiFeed": ".btapifeed.base_btapi_feed",
+    "DirectBtApiFeed": ".btapifeed.direct_btapi_feed",
+    "GatewayBtApiFeed": ".btapifeed.gateway_btapi_feed",
+    "ReplayBtApiFeed": ".btapifeed.replay_btapi_feed",
 }
 _OPTIONAL_FEED_EXPORTS = frozenset(_OPTIONAL_FEED_EXPORT_MODULES)
 _DEPRECATED_FEED_EXPORTS = frozenset({"BlazeData"})
@@ -106,6 +112,8 @@ def __getattr__(name):
 
     if name in _OPTIONAL_FEED_EXPORT_MODULES:
         module = _importlib.import_module(_OPTIONAL_FEED_EXPORT_MODULES[name], __name__)
+    elif name in _BARRIER_EXPORT_MODULES:
+        module = _importlib.import_module(_BARRIER_EXPORT_MODULES[name], __name__)
     elif name in _DEPRECATED_FEED_EXPORTS:
         module = _importlib.import_module(".blaze", __name__)
     elif name in _MARKET_COHORT_EXPORTS:
@@ -125,6 +133,7 @@ def __dir__():
         | _MARKET_FACTOR_SOURCE_EXPORTS
         | _MARKET_COHORT_EXPORTS
         | _OPTIONAL_FEED_EXPORTS
+        | _BARRIER_EXPORTS
         | _DEPRECATED_FEED_EXPORTS
     )
 
@@ -136,4 +145,5 @@ __all__ = sorted(
     | _MARKET_COHORT_EXPORTS
     | _MARKET_FACTOR_SOURCE_EXPORTS
     | _OPTIONAL_FEED_EXPORTS
+    | _BARRIER_EXPORTS
 )

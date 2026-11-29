@@ -183,7 +183,7 @@ def _run_convergence_scenario(sdk_root: Path, temp_root: Path) -> None:
     )
     from bt_api_py.order_correlation_issuer import DurableOrderCorrelationIssuer
     import backtrader as bt
-    from backtrader.feeds.base_btapi_feed import BtApiFeed
+    from backtrader.feeds.btapifeed.base_btapi_feed import BtApiFeed
 
     temp_root.mkdir(parents=True, exist_ok=True)
     fixture._secure_tmp_path(temp_root)

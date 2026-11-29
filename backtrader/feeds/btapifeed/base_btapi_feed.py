@@ -19,12 +19,12 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ..stores._btapi_errors import LiveCompositionError
-from ..stores.btapi_composition import LiveRunBinding, verify_run_binding
+from ...stores._btapi_errors import LiveCompositionError
+from ...stores.btapi_composition import LiveRunBinding, verify_run_binding
 from ._btapi_cohort import LiveBarCohortFeedMixin
 from ._calendar_query_port import CalendarQueryPort
 from ._market_source_port import MarketSourcePort
-from .livefeed import LiveFeedBase
+from ..livefeed import LiveFeedBase
 
 __all__ = ["BaseBtApiFeed"]
 
@@ -99,13 +99,13 @@ import threading
 import time as _time
 from types import MappingProxyType, SimpleNamespace
 
-from ..channel import Event, EventPriority
-from ..dataseries import TimeFrame
-from ..events import BarEvent
-from ..utils.bar_projection import normalize_bar as _normalize_bar
-from ..utils.redaction import redact_diagnostic as _redact_diagnostic
-from ..utils import date2num
-from ..utils.log_message import get_logger, throttled_warning
+from ...channel import Event, EventPriority
+from ...dataseries import TimeFrame
+from ...events import BarEvent
+from ...utils.bar_projection import normalize_bar as _normalize_bar
+from ...utils.redaction import redact_diagnostic as _redact_diagnostic
+from ...utils import date2num
+from ...utils.log_message import get_logger, throttled_warning
 from .barrier import BarEvidence
 from .market_tick_adapter import (
     MARKET_TICK_QUALIFICATION_REASONS,
@@ -120,629 +120,66 @@ from ._btapi_cohort import (
     _tick_value,
 )
 
+# Tick-quality flags, qualification DTOs and shared time helpers were moved to
+# sibling modules (iteration 77 G3a/I77-20); every original name is re-exported
+# here unchanged so existing callers keep a single import surface.
+from ._btapi_feed_flags import (  # noqa: F401
+    FeedLineBarQuality,
+    FeedTradeQualification,
+    _ATTESTED_CONTINUITY,
+    _BAR_CONSTRUCTION_TICK_FLAGS,
+    _BAR_HEALTH_MISSING,
+    _GATEWAY_IDLE_POLL_SECONDS,
+    _INCOMPLETE_VOLUME_BAR_MODES,
+    _LOGGING_HEALTH,
+    _MAX_DIAGNOSTIC_TEXT,
+    _QUOTE_WARNING_TICK_FLAGS,
+    _SHANGHAI,
+    _TICK_PRICE_FIELDS,
+    _TRADE_ONLY_TICK_FLAGS,
+    _UNHEALTHY_CONTINUITY,
+    _UTC,
+    _VOLUME_ACCOUNTING_TICK_FLAGS,
+    _VOLUME_INCOMPLETE_BAR_FLAGS,
+    _data_quality_flags,
+    _limit_locked_side,
+    _quote_warning_flags,
+    _safe_log,
+    _separates_trade_qualification,
+    _tick_continuity,
+    _trade_only_flags,
+)
+from ._btapi_feed_calendar import (  # noqa: F401
+    FeedGatewayCalendarBinding,
+    FeedGatewayCalendarRangePolicy,
+    FeedTradingCalendarState,
+    FeedTradingSession,
+    FeedTradingWindowGap,
+    FeedTradingWindows,
+    _CALENDAR_REASON_CODES,
+    _CALENDAR_WINDOW_MAX_DAYS,
+    _FeedCalendarBinding,
+    _FeedGatewayQuery,
+    _FeedGatewayWindow,
+    _UNBOUND_CALENDAR,
+    _bounded_calendar_reason,
+    _retained_coverage_end,
+)
+from ._btapi_feed_time import (  # noqa: F401
+    _as_utc_datetime,
+    _bounded_context_value,
+    _causal_event_kwargs,
+    _finite_market_number,
+    _local_bar_source,
+    _log_invalid_market_datetime,
+    _normalize_bar_with_finality,
+    _set_tick_value,
+    _tick_datetime,
+    _tick_mark_source,
+    _tick_timestamp,
+)
+
 logger = get_logger(__name__)
-_LOGGING_HEALTH: "collections.Counter[str]" = collections.Counter()
-
-
-def _safe_log(level, message, *args):
-    """Keep a failing log sink outside feed control flow."""
-    try:
-        getattr(logger, level)(_redact_diagnostic(message), *map(_redact_diagnostic, args))
-    except Exception:
-        # The sink itself failed. Calling it again would escape this guard
-        # before its health counter is incremented and disrupt feed callbacks.
-        _LOGGING_HEALTH["logging_errors"] += 1
-
-
-_UTC = _dt.timezone.utc
-# China Standard Time has no DST; the published windows keep their own zones.
-_SHANGHAI = _dt.timezone(_dt.timedelta(hours=8), "Asia/Shanghai")
-_TICK_PRICE_FIELDS = ("price", "last_price")
-_MAX_DIAGNOSTIC_TEXT = 128
-
-# Tick quality flags that only concern live-order use of a typed SDK tick
-# admitted by ``ingest_market_tick_event`` (iteration 62, D62-27): clock and
-# freshness evidence, the SDK's execution verdict and the two age limits.
-# They keep such a tick ``execution_eligible=False`` and ``quality="INVALID"``
-# but do not stop its data from entering bars, lines and indicators, and do
-# not by themselves degrade the feed's continuity status.
-_TRADE_ONLY_TICK_FLAGS = frozenset(
-    {
-        "UPSTREAM_EXECUTION_INELIGIBLE",
-        "SOURCE_CLOCK_UNVERIFIED",
-        "RECEIVE_CLOCK_UNVERIFIED",
-        "FRESHNESS_UNVERIFIED",
-        "STREAM_UNREADY",
-        "EVENT_TIME_STALE",
-        "RECEIVE_TIME_STALE",
-    }
-) | MARKET_TICK_QUALIFICATION_REASONS
-
-# A Gateway-mode feed without ``qcheck`` waits this long after a poll that
-# returned nothing (see ``_load``); a configured ``qcheck`` takes precedence.
-_GATEWAY_IDLE_POLL_SECONDS = 0.02
-
-# Iteration 62, D62-38 (user decision 2026-11-06): feed health (LIVE/DELAYED)
-# and live-order use gate only on price freshness, the current connection
-# without local message loss, quote validity and the trading phase. The flag
-# families below describe other dimensions; on an ordinary (non-cohort) feed
-# they never degrade the feed by themselves.
-#
-# Continuity values with which a provider attests the current connection and
-# no local message loss (the same values that restore LIVE).
-_ATTESTED_CONTINUITY = frozenset({"ok", "continuous", "recovered", "snapshot"})
-# Volume accounting (CTP baseline/reset, OKX/Binance trade-id jumps): only
-# marks the tick's bar when the continuity is attested; it never blocks orders.
-_VOLUME_ACCOUNTING_TICK_FLAGS = frozenset({"VOLUME_INCOMPLETE", "VOLUME_DISCONTINUITY"})
-# Quote-shape warnings: a locked book, an empty side, or a one-sided book at
-# the snapshot's own limit price is a valid quote. Kept on the tick and as the
-# bar's ``quality_warnings``; never a data defect.
-_QUOTE_WARNING_TICK_FLAGS = frozenset(
-    {
-        "LOCKED_BOOK",
-        "ZERO_DEPTH",
-        "BID_DEPTH_ZERO",
-        "ASK_DEPTH_ZERO",
-        "LIMIT_LOCKED_UP",
-        "LIMIT_LOCKED_DOWN",
-    }
-)
-# Bar construction: the tick cannot enter its bar (bucket already closed or
-# behind the event-time watermark, or the first tick of a newer connection or
-# subscription scope, whose open bars were invalidated). Not a feed defect.
-_BAR_CONSTRUCTION_TICK_FLAGS = frozenset(
-    {
-        "BUCKET_ALREADY_CLOSED",
-        "LATE_AFTER_WATERMARK",
-        "CONNECTION_GENERATION_CHANGED",
-        "SUBSCRIPTION_EPOCH_CHANGED",
-    }
-)
-
-# Provider continuity values that leave the feed's healthy LIVE state.
-_UNHEALTHY_CONTINUITY = frozenset(
-    {"gap", "stale", "disconnected", "checksum_failed", "out_of_order", "invalid"}
-)
-_BAR_HEALTH_MISSING = object()
-
-# Iteration 62 decision 2: the only flags of a bar that is volume-incomplete
-# rather than invalid (its prices come from healthy ticks).
-_VOLUME_INCOMPLETE_BAR_FLAGS = frozenset(
-    {"VOLUME_INCOMPLETE", "VOLUME_BASELINE", "VOLUME_DISCONTINUITY", "ORDERING_VOLUME_GAP"}
-)
-_INCOMPLETE_VOLUME_BAR_MODES = ("lines", "notify_only")
-
-
-def _separates_trade_qualification(tick):
-    """Whether the tick came from the qualification-separating SDK ingest path."""
-    return type(getattr(tick, "trade_qualified_at_receipt", None)) is bool
-
-
-def _data_quality_flags(tick):
-    """Tick quality flags that describe its data (all flags on other paths).
-
-    Quote-shape warnings are never data defects of a bar (D62-38).
-    """
-    flags = _tick_value(tick, "quality_flags", default=()) or ()
-    if not _separates_trade_qualification(tick):
-        return tuple(flag for flag in flags if flag not in _QUOTE_WARNING_TICK_FLAGS)
-    return tuple(
-        flag
-        for flag in flags
-        if flag not in _TRADE_ONLY_TICK_FLAGS and flag not in _QUOTE_WARNING_TICK_FLAGS
-    )
-
-
-def _quote_warning_flags(tick):
-    """Quote-shape warnings of one tick (D62-38); they never make a bar incomplete."""
-    flags = _tick_value(tick, "quality_flags", default=()) or ()
-    return tuple(flag for flag in flags if flag in _QUOTE_WARNING_TICK_FLAGS)
-
-
-def _limit_locked_side(tick, price, bid, ask, bid_size, ask_size):
-    """``"UP"``/``"DOWN"`` for a one-sided book at the snapshot's own limit (D62-38).
-
-    Limit up: no ask (missing or non-positive price, zero size) and the bid
-    exactly equal to this snapshot's upper limit price; limit down mirrors it.
-    The last price must be positive and inside the limits. Anything else (an
-    unknown limit, a near miss, both sides missing) is not a limit lock, so
-    the missing side's price stays an invalid quote (fail closed).
-    """
-    if price is None or price <= 0:
-        return None
-    upper = _finite_market_number(
-        _tick_value(tick, "upper_limit_price", "upper_limit", default=None)
-    )
-    lower = _finite_market_number(
-        _tick_value(tick, "lower_limit_price", "lower_limit", default=None)
-    )
-    bid_missing = bid is None or bid <= 0
-    ask_missing = ask is None or ask <= 0
-    if (
-        ask_missing
-        and not bid_missing
-        and ask_size == 0
-        and upper is not None
-        and upper > 0
-        and bid == upper
-        and price <= upper
-        and (lower is None or price >= lower)
-    ):
-        return "UP"
-    if (
-        bid_missing
-        and not ask_missing
-        and bid_size == 0
-        and lower is not None
-        and lower > 0
-        and ask == lower
-        and price >= lower
-        and (upper is None or price <= upper)
-    ):
-        return "DOWN"
-    return None
-
-
-def _tick_continuity(tick):
-    """Lower-case provider continuity status of one tick; ``"unknown"`` when absent."""
-    return str(
-        _tick_value(tick, "continuity_status", "continuity", default="unknown") or "unknown"
-    ).lower()
-
-
-def _trade_only_flags(tick):
-    """Trade-only flags of an ingest-path tick (none on other paths)."""
-    if not _separates_trade_qualification(tick):
-        return ()
-    flags = _tick_value(tick, "quality_flags", default=()) or ()
-    return tuple(flag for flag in flags if flag in _TRADE_ONLY_TICK_FLAGS)
-
-
-@dataclass(frozen=True)
-class FeedLineBarQuality:
-    """Quality of the bar at ``[0]`` on a :class:`BtApiFeed`'s lines (iteration 62).
-
-    ``complete`` is False only for a bar that entered the lines with
-    incomplete volume (``incomplete_volume_bars="lines"``); its
-    ``quality_flags`` then name the volume defect(s). ``volume_complete`` is
-    ``None`` when the source did not say (e.g. a provider or history bar).
-    ``source`` is the line source label (see ``valuation_mark_sources``).
-    """
-
-    complete: bool
-    volume_complete: Optional[bool]
-    quality_flags: Tuple[str, ...]
-    source: str
-
-
-@dataclass(frozen=True)
-class FeedTradeQualification:
-    """Whether a :class:`BtApiFeed` may back a live order right now (D62-21).
-
-    ``ok`` holds only when the feed is in LIVE status, its last real-time
-    tick was trade-qualified at receipt (source and receive clocks VERIFIED,
-    freshness FRESH, SDK execution eligible, event-to-receive latency within
-    ``event_time_max_age``), no later tick failed ingestion, and the time
-    since that tick's local receipt is within ``receive_time_max_age``.
-    ``reasons`` lists finite codes for every failed condition; LIVE status is
-    reported separately in ``live`` (D62-15b). Times are timezone-aware UTC.
-    """
-
-    ok: bool
-    reasons: Tuple[str, ...]
-    live: bool
-    last_event_time_utc: Optional[_dt.datetime]
-    last_received_at_utc: Optional[_dt.datetime]
-    receive_age_seconds: Optional[float]
-    expires_monotonic_ns: Optional[int] = None
-    dispatch_market_ref: Optional[Mapping] = None
-
-
-# Iteration 67 (D67-11): finite codes for read-only calendar projections.
-# Result codes come from the Store's validated query; the Feed only adds its
-# own binding/scope state. Any other value is reported as CALENDAR_UNAVAILABLE.
-_CALENDAR_REASON_CODES = frozenset(
-    {
-        "CALENDAR_ADVANCED",
-        "CALENDAR_BOUND",
-        "CALENDAR_REFRESHED",
-        "CALENDAR_SCOPE_UNAVAILABLE",
-        "CALENDAR_UNAVAILABLE",
-        "DAY_OUT_OF_RANGE",
-        "CLOSURE_UNAVAILABLE",
-        "CONTRADICTORY_DATA",
-        "FRESH_QUERY_REQUIRED",
-        "GATEWAY_BINDING_STALE",
-        "INVALID_RESULT",
-        "OWNER_CHANGED",
-        "OWNER_DATA_UNAVAILABLE",
-        "OUT_OF_SCOPE",
-        "PAST_OWNER_OVERLAP",
-        "POLICY_CONTRADICTED",
-        "POLICY_UNAVAILABLE",
-        "QUERY_UNAVAILABLE",
-        "SOURCE_UNAVAILABLE",
-        "STORE_CHANGED",
-        "CAPABILITY_UNAVAILABLE",
-        "CONFIGURATION_CHANGED",
-        "COVERAGE_UNAVAILABLE",
-        "CURRENT_UNAVAILABLE",
-        "EXPLICIT_DATA",
-        "INVALID_QUERY_RANGE",
-        "INVALID_QUERY_SCOPE",
-        "NOT_BOUND",
-        "PROVIDER_UNAVAILABLE",
-        "RANGE_PARTIAL",
-        "RANGE_TOO_LARGE",
-        "READ_UNAVAILABLE",
-        "ROUTE_SET_CHANGED",
-        "ROUTE_UNAVAILABLE",
-        "ROUTE_UNCONFIGURED",
-        "SAME_DAY",
-        "SCOPE_OR_DATA_UNAVAILABLE",
-        "SIMULATION_MODE_REQUIRED",
-        "STORE_UNAVAILABLE",
-        "TRADING_DAY_REGRESSION",
-        "TRADING_DAY_REQUIRED",
-    }
-)
-# One trading_windows call queries at most this many local calendar dates; the
-# bound is explicit instead of scanning an unbounded range.
-_CALENDAR_WINDOW_MAX_DAYS = 32
-
-
-def _bounded_calendar_reason(value, default="CALENDAR_UNAVAILABLE"):
-    """Accept only this module's finite reason vocabulary."""
-    return value if type(value) is str and value in _CALENDAR_REASON_CODES else default
-
-
-def _retained_coverage_end(windows):
-    """Last retained window end, or ``None`` when the binding has no windows."""
-    end = None
-    for window in windows:
-        value = getattr(window, "end_utc", None)
-        if type(value) is _dt.datetime and value.utcoffset() is not None:
-            if end is None or value > end:
-                end = value
-    return end
-
-
-@dataclass(frozen=True)
-class FeedTradingCalendarState:
-    """Read-only state of this Feed's per-process calendar binding (D67-11).
-
-    ``status`` is ``UNBOUND`` before the first read, ``BOUND`` after a
-    COMPLETE query, ``STALE`` when a re-read failed and the previous published
-    version was retained, and ``UNAVAILABLE`` when no published version could
-    be read. ``stale`` is True only while a retained version is being
-    reported. ``source_ids``/``source_classification`` are the whole-result
-    source references the Store validated, and ``coverage_end_utc`` is the
-    last retained window end (``None`` when the binding has no windows: an
-    explicit unknown, never a guess). ``bound``/``account_use`` remain
-    ``NOT_BOUND``/``NOT_AUTHORIZED``: an observation never binds a strategy or
-    authorizes trading.
-    """
-
-    status: str = "UNBOUND"
-    reason: str = "NOT_BOUND"
-    trading_day: Optional[_dt.date] = None
-    calendar_ref: Optional[str] = None
-    publication_id: Optional[str] = None
-    content_sha256: Optional[str] = None
-    coverage_status: str = "UNKNOWN"
-    stale: bool = False
-    environment: str = "SIMULATION_ONLY"
-    bound: str = "NOT_BOUND"
-    account_use: str = "NOT_AUTHORIZED"
-    source_ids: Tuple[str, ...] = ()
-    source_classification: str = "UNVERIFIED"
-    coverage_end_utc: Optional[_dt.datetime] = None
-    gateway_binding: Optional[FeedGatewayCalendarBinding] = None
-
-
-_UNBOUND_CALENDAR = FeedTradingCalendarState()
-
-
-@dataclass(frozen=True)
-class FeedGatewayCalendarBinding:
-    """Observed simulation binding identity, without source or trade authority."""
-
-    registration_id: str
-    service_epoch: str
-    route: str
-    source_generation: str
-    bound_trading_day: _dt.date
-    calendar_ref: str
-    publication_id: str
-    content_sha256: str
-    coverage_manifest_sha256: str
-    binding_sha256: str
-    version_sha256: str
-    coverage_status: str
-    coverage_start: _dt.date
-    coverage_end: _dt.date
-    load_status: str
-    data_origin: str
-    source_authentication: str = "NOT_PROVEN"
-    trade_authorization: str = "NONE"
-
-
-@dataclass(frozen=True)
-class FeedGatewayCalendarRangePolicy:
-    """Bounded server declaration, not authenticated venue-day evidence."""
-
-    policy_id: str
-    declaration: str
-    max_advance_days: int
-    max_spill_days: int
-    first_owner_day: Optional[_dt.date]
-    last_owner_day: Optional[_dt.date]
-
-
-@dataclass(frozen=True)
-class FeedTradingSession:
-    """Neutral session projection of one Feed-bound calendar scope (D67-11).
-
-    ``status`` is ``COMPLETE`` only when a published calendar version answered
-    for the exact trading day. An empty ``windows`` tuple does not prove a
-    closed day. For an ``at`` instant inside a returned window, ``phase`` is
-    that window's phase and ``active`` is True. Otherwise ``phase`` is
-    ``unknown`` and ``active`` is None. ``stale`` reports that the answer came
-    from a retained version after a failed re-read. No field here proves source
-    identity, runtime binding or trading authority.
-    """
-
-    status: str
-    reason: str
-    trading_day: Optional[_dt.date]
-    phase: str = "unknown"
-    active: Optional[bool] = None
-    active_window: Optional[object] = None
-    windows: Tuple[object, ...] = ()
-    calendar_ref: Optional[str] = None
-    publication_id: Optional[str] = None
-    content_sha256: Optional[str] = None
-    version_sha256: Optional[str] = None
-    coverage_status: str = "UNKNOWN"
-    source_ids: Tuple[str, ...] = ()
-    source_classification: str = "UNVERIFIED"
-    environment: str = "SIMULATION_ONLY"
-    bound: str = "NOT_BOUND"
-    account_use: str = "NOT_AUTHORIZED"
-    stale: bool = False
-    trading_day_transition: str = "NOT_PROVEN"
-    gateway_binding: Optional[FeedGatewayCalendarBinding] = None
-
-
-@dataclass(frozen=True)
-class FeedTradingWindowGap:
-    """One candidate trading day the published calendar could not answer."""
-
-    trading_day: Optional[_dt.date]
-    start_utc: Optional[_dt.datetime]
-    end_utc: Optional[_dt.datetime]
-    reason: str
-
-
-@dataclass(frozen=True)
-class FeedTradingWindows:
-    """UTC half-open window projection of one Feed-bound calendar scope (D67-11).
-
-    ``status`` is ``COMPLETE`` when every candidate trading day answered,
-    ``PARTIAL`` for a direct read when some did, ``STALE`` for a Gateway
-    snapshot explicitly reported stale, and ``UNKNOWN`` when a range cannot
-    be verified. Direct reads enumerate local dates; Gateway uses one pinned
-    range result with its explicitly declared simulation policy. Returned
-    windows keep their original boundaries and intersect the range.
-    """
-
-    status: str
-    reason: str
-    start_utc: Optional[_dt.datetime]
-    end_utc: Optional[_dt.datetime]
-    windows: Tuple[object, ...] = ()
-    gaps: Tuple[FeedTradingWindowGap, ...] = ()
-    calendar_ref: Optional[str] = None
-    publication_id: Optional[str] = None
-    content_sha256: Optional[str] = None
-    coverage_status: str = "UNKNOWN"
-    source_ids: Tuple[str, ...] = ()
-    source_classification: str = "UNVERIFIED"
-    environment: str = "SIMULATION_ONLY"
-    bound: str = "NOT_BOUND"
-    account_use: str = "NOT_AUTHORIZED"
-    stale: bool = False
-    incomplete: bool = False
-    gateway_binding: Optional[FeedGatewayCalendarBinding] = None
-    gateway_policy: Optional[FeedGatewayCalendarRangePolicy] = None
-
-
-@dataclass(frozen=True)
-class _FeedGatewayWindow:
-    window_id: str
-    phase: str
-    trading_day: _dt.date
-    start_utc: _dt.datetime
-    end_utc: _dt.datetime
-    start_local: _dt.datetime
-    end_local: _dt.datetime
-    interval_semantics: str = "START_INCLUSIVE_END_EXCLUSIVE"
-
-
-@dataclass(frozen=True)
-class _FeedGatewayQuery:
-    """BT projection of the distinct SDK Gateway DTO."""
-
-    windows: Tuple[_FeedGatewayWindow, ...]
-    gateway_binding: FeedGatewayCalendarBinding
-    status: str = "COMPLETE"
-    reason: str = "EXPLICIT_DATA"
-    source_ids: Tuple[str, ...] = ()
-    source_classification: str = "UNVERIFIED"
-    environment: str = "SIMULATION_ONLY"
-    bound: str = "NOT_BOUND"
-    account_use: str = "NOT_AUTHORIZED"
-    trading_day_transition: str = "NOT_PROVEN"
-
-    @property
-    def calendar_ref(self):
-        return self.gateway_binding.calendar_ref
-
-    @property
-    def publication_id(self):
-        return self.gateway_binding.publication_id
-
-    @property
-    def content_sha256(self):
-        return self.gateway_binding.content_sha256
-
-    @property
-    def version_sha256(self):
-        return self.gateway_binding.version_sha256
-
-    @property
-    def coverage_status(self):
-        return self.gateway_binding.coverage_status
-
-
-@dataclass(frozen=True)
-class _FeedCalendarBinding:
-    """One Feed-local binding: public state, exact query scope and its windows."""
-
-    public: FeedTradingCalendarState = _UNBOUND_CALENDAR
-    scope: Tuple[str, ...] = ()
-    windows: Tuple[object, ...] = ()
-    version_sha256: Optional[str] = None
-    source_ids: Tuple[str, ...] = ()
-    source_classification: str = "UNVERIFIED"
-    trading_day_transition: str = "NOT_PROVEN"
-    gateway_binding: Optional[FeedGatewayCalendarBinding] = None
-
-
-def _bounded_context_value(value):
-    """Keep diagnostic identifiers finite without retaining arbitrary objects."""
-    if type(value) is str:
-        return value[:_MAX_DIAGNOSTIC_TEXT]
-    if type(value) is int and -(2**63) <= value < 2**63:
-        return value
-    return None
-
-
-def _set_tick_value(tick, name, value):
-    """Set one normalized field on mapping and object event shapes."""
-    if isinstance(tick, dict):
-        tick[name] = value
-    else:
-        setattr(tick, name, value)
-
-
-def _finite_market_number(value):
-    """Delegate neutral number normalization to the SDK market contract."""
-    from bt_api_py.market_tick_contracts import finite_market_number
-
-    return finite_market_number(value)
-
-
-def _normalize_bar_with_finality(bar):
-    """Project a bar without discarding an explicitly supplied completion state."""
-    source = dict(bar) if isinstance(bar, Mapping) else bar
-    normalized = _normalize_bar(source)
-    if isinstance(source, dict):
-        for name in (
-            "bar_final",
-            "stale",
-            "stale_reason",
-            "continuity_status",
-            "continuity",
-            "event_id",
-            "symbol",
-        ):
-            if name in source:
-                normalized[name] = source[name]
-    return normalized
-
-
-def _as_utc_datetime(value):
-    """Parse an event-time field without silently replacing invalid source time."""
-    from bt_api_py.market_tick_contracts import parse_market_event_datetime
-
-    return parse_market_event_datetime(value)
-
-
-def _tick_timestamp(tick):
-    from bt_api_py.market_tick_contracts import market_event_timestamp
-
-    return market_event_timestamp(tick, on_invalid_datetime=_log_invalid_market_datetime)
-
-
-def _tick_mark_source(tick):
-    """Valuation source of one Tick-timeframe line value (iteration 60, F6).
-
-    Only a typed SDK tick that passed this feed's source and quality gates
-    (``quality == "GOOD"``, no ``LEGACY_SCHEMA``) is a ``market_tick``. A
-    typed tick admitted with valid data but without trade qualification is
-    ``market_tick_unqualified`` (not a trusted valuation source).
-    """
-    flags = _tick_value(tick, "quality_flags", default=()) or ()
-    if _tick_value(tick, "quality", default=None) == "GOOD" and "LEGACY_SCHEMA" not in flags:
-        return "market_tick"
-    if (
-        _separates_trade_qualification(tick)
-        and _tick_value(tick, "data_quality", default=None) == "GOOD"
-    ):
-        return "market_tick_unqualified"
-    return "legacy_tick"
-
-
-def _local_bar_source(bar_event):
-    """Valuation source of a bar this feed closed locally (iteration 60, F6)."""
-    if getattr(bar_event, "replay_bar_status", None) is not None:
-        return "replay"
-    flags = getattr(bar_event, "quality_flags", None) or ()
-    if "LEGACY_SCHEMA" in flags or getattr(bar_event, "quality", None) != "GOOD":
-        return "local_aggregation_legacy"
-    if getattr(bar_event, "trade_qualification_flags", None):
-        # Complete data, but at least one tick was not trade-qualified.
-        return "local_aggregation_unqualified"
-    return "local_aggregation"
-
-
-def _tick_datetime(tick):
-    from bt_api_py.market_tick_contracts import market_event_utc_naive_datetime
-
-    return market_event_utc_naive_datetime(tick, on_invalid_datetime=_log_invalid_market_datetime)
-
-
-def _log_invalid_market_datetime(reason):
-    messages = {
-        "timestamp_datetime": "btapifeed:132 ignored ValueError",
-        "datetime_timestamp": "btapifeed:147 ignored TypeError,ValueError",
-        "datetime_datetime": "btapifeed:159 ignored ValueError",
-    }
-    _safe_log("debug", messages[reason])
-
-
-def _causal_event_kwargs(event):
-    """Copy standard timing and identity fields into derived events."""
-    return {
-        key: _tick_value(event, key, default=None)
-        for key in (
-            "exchange_time",
-            "received_wall_time",
-            "received_monotonic_ns",
-            "clock_domain_id",
-            "sequence",
-            "previous_sequence",
-            "snapshot_or_delta",
-            "continuity_status",
-            "stale",
-            "stale_reason",
-            "source",
-            "event_id",
-            "coalesced_count",
-        )
-        if _tick_value(event, key, default=None) is not None
-    }
 
 
 class BtApiFeed(BaseBtApiFeed):
@@ -1120,7 +557,7 @@ class BtApiFeed(BaseBtApiFeed):
                 if (self.p.backfill_start or self._history or self._live
                         or self.p.cohort_source_mode or self.p.orderbook_as_ticks):
                     raise ValueError("GATEWAY_MARKET_FEED_CONFIGURATION_UNSUPPORTED")
-                from ..service.gateway_market_adapter import GatewayMarketAdapter
+                from ...service.gateway_market_adapter import GatewayMarketAdapter
 
                 adapter = GatewayMarketAdapter(self.store, self._dataname, self,
                     clock_verification=self.p.gateway_clock_verification)
@@ -2067,13 +1504,13 @@ class BtApiFeed(BaseBtApiFeed):
         is no exact instrument to put in the SDK result and ValueError is raised.
         An existing binding that becomes invalid returns SDK UNAVAILABLE.
         """
-        from ..service.gateway_instrument_status import (
+        from ...service.gateway_instrument_status import (
             detached_instrument, detached_result, unavailable, validate_timeout,
         )
-        from ..service.gateway_market_adapter import GatewayMarketAdapter
-        from ..stores.base_btapi_store import BaseBtApiStore
-        from ..stores.btapistore import BtApiStore
-        from ..stores.direct_btapi_store import DirectBtApiStore
+        from ...service.gateway_market_adapter import GatewayMarketAdapter
+        from ...stores.base_btapi_store import BaseBtApiStore
+        from ...stores.btapistore import BtApiStore
+        from ...stores.direct_btapi_store import DirectBtApiStore
 
         timeout = validate_timeout(timeout_seconds)
         adapter = self.__dict__.get("_gateway_market_adapter")
@@ -2112,7 +1549,7 @@ class BtApiFeed(BaseBtApiFeed):
     def gateway_trade_qualification(self, *, expected_store, expected_instrument):
         """Qualify only the Gateway Feed bound to this Store and instrument."""
         from dataclasses import replace
-        from ..service.gateway_market_adapter import GatewayMarketAdapter
+        from ...service.gateway_market_adapter import GatewayMarketAdapter
 
         adapter = self.__dict__.get("_gateway_market_adapter")
         if (type(adapter) is not GatewayMarketAdapter
@@ -3084,7 +2521,7 @@ class BtApiFeed(BaseBtApiFeed):
         }
         cohort._freeze("invalid_source_tick_price")
         self._cohort_delivery_failed = True
-        from ..research.live_cohort import LiveCohortValidationError
+        from ...research.live_cohort import LiveCohortValidationError
 
         error = LiveCohortValidationError("tick price rejected: LAST_PRICE_INVALID")
         error.code = "LAST_PRICE_INVALID"

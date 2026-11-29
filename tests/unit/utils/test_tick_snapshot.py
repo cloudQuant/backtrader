@@ -98,7 +98,7 @@ def test_other_objects_fall_back_to_deepcopy():
 
 def test_sdk_market_tick_event_is_shared():
     baseline = pytest.importorskip("tests.unit.feeds.test_market_tick_adapter_baseline")
-    from backtrader.feeds.market_tick_adapter import adapt_market_tick_event
+    from backtrader.feeds.btapifeed.market_tick_adapter import adapt_market_tick_event
 
     fields = adapt_market_tick_event(baseline._event())
     snap = snapshot_tick(fields)

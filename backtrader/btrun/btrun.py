@@ -49,7 +49,7 @@ from ..writer import WriterFile
 logger = get_logger(__name__)
 
 try:
-    from ..feeds.base_btapi_feed import BtApiFeed
+    from ..feeds.btapifeed.base_btapi_feed import BtApiFeed
 except ImportError:
     BtApiFeed = None
 
