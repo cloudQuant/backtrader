@@ -17,6 +17,10 @@ from types import SimpleNamespace
 import pytest
 
 pytest.importorskip("bt_api_py", reason="iteration 65 routing needs the bt_api_py SDK")
+pytest.importorskip(
+    "msgpack",
+    reason="iteration 65 frozen-plan routing needs the bt_api_base[wire] extra",
+)
 
 import backtrader as bt
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding

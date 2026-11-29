@@ -83,10 +83,16 @@ def test_a_price_whose_text_is_not_a_decimal_is_a_local_rejection(env, broker):
 def test_a_numpy_one_element_price_is_a_local_rejection(env, broker):
     np = pytest.importorskip("numpy")
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", DeprecationWarning)  # numpy ndim>0 -> scalar
+        warnings.simplefilter("ignore", DeprecationWarning)  # older NumPy allowed ndim > 0
         order = _limit(env, broker, "buy", np.array([3500.0]))
     assert order.status == bt.Order.Rejected
-    assert order.info["error_code"].startswith("request_unrepresentable:")
+    # NumPy >=2.4 rejects ndarray-to-scalar conversion with TypeError, so the
+    # finite-price precheck refuses it before SDK DTO construction. Older
+    # NumPy allowed float(), after which the SDK rejected its non-decimal text.
+    # Both versions must reject locally and never send the order.
+    assert order.info["error_code"] == "limit_price_invalid" or order.info[
+        "error_code"
+    ].startswith("request_unrepresentable:")
     assert env.api.place_calls == []
 
 
