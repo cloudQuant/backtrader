@@ -28,21 +28,7 @@ Example:
 import importlib as _importlib
 import os as _os
 
-_BARRIER_EXPORT_MODULES = {
-    name: ".btapifeed.barrier"
-    for name in (
-        "BarBarrierPolicy",
-        "BarBarrierReason",
-        "BarBarrierResult",
-        "BarEvidence",
-        "BarLeg",
-        "ClockMapping",
-        "MinuteDecisionInput",
-        "MultiLegBarBarrier",
-        "QuoteCutoffResult",
-        "validate_quote_against_bar",
-    )
-}
+_BARRIER_EXPORT_MODULES = dict.fromkeys(("BarBarrierPolicy", "BarBarrierReason", "BarBarrierResult", "BarEvidence", "BarLeg", "ClockMapping", "MinuteDecisionInput", "MultiLegBarBarrier", "QuoteCutoffResult", "validate_quote_against_bar"), ".btapifeed.barrier")
 _BARRIER_EXPORTS = frozenset(_BARRIER_EXPORT_MODULES)
 if _os.environ.get("BACKTRADER_LIGHT_IMPORT", "").strip().lower() not in {
     "1",
@@ -99,8 +85,8 @@ _MARKET_COHORT_EXPORTS = frozenset(
 _OPTIONAL_FEED_EXPORT_MODULES = {
     "BaseBtApiFeed": ".btapifeed.base_btapi_feed",
     "BtApiFeed": ".btapifeed.base_btapi_feed",
-    "DirectBtApiFeed": ".btapifeed.direct_btapi_feed",
-    "GatewayBtApiFeed": ".btapifeed.gateway_btapi_feed",
+    "DirectBtApiFeed": ".direct_btapi_feed",
+    "GatewayBtApiFeed": ".gateway_btapi_feed",
     "ReplayBtApiFeed": ".btapifeed.replay_btapi_feed",
 }
 _OPTIONAL_FEED_EXPORTS = frozenset(_OPTIONAL_FEED_EXPORT_MODULES)

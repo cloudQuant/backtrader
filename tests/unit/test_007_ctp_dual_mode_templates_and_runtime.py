@@ -218,7 +218,7 @@ def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp
 
 def test_s12_all_11_direct_templates_compose_strict_direct_stack():
     import backtrader as bt
-    from backtrader.brokers.btapibroker.direct_btapi_broker import DirectBtApiBroker
+    from backtrader.brokers.direct_btapi_broker import DirectBtApiBroker
     from backtrader.feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
     from backtrader.stores.btapistore.btapi_composition import ProcessModeFence
     from backtrader.stores.btapistore.direct_btapi_store import DirectBtApiStore

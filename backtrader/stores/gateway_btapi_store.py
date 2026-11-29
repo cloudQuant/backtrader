@@ -16,8 +16,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any, Dict, Optional
 
-from ...errors import LiveCompositionError
-from .btapi_composition import (
+from ..errors import LiveCompositionError
+from .btapistore.btapi_composition import (
     GatewayReadinessProof,
     LiveRunBinding,
     _reject_gateway_forbidden_keys,
@@ -25,7 +25,7 @@ from .btapi_composition import (
     validate_gateway_readiness_proof,
     verify_run_binding,
 )
-from .btapistore import BtApiStore
+from .btapistore.btapistore import BtApiStore
 
 __all__ = ["GatewayBtApiStore"]
 
@@ -115,8 +115,8 @@ class GatewayBtApiStore(BtApiStore):
         host_store = getattr(gateway_host, "_store", None)
         host_paths = getattr(host_store, "paths", None)
         if host_paths is not None and getattr(host_paths, "strategy_dir", None):
-            from ...live_state.atomic import LiveStateModeMismatch
-            from ...live_state.identity import load_identity
+            from ..live_state.atomic import LiveStateModeMismatch
+            from ..live_state.identity import load_identity
 
             try:
                 load_identity(
@@ -149,8 +149,8 @@ class GatewayBtApiStore(BtApiStore):
 
     def getbroker(self, *args: Any, **kwargs: Any) -> Any:
         """Return a GatewayBtApiBroker bound to this Gateway Store."""
-        from ...brokers.btapibroker.direct_btapi_broker import DirectBtApiBroker
-        from ...brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
+        from ..brokers.direct_btapi_broker import DirectBtApiBroker
+        from ..brokers.gateway_btapi_broker import GatewayBtApiBroker
 
         broker_cls = kwargs.get("broker_cls", self.BrokerCls)
         if broker_cls is None:
@@ -163,8 +163,8 @@ class GatewayBtApiStore(BtApiStore):
 
     def getdata(self, *args: Any, **kwargs: Any) -> Any:
         """Return a GatewayBtApiFeed bound to this Gateway Store."""
-        from ...feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
-        from ...feeds.btapifeed.gateway_btapi_feed import GatewayBtApiFeed
+        from ..feeds.direct_btapi_feed import DirectBtApiFeed
+        from ..feeds.gateway_btapi_feed import GatewayBtApiFeed
 
         data_cls = kwargs.get("data_cls", self.DataCls)
         if data_cls is None:

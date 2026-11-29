@@ -930,7 +930,7 @@ def create_direct_store(
         ProcessModeFence.claim("direct")
 
     store_config = {k: v for k, v in snapshot.items() if k != "mode"}
-    from .direct_btapi_store import DirectBtApiStore
+    from ..direct_btapi_store import DirectBtApiStore
 
     return DirectBtApiStore(
         provider=provider,
@@ -992,7 +992,7 @@ def create_gateway_store(
         for k, v in snapshot.items()
         if k not in {"mode", "market_data_only", "gateway_readiness_proof"}
     }
-    from .gateway_btapi_store import GatewayBtApiStore
+    from ..gateway_btapi_store import GatewayBtApiStore
 
     return GatewayBtApiStore(
         config=store_config,

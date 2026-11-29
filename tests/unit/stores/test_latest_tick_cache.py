@@ -11,7 +11,7 @@ pytest.importorskip("bt_api_py", reason="needs the bt_api_py SDK")
 
 from bt_api_py.instrument_metadata_aliases import find_alias_match
 
-from backtrader.stores.btapistore import btapistore as store_module
+from backtrader.stores.btapistore import _contract_metadata as store_module
 from backtrader.stores.btapistore._latest_tick_cache import StoreLatestTickCache
 from backtrader.stores.btapistore import BtApiStore
 from backtrader.utils.tick_snapshot import snapshot_tick
@@ -20,7 +20,7 @@ from backtrader.utils.tick_snapshot import snapshot_tick
 def _cache():
     return StoreLatestTickCache(
         snapshot_tick=snapshot_tick,
-        aliases_for=store_module._contract_metadata_aliases,
+        aliases_for=store_module.contract_metadata_aliases,
     )
 
 
@@ -46,7 +46,7 @@ def test_latest_tick_cache_preserves_alias_and_copy_lock_scope():
 
     def aliases_for(name):
         lock_observations.append(("aliases", cache._lock.locked()))
-        return store_module._contract_metadata_aliases(name)
+        return store_module.contract_metadata_aliases(name)
 
     def snapshot(value):
         lock_observations.append(("copy", cache._lock.locked()))

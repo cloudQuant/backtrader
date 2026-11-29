@@ -11,8 +11,8 @@ from .btapi_composition import (
     validate_live_config,
 )
 from .btapistore import BtApiStore
-from .direct_btapi_store import DirectBtApiStore
-from .gateway_btapi_store import GatewayBtApiStore
+from ..direct_btapi_store import DirectBtApiStore
+from ..gateway_btapi_store import GatewayBtApiStore
 from .service_readonly_store import ServiceReadOnlyStore
 
 __all__ = [

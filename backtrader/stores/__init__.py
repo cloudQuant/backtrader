@@ -30,8 +30,8 @@ from .btapistore.btapi_composition import (
 from .btapistore.btapistore import BtApiMissingDependencyError as BtApiMissingDependencyError
 from .btapistore.btapistore import BtApiProviderNotImplementedError as BtApiProviderNotImplementedError
 from .btapistore.btapistore import BtApiStore as BtApiStore
-from .btapistore.direct_btapi_store import DirectBtApiStore as DirectBtApiStore
-from .btapistore.gateway_btapi_store import GatewayBtApiStore as GatewayBtApiStore
+from .direct_btapi_store import DirectBtApiStore as DirectBtApiStore
+from .gateway_btapi_store import GatewayBtApiStore as GatewayBtApiStore
 from .btapistore.service_readonly_store import ServiceReadOnlyStore as ServiceReadOnlyStore
 from .tickstore import TickStore as TickStore
 from .mixstore import MixStore as MixStore

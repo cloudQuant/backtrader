@@ -16,14 +16,14 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any, Dict, Iterable, Optional
 
-from ...errors import LiveCompositionError
-from .btapi_composition import (
+from ..errors import LiveCompositionError
+from .btapistore.btapi_composition import (
     LiveRunBinding,
     _is_service_read_proxy_instance,
     _reject_direct_forbidden_keys,
     verify_run_binding,
 )
-from .btapistore import BtApiStore
+from .btapistore.btapistore import BtApiStore
 
 __all__ = ["DirectBtApiStore"]
 
@@ -126,8 +126,8 @@ class DirectBtApiStore(BtApiStore):
 
     def getbroker(self, *args: Any, **kwargs: Any) -> Any:
         """Return a DirectBtApiBroker bound to this Direct Store."""
-        from ...brokers.btapibroker.direct_btapi_broker import DirectBtApiBroker
-        from ...brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
+        from ..brokers.direct_btapi_broker import DirectBtApiBroker
+        from ..brokers.gateway_btapi_broker import GatewayBtApiBroker
 
         broker_cls = kwargs.get("broker_cls", self.BrokerCls)
         if broker_cls is None:
@@ -140,8 +140,8 @@ class DirectBtApiStore(BtApiStore):
 
     def getdata(self, *args: Any, **kwargs: Any) -> Any:
         """Return a DirectBtApiFeed bound to this Direct Store."""
-        from ...feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
-        from ...feeds.btapifeed.gateway_btapi_feed import GatewayBtApiFeed
+        from ..feeds.direct_btapi_feed import DirectBtApiFeed
+        from ..feeds.gateway_btapi_feed import GatewayBtApiFeed
 
         data_cls = kwargs.get("data_cls", self.DataCls)
         if data_cls is None:

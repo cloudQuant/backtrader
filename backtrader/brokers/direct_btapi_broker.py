@@ -10,15 +10,15 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ...errors import LiveCompositionError
-from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
-from .base_btapi_broker import (
+from ..errors import LiveCompositionError
+from ..stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
+from .btapibroker.base_btapi_broker import (
     SHARED_BTAPI_BROKER_PARAMS,
     normalize_shutdown_summary,
 )
-from ._btapi_direct_mode import direct_params
+from .btapibroker._btapi_direct_mode import direct_params
 import backtrader.brokers.btapibroker._btapi_direct_mode as _direct_impl
-from .base_btapi_broker import BaseBtApiBroker
+from .btapibroker.base_btapi_broker import BaseBtApiBroker
 
 __all__ = ["DirectBtApiBroker"]
 
@@ -31,7 +31,7 @@ class DirectBtApiBroker(BaseBtApiBroker):
     def __init__(self, **kwargs: Any) -> None:
         explicit_binding: Optional[LiveRunBinding] = kwargs.pop("run_binding", None)
         store = kwargs.get("store")
-        from ...stores.btapistore.gateway_btapi_store import GatewayBtApiStore
+        from ..stores.gateway_btapi_store import GatewayBtApiStore
 
         if isinstance(store, GatewayBtApiStore) or getattr(store, "_gateway_mode", False):
             raise LiveCompositionError(

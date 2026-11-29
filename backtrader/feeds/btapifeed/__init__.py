@@ -18,8 +18,8 @@ import importlib as _importlib
 _EXPORT_MODULES = {
     "BaseBtApiFeed": ".base_btapi_feed",
     "BtApiFeed": ".base_btapi_feed",
-    "DirectBtApiFeed": ".direct_btapi_feed",
-    "GatewayBtApiFeed": ".gateway_btapi_feed",
+    "DirectBtApiFeed": "..direct_btapi_feed",
+    "GatewayBtApiFeed": "..gateway_btapi_feed",
     "ReplayBtApiFeed": ".replay_btapi_feed",
     "FeedGatewayCalendarBinding": ".base_btapi_feed",
     "FeedGatewayCalendarRangePolicy": ".base_btapi_feed",

@@ -11,7 +11,7 @@ pytest.importorskip("bt_api_py", reason="needs the bt_api_py SDK")
 import bt_api_py.bounded_metadata_probe as sdk_metadata_probe
 import bt_api_py.instrument_metadata_aliases as sdk_metadata_aliases
 
-from backtrader.stores.btapistore import btapistore as store_module
+from backtrader.stores.btapistore import _store_metadata as store_module
 from backtrader.stores.btapistore._contract_metadata import (
     StoreContractMetadataCache,
     bounded_metadata_probe_shutdown_proven,

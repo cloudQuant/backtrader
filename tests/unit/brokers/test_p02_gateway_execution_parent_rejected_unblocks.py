@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from bt_api_py.execution_routing import ExecutionRoutingOutcome, ExecutionRoutingStatus
 
 from backtrader.brokers.btapibroker import _btapi_gateway_stream as gateway_stream
-from backtrader.brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
+from backtrader.brokers.gateway_btapi_broker import GatewayBtApiBroker
 from backtrader.brokers.btapibroker._btapi_gateway_stream import _bt_terminal
 from backtrader.order import BuyOrder
 

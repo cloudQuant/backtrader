@@ -13,7 +13,7 @@ from bt_api_py.gateway_market_projection import GatewayMarketProjectionError
 from bt_api_py.service_market import MarketReceiveReceipt
 
 from backtrader.brokers.btapibroker import _btapi_gateway_stream as gateway_stream
-from backtrader.brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
+from backtrader.brokers.gateway_btapi_broker import GatewayBtApiBroker
 from backtrader.brokers.btapibroker._btapi_gateway_stream import _StreamBinding
 from backtrader.service.gateway_market_adapter import GatewayMarketAdapter
 

@@ -25,7 +25,8 @@ from backtrader.service.store_event_batch import (  # noqa: E402
     StoreEventBatchCoordinator,
     StoreEventBatchError,
 )
-from backtrader.stores.btapistore import btapistore as store_module  # noqa: E402
+from backtrader.stores.btapistore import _store_execution as store_module
+from backtrader.stores.btapistore import _store_lifecycle as lifecycle_module  # noqa: E402
 from backtrader.stores.btapistore.btapistore import BtApiStore
 from backtrader.errors import BtApiStoreError  # noqa: E402
 
@@ -504,7 +505,7 @@ def test_partial_dispatch_is_unknown_and_stop_retains_api_queue_and_waker(monkey
     assert api.data_queues[ROUTE] is source
     assert source.event_waker_bound is True
     assert store._event_notifier.has_sdk_binding is True
-    direct_lifecycle_health = store_module._stop_store(store, 0.0, safe_log=lambda *_args: None)
+    direct_lifecycle_health = lifecycle_module._stop_store(store, 0.0, safe_log=lambda *_args: None)
     assert direct_lifecycle_health["shutdown_state"] == "INCOMPLETE"
     assert close_calls == []
     assert store._started is True and store._connected is True
