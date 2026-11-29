@@ -149,8 +149,8 @@ class GatewayBtApiStore(BtApiStore):
 
     def getbroker(self, *args: Any, **kwargs: Any) -> Any:
         """Return a GatewayBtApiBroker bound to this Gateway Store."""
-        from ..brokers.direct_btapi_broker import DirectBtApiBroker
-        from ..brokers.gateway_btapi_broker import GatewayBtApiBroker
+        from ..brokers.btapibroker.direct_btapi_broker import DirectBtApiBroker
+        from ..brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
 
         broker_cls = kwargs.get("broker_cls", self.BrokerCls)
         if broker_cls is None:

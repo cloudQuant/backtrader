@@ -167,7 +167,7 @@ def _checkpoint(state, inputs):
 
 def _fresh_process_projection(payload):
     """Reopen the real checkpoint in a clean interpreter and apply one new fill."""
-    from backtrader.brokers._btapi_gateway_projection import restore_framework_state
+    from backtrader.brokers.btapibroker._btapi_gateway_projection import restore_framework_state
 
     binding = GatewayCommandBinding(**payload["binding"])
     host = GatewayPendingHost(payload["strategy_dir"], payload["strategy_uuid"], binding)
@@ -228,7 +228,7 @@ def _fresh_process_projection(payload):
 def test_real_framework_snapshot_atomic_recovery_and_late_fill(
     state, inputs, monkeypatch, failure_window
 ):
-    from backtrader.brokers._btapi_gateway_projection import (
+    from backtrader.brokers.btapibroker._btapi_gateway_projection import (
         capture_framework_state,
         restore_framework_state,
     )

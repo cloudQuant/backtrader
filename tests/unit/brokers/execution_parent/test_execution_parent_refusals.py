@@ -6,7 +6,7 @@ position delta; every refusal code is finite and published in ``CODES``.
 
 import pytest
 
-from backtrader.brokers._execution_parent_projection import (
+from backtrader.brokers.btapibroker._execution_parent_projection import (
     CODES,
     ExecutionParentProjection,
     ExecutionParentProjectionError,

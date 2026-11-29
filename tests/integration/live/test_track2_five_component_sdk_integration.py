@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from backtrader.brokers.gateway_btapi_broker import GatewayBtApiBroker
+from backtrader.brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
 from backtrader.stores._btapi_errors import LiveCompositionError
 from backtrader.stores.btapi_composition import (
     FORBIDDEN_DIRECT_SUBPACKAGES,

@@ -14,7 +14,7 @@ import pytest
 pytest.importorskip("bt_api_py", reason="direct mode needs the bt_api_py SDK DTOs")
 
 import backtrader as bt
-from backtrader.brokers import _btapi_direct_mode as direct_mode
+from backtrader.brokers.btapibroker import _btapi_direct_mode as direct_mode
 
 
 @pytest.fixture
@@ -43,10 +43,10 @@ def test_zero_size_is_refused_locally(env, broker):
 
 
 def test_a_request_the_sdk_cannot_represent_is_a_local_rejection(env, broker, monkeypatch):
-    def refuse(self, order, meta):
+    def refuse(broker, order, meta):
         raise ValueError("quantity must be finite and > 0")
 
-    monkeypatch.setattr(direct_mode.BtApiDirectModeMixin, "_direct_request", refuse)
+    monkeypatch.setattr(direct_mode, "_direct_request", refuse)
     order = _limit(env, broker, "buy", 3500.0)
     assert order.status == bt.Order.Rejected
     assert order.info["error_code"].startswith("request_unrepresentable:")

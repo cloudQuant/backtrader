@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("bt_api_py", reason="direct mode needs the bt_api_py SDK DTOs")
 
 import backtrader as bt
-from backtrader.brokers._btapi_direct_mode import DirectModeError
+from backtrader.brokers.btapibroker._btapi_direct_mode import DirectModeError
 
 from ._fakes import (
     SYMBOL,

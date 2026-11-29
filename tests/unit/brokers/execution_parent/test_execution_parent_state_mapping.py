@@ -8,7 +8,7 @@ Execution service, Gateway, provider or account is contacted.
 import pytest
 
 import backtrader as bt
-from backtrader.brokers._execution_parent_projection import (
+from backtrader.brokers.btapibroker._execution_parent_projection import (
     CHILD_STATES,
     ExecutionParentProjectionError,
     order_binding,

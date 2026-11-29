@@ -7,7 +7,7 @@ import datetime as dt
 import pytest
 
 import backtrader as bt
-from backtrader.brokers._btapi_direct_mode import DirectModeError
+from backtrader.brokers.btapibroker._btapi_direct_mode import DirectModeError
 
 from ._fakes import SYMBOL, position
 

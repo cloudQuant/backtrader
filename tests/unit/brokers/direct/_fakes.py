@@ -1,7 +1,7 @@
 """Fake Store / BtApi facade for BtApiBroker direct-mode unit tests.
 
 Evidence level: UNIT/FAKE.  The fake implements exactly the facade surface that
-``backtrader.brokers._btapi_direct_mode`` calls and mimics the SDK coordinator
+``backtrader.brokers.btapibroker._btapi_direct_mode`` calls and mimics the SDK coordinator
 ordering: the host pre-dispatch port is committed with a real
 ``bt_api_base.direct_write_protocol.PreDispatchRecord`` *before* anything is
 "sent".  Durable state uses the real :mod:`backtrader.live_state` package in a
@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional
 
 import backtrader as bt
 from backtrader import live_state as ls
-from backtrader.brokers.btapibroker import BtApiBroker
+from backtrader.brokers.btapibroker import DirectBtApiBroker as BtApiBroker
 from bt_api_base.direct_write_protocol import (
     DirectAccountFacts,
     DirectBalanceFact,

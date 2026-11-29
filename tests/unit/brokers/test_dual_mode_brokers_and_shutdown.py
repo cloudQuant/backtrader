@@ -21,7 +21,7 @@ from backtrader.brokers import (
     DirectBtApiBroker,
     GatewayBtApiBroker,
 )
-from backtrader.brokers.base_btapi_broker import (
+from backtrader.brokers.btapibroker.base_btapi_broker import (
     DIRECT_ONLY_BROKER_PARAM_NAMES,
     normalize_shutdown_summary,
 )
@@ -449,7 +449,7 @@ def test_s10_gateway_and_direct_broker_get_shutdown_summary(tmp_path):
 
 def test_gateway_auto_bind_uses_identity_check_on_empty_multi_symbol_feeds(tmp_path, monkeypatch):
     """Regression: LineRoot.__eq__ raises IndexError when len(data) == 0 on multi-symbol feeds."""
-    from backtrader.brokers._btapi_gateway_stream import GatewayExecutionStreamError
+    from backtrader.brokers.btapibroker._btapi_gateway_stream import GatewayExecutionStreamError
 
     class _EmptyLineFeed:
         def __init__(self, symbol: str) -> None:
@@ -493,7 +493,7 @@ def test_gateway_auto_bind_uses_identity_check_on_empty_multi_symbol_feeds(tmp_p
 
 def test_gateway_stream_next_and_submit_defer_when_secondary_feed_rewound_to_zero(tmp_path):
     """Regression: multi-feed Cerebro di.rewind() on bar 1 can temporarily make len(data)==0."""
-    from backtrader.brokers._btapi_gateway_stream import GatewayExecutionStreamError
+    from backtrader.brokers.btapibroker._btapi_gateway_stream import GatewayExecutionStreamError
 
     class _DynamicFeed:
         def __init__(self, symbol: str, bars: int) -> None:

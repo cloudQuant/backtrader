@@ -12,10 +12,9 @@ from bt_api_py.execution_routing import ExecutionRoutingOutcome, ExecutionRoutin
 from bt_api_py.gateway_market_projection import GatewayMarketProjectionError
 from bt_api_py.service_market import MarketReceiveReceipt
 
-from backtrader.brokers._btapi_gateway_stream import (
-    GatewayExecutionStreamBrokerMixin,
-    _StreamBinding,
-)
+from backtrader.brokers.btapibroker import _btapi_gateway_stream as gateway_stream
+from backtrader.brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
+from backtrader.brokers.btapibroker._btapi_gateway_stream import _StreamBinding
 from backtrader.service.gateway_market_adapter import GatewayMarketAdapter
 
 
@@ -197,7 +196,15 @@ def test_execution_order_status_polling_is_paced_with_backoff():
     )
     notice = SimpleNamespace(restored=None, fault=None, armed=None, receipt=None, orders={key: order})
 
-    class _Broker(GatewayExecutionStreamBrokerMixin):
+    class _Broker(GatewayBtApiBroker):
+        def _gateway_stream_next(self):
+            return gateway_stream._gateway_stream_next(self)
+
+        def _gateway_unreachable(self, reconnect=False):
+            return gateway_stream._gateway_unreachable(self, reconnect=reconnect)
+
+        def _gateway_session_stale(self, binding):
+            return gateway_stream._gateway_session_stale(self, binding)
         def __init__(self):
             self._gateway_stream_binding = binding
             self.store = SimpleNamespace(_gateway_mode=False, is_connected=True)
@@ -398,13 +405,17 @@ def test_gateway_reconnect_timeout_covers_configured_rpc_timeout_and_skips_dead_
 
 
 def test_gateway_stream_next_handles_toctou_unavailable_without_crashing():
-    from backtrader.brokers._btapi_gateway_stream import (
-        GatewayExecutionStreamBrokerMixin,
-        GatewayExecutionStreamError,
-    )
+    from backtrader.brokers.btapibroker._btapi_gateway_stream import GatewayExecutionStreamError
 
-    class _Broker(GatewayExecutionStreamBrokerMixin):
-        pass
+    class _Broker(GatewayBtApiBroker):
+        def _gateway_stream_next(self):
+            return gateway_stream._gateway_stream_next(self)
+
+        def _gateway_unreachable(self, reconnect=False):
+            return gateway_stream._gateway_unreachable(self, reconnect=reconnect)
+
+        def _gateway_session_stale(self, binding):
+            return gateway_stream._gateway_session_stale(self, binding)
 
     broker = _Broker()
     binding = SimpleNamespace(state="ACTIVE", next_idle_read=0.0)

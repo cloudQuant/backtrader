@@ -9,7 +9,9 @@ from types import SimpleNamespace
 
 from bt_api_py.execution_routing import ExecutionRoutingOutcome, ExecutionRoutingStatus
 
-from backtrader.brokers._btapi_gateway_stream import GatewayExecutionStreamBrokerMixin, _bt_terminal
+from backtrader.brokers.btapibroker import _btapi_gateway_stream as gateway_stream
+from backtrader.brokers.btapibroker.gateway_btapi_broker import GatewayBtApiBroker
+from backtrader.brokers.btapibroker._btapi_gateway_stream import _bt_terminal
 from backtrader.order import BuyOrder
 
 
@@ -82,9 +84,17 @@ class _DummyHost:
         return self.load_execution_checkpoint()
 
 
-class _DummyBroker(GatewayExecutionStreamBrokerMixin):
+class _DummyBroker(GatewayBtApiBroker):
+    def _gateway_stream_next(self):
+        return gateway_stream._gateway_stream_next(self)
+
+    def _gateway_unreachable(self, reconnect=False):
+        return gateway_stream._gateway_unreachable(self, reconnect=reconnect)
+
+    def _gateway_session_stale(self, binding):
+        return gateway_stream._gateway_session_stale(self, binding)
     def __init__(self, binding, notice) -> None:
-        self._gateway_stream_binding = binding
+        self.__dict__["_gateway_stream_binding"] = binding
         self._notice = notice
         self.store = SimpleNamespace(_gateway_mode=False, is_connected=True)
         self.notifs: list = []

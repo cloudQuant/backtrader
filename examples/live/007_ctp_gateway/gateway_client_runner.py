@@ -42,7 +42,7 @@ def run_id_from_cli(value):
 
 def contract_broker_summary(summary):
     """Delegate Gateway shutdown normalization to the product Broker contract (T-031/T-041)."""
-    from backtrader.brokers.base_btapi_broker import normalize_shutdown_summary
+    from backtrader.brokers.btapibroker.base_btapi_broker import normalize_shutdown_summary
 
     return normalize_shutdown_summary(summary, mode="gateway")
 

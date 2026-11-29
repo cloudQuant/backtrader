@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from backtrader.brokers._execution_parent_projection import (
+from backtrader.brokers.btapibroker._execution_parent_projection import (
     STATE_SCHEMA,
     ExecutionParentProjectionError,
     apply_position_delta,

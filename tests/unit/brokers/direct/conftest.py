@@ -18,7 +18,7 @@ def env(tmp_path):
 @pytest.fixture
 def clock(monkeypatch):
     """Controllable UTC clock for the waiting-order dispatcher."""
-    from backtrader.brokers import _btapi_direct_mode as direct_mode
+    from backtrader.brokers.btapibroker import _btapi_direct_mode as direct_mode
 
     from ._fakes import T0
 

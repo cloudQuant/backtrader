@@ -7,7 +7,7 @@ A plan, a reservation or a sent child never becomes a position delta.
 import pytest
 
 import backtrader as bt
-from backtrader.brokers._execution_parent_projection import (
+from backtrader.brokers.btapibroker._execution_parent_projection import (
     ExecutionParentProjectionError,
     PositionDelta,
     apply_position_delta,

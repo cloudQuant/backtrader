@@ -37,7 +37,7 @@ from pathlib import Path as _Path
 from types import MappingProxyType as _MappingProxyType
 from types import SimpleNamespace as _SimpleNamespace
 
-from ..utils.log_message import get_logger
+from ...utils.log_message import get_logger
 
 _logger = get_logger(__name__)
 
@@ -50,70 +50,6 @@ class StrategyLedgerEventError(RuntimeError):
         super().__init__(code)
 
 
-class StrategyLedgerEventsBrokerMixin:
-    """Deliver each bound Strategy's ledger events at least once."""
-
-    _direct_strategy_event_feeds = None
-
-    def _bind_strategy_ledger_events(self, strategy, ledger, strategy_ref, cursor_path):
-        from bt_api_py.strategy_event_feed import SqliteEventCursorStore, StrategyEventFeed
-
-        if self._direct_strategy_event_feeds is None:
-            self._direct_strategy_event_feeds = {}
-        store = SqliteEventCursorStore(cursor_path, f"backtrader:{strategy_ref}")
-        feed = StrategyEventFeed(ledger, strategy_ref, store)
-        self._direct_strategy_event_feeds[id(strategy)] = (strategy, feed, store)
-        try:
-            self.deliver_strategy_ledger_events(strategy)
-        except BaseException:
-            del self._direct_strategy_event_feeds[id(strategy)]
-            store.close()
-            raise
-
-    def deliver_strategy_ledger_events(self, strategy=None):
-        """Deliver pending ledger events; return how many were delivered.
-
-        ``strategy=None`` delivers for every bound Strategy. An exception from
-        a hook propagates after the events before it were committed; the
-        failing event is delivered again next time. ``RESYNC_REQUIRED`` and
-        other feed failures raise ``StrategyLedgerEventError``.
-        """
-
-        from bt_api_py.strategy_event_feed import StrategyEventFeedError
-
-        feeds = self._direct_strategy_event_feeds or {}
-        targets = (
-            list(feeds.values())
-            if strategy is None
-            else [feeds[id(strategy)]] if id(strategy) in feeds else []
-        )
-        delivered = 0
-        for owner, feed, _store in targets:
-            hook = getattr(owner, "notify_ledger_event", None)
-            try:
-                delivered += feed.poll(hook)
-            except StrategyEventFeedError as error:
-                raise StrategyLedgerEventError(error.code) from None
-        return delivered
-
-    def _deliver_after_ledger_update(self, order) -> None:
-        """Called after each ledger update; never breaks order processing."""
-
-        strategy = getattr(order, "owner", None)
-        if strategy is None or id(strategy) not in (self._direct_strategy_event_feeds or {}):
-            return
-        try:
-            self.deliver_strategy_ledger_events(strategy)
-        except Exception as error:  # redelivered on the next cycle
-            _logger.error(
-                "strategy ledger event delivery failed; will retry (%s)",
-                getattr(error, "code", type(error).__name__),
-            )
-
-    def close_strategy_ledger_events(self) -> None:
-        for _owner, _feed, store in (self._direct_strategy_event_feeds or {}).values():
-            store.close()
-        self._direct_strategy_event_feeds = None
 
 
 # ---------------------------------------------------------------------------
@@ -332,7 +268,7 @@ class DurableFeeCorrectionDelivery:
 
 
 def _order_record(order, identity):
-    from ..order import Order
+    from ...order import Order
 
     executed = getattr(order, "executed", None)
     # A Gateway-rebuilt order (R2-C) keeps journaling under the ref of the
@@ -437,7 +373,7 @@ class RecoveredOrder:
         )
 
     def getstatusname(self, status=None):
-        from ..order import Order
+        from ...order import Order
 
         return Order.Status[self.status if status is None else status]
 
@@ -473,8 +409,8 @@ class RecoveredTrade:
 
 
 def _install_constants():
-    from ..order import Order
-    from ..trade import Trade
+    from ...order import Order
+    from ...trade import Trade
 
     for name in list(Order.Status) + list(Order.ExecTypes):
         setattr(RecoveredOrder, name, getattr(Order, name))
@@ -628,7 +564,7 @@ class _NotificationRecovery:
             self.journal.update_index(self._order_index(order, identity, record, fills))
 
     def _order_index(self, order, identity, record, fills):
-        from ..execution.strategy_notification_outbox import JournalIndexUpdate
+        from ...execution.strategy_notification_outbox import JournalIndexUpdate
 
         return JournalIndexUpdate(
             orders=((identity, _canonical(_order_index_record(order, record))),),
@@ -672,7 +608,7 @@ class _NotificationRecovery:
         identity = _order_identity(order, self.nonce)
         if not _durable(identity):
             return None, None
-        from ..execution.strategy_notification_outbox import JournalIndexUpdate
+        from ...execution.strategy_notification_outbox import JournalIndexUpdate
 
         trade_key = f"{self.nonce}:{int(trade.ref)}"
         record = _canonical(_trade_record(trade))
@@ -789,7 +725,7 @@ class _NotificationRecovery:
         Then one journal transaction stores the correction, the corrected
         order notification and the index update.
         """
-        from ..execution.strategy_notification_outbox import JournalIndexUpdate
+        from ...execution.strategy_notification_outbox import JournalIndexUpdate
 
         order_bytes, trade_key, trade_bytes = self.journal.indexed_order(order_key)
         if order_bytes is None:
@@ -810,7 +746,7 @@ class _NotificationRecovery:
             unattributed[currency] = unattributed[currency] - consumed
             delta -= consumed
         if not delta:
-            from ..execution.strategy_notification_outbox import JournalIndexUpdate
+            from ...execution.strategy_notification_outbox import JournalIndexUpdate
 
             self.journal.update_index(
                 JournalIndexUpdate(
@@ -931,7 +867,7 @@ class _NotificationRecovery:
         journal write that follows rewrites that state without them. A crash
         in between leaves them for :meth:`reconcile_ledger_fees`.
         """
-        from ..execution.strategy_notification_outbox import JournalIndexUpdate
+        from ...execution.strategy_notification_outbox import JournalIndexUpdate
 
         order_bytes, _trade_key, _trade_bytes = self.journal.indexed_order(order_key)
         if order_bytes is None:
@@ -964,7 +900,7 @@ class _NotificationRecovery:
         later per-fill re-report of it is neither booked nor notified twice.
         Returns ``(deliveries, fence reasons)``.
         """
-        from ..execution.strategy_notification_outbox import JournalIndexUpdate
+        from ...execution.strategy_notification_outbox import JournalIndexUpdate
 
         deliveries, fences = [], []
         for order_key in self.journal.indexed_order_keys():
@@ -1163,316 +1099,387 @@ def _move_aside(path):
     return target
 
 
-class StrategyNotificationRecoveryBrokerMixin:
-    """Journal and recover a Strategy's standard notifications."""
 
-    _strategy_notification_recovery = None
-    _strategy_notification_recovery_states = None
 
-    def bind_strategy_notification_recovery(
-        self,
-        strategy,
-        directory,
-        *,
-        deployment_ref,
-        generation=None,
-        resync=False,
-        retain_acked=1024,
-        retain_fee_orders=10_000,
-    ):
-        """Journal ``strategy``'s notify_order/notify_trade durably; redeliver pending ones.
+def _bind_strategy_ledger_events(broker, strategy, ledger, strategy_ref, cursor_path):
+    from bt_api_py.strategy_event_feed import SqliteEventCursorStore, StrategyEventFeed
 
-        ``strategy`` is bound to this Broker's strategy ledger (direct mode; the
-        journal generation is the ledger's), or ``generation`` names the
-        upstream journal generation explicitly (for example a Gateway account
-        stream) and ``strategy.p.strategy_ref``/``account_ref`` name the scope.
-        ``directory`` holds this Strategy's journal; ``deployment_ref`` names
-        the deployment and must be the same after a restart. Returns how many
-        journaled notifications from before were redelivered (as
-        ``RecoveredOrder``/``RecoveredTrade`` or ``notify_fee_correction``). A
-        callback exception propagates and leaves that notification pending.
-        A journal of another generation raises ``RESYNC_REQUIRED`` unless
-        ``resync=True`` (the old journal is moved aside, not replayed).
-        ``retain_fee_orders`` bounds the applied-fill index (the most recently
-        updated orders whose late fee corrections are still recognised after
-        a restart).
-        """
+    if broker._direct_strategy_event_feeds is None:
+        broker._direct_strategy_event_feeds = {}
+    store = SqliteEventCursorStore(cursor_path, f"backtrader:{strategy_ref}")
+    feed = StrategyEventFeed(ledger, strategy_ref, store)
+    broker._direct_strategy_event_feeds[id(strategy)] = (strategy, feed, store)
+    try:
+        broker.deliver_strategy_ledger_events(strategy)
+    except BaseException:
+        del broker._direct_strategy_event_feeds[id(strategy)]
+        store.close()
+        raise
 
-        from ..execution.strategy_notification_outbox import (
-            NotificationOutboxError,
-            NotificationScope,
-            StrategyNotificationJournal,
+
+def deliver_strategy_ledger_events(broker, strategy=None):
+    """Deliver pending ledger events; return how many were delivered.
+
+    ``strategy=None`` delivers for every bound Strategy. An exception from
+    a hook propagates after the events before it were committed; the
+    failing event is delivered again next time. ``RESYNC_REQUIRED`` and
+    other feed failures raise ``StrategyLedgerEventError``.
+    """
+
+    from bt_api_py.strategy_event_feed import StrategyEventFeedError
+
+    feeds = broker._direct_strategy_event_feeds or {}
+    targets = (
+        list(feeds.values())
+        if strategy is None
+        else [feeds[id(strategy)]] if id(strategy) in feeds else []
+    )
+    delivered = 0
+    for owner, feed, _store in targets:
+        hook = getattr(owner, "notify_ledger_event", None)
+        try:
+            delivered += feed.poll(hook)
+        except StrategyEventFeedError as error:
+            raise StrategyLedgerEventError(error.code) from None
+    return delivered
+
+
+def _deliver_after_ledger_update(broker, order) -> None:
+    """Called after each ledger update; never breaks order processing."""
+
+    strategy = getattr(order, "owner", None)
+    if strategy is None or id(strategy) not in (broker._direct_strategy_event_feeds or {}):
+        return
+    try:
+        broker.deliver_strategy_ledger_events(strategy)
+    except Exception as error:  # redelivered on the next cycle
+        _logger.error(
+            "strategy ledger event delivery failed; will retry (%s)",
+            getattr(error, "code", type(error).__name__),
         )
 
-        ledger = getattr(self, "_direct_strategy_ledger", None)
-        strategy_ref = self._bound_strategy_ref(strategy) if ledger is not None else None
-        if strategy_ref is not None:
-            ledger_generation = ledger.read_events(strategy_ref, limit=1).generation
-            if generation is not None and generation != ledger_generation:
-                raise ValueError("generation differs from the strategy ledger's generation")
-            generation, account_ref, route = ledger_generation, ledger.account_ref, _ROUTE_DIRECT
-        elif generation is None:
-            raise ValueError(
-                "notification recovery needs a strategy bound to the ledger or an explicit "
-                "generation"
-            )
-        else:
-            params = getattr(strategy, "p", None)
-            strategy_ref = getattr(params, "strategy_ref", None)
-            account_ref = getattr(params, "account_ref", None)
-            route = _ROUTE_EXPLICIT
-            if not all(type(v) is str and v for v in (strategy_ref, account_ref, generation)):
-                raise ValueError("explicit generation needs strategy_ref and account_ref params")
-        recoveries = self._strategy_notification_recovery
-        if recoveries is None:
-            recoveries = self._strategy_notification_recovery = {}
-        states = self._strategy_notification_recovery_states
-        if states is None:
-            states = self._strategy_notification_recovery_states = {}
-        if id(strategy) in recoveries:
-            raise ValueError("this strategy already has notification recovery")
-        _install_constants()
-        folder = _Path(directory)
-        folder.mkdir(parents=True, exist_ok=True)
-        stem = _hashlib.sha256(f"{account_ref}\0{strategy_ref}".encode()).hexdigest()[:24]
-        path = folder / f"{stem}.notifications.sqlite3"
-        scope = NotificationScope(
-            account_ref=account_ref,
-            route_ref=route,
-            strategy_ref=strategy_ref,
-            run_id=deployment_ref,
-            source_epoch=generation,
+
+def close_strategy_ledger_events(broker) -> None:
+    for _owner, _feed, store in (broker._direct_strategy_event_feeds or {}).values():
+        store.close()
+    broker._direct_strategy_event_feeds = None
+
+
+def bind_strategy_notification_recovery(
+    broker,
+    strategy,
+    directory,
+    *,
+    deployment_ref,
+    generation=None,
+    resync=False,
+    retain_acked=1024,
+    retain_fee_orders=10_000,
+):
+    """Journal ``strategy``'s notify_order/notify_trade durably; redeliver pending ones.
+
+    ``strategy`` is bound to this Broker's strategy ledger (direct mode; the
+    journal generation is the ledger's), or ``generation`` names the
+    upstream journal generation explicitly (for example a Gateway account
+    stream) and ``strategy.p.strategy_ref``/``account_ref`` name the scope.
+    ``directory`` holds this Strategy's journal; ``deployment_ref`` names
+    the deployment and must be the same after a restart. Returns how many
+    journaled notifications from before were redelivered (as
+    ``RecoveredOrder``/``RecoveredTrade`` or ``notify_fee_correction``). A
+    callback exception propagates and leaves that notification pending.
+    A journal of another generation raises ``RESYNC_REQUIRED`` unless
+    ``resync=True`` (the old journal is moved aside, not replayed).
+    ``retain_fee_orders`` bounds the applied-fill index (the most recently
+    updated orders whose late fee corrections are still recognised after
+    a restart).
+    """
+
+    from ...execution.strategy_notification_outbox import (
+        NotificationOutboxError,
+        NotificationScope,
+        StrategyNotificationJournal,
+    )
+
+    ledger = getattr(broker, "_direct_strategy_ledger", None)
+    strategy_ref = broker._bound_strategy_ref(strategy) if ledger is not None else None
+    if strategy_ref is not None:
+        ledger_generation = ledger.read_events(strategy_ref, limit=1).generation
+        if generation is not None and generation != ledger_generation:
+            raise ValueError("generation differs from the strategy ledger's generation")
+        generation, account_ref, route = ledger_generation, ledger.account_ref, _ROUTE_DIRECT
+    elif generation is None:
+        raise ValueError(
+            "notification recovery needs a strategy bound to the ledger or an explicit "
+            "generation"
         )
+    else:
+        params = getattr(strategy, "p", None)
+        strategy_ref = getattr(params, "strategy_ref", None)
+        account_ref = getattr(params, "account_ref", None)
+        route = _ROUTE_EXPLICIT
+        if not all(type(v) is str and v for v in (strategy_ref, account_ref, generation)):
+            raise ValueError("explicit generation needs strategy_ref and account_ref params")
+    recoveries = broker._strategy_notification_recovery
+    if recoveries is None:
+        recoveries = broker._strategy_notification_recovery = {}
+    states = broker._strategy_notification_recovery_states
+    if states is None:
+        states = broker._strategy_notification_recovery_states = {}
+    if id(strategy) in recoveries:
+        raise ValueError("this strategy already has notification recovery")
+    _install_constants()
+    folder = _Path(directory)
+    folder.mkdir(parents=True, exist_ok=True)
+    stem = _hashlib.sha256(f"{account_ref}\0{strategy_ref}".encode()).hexdigest()[:24]
+    path = folder / f"{stem}.notifications.sqlite3"
+    scope = NotificationScope(
+        account_ref=account_ref,
+        route_ref=route,
+        strategy_ref=strategy_ref,
+        run_id=deployment_ref,
+        source_epoch=generation,
+    )
+    try:
+        journal = StrategyNotificationJournal(
+            path, scope, retain_acked=retain_acked, retain_orders=retain_fee_orders
+        )
+    except NotificationOutboxError as error:
+        if error.code != "RESYNC_REQUIRED":
+            states[id(strategy)] = "FAILED"
+            raise StrategyNotificationRecoveryError(error.code) from None
+        if not resync:
+            states[id(strategy)] = "RESYNC_REQUIRED"
+            raise StrategyNotificationRecoveryError("RESYNC_REQUIRED") from None
+        _move_aside(path)
         try:
             journal = StrategyNotificationJournal(
                 path, scope, retain_acked=retain_acked, retain_orders=retain_fee_orders
             )
-        except NotificationOutboxError as error:
-            if error.code != "RESYNC_REQUIRED":
-                states[id(strategy)] = "FAILED"
-                raise StrategyNotificationRecoveryError(error.code) from None
-            if not resync:
-                states[id(strategy)] = "RESYNC_REQUIRED"
-                raise StrategyNotificationRecoveryError("RESYNC_REQUIRED") from None
-            _move_aside(path)
-            try:
-                journal = StrategyNotificationJournal(
-                    path, scope, retain_acked=retain_acked, retain_orders=retain_fee_orders
-                )
-            except NotificationOutboxError as again:
-                states[id(strategy)] = "FAILED"
-                raise StrategyNotificationRecoveryError(again.code) from None
-        recovery = _NotificationRecovery(self, strategy, journal, generation)
+        except NotificationOutboxError as again:
+            states[id(strategy)] = "FAILED"
+            raise StrategyNotificationRecoveryError(again.code) from None
+    recovery = _NotificationRecovery(broker, strategy, journal, generation)
+    try:
+        delivered = recovery.redeliver()
+    except BaseException:
+        recovery.close()
+        raise
+    strategy.notify_order = recovery.notify_order
+    strategy.notify_trade = recovery.notify_trade
+    strategy._addnotification = recovery.addnotification
+    recoveries[id(strategy)] = recovery
+    states[id(strategy)] = "ACTIVE"
+    if route == _ROUTE_DIRECT:
+        # Close the "ledger booked, journal not written" crash window of a
+        # live fee correction (iteration 60, post-acceptance follow-up).
         try:
-            delivered = recovery.redeliver()
-        except BaseException:
-            recovery.close()
-            raise
-        strategy.notify_order = recovery.notify_order
-        strategy.notify_trade = recovery.notify_trade
-        strategy._addnotification = recovery.addnotification
-        recoveries[id(strategy)] = recovery
-        states[id(strategy)] = "ACTIVE"
-        if route == _ROUTE_DIRECT:
-            # Close the "ledger booked, journal not written" crash window of a
-            # live fee correction (iteration 60, post-acceptance follow-up).
-            try:
-                deliveries, fences = recovery.reconcile_ledger_fees(ledger)
-            except Exception as error:  # fail closed: the index cannot be trusted
-                recovery.fail(error, "index")
-                deliveries, fences = [], ["applied_fill_index_unavailable"]
-            for delivery in deliveries:
-                self.notifs.append(delivery)
-            if fences:
-                self._fence_durable_fee(fences[0])
-        return delivered
-
-    def strategy_notification_recovery_state(self, strategy):
-        """``ACTIVE``, ``RESYNC_REQUIRED``, ``FAILED`` or ``None`` (not bound)."""
-        recovery = (self._strategy_notification_recovery or {}).get(id(strategy))
-        if recovery is not None:
-            return recovery.state
-        return (self._strategy_notification_recovery_states or {}).get(id(strategy))
-
-    def _journal_strategy_notification(self, order):
-        """Journal one queued order notification; ``JournaledOrderNotification`` or ``None``."""
-
-        stash = self.__dict__.get("_durable_fill_rows")
-        fills = stash.pop(getattr(order, "ref", None), None) if stash else None
-        recoveries = self._strategy_notification_recovery
-        owner = getattr(order, "owner", None)
-        recovery = recoveries.get(id(owner)) if recoveries else None
-        if recovery is None:
-            return None
-        if getattr(getattr(order, "p", None), "simulated", False):
-            return None  # never queued for the Strategy
-        if order.exectype == order.Historical and not order.histnotify:
-            return None  # never delivered to notify_order
-        try:
-            return recovery.journal_order_notification(order, fills)
-        except Exception as error:  # fail closed: recovery would have a hole
-            recovery.fail(error, "journal")
-            return None
-
-    def _stash_durable_fill(self, trade_key, order, quantity, price, fee, currency, update):
-        """Keep one applied (or fee-corrected) fill for the order's next journaled notification.
-
-        Only fills identified by a provider or client order id are indexed: a
-        per-process order ref does not identify the fill after a restart.
-        """
-        if not self._strategy_notification_recovery or not trade_key:
-            return
-        if not (self._remote_external_order_id(update) or self._remote_client_order_id(update)):
-            return
-        rows = self.__dict__.setdefault("_durable_fill_rows", {})
-        rows.setdefault(order.ref, {})[trade_key] = (quantity, price, fee, currency)
-
-    def _flush_durable_fills(self, order):
-        """Index stashed fills of ``order`` now (its notification was journaled before)."""
-        stash = self.__dict__.get("_durable_fill_rows")
-        fills = stash.pop(getattr(order, "ref", None), None) if stash else None
-        recoveries = self._strategy_notification_recovery
-        recovery = recoveries.get(id(getattr(order, "owner", None))) if recoveries else None
-        if not fills or recovery is None:
-            return
-        try:
-            recovery.index_order_fills(order, fills)
-        except Exception as error:  # fail closed: a later correction would be missed
+            deliveries, fences = recovery.reconcile_ledger_fees(ledger)
+        except Exception as error:  # fail closed: the index cannot be trusted
             recovery.fail(error, "index")
+            deliveries, fences = [], ["applied_fill_index_unavailable"]
+        for delivery in deliveries:
+            broker.notifs.append(delivery)
+        if fences:
+            broker._fence_durable_fee(fences[0])
+    return delivered
 
-    def _mark_fee_corrections_delivered(self, order):
-        """An earlier process delivered (or replayed) ``order``'s corrections."""
-        sequences = [
-            entry.get("sequence")
-            for entry in _fee_corrections(order)
-            if type(entry.get("sequence")) is int
-        ]
-        owner = getattr(order, "owner", None)
-        if sequences and owner is not None:
-            applied = owner.__dict__.setdefault("_fee_corrections_applied", {})
-            applied[order.ref] = max(applied.get(order.ref, 0), max(sequences))
 
-    def _journal_ledger_fee_intent(self, order):
-        """Before ``_sync_direct_ledger`` books an unjournaled fee correction."""
-        recoveries = self._strategy_notification_recovery
-        if not recoveries or getattr(self, "_direct_strategy_ledger", None) is None:
-            return
-        recovery = recoveries.get(id(getattr(order, "owner", None)))
-        if recovery is None or recovery.state != "ACTIVE":
-            return
-        journaled = _info_int(order, "fee_corrections_journaled")
-        if not any(
-            type(entry.get("sequence")) is int and entry["sequence"] > journaled
-            for entry in _fee_corrections(order)
-        ):
-            return
-        identity = _order_identity(order, recovery.nonce)
-        if not _durable(identity):
-            return
-        get = getattr(getattr(order, "info", None), "get", None)
-        totals = (get("provider_fee_totals") if callable(get) else None) or {}
-        try:
-            recovery.write_ledger_fee_intent(identity, totals)
-        except Exception as error:  # fail closed: the window would stay open
-            recovery.fail(error, "journal")
+def strategy_notification_recovery_state(broker, strategy):
+    """``ACTIVE``, ``RESYNC_REQUIRED``, ``FAILED`` or ``None`` (not bound)."""
+    recovery = (broker._strategy_notification_recovery or {}).get(id(strategy))
+    if recovery is not None:
+        return recovery.state
+    return (broker._strategy_notification_recovery_states or {}).get(id(strategy))
 
-    def fee_correction_fence(self):
-        """Why a late fee correction without a live order fenced trading, or ``None``."""
-        return self.__dict__.get("_durable_fee_correction_fence")
 
-    def _fence_durable_fee(self, reason):
-        self.__dict__["_durable_fee_correction_fence"] = reason
-        self._trading_enabled = False
-        freeze = getattr(getattr(self, "store", None), "freeze_openings", None)
-        if callable(freeze):
-            freeze("fill_fee_correction_unprojectable")
-        _logger.error("late fee correction cannot be projected; trading disabled (%s)", reason)
-        return "fee_fenced"
+def _journal_strategy_notification(broker, order):
+    """Journal one queued order notification; ``JournaledOrderNotification`` or ``None``."""
 
-    def _apply_durable_fill_fee(self, trade_key, update):
-        """A fill an earlier process applied, reported again: at most a fee correction.
-
-        Used when no live order takes the report (``_lookup_order`` found
-        none). Returns ``None`` when no bound journal indexes the fill (the
-        caller keeps its unmatched handling), else ``"ignored"`` (same fee,
-        or another quantity/price/no fee: never a new fill), ``"fee_fenced"``
-        (lower fee, another currency, a fill booked without a fee, or a
-        ledger divergence) or ``"fee_corrected"``.
-        """
-        recoveries = self._strategy_notification_recovery
-        if not recoveries or not trade_key:
-            return None
-        if not (self._remote_external_order_id(update) or self._remote_client_order_id(update)):
-            return None
-        fill_key = fill_index_key(trade_key)
-        misses = self.__dict__.setdefault("_durable_fill_misses", set())
-        if fill_key in misses:
-            return None
-        for recovery in list(recoveries.values()):
-            if recovery.state != "ACTIVE":
-                continue
-            try:
-                found = recovery.durable_fill(fill_key)
-            except Exception as error:  # fail closed: the index cannot be trusted
-                recovery.fail(error, "index")
-                return self._fence_durable_fee("applied_fill_index_unavailable")
-            if found is not None:
-                return self._correct_durable_fill(recovery, fill_key, *found, update)
-        if len(misses) >= _MAX_CACHE:
-            misses.clear()
-        misses.add(fill_key)
+    stash = broker.__dict__.get("_durable_fill_rows")
+    fills = stash.pop(getattr(order, "ref", None), None) if stash else None
+    recoveries = broker._strategy_notification_recovery
+    owner = getattr(order, "owner", None)
+    recovery = recoveries.get(id(owner)) if recoveries else None
+    if recovery is None:
+        return None
+    if getattr(getattr(order, "p", None), "simulated", False):
+        return None  # never queued for the Strategy
+    if order.exectype == order.Historical and not order.histnotify:
+        return None  # never delivered to notify_order
+    try:
+        return recovery.journal_order_notification(order, fills)
+    except Exception as error:  # fail closed: recovery would have a hole
+        recovery.fail(error, "journal")
         return None
 
-    def _correct_durable_fill(self, recovery, fill_key, order_key, fill, update):
-        amount, _error = self._normalized_commission(update)
-        if amount is None:
-            return "ignored"
-        value = self._extract_update_value
-        quantity = self._neutral_decimal(value(update, "quantity"), positive=True)
-        price = self._neutral_decimal(value(update, "price"), positive=True)
-        if (
-            fill.get("quantity") is None
-            or quantity != _Decimal(fill["quantity"])
-            or price != _Decimal(fill["price"])
-        ):
-            return "ignored"
-        reported = _Decimal(str(amount))
-        currency = self._extract_update_value(update, "fee_currency")
-        currency = currency if type(currency) is str and currency else None
-        booked = None if fill.get("fee") is None else _Decimal(fill["fee"])
-        if booked is not None and reported == booked and currency == fill.get("currency"):
-            return "ignored"
-        if booked is None or currency is None or currency != fill.get("currency"):
-            return self._fence_durable_fee("fee_currency_or_basis_mismatch")
-        if reported < booked:
-            return self._fence_durable_fee("fee_regressed")
-        try:
-            outcome = recovery.book_durable_correction(
-                fill_key,
-                order_key,
-                fill,
-                reported,
-                currency,
-                getattr(self, "_direct_strategy_ledger", None),
-            )
-        except Exception as error:  # the ledger may have moved: a re-delivery completes it
-            recovery.fail(error, "journal")
-            return self._fence_durable_fee("fee_correction_journal_failed")
-        if type(outcome) is str:
-            return self._fence_durable_fee(outcome)
-        if outcome.entries:
-            self.notifs.append(outcome)
-        return "fee_corrected"
 
-    def close_strategy_notification_recovery(self) -> None:
-        notifs = getattr(self, "notifs", None)
-        if notifs:
-            # Journaled and unacknowledged: replayed when recovery is bound again.
-            kept = [n for n in notifs if type(n) is not DurableFeeCorrectionDelivery]
-            if len(kept) != len(notifs):
-                notifs.clear()
-                notifs.extend(kept)
-        for recovery in (self._strategy_notification_recovery or {}).values():
-            recovery.restore()
-            recovery.close()
-        self._strategy_notification_recovery = None
+def _stash_durable_fill(broker, trade_key, order, quantity, price, fee, currency, update):
+    """Keep one applied (or fee-corrected) fill for the order's next journaled notification.
+
+    Only fills identified by a provider or client order id are indexed: a
+    per-process order ref does not identify the fill after a restart.
+    """
+    if not broker._strategy_notification_recovery or not trade_key:
+        return
+    if not (broker._remote_external_order_id(update) or broker._remote_client_order_id(update)):
+        return
+    rows = broker.__dict__.setdefault("_durable_fill_rows", {})
+    rows.setdefault(order.ref, {})[trade_key] = (quantity, price, fee, currency)
+
+
+def _flush_durable_fills(broker, order):
+    """Index stashed fills of ``order`` now (its notification was journaled before)."""
+    stash = broker.__dict__.get("_durable_fill_rows")
+    fills = stash.pop(getattr(order, "ref", None), None) if stash else None
+    recoveries = broker._strategy_notification_recovery
+    recovery = recoveries.get(id(getattr(order, "owner", None))) if recoveries else None
+    if not fills or recovery is None:
+        return
+    try:
+        recovery.index_order_fills(order, fills)
+    except Exception as error:  # fail closed: a later correction would be missed
+        recovery.fail(error, "index")
+
+
+def _mark_fee_corrections_delivered(broker, order):
+    """An earlier process delivered (or replayed) ``order``'s corrections."""
+    sequences = [
+        entry.get("sequence")
+        for entry in _fee_corrections(order)
+        if type(entry.get("sequence")) is int
+    ]
+    owner = getattr(order, "owner", None)
+    if sequences and owner is not None:
+        applied = owner.__dict__.setdefault("_fee_corrections_applied", {})
+        applied[order.ref] = max(applied.get(order.ref, 0), max(sequences))
+
+
+def _journal_ledger_fee_intent(broker, order):
+    """Before ``_sync_direct_ledger`` books an unjournaled fee correction."""
+    recoveries = broker._strategy_notification_recovery
+    if not recoveries or getattr(broker, "_direct_strategy_ledger", None) is None:
+        return
+    recovery = recoveries.get(id(getattr(order, "owner", None)))
+    if recovery is None or recovery.state != "ACTIVE":
+        return
+    journaled = _info_int(order, "fee_corrections_journaled")
+    if not any(
+        type(entry.get("sequence")) is int and entry["sequence"] > journaled
+        for entry in _fee_corrections(order)
+    ):
+        return
+    identity = _order_identity(order, recovery.nonce)
+    if not _durable(identity):
+        return
+    get = getattr(getattr(order, "info", None), "get", None)
+    totals = (get("provider_fee_totals") if callable(get) else None) or {}
+    try:
+        recovery.write_ledger_fee_intent(identity, totals)
+    except Exception as error:  # fail closed: the window would stay open
+        recovery.fail(error, "journal")
+
+
+def fee_correction_fence(broker):
+    """Why a late fee correction without a live order fenced trading, or ``None``."""
+    return broker.__dict__.get("_durable_fee_correction_fence")
+
+
+def _fence_durable_fee(broker, reason):
+    broker.__dict__["_durable_fee_correction_fence"] = reason
+    broker._trading_enabled = False
+    freeze = getattr(getattr(broker, "store", None), "freeze_openings", None)
+    if callable(freeze):
+        freeze("fill_fee_correction_unprojectable")
+    _logger.error("late fee correction cannot be projected; trading disabled (%s)", reason)
+    return "fee_fenced"
+
+
+def _apply_durable_fill_fee(broker, trade_key, update):
+    """A fill an earlier process applied, reported again: at most a fee correction.
+
+    Used when no live order takes the report (``_lookup_order`` found
+    none). Returns ``None`` when no bound journal indexes the fill (the
+    caller keeps its unmatched handling), else ``"ignored"`` (same fee,
+    or another quantity/price/no fee: never a new fill), ``"fee_fenced"``
+    (lower fee, another currency, a fill booked without a fee, or a
+    ledger divergence) or ``"fee_corrected"``.
+    """
+    recoveries = broker._strategy_notification_recovery
+    if not recoveries or not trade_key:
+        return None
+    if not (broker._remote_external_order_id(update) or broker._remote_client_order_id(update)):
+        return None
+    fill_key = fill_index_key(trade_key)
+    misses = broker.__dict__.setdefault("_durable_fill_misses", set())
+    if fill_key in misses:
+        return None
+    for recovery in list(recoveries.values()):
+        if recovery.state != "ACTIVE":
+            continue
+        try:
+            found = recovery.durable_fill(fill_key)
+        except Exception as error:  # fail closed: the index cannot be trusted
+            recovery.fail(error, "index")
+            return broker._fence_durable_fee("applied_fill_index_unavailable")
+        if found is not None:
+            return broker._correct_durable_fill(recovery, fill_key, *found, update)
+    if len(misses) >= _MAX_CACHE:
+        misses.clear()
+    misses.add(fill_key)
+    return None
+
+
+def _correct_durable_fill(broker, recovery, fill_key, order_key, fill, update):
+    amount, _error = broker._normalized_commission(update)
+    if amount is None:
+        return "ignored"
+    value = broker._extract_update_value
+    quantity = broker._neutral_decimal(value(update, "quantity"), positive=True)
+    price = broker._neutral_decimal(value(update, "price"), positive=True)
+    if (
+        fill.get("quantity") is None
+        or quantity != _Decimal(fill["quantity"])
+        or price != _Decimal(fill["price"])
+    ):
+        return "ignored"
+    reported = _Decimal(str(amount))
+    currency = broker._extract_update_value(update, "fee_currency")
+    currency = currency if type(currency) is str and currency else None
+    booked = None if fill.get("fee") is None else _Decimal(fill["fee"])
+    if booked is not None and reported == booked and currency == fill.get("currency"):
+        return "ignored"
+    if booked is None or currency is None or currency != fill.get("currency"):
+        return broker._fence_durable_fee("fee_currency_or_basis_mismatch")
+    if reported < booked:
+        return broker._fence_durable_fee("fee_regressed")
+    try:
+        outcome = recovery.book_durable_correction(
+            fill_key,
+            order_key,
+            fill,
+            reported,
+            currency,
+            getattr(broker, "_direct_strategy_ledger", None),
+        )
+    except Exception as error:  # the ledger may have moved: a re-delivery completes it
+        recovery.fail(error, "journal")
+        return broker._fence_durable_fee("fee_correction_journal_failed")
+    if type(outcome) is str:
+        return broker._fence_durable_fee(outcome)
+    if outcome.entries:
+        broker.notifs.append(outcome)
+    return "fee_corrected"
+
+
+def close_strategy_notification_recovery(broker) -> None:
+    notifs = getattr(broker, "notifs", None)
+    if notifs:
+        # Journaled and unacknowledged: replayed when recovery is bound again.
+        kept = [n for n in notifs if type(n) is not DurableFeeCorrectionDelivery]
+        if len(kept) != len(notifs):
+            notifs.clear()
+            notifs.extend(kept)
+    for recovery in (broker._strategy_notification_recovery or {}).values():
+        recovery.restore()
+        recovery.close()
+    broker._strategy_notification_recovery = None

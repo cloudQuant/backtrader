@@ -32,7 +32,7 @@ from decimal import Decimal
 import pytest
 
 import backtrader as bt
-from backtrader.brokers._execution_parent_projection import (
+from backtrader.brokers.btapibroker._execution_parent_projection import (
     CHILD_STATES,
     CODES,
     apply_position_delta,

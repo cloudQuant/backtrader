@@ -16,8 +16,8 @@ import pytest
 
 import backtrader
 import backtrader.brokers
-from backtrader.brokers import _execution_parent_projection as module
-from backtrader.brokers._execution_parent_projection import CODES
+from backtrader.brokers.btapibroker import _execution_parent_projection as module
+from backtrader.brokers.btapibroker._execution_parent_projection import CODES
 
 from ._support import Ports, child, fill, make_order, projection, status
 
@@ -33,8 +33,8 @@ ALLOWED_IMPORTS = {
     "dataclasses",
     "decimal",
     "types",
-    "..order",
-    "..position",
+    "...order",
+    "...position",
 }
 FORBIDDEN_CALLS = {
     "make_order",
@@ -121,7 +121,7 @@ def test_module_does_not_introduce_a_metaclass():
 def test_clean_interpreter_import_loads_no_sdk_or_provider_module():
     script = (
         "import sys\n"
-        "import backtrader.brokers._execution_parent_projection as m\n"
+        "import backtrader.brokers.btapibroker._execution_parent_projection as m\n"
         "bad = sorted(name for name in sys.modules if name.startswith('bt_api'))\n"
         "assert not bad, bad\n"
         "assert m.SCHEMA == 'execution.parent_projection/v1'\n"

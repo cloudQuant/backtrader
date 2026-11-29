@@ -5,7 +5,7 @@ UNIT: calls the real direct-mode snapshot writer with synthetic position legs.
 
 from types import SimpleNamespace
 
-from backtrader.brokers._btapi_direct_mode import BtApiDirectModeMixin
+from backtrader.brokers.btapibroker._btapi_direct_mode import _direct_write_snapshot
 
 
 class _SnapshotRecorder:
@@ -17,7 +17,8 @@ class _SnapshotRecorder:
 
 
 class _SnapshotWriter:
-    _direct_write_snapshot = BtApiDirectModeMixin._direct_write_snapshot
+    def _direct_write_snapshot(self):
+        return _direct_write_snapshot(self)
 
     def __init__(self):
         self._direct_uuid = "strategy-uuid"

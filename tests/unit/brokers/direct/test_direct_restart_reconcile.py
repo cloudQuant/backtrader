@@ -411,7 +411,7 @@ def test_marker_without_complete_order_list_is_kept_and_blocks(env):
 
 
 def test_one_way_net_position_reconciles_against_the_long_or_short_leg():
-    from backtrader.brokers._btapi_direct_mode import _leg_fact
+    from backtrader.brokers.btapibroker._btapi_direct_mode import _leg_fact
 
     long_net = _leg_fact(position("net", 2))
     assert (long_net.side, long_net.total) == ("long", 2.0)

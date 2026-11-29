@@ -522,7 +522,7 @@ def main(argv=None):
         report("BLOCKED", error_code="credentials_unavailable", detail=str(exc))
         return EXIT_BLOCKED
 
-    from backtrader.brokers._btapi_direct_mode import DirectModeError, DirectStartStopped
+    from backtrader.brokers.btapibroker._btapi_direct_mode import DirectModeError, DirectStartStopped
 
     store = create_store(config, credentials, config_path)
     credentials.clear()

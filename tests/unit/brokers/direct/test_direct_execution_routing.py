@@ -38,7 +38,7 @@ from bt_api_py.execution_routing import (
 )
 from bt_api_py.gateway_direct_client import GatewayClientRoute
 
-from backtrader.brokers.btapibroker import BtApiBroker
+from backtrader.brokers.btapibroker import DirectBtApiBroker as BtApiBroker
 
 from ._fakes import (
     SYMBOL,

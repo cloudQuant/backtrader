@@ -57,7 +57,7 @@ def make_order(
     feed=None,
 ):
     """Build a real BT order and the declared binding derived from it."""
-    from backtrader.brokers._execution_parent_projection import order_binding
+    from backtrader.brokers.btapibroker._execution_parent_projection import order_binding
 
     feed = make_feed() if feed is None else feed
     cls = bt.BuyOrder if side == "buy" else bt.SellOrder
@@ -233,7 +233,7 @@ class Ports:
 
 
 def projection(ports, restore=None):
-    from backtrader.brokers._execution_parent_projection import ExecutionParentProjection
+    from backtrader.brokers.btapibroker._execution_parent_projection import ExecutionParentProjection
 
     return ExecutionParentProjection(
         binding_port=ports,

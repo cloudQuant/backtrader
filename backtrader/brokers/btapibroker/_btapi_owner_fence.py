@@ -30,7 +30,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Mapping
 
-from ..utils.log_message import get_logger
+from ...utils.log_message import get_logger
 
 _LOG = get_logger(__name__)
 
@@ -165,97 +165,95 @@ def finish_dispatch_lease(lease, outcome) -> None:
         _LOG.warning("account-owner dispatch lease could not record its outcome")
 
 
-class AccountOwnerFenceBrokerMixin:
-    """Gate provider writes on the persisted account-owner generation."""
+def bind_account_owner(broker, handoff, owner_id):
+    """Dispatch only while ``owner_id`` owns ``handoff`` and holds its host lock.
 
-    _account_owner_fence = None
+    The generation is pinned at bind time; after a handoff to another
+    owner (or back again) this Broker instance never dispatches again.
+    """
 
-    def bind_account_owner(self, handoff, owner_id):
-        """Dispatch only while ``owner_id`` owns ``handoff`` and holds its host lock.
-
-        The generation is pinned at bind time; after a handoff to another
-        owner (or back again) this Broker instance never dispatches again.
-        """
-
-        if type(handoff) not in _handoff_types():
-            raise ValueError("a bt_api_py AccountOwnerHandoff is required")
-        if self._account_owner_fence is not None:
-            raise ValueError("this broker is already bound to an account owner")
-        if getattr(handoff, "binding", None) is None:
-            raise ValueError("an account-bound coordination handoff is required")
-        if not _account_references_match(self, handoff):
-            raise ValueError("owner and strategy ledger account references differ")
-        owner, generation = handoff.owner
-        if owner != owner_id or handoff.stage is not None:
-            raise ValueError("owner_id is not the current account owner")
-        if handoff.holds_owner_lock != owner_id:
-            raise ValueError(
-                "this process does not hold the host owner lock (or writer lease) for owner_id"
-            )
-        fence = AccountOwnerDispatchFence(self, handoff, owner_id, generation)
-        store = getattr(self, "store", None)
-        bind_store = getattr(store, "bind_account_owner_fence", None)
-        if callable(bind_store):
-            # The Store worker takes the SDK dispatch lease at the exit.
-            bind_store(fence)
-        elif self._uses_async_commands():
-            raise ValueError("queued provider writes need a Store that holds dispatch leases")
-        self._account_owner_fence = fence
-        return generation
-
-    def _account_owner_fence_error(self):
-        fence = self._account_owner_fence
-        if fence is None:
-            return None
-        if not fence.scope_matches():
-            return (
-                "account_owner_scope_mismatch",
-                "Owner and strategy ledger account references conflict",
-            )
-        if fence():
-            return None
-        return (
-            "account_owner_fenced",
-            "This process is not the current account owner generation; nothing was sent",
+    if type(handoff) not in _handoff_types():
+        raise ValueError("a bt_api_py AccountOwnerHandoff is required")
+    if broker._account_owner_fence is not None:
+        raise ValueError("this broker is already bound to an account owner")
+    if getattr(handoff, "binding", None) is None:
+        raise ValueError("an account-bound coordination handoff is required")
+    if not _account_references_match(broker, handoff):
+        raise ValueError("owner and strategy ledger account references differ")
+    owner, generation = handoff.owner
+    if owner != owner_id or handoff.stage is not None:
+        raise ValueError("owner_id is not the current account owner")
+    if handoff.holds_owner_lock != owner_id:
+        raise ValueError(
+            "this process does not hold the host owner lock (or writer lease) for owner_id"
         )
+    fence = AccountOwnerDispatchFence(broker, handoff, owner_id, generation)
+    store = getattr(broker, "store", None)
+    bind_store = getattr(store, "bind_account_owner_fence", None)
+    if callable(bind_store):
+        # The Store worker takes the SDK dispatch lease at the exit.
+        bind_store(fence)
+    elif broker._uses_async_commands():
+        raise ValueError("queued provider writes need a Store that holds dispatch leases")
+    broker._account_owner_fence = fence
+    return generation
 
-    def _account_owner_dispatch_intent(self, order, operation):
-        info = getattr(order, "info", None)
-        get = getattr(info, "get", None)
-        intent = None
-        if callable(get):
-            for key in ("client_order_id", "strategy_ledger_intent_id", "account_owner_intent"):
-                value = get(key)
-                if type(value) is str and value:
-                    intent = value
-                    break
-        if intent is None:
-            intent = f"bt-order:{uuid.uuid4().hex}"
-            if hasattr(order, "addinfo"):
-                order.addinfo(account_owner_intent=intent)
-        return intent if operation == "submit" else f"{operation}:{intent}"
 
-    def _acquire_account_owner_lease(self, operation, order):
-        """Return ``(lease, fence_error)`` for a synchronous Store write.
+def _account_owner_fence_error(broker):
+    fence = broker._account_owner_fence
+    if fence is None:
+        return None
+    if not fence.scope_matches():
+        return (
+            "account_owner_scope_mismatch",
+            "Owner and strategy ledger account references conflict",
+        )
+    if fence():
+        return None
+    return (
+        "account_owner_fenced",
+        "This process is not the current account owner generation; nothing was sent",
+    )
 
-        Queued Stores take the lease in their command worker instead.
-        """
 
-        fence = self._account_owner_fence
-        if fence is None or self._uses_async_commands():
-            return None, None
-        try:
-            lease = fence.acquire_dispatch_lease(
-                operation, self._account_owner_dispatch_intent(order, operation)
-            )
-        except AccountOwnerLeaseRefused as error:
-            if error.code in _FENCED_CODES:
-                code = "account_owner_fenced"
-            elif error.code == "HANDOFF_DISPATCH_INTENT_ALREADY_SENT":
-                code = "account_owner_intent_already_sent"
-            elif error.code.startswith("HANDOFF_DISPATCH_INTENT_"):
-                code = "account_owner_intent_unresolved"
-            else:
-                code = error.code
-            return None, (code, "The account-owner dispatch lease was refused; nothing was sent")
-        return lease, None
+def _account_owner_dispatch_intent(broker, order, operation):
+    info = getattr(order, "info", None)
+    get = getattr(info, "get", None)
+    intent = None
+    if callable(get):
+        for key in ("client_order_id", "strategy_ledger_intent_id", "account_owner_intent"):
+            value = get(key)
+            if type(value) is str and value:
+                intent = value
+                break
+    if intent is None:
+        intent = f"bt-order:{uuid.uuid4().hex}"
+        if hasattr(order, "addinfo"):
+            order.addinfo(account_owner_intent=intent)
+    return intent if operation == "submit" else f"{operation}:{intent}"
+
+
+def _acquire_account_owner_lease(broker, operation, order):
+    """Return ``(lease, fence_error)`` for a synchronous Store write.
+
+    Queued Stores take the lease in their command worker instead.
+    """
+
+    fence = broker._account_owner_fence
+    if fence is None or broker._uses_async_commands():
+        return None, None
+    try:
+        lease = fence.acquire_dispatch_lease(
+            operation, broker._account_owner_dispatch_intent(order, operation)
+        )
+    except AccountOwnerLeaseRefused as error:
+        if error.code in _FENCED_CODES:
+            code = "account_owner_fenced"
+        elif error.code == "HANDOFF_DISPATCH_INTENT_ALREADY_SENT":
+            code = "account_owner_intent_already_sent"
+        elif error.code.startswith("HANDOFF_DISPATCH_INTENT_"):
+            code = "account_owner_intent_unresolved"
+        else:
+            code = error.code
+        return None, (code, "The account-owner dispatch lease was refused; nothing was sent")
+    return lease, None

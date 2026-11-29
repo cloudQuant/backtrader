@@ -1,6 +1,6 @@
 """Apply the read-only Execution parent projection onto routed BT orders.
 
-Iteration 65 step 65.07.  :mod:`backtrader.brokers._execution_parent_projection`
+Iteration 65 step 65.07.  :mod:`backtrader.brokers.btapibroker._execution_parent_projection`
 turns injected Execution parent facts into immutable BT-facing facts
 (:class:`ParentOrderFact`, :class:`ParentNotification`,
 :class:`PositionDelta`).  This module is the application side: it keeps one
@@ -51,7 +51,7 @@ from ._execution_parent_projection import (
     PositionDelta,
     order_binding,
 )
-from ..order import Order
+from ...order import Order
 
 SCHEMA = "execution.parent_projection_apply/v1"
 

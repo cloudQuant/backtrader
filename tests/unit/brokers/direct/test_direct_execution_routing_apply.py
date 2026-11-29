@@ -34,9 +34,9 @@ from bt_api_py.execution_routing import (
 )
 from bt_api_py.gateway_direct_client import GatewayClientRoute
 
-from backtrader.brokers._execution_parent_projection import apply_position_delta
-from backtrader.brokers._execution_routing_apply import ExecutionRoutingApplication
-from backtrader.brokers.btapibroker import BtApiBroker
+from backtrader.brokers.btapibroker._execution_parent_projection import apply_position_delta
+from backtrader.brokers.btapibroker._execution_routing_apply import ExecutionRoutingApplication
+from backtrader.brokers.btapibroker import DirectBtApiBroker as BtApiBroker
 
 from ._fakes import (
     SYMBOL,
