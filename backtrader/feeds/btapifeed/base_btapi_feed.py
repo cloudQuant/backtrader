@@ -31,24 +31,16 @@ from ..livefeed import LiveFeedBase
 # BtApiFeed implementation (moved from btapifeed.py, iteration 77 G3a/I77-20)
 # ---------------------------------------------------------------------------
 import collections
-from collections.abc import Mapping
-import copy
-from dataclasses import replace
-import datetime as _dt
-import math
 import threading
 import time as _time
-from types import MappingProxyType, SimpleNamespace
 
-from ...channel import Event, EventPriority
+from ...channel import Event
 from ...dataseries import TimeFrame
-from ...events import BarEvent
-from ...utils.bar_projection import normalize_bar as _normalize_bar
-from ...utils.redaction import redact_diagnostic as _redact_diagnostic
-from ...utils import date2num
-from ...utils.log_message import get_logger, throttled_warning
-from .barrier import BarEvidence
-from .market_tick_adapter import (
+from ...utils.bar_projection import normalize_bar as _normalize_bar  # noqa: F401
+from ...utils.redaction import redact_diagnostic as _redact_diagnostic  # noqa: F401
+from ...utils.log_message import get_logger
+from .barrier import BarEvidence  # noqa: F401
+from .market_tick_adapter import (  # noqa: F401
     MarketTickAdapterError,
     adapt_market_tick_event,
     ingest_market_tick_event,
@@ -57,7 +49,6 @@ from .market_tick_adapter import (
 from ._btapi_cohort import (
     _COHORT_MISSING,
     _LIVE_COHORT_EXTRA_LINES,
-    _tick_value,
 )
 
 # Tick-quality flags, qualification DTOs and shared time helpers were moved to
@@ -118,6 +109,10 @@ from ._btapi_feed_time import (  # noqa: F401
     _tick_mark_source,
     _tick_timestamp,
 )
+
+import backtrader.feeds.btapifeed._btapi_feed_calendar_methods as _calendar_methods
+import backtrader.feeds.btapifeed._btapi_feed_health as _feed_health
+import backtrader.feeds.btapifeed._btapi_feed_ticks as _feed_ticks
 
 __all__ = [
     "BaseBtApiFeed",
@@ -835,9 +830,11 @@ class BtApiFeed(BaseBtApiFeed):
     # values is a refused revision. All three are dropped, counted and logged;
     # Tick-timeframe feeds (many events per timestamp) are not checked.
 
+    # -- _feed_health logic moved to _feed_health.py (plan-B, iter 77 G3a); thin shells:
+
     def bar_integrity_counts(self):
         """Counts of dropped bars, including unknown and unfinished finality."""
-        return dict(self._bar_integrity)
+        return _feed_health.bar_integrity_counts(self)
 
     def tick_ingest_error_counts(self):
         """Counts of real-time SDK ticks dropped per finite ingestion error code.
@@ -845,7 +842,123 @@ class BtApiFeed(BaseBtApiFeed):
         ``OUT_OF_ORDER_EVENT_TIME`` counts ticks dropped because their exchange
         time went backwards (D62-38).
         """
-        return dict(self._tick_ingest_errors)
+        return _feed_health.tick_ingest_error_counts(self)
+
+    def _record_tick_ingest_error(self, event, code):
+        """Drop one SDK tick that cannot enter data lines (D62-27).
+
+        The tick is never projected with a substituted time. The feed stays
+        non-tradable until a later tick is admitted; the drop is counted,
+        closed in Store accounting, and logged through the throttled logger
+        (full message once per code, repeats summarized).
+        """
+        return _feed_health._record_tick_ingest_error(self, event, code)
+
+    def _drop_regressed_tick(self, tick):
+        """Drop one real-time tick whose exchange time went backwards (D62-38).
+
+        Counted under ``OUT_OF_ORDER_EVENT_TIME`` in
+        :meth:`tick_ingest_error_counts`, closed in Store accounting and logged
+        through the throttled logger. It is not dispatched, does not enter a
+        bar, does not move the event-time watermark and does not replace the
+        last admitted tick's trade qualification.
+        """
+        return _feed_health._drop_regressed_tick(self, tick)
+
+    @staticmethod
+    def _bar_health_failure(bar):
+        """Return a finite reason when a bar carries invalid continuity evidence."""
+        return _feed_health._bar_health_failure(bar)
+
+    def _live_store_health_failure(self):
+        """Read optional Store readiness without breaking legacy Store adapters."""
+        return _feed_health._live_store_health_failure(self)
+
+    def _mark_stream_unhealthy(self, reason):
+        """Project a finite Store/bar failure through the existing status path."""
+        return _feed_health._mark_stream_unhealthy(self, reason)
+
+    def _recover_live_bar_continuity(self, bar):
+        """Restore a delayed Feed only after an accepted bar attests recovery."""
+        return _feed_health._recover_live_bar_continuity(self, bar)
+
+    def _mark_live_bar_dropped(self, bar, reason):
+        """Optionally close Store accounting for one refused live bar."""
+        return _feed_health._mark_live_bar_dropped(self, bar, reason)
+
+    def _record_line_bar_quality(self, bar, line_time, source):
+        """Remember the quality of the bar about to be written to the lines."""
+        return _feed_health._record_line_bar_quality(self, bar, line_time, source)
+
+    def line_bar_quality(self):
+        """Quality of the bar now at ``[0]`` on this feed's lines (iteration 62).
+
+        Returns a :class:`FeedLineBarQuality`, or ``None`` when no bar was
+        published by this feed or the lines no longer hold the bar it
+        published last. A bar that entered the lines with incomplete volume
+        (``incomplete_volume_bars="lines"``) has ``complete=False``,
+        ``volume_complete=False`` and its volume flags in ``quality_flags``;
+        the same facts are on its BarEvent in ``notify_bar``.
+        """
+        return _feed_health.line_bar_quality(self)
+
+    def valuation_mark(self, max_age=None):
+        """Price on this feed's lines for strategy valuation (iteration 60, 60.11-A5/F6).
+
+        Returns ``(price: Decimal, as_of_utc: datetime, source: str)``.
+        ``as_of_utc`` is the provider/exchange event time the price belongs
+        to: a bar's close time, or a tick's own event time. Eligible only
+        when the value on the lines is the one this feed itself published
+        from an accepted source (:attr:`valuation_mark_sources`), its price
+        is finite and positive, and ``now - as_of_utc`` (``now`` from this
+        feed's injected ``clock`` param, the wall clock otherwise) is neither
+        negative beyond ``receive_time_max_age`` nor greater than the
+        tighter of :attr:`valuation_mark_max_age` and ``max_age`` seconds.
+        Otherwise raises ``ValueError`` whose ``code`` attribute is a finite
+        reason; never guesses.
+        """
+        return _feed_health.valuation_mark(self, max_age)
+
+    def _mark_event_dropped(self, event_data, reason):
+        """Close Store conservation accounting for an undispatched feed event."""
+        return _feed_health._mark_event_dropped(self, event_data, reason)
+
+    def _handle_event_health(self, event_data):
+        """Emit feed status transitions and tell callers whether data is unsafe."""
+        return _feed_health._handle_event_health(self, event_data)
+
+    def _note_stream_recovery(self):
+        """Leave LIVE while the Store's tick channel is in recovery (D62-38 point 7).
+
+        A disconnected source delivers no tick, so no tick can degrade this
+        feed: SimNow 2026-11-07 showed a feed staying LIVE through a front
+        disconnect. When a poll returns nothing and the Store reports its
+        channel in recovery (e.g. a lost CTP source being replaced), the feed
+        turns DELAYED; the next healthy tick of the resynced channel makes it
+        LIVE again (see ``_handle_event_health``). Called only while LIVE.
+        """
+        return _feed_health._note_stream_recovery(self)
+
+    def _log_degraded(self, event_data, continuity, stale):
+        """Log at a LIVE -> DELAYED transition why the feed left LIVE.
+
+        The DELAYED status alone does not say whether the provider's continuity,
+        a stale clock or this feed's own data checks stopped it; e.g. every
+        price off the configured ``price_tick`` grid (a contract configured
+        with the wrong tick) keeps a feed DELAYED with no order ever tried.
+        Throttled per feed: repeated transitions of a flapping source within
+        the throttle window are summarized, not logged one by one.
+        """
+        return _feed_health._log_degraded(self, event_data, continuity, stale)
+
+    def _warn_delayed(self, cause, stale_reason, flags):
+        """One throttled DELAYED line per feed: cause, reason, quality flags, tick."""
+        return _feed_health._warn_delayed(self, cause, stale_reason, flags)
+
+    def get_logging_health(self):
+        """Return the number of feed log-sink failures observed in this process."""
+        return _feed_health.get_logging_health(self)
+
 
     def historical_warmup_active(self):
         """Whether historical bars are still being replayed (D62-15a).
@@ -866,152 +979,20 @@ class BtApiFeed(BaseBtApiFeed):
     # reports STALE. Nothing here binds a strategy, authenticates a source or
     # authorizes trading.
 
+    # -- _calendar_methods logic moved to _calendar_methods.py (plan-B, iter 77 G3a); thin shells:
+
     def _calendar_query_scope(self, overrides):
         """Resolve one exact query scope without deriving it from the symbol."""
-        store = self.store or getattr(self, "_store", None)
-        if store is None:
-            return None, "STORE_UNAVAILABLE"
-        resolved = dict(self._calendar_scope)
-        for name in ("route", "venue", "kind", "product", "contract"):
-            value = overrides.get(name)
-            if value is not None:
-                if type(value) is not str or not value or value != value.strip():
-                    return None, "INVALID_QUERY_SCOPE"
-                resolved[name] = value
-        if resolved["route"] is None:
-            resolver = getattr(store, "_sdk_exchange", None)
-            if callable(resolver):
-                try:
-                    resolved["route"] = resolver(getattr(self, "_dataname", None))
-                except Exception:
-                    resolved["route"] = None
-        if any(
-            resolved[name] is None
-            for name in ("route", "venue", "kind", "product", "contract")
-        ):
-            return None, "CALENDAR_SCOPE_UNAVAILABLE"
-        return (
-            resolved["route"],
-            resolved["venue"],
-            resolved["kind"],
-            resolved["product"],
-            resolved["contract"],
-        ), None
+        return _calendar_methods._calendar_query_scope(self, overrides)
 
     def _calendar_query(self, scope, trading_day):
         """Query one exact trading day; failures become finite reason codes."""
-        store = self.store or getattr(self, "_store", None)
-        query = (
-            getattr(store, "trading_calendar_query", None) if store is not None else None
-        )
-        if not callable(query):
-            return None, "STORE_UNAVAILABLE"
-        route, venue, kind, product, contract = scope
-        try:
-            result = query(
-                route,
-                venue=venue,
-                kind=kind,
-                product=product,
-                contract=contract,
-                trading_day=trading_day,
-                mode="SIMULATION_ONLY",
-            )
-        except Exception:
-            return None, "READ_UNAVAILABLE"
-        reason = _bounded_calendar_reason(getattr(result, "reason", None))
-        if getattr(store, "_gateway_mode", False):
-            try:
-                from bt_api_py.gateway_strategy_calendar import GatewayCalendarQueryResult
-
-                if type(result) is not GatewayCalendarQueryResult:
-                    raise ValueError("gateway binding unavailable")
-                if result.status != "COMPLETE" and (
-                    result.binding is None or result.binding["load_status"] != "STALE"
-                ):
-                    return None, reason
-                if result.binding is None:
-                    raise ValueError("gateway binding unavailable")
-                values = dict(result.binding)
-                for name in ("bound_trading_day", "coverage_start", "coverage_end"):
-                    values[name] = _dt.date.fromisoformat(values[name])
-                binding = FeedGatewayCalendarBinding(
-                    registration_id=result.registration_id,
-                    service_epoch=result.service_epoch,
-                    **values,
-                )
-                windows = []
-                for item in result.windows:
-                    start = _dt.datetime.fromisoformat(item["start_utc"].replace("Z", "+00:00"))
-                    end = _dt.datetime.fromisoformat(item["end_utc"].replace("Z", "+00:00"))
-                    windows.append(_FeedGatewayWindow(
-                        window_id=item["window_id"], phase=item["phase"], trading_day=trading_day,
-                        start_utc=start, end_utc=end, start_local=start.astimezone(_SHANGHAI),
-                        end_local=end.astimezone(_SHANGHAI),
-                    ))
-                return _FeedGatewayQuery(
-                    tuple(windows), binding,
-                    status="COMPLETE" if result.status == "COMPLETE" else "STALE",
-                    reason="EXPLICIT_DATA" if result.status == "COMPLETE" else reason,
-                ), reason
-            except Exception:
-                return None, "READ_UNAVAILABLE"
-        if getattr(result, "status", None) != "COMPLETE":
-            return None, reason
-        return result, reason
+        return _calendar_methods._calendar_query(self, scope, trading_day)
 
     @staticmethod
     def _calendar_binding_from(scope, trading_day, result):
         """Capture one Store-validated COMPLETE result as an immutable binding."""
-        try:
-            windows = tuple(result.windows)
-            source_ids = tuple(result.source_ids)
-        except Exception:
-            return None
-        if (
-            type(result.windows) is not tuple
-            or type(result.source_ids) is not tuple
-            or any(
-                type(value) is not str
-                for value in (
-                    result.calendar_ref,
-                    result.publication_id,
-                    result.content_sha256,
-                    result.coverage_status,
-                    result.environment,
-                    result.bound,
-                    result.account_use,
-                    result.source_classification,
-                    result.trading_day_transition,
-                )
-            )
-        ):
-            return None
-        return _FeedCalendarBinding(
-            public=FeedTradingCalendarState(
-                status="BOUND",
-                reason="EXPLICIT_DATA",
-                trading_day=trading_day,
-                calendar_ref=result.calendar_ref,
-                publication_id=result.publication_id,
-                content_sha256=result.content_sha256,
-                coverage_status=result.coverage_status,
-                environment=result.environment,
-                bound=result.bound,
-                account_use=result.account_use,
-                source_ids=source_ids,
-                source_classification=result.source_classification,
-                coverage_end_utc=_retained_coverage_end(windows),
-                gateway_binding=getattr(result, "gateway_binding", None),
-            ),
-            scope=scope,
-            windows=windows,
-            version_sha256=result.version_sha256,
-            source_ids=source_ids,
-            source_classification=result.source_classification,
-            trading_day_transition=result.trading_day_transition,
-            gateway_binding=getattr(result, "gateway_binding", None),
-        )
+        return _calendar_methods._calendar_binding_from(scope, trading_day, result)
 
     def trading_calendar_binding(self):
         """Return this Feed's current calendar binding without any I/O.
@@ -1023,11 +1004,7 @@ class BtApiFeed(BaseBtApiFeed):
         observation, reported as STALE until the next explicit query. This
         accessor performs no I/O or source authentication.
         """
-        with self._calendar_lock:
-            state = self._calendar_binding.public
-        if state.gateway_binding is not None:
-            return replace(state, status="STALE", reason="FRESH_QUERY_REQUIRED", stale=True)
-        return state
+        return _calendar_methods.trading_calendar_binding(self)
 
     def refresh_trading_calendar(
         self,
@@ -1056,75 +1033,7 @@ class BtApiFeed(BaseBtApiFeed):
         method is read-only: it does not write the calendar store or start an
         updater.
         """
-        if type(force) is not bool:
-            raise TypeError("force must be a bool")
-        if trading_day is not None and type(trading_day) is not _dt.date:
-            return FeedTradingCalendarState(
-                status="UNAVAILABLE", reason="INVALID_QUERY_SCOPE", stale=True
-            )
-        scope, error = self._calendar_query_scope(
-            {
-                "route": route,
-                "venue": venue,
-                "kind": kind,
-                "product": product,
-                "contract": contract,
-            }
-        )
-        if error is not None:
-            return FeedTradingCalendarState(status="UNAVAILABLE", reason=error)
-        store = self.store or getattr(self, "_store", None)
-        gateway = bool(getattr(store, "_gateway_mode", False))
-        with self._calendar_lock:
-            current = self._calendar_binding
-            same_scope = current.scope == scope
-            if trading_day is None and same_scope:
-                trading_day = current.public.trading_day
-            if type(trading_day) is not _dt.date:
-                return FeedTradingCalendarState(
-                    status="UNAVAILABLE", reason="TRADING_DAY_REQUIRED"
-                )
-            if not gateway and same_scope and current.public.trading_day is not None:
-                if trading_day == current.public.trading_day and not force:
-                    return replace(current.public, reason="SAME_DAY")
-                if trading_day < current.public.trading_day:
-                    return replace(
-                        current.public,
-                        status="STALE",
-                        reason="TRADING_DAY_REGRESSION",
-                        stale=True,
-                    )
-            result, reason = self._calendar_query(scope, trading_day)
-            if result is not None:
-                binding = self._calendar_binding_from(scope, trading_day, result)
-                if binding is not None:
-                    if current.scope != scope or current.public.trading_day is None:
-                        bind_reason = "CALENDAR_BOUND"
-                    elif trading_day > current.public.trading_day:
-                        bind_reason = "CALENDAR_ADVANCED"
-                    else:
-                        bind_reason = "CALENDAR_REFRESHED"
-                    binding = replace(
-                        binding, public=replace(binding.public, reason=bind_reason)
-                    )
-                    if gateway and binding.gateway_binding.load_status == "STALE":
-                        binding = replace(binding, public=replace(
-                            binding.public, status="STALE", reason="GATEWAY_BINDING_STALE", stale=True
-                        ))
-                    self._calendar_binding = binding
-                    return binding.public
-                reason = "CALENDAR_UNAVAILABLE"
-            if not gateway and same_scope and current.public.trading_day is not None:
-                stale = replace(
-                    current.public, status="STALE", reason=reason, stale=True
-                )
-                self._calendar_binding = replace(current, public=stale)
-                return stale
-            unavailable = FeedTradingCalendarState(
-                status="UNAVAILABLE", reason=reason, trading_day=trading_day
-            )
-            self._calendar_binding = _FeedCalendarBinding(unavailable, scope)
-            return unavailable
+        return _calendar_methods.refresh_trading_calendar(self, trading_day, route=route, venue=venue, kind=kind, product=product, contract=contract, force=force)
 
     def trading_session(
         self,
@@ -1152,157 +1061,11 @@ class BtApiFeed(BaseBtApiFeed):
         do not establish a closed session. A missing or unavailable calendar
         yields ``UNKNOWN`` with no fabricated default session or weekday guess.
         """
-        if trading_day is not None and type(trading_day) is not _dt.date:
-            return FeedTradingSession("UNKNOWN", "INVALID_QUERY_SCOPE", None)
-        if at is not None and type(at) not in (_dt.date, _dt.datetime):
-            return FeedTradingSession("UNKNOWN", "INVALID_QUERY_SCOPE", trading_day)
-        instant = at if type(at) is _dt.datetime else None
-        if type(at) is _dt.date:
-            if trading_day is not None and trading_day != at:
-                return FeedTradingSession("UNKNOWN", "INVALID_QUERY_SCOPE", trading_day)
-            trading_day = at
-        if instant is not None and (
-            instant.tzinfo is None or instant.utcoffset() is None
-        ):
-            return FeedTradingSession("UNKNOWN", "INVALID_QUERY_SCOPE", trading_day)
-        scope, error = self._calendar_query_scope(
-            {
-                "route": route,
-                "venue": venue,
-                "kind": kind,
-                "product": product,
-                "contract": contract,
-            }
-        )
-        if error is not None:
-            return FeedTradingSession("UNKNOWN", error, trading_day)
-        with self._calendar_lock:
-            binding = self._calendar_binding
-        if trading_day is None and binding.scope == scope:
-            trading_day = binding.public.trading_day
-        if trading_day is None:
-            return FeedTradingSession("UNKNOWN", "TRADING_DAY_REQUIRED", None)
-        store = self.store or getattr(self, "_store", None)
-        gateway = bool(getattr(store, "_gateway_mode", False))
-        if gateway or binding.scope != scope or binding.public.trading_day != trading_day:
-            self.refresh_trading_calendar(
-                trading_day,
-                route=route,
-                venue=venue,
-                kind=kind,
-                product=product,
-                contract=contract,
-            )
-            with self._calendar_lock:
-                binding = self._calendar_binding
-        state = binding.public
-        if (
-            binding.scope != scope
-            or state.trading_day != trading_day
-            or state.status not in ("BOUND", "STALE")
-        ):
-            return FeedTradingSession(
-                status="UNKNOWN",
-                reason=state.reason,
-                trading_day=trading_day,
-                stale=state.stale,
-            )
-        phase, active, active_window = "unknown", None, None
-        reason = "EXPLICIT_DATA" if binding.windows else "NO_WINDOWS_RETURNED"
-        gateway_stale = gateway and state.stale
-        if gateway_stale:
-            reason = "GATEWAY_BINDING_STALE"
-        if instant is not None and not gateway_stale:
-            moment = instant.astimezone(_UTC)
-            for window in binding.windows:
-                if window.start_utc <= moment < window.end_utc:
-                    active_window = window
-                    break
-            if active_window is not None:
-                phase, active = active_window.phase, True
-            elif binding.windows:
-                reason = "INSTANT_OUTSIDE_WINDOWS"
-        return FeedTradingSession(
-            status="STALE" if gateway_stale else "COMPLETE",
-            reason=reason,
-            trading_day=trading_day,
-            phase=phase,
-            active=active,
-            active_window=active_window,
-            windows=binding.windows,
-            calendar_ref=state.calendar_ref,
-            publication_id=state.publication_id,
-            content_sha256=state.content_sha256,
-            version_sha256=binding.version_sha256,
-            coverage_status=state.coverage_status,
-            source_ids=binding.source_ids,
-            source_classification=binding.source_classification,
-            environment=state.environment,
-            bound=state.bound,
-            account_use=state.account_use,
-            stale=state.stale,
-            trading_day_transition=binding.trading_day_transition,
-            gateway_binding=binding.gateway_binding,
-        )
+        return _calendar_methods.trading_session(self, at, trading_day=trading_day, route=route, venue=venue, kind=kind, product=product, contract=contract)
 
     def _gateway_calendar_windows(self, scope, start_utc, end_utc):
         """Project a single SDK-validated fixed-view range without re-querying days."""
-        store = self.store or getattr(self, "_store", None)
-        reader = getattr(store, "trading_calendar_windows", None)
-        if not callable(reader):
-            return FeedTradingWindows("UNKNOWN", "CAPABILITY_UNAVAILABLE", start_utc, end_utc,
-                                      incomplete=True)
-        route, venue, kind, product, contract = scope
-        try:
-            result = reader(route, venue=venue, kind=kind, product=product, contract=contract,
-                            start_utc=start_utc, end_utc=end_utc, mode="SIMULATION_ONLY")
-            from bt_api_py.gateway_strategy_calendar import GatewayCalendarWindowsResult
-
-            if type(result) is not GatewayCalendarWindowsResult:
-                reason = _bounded_calendar_reason(getattr(result, "reason", None))
-                return FeedTradingWindows("UNKNOWN", reason, start_utc, end_utc, incomplete=True)
-            binding = None
-            if result.binding is not None:
-                values = dict(result.binding)
-                for name in ("bound_trading_day", "coverage_start", "coverage_end"):
-                    values[name] = _dt.date.fromisoformat(values[name])
-                binding = FeedGatewayCalendarBinding(registration_id=result.registration_id,
-                                                     service_epoch=result.service_epoch, **values)
-            policy = None
-            if result.policy is not None:
-                values = dict(result.policy)
-                for name in ("first_owner_day", "last_owner_day"):
-                    if values[name] is not None:
-                        values[name] = _dt.date.fromisoformat(values[name])
-                policy = FeedGatewayCalendarRangePolicy(**values)
-            gaps = tuple(FeedTradingWindowGap(_dt.date.fromisoformat(item["trading_day"]), None,
-                                             None, item["reason"]) for item in result.gaps)
-            windows = []
-            for item in result.windows:
-                start = _dt.datetime.fromisoformat(item["start_utc"].replace("Z", "+00:00"))
-                end = _dt.datetime.fromisoformat(item["end_utc"].replace("Z", "+00:00"))
-                windows.append(_FeedGatewayWindow(
-                    window_id=item["window_id"], phase=item["phase"],
-                    trading_day=_dt.date.fromisoformat(item["trading_day"]),
-                    start_utc=start, end_utc=end, start_local=start.astimezone(_SHANGHAI),
-                    end_local=end.astimezone(_SHANGHAI),
-                ))
-            stale = binding is not None and binding.load_status == "STALE"
-            status = "UNKNOWN" if result.status != "COMPLETE" else "STALE" if stale else "COMPLETE"
-            reason = (_bounded_calendar_reason(result.reason) if status == "UNKNOWN"
-                      else "GATEWAY_BINDING_STALE" if stale else "EXPLICIT_DATA")
-            return FeedTradingWindows(
-                status, reason, start_utc, end_utc, windows=tuple(windows), gaps=gaps,
-                calendar_ref=binding.calendar_ref if binding else None,
-                publication_id=binding.publication_id if binding else None,
-                content_sha256=binding.content_sha256 if binding else None,
-                coverage_status=binding.coverage_status if binding else "UNKNOWN",
-                stale=stale, incomplete=result.status != "COMPLETE", gateway_binding=binding,
-                gateway_policy=policy,
-            )
-        except Exception:
-            return FeedTradingWindows("UNKNOWN", "READ_UNAVAILABLE", start_utc, end_utc,
-                                      incomplete=True)
+        return _calendar_methods._gateway_calendar_windows(self, scope, start_utc, end_utc)
 
     def trading_windows(
         self,
@@ -1334,178 +1097,7 @@ class BtApiFeed(BaseBtApiFeed):
         windows. The policy is a deployment declaration, not source proof. This
         read-only method never changes the Feed's day binding.
         """
-        if (
-            type(start) is not _dt.datetime
-            or type(end) is not _dt.datetime
-            or start.tzinfo is None
-            or end.tzinfo is None
-            or start.utcoffset() is None
-            or end.utcoffset() is None
-            or start >= end
-        ):
-            return FeedTradingWindows("UNKNOWN", "INVALID_QUERY_RANGE", None, None)
-        start_utc = start.astimezone(_UTC)
-        end_utc = end.astimezone(_UTC)
-        scope, error = self._calendar_query_scope(
-            {
-                "route": route,
-                "venue": venue,
-                "kind": kind,
-                "product": product,
-                "contract": contract,
-            }
-        )
-        if error is not None:
-            return FeedTradingWindows("UNKNOWN", error, start_utc, end_utc)
-        store = self.store or getattr(self, "_store", None)
-        gateway = bool(getattr(store, "_gateway_mode", False))
-        if gateway:
-            return self._gateway_calendar_windows(scope, start_utc, end_utc)
-        first = start_utc.astimezone(_SHANGHAI).date()
-        last = (end_utc - _dt.timedelta(microseconds=1)).astimezone(_SHANGHAI).date()
-        if (last - first).days + 1 > _CALENDAR_WINDOW_MAX_DAYS:
-            return FeedTradingWindows("UNKNOWN", "RANGE_TOO_LARGE", start_utc, end_utc)
-        with self._calendar_lock:
-            binding = self._calendar_binding
-        days = [
-            first + _dt.timedelta(days=offset)
-            for offset in range((last - first).days + 1)
-        ]
-        cached = (
-            binding
-            if (
-                not gateway
-                and
-                binding.scope == scope
-                and binding.public.trading_day in days
-                and binding.public.status in ("BOUND", "STALE")
-            )
-            else None
-        )
-        windows, gaps = [], []
-        identity, metadata = None, None
-        complete_days = 0
-        stale = False
-        for day in days:
-            if cached is not None and cached.public.trading_day == day:
-                day_windows = cached.windows
-                day_identity = (
-                    cached.public.calendar_ref,
-                    cached.public.publication_id,
-                )
-                day_metadata = (
-                    cached.public.calendar_ref,
-                    cached.public.publication_id,
-                    cached.public.content_sha256,
-                    cached.public.coverage_status,
-                    cached.source_ids,
-                    cached.source_classification,
-                    cached.public.environment,
-                    cached.public.bound,
-                    cached.public.account_use,
-                )
-                stale = stale or cached.public.stale
-            else:
-                result, reason = self._calendar_query(scope, day)
-                if result is None:
-                    gaps.append(FeedTradingWindowGap(day, None, None, reason))
-                    if gateway:
-                        return FeedTradingWindows(
-                            "UNKNOWN", reason, start_utc, end_utc, gaps=tuple(gaps)
-                        )
-                    continue
-                if gateway and result.status != "COMPLETE":
-                    return FeedTradingWindows(
-                        "UNKNOWN", result.reason, start_utc, end_utc,
-                        gaps=(FeedTradingWindowGap(day, None, None, result.reason),),
-                        calendar_ref=result.calendar_ref,
-                        publication_id=result.publication_id,
-                        content_sha256=result.content_sha256,
-                        coverage_status=result.coverage_status,
-                        source_ids=result.source_ids,
-                        source_classification=result.source_classification,
-                        environment=result.environment,
-                        bound=result.bound,
-                        account_use=result.account_use,
-                        stale=True, incomplete=True, gateway_binding=result.gateway_binding,
-                    )
-                try:
-                    day_windows = tuple(result.windows)
-                    day_source_ids = tuple(result.source_ids)
-                except Exception:
-                    gaps.append(
-                        FeedTradingWindowGap(day, None, None, "CALENDAR_UNAVAILABLE")
-                    )
-                    continue
-                day_identity = (
-                    result.gateway_binding if gateway else (result.calendar_ref, result.publication_id)
-                )
-                if gateway:
-                    stale = stale or result.gateway_binding.load_status == "STALE"
-                day_metadata = (
-                    result.calendar_ref,
-                    result.publication_id,
-                    result.content_sha256,
-                    result.coverage_status,
-                    day_source_ids,
-                    result.source_classification,
-                    result.environment,
-                    result.bound,
-                    result.account_use,
-                )
-            if identity is None:
-                identity, metadata = day_identity, day_metadata
-            elif day_identity != identity:
-                # A concurrent CURRENT change must not mix two versions.
-                return FeedTradingWindows(
-                    "UNKNOWN", "CONFIGURATION_CHANGED", start_utc, end_utc
-                )
-            complete_days += 1
-            for window in day_windows:
-                if window.start_utc < end_utc and window.end_utc > start_utc:
-                    windows.append(window)
-        windows.sort(
-            key=lambda window: (window.start_utc, window.end_utc, window.window_id)
-        )
-        if not complete_days:
-            return FeedTradingWindows(
-                "UNKNOWN",
-                gaps[0].reason if gaps else "CALENDAR_UNAVAILABLE",
-                start_utc,
-                end_utc,
-                gaps=tuple(gaps),
-            )
-        (
-            calendar_ref,
-            publication_id,
-            content_sha256,
-            coverage_status,
-            source_ids,
-            source_classification,
-            environment,
-            bound,
-            account_use,
-        ) = metadata
-        return FeedTradingWindows(
-            status="PARTIAL" if gaps else "STALE" if stale and gateway else "COMPLETE",
-            reason="RANGE_PARTIAL" if gaps else "GATEWAY_BINDING_STALE" if stale and gateway else "EXPLICIT_DATA",
-            start_utc=start_utc,
-            end_utc=end_utc,
-            windows=tuple(windows),
-            gaps=tuple(gaps),
-            calendar_ref=calendar_ref,
-            publication_id=publication_id,
-            content_sha256=content_sha256,
-            coverage_status=coverage_status,
-            source_ids=source_ids,
-            source_classification=source_classification,
-            environment=environment,
-            bound=bound,
-            account_use=account_use,
-            stale=stale,
-            gateway_binding=identity if gateway else None,
-            incomplete=bool(gaps),
-        )
+        return _calendar_methods.trading_windows(self, start, end, route=route, venue=venue, kind=kind, product=product, contract=contract)
 
     def instrument_status_observation(self, *, timeout_seconds=5.0):
         """Read only this active Gateway binding; the result grants no trading authority.
@@ -1514,61 +1106,12 @@ class BtApiFeed(BaseBtApiFeed):
         is no exact instrument to put in the SDK result and ValueError is raised.
         An existing binding that becomes invalid returns SDK UNAVAILABLE.
         """
-        from ...service.gateway_instrument_status import (
-            detached_instrument, detached_result, unavailable, validate_timeout,
-        )
-        from ...service.gateway_market_adapter import GatewayMarketAdapter
-        from ...stores.base_btapi_store import BaseBtApiStore
-        from ...stores.btapistore import BtApiStore
-        from ...stores.direct_btapi_store import DirectBtApiStore
+        return _calendar_methods.instrument_status_observation(self, timeout_seconds=timeout_seconds)
 
-        timeout = validate_timeout(timeout_seconds)
-        adapter = self.__dict__.get("_gateway_market_adapter")
-        if type(adapter) is not GatewayMarketAdapter:
-            raise ValueError("GATEWAY_INSTRUMENT_BINDING_UNAVAILABLE")
-        try:
-            key = detached_instrument(adapter._key.instrument)
-        except Exception:
-            raise ValueError("GATEWAY_INSTRUMENT_BINDING_UNAVAILABLE") from None
-        deadline = _time.monotonic() + timeout
-        store = self.store
-        symbol = self._dataname
-        try:
-            if (not isinstance(store, BaseBtApiStore) or isinstance(store, DirectBtApiStore)
-                    or self._session_active is not True
-                    or type(symbol) is not str or symbol not in (key.instrument_id, key.native_symbol)
-                    or not adapter.matches(store, self, key)):
-                return unavailable(key)
-            config = store.gateway_strategy_config
-            route = config.exchange_name
-            remaining = deadline - _time.monotonic()
-            if remaining <= 0:
-                return unavailable(key)
-            result = BtApiStore.gateway_instrument_status(store, route, key, timeout_seconds=remaining)
-            checked = detached_result(result, key)
-            if (_time.monotonic() >= deadline or self.store is not store
-                    or self._dataname != symbol or self._session_active is not True
-                    or self.__dict__.get("_gateway_market_adapter") is not adapter
-                    or store.gateway_strategy_config is not config
-                    or config.exchange_name != route or not adapter.matches(store, self, key)):
-                return unavailable(key)
-            return checked
-        except Exception:
-            return unavailable(key)
 
     def gateway_trade_qualification(self, *, expected_store, expected_instrument):
         """Qualify only the Gateway Feed bound to this Store and instrument."""
-        from dataclasses import replace
-        from ...service.gateway_market_adapter import GatewayMarketAdapter
-
-        adapter = self.__dict__.get("_gateway_market_adapter")
-        if (type(adapter) is not GatewayMarketAdapter
-                or not adapter.matches(expected_store, self, expected_instrument)):
-            return FeedTradeQualification(False, ("GATEWAY_FEED_BINDING_MISMATCH",), False, None, None, None)
-        result = BtApiFeed.trade_qualification(self)
-        if not adapter.matches(expected_store, self, expected_instrument):
-            return replace(result, ok=False, reasons=result.reasons + ("GATEWAY_FEED_BINDING_MISMATCH",))
-        return result
+        return _feed_health.gateway_trade_qualification(self, expected_store=expected_store, expected_instrument=expected_instrument)
 
     def trade_qualification(self, now_monotonic_ns=None):
         """Whether this feed's data may back a live order now (D62-21/27/28).
@@ -1583,372 +1126,15 @@ class BtApiFeed(BaseBtApiFeed):
         Returns:
             FeedTradeQualification: ``ok`` and the finite failure ``reasons``.
         """
-        adapter = self.__dict__.get("_gateway_market_adapter")
-        if adapter is not None:
-            return BtApiFeed._gateway_clock_trade_qualification(self, adapter, now_monotonic_ns)
-        qualification, ingest_error = self._tick_trade_state
-        live = bool(
-            self._replay_tick_adapter is None
-            and self._session_active
-            and self._live_notified
-            and not self._continuity_degraded
-        )
-        reasons = []
-        if not live:
-            reasons.append("FEED_NOT_LIVE")
-        if ingest_error is not None:
-            reasons.append(ingest_error)
-        receive_age = None
-        if qualification is None:
-            reasons.append("REALTIME_TICK_UNAVAILABLE")
-        else:
-            reasons.extend(qualification.qualification_reasons)
-            if now_monotonic_ns is None:
-                now_monotonic_ns = self._now_monotonic_ns()
-            if type(now_monotonic_ns) is not int:
-                reasons.append("NOW_MONOTONIC_INVALID")
-            else:
-                age_ns = now_monotonic_ns - qualification.received_monotonic_ns
-                if age_ns < 0:
-                    # ``now`` precedes the receipt: not the same clock domain.
-                    reasons.append("RECEIVE_AGE_INVALID")
-                else:
-                    receive_age = age_ns / 1_000_000_000.0
-                    limit = self.p.receive_time_max_age
-                    try:
-                        limit = None if type(limit) is bool else float(limit)
-                    except (TypeError, ValueError, OverflowError):
-                        limit = None
-                    if limit is None or not math.isfinite(limit) or limit < 0:
-                        reasons.append("RECEIVE_TIME_MAX_AGE_INVALID")
-                    elif receive_age > limit:
-                        reasons.append("RECEIVE_TIME_STALE")
-        return FeedTradeQualification(
-            ok=not reasons,
-            reasons=tuple(reasons),
-            live=live,
-            last_event_time_utc=(
-                qualification.event_time_utc if qualification is not None else None
-            ),
-            last_received_at_utc=(
-                qualification.received_at_utc if qualification is not None else None
-            ),
-            receive_age_seconds=receive_age,
-        )
+        return _feed_health.trade_qualification(self, now_monotonic_ns)
 
     def _gateway_clock_trade_qualification(self, adapter, now_monotonic_ns):
-        live = bool(self._session_active and self._live_notified and not self._continuity_degraded)
-        pair = adapter.latest_realtime()
-        if (not live or pair is None or pair[0] is not self.__dict__.get("_gateway_last_data_event")
-                or self._tick_trade_state[1] is not None
-                or not adapter.matches(self.store, self, adapter._key.instrument)):
-            return FeedTradeQualification(False, ("GATEWAY_REALTIME_UNAVAILABLE",), live, None, None, None)
-        qualified = adapter.qualify_latest()
-        pair_after = adapter.latest_realtime()
-        if (qualified is None or pair_after is None or pair_after[0] is not pair[0]
-                or pair_after[1] is not pair[1] or not self._session_active
-                or not self._live_notified or self._continuity_degraded
-                or self.__dict__.get("_gateway_last_data_event") is not pair[0]
-                or self._tick_trade_state[1] is not None
-                or not adapter.matches(self.store, self, adapter._key.instrument)):
-            return FeedTradeQualification(False, ("GATEWAY_CLOCK_UNAVAILABLE",), live, None, None, None)
-        result, market_ref = qualified
-        now = _time.monotonic_ns()
-        if now_monotonic_ns is not None:
-            if type(now_monotonic_ns) is not int:
-                return FeedTradeQualification(False, ("NOW_MONOTONIC_INVALID",), live, None, None, None)
-            now = max(now, now_monotonic_ns)
-        received = result.client_received_monotonic_ns
-        try:
-            age = (now - received) / 1e9
-            limit = float(self.p.receive_time_max_age)
-            event_time = _as_utc_datetime(result.event_time_utc)
-            receive_time = _as_utc_datetime(result.client_received_at_utc)
-            valid = (type(received) is int and type(self.p.receive_time_max_age) is not bool
-                     and math.isfinite(limit) and 0 <= age <= limit
-                     and now < result.expires_monotonic_ns and event_time is not None
-                     and receive_time is not None)
-        except (TypeError, ValueError, OverflowError):
-            valid, age, event_time, receive_time = False, None, None, None
-        return FeedTradeQualification(valid, () if valid else ("GATEWAY_CLOCK_EXPIRED",), live,
-                                      event_time, receive_time, age,
-                                      result.expires_monotonic_ns if valid else None,
-                                      market_ref if valid else None)
+        return _feed_health._gateway_clock_trade_qualification(self, adapter, now_monotonic_ns)
 
-    def _record_tick_ingest_error(self, event, code):
-        """Drop one SDK tick that cannot enter data lines (D62-27).
-
-        The tick is never projected with a substituted time. The feed stays
-        non-tradable until a later tick is admitted; the drop is counted,
-        closed in Store accounting, and logged through the throttled logger
-        (full message once per code, repeats summarized).
-        """
-        self._tick_ingest_errors[code] += 1
-        self._tick_trade_state = (self._tick_trade_state[0], code)
-        instrument = event.key.instrument
-        self._mark_event_dropped(
-            SimpleNamespace(
-                symbol=instrument.instrument_id, key=event.key, cursor=event.cursor
-            ),
-            code.lower(),
-        )
-        try:
-            throttled_warning(
-                logger,
-                "btapifeed.tick_ingest_error." + code,
-                "btapifeed: dropped real-time tick for %s: %s",
-                _redact_diagnostic(self._dataname),
-                code,
-                exc_info=False,
-            )
-        except Exception:
-            _LOGGING_HEALTH["logging_errors"] += 1
-
-    def _drop_regressed_tick(self, tick):
-        """Drop one real-time tick whose exchange time went backwards (D62-38).
-
-        Counted under ``OUT_OF_ORDER_EVENT_TIME`` in
-        :meth:`tick_ingest_error_counts`, closed in Store accounting and logged
-        through the throttled logger. It is not dispatched, does not enter a
-        bar, does not move the event-time watermark and does not replace the
-        last admitted tick's trade qualification.
-        """
-        code = "OUT_OF_ORDER_EVENT_TIME"
-        self._tick_ingest_errors[code] += 1
-        self._mark_event_dropped(tick, code.lower())
-        try:
-            throttled_warning(
-                logger,
-                "btapifeed.tick_ingest_error." + code,
-                "btapifeed: dropped real-time tick for %s: %s",
-                _redact_diagnostic(self._dataname),
-                code,
-                exc_info=False,
-            )
-        except Exception:
-            _LOGGING_HEALTH["logging_errors"] += 1
-
-    @staticmethod
-    def _bar_health_failure(bar):
-        """Return a finite reason when a bar carries invalid continuity evidence."""
-        getter = bar.get if isinstance(bar, Mapping) else lambda name, default=None: getattr(
-            bar, name, default
-        )
-        try:
-            stale = getter("stale", _BAR_HEALTH_MISSING)
-        except Exception:
-            return "invalid_bar_health_marker"
-        if stale is not _BAR_HEALTH_MISSING:
-            if type(stale) is not bool:
-                return "invalid_bar_health_marker"
-            if stale:
-                return "stale_source_bar"
-
-        try:
-            continuity = getter("continuity_status", _BAR_HEALTH_MISSING)
-            if continuity is _BAR_HEALTH_MISSING:
-                continuity = getter("continuity", _BAR_HEALTH_MISSING)
-        except Exception:
-            return "invalid_bar_health_marker"
-        if continuity is _BAR_HEALTH_MISSING or continuity is None:
-            return None
-        if type(continuity) is not str:
-            return "invalid_bar_health_marker"
-        if continuity.strip().lower() in _UNHEALTHY_CONTINUITY:
-            return "noncontinuous_source_bar"
-        return None
-
-    def _live_store_health_failure(self):
-        """Read optional Store readiness without breaking legacy Store adapters."""
-        store = self.store or getattr(self, "_store", None)
-        if store is None:
-            return None
-
-        readiness = getattr(store, "is_stream_ready", None)
-        if callable(readiness):
-            try:
-                ready = readiness(self._dataname)
-            except Exception:
-                return "store_stream_health_unavailable"
-            if type(ready) is not bool:
-                return "store_stream_health_invalid"
-            return None if ready else "store_stream_not_ready"
-
-        health_reader = getattr(store, "get_stream_health", None)
-        if not callable(health_reader):
-            # Older and simple Store implementations expose no health API;
-            # explicit per-bar markers are still checked by _publish_bar.
-            return None
-        try:
-            health = health_reader(self._dataname)
-        except Exception:
-            return "store_stream_health_unavailable"
-        if not isinstance(health, Mapping):
-            return "store_stream_health_invalid"
-
-        stale = health.get("stale", _BAR_HEALTH_MISSING)
-        continuity = health.get(
-            "continuity_status", health.get("continuity", _BAR_HEALTH_MISSING)
-        )
-        if stale is not _BAR_HEALTH_MISSING and type(stale) is not bool:
-            return "store_stream_health_invalid"
-        if continuity is not _BAR_HEALTH_MISSING and continuity is not None:
-            if type(continuity) is not str:
-                return "store_stream_health_invalid"
-            if continuity.strip().lower() in _UNHEALTHY_CONTINUITY:
-                return "store_stream_not_ready"
-        if stale is True:
-            return "store_stream_not_ready"
-        if stale is _BAR_HEALTH_MISSING and continuity not in _ATTESTED_CONTINUITY:
-            return "store_stream_health_invalid"
-        return None
-
-    def _mark_stream_unhealthy(self, reason):
-        """Project a finite Store/bar failure through the existing status path."""
-        self._handle_event_health(
-            SimpleNamespace(
-                stale=True,
-                stale_reason=reason,
-                continuity_status="gap",
-                event_id="",
-            )
-        )
-
-    def _recover_live_bar_continuity(self, bar):
-        """Restore a delayed Feed only after an accepted bar attests recovery."""
-        if not self._continuity_degraded:
-            return
-        getter = bar.get if isinstance(bar, Mapping) else lambda name, default=None: getattr(
-            bar, name, default
-        )
-        continuity = getter("continuity_status", _BAR_HEALTH_MISSING)
-        if continuity is _BAR_HEALTH_MISSING:
-            continuity = getter("continuity", _BAR_HEALTH_MISSING)
-        if (
-            type(continuity) is str
-            and continuity.strip().lower() in _ATTESTED_CONTINUITY
-        ):
-            self._continuity_degraded = False
-            _safe_log("info", "btapifeed: %s LIVE again", self._dataname)
-
-    def _mark_live_bar_dropped(self, bar, reason):
-        """Optionally close Store accounting for one refused live bar."""
-        store = self.store or getattr(self, "_store", None)
-        marker = getattr(store, "mark_feed_dropped", None) if store is not None else None
-        if not callable(marker):
-            return
-        event = bar
-        if isinstance(bar, Mapping):
-            event = SimpleNamespace(
-                symbol=bar.get("symbol") or self._dataname,
-                event_id=bar.get("event_id", ""),
-                event_type="bar",
-                key=bar.get("key"),
-            )
-        marker(event, reason)
 
     def _publish_bar(self, bar, *, live_source=False) -> bool:
-        if self._event_profile == "tick":
-            self._mark_live_bar_dropped(bar, "event_profile_tick_suppressed")
-            return False
-        if live_source:
-            store_failure = self._live_store_health_failure()
-            if store_failure is not None:
-                self._mark_stream_unhealthy(store_failure)
-                self._mark_live_bar_dropped(bar, store_failure)
-                return False
+        return _feed_health._publish_bar(self, bar, live_source=live_source)
 
-        health_failure = self._bar_health_failure(bar)
-        if health_failure is not None:
-            self._mark_stream_unhealthy(health_failure)
-            if live_source:
-                self._mark_live_bar_dropped(bar, health_failure)
-            return False
-
-        final = bar.get("bar_final") if isinstance(bar, Mapping) else getattr(bar, "bar_final", None)
-        if final is False:
-            # D60-15: a provider bar still forming is never published.
-            return self._drop_bar("unfinished")
-        if final is not True:
-            # No completion claim, or a non-boolean claim, is not a closed bar.
-            return self._drop_bar("unknown_finality")
-        if isinstance(bar, Mapping):
-            source = bar.get("bar_source")
-        else:
-            source = getattr(bar, "bar_source", None)
-        source = source if type(source) is str and source else "provider_bar"
-        if self._timeframe == TimeFrame.Ticks:
-            normalized = _normalize_bar(bar)
-            when = normalized["datetime"]
-            # A tick's mark time is its own event time, not a bucket end.
-            self._valuation_bar = (date2num(when), normalized["close"], when, source)
-            self._record_line_bar_quality(bar, date2num(when), source)
-            loaded = self._load_bar(normalized)
-            if loaded and live_source:
-                self._recover_live_bar_continuity(bar)
-            return loaded
-        normalized = _normalize_bar(bar)
-        when = normalized["datetime"]
-        values = tuple(
-            normalized[name] for name in ("open", "high", "low", "close", "volume", "openinterest")
-        )
-        last = self._last_published_bar
-        if last is not None:
-            last_when, last_values = last
-            if when < last_when:
-                return self._drop_bar("late")
-            if when == last_when:
-                return self._drop_bar("duplicates" if values == last_values else "revisions_refused")
-        self._last_published_bar = (when, values)
-        self._valuation_bar = (
-            date2num(when), normalized["close"], self._get_bucket_end(when), source
-        )
-        self._record_line_bar_quality(bar, date2num(when), source)
-        loaded = self._load_bar(normalized)
-        if loaded and live_source:
-            self._recover_live_bar_continuity(bar)
-        return loaded
-
-    def _record_line_bar_quality(self, bar, line_time, source):
-        """Remember the quality of the bar about to be written to the lines."""
-        if isinstance(bar, Mapping):
-            complete = bar.get("bar_complete")
-            volume_complete = bar.get("volume_complete")
-            flags = bar.get("quality_flags") or ()
-        else:
-            complete = getattr(bar, "bar_complete", None)
-            volume_complete = getattr(bar, "volume_complete", None)
-            flags = getattr(bar, "quality_flags", None) or ()
-        flags = tuple(flag for flag in flags if type(flag) is str)
-        self._line_bar_quality = (
-            line_time,
-            FeedLineBarQuality(
-                complete=complete if type(complete) is bool else not flags,
-                volume_complete=volume_complete if type(volume_complete) is bool else None,
-                quality_flags=flags,
-                source=source,
-            ),
-        )
-
-    def line_bar_quality(self):
-        """Quality of the bar now at ``[0]`` on this feed's lines (iteration 62).
-
-        Returns a :class:`FeedLineBarQuality`, or ``None`` when no bar was
-        published by this feed or the lines no longer hold the bar it
-        published last. A bar that entered the lines with incomplete volume
-        (``incomplete_volume_bars="lines"``) has ``complete=False``,
-        ``volume_complete=False`` and its volume flags in ``quality_flags``;
-        the same facts are on its BarEvent in ``notify_bar``.
-        """
-        record = self._line_bar_quality
-        if record is None or len(self) == 0:
-            return None
-        try:
-            on_lines = float(self.lines.datetime[0])
-        except (IndexError, TypeError, ValueError):
-            return None
-        line_time, quality = record
-        return quality if on_lines == line_time else None
 
     #: Upper bound in seconds on how old the close of the current bar may be
     #: for :meth:`valuation_mark`; ``None`` means one bar period plus
@@ -1963,82 +1149,9 @@ class BtApiFeed(BaseBtApiFeed):
     #: (untyped) ticks are never a live mark.
     valuation_mark_sources = frozenset({"provider_bar", "local_aggregation", "market_tick"})
 
-    def valuation_mark(self, max_age=None):
-        """Price on this feed's lines for strategy valuation (iteration 60, 60.11-A5/F6).
-
-        Returns ``(price: Decimal, as_of_utc: datetime, source: str)``.
-        ``as_of_utc`` is the provider/exchange event time the price belongs
-        to: a bar's close time, or a tick's own event time. Eligible only
-        when the value on the lines is the one this feed itself published
-        from an accepted source (:attr:`valuation_mark_sources`), its price
-        is finite and positive, and ``now - as_of_utc`` (``now`` from this
-        feed's injected ``clock`` param, the wall clock otherwise) is neither
-        negative beyond ``receive_time_max_age`` nor greater than the
-        tighter of :attr:`valuation_mark_max_age` and ``max_age`` seconds.
-        Otherwise raises ``ValueError`` whose ``code`` attribute is a finite
-        reason; never guesses.
-        """
-        from decimal import Decimal
-
-        def refuse(code):
-            error = ValueError(f"valuation mark unavailable ({code})")
-            error.code = code
-            raise error
-
-        record = getattr(self, "_valuation_bar", None)
-        if record is None or len(self) == 0:
-            refuse("MARK_NOT_PUBLISHED")
-        line_time, close, close_time, source = record
-        try:
-            on_lines = float(self.lines.datetime[0])
-            line_close = float(self.lines.close[0])
-        except (IndexError, TypeError, ValueError):
-            refuse("MARK_NOT_PUBLISHED")
-        if on_lines != line_time or line_close != close:
-            refuse("MARK_NOT_PUBLISHED")  # the lines do not hold the published value
-        if source not in self.valuation_mark_sources:
-            refuse("MARK_SOURCE_UNTRUSTED")
-        price = Decimal(str(close))
-        if not price.is_finite() or price <= 0:
-            refuse("MARK_PRICE_INVALID")
-        if not isinstance(close_time, _dt.datetime):
-            refuse("MARK_TIME_UNKNOWN")
-        as_of = close_time if close_time.tzinfo else close_time.replace(tzinfo=_UTC)
-        limit = self.valuation_mark_max_age
-        if limit is None:
-            if self._timeframe == TimeFrame.Ticks:
-                limit = float(self.p.receive_time_max_age or 0.0)
-            else:
-                period = (self._get_bucket_end(close_time) - close_time).total_seconds()
-                limit = period + float(self.p.receive_time_max_age or 0.0)
-        bounds = [limit] if max_age is None else [limit, max_age]
-        try:
-            bounds = [float(item) for item in bounds]
-        except (TypeError, ValueError, OverflowError):
-            refuse("MARK_AGE_INVALID")
-        if any(type(item) is bool for item in (limit, max_age)) or not all(
-            math.isfinite(item) and item >= 0 for item in bounds
-        ):
-            refuse("MARK_AGE_INVALID")
-        now = self._now_wall_ns() / 1_000_000_000
-        age = now - as_of.timestamp()
-        if age < -float(self.p.receive_time_max_age or 0.0):
-            refuse("MARK_FROM_FUTURE")
-        if age > min(bounds):
-            refuse("MARK_STALE")
-        return price, as_of, source
 
     def _now_wall_ns(self):
-        clock = self.p.clock
-        for name in ("time_ns", "wall_time_ns"):
-            method = getattr(clock, name, None) if clock is not None else None
-            if callable(method):
-                return int(method())
-        for name in ("time", "wall_time"):
-            method = getattr(clock, name, None) if clock is not None else None
-            if callable(method):
-                return int(float(method()) * 1_000_000_000)
-        return _time.time_ns()
+        return _feed_health._now_wall_ns(feed=self)
 
     def _drop_bar(self, kind) -> bool:
         self._bar_integrity[kind] += 1
@@ -2130,114 +1243,23 @@ class BtApiFeed(BaseBtApiFeed):
         if not self._history and (drained_ticks or drained_orderbooks):
             self._mark_live()
 
+    # -- _feed_ticks logic moved to _feed_ticks.py (plan-B, iter 77 G3a); thin shells:
+
     def _load_orderbook_tick(self):
         """Load one snapshot per turn so neither another venue nor the broker starves."""
-        if self.store is None:
-            return False
-        orderbook = self.store.poll_orderbook(
-            self._dataname, depth=self.p.orderbook_depth
-        )
-        if orderbook is None:
-            return False
-        if getattr(orderbook, "execution_eligible", None) is False:
-            self._handle_event_health(orderbook)
-            if self.p.dispatch_orderbooks:
-                self._dispatch_event("orderbook", EventPriority.ORDERBOOK, orderbook)
-            else:
-                self._mark_event_dropped(orderbook, "orderbook_dispatch_disabled")
-            return False
-        if self._handle_event_health(orderbook):
-            if self.p.dispatch_orderbooks:
-                self._dispatch_event("orderbook", EventPriority.ORDERBOOK, orderbook)
-            else:
-                self._mark_event_dropped(orderbook, "orderbook_dispatch_disabled")
-            return False
-        bids = _tick_value(orderbook, "bids", default=[]) or []
-        asks = _tick_value(orderbook, "asks", default=[]) or []
-        from bt_api_py.market_stream_contracts import orderbook_midpoint
-
-        midpoint, error = orderbook_midpoint(bids, asks)
-        if error is not None:
-            self._mark_event_dropped(orderbook, f"orderbook_{error}")
-            return False
-        stamp = _tick_timestamp(orderbook)
-        bar = BarEvent(
-            timestamp=stamp,
-            symbol=self._dataname,
-            exchange=_tick_value(orderbook, "exchange", default=""),
-            asset_type=_tick_value(orderbook, "asset_type", default="futures"),
-            local_time=_tick_value(orderbook, "local_time", default=stamp),
-            **_causal_event_kwargs(orderbook),
-            open=midpoint,
-            high=midpoint,
-            low=midpoint,
-            close=midpoint,
-            volume=0.0,
-        )
-        self._load_bar(
-            {
-                "datetime": _tick_datetime(orderbook),
-                "open": midpoint,
-                "high": midpoint,
-                "low": midpoint,
-                "close": midpoint,
-                "volume": 0.0,
-                "openinterest": 0.0,
-            }
-        )
-        self._mark_live()
-        if self.p.dispatch_orderbooks:
-            self._dispatch_event("orderbook", EventPriority.ORDERBOOK, orderbook)
-        else:
-            self._mark_event_dropped(orderbook, "orderbook_dispatch_disabled")
-        if self.p.dispatch_bars:
-            self._dispatch_event("bar", EventPriority.BAR, bar)
-        return True
+        return _feed_ticks._load_orderbook_tick(self)
 
     def _uses_sdk_market_streams(self) -> bool:
         """Read the Store's explicit stream-mode contract without API probing."""
-        return getattr(self.store, "uses_sdk_market_streams", False) is True
+        return _feed_ticks._uses_sdk_market_streams(self)
 
     def _tick_aggregation_configured(self) -> bool:
         """Whether this feed configuration can deliver ticks for bar building."""
-        if self._timeframe == TimeFrame.Ticks:
-            return False
-        if self._replay_tick_adapter is not None:
-            return True
-        store = self.store or getattr(self, "_store", None)
-        if store is None:
-            return False
-        if getattr(store, "_gateway_strategy_config", None) is not None:
-            return True
-        if getattr(store, "_service_read_only", False):
-            return True
-        channels = self.p.market_channels
-        if channels is None:
-            channels = getattr(store, "_market_channels", None)
-        if channels is None:
-            # A Store without an explicit channel contract may deliver ticks;
-            # fail closed before its start/subscribe methods are called.
-            return True
-        if isinstance(channels, str):
-            channels = (channels,)
-        try:
-            return "tick" in channels
-        except TypeError:
-            return True
+        return _feed_ticks._tick_aggregation_configured(self)
 
     def _load_bar(self, bar) -> bool:
         """Write a normalized bar into line buffers."""
-        bar = _normalize_bar(bar)
-        self.lines.datetime[0] = date2num(bar["datetime"])
-        self.lines.open[0] = bar["open"]
-        self.lines.high[0] = bar["high"]
-        self.lines.low[0] = bar["low"]
-        self.lines.close[0] = bar["close"]
-        self.lines.volume[0] = bar["volume"]
-        self.lines.openinterest[0] = bar["openinterest"]
-        for name in _LIVE_COHORT_EXTRA_LINES:
-            getattr(self.lines, name)[0] = math.nan
-        return True
+        return _feed_ticks._load_bar(self, bar)
 
     def _drain_live_ticks(
         self,
@@ -2259,189 +1281,7 @@ class BtApiFeed(BaseBtApiFeed):
         number of source ticks consumed; the ordinary path keeps its historic
         boolean return contract.
         """
-        if quote_only and self._live_bar_cohort is None:
-            raise RuntimeError("quote-only tick drain requires an active live bar cohort")
-        if self._replay_tick_adapter is None and (
-            self.__dict__.get("_gateway_market_adapter") is None
-            and (self.store is None or not hasattr(self.store, "poll_tick"))
-        ):
-            return 0 if quote_only else False
-
-        drained = False
-
-        drained_count = 0
-        while limit is None or drained_count < limit:
-            if self._cohort_prepare_deadline_expired(deadline_ns):
-                break
-            bar_sequence_before = self._bar_sequence
-            queued_bars_before = len(self._live)
-            try:
-                if self._replay_tick_adapter is not None:
-                    tick = self._replay_tick_adapter.poll()
-                elif self.__dict__.get("_gateway_market_adapter") is not None:
-                    tick = self._gateway_market_adapter.poll()
-                else:
-                    tick = self.store.poll_tick(self._dataname)
-            except Exception:
-                if quote_only:
-                    # The cohort cannot be trusted after its bounded quote
-                    # source failed. Mark it frozen while preserving the
-                    # provider exception and traceback for the caller.
-                    self._freeze_cohort_source_state("winddown_quote_poll_failed")
-                raise
-            self._check_cohort_stream_health()
-            if tick is None:
-                if self._live_notified and not self._continuity_degraded:
-                    self._note_stream_recovery()
-                break
-            if self.__dict__.get("_gateway_market_adapter") is not None:
-                self._gateway_last_data_event = None
-            previous_trade_state = self._tick_trade_state
-            if self._replay_tick_adapter is None:
-                event = tick
-                try:
-                    if self._live_bar_cohort is not None:
-                        # The research cohort keeps its strict source boundary:
-                        # an unqualified clock still freezes the epoch.
-                        tick = adapt_market_tick_event(event)
-                        ingest = qualify_market_tick_event(
-                            event,
-                            event_time_max_age=self.p.event_time_max_age,
-                            allow_stale_event_time=self.p.allow_stale_market_feed,
-                        )
-                    else:
-                        ingest = ingest_market_tick_event(
-                            event,
-                            event_time_max_age=self.p.event_time_max_age,
-                            allow_stale_event_time=self.p.allow_stale_market_feed,
-                        )
-                        tick = ingest.tick
-                except MarketTickAdapterError as error:
-                    self._freeze_cohort_source_state(error.code)
-                    raise
-                if ingest.error_code is None:
-                    self._tick_trade_state = (ingest.qualification, None)
-                elif self._live_bar_cohort is None:
-                    # D62-27: no substituted time; drop, count, stay non-tradable.
-                    drained_count += 1
-                    self._record_tick_ingest_error(event, ingest.error_code)
-                    continue
-                else:
-                    # The cohort's own gates still decide this strict tick.
-                    self._tick_trade_state = (self._tick_trade_state[0], ingest.error_code)
-            expired_after_poll = self._cohort_prepare_deadline_expired(deadline_ns)
-            drained = True
-            drained_count += 1
-            market_factor_planned_minute = True
-
-            if self._market_factor_source_binding is not None:
-                try:
-                    projection = self._market_factor_source_projector(
-                        self._market_factor_source_binding, tick
-                    )
-                    cursor_sequence = projection.cursor_sequence
-                    if (
-                        type(cursor_sequence) is not int
-                        or cursor_sequence <= self._market_factor_source_last_cursor_sequence
-                    ):
-                        raise self._market_factor_source_error_type(
-                            "MARKET_FACTOR_SOURCE_SEQUENCE_INVALID"
-                        )
-                    self._market_factor_source_last_cursor_sequence = cursor_sequence
-                except self._market_factor_source_error_type:
-                    self._freeze_cohort_source_state("market_factor_source_invalid")
-                    raise
-                market_factor_planned_minute = projection.planned_close_time is not None
-                tick.event_time_utc = projection.event_time_utc
-                tick.clock_domain_id = projection.clock_domain_id
-                tick.market_factor_calendar_digest = projection.calendar_digest
-                tick.market_factor_target_id = self._market_factor_source_binding.target_id
-                tick.market_factor_product = (
-                    self._market_factor_source_binding.product.exchange_id,
-                    self._market_factor_source_binding.product.product_id,
-                )
-                tick.market_factor_trading_date = projection.trading_date.isoformat()
-                tick.market_factor_session_date = projection.session_date.isoformat()
-                tick.market_factor_event_session_date = projection.event_session_date.isoformat()
-                tick.exchange_id = projection.venue
-                tick.exchange_id_source = projection.identity_source
-                tick.session_segment = projection.session_segment
-
-            if self._validate_raw_cohort_tick_price(tick) is False:
-                self._mark_event_dropped(tick, "invalid_market_tick")
-                continue
-            self._prepare_tick(
-                tick,
-                quote_only=quote_only or not market_factor_planned_minute,
-            )
-            if _tick_value(tick, "event_time_regressed", default=False) is True:
-                # D62-38: dropped; the last admitted tick keeps deciding trade
-                # qualification (its receipt age keeps growing).
-                self._tick_trade_state = previous_trade_state
-                self._drop_regressed_tick(tick)
-                continue
-            expired_after_normalize = self._cohort_prepare_deadline_expired(deadline_ns)
-
-            if self._handle_event_health(tick):
-                if self._live_bar_cohort is not None:
-                    self._freeze_cohort_source(
-                        "unhealthy_source_tick", "unhealthy tick cannot continue a live cohort"
-                    )
-                if self.p.dispatch_ticks:
-                    self._dispatch_event(
-                        channel_type="tick",
-                        priority=EventPriority.TICK,
-                        event_data=tick,
-                    )
-                else:
-                    self._mark_event_dropped(tick, "tick_dispatch_disabled")
-                if (
-                    expired_after_poll
-                    or expired_after_normalize
-                    or self._cohort_prepare_deadline_expired(deadline_ns)
-                ):
-                    break
-                continue
-
-            if (self.__dict__.get("_gateway_market_adapter") is not None
-                    and _tick_value(tick, "data_quality", default=None) == "GOOD"):
-                self._gateway_last_data_event = event
-
-            if not quote_only:
-                self._record_initial_volume_baseline(tick)
-
-            if self.p.dispatch_ticks:
-                self._dispatch_event(
-                    channel_type="tick",
-                    priority=EventPriority.TICK,
-                    event_data=tick,
-                )
-            else:
-                self._mark_event_dropped(tick, "tick_dispatch_disabled")
-            if quote_only or not market_factor_planned_minute:
-                if (
-                    expired_after_poll
-                    or expired_after_normalize
-                    or self._cohort_prepare_deadline_expired(deadline_ns)
-                ):
-                    break
-                continue
-            self._ingest_tick(tick)
-            self._flush_ready_bars(reason="tick")
-            # _bar_sequence tracks completed aggregate bars. Tick-timeframe
-            # bars instead use the queue length; only ordinary _check may
-            # preserve its historical all-available-ticks behavior.
-            if (
-                expired_after_poll
-                or expired_after_normalize
-                or self._cohort_prepare_deadline_expired(deadline_ns)
-            ):
-                break
-            if self._bar_sequence != bar_sequence_before or (
-                stop_after_queued_bar and len(self._live) > queued_bars_before
-            ):
-                break
-        return drained_count if quote_only else drained
+        return _feed_ticks._drain_live_ticks(self, limit, stop_after_queued_bar=stop_after_queued_bar, deadline_ns=deadline_ns, quote_only=quote_only)
 
     def _record_initial_volume_baseline(self, tick):
         """Handle the bucket of a healthy volume-baseline tick (delta 0, incomplete).
@@ -2453,90 +1293,15 @@ class BtApiFeed(BaseBtApiFeed):
         ``incomplete_volume_bars``). The live bar cohort keeps skipping the
         first such bucket of a scope (cold start).
         """
-        event = getattr(tick, "market_tick_event", None)
-        if event is None or self._timeframe == TimeFrame.Ticks:
-            return False
-        data = event.data
-        if data.volume_complete:
-            return False
-        cohort = self._live_bar_cohort is not None
-        continuity = _tick_continuity(tick)
-        attested = continuity == "continuous" if cohort else continuity in _ATTESTED_CONTINUITY
-        if attested and (data.delta_volume or 0) > 0:
-            # Bar-only incomplete volume on an attested stream (2026-11-06,
-            # D62-38) is not a cold-start baseline: its bucket is built and marked.
-            return False
-        moment = getattr(tick, "event_time_utc", None)
-        if not isinstance(moment, _dt.datetime) or moment.tzinfo is None:
-            return False
-        bucket_start = self._get_bucket_start(moment.astimezone(_UTC).replace(tzinfo=None))
-        if not cohort:
-            self._add_bar_quality_override(bucket_start, "VOLUME_BASELINE")
-            return True
-        if data.cumulative_volume is None:
-            return False
-        trading_date = data.trading_date
-        if type(trading_date) is not str or not trading_date:
-            return False
-        scope = (
-            data.provider_connection_generation,
-            data.provider_subscription_epoch,
-            trading_date,
-        )
-        if self._initial_volume_baseline_scope != scope:
-            self._initial_volume_baseline_scope = scope
-            self._initial_volume_baseline_start = bucket_start
-        elif self._initial_volume_baseline_start is None:
-            self._initial_volume_baseline_start = bucket_start
-        return True
+        return _feed_ticks._record_initial_volume_baseline(self, tick)
 
     def _cohort_drain_winddown_quotes(self, *, limit, deadline_ns):
         """Consume a bounded source-backed quote prefix without bar work."""
-        if self._live_bar_cohort is None:
-            return 0
-        if self._live_bar_cohort.frozen or self._cohort_delivery_failed:
-            return 0
-        return self._drain_live_ticks(
-            limit=limit,
-            stop_after_queued_bar=False,
-            deadline_ns=deadline_ns,
-            quote_only=True,
-        )
+        return _feed_ticks._cohort_drain_winddown_quotes(self, limit=limit, deadline_ns=deadline_ns)
 
     def _validate_raw_cohort_tick_price(self, tick):
         """Reject an invalid neutral quote before tolerant line conversion."""
-        cohort = self._live_bar_cohort
-        if cohort is None:
-            return True
-
-        raw_price = _tick_value(tick, "price", "last_price", default=None)
-        price = _finite_market_number(raw_price)
-        if price is not None and price > 0:
-            return True
-
-        member = cohort.member_for_feed(self)
-        instrument = member.instrument if member is not None else self._dataname
-        report = {
-            "source": "BtApiFeed.tick",
-            "instrument": _bounded_context_value(instrument),
-            "field": "price",
-            "category": "missing_or_invalid",
-            "generation": _bounded_context_value(
-                _tick_value(tick, "connection_generation", default=None)
-            ),
-            "sequence": _bounded_context_value(
-                _tick_value(tick, "sequence", default=None)
-            ),
-            "reason": "LAST_PRICE_INVALID",
-        }
-        cohort._freeze("invalid_source_tick_price")
-        self._cohort_delivery_failed = True
-        from ...research.live_cohort import LiveCohortValidationError
-
-        error = LiveCohortValidationError("tick price rejected: LAST_PRICE_INVALID")
-        error.code = "LAST_PRICE_INVALID"
-        error.report = MappingProxyType(report)
-        raise error
+        return _feed_ticks._validate_raw_cohort_tick_price(self, tick)
 
     def _handle_source_exhaustion(self):
         """Finalize an explicitly finite source and report natural EOF.
@@ -2547,292 +1312,22 @@ class BtApiFeed(BaseBtApiFeed):
         insufficient watermark invalidates any residual bucket rather than
         promoting a partial bar to executable data.
         """
-
-        if self.__dict__.get("_gateway_market_adapter") is not None:
-            return False
-        store = self.store
-        if self._replay_tick_adapter is not None:
-            if not self._replay_tick_adapter.exhausted:
-                return False
-            watermark_dt = self._replay_tick_adapter.final_event_time_watermark_utc
-        else:
-            exhausted = getattr(store, "is_source_exhausted", None) if store is not None else None
-            if not callable(exhausted) or not exhausted(self._dataname):
-                return False
-
-            watermark_reader = (
-                getattr(store, "get_source_event_time_watermark", None)
-                if store is not None
-                else None
-            )
-            watermark = watermark_reader(self._dataname) if callable(watermark_reader) else None
-            watermark_dt = _as_utc_datetime(watermark)
-        if watermark_dt is not None:
-            watermark_ts = watermark_dt.timestamp()
-            if self._max_event_timestamp is None or watermark_ts > self._max_event_timestamp:
-                self._max_event_timestamp = watermark_ts
-                if self._replay_tick_adapter is None:
-                    self._last_ingest_monotonic_ns = self._now_monotonic_ns()
-            self._flush_ready_bars(reason="source_exhausted")
-
-        if self._bar_builders:
-            self._flush_ready_bars(reason="source_exhausted_incomplete", force_invalid=True)
-        return True
+        return _feed_ticks._handle_source_exhaustion(self)
 
     def _drain_live_orderbooks(self, limit=None, *, deadline_ns=None):
-        if self.__dict__.get("_gateway_market_adapter") is not None:
-            return False
-        if self.store is None or not hasattr(self.store, "poll_orderbook"):
-            return False
-
-        drained = False
-
-        drained_count = 0
-        while limit is None or drained_count < limit:
-            if self._cohort_prepare_deadline_expired(deadline_ns):
-                break
-            orderbook = self.store.poll_orderbook(
-                self._dataname, depth=self.p.orderbook_depth
-            )
-            if orderbook is None:
-                break
-            expired_after_poll = self._cohort_prepare_deadline_expired(deadline_ns)
-            observer_only = getattr(orderbook, "execution_eligible", None) is False
-            drained = drained or not observer_only
-            drained_count += 1
-
-            self._handle_event_health(orderbook)
-
-            if self.p.dispatch_orderbooks:
-                self._dispatch_event(
-                    channel_type="orderbook",
-                    priority=EventPriority.ORDERBOOK,
-                    event_data=orderbook,
-                )
-            else:
-                self._mark_event_dropped(orderbook, "orderbook_dispatch_disabled")
-            if expired_after_poll or self._cohort_prepare_deadline_expired(deadline_ns):
-                break
-        return drained
+        return _feed_ticks._drain_live_orderbooks(self, limit, deadline_ns=deadline_ns)
 
     def _ingest_tick(self, tick):
         """Update the current bar builder from a live tick."""
-        tick_dt = _tick_datetime(tick)
-        tick_ts = _tick_timestamp(tick)
-
-        bucket_start = None
-        market_tick_event = getattr(tick, "market_tick_event", None)
-        if market_tick_event is not None and self._timeframe != TimeFrame.Ticks:
-            data = market_tick_event.data
-            scope = (
-                data.provider_connection_generation,
-                data.provider_subscription_epoch,
-                data.trading_date,
-            )
-            bucket_start = self._get_bucket_start(tick_dt)
-            if (
-                scope == self._initial_volume_baseline_scope
-                and bucket_start == self._initial_volume_baseline_start
-            ):
-                # The SDK's neutral volume contract marks an incomplete
-                # baseline explicitly. Skip only that partially observed
-                # bucket; do not re-difference cumulative volume in Backtrader.
-                cohort = self._live_bar_cohort
-                if cohort is not None:
-                    bucket_end = self._get_tick_bucket_end(bucket_start)
-                    if isinstance(bucket_end, _dt.datetime):
-                        cohort.note_cold_start_skipped_slot(
-                            bucket_end.replace(tzinfo=_UTC)
-                        )
-                return
-
-        price = _finite_market_number(
-            _tick_value(tick, "price", "last_price", default=None)
-        )
-        if price is None or price <= 0 or not bool(_tick_value(tick, "bar_eligible", default=False)):
-            return
-
-        volume = _finite_market_number(
-            _tick_value(tick, "delta_volume", "volume", default=0.0)
-        )
-        if volume is None or volume <= 0:
-            return
-        openinterest = _finite_market_number(
-            _tick_value(tick, "openinterest", "open_interest", default=0.0)
-        )
-        openinterest = max(openinterest or 0.0, 0.0)
-
-        if self._timeframe == TimeFrame.Ticks:
-            tick_bar = BarEvent(
-                timestamp=tick_ts,
-                symbol=self._dataname,
-                exchange=_tick_value(tick, "exchange", "exchange_id", default=""),
-                asset_type=_tick_value(tick, "asset_type", default="futures"),
-                local_time=_tick_value(tick, "local_time", default=None),
-                **_causal_event_kwargs(tick),
-                open=price,
-                high=price,
-                low=price,
-                close=price,
-                volume=volume,
-                openinterest=openinterest,
-            )
-            trade_flags = _trade_only_flags(tick)
-            if trade_flags:
-                tick_bar.trade_qualification_flags = tuple(sorted(trade_flags))
-            warnings = _quote_warning_flags(tick)
-            if warnings:
-                tick_bar.quality_warnings = tuple(sorted(warnings))
-            self._enqueue_bar_event(tick_bar, tick_dt, bar_source=_tick_mark_source(tick))
-            return
-
-        if bucket_start is None:  # same tick_dt: computed above for SDK ticks
-            bucket_start = self._get_bucket_start(tick_dt)
-        current = self._bar_builders.get(bucket_start)
-        if current is None:
-            current = self._new_bar_builder(bucket_start, tick, price, volume, openinterest)
-            self._capture_quote(current, tick)
-            self._bar_builders[bucket_start] = current
-            self._bar_builders.move_to_end(bucket_start)
-            self._bar_builder = current
-            return
-
-        if bucket_start == current["bucket_start"]:
-            current["high"] = max(current["high"], price)
-            current["low"] = min(current["low"], price)
-            current["close"] = price
-            current["volume"] += volume
-            current["openinterest"] = openinterest
-            current["last_timestamp"] = tick_ts
-            current["last_ingest_seq"] = _tick_value(
-                tick, "ingest_seq", "sequence", default=current["last_ingest_seq"]
-            )
-            if current.get("source_mode") in {"replay", "synthetic"}:
-                current["last_replay_sequence"] = _tick_value(
-                    tick, "replay_sequence", default=current["last_replay_sequence"]
-                )
-            current["trade_count"] += 1
-            for field, aliases, mismatch_flag in (
-                ("rules_hash", ("rules_hash",), "RULES_HASH_CHANGED"),
-                ("session_segment", ("session_segment",), "SESSION_SEGMENT_CHANGED"),
-                ("trading_day", ("trading_day", "trading_date"), "TRADING_DAY_CHANGED"),
-            ):
-                value = _tick_value(tick, *aliases, default=current[field])
-                if value != current[field]:
-                    current["quality_flags"].add(mismatch_flag)
-            resolved_event_session_date = _tick_value(
-                tick, "market_factor_event_session_date", default=None
-            )
-            if (
-                current["event_session_date"] is not None
-                and resolved_event_session_date != current["event_session_date"]
-            ):
-                # A bar spanning distinct or unresolved event dates has no
-                # single resolver-backed session date.
-                current["event_session_date"] = None
-                current["market_factor_event_session_date"] = None
-                current["quality_flags"].add("EVENT_SESSION_DATE_NOT_UNIFORM")
-            current["quality_flags"].update(_data_quality_flags(tick))
-            current["trade_qualification_flags"].update(_trade_only_flags(tick))
-            current["quality_warnings"].update(_quote_warning_flags(tick))
-            self._capture_quote(current, tick)
-            return
+        return _feed_ticks._ingest_tick(self, tick)
 
     def _new_bar_builder(self, bucket_start, tick, price, volume, openinterest):
         """Create the mutable state for an in-progress aggregated bar."""
-        ingest_seq = _tick_value(tick, "ingest_seq", "sequence", default=0)
-        replay_mode = _tick_value(tick, "source_mode", default=None)
-        replay_sequence = _tick_value(tick, "replay_sequence", default=None)
-        replay = replay_mode in {"replay", "synthetic"}
-        builder = {
-            "bucket_start": bucket_start,
-            "bucket_end": self._get_tick_bucket_end(bucket_start),
-            "open": price,
-            "high": price,
-            "low": price,
-            "close": price,
-            "volume": volume,
-            "openinterest": openinterest,
-            "last_timestamp": _tick_timestamp(tick),
-            "causal": _causal_event_kwargs(tick),
-            "exchange": _tick_value(tick, "exchange", "exchange_id", default=""),
-            "asset_type": _tick_value(tick, "asset_type", default="futures"),
-            "trading_day": _tick_value(tick, "trading_day", "trading_date", default=""),
-            "quote_events": [],
-            "action_day": _tick_value(tick, "action_day", "event_session_date", default=""),
-            # This is populated only by the exact-event SDK session resolver
-            # projection above; provider event-date claims alone are not enough.
-            "event_session_date": _tick_value(
-                tick, "market_factor_event_session_date", default=None
-            ),
-            "rules_hash": _tick_value(tick, "quality_contract_ref", default=None),
-            "session_segment": _tick_value(tick, "session_segment", default=None),
-            "clock_domain_id": _tick_value(tick, "clock_domain_id", default=None),
-            "market_factor_calendar_digest": _tick_value(
-                tick, "market_factor_calendar_digest", default=None
-            ),
-            "market_factor_target_id": _tick_value(
-                tick, "market_factor_target_id", default=None
-            ),
-            "market_factor_product": _tick_value(
-                tick, "market_factor_product", default=None
-            ),
-            "market_factor_trading_date": _tick_value(
-                tick, "market_factor_trading_date", default=None
-            ),
-            "market_factor_session_date": _tick_value(
-                tick, "market_factor_session_date", default=None
-            ),
-            "market_factor_event_session_date": _tick_value(
-                tick, "market_factor_event_session_date", default=None
-            ),
-            "exchange_id_source": _tick_value(tick, "exchange_id_source", default=None),
-            "connection_generation": _tick_value(
-                tick, "connection_generation", default=None
-            ),
-            "first_ingest_seq": ingest_seq,
-            "last_ingest_seq": ingest_seq,
-            "trade_count": 1,
-            "volume_complete": bool(_tick_value(tick, "volume_complete", default=False)),
-            "quality_flags": set(_data_quality_flags(tick)),
-            # Trade-only flags never make a bar incomplete; they mark it as
-            # built from at least one tick that was not trade-qualified.
-            "trade_qualification_flags": set(_trade_only_flags(tick)),
-            # Quote-shape warnings (D62-38) never make a bar incomplete.
-            "quality_warnings": set(_quote_warning_flags(tick)),
-        }
-        if replay:
-            # Replay-local identity is intentionally disjoint from live stream
-            # generation and provider ingress sequence fields.
-            builder.update(
-                {
-                    "source_mode": replay_mode,
-                    "replay_source_ref": _tick_value(tick, "replay_source_ref", default=""),
-                    "replay_epoch": _tick_value(tick, "replay_epoch", default=""),
-                    "first_replay_sequence": replay_sequence,
-                    "last_replay_sequence": replay_sequence,
-                    "connection_generation": None,
-                    "first_ingest_seq": None,
-                    "last_ingest_seq": None,
-                }
-            )
-        return builder
+        return _feed_ticks._new_bar_builder(self, bucket_start, tick, price, volume, openinterest)
 
     def _capture_quote(self, builder, tick):
         """Freeze one prepared tick into the bucket's bounded quote window."""
-        if not bool(self.p.closed_bar_quote_capture):
-            return
-        mapping = self._quote_capture_mapping(tick)
-        if mapping is None:
-            return
-        events = builder.get("quote_events")
-        if events is None:
-            events = builder["quote_events"] = []
-        limit = int(self.p.closed_bar_quote_limit or 0)
-        if limit > 0 and len(events) >= limit:
-            builder["quality_flags"].add("QUOTE_CAPTURE_OVERFLOW")
-            events.pop(0)
-        events.append(mapping)
+        return _feed_ticks._capture_quote(self, builder, tick)
 
     def _evidence_symbol(self):
         """Return the display identity used by legacy bars and quote evidence.
@@ -2841,20 +1336,15 @@ class BtApiFeed(BaseBtApiFeed):
         explicit feed name is preserved for ordinary display and quote-window
         records when present.  Cohort bars use the exact source route instead.
         """
-        name = getattr(self, "_name", None)
-        return name if isinstance(name, str) and name else self._dataname
+        return _feed_ticks._evidence_symbol(self)
 
     def _completed_bar_symbol(self):
         """Use the exact provider route for cohort bars, display name otherwise."""
-        if self._live_bar_cohort is not None:
-            return self._dataname
-        return self._evidence_symbol()
+        return _feed_ticks._completed_bar_symbol(self)
 
     def _quote_capture_mapping(self, tick):
         """Project the tick with this Feed's configured display identity."""
-        from bt_api_py.market_tick_contracts import quote_capture_mapping
-
-        return quote_capture_mapping(tick, symbol=self._evidence_symbol())
+        return _feed_ticks._quote_capture_mapping(self, tick)
 
     def _attach_closed_bar_evidence(self, bar_event):
         """Attach only a scope-consistent caller-produced BarEvidence object.
@@ -2867,50 +1357,11 @@ class BtApiFeed(BaseBtApiFeed):
         mutable line buffers, and unlike the Feed it cannot invent a clock
         mapping or candidate identity.
         """
-
-        provider = self.p.closed_bar_evidence_provider
-        if provider is None:
-            return
-        provider_input = SimpleNamespace(**copy.deepcopy(vars(bar_event)))
-        evidence = provider(provider_input)
-        if not isinstance(evidence, BarEvidence):
-            raise ValueError("closed_bar_evidence_provider must return BarEvidence")
-        if evidence.symbol != bar_event.symbol or evidence.exchange != bar_event.exchange:
-            raise ValueError("closed BarEvidence identity does not match BarEvent")
-        for name in (
-            "bucket_start",
-            "bucket_end",
-            "available_at",
-            "trading_day",
-            "connection_generation",
-            "rules_hash",
-            "session_segment",
-            "first_ingest_seq",
-            "last_ingest_seq",
-            "quote_cutoff_seq",
-            "bar_id",
-            "bar_sequence",
-            "complete",
-        ):
-            event_name = "generation" if name == "connection_generation" else name
-            if getattr(evidence, event_name) != getattr(bar_event, name):
-                raise ValueError(f"closed BarEvidence {event_name} does not match BarEvent")
-        for name in ("quality", "volume_complete", "closure_reason", "trade_count", "watermark"):
-            if getattr(evidence, name) != getattr(bar_event, name):
-                raise ValueError(f"closed BarEvidence {name} does not match BarEvent")
-        if evidence.max_event_time != getattr(bar_event, "max_event_time"):
-            raise ValueError("closed BarEvidence max_event_time does not match BarEvent")
-        for name in ("open", "high", "low", "close", "volume", "openinterest"):
-            if getattr(evidence, name) != float(getattr(bar_event, name)):
-                raise ValueError(f"closed BarEvidence {name} does not match BarEvent")
-        if evidence.clock_domain != getattr(bar_event, "clock_domain_id", None):
-            raise ValueError("closed BarEvidence clock domain does not match BarEvent")
-        setattr(bar_event, "closed_bar_evidence", evidence)
+        return _feed_ticks._attach_closed_bar_evidence(self, bar_event)
 
     def _has_sealed_closed_bar_evidence(self, bar_event, evidence):
         """Return whether this exact event/evidence pair is still in dispatch."""
-
-        return self._sealed_closed_bar_evidence_by_event_id.get(id(bar_event)) is evidence
+        return _feed_ticks._has_sealed_closed_bar_evidence(self, bar_event, evidence)
 
     def _enqueue_bar_event(self, bar_event, bar_datetime, *, deliver_lines=True, bar_source=None):
         """Queue a completed bar for both notify_bar and line delivery.
@@ -2921,573 +1372,64 @@ class BtApiFeed(BaseBtApiFeed):
         (untyped) tick are ``local_aggregation_legacy``, otherwise
         ``local_aggregation``.
         """
-        if bar_source is None:
-            bar_source = _local_bar_source(bar_event)
-        if self._live_bar_cohort is not None:
-            if self._cohort_completed_lookahead is not _COHORT_MISSING:
-                self._live_bar_cohort._freeze("feed_completed_bar_queue_overflow")
-                self._cohort_delivery_failed = True
-                raise RuntimeError("BtApiFeed completed-bar lookahead is full")
-            # Preserve the provider/feed-produced event intact.  Validation,
-            # line delivery, and notify_bar are deferred to the batch barrier.
-            self._cohort_completed_lookahead = bar_event
-            return
-        bar_event.datetime = bar_datetime
-        if self.p.dispatch_bars:
-            self._dispatch_event(
-                channel_type="bar",
-                priority=EventPriority.BAR,
-                event_data=bar_event,
-            )
-        if deliver_lines:
-            self._live.append(
-                {
-                    "datetime": bar_datetime,
-                    "open": bar_event.open,
-                    "high": bar_event.high,
-                    "low": bar_event.low,
-                    "close": bar_event.close,
-                    "volume": bar_event.volume,
-                    "openinterest": bar_event.openinterest,
-                    # This path receives only the local aggregation's line-
-                    # eligible closure (or an individual tick event).
-                    "bar_final": True,
-                    "bar_source": bar_source,
-                    # Read back by line_bar_quality() once on the lines.
-                    "bar_complete": getattr(bar_event, "complete", None),
-                    "volume_complete": getattr(bar_event, "volume_complete", None),
-                    "quality_flags": tuple(getattr(bar_event, "quality_flags", None) or ()),
-                }
-            )
+        return _feed_ticks._enqueue_bar_event(self, bar_event, bar_datetime, deliver_lines=deliver_lines, bar_source=bar_source)
 
     def _now_monotonic_ns(self):
-        clock = self.p.clock
-        if clock is None:
-            return _time.monotonic_ns()
-        method = getattr(clock, "monotonic_ns", None) if clock is not None else None
-        if callable(method):
-            return int(method())
-        method = getattr(clock, "monotonic_now", None) if clock is not None else None
-        if callable(method):
-            return int(float(method()) * 1_000_000_000)
-        method = getattr(clock, "monotonic", None) if clock is not None else None
-        if callable(method):
-            return int(float(method()) * 1_000_000_000)
-        return _time.monotonic_ns()
+        return _feed_ticks._now_monotonic_ns(self)
 
     def _event_time_watermark(self):
-        if self._max_event_timestamp is None:
-            return None
-        if self._replay_tick_adapter is not None:
-            # Replay advances only from the next recorded event or the source's
-            # explicit final watermark. Host idle time must not move its clock.
-            return self._max_event_timestamp
-        elapsed = 0.0
-        if self._last_ingest_monotonic_ns is not None:
-            elapsed = (
-                max(
-                    self._now_monotonic_ns() - self._last_ingest_monotonic_ns,
-                    0,
-                )
-                / 1_000_000_000.0
-            )
-        return self._max_event_timestamp + elapsed
+        return _feed_ticks._event_time_watermark(self)
 
     def _cached_price_tick(self):
-        configured = _finite_market_number(self.p.price_tick)
-        if configured is not None and configured > 0:
-            return configured
-        store = self.store
-        metadata = getattr(store, "contract_metadata", {}) if store is not None else {}
-        from bt_api_py.instrument_metadata_aliases import configured_metadata_price_tick
-
-        return configured_metadata_price_tick(
-            metadata, self._dataname, finite_number=_finite_market_number,
-        )
+        return _feed_ticks._cached_price_tick(self)
 
     @staticmethod
     def _on_price_grid(value, price_tick):
-        if value is None or price_tick is None:
-            return True
-        scaled = value / price_tick
-        return math.isfinite(scaled) and abs(scaled - round(scaled)) <= 1e-8
+        return _feed_ticks._on_price_grid(value, price_tick)
 
     def _add_bar_quality_override(self, bucket_start, *flags):
         """Retain blocking evidence only while its bucket can still be built."""
-        if bucket_start is None:
-            return
-        bucket_end = self._get_tick_bucket_end(bucket_start)
-        if self._last_closed_bucket_end is not None and bucket_end <= self._last_closed_bucket_end:
-            return
-        self._bar_quality_overrides[bucket_start].update(flag for flag in flags if flag)
+        return _feed_ticks._add_bar_quality_override(self, bucket_start, *flags)
 
     def _prune_bar_quality_overrides(self, watermark=None):
         """Discard override-only buckets after their watermark can no longer admit data."""
-        if not self._bar_quality_overrides:
-            return
-        watermark = self._event_time_watermark() if watermark is None else watermark
-        watermark_delay = max(float(self.p.bar_watermark_ms or 0.0), 0.0) / 1000.0
-        for bucket_start in list(self._bar_quality_overrides):
-            if bucket_start in self._bar_builders:
-                continue
-            bucket_end = self._get_tick_bucket_end(bucket_start)
-            already_closed = (
-                self._last_closed_bucket_end is not None
-                and bucket_end <= self._last_closed_bucket_end
-            )
-            deadline = bucket_end.replace(tzinfo=_UTC).timestamp() + watermark_delay
-            if already_closed or (watermark is not None and deadline <= watermark):
-                self._bar_quality_overrides.pop(bucket_start, None)
+        return _feed_ticks._prune_bar_quality_overrides(self, watermark)
 
     def _prepare_tick(self, tick, *, quote_only=False):
         """Normalize one tick's schema, quality, ordering and volume semantics."""
-        from bt_api_py.market_tick_contracts import (
-            classify_market_scope,
-            prepare_market_tick_fields,
-            prepare_market_tick_timing,
-        )
-
-        (
-            typed_market_tick, replay_market_tick, replay_binding_invalid, flags, delta,
-            price, bid, ask, bid_size, ask_size,
-        ) = prepare_market_tick_fields(
-            tick, replay_adapter_available=self._replay_tick_adapter is not None,
-            legacy_schema="backtrader.tick.v1",
-        )
-        # The research cohort keeps its strict source boundary: every flag
-        # that blocked before D62-38 still blocks there.
-        relaxed = self._live_bar_cohort is None
-        locked = None
-        if typed_market_tick and relaxed:
-            locked = _limit_locked_side(tick, price, bid, ask, bid_size, ask_size)
-            if locked is not None:
-                # D62-38 (decision 6b): a one-sided book at this snapshot's own
-                # limit price is a valid quote; the empty side is not invalid.
-                # A crossed-book flag there compares against the empty side's
-                # transported 0.0 (CTP's DBL_MAX sentinel), not a real price.
-                flags.discard("ASK_PRICE_INVALID" if locked == "UP" else "BID_PRICE_INVALID")
-                flags.discard("CROSSED_BOOK")
-                flags.add("LIMIT_LOCKED_" + locked)
-
-        price_tick = self._cached_price_tick()
-        if typed_market_tick and price_tick is None:
-            flags.add("PRICE_TICK_UNKNOWN")
-        elif price_tick is not None:
-            for name, value in (("LAST", price), ("BID", bid), ("ASK", ask)):
-                if value is not None and value > 0 and not self._on_price_grid(value, price_tick):
-                    flags.add(f"{name}_PRICE_OFF_GRID")
-
-        upstream_execution_eligible = _tick_value(
-            tick,
-            "execution_eligible",
-            default=None,
-        )
-        separate_trade_qualification = typed_market_tick and _separates_trade_qualification(tick)
-        if separate_trade_qualification:
-            # Receipt-time trade qualification stays visible on the tick and
-            # keeps it non-executable; it is not a data-integrity defect.
-            flags.update(_tick_value(tick, "qualification_reasons", default=()) or ())
-        if typed_market_tick:
-            # ``BtApiFeed`` is a consumer-side quality boundary, not an
-            # authority that may promote a hand-built or incomplete V2 quote.
-            # The SDK/Store must explicitly attest the upstream decision; this
-            # Feed only keeps it false when any local gate also fails.
-            from bt_api_py.market_tick_contracts import market_execution_evidence_flags
-
-            flags.update(market_execution_evidence_flags(
-                execution_eligible=upstream_execution_eligible,
-                source_clock_quality=_tick_value(tick, "source_clock_quality", default=""),
-                receive_clock_quality=_tick_value(tick, "receive_clock_quality", default=""),
-                freshness_verified=_tick_value(tick, "freshness_verified", default=False),
-                stale=_tick_value(tick, "stale", default=None),
-                stale_reason=_tick_value(tick, "stale_reason", default=None),
-            ))
-        event_dt, tick_ts, timing_flags = prepare_market_tick_timing(
-            tick,
-            typed_market_tick=typed_market_tick,
-            now_monotonic_ns=self._now_monotonic_ns,
-            event_time_max_age=lambda: self.p.event_time_max_age,
-            receive_time_max_age=lambda: self.p.receive_time_max_age,
-        )
-        flags.update(timing_flags)
-        prior_watermark = self._event_time_watermark()
-        bucket_start = (
-            self._get_bucket_start(event_dt.replace(tzinfo=None)) if event_dt is not None else None
-        )
-        bucket_end = self._get_tick_bucket_end(bucket_start) if bucket_start is not None else None
-        bucket_end_ts = (
-            bucket_end.replace(tzinfo=_UTC).timestamp() if bucket_end is not None else None
-        )
-        watermark_delay = max(float(self.p.bar_watermark_ms or 0.0), 0.0) / 1000.0
-        # The exchange event time went backwards (also when the tick is late).
-        regressed = (
-            self._max_event_timestamp is not None
-            and tick_ts is not None
-            and tick_ts < self._max_event_timestamp
-        )
-        if (
-            self._timeframe != TimeFrame.Ticks
-            and prior_watermark is not None
-            and bucket_end_ts is not None
-            and bucket_end_ts + watermark_delay <= prior_watermark
-        ):
-            flags.add("LATE_AFTER_WATERMARK")
-        elif (
-            self._max_event_timestamp is not None
-            and tick_ts is not None
-            and tick_ts < self._max_event_timestamp
-        ):
-            flags.add("OUT_OF_ORDER_EVENT_TIME")
-            if delta > 0:
-                flags.add("ORDERING_VOLUME_GAP")
-                if bucket_start is not None and not quote_only:
-                    self._add_bar_quality_override(bucket_start, "ORDERING_VOLUME_GAP")
-                current_start = self._get_bucket_start(
-                    _dt.datetime.fromtimestamp(self._max_event_timestamp, _UTC).replace(tzinfo=None)
-                )
-                if not quote_only:
-                    self._add_bar_quality_override(current_start, "ORDERING_VOLUME_GAP")
-
-        generation = _tick_value(tick, "connection_generation", default=None)
-        subscription_epoch = _tick_value(tick, "subscription_epoch", default=None)
-        scope, retired_market_scope, scope_flag, advance_generation = classify_market_scope(
-            typed_market_tick=typed_market_tick,
-            generation=generation,
-            subscription_epoch=subscription_epoch,
-            highest_scope=self._highest_market_scope,
-            last_generation=self._last_connection_generation,
-        )
-        if scope_flag in {"MARKET_SCOPE_INVALID", "RETIRED_CONNECTION_SCOPE"}:
-            flags.add(scope_flag)
-        elif scope_flag is not None:
-            if not quote_only:
-                for builder in self._bar_builders.values():
-                    builder["quality_flags"].add(scope_flag)
-                self._flush_ready_bars(
-                    reason=(
-                        "generation"
-                        if scope_flag == "CONNECTION_GENERATION_CHANGED"
-                        else "subscription_epoch"
-                    ),
-                    force_invalid=True,
-                )
-            self._max_event_timestamp = None
-            flags.add(scope_flag)
-            if not quote_only:
-                self._add_bar_quality_override(bucket_start, scope_flag)
-        if advance_generation:
-            if typed_market_tick:
-                self._highest_market_scope = scope
-                self._last_market_scope = scope
-            self._last_connection_generation = generation
-
-        if (
-            self._timeframe != TimeFrame.Ticks
-            and bucket_end is not None
-            and self._last_closed_bucket_end is not None
-            and bucket_end <= self._last_closed_bucket_end
-        ):
-            flags.add("BUCKET_ALREADY_CLOSED")
-
-        # D62-38 (user decision 2026-11-06): one tick whose exchange time went
-        # backwards (e.g. a front re-delivering an older snapshot) is dropped
-        # by the caller without degrading the feed. ``event_time_regression_
-        # limit`` consecutive ones are a sustained clock problem: from then on
-        # each degrades the feed as before, until a tick that is not behind.
-        # Live Store ticks only; the cohort and replay keep the old handling.
-        drop_regressed = False
-        if scope_flag is not None and scope_flag not in {
-            "MARKET_SCOPE_INVALID",
-            "RETIRED_CONNECTION_SCOPE",
-        }:
-            self._event_time_regression_run = 0  # a newer scope starts a new timeline
-        if regressed and relaxed and self._replay_tick_adapter is None:
-            self._event_time_regression_run += 1
-            if self._event_time_regression_run < self._event_time_regression_limit:
-                drop_regressed = True
-            else:
-                flags.add("OUT_OF_ORDER_EVENT_TIME")
-        elif tick_ts is not None and not regressed:
-            self._event_time_regression_run = 0
-
-        if (
-            tick_ts is not None
-            and "EVENT_TIME_CONFLICT" not in flags
-            and not retired_market_scope
-            and not drop_regressed
-        ):
-            if self._max_event_timestamp is None or tick_ts >= self._max_event_timestamp:
-                self._max_event_timestamp = tick_ts
-            if not replay_market_tick:
-                self._last_ingest_monotonic_ns = self._now_monotonic_ns()
-
-        blocking = {
-            flag
-            for flag in flags
-            if flag
-            not in {
-                "LEGACY_SCHEMA",
-                "NO_TRADE",
-                "VOLUME_BASELINE",
-            }
-        }
-        volume_complete = bool(_tick_value(tick, "volume_complete", default=False))
-        if typed_market_tick and not volume_complete and delta == 0:
-            flags.add("VOLUME_BASELINE")
-        if typed_market_tick and not volume_complete and delta > 0:
-            flags.add("VOLUME_INCOMPLETE")
-            blocking.add("VOLUME_INCOMPLETE")
-        # D62-38 (user decisions 2026-11-06): volume accounting is a bar-only
-        # flag whenever the provider attests the current connection without
-        # local loss (an OKX/Binance trade-id jump, a CTP baseline or volume
-        # reset): the tick stays healthy and tradable, enters its bar with its
-        # own size, and that bar is marked. Gap/unknown continuity still blocks.
-        # The cohort keeps the narrower 2026-11-06 rule (``continuous`` only).
-        continuity = _tick_continuity(tick)
-        strict_volume = getattr(self, "_strict_volume_continuity", False)
-        if strict_volume and typed_market_tick and not volume_complete and delta == 0:
-            # Strict mode (decision 3): the volume baseline blocks too.
-            blocking.add("VOLUME_BASELINE")
-        volume_flags = blocking & _VOLUME_ACCOUNTING_TICK_FLAGS
-        if volume_flags and not strict_volume and (
-            continuity in _ATTESTED_CONTINUITY if relaxed else continuity == "continuous"
-        ):
-            blocking -= volume_flags
-            if bucket_start is not None and not quote_only:
-                self._add_bar_quality_override(bucket_start, *sorted(volume_flags))
-        # Bar-construction flags keep the tick out of its bar only.
-        bar_only = blocking & _BAR_CONSTRUCTION_TICK_FLAGS if relaxed else frozenset()
-        if relaxed:
-            # Quote-shape warnings never block (D62-38 decision 6b).
-            blocking -= _QUOTE_WARNING_TICK_FLAGS
-            blocking -= bar_only
-        # D62-27: on the qualification-separating path only data-integrity
-        # flags stop bar building; every blocking flag still stops execution.
-        data_blocking = (
-            blocking - _TRADE_ONLY_TICK_FLAGS if separate_trade_qualification else blocking
-        )
-        # A rejected snapshot can still prove that an already-open bucket is
-        # incomplete. Preserve that evidence before _ingest_tick declines to
-        # mutate OHLCV. Otherwise a later watermark could publish the earlier
-        # trades as a deceptively complete bar after a volume/order/time gap.
-        if (
-            bucket_start is not None
-            and (data_blocking or bar_only)
-            and not quote_only
-            and not drop_regressed  # its lost volume is marked ORDERING_VOLUME_GAP
-        ):
-            already_closed = (
-                self._last_closed_bucket_end is not None
-                and bucket_end is not None
-                and bucket_end <= self._last_closed_bucket_end
-            )
-            if not already_closed:
-                self._add_bar_quality_override(bucket_start, *data_blocking, *bar_only)
-        execution_eligible = (
-            (
-                not replay_market_tick
-                and (not typed_market_tick or upstream_execution_eligible is True)
-            )
-            and not blocking
-            and all(
-                value is not None and value > 0
-                for value in (
-                    # A verified limit lock needs only its quoting side (D62-38).
-                    (bid, bid_size)
-                    if locked == "UP"
-                    else (ask, ask_size) if locked == "DOWN" else (bid, ask, bid_size, ask_size)
-                )
-            )
-        )
-        bar_eligible = (
-            not data_blocking and not bar_only and price is not None and price > 0 and delta > 0
-        )
-        _set_tick_value(tick, "quality_flags", tuple(sorted(flags)))
-        _set_tick_value(
-            tick,
-            "quality",
-            "REPLAY_ONLY" if replay_market_tick else ("GOOD" if not blocking else "INVALID"),
-        )
-        if separate_trade_qualification:
-            _set_tick_value(tick, "data_quality", "GOOD" if not data_blocking else "INVALID")
-        _set_tick_value(tick, "execution_eligible", execution_eligible)
-        _set_tick_value(tick, "bar_eligible", bar_eligible and not replay_binding_invalid)
-        if drop_regressed:
-            _set_tick_value(tick, "event_time_regressed", True)
-            _set_tick_value(tick, "bar_eligible", False)
-        if not quote_only:
-            self._prune_bar_quality_overrides()
+        return _feed_ticks._prepare_tick(self, tick, quote_only=quote_only)
 
     def _flush_ready_bars(self, *, reason, force_invalid=False):
         """Close trade-backed buckets once the event-time watermark has passed."""
-        watermark = self._event_time_watermark()
-        if not self._bar_builders:
-            self._prune_bar_quality_overrides(watermark)
-            return 0
-        watermark_delay = max(float(self.p.bar_watermark_ms or 0.0), 0.0) / 1000.0
-        closed = 0
-        for bucket_start in sorted(self._bar_builders):
-            current = self._bar_builders[bucket_start]
-            bucket_end = current["bucket_end"]
-            deadline = bucket_end.replace(tzinfo=_UTC).timestamp() + watermark_delay
-            if not force_invalid and (watermark is None or watermark < deadline):
-                continue
-            flags = set(current["quality_flags"])
-            flags.update(self._bar_quality_overrides.pop(bucket_start, set()))
-            if force_invalid:
-                flags.add("FORCED_INVALIDATION")
-            complete = bool(current["volume_complete"] and not flags.difference({"LEGACY_SCHEMA"}))
-            # Decision 2: volume accounting is the only defect (explicitly
-            # flagged; a forced invalidation adds FORCED_INVALIDATION).
-            volume_only = bool(not complete and flags and flags <= _VOLUME_INCOMPLETE_BAR_FLAGS)
-            available_ts = max(deadline, watermark or deadline)
-            available_at = _dt.datetime.fromtimestamp(available_ts, _UTC)
-            self._bar_sequence += 1
-            first_seq = current["first_ingest_seq"]
-            last_seq = current["last_ingest_seq"]
-            generation = current["connection_generation"]
-            replay = current.get("source_mode") in {"replay", "synthetic"}
-            if replay:
-                from .replay_market_adapter import ReplayBarEvent
+        return _feed_ticks._flush_ready_bars(self, reason=reason, force_invalid=force_invalid)
 
-                replay_first = current["first_replay_sequence"]
-                replay_last = current["last_replay_sequence"]
-                replay_source_ref = current["replay_source_ref"]
-                replay_epoch = current["replay_epoch"]
-                completed = ReplayBarEvent(
-                    timestamp=bucket_end.replace(tzinfo=_UTC).timestamp(),
-                    symbol=self._completed_bar_symbol(),
-                    exchange=current["exchange"],
-                    venue=current["exchange"],
-                    asset_type=current["asset_type"],
-                    source_mode=current["source_mode"],
-                    replay_source_ref=replay_source_ref,
-                    replay_epoch=replay_epoch,
-                    replay_bar_sequence=self._bar_sequence,
-                    first_replay_sequence=replay_first,
-                    last_replay_sequence=replay_last,
-                    replay_bucket_start=bucket_start.replace(tzinfo=_UTC),
-                    replay_bucket_end=bucket_end.replace(tzinfo=_UTC),
-                    replay_available_at=available_at,
-                    replay_bar_status=(
-                        "fixture_projection" if complete else "incomplete_projection"
-                    ),
-                    replay_close_reason=(
-                        "event_time_watermark" if reason in {"tick", "load", "idle"} else reason
-                    ),
-                    trading_day=str(current["trading_day"] or ""),
-                    event_session_date=str(current["action_day"] or ""),
-                    open=current["open"],
-                    high=current["high"],
-                    low=current["low"],
-                    close=current["close"],
-                    volume=current["volume"],
-                    openinterest=current["openinterest"],
-                    replay_volume_complete=bool(current["volume_complete"]),
-                    replay_quality_flags=tuple(sorted(flags)),
-                    replay_bar_id=(
-                        f"{replay_source_ref}:{replay_epoch}:{self._dataname}:"
-                        f"{bucket_start.isoformat()}:{replay_first}-{replay_last}"
-                    ),
-                )
-            else:
-                bar_id = (
-                    f"{self._dataname}:{bucket_start.isoformat()}:{generation}:"
-                    f"{first_seq}-{last_seq}"
-                )
-                completed = BarEvent(
-                    timestamp=bucket_end.replace(tzinfo=_UTC).timestamp(),
-                    symbol=self._completed_bar_symbol(),
-                    exchange=current["exchange"],
-                    asset_type=current["asset_type"],
-                    local_time=available_ts,
-                    **current["causal"],
-                    open=current["open"],
-                    high=current["high"],
-                    low=current["low"],
-                    close=current["close"],
-                    volume=current["volume"],
-                    openinterest=current["openinterest"],
-                )
-                extensions = {
-                    "bucket_start": bucket_start.replace(tzinfo=_UTC),
-                    "bucket_end": bucket_end.replace(tzinfo=_UTC),
-                    "closed_at": available_at,
-                    "available_at": available_at,
-                    "bar_available_at": available_at,
-                    "complete": complete,
-                    "quality": "GOOD" if complete else "INVALID",
-                    "quality_flags": tuple(sorted(flags)),
-                    # False also when a later tick or override flagged volume.
-                    "volume_complete": bool(
-                        current["volume_complete"] and not flags & _VOLUME_INCOMPLETE_BAR_FLAGS
-                    ),
-                    "first_ingest_seq": first_seq,
-                    "last_ingest_seq": last_seq,
-                    "quote_cutoff_seq": last_seq,
-                    "trading_day": current["trading_day"],
-                    "action_day": current["action_day"],
-                    "event_session_date": current["event_session_date"],
-                    "rules_hash": current["rules_hash"],
-                    "session_segment": current["session_segment"],
-                    "connection_generation": generation,
-                    "bar_id": bar_id,
-                    "decision_version": bar_id,
-                    "closure_reason": reason,
-                    "bar_sequence": self._bar_sequence,
-                    "trade_count": current["trade_count"],
-                    "watermark": _dt.datetime.fromtimestamp(watermark or available_ts, _UTC),
-                    "max_event_time": _dt.datetime.fromtimestamp(current["last_timestamp"], _UTC),
-                }
-                if bool(self.p.closed_bar_quote_capture):
-                    extensions["quote_events"] = tuple(current.get("quote_events") or ())
-                trade_flags = current.get("trade_qualification_flags")
-                if trade_flags:
-                    # Present only when some tick in the bucket was not
-                    # trade-qualified; the bar's data quality is unaffected.
-                    extensions["trade_qualification_flags"] = tuple(sorted(trade_flags))
-                warnings = current.get("quality_warnings")
-                if warnings:
-                    # Present only when some tick in the bucket had a valid but
-                    # unusual quote shape (D62-38); the bar stays complete.
-                    extensions["quality_warnings"] = tuple(sorted(warnings))
-                for name in (
-                    "clock_domain_id",
-                    "market_factor_calendar_digest",
-                    "market_factor_target_id",
-                    "market_factor_product",
-                    "market_factor_trading_date",
-                    "market_factor_session_date",
-                    "market_factor_event_session_date",
-                    "exchange_id_source",
-                ):
-                    value = current.get(name)
-                    if value is not None:
-                        extensions[name] = value
-                for name, value in extensions.items():
-                    setattr(completed, name, value)
-                self._attach_closed_bar_evidence(completed)
-                if getattr(completed, "closed_bar_evidence", None) is not None:
-                    setattr(
-                        completed,
-                        "_closed_bar_evidence_dispatch_token",
-                        self._closed_bar_evidence_dispatch_token,
-                    )
-            if not replay and volume_only and self._incomplete_volume_bars == "lines":
-                self._enqueue_bar_event(
-                    completed,
-                    bucket_start,
-                    deliver_lines=True,
-                    bar_source="local_aggregation_volume_incomplete",
-                )
-            else:
-                self._enqueue_bar_event(completed, bucket_start, deliver_lines=complete)
-            del self._bar_builders[bucket_start]
-            self._last_closed_bucket_end = bucket_end
-            closed += 1
-        self._bar_builder = next(reversed(self._bar_builders.values()), None)
-        self._prune_bar_quality_overrides(watermark)
-        return closed
+    def _validate_tick_bucket_config(self):
+        """Reject tick aggregation periods without a defined bucket model."""
+        return _feed_ticks._validate_tick_bucket_config(self)
+
+    @staticmethod
+    def _floor_tick_bucket_boundary(dt_value, interval_seconds):
+        """Floor a timestamp to an interval anchored at the Unix epoch."""
+        return _feed_ticks._floor_tick_bucket_boundary(dt_value, interval_seconds)
+
+    def _get_bucket_start(self, dt_value):
+        """Floor a tick timestamp to its UTC-epoch aggregation interval.
+
+        Daily compression represents fixed 24-hour UTC intervals anchored at
+        the Unix epoch. It does not represent an exchange trading-session day.
+        Naive timestamps are interpreted as UTC. Provider-supplied bars use
+        their own timestamps and are not bucketed through this method.
+        """
+        return _feed_ticks._get_bucket_start(self, dt_value)
+
+    def _get_bucket_end(self, bucket_start):
+        """Return the exclusive right edge for a feed bucket."""
+        return _feed_ticks._get_bucket_end(self, bucket_start)
+
+    def _get_tick_bucket_end(self, bucket_start):
+        """Return the UTC elapsed-time edge for a supported tick bucket."""
+        return _feed_ticks._get_tick_bucket_end(self, bucket_start)
+
 
     def _dispatch_event(self, channel_type, priority, event_data):
         """Dispatch a tick/bar event into Cerebro's channel callback surface."""
@@ -3547,174 +1489,7 @@ class BtApiFeed(BaseBtApiFeed):
         boundary.  Replay code can provide its own deterministic evidence
         without involving this Feed.
         """
-
-        from bt_api_py.market_tick_contracts import TYPED_MARKET_TICK_SCHEMA_VERSIONS
-
-        schema_version = _tick_value(tick, "schema_version", default=None)
-        if schema_version not in TYPED_MARKET_TICK_SCHEMA_VERSIONS:
-            return
-        decision_fields = (
-            "cohort_decision_now_monotonic_ns",
-            "cohort_decision_now_epoch",
-            "cohort_decision_now_clock_domain_id",
-            "cohort_decision_now_receive_clock_error_ms",
-            "cohort_decision_now_receive_clock_quality",
-            "cohort_decision_now_freshness_verified",
-        )
-        # These fields belong to this dispatch boundary.  A raw transport
-        # payload must never pre-populate them and masquerade as a later local
-        # decision timestamp.
-        for name in decision_fields:
-            _set_tick_value(tick, name, None)
-        provider = self.p.market_decision_now_provider
-        if not callable(provider):
-            return
-        try:
-            now = provider(tick)
-        except Exception:
-            _safe_log("warning", "btapifeed:1431 fallback on Exception")
-            return
-        from bt_api_py.market_cohort import MarketCohortNow
-
-        if not isinstance(now, MarketCohortNow):
-            return
-        if now.clock_domain_id != _tick_value(tick, "clock_domain_id", default=None):
-            return
-        for name, value in (
-            ("cohort_decision_now_monotonic_ns", now.now_monotonic_ns),
-            ("cohort_decision_now_epoch", now.now_epoch),
-            ("cohort_decision_now_clock_domain_id", now.clock_domain_id),
-            ("cohort_decision_now_receive_clock_error_ms", now.receive_clock_error_ms),
-            ("cohort_decision_now_receive_clock_quality", now.receive_clock_quality),
-            ("cohort_decision_now_freshness_verified", now.freshness_verified),
-        ):
-            _set_tick_value(tick, name, value)
-
-    def _mark_event_dropped(self, event_data, reason):
-        """Close Store conservation accounting for an undispatched feed event."""
-        marker = getattr(self.store, "mark_feed_dropped", None)
-        if callable(marker):
-            marker(event_data, reason)
-
-    def _handle_event_health(self, event_data):
-        """Emit feed status transitions and tell callers whether data is unsafe."""
-        continuity = _tick_continuity(event_data)
-        if _separates_trade_qualification(event_data):
-            # D62-27: an unverified clock, unavailable or stale freshness, or
-            # an SDK execution verdict only withholds trade qualification
-            # (see trade_qualification()). Data defects and provider
-            # continuity problems still degrade the feed as before.
-            stale = False
-            execution_unavailable = (
-                _tick_value(event_data, "data_quality", default=None) != "GOOD"
-            )
-        else:
-            stale = bool(_tick_value(event_data, "stale", default=False))
-            execution_unavailable = getattr(event_data, "execution_eligible", None) is False
-        observer_only_orderbook = execution_unavailable and (
-            getattr(event_data, "event_type", None) == "orderbook"
-            or getattr(getattr(event_data, "key", None), "channel", None) == "orderbook"
-        )
-        if observer_only_orderbook:
-            # Keep unknown book clock/freshness on this event without
-            # degrading the Feed's independent tick/bar continuity state.
-            return True
-        unhealthy = execution_unavailable or stale or continuity in _UNHEALTHY_CONTINUITY
-        if unhealthy:
-            if not self._continuity_degraded:
-                self.put_notification(
-                    self.DELAYED,
-                    stale_reason=_tick_value(
-                        event_data, "stale_reason", default=continuity or "stale"
-                    ),
-                    event_id=_tick_value(event_data, "event_id", default=""),
-                )
-                # A later verified recovery is a fresh LIVE transition.
-                self._live_notified = False
-                self._log_degraded(event_data, continuity, stale)
-            self._continuity_degraded = True
-            return True
-        if self._continuity_degraded and continuity in {
-            "ok",
-            "continuous",
-            "recovered",
-            "snapshot",
-        }:
-            self._continuity_degraded = False
-            self._mark_live()
-            _safe_log("info", "btapifeed: %s LIVE again", self._dataname)
-        return False
-
-    def _note_stream_recovery(self):
-        """Leave LIVE while the Store's tick channel is in recovery (D62-38 point 7).
-
-        A disconnected source delivers no tick, so no tick can degrade this
-        feed: SimNow 2026-11-07 showed a feed staying LIVE through a front
-        disconnect. When a poll returns nothing and the Store reports its
-        channel in recovery (e.g. a lost CTP source being replaced), the feed
-        turns DELAYED; the next healthy tick of the resynced channel makes it
-        LIVE again (see ``_handle_event_health``). Called only while LIVE.
-        """
-        reader = self._stream_recovery_reader
-        if reader is None:
-            return
-        try:
-            reason = reader(self._dataname)
-        except Exception:
-            _safe_log("warning", "btapifeed: stream recovery reason unavailable")
-            return
-        if not reason:
-            return
-        stale_reason = "sdk_market_stream_recovery:" + str(reason)
-        self.put_notification(self.DELAYED, stale_reason=stale_reason, event_id="")
-        self._live_notified = False
-        self._continuity_degraded = True
-        try:
-            self._warn_delayed("stream_recovery", stale_reason, ())
-        except Exception:
-            _LOGGING_HEALTH["logging_errors"] += 1
-
-    def _log_degraded(self, event_data, continuity, stale):
-        """Log at a LIVE -> DELAYED transition why the feed left LIVE.
-
-        The DELAYED status alone does not say whether the provider's continuity,
-        a stale clock or this feed's own data checks stopped it; e.g. every
-        price off the configured ``price_tick`` grid (a contract configured
-        with the wrong tick) keeps a feed DELAYED with no order ever tried.
-        Throttled per feed: repeated transitions of a flapping source within
-        the throttle window are summarized, not logged one by one.
-        """
-        try:
-            if continuity in _UNHEALTHY_CONTINUITY:
-                cause = "continuity_" + str(continuity)
-            elif stale:
-                cause = "stale"
-            else:
-                cause = "data_not_executable"
-            flags = _tick_value(event_data, "quality_flags", default=()) or ()
-            self._warn_delayed(
-                cause, _tick_value(event_data, "stale_reason", default="") or "-", flags
-            )
-        except Exception:
-            _LOGGING_HEALTH["logging_errors"] += 1
-
-    def _warn_delayed(self, cause, stale_reason, flags):
-        """One throttled DELAYED line per feed: cause, reason, quality flags, tick."""
-        throttled_warning(
-            logger,
-            "btapifeed.feed_delayed." + str(self._dataname),
-            "btapifeed: %s DELAYED (cause=%s, stale_reason=%s, flags=%s, price_tick=%s)",
-            _redact_diagnostic(self._dataname),
-            cause,
-            _redact_diagnostic(stale_reason),
-            ",".join(str(flag) for flag in flags) or "-",
-            self._cached_price_tick(),
-            exc_info=False,
-        )
-
-    def get_logging_health(self):
-        """Return the number of feed log-sink failures observed in this process."""
-        return dict(_LOGGING_HEALTH)
+        return _feed_health._attach_market_decision_now(self, tick)
 
     def _mark_live(self):
         """Emit the LIVE status exactly once when real-time traffic begins."""
@@ -3723,93 +1498,3 @@ class BtApiFeed(BaseBtApiFeed):
         if not self._live_notified:
             self.put_notification(self.LIVE)
             self._live_notified = True
-
-    def _validate_tick_bucket_config(self):
-        """Reject tick aggregation periods without a defined bucket model."""
-        if self._timeframe == TimeFrame.Ticks:
-            return
-
-        if self._timeframe not in (
-            TimeFrame.Seconds,
-            TimeFrame.Minutes,
-            TimeFrame.Days,
-        ):
-            raise ValueError("BTAPI_FEED_TIMEFRAME_UNSUPPORTED_FOR_TICK_AGGREGATION")
-
-        compression = self._compression
-        if type(compression) is not int or compression <= 0:
-            raise ValueError("BTAPI_FEED_COMPRESSION_UNSUPPORTED_FOR_TICK_AGGREGATION")
-
-    @staticmethod
-    def _floor_tick_bucket_boundary(dt_value, interval_seconds):
-        """Floor a timestamp to an interval anchored at the Unix epoch."""
-        aware = dt_value.utcoffset() is not None
-        epoch = _dt.datetime(1970, 1, 1, tzinfo=_UTC if aware else None)
-        value = dt_value.astimezone(_UTC) if aware else dt_value
-        delta = value - epoch
-        elapsed_microseconds = (
-            (delta.days * 86400 + delta.seconds) * 1_000_000
-            + delta.microseconds
-        )
-        interval_microseconds = interval_seconds * 1_000_000
-        bucket_microseconds = (
-            elapsed_microseconds // interval_microseconds * interval_microseconds
-        )
-        try:
-            bucket_start = epoch + _dt.timedelta(microseconds=bucket_microseconds)
-            return bucket_start.astimezone(dt_value.tzinfo) if aware else bucket_start
-        except OverflowError as exc:
-            raise ValueError("BTAPI_FEED_BUCKET_OUT_OF_RANGE") from exc
-
-    def _get_bucket_start(self, dt_value):
-        """Floor a tick timestamp to its UTC-epoch aggregation interval.
-
-        Daily compression represents fixed 24-hour UTC intervals anchored at
-        the Unix epoch. It does not represent an exchange trading-session day.
-        Naive timestamps are interpreted as UTC. Provider-supplied bars use
-        their own timestamps and are not bucketed through this method.
-        """
-        self._validate_tick_bucket_config()
-        if self._timeframe == TimeFrame.Ticks:
-            return dt_value
-
-        if self._timeframe in (TimeFrame.Seconds, TimeFrame.Minutes):
-            interval_seconds = self._compression
-            if self._timeframe == TimeFrame.Minutes:
-                interval_seconds *= 60
-            return self._floor_tick_bucket_boundary(dt_value, interval_seconds)
-
-        # Multi-day buckets start on fixed Unix-epoch day boundaries so the
-        # bucket width and the exclusive end remain consistent.
-        return self._floor_tick_bucket_boundary(dt_value, self._compression * 86400)
-
-    def _get_bucket_end(self, bucket_start):
-        """Return the exclusive right edge for a feed bucket."""
-        if self._timeframe == TimeFrame.Ticks:
-            return bucket_start
-        if self._timeframe == TimeFrame.Seconds:
-            return bucket_start + _dt.timedelta(seconds=self._compression)
-        if self._timeframe == TimeFrame.Minutes:
-            return bucket_start + _dt.timedelta(minutes=self._compression)
-        if self._timeframe == TimeFrame.Days:
-            return bucket_start + _dt.timedelta(days=self._compression)
-        return bucket_start + _dt.timedelta(minutes=self._compression)
-
-    def _get_tick_bucket_end(self, bucket_start):
-        """Return the UTC elapsed-time edge for a supported tick bucket."""
-        self._validate_tick_bucket_config()
-        if self._timeframe == TimeFrame.Ticks:
-            return bucket_start
-        if self._timeframe == TimeFrame.Seconds:
-            interval_seconds = self._compression
-        elif self._timeframe == TimeFrame.Minutes:
-            interval_seconds = self._compression * 60
-        else:
-            interval_seconds = self._compression * 86400
-        try:
-            interval = _dt.timedelta(seconds=interval_seconds)
-            if bucket_start.tzinfo is None:
-                return bucket_start + interval
-            return (bucket_start.astimezone(_UTC) + interval).astimezone(bucket_start.tzinfo)
-        except OverflowError as exc:
-            raise ValueError("BTAPI_FEED_BUCKET_OUT_OF_RANGE") from exc

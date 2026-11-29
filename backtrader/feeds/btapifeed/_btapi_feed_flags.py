@@ -16,9 +16,6 @@ from .market_tick_adapter import MARKET_TICK_QUALIFICATION_REASONS
 logger = get_logger(__name__)
 _LOGGING_HEALTH: "collections.Counter[str]" = collections.Counter()
 
-logger = get_logger(__name__)
-_LOGGING_HEALTH: "collections.Counter[str]" = collections.Counter()
-
 
 def _safe_log(level, message, *args):
     """Keep a failing log sink outside feed control flow."""
