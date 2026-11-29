@@ -26,7 +26,7 @@ them; the strategy process never imports the runtime, INV66-02):
     shape filter, so identifiers are never passed here.
 
 ``state/last_run.json`` (B3, final summary)
-    Exactly the twelve fields of ``bt_api_run_contract.states.FinalSummary``
+    Exactly the twelve fields of ``bt_api_run_contracts.states.FinalSummary``
     (``schema`` = ``bt_api_run_summary/v1``), because the runtime's
     ``JsonSummarySource`` rejects any other key set.  The Broker's
     ``get_shutdown_summary()``, the exit code, the exit reason code and the
@@ -128,9 +128,9 @@ PHASES = ("INITIALIZING", "RECONCILING", "WARMUP", "LIVE", "STOPPING", "STOPPED"
 #: Per-data state: LIVE (may back an order now), WARMUP (feed not live or not
 #: qualified), STOPPED, UNKNOWN (no evidence either way).
 DATA_STATES = ("LIVE", "WARMUP", "STOPPED", "UNKNOWN")
-#: Same vocabulary as ``bt_api_run_contract.states.StopSource``.
+#: Same vocabulary as ``bt_api_run_contracts.states.StopSource``.
 STOP_SOURCES = ("SIGTERM", "SIGBREAK", "stop_file", "internal", "UNKNOWN")
-#: Same vocabulary as ``bt_api_run_contract.states.SummaryOutcome``.
+#: Same vocabulary as ``bt_api_run_contracts.states.SummaryOutcome``.
 OUTCOMES = (
     "STOPPED",
     "STOPPED_WITH_WORKING_ORDERS",
