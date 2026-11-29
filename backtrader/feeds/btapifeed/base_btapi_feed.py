@@ -19,8 +19,8 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ...stores._btapi_errors import LiveCompositionError
-from ...stores.btapi_composition import LiveRunBinding, verify_run_binding
+from ...errors import LiveCompositionError
+from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
 from ._btapi_cohort import LiveBarCohortFeedMixin
 from ._calendar_query_port import CalendarQueryPort
 from ._market_source_port import MarketSourcePort

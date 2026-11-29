@@ -11,8 +11,8 @@ pytest.importorskip("bt_api_py", reason="needs the bt_api_py SDK")
 
 from bt_api_py.instrument_metadata_aliases import find_alias_match
 
-from backtrader.stores import btapistore as store_module
-from backtrader.stores._latest_tick_cache import StoreLatestTickCache
+from backtrader.stores.btapistore import btapistore as store_module
+from backtrader.stores.btapistore._latest_tick_cache import StoreLatestTickCache
 from backtrader.stores.btapistore import BtApiStore
 from backtrader.utils.tick_snapshot import snapshot_tick
 

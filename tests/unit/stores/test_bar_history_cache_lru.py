@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
-from backtrader.stores._bar_history_cache import StoreBarHistoryCache
+from backtrader.stores.btapistore._bar_history_cache import StoreBarHistoryCache
 
 
 def _make_cache(*, preserve_raw_bars=False, max_query_entries=None):

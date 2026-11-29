@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..execution.managed_execution import ManagedExecutionAdapter, require_managed_execution_adapter
-from ..stores._btapi_errors import BtApiStoreError
+from ..errors import BtApiStoreError
 
 
 class StoreManagedExecutionBridgeMixin:
@@ -170,7 +170,7 @@ class StoreManagedExecutionBridgeMixin:
         try:
             return validate(response, order) is True
         except Exception as exc:
-            from ..stores.btapistore import _safe_log
+            from ..stores.btapistore.btapistore import _safe_log
 
             _safe_log("warning", "btapistore:managed framework projection receipt invalid")
             self.sanitize_exception(exc)

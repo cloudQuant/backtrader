@@ -34,8 +34,8 @@ from backtrader.stores import (
     create_live_store,
     validate_live_config,
 )
-from backtrader.stores._btapi_errors import LegacyGatewayMigrationRequiredError
-from backtrader.stores.btapi_composition import (
+from backtrader.errors import LegacyGatewayMigrationRequiredError
+from backtrader.stores.btapistore.btapi_composition import (
     detect_forbidden_live_modules,
     validate_gateway_readiness_proof,
     verify_run_binding,

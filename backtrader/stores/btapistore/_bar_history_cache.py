@@ -26,7 +26,7 @@ _NORMALIZED_BAR_ALLOWED_FIELDS = _NORMALIZED_BAR_FIELDS | _NORMALIZED_BAR_OPTION
 
 def history_timeframe(timeframe, compression: int) -> Optional[str]:
     """Translate a Backtrader timeframe to the neutral history interval."""
-    from ..dataseries import TimeFrame
+    from ...dataseries import TimeFrame
 
     units = {
         TimeFrame.Seconds: "s",

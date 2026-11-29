@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from ..store import Store
-from ._btapi_errors import LiveCompositionError
+from ...store import Store
+from ...errors import LiveCompositionError
 from .btapi_composition import _is_service_read_proxy_instance
-from .livestore import LiveStoreBase
+from ..livestore import LiveStoreBase
 
 __all__ = ["ServiceReadOnlyStore"]
 
@@ -72,7 +72,7 @@ class ServiceReadOnlyStore(LiveStoreBase):
         raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="readonly_store_forbids_broker")
 
     def getdata(self, *args: Any, **kwargs: Any) -> Any:
-        from ..feeds.btapifeed.base_btapi_feed import BtApiFeed
+        from ...feeds.btapifeed.base_btapi_feed import BtApiFeed
 
         data_cls = kwargs.pop("data_cls", BtApiFeed)
         kwargs.setdefault("store", self)

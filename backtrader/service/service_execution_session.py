@@ -694,7 +694,7 @@ class ServiceExecutionSession:
 
         from backtrader.brokers.btapibroker import BtApiBroker
         from backtrader.cerebro import Cerebro
-        from backtrader.stores.btapistore import BtApiStore
+        from backtrader.stores.btapistore.btapistore import BtApiStore
 
         if not isinstance(cerebro, Cerebro):
             raise ServiceExecutionSessionConfigError("INVALID_CEREBRO")

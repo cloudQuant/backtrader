@@ -220,8 +220,8 @@ def test_s12_all_11_direct_templates_compose_strict_direct_stack():
     import backtrader as bt
     from backtrader.brokers.btapibroker.direct_btapi_broker import DirectBtApiBroker
     from backtrader.feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
-    from backtrader.stores.btapi_composition import ProcessModeFence
-    from backtrader.stores.direct_btapi_store import DirectBtApiStore
+    from backtrader.stores.btapistore.btapi_composition import ProcessModeFence
+    from backtrader.stores.btapistore.direct_btapi_store import DirectBtApiStore
 
     direct_dirs = sorted(
         p for p in EXAMPLES_007_DIRECT.iterdir() if p.is_dir() and p.name.endswith("_direct")

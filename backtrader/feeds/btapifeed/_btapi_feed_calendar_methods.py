@@ -685,9 +685,9 @@ def instrument_status_observation(feed, *, timeout_seconds=5.0):
         detached_instrument, detached_result, unavailable, validate_timeout,
     )
     from ...service.gateway_market_adapter import GatewayMarketAdapter
-    from ...stores.base_btapi_store import BaseBtApiStore
-    from ...stores.btapistore import BtApiStore
-    from ...stores.direct_btapi_store import DirectBtApiStore
+    from ...stores.btapistore.base_btapi_store import BaseBtApiStore
+    from ...stores.btapistore.btapistore import BtApiStore
+    from ...stores.btapistore.direct_btapi_store import DirectBtApiStore
 
     timeout = validate_timeout(timeout_seconds)
     adapter = feed.__dict__.get("_gateway_market_adapter")

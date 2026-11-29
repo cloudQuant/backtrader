@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from typing import Any, Dict, FrozenSet, Optional, Tuple
 
 from ...broker import BrokerBase
-from ...stores.btapi_composition import LiveRunBinding, verify_run_binding
+from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
 from ._btapi_direct_mode import direct_params
 import backtrader.brokers.btapibroker._broker_projection as _broker_projection
 import backtrader.brokers.btapibroker._btapi_owner_fence as _owner_fence

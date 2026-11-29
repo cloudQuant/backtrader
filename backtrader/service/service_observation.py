@@ -230,7 +230,7 @@ def open_service_read_session(
             from bt_api_py.service_market_bindings import ServiceFeedBinding, ServiceOrderBookBinding
 
             from .service_read_proxy import ServiceReadProxy
-            from ..stores.btapistore import BtApiStore
+            from ..stores.btapistore.btapistore import BtApiStore
 
             for item in instruments:
                 key = clients.market_keys[item.subscription_id]

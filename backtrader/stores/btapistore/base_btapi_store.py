@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ._btapi_errors import LiveCompositionError
+from ...errors import LiveCompositionError
 from .btapi_composition import LiveRunBinding, verify_run_binding
-from .livestore import LiveStoreBase
+from ..livestore import LiveStoreBase
 
 __all__ = ["BaseBtApiStore"]
 

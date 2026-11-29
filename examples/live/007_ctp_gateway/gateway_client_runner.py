@@ -64,7 +64,7 @@ def validate_config(config):
     if "execution" in config:
         raise GatewayExecutionConfigUnsupported("GATEWAY_TOP_LEVEL_EXECUTION_UNSUPPORTED")
 
-    from backtrader.stores.btapi_composition import validate_live_config
+    from backtrader.stores.btapistore.btapi_composition import validate_live_config
 
     if config.get("mode") != "gateway":
         raise ValueError("GATEWAY_MODE_REQUIRED")
@@ -350,7 +350,7 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
                 DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, stop_on_terminate,
             )
             from backtrader.live_state import load_identity
-            from backtrader.stores.btapi_composition import create_gateway_store
+            from backtrader.stores.btapistore.btapi_composition import create_gateway_store
 
             instruments = {key.native_symbol: key for key in parsed.instruments_by_ref.values()}
             contracts = config["contracts"]

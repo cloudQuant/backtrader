@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 import pytest
 
-import backtrader.stores._bar_history_cache as history_cache_module
-from backtrader.stores._bar_history_cache import StoreBarHistoryCache
+import backtrader.stores.btapistore._bar_history_cache as history_cache_module
+from backtrader.stores.btapistore._bar_history_cache import StoreBarHistoryCache
 from backtrader.utils.bar_projection import normalize_bar
 
 

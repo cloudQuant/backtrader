@@ -16,9 +16,9 @@ Example:
 
 import os as _os
 
-from ._btapi_errors import LiveCompositionError as LiveCompositionError
-from .base_btapi_store import BaseBtApiStore as BaseBtApiStore
-from .btapi_composition import (
+from ..errors import LiveCompositionError as LiveCompositionError
+from .btapistore.base_btapi_store import BaseBtApiStore as BaseBtApiStore
+from .btapistore.btapi_composition import (
     GatewayReadinessProof as GatewayReadinessProof,
     LiveRunBinding as LiveRunBinding,
     ProcessModeFence as ProcessModeFence,
@@ -27,12 +27,12 @@ from .btapi_composition import (
     create_live_store as create_live_store,
     validate_live_config as validate_live_config,
 )
-from .btapistore import BtApiMissingDependencyError as BtApiMissingDependencyError
-from .btapistore import BtApiProviderNotImplementedError as BtApiProviderNotImplementedError
-from .btapistore import BtApiStore as BtApiStore
-from .direct_btapi_store import DirectBtApiStore as DirectBtApiStore
-from .gateway_btapi_store import GatewayBtApiStore as GatewayBtApiStore
-from .service_readonly_store import ServiceReadOnlyStore as ServiceReadOnlyStore
+from .btapistore.btapistore import BtApiMissingDependencyError as BtApiMissingDependencyError
+from .btapistore.btapistore import BtApiProviderNotImplementedError as BtApiProviderNotImplementedError
+from .btapistore.btapistore import BtApiStore as BtApiStore
+from .btapistore.direct_btapi_store import DirectBtApiStore as DirectBtApiStore
+from .btapistore.gateway_btapi_store import GatewayBtApiStore as GatewayBtApiStore
+from .btapistore.service_readonly_store import ServiceReadOnlyStore as ServiceReadOnlyStore
 from .tickstore import TickStore as TickStore
 from .mixstore import MixStore as MixStore
 

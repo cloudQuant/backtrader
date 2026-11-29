@@ -362,7 +362,7 @@ class ManagedRuntimeCerebroSession:
         try:
             from backtrader.brokers.btapibroker import BtApiBroker
             from backtrader.cerebro import Cerebro
-            from backtrader.stores.btapistore import BtApiStore
+            from backtrader.stores.btapistore.btapistore import BtApiStore
         except Exception:
             raise ManagedRuntimeCerebroError(
                 "MANAGED_RUNTIME_BACKTRADER_TYPES_UNAVAILABLE"

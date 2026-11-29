@@ -149,7 +149,7 @@ def test_completed_local_aggregation_marks_its_queued_bar(feed):
 
 def test_history_projection_preserves_completion_and_unknown():
     from bt_api_base.market_history_protocol import MarketBar
-    from backtrader.stores._bar_history_cache import StoreBarHistoryCache
+    from backtrader.stores.btapistore._bar_history_cache import StoreBarHistoryCache
     from backtrader.utils.bar_projection import normalize_bar
 
     cache = StoreBarHistoryCache(preserve_raw_bars=False, normalize_bar=normalize_bar)

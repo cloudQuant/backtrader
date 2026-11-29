@@ -28,7 +28,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, Dict, FrozenSet, Iterable, Optional, Tuple
 
-from ._btapi_errors import LegacyGatewayMigrationRequiredError, LiveCompositionError
+from ...errors import LegacyGatewayMigrationRequiredError, LiveCompositionError
 
 __all__ = [
     "DIRECT_FORBIDDEN_GATEWAY_KEYS",
@@ -879,7 +879,7 @@ def _is_service_read_proxy_instance(api: Any) -> bool:
     ):
         return True
     try:
-        from ..service.service_read_proxy import ServiceReadProxy
+        from ...service.service_read_proxy import ServiceReadProxy
     except Exception:
         return False
     return isinstance(api, ServiceReadProxy)

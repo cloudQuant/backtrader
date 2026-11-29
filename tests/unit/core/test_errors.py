@@ -179,6 +179,47 @@ def test_research_error_report_is_deeply_immutable_and_cause_is_preserved():
     assert caught.value.__cause__ is cause
 
 
+def test_btapi_errors_live_in_core_hierarchy_without_losing_builtin_categories():
+    from backtrader import errors
+
+    names = (
+        "BtApiStoreError",
+        "LiveCompositionError",
+        "LegacyGatewayMigrationRequiredError",
+        "_ApprovalLeaseRejected",
+        "BtApiMissingDependencyError",
+        "BtApiProviderNotImplementedError",
+    )
+    for name in names:
+        error_type = getattr(errors, name)
+        assert issubclass(error_type, errors.BacktraderError)
+        assert error_type.__module__ == "backtrader.errors"
+        assert getattr(bt, name) is error_type
+
+    composition = errors.LiveCompositionError("RUN_BINDING_MISMATCH", detail="feed")
+    assert composition.code == "RUN_BINDING_MISMATCH"
+    assert composition.migration_hint == errors.LIVE_COMPOSITION_MIGRATION_HINTS[
+        "RUN_BINDING_MISMATCH"
+    ]
+    assert composition.definite_reject is True
+    with pytest.raises(errors.BacktraderError):
+        raise composition
+
+    lease = errors._ApprovalLeaseRejected("LEASE_REJECTED")
+    assert lease.code == "LEASE_REJECTED"
+    assert lease.definite_reject is True
+
+    for error_type, builtin_type in (
+        (errors.BtApiMissingDependencyError, ImportError),
+        (errors.BtApiProviderNotImplementedError, NotImplementedError),
+    ):
+        error = error_type("synthetic")
+        with pytest.raises(errors.BtApiStoreError):
+            raise error
+        with pytest.raises(builtin_type):
+            raise error
+
+
 @pytest.mark.parametrize("light_import", (False, True), ids=("normal", "light"))
 def test_fresh_error_import_does_not_load_research_dependencies(light_import):
     repository_root = Path(__file__).resolve().parents[3]

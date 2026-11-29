@@ -54,7 +54,7 @@ class StoreReconciliationBridgeMixin:
 
     def _active_sdk_reconciliation_api(self):
         """Require an already active SDK session without lazy construction."""
-        from ..stores._btapi_errors import BtApiStoreError
+        from ..errors import BtApiStoreError
 
         if not self._sdk_mode or self._service_read_only:
             raise BtApiStoreError("SDK reconciliation requires the unified execution facade")
@@ -65,7 +65,7 @@ class StoreReconciliationBridgeMixin:
 
     def _select_reconciliation_route(self, api, exchange_name=None):
         """Select an exact route-name key; never infer or merge route scopes."""
-        from ..stores._btapi_errors import BtApiStoreError
+        from ..errors import BtApiStoreError
 
         if api is not self._api:
             raise BtApiStoreError("SDK reconciliation API binding changed")
@@ -138,7 +138,7 @@ class StoreReconciliationBridgeMixin:
 
     def enqueue_order_reconciliation(self, local_ref, *, timeout=5.0) -> Dict[str, Any]:
         """Queue an SDK-issued order reconciliation using a BT-local reference."""
-        from ..stores._btapi_errors import BtApiStoreError
+        from ..errors import BtApiStoreError
 
         if type(local_ref) is not int or local_ref <= 0:
             return {
@@ -321,8 +321,8 @@ class StoreReconciliationBridgeMixin:
 
     async def _invoke_sdk_reconciliation(self, command):
         """Run one retained SDK handle and require its exact current verifier."""
-        from ..stores._btapi_errors import BtApiMissingDependencyError
-        from ..stores.btapistore import _run_in_thread
+        from ..errors import BtApiMissingDependencyError
+        from ..stores.btapistore.btapistore import _run_in_thread
         api = command.get("reconciliation_api")
         route = command.get("venue")
         facade = command.get("reconciliation_facade")
@@ -392,7 +392,7 @@ class StoreReconciliationBridgeMixin:
         self, api, route, facade, handle, result, *, command
     ):
         """Verify a worker result on a thread before neutral projection."""
-        from ..stores.btapistore import _run_in_thread
+        from ..stores.btapistore.btapistore import _run_in_thread
         try:
             valid = await _run_in_thread(
                 self._sdk_reconciliation_adapter.validate_snapshot,

@@ -154,7 +154,7 @@ def parse_timeframe(value):
 
 
 def validate_live_config(config):
-    from backtrader.stores.btapi_composition import (
+    from backtrader.stores.btapistore.btapi_composition import (
         validate_live_config as validate_product_live_config,
     )
 
@@ -301,7 +301,7 @@ def configure_run_logging(config):
 def create_store(config, credentials, config_path=None):
     """DirectBtApiStore via the single composition root: write admission on, no optional service packages."""
     configure_catalog_cache(config)
-    from backtrader.stores.btapi_composition import create_direct_store
+    from backtrader.stores.btapistore.btapi_composition import create_direct_store
 
     ctp = dict(config.get("ctp") or {})
     direct = dict(config.get("direct") or {})

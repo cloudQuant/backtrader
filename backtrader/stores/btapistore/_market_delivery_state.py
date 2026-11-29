@@ -8,7 +8,7 @@ import uuid
 from collections.abc import Mapping
 from typing import Any, Dict, Optional, Tuple
 
-from ..events import MarketOrderBookEnvelope
+from ...events import MarketOrderBookEnvelope
 
 
 class StoreMarketDeliveryState:

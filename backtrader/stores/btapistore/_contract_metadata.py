@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from copy import deepcopy
 from typing import Any, Callable, Dict, List, Tuple
 
-from ..utils.coercion import coerce_text as _coerce_text
+from ...utils.coercion import coerce_text as _coerce_text
 
 
 def contract_metadata_aliases(symbol: Any) -> List[str]:

@@ -22,8 +22,8 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ...stores._btapi_errors import LiveCompositionError
-from ...stores.btapi_composition import (
+from ...errors import LiveCompositionError
+from ...stores.btapistore.btapi_composition import (
     GatewayReadinessProof,
     LiveRunBinding,
     validate_gateway_readiness_proof,
@@ -61,7 +61,7 @@ class GatewayBtApiBroker(BaseBtApiBroker):
                 raise LiveCompositionError("GATEWAY_CONFIGURATION_CONFLICT", detail=key)
 
         store = kwargs.get("store")
-        from ...stores.direct_btapi_store import DirectBtApiStore
+        from ...stores.btapistore.direct_btapi_store import DirectBtApiStore
 
         if isinstance(store, DirectBtApiStore) or (
             store is not None

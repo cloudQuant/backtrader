@@ -20,7 +20,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from ..stores._btapi_errors import LiveCompositionError
+from ..errors import LiveCompositionError
 from ._common import StatePaths, is_text, utc_now_iso
 from .atomic import LiveStateError, atomic_write_json
 from .audit import append_audit, read_audit

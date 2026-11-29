@@ -10,12 +10,14 @@ import pytest
 
 pytest.importorskip("bt_api_py", reason="needs the bt_api_py SDK")  # SDK-free envs skip
 
-from backtrader.stores.btapistore import (
-    BtApiMissingDependencyError,
+from backtrader.stores.btapistore.btapistore import (
     BtApiStore,
+)
+from backtrader.errors import (
+    BtApiMissingDependencyError,
     BtApiStoreError,
 )
-from backtrader.stores import btapistore as store_module
+from backtrader.stores.btapistore import btapistore as store_module
 from backtrader.service import service_read_proxy as proxy_module
 
 
@@ -478,7 +480,7 @@ def test_failed_start_overflow_does_not_resurrect_evicted_seed(monkeypatch):
 
 
 def test_partial_start_fence_clears_only_after_verified_stop(monkeypatch):
-    import backtrader.stores.btapistore as btapistore_module
+    import backtrader.stores.btapistore.btapistore as btapistore_module
 
     store = _store(live_bars={"SA": [{"close": 1}]})
     seed = store._live_bar_queue.get("SA")[0]
@@ -534,7 +536,7 @@ def test_partial_start_fence_clears_only_after_verified_stop(monkeypatch):
 
 
 def test_injected_api_start_failure_without_store_activity_can_retry(monkeypatch):
-    import backtrader.stores.btapistore as btapistore_module
+    import backtrader.stores.btapistore.btapistore as btapistore_module
 
     api = object()
     monkeypatch.setattr(
@@ -735,7 +737,7 @@ def test_concurrent_start_is_rejected_without_waiting_or_advancing_generation(
 
 
 def test_start_is_rejected_while_stop_is_in_progress(monkeypatch):
-    import backtrader.stores.btapistore as btapistore_module
+    import backtrader.stores.btapistore.btapistore as btapistore_module
 
     store = _store()
     _start_without_external_io(monkeypatch, store)
@@ -875,7 +877,7 @@ def test_new_sdk_stream_generation_fails_fast_during_inflight_event_drain(monkey
 def test_stop_does_not_close_sdk_api_during_poll_and_keeps_returned_event_order(
     monkeypatch,
 ):
-    import backtrader.stores.btapistore as btapistore_module
+    import backtrader.stores.btapistore.btapistore as btapistore_module
 
     store = _store()
     _start_without_external_io(monkeypatch, store)
@@ -1001,7 +1003,7 @@ def test_stop_does_not_close_sdk_api_during_poll_and_keeps_returned_event_order(
 
 
 def test_stop_drain_wait_timeout_is_bounded_and_preserves_resources(monkeypatch):
-    import backtrader.stores.btapistore as btapistore_module
+    import backtrader.stores.btapistore.btapistore as btapistore_module
 
     store = _store()
     _start_without_external_io(monkeypatch, store)
@@ -1153,7 +1155,7 @@ def test_framework_stop_callers_report_drain_timeout_without_retry(monkeypatch, 
 
 
 def test_stop_slot_prevents_a_new_sdk_event_poll(monkeypatch):
-    import backtrader.stores.btapistore as btapistore_module
+    import backtrader.stores.btapistore.btapistore as btapistore_module
 
     store = _store()
     _start_without_external_io(monkeypatch, store)
@@ -2877,7 +2879,7 @@ def test_get_balance_activity_covers_io_projection_and_cache_before_stop(monkeyp
         lambda *args, **kwargs: object(),
     )
     monkeypatch.setattr(
-        "backtrader.stores.btapistore._require_single_balance_currency",
+        "backtrader.stores.btapistore.btapistore._require_single_balance_currency",
         lambda *args, **kwargs: None,
     )
     projection_entered = threading.Event()
@@ -2890,7 +2892,7 @@ def test_get_balance_activity_covers_io_projection_and_cache_before_stop(monkeyp
         return {"cash": 31.0, "value": 42.0}
 
     monkeypatch.setattr(
-        "backtrader.stores.btapistore._project_account_balance_snapshot",
+        "backtrader.stores.btapistore.btapistore._project_account_balance_snapshot",
         blocked_projection,
     )
     results = []
@@ -2963,11 +2965,11 @@ def test_sdk_start_owner_can_run_first_balance_read_with_activity_lease(monkeypa
         lambda *args, **kwargs: object(),
     )
     monkeypatch.setattr(
-        "backtrader.stores.btapistore._require_single_balance_currency",
+        "backtrader.stores.btapistore.btapistore._require_single_balance_currency",
         lambda *args, **kwargs: None,
     )
     monkeypatch.setattr(
-        "backtrader.stores.btapistore._project_account_balance_snapshot",
+        "backtrader.stores.btapistore.btapistore._project_account_balance_snapshot",
         lambda *args, **kwargs: {"cash": 7.0, "value": 9.0},
     )
     monkeypatch.setattr(store, "_stop_funding_refresh_worker", lambda timeout: True)

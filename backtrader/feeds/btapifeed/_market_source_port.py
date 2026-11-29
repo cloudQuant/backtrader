@@ -60,7 +60,7 @@ class DirectMarketSourcePort:
     supports_cohort_mode: bool = True
 
     def validate_feed_capabilities(self, feed: Any) -> None:
-        from ...stores._btapi_errors import LiveCompositionError
+        from ...errors import LiveCompositionError
 
         if getattr(feed.p, "gateway_clock_verification", None) is not None:
             raise LiveCompositionError(

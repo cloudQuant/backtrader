@@ -25,8 +25,9 @@ from backtrader.service.store_event_batch import (  # noqa: E402
     StoreEventBatchCoordinator,
     StoreEventBatchError,
 )
-from backtrader.stores import btapistore as store_module  # noqa: E402
-from backtrader.stores.btapistore import BtApiStore, BtApiStoreError  # noqa: E402
+from backtrader.stores.btapistore import btapistore as store_module  # noqa: E402
+from backtrader.stores.btapistore.btapistore import BtApiStore
+from backtrader.errors import BtApiStoreError  # noqa: E402
 
 ROUTE = "BINANCE___SPOT"
 OTHER_ROUTE = "OKX___SWAP"
