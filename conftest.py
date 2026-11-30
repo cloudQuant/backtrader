@@ -123,7 +123,15 @@ def _strip_local_backtrader_from_path() -> list[str]:
     return removed
 
 
-def pytest_addoption(parser):
+def _has_pytest_timeout(pluginmanager) -> bool:
+    """Find the actual plugin module regardless of its registration name."""
+    return any(
+        getattr(plugin, "__name__", None) == "pytest_timeout"
+        for plugin in pluginmanager.get_plugins()
+    )
+
+
+def pytest_addoption(parser, pluginmanager):
     parser.addoption(
         "--use-installed-backtrader",
         action="store_true",
@@ -132,7 +140,7 @@ def pytest_addoption(parser):
         "copy instead of the local repository copy. Equivalent to "
         "BACKTRADER_USE_INSTALLED=1.",
     )
-    try:
+    if not _has_pytest_timeout(pluginmanager):
         parser.addoption(
             "--timeout",
             action="store",
@@ -140,9 +148,6 @@ def pytest_addoption(parser):
             default=float(os.environ.get("BT_TEST_TIMEOUT", "90")),
             help="Per-test timeout in seconds (0 to disable; default: 90s).",
         )
-    except ValueError:
-        # pytest-timeout plugin is installed and already registered --timeout.
-        pass
 
 
 # Heavy strategy regression tests dominate suite wall-time (measured ~94% of
@@ -254,12 +259,28 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(pytest.mark.slow)
 
 
+@pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
     """Clean up old pytest temp directories and optionally pin backtrader resolution.
 
     IMPORTANT: Skip cleanup when running as an xdist worker to avoid deleting
     temp directories that other workers or the controller are actively using.
     """
+    if _has_pytest_timeout(config.pluginmanager):
+        # pytest-timeout resolves CLI > PYTEST_TIMEOUT > ini. Preserve all
+        # three (including explicitly empty values) before supplying our
+        # historical fallback. This hook must run before its pytest_configure.
+        overridden_ini = getattr(config, "_override_ini", ()) or ()
+        explicit_ini = "timeout" in config.inicfg or any(
+            item.partition("=")[0].strip() == "timeout" for item in overridden_ini
+        )
+        if (
+            config.getoption("timeout") is None
+            and "PYTEST_TIMEOUT" not in os.environ
+            and not explicit_ini
+        ):
+            config.option.timeout = float(os.environ.get("BT_TEST_TIMEOUT", "90"))
+
     if _should_use_installed(config):
         removed = _strip_local_backtrader_from_path()
         # Confirm the resolution by importing once now and recording the path
@@ -293,6 +314,10 @@ def pytest_configure(config):
 @pytest.fixture(autouse=True)
 def _per_test_timeout_watchdog(request):
     """Fail any test that runs longer than --timeout seconds (default 90s)."""
+    if _has_pytest_timeout(request.config.pluginmanager):
+        # The selected external plugin exclusively owns interruption.
+        yield
+        return
     timeout_s = getattr(request.config.option, "timeout", None)
     if timeout_s is None:
         try:

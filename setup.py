@@ -82,6 +82,9 @@ setup(
             "bokeh",
             "pyecharts",
             "scikit-learn",
+            # Required directly by the dependency-analysis and parquet tests.
+            "networkx",
+            "pyarrow",
             "hmmlearn>=0.3.3",
             "mysql-connector-python",
             "python-dotenv",

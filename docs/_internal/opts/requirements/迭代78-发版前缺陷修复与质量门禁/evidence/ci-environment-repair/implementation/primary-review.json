@@ -1,0 +1,22 @@
+{
+  "status": "LOCAL_REVIEWED_CLEAN_CANDIDATE_VALIDATION_PENDING",
+  "base_commit": "1e561b6a298751f4667035580a4eec3fcfe5fdfc",
+  "files_sha256": {
+    ".github/workflows/test.yml": "0dc19aaed6931957e1498d1053c457111a175e983db6e9c9ba99c8cd299c8ba3",
+    "requirements-ci-sdk.txt": "207cea8d08902dcc0d88d446655d51f7d40503b4fef2650042a0710eb0cf6ce5",
+    "setup.py": "483253d5d69fdb81e48f5e202dc0062286467b2f7a1f5c2653e939afa28e1f08",
+    "conftest.py": "e3fcfb99eb401c274819d1dd379f6d7f984214a533e78b581d011ab6031be8d4",
+    "tests/iteration78/test_ci_dependency_profile.py": "f9d440ca0c87067a2abb99327293e1d14ab3e87f92609564605471b5350b361a",
+    "tests/iteration78/test_pytest_timeout_profile.py": "b6caf18e52fa260945262b3e75ad09ff82f622155e32efb35e6f77905da849d6"
+  },
+  "root_review": "Reviewed six changed files. Full-suite CI jobs install fixed SDK profile; core dependencies remain optional. External pytest_timeout owns option and interruption when loaded; fallback retained. No test set, matrix or release-summary gate reduced.",
+  "primary_test_command": "env -u PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTHON_DOTENV_DISABLED=1 BT_SKIP_PYTEST_TMP_CLEANUP=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest tests/iteration78/test_ci_dependency_profile.py tests/iteration78/test_pytest_timeout_profile.py tests/iteration78/test_release_gates.py tests/unit/scripts/test_run_minimum_python_core.py tests/iteration78/test_recovery_v2_integration.py -n 0 --timeout=300 -q -o addopts= --junitxml=/tmp/iteration78-implementation/primary-ci-environment.xml",
+  "passed": 96,
+  "failed": 0,
+  "skipped": 0,
+  "test_exit": 0,
+  "limits": [
+    "Current base interpreter includes local SDK; independent clean candidate pending.",
+    "No public package source, remote CI, Windows or account acceptance."
+  ]
+}

@@ -10,4 +10,5 @@ bt_api_binance @ https://github.com/cloudQuant/bt_api_binance/archive/e34b22e21e
 bt_api_ctp==2.1.0.dev64
 bt-api-runtime==0.4.0
 bt-api-run-contracts==0.3.0
+bt-api-execution==0.2.0
 spdlog==2.0.6

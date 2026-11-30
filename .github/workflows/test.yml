@@ -161,8 +161,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip setuptools wheel
 
-          # Install from setup.py with dev extras
-          pip install -e ".[dev]"
+          # The full suite collects optional integration modules as well.
+          python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
+
+      - name: Require pinned SDK acceptance dependencies
+        run: python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, spdlog; print('All required SDK adapters present')"
 
       - name: Debug environment
         shell: bash
@@ -248,7 +251,7 @@ jobs:
         env:
           PYTEST_ADDOPTS: ''
         run: |
-          python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, spdlog; print('All required SDK adapters present')"
+          python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, spdlog; print('All required SDK adapters present')"
           # ``-n auto`` varies with runner CPU exposure.  Eight workers are
           # the release-validated SDK-contract profile and keep this job bounded.
           python -m pytest tests -m 'not performance' -n 8 --tb=short --timeout=300 -q
@@ -329,7 +332,7 @@ jobs:
         shell: bash
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          pip install -e ".[dev]"
+          python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
 
       - name: Measure coverage with floor (R2-S5)
         continue-on-error: true

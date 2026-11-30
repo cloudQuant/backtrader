@@ -1,0 +1,47 @@
+{
+  "scope": "N78-04 pytest timeout option collision",
+  "files": [
+    {
+      "path": "conftest.py",
+      "sha256": "e3fcfb99eb401c274819d1dd379f6d7f984214a533e78b581d011ab6031be8d4"
+    },
+    {
+      "path": "tests/iteration78/test_pytest_timeout_profile.py",
+      "sha256": "b6caf18e52fa260945262b3e75ad09ff82f622155e32efb35e6f77905da849d6"
+    }
+  ],
+  "cases": {
+    "autoload": "17 passed",
+    "fallback": "17 passed",
+    "explicit_single_plugin": "6 passed, 11 deselected",
+    "autoload_xdist_existing_data_sources": "14 passed"
+  },
+  "checks": "Each slow negative proves actual test body started and checks plugin timeout or TimeoutError rather than incidental argument/import error; CLI/env/ini/BT defaults and watcher ownership covered.",
+  "logs": [
+    {
+      "name": "timeout-profile-autoload.log",
+      "sha256": "beb7245e55ff812bdfee0731a075eb028995e47c02a4f189de19c1b4d1956df8"
+    },
+    {
+      "name": "timeout-profile-fallback-outer.log",
+      "sha256": "505369b93a556ae9568947529963db97fa46749fa61ab3659be5d8f685fa1fa3"
+    },
+    {
+      "name": "timeout-profile-explicit-outer.log",
+      "sha256": "083745ee9b95806497fe4169cd9973599f9be5d61b5888462284dac8e04e1a81"
+    },
+    {
+      "name": "timeout-profile-auto-xdist.log",
+      "sha256": "ab226cd00ed0c81781a2cd7cc74cbdb4394f9e5a1e089abbadff2c761aba35e5"
+    },
+    {
+      "name": "timeout-profile-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  ],
+  "limitations": [
+    "Explicit -p pytest_timeout with autoload also enabled is a pytest/pluggy module alias duplication before root conftest loads; per primary, supported explicit mode disables autoload before selecting the plugin.",
+    "The subprocess tests run in fresh isolated temporary directories, no live account or private config used.",
+    "Full CI matrix, installation, and final acceptance not run."
+  ]
+}
