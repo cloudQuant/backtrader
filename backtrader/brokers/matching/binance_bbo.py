@@ -11,9 +11,11 @@ import bisect
 import csv
 import io
 import json
+import os
 import re
+import tempfile
 import zipfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterable, Iterator, Optional
 
@@ -145,6 +147,61 @@ def convert_binance_bbo_zip_pair(
     max_trade_rows: Optional[int] = None,
     tick_size: float = 0.01,
     lot_size: float = 0.001,
+    latency_policy: str = "require_causal_sample",
+) -> BinanceBBOConversionResult:
+    """Convert a BBO/trades pair, publishing output only after success.
+
+    The archives do not contain measured local trade receive times. Trade
+    timestamps in the result are simulated using only book delay samples
+    whose event-time proxy has already arrived by the trade exchange time.
+    By default a trade without such a sample fails conversion. Explicit
+    ``simulation_zero_before_first`` keeps that trade with a zero-delay
+    *simulation*, marked as unknown rather than measured. CSV columns and
+    NPZ timing arrays preserve the per-trade provenance of these proxies.
+    """
+    if latency_policy not in {"require_causal_sample", "simulation_zero_before_first"}:
+        raise ValueError(f"unsupported latency_policy: {latency_policy}")
+    output_directory = Path(output_directory)
+    output_directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".bbo-convert-", dir=output_directory) as tmp:
+        result = _convert_binance_bbo_zip_pair(
+            book_ticker_zip_path,
+            trades_zip_path,
+            tmp,
+            bt_symbol=bt_symbol,
+            exchange=exchange,
+            asset_type=asset_type,
+            start_ms=start_ms,
+            end_ms=end_ms,
+            max_book_rows=max_book_rows,
+            max_trade_rows=max_trade_rows,
+            tick_size=tick_size,
+            lot_size=lot_size,
+            latency_policy=latency_policy,
+        )
+        updates = {}
+        for name in ("hft_npz_path", "backtrader_ticks_path", "backtrader_orderbook_path"):
+            source = getattr(result, name)
+            target = output_directory / source.name
+            os.replace(source, target)
+            updates[name] = target
+        return replace(result, **updates)
+
+
+def _convert_binance_bbo_zip_pair(
+    book_ticker_zip_path,
+    trades_zip_path,
+    output_directory,
+    bt_symbol: Optional[str] = None,
+    exchange: str = "binance",
+    asset_type: str = "futures",
+    start_ms: Optional[int] = None,
+    end_ms: Optional[int] = None,
+    max_book_rows: Optional[int] = None,
+    max_trade_rows: Optional[int] = None,
+    tick_size: float = 0.01,
+    lot_size: float = 0.001,
+    latency_policy: str = "require_causal_sample",
 ) -> BinanceBBOConversionResult:
     """Convert a Binance ``bookTicker`` + trades zip pair into HFT-ready artifacts.
 
@@ -220,8 +277,7 @@ def convert_binance_bbo_zip_pair(
     depth_events = []
     trade_events = []
     book_rows = []
-    latency_lookup_ts = []
-    latency_lookup_ms = []
+    trade_timing = []
 
     with (
         ticks_path.open("w", encoding="utf-8", newline="") as tick_file,
@@ -238,6 +294,9 @@ def convert_binance_bbo_zip_pair(
                 "volume",
                 "direction",
                 "trade_id",
+                "exchange_timestamp",
+                "latency_provenance",
+                "latency_reference_timestamp",
                 "bid_price",
                 "ask_price",
                 "bid_volume",
@@ -260,8 +319,6 @@ def convert_binance_bbo_zip_pair(
                 ask_qty=row["best_ask_qty"],
             )
             book_rows.append(book_row)
-            latency_lookup_ts.append(exch_ms)
-            latency_lookup_ms.append(local_ms - exch_ms)
             depth_events.append(
                 (
                     DEPTH_BBO_EVENT | SELL_EVENT,
@@ -298,6 +355,7 @@ def convert_binance_bbo_zip_pair(
                 json.dumps(
                     {
                         "timestamp": book_row.local_ms / 1000.0,
+                        "timestamp_provenance": "exchange_event_time_proxy_not_receive",
                         "symbol": bt_symbol,
                         "exchange": exchange,
                         "asset_type": asset_type,
@@ -310,14 +368,38 @@ def convert_binance_bbo_zip_pair(
             )
 
         book_event_times = [row.local_ms for row in book_rows]
+        latency_lookup_ms = [row.local_ms - row.exch_ms for row in book_rows]
 
-        trade_rows = 0
+        prepared_trades = []
         for row in _iter_trades_rows(trades_zip_path):
             exch_ms = row["time"]
             if not _in_window(exch_ms, start_ms, end_ms):
                 continue
-            latency_ms = _lookup_latency_ms(exch_ms, latency_lookup_ts, latency_lookup_ms)
+            latency_ms = _lookup_latency_ms(exch_ms, book_event_times, latency_lookup_ms)
+            if latency_ms is None:
+                if latency_policy != "simulation_zero_before_first":
+                    raise ValueError(
+                        "No causally available historical latency sample for a trade; "
+                        "supply a suitable source or explicitly choose "
+                        "latency_policy='simulation_zero_before_first'"
+                    )
+                latency_ms = 0
+                reference_ms = None
+                provenance = "unknown_zero_simulation"
+            else:
+                reference_ms = book_event_times[bisect.bisect_right(book_event_times, exch_ms) - 1]
+                provenance = "causal_historical_estimate"
             local_ms = exch_ms + latency_ms
+            prepared_trades.append(
+                (local_ms, exch_ms, len(prepared_trades), row, provenance, reference_ms)
+            )
+            if max_trade_rows is not None and len(prepared_trades) >= max_trade_rows:
+                break
+
+        # The input may be unsorted and the modeled delay can reorder rows.
+        # CSV order follows the same simulated arrival clock used for quotes.
+        prepared_trades.sort(key=lambda item: (item[0], item[1], item[2]))
+        for local_ms, exch_ms, _, row, provenance, reference_ms in prepared_trades:
             side = "sell" if row["is_buyer_maker"] else "buy"
             trade_flag = SELL_EVENT if side == "sell" else BUY_EVENT
             book_row = _lookup_book_row(local_ms, book_event_times, book_rows)
@@ -331,10 +413,15 @@ def convert_binance_bbo_zip_pair(
                     "volume": _format_decimal(row["qty"]),
                     "direction": side,
                     "trade_id": row["id"],
-                    "bid_price": _format_decimal(book_row.bid_price),
-                    "ask_price": _format_decimal(book_row.ask_price),
-                    "bid_volume": _format_decimal(book_row.bid_qty),
-                    "ask_volume": _format_decimal(book_row.ask_qty),
+                    "exchange_timestamp": f"{exch_ms / 1000.0:.6f}",
+                    "latency_provenance": provenance,
+                    "latency_reference_timestamp": (
+                        "" if reference_ms is None else f"{reference_ms / 1000.0:.6f}"
+                    ),
+                    "bid_price": _format_decimal(book_row.bid_price) if book_row else "",
+                    "ask_price": _format_decimal(book_row.ask_price) if book_row else "",
+                    "bid_volume": _format_decimal(book_row.bid_qty) if book_row else "",
+                    "ask_volume": _format_decimal(book_row.ask_qty) if book_row else "",
                 }
             )
             trade_events.append(
@@ -349,10 +436,19 @@ def convert_binance_bbo_zip_pair(
                     0.0,
                 )
             )
-            trade_rows += 1
-            if max_trade_rows is not None and trade_rows >= max_trade_rows:
-                break
+            trade_timing.append(
+                (
+                    str(row["id"]),
+                    exch_ms,
+                    local_ms,
+                    provenance,
+                    -1 if reference_ms is None else reference_ms,
+                )
+            )
 
+        trade_rows = len(prepared_trades)
+
+    depth_events.sort(key=lambda row: (row[2], row[1]))
     depth_array = np.array(depth_events, dtype=EVENT_DTYPE)
     trade_array = np.array(trade_events, dtype=EVENT_DTYPE)
     fused_depth_array = _fuse_depth_events(depth_array, tick_size=tick_size, lot_size=lot_size)
@@ -363,7 +459,17 @@ def convert_binance_bbo_zip_pair(
         base_array[len(trade_array) :] = fused_depth_array
     base_array = _correct_local_timestamp(base_array)
     data = _correct_event_order(base_array)
-    np.savez_compressed(hft_npz_path, data=data)
+    np.savez_compressed(
+        hft_npz_path,
+        data=data,
+        timing_contract="simulated_trade_local_time_v1",
+        book_local_time_provenance="exchange_event_time_proxy_not_receive",
+        trade_ids=np.asarray([row[0] for row in trade_timing], dtype=str),
+        trade_exchange_ms=np.asarray([row[1] for row in trade_timing], dtype="i8"),
+        trade_simulated_local_ms=np.asarray([row[2] for row in trade_timing], dtype="i8"),
+        trade_latency_provenance=np.asarray([row[3] for row in trade_timing], dtype=str),
+        trade_latency_reference_local_ms=np.asarray([row[4] for row in trade_timing], dtype="i8"),
+    )
 
     return BinanceBBOConversionResult(
         symbol=symbol,
@@ -388,6 +494,10 @@ def generate_latency_from_hft_events(
     offset_resp_ns: int = 0,
 ) -> BinanceBBOLatencyResult:
     """Synthesize a latency record from the dual-marked events of an HFT feed.
+
+    Feed timestamps from :func:`convert_binance_bbo_zip_pair` are simulated
+    proxies, not measured local receive timestamps. The resulting latency
+    archive carries their ``source_timing_contract`` for downstream consumers.
 
     Only feed events that carry both the ``EXCH_EVENT`` and ``LOCAL_EVENT``
     bits are considered (these are the rows that carry both the local
@@ -434,7 +544,13 @@ def generate_latency_from_hft_events(
     """
     hft_npz_path = Path(hft_npz_path)
     output_path = Path(output_path)
-    data = np.load(hft_npz_path)["data"]
+    with np.load(hft_npz_path) as payload:
+        data = payload["data"]
+        source_timing_contract = (
+            str(payload["timing_contract"].item())
+            if "timing_contract" in payload
+            else "legacy_unspecified"
+        )
     mask = (data["ev"] & EXCH_EVENT == EXCH_EVENT) & (data["ev"] & LOCAL_EVENT == LOCAL_EVENT)
     rows = data[mask]
     if len(rows) == 0:
@@ -454,7 +570,9 @@ def generate_latency_from_hft_events(
         order_latency[index] = (req_ts, exch_ts, resp_ts, 0)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(output_path, data=order_latency)
+    np.savez_compressed(
+        output_path, data=order_latency, source_timing_contract=source_timing_contract
+    )
     return BinanceBBOLatencyResult(latency_npz_path=output_path, row_count=len(order_latency))
 
 
@@ -515,21 +633,23 @@ def _in_window(timestamp_ms: int, start_ms: Optional[int], end_ms: Optional[int]
     return True
 
 
-def _lookup_latency_ms(timestamp_ms: int, lookup_ts: list[int], lookup_latency: list[int]) -> int:
+def _lookup_latency_ms(
+    timestamp_ms: int, lookup_ts: list[int], lookup_latency: list[int]
+) -> int | None:
     if not lookup_ts:
-        return 0
+        return None
     index = bisect.bisect_right(lookup_ts, timestamp_ms) - 1
     if index < 0:
-        return lookup_latency[0]
+        return None
     return lookup_latency[index]
 
 
 def _lookup_book_row(
     timestamp_ms: int, book_event_times: list[int], book_rows: list[_BookRow]
-) -> _BookRow:
+) -> _BookRow | None:
     index = bisect.bisect_right(book_event_times, timestamp_ms) - 1
     if index < 0:
-        return book_rows[0]
+        return None
     return book_rows[index]
 
 

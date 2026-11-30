@@ -6,6 +6,8 @@ order and how it gets consumed by trades/depth updates, driving realistic maker
 fill timing in the tick matching engine.
 """
 
+from decimal import Decimal
+
 
 class NoQueueModel:
     """No-op queue model: resting orders fill instantly on a matching trade."""
@@ -172,7 +174,10 @@ class ProbQueueModel:
         if trade_qty <= 0.0:
             order._queue_fillable = 0.0
             return 0.0
-        queue_ahead -= trade_qty
+        # Decimal arithmetic on the input representations avoids both
+        # binary-rounding lost lots (0.6 + 0.4) and manufacturing a lot
+        # through a tolerance near the boundary.
+        queue_ahead = float(Decimal(str(queue_ahead)) - Decimal(str(trade_qty)))
         order._queue_ahead = queue_ahead
         order._queue_trade_qty = float(getattr(order, "_queue_trade_qty", 0.0)) + trade_qty
         fillable = self.is_filled(order)
@@ -231,8 +236,14 @@ class ProbQueueModel:
         lot_size = abs(float(getattr(order, "_queue_lot_size", self.lot_size)))
         if lot_size <= 0.0:
             lot_size = 1.0
-        exec_lots = int(round((-queue_ahead) / lot_size))
+        # Do not manufacture volume by rounding a fraction of a lot up.
+        # Retain the unfilled fraction as negative queue-ahead so it can be
+        # combined with a subsequent trade at this price.
+        lots = Decimal(str(max(0.0, -queue_ahead))) / Decimal(str(lot_size))
+        exec_lots = int(lots)
         if exec_lots > 0:
-            order._queue_ahead = 0.0
+            order._queue_ahead = float(
+                Decimal(str(queue_ahead)) + exec_lots * Decimal(str(lot_size))
+            )
             return exec_lots * lot_size
         return 0.0

@@ -14,9 +14,16 @@ Example:
 """
 
 import collections
+import copy
 
 from backtrader.broker import BrokerBase
-from backtrader.brokers.matching import FillRole, LatencyEngine, MatchingCore, Recorder, StateTracker
+from backtrader.brokers.matching import (
+    FillRole,
+    LatencyEngine,
+    MatchingCore,
+    Recorder,
+    StateTracker,
+)
 from backtrader.order import BuyOrder, Order, SellOrder
 from backtrader.parameters import ParameterDescriptor
 from backtrader.position import (
@@ -665,39 +672,95 @@ class TickBroker(BrokerBase):
         ]
 
         matched = []
+        handled_by_exchange = set()
+        available_tick_volume = abs(float(getattr(tick_event, "volume", 0.0)))
         if self._exchange_model is not None:
+            prior_credit = {
+                id(order): max(0.0, -float(getattr(order, "_queue_ahead", 0.0)))
+                for order in active_orders
+            }
+            by_order = {id(order): [] for order in active_orders}
             for fill_order, fill_price, fill_size, fill_role in self._exchange_model.on_trade(
                 tick_event, active_orders
             ):
-                self._execute(fill_order, fill_price, fill_size, tick_event, source=fill_role.value)
-                if not fill_order.alive() or not self.get_param("allow_partial"):
-                    matched.append(fill_order)
-
-        event_timestamp_ns = int(getattr(tick_event, "timestamp_ns", 0) or 0)
-        for order in active_orders:
-            if order in matched or getattr(order, "_fill_role", None) != FillRole.MAKER:
-                continue
-            if (
-                float(getattr(order, "_queue_initial_ahead", 0.0)) > 1e-12
-                and float(getattr(order, "_queue_ahead", 0.0)) <= 1e-12
-                and float(getattr(order, "_queue_fillable", 0.0)) <= 1e-12
-                and float(getattr(order, "_queue_trade_qty", 0.0)) > 1e-12
-            ):
-                order._queue_front_trade_timestamp_ns = event_timestamp_ns
-                order._queue_front_trade_persisted_depth = False
-            elif float(getattr(order, "_queue_ahead", 0.0)) > 1e-12:
-                order._queue_front_trade_timestamp_ns = None
-                order._queue_front_trade_persisted_depth = False
+                if fill_order not in active_orders:
+                    raise ValueError("exchange trade fill is not for an active order")
+                by_order[id(fill_order)].append((fill_price, float(fill_size), fill_role))
+            for fill_order in active_orders:
+                fills = by_order[id(fill_order)]
+                if fills:
+                    handled_by_exchange.add(id(fill_order))
+                credit_before = prior_credit[id(fill_order)]
+                credit_after = max(0.0, -float(getattr(fill_order, "_queue_ahead", 0.0)))
+                proposed = sum(size for _, size, _ in fills)
+                if (
+                    any(size <= 0 for _, size, _ in fills)
+                    or proposed + credit_after > credit_before + available_tick_volume + 1e-12
+                ):
+                    raise ValueError("exchange trade fills exceed available event volume")
+                actual_filled = 0.0
+                for fill_price, fill_size, fill_role in fills:
+                    if getattr(fill_order, "time_in_force", "GTC") == "FOK" and (
+                        fill_size < self._get_remaining_size(fill_order)
+                        or not self._can_fill_fok(
+                            fill_order, fill_price, fill_size, fill_role.value
+                        )
+                    ):
+                        self._reject_matching_order(
+                            fill_order, tick_event, "tick", "FOK_INSUFFICIENT"
+                        )
+                        matched.append(fill_order)
+                        break
+                    before = self._get_remaining_size(fill_order)
+                    self._execute(
+                        fill_order, fill_price, fill_size, tick_event, source=fill_role.value
+                    )
+                    actual_filled += before - self._get_remaining_size(fill_order)
+                    if not fill_order.alive() or not self.get_param("allow_partial"):
+                        matched.append(fill_order)
+                        break
+                available_tick_volume = max(
+                    0.0,
+                    available_tick_volume - max(0.0, actual_filled + credit_after - credit_before),
+                )
 
         for order in active_orders:
             if order in matched:
                 continue
+            if id(order) in handled_by_exchange:
+                continue
             if getattr(order, "_fill_role", None) == FillRole.MAKER:
                 continue
             result = self._try_match(order, tick_event)
+            if (
+                getattr(order, "time_in_force", "GTC") == "GTX"
+                and order.exectype == Order.Limit
+                and result is not None
+            ):
+                self._reject_matching_order(order, tick_event, "tick", "GTX_CROSSED")
+                matched.append(order)
+                continue
+            if getattr(order, "time_in_force", "GTC") == "FOK":
+                # A tick carries only the displayed trade volume, not
+                # unlimited liquidity for an all-or-none order.
+                if (
+                    result is None
+                    or available_tick_volume < self._get_remaining_size(order)
+                    or not self._can_fill_fok(order, result[0], result[1])
+                ):
+                    self._reject_matching_order(order, tick_event, "tick", "FOK_INSUFFICIENT")
+                    matched.append(order)
+                    continue
             if result is not None:
                 fill_price, fill_size = result
+                fill_size = min(fill_size, available_tick_volume)
+                if fill_size <= 0:
+                    continue
+                before = self._get_remaining_size(order)
                 self._execute(order, fill_price, fill_size, tick_event)
+                available_tick_volume = max(
+                    0.0, available_tick_volume - (before - self._get_remaining_size(order))
+                )
                 if not order.alive() or not self.get_param("allow_partial"):
                     matched.append(order)
 
@@ -729,10 +792,15 @@ class TickBroker(BrokerBase):
             for order in list(self._orders_by_symbol.get(data_name, []))
             if self._order_is_active_for_event(order, ob_event)
         ]
-        for order in active_orders:
-            order._queue_trade_qty_before_depth_update = float(
-                getattr(order, "_queue_trade_qty", 0.0)
-            )
+        # Match against a per-event copy: the source snapshot stays intact,
+        # while each subsequent order sees depth left by earlier orders.
+        available_book = copy.copy(ob_event)
+        available_book.bids = list(ob_event.bids or [])
+        available_book.asks = list(ob_event.asks or [])
+        if self._exchange_model is None:
+            max_levels = self.get_param("max_depth_levels")
+            available_book.bids = available_book.bids[:max_levels]
+            available_book.asks = available_book.asks[:max_levels]
 
         matched = []
         if self._exchange_model is not None:
@@ -742,15 +810,73 @@ class TickBroker(BrokerBase):
                 fill_size,
                 fill_role,
             ) in self._exchange_model.on_depth_update(ob_event, active_orders):
+                if fill_order not in active_orders or not fill_order.alive():
+                    raise ValueError("exchange depth fill is not for an active order")
+                candidate = self._try_match_orderbook(fill_order, available_book)
+                fill_size = float(fill_size)
+                if fill_size <= 0 or candidate is None or fill_size > candidate[1]:
+                    raise ValueError("exchange depth fill exceeds executable event depth")
+                if fill_order.exectype in (Order.Limit, Order.StopLimit):
+                    limit = (
+                        fill_order.pricelimit
+                        if fill_order.exectype == Order.StopLimit
+                        else fill_order.price
+                    )
+                    if (fill_order.isbuy() and fill_price > limit) or (
+                        not fill_order.isbuy() and fill_price < limit
+                    ):
+                        raise ValueError("exchange depth fill exceeds order limit")
+                if getattr(fill_order, "time_in_force", "GTC") == "FOK" and (
+                    fill_size < self._get_remaining_size(fill_order)
+                    or not self._can_fill_fok(fill_order, fill_price, fill_size, fill_role.value)
+                ):
+                    self._reject_matching_order(
+                        fill_order, ob_event, "orderbook_depth", "FOK_INSUFFICIENT"
+                    )
+                    matched.append(fill_order)
+                    continue
+                before = self._get_remaining_size(fill_order)
                 self._execute(fill_order, fill_price, fill_size, ob_event, source=fill_role.value)
+                self._consume_book_depth(
+                    available_book,
+                    fill_order.isbuy(),
+                    before - self._get_remaining_size(fill_order),
+                )
                 if not fill_order.alive() or not self.get_param("allow_partial"):
                     matched.append(fill_order)
 
         for order in active_orders:
             if order in matched:
                 continue
-            if self._exchange_model is not None and order.exectype in (Order.Market, Order.Limit):
-                exchange_result = self._exchange_model.on_new_order(order, ob_event)
+            tif = getattr(order, "time_in_force", "GTC")
+            exchange_matches = self._exchange_model is not None and order.exectype in (
+                Order.Market,
+                Order.Limit,
+            )
+            candidate = None
+            if tif == "FOK" and not exchange_matches:
+                candidate = self._try_match_orderbook(order, available_book)
+                if (
+                    candidate is None
+                    or candidate[1] < self._get_remaining_size(order)
+                    or not self._can_fill_fok(order, candidate[0], candidate[1])
+                ):
+                    self._reject_matching_order(
+                        order, ob_event, "orderbook_depth", "FOK_INSUFFICIENT"
+                    )
+                    matched.append(order)
+                    continue
+            if tif == "GTX" and order.exectype == Order.Limit:
+                levels = available_book.asks if order.isbuy() else available_book.bids
+                if levels and (
+                    (order.isbuy() and levels[0][0] <= order.price)
+                    or (not order.isbuy() and levels[0][0] >= order.price)
+                ):
+                    self._reject_matching_order(order, ob_event, "orderbook_depth", "GTX_CROSSED")
+                    matched.append(order)
+                    continue
+            if exchange_matches:
+                exchange_result = self._exchange_model.on_new_order(order, available_book)
                 if exchange_result.action == "REJECT":
                     order.addinfo(reject_reason=exchange_result.reject_reason)
                     order.reject(self)
@@ -771,9 +897,22 @@ class TickBroker(BrokerBase):
                     fill_price, fill_size = self._aggregate_exchange_fills(
                         exchange_result.fills, max_size=self._get_matching_size(order)
                     )
+                    if tif == "FOK" and (
+                        fill_size < self._get_remaining_size(order)
+                        or not self._can_fill_fok(order, fill_price, fill_size)
+                    ):
+                        self._reject_matching_order(
+                            order, ob_event, "orderbook_depth", "FOK_INSUFFICIENT"
+                        )
+                        matched.append(order)
+                        continue
                     if fill_size > 0:
+                        before = self._get_remaining_size(order)
                         self._execute(
                             order, fill_price, fill_size, ob_event, source="orderbook_depth"
+                        )
+                        self._consume_book_depth(
+                            available_book, order.isbuy(), before - self._get_remaining_size(order)
                         )
                     if self._cancel_ioc_remainder(order, ob_event, source="orderbook_depth"):
                         matched.append(order)
@@ -782,465 +921,20 @@ class TickBroker(BrokerBase):
                         matched.append(order)
                     continue
 
-                if getattr(order, "_fill_role", None) == FillRole.MAKER:
-                    if (
-                        float(getattr(order, "_queue_initial_ahead", 0.0)) > 1e-12
-                        and float(getattr(order, "_queue_ahead", 0.0)) > 1e-12
-                    ):
-                        event_timestamp_ns = int(getattr(ob_event, "timestamp_ns", 0) or 0)
-                        if order.isbuy():
-                            same_side_moved_away = not ob_event.bids or float(
-                                ob_event.bids[0][0]
-                            ) < float(order.price)
-                            if (
-                                same_side_moved_away
-                                and getattr(
-                                    order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                )
-                                is not None
-                                and event_timestamp_ns
-                                == int(
-                                    getattr(
-                                        order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                    )
-                                )
-                            ):
-                                fill_size = self._get_remaining_size(order)
-                                if fill_size > 0:
-                                    self._execute(
-                                        order,
-                                        float(order.price),
-                                        fill_size,
-                                        ob_event,
-                                        source="orderbook_depth",
-                                    )
-                                    if not order.alive() or not self.get_param("allow_partial"):
-                                        matched.append(order)
-                                continue
-                            if (
-                                float(getattr(order, "_queue_trade_qty_before_depth_update", 0.0))
-                                > 1e-12
-                                and ob_event.bids
-                                and float(ob_event.bids[0][0]) == float(order.price)
-                                and abs(
-                                    float(ob_event.bids[0][1])
-                                    - float(getattr(order, "_queue_ahead", 0.0))
-                                )
-                                <= 1e-12
-                            ):
-                                order._queue_trade_remainder_confirmed_timestamp_ns = (
-                                    event_timestamp_ns
-                                )
-                            elif getattr(
-                                order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                            ) is not None and event_timestamp_ns == int(
-                                getattr(
-                                    order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                )
-                            ):
-                                pass
-                            else:
-                                order._queue_trade_remainder_confirmed_timestamp_ns = None
-                        else:
-                            same_side_moved_away = not ob_event.asks or float(
-                                ob_event.asks[0][0]
-                            ) > float(order.price)
-                            if (
-                                same_side_moved_away
-                                and getattr(
-                                    order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                )
-                                is not None
-                                and event_timestamp_ns
-                                == int(
-                                    getattr(
-                                        order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                    )
-                                )
-                            ):
-                                fill_size = self._get_remaining_size(order)
-                                if fill_size > 0:
-                                    self._execute(
-                                        order,
-                                        float(order.price),
-                                        fill_size,
-                                        ob_event,
-                                        source="orderbook_depth",
-                                    )
-                                    if not order.alive() or not self.get_param("allow_partial"):
-                                        matched.append(order)
-                                continue
-                            if (
-                                float(getattr(order, "_queue_trade_qty_before_depth_update", 0.0))
-                                > 1e-12
-                                and ob_event.asks
-                                and float(ob_event.asks[0][0]) == float(order.price)
-                                and abs(
-                                    float(ob_event.asks[0][1])
-                                    - float(getattr(order, "_queue_ahead", 0.0))
-                                )
-                                <= 1e-12
-                            ):
-                                order._queue_trade_remainder_confirmed_timestamp_ns = (
-                                    event_timestamp_ns
-                                )
-                            elif getattr(
-                                order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                            ) is not None and event_timestamp_ns == int(
-                                getattr(
-                                    order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                )
-                            ):
-                                pass
-                            else:
-                                order._queue_trade_remainder_confirmed_timestamp_ns = None
-                        order._queue_depleted_move_away_timestamp_ns = None
-                        continue
-                    event_timestamp_ns = int(getattr(ob_event, "timestamp_ns", 0) or 0)
-                    queue_tracked = float(getattr(order, "_queue_initial_ahead", 0.0)) > 1e-12
-                    if not queue_tracked:
-                        order._queue_depleted_move_away_timestamp_ns = None
-                        order._queue_front_trade_timestamp_ns = None
-                        order._queue_front_trade_persisted_depth = False
-                        order._queue_trade_remainder_confirmed_timestamp_ns = None
-                        result = self._try_match_orderbook(order, ob_event)
-                        if result is None:
-                            continue
-                        fill_price, fill_size = result
-                        if fill_size <= 0:
-                            continue
-                        self._execute(
-                            order, float(order.price), fill_size, ob_event, source="orderbook_depth"
-                        )
-                        if not order.alive() or not self.get_param("allow_partial"):
-                            matched.append(order)
-                        continue
-                    same_side_moved_away = False
-                    if order.isbuy():
-                        same_side_moved_away = not ob_event.bids or float(
-                            ob_event.bids[0][0]
-                        ) < float(order.price)
-                        front_trade_timestamp_ns = getattr(
-                            order, "_queue_front_trade_timestamp_ns", None
-                        )
-                        if (
-                            front_trade_timestamp_ns is not None
-                            and event_timestamp_ns == int(front_trade_timestamp_ns)
-                            and not same_side_moved_away
-                        ):
-                            order._queue_front_trade_persisted_depth = True
-                            if (
-                                ob_event.bids
-                                and float(ob_event.bids[0][0]) == float(order.price)
-                                and abs(
-                                    float(ob_event.bids[0][1])
-                                    - float(getattr(order, "_queue_ahead", 0.0))
-                                )
-                                <= 1e-12
-                                and float(getattr(order, "_queue_ahead", 0.0)) > 1e-12
-                            ):
-                                order._queue_front_trade_remainder_confirmed_timestamp_ns = (
-                                    event_timestamp_ns
-                                )
-                        if not same_side_moved_away:
-                            if (
-                                float(getattr(order, "_queue_trade_qty_before_depth_update", 0.0))
-                                > 1e-12
-                                and ob_event.bids
-                                and float(ob_event.bids[0][0]) == float(order.price)
-                                and abs(
-                                    float(ob_event.bids[0][1])
-                                    - float(getattr(order, "_queue_ahead", 0.0))
-                                )
-                                <= 1e-12
-                                and float(getattr(order, "_queue_ahead", 0.0)) > 1e-12
-                            ):
-                                order._queue_trade_remainder_confirmed_timestamp_ns = (
-                                    event_timestamp_ns
-                                )
-                        if not ob_event.asks or float(ob_event.asks[0][0]) >= float(order.price):
-                            if queue_tracked and same_side_moved_away:
-                                moved_away_timestamp_ns = getattr(
-                                    order, "_queue_depleted_move_away_timestamp_ns", None
-                                )
-                                front_trade_timestamp_ns = getattr(
-                                    order, "_queue_front_trade_timestamp_ns", None
-                                )
-                                front_trade_persisted_depth = bool(
-                                    getattr(order, "_queue_front_trade_persisted_depth", False)
-                                )
-                                remainder_confirmed_timestamp_ns = getattr(
-                                    order,
-                                    "_queue_front_trade_remainder_confirmed_timestamp_ns",
-                                    None,
-                                )
-                                trade_remainder_confirmed_timestamp_ns = getattr(
-                                    order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                )
-                                result = self._try_match_orderbook(order, ob_event)
-                                if (
-                                    result is not None
-                                    and moved_away_timestamp_ns is not None
-                                    and event_timestamp_ns == int(moved_away_timestamp_ns)
-                                ):
-                                    fill_price, fill_size = result
-                                    if fill_size > 0:
-                                        self._execute(
-                                            order,
-                                            float(order.price),
-                                            fill_size,
-                                            ob_event,
-                                            source="orderbook_depth",
-                                        )
-                                        if not order.alive() or not self.get_param("allow_partial"):
-                                            matched.append(order)
-                                    continue
-                                if (
-                                    trade_remainder_confirmed_timestamp_ns is not None
-                                    and event_timestamp_ns
-                                    == int(trade_remainder_confirmed_timestamp_ns)
-                                ):
-                                    fill_size = self._get_remaining_size(order)
-                                    if fill_size > 0:
-                                        self._execute(
-                                            order,
-                                            float(order.price),
-                                            fill_size,
-                                            ob_event,
-                                            source="orderbook_depth",
-                                        )
-                                        if not order.alive() or not self.get_param("allow_partial"):
-                                            matched.append(order)
-                                    continue
-                                if (
-                                    front_trade_timestamp_ns is not None
-                                    and front_trade_persisted_depth
-                                ):
-                                    if (
-                                        remainder_confirmed_timestamp_ns is not None
-                                        and event_timestamp_ns
-                                        == int(remainder_confirmed_timestamp_ns)
-                                    ):
-                                        fill_size = self._get_remaining_size(order)
-                                        if fill_size > 0:
-                                            self._execute(
-                                                order,
-                                                float(order.price),
-                                                fill_size,
-                                                ob_event,
-                                                source="orderbook_depth",
-                                            )
-                                            if not order.alive() or not self.get_param(
-                                                "allow_partial"
-                                            ):
-                                                matched.append(order)
-                                        continue
-                                    order._queue_depleted_move_away_timestamp_ns = None
-                                    continue
-                                if moved_away_timestamp_ns is None:
-                                    if (
-                                        front_trade_timestamp_ns is not None
-                                        and event_timestamp_ns == int(front_trade_timestamp_ns)
-                                        and not front_trade_persisted_depth
-                                    ):
-                                        fill_size = self._get_remaining_size(order)
-                                        if fill_size > 0:
-                                            self._execute(
-                                                order,
-                                                float(order.price),
-                                                fill_size,
-                                                ob_event,
-                                                source="orderbook_depth",
-                                            )
-                                            if not order.alive() or not self.get_param(
-                                                "allow_partial"
-                                            ):
-                                                matched.append(order)
-                                        continue
-                                    order._queue_depleted_move_away_timestamp_ns = (
-                                        event_timestamp_ns
-                                    )
-                                    continue
-                                if event_timestamp_ns <= int(moved_away_timestamp_ns):
-                                    continue
-                                fill_size = self._get_remaining_size(order)
-                                if fill_size > 0:
-                                    self._execute(
-                                        order,
-                                        float(order.price),
-                                        fill_size,
-                                        ob_event,
-                                        source="orderbook_depth",
-                                    )
-                                    if not order.alive() or not self.get_param("allow_partial"):
-                                        matched.append(order)
-                                continue
-                            order._queue_depleted_move_away_timestamp_ns = None
-                            continue
-                    else:
-                        same_side_moved_away = not ob_event.asks or float(
-                            ob_event.asks[0][0]
-                        ) > float(order.price)
-                        front_trade_timestamp_ns = getattr(
-                            order, "_queue_front_trade_timestamp_ns", None
-                        )
-                        if (
-                            front_trade_timestamp_ns is not None
-                            and event_timestamp_ns == int(front_trade_timestamp_ns)
-                            and not same_side_moved_away
-                        ):
-                            order._queue_front_trade_persisted_depth = True
-                            if (
-                                ob_event.asks
-                                and float(ob_event.asks[0][0]) == float(order.price)
-                                and abs(
-                                    float(ob_event.asks[0][1])
-                                    - float(getattr(order, "_queue_ahead", 0.0))
-                                )
-                                <= 1e-12
-                                and float(getattr(order, "_queue_ahead", 0.0)) > 1e-12
-                            ):
-                                order._queue_front_trade_remainder_confirmed_timestamp_ns = (
-                                    event_timestamp_ns
-                                )
-                        if not same_side_moved_away:
-                            if (
-                                float(getattr(order, "_queue_trade_qty_before_depth_update", 0.0))
-                                > 1e-12
-                                and ob_event.asks
-                                and float(ob_event.asks[0][0]) == float(order.price)
-                                and abs(
-                                    float(ob_event.asks[0][1])
-                                    - float(getattr(order, "_queue_ahead", 0.0))
-                                )
-                                <= 1e-12
-                                and float(getattr(order, "_queue_ahead", 0.0)) > 1e-12
-                            ):
-                                order._queue_trade_remainder_confirmed_timestamp_ns = (
-                                    event_timestamp_ns
-                                )
-                        if not ob_event.bids or float(ob_event.bids[0][0]) <= float(order.price):
-                            if queue_tracked and same_side_moved_away:
-                                moved_away_timestamp_ns = getattr(
-                                    order, "_queue_depleted_move_away_timestamp_ns", None
-                                )
-                                front_trade_timestamp_ns = getattr(
-                                    order, "_queue_front_trade_timestamp_ns", None
-                                )
-                                front_trade_persisted_depth = bool(
-                                    getattr(order, "_queue_front_trade_persisted_depth", False)
-                                )
-                                remainder_confirmed_timestamp_ns = getattr(
-                                    order,
-                                    "_queue_front_trade_remainder_confirmed_timestamp_ns",
-                                    None,
-                                )
-                                trade_remainder_confirmed_timestamp_ns = getattr(
-                                    order, "_queue_trade_remainder_confirmed_timestamp_ns", None
-                                )
-                                result = self._try_match_orderbook(order, ob_event)
-                                if (
-                                    result is not None
-                                    and moved_away_timestamp_ns is not None
-                                    and event_timestamp_ns == int(moved_away_timestamp_ns)
-                                ):
-                                    fill_price, fill_size = result
-                                    if fill_size > 0:
-                                        self._execute(
-                                            order,
-                                            float(order.price),
-                                            fill_size,
-                                            ob_event,
-                                            source="orderbook_depth",
-                                        )
-                                        if not order.alive() or not self.get_param("allow_partial"):
-                                            matched.append(order)
-                                    continue
-                                if (
-                                    trade_remainder_confirmed_timestamp_ns is not None
-                                    and event_timestamp_ns
-                                    == int(trade_remainder_confirmed_timestamp_ns)
-                                ):
-                                    fill_size = self._get_remaining_size(order)
-                                    if fill_size > 0:
-                                        self._execute(
-                                            order,
-                                            float(order.price),
-                                            fill_size,
-                                            ob_event,
-                                            source="orderbook_depth",
-                                        )
-                                        if not order.alive() or not self.get_param("allow_partial"):
-                                            matched.append(order)
-                                    continue
-                                if (
-                                    front_trade_timestamp_ns is not None
-                                    and front_trade_persisted_depth
-                                ):
-                                    if (
-                                        remainder_confirmed_timestamp_ns is not None
-                                        and event_timestamp_ns
-                                        == int(remainder_confirmed_timestamp_ns)
-                                    ):
-                                        fill_size = self._get_remaining_size(order)
-                                        if fill_size > 0:
-                                            self._execute(
-                                                order,
-                                                float(order.price),
-                                                fill_size,
-                                                ob_event,
-                                                source="orderbook_depth",
-                                            )
-                                            if not order.alive() or not self.get_param(
-                                                "allow_partial"
-                                            ):
-                                                matched.append(order)
-                                        continue
-                                    order._queue_depleted_move_away_timestamp_ns = None
-                                    continue
-                                if moved_away_timestamp_ns is None:
-                                    if (
-                                        front_trade_timestamp_ns is not None
-                                        and event_timestamp_ns == int(front_trade_timestamp_ns)
-                                        and not front_trade_persisted_depth
-                                    ):
-                                        fill_size = self._get_remaining_size(order)
-                                        if fill_size > 0:
-                                            self._execute(
-                                                order,
-                                                float(order.price),
-                                                fill_size,
-                                                ob_event,
-                                                source="orderbook_depth",
-                                            )
-                                            if not order.alive() or not self.get_param(
-                                                "allow_partial"
-                                            ):
-                                                matched.append(order)
-                                        continue
-                                    order._queue_depleted_move_away_timestamp_ns = (
-                                        event_timestamp_ns
-                                    )
-                                    continue
-                                if event_timestamp_ns <= int(moved_away_timestamp_ns):
-                                    continue
-                                fill_size = self._get_remaining_size(order)
-                                if fill_size > 0:
-                                    self._execute(
-                                        order,
-                                        float(order.price),
-                                        fill_size,
-                                        ob_event,
-                                        source="orderbook_depth",
-                                    )
-                                    if not order.alive() or not self.get_param("allow_partial"):
-                                        matched.append(order)
-                                continue
-                            order._queue_depleted_move_away_timestamp_ns = None
-                            continue
-                    order._queue_depleted_move_away_timestamp_ns = None
+                if tif == "FOK":
+                    self._reject_matching_order(
+                        order, ob_event, "orderbook_depth", "FOK_INSUFFICIENT"
+                    )
+                    matched.append(order)
+                    continue
 
-            result = self._try_match_orderbook(order, ob_event)
+                if getattr(order, "_fill_role", None) == FillRole.MAKER:
+                    # A disappearing quote is not evidence that an order
+                    # traded. Resting fills are driven by trade events;
+                    # actual spread-crossing fills were handled above.
+                    continue
+
+            result = candidate if tif == "FOK" else self._try_match_orderbook(order, available_book)
             if result is None:
                 continue
 
@@ -1251,7 +945,11 @@ class TickBroker(BrokerBase):
             if getattr(order, "_fill_role", None) == FillRole.MAKER:
                 fill_price = float(order.price)
 
+            before = self._get_remaining_size(order)
             self._execute(order, fill_price, fill_size, ob_event, source="orderbook_depth")
+            self._consume_book_depth(
+                available_book, order.isbuy(), before - self._get_remaining_size(order)
+            )
             if not order.alive() or not self.get_param("allow_partial"):
                 matched.append(order)
 
@@ -1269,6 +967,72 @@ class TickBroker(BrokerBase):
             return False
         self._cancel_remainder(order, event, source, "IOC_REMAINDER_CANCELLED")
         return True
+
+    def _reject_matching_order(self, order, event, source, reason):
+        order.addinfo(reject_reason=reason)
+        order.reject(self)
+        self.notify(order)
+        self._remove_pending_order(order)
+        self._order_history.append(
+            {
+                "timestamp": event.timestamp,
+                "symbol": self._get_data_name(order.data),
+                "side": "buy" if order.isbuy() else "sell",
+                "status": "rejected",
+                "reason": reason,
+                "source": source,
+            }
+        )
+
+    def _can_fill_fok(self, order, price, size, role="taker"):
+        """Check both liquidity and cash before a fill-or-kill mutation."""
+        if self._get_matching_size(order) < self._get_remaining_size(order):
+            return False
+        name = self._get_data_name(order.data)
+        if self._is_dual_side_mode():
+            side = normalize_position_side(getattr(order.info, "position_side", None))
+            position = self._make_signed_position(side, self._get_leg_position(name, side))
+        else:
+            position = self._positions[name]
+        signed_size = size if order.isbuy() else -size
+        _, _, opened, closed = position.pseudoupdate(signed_size, price)
+        if not opened:
+            return True
+        commission = self.getcommissioninfo(order.data)
+        cash = self._cash
+        if closed:
+            if self.get_param("shortcash"):
+                value = commission.getvaluesize(-closed, position.price)
+            else:
+                value = commission.getoperationcost(closed, position.price)
+            cash += value / commission.get_leverage() if value > 0 else value
+            cash += commission.profitandloss(-closed, position.price, price) * commission.stocklike
+            cash -= commission.getcommission(closed, price, role=role)
+            if position.adjbase is not None:
+                cash += commission.cashadjust(-closed, position.adjbase, price)
+        if self.get_param("shortcash"):
+            value = commission.getvaluesize(opened, price)
+        else:
+            value = commission.getoperationcost(opened, price)
+        cash -= value / commission.get_leverage() if value > 0 else value
+        cash -= commission.getcommission(opened, price, role=role)
+        return cash >= 0.0
+
+    @staticmethod
+    def _consume_book_depth(book, is_buy, quantity):
+        """Debit successful taker fills from the current event's book."""
+        levels = book.asks if is_buy else book.bids
+        remaining = max(0.0, quantity)
+        updated = []
+        for price, amount in levels:
+            used = min(max(0.0, amount), remaining)
+            remaining -= used
+            if amount - used > 1e-12:
+                updated.append((price, amount - used))
+        if is_buy:
+            book.asks = updated
+        else:
+            book.bids = updated
 
     def _cancel_remainder(self, order, event, source, reason):
         order.addinfo(cancel_reason=reason)
@@ -1386,6 +1150,21 @@ class TickBroker(BrokerBase):
             elif ob_event.bids and ob_event.bids[0][0] <= stop_price:
                 return self._match_sell_orderbook(ob_event.bids, target_size, max_levels, None)
 
+        if exectype == Order.StopLimit:
+            levels = ob_event.asks if order.isbuy() else ob_event.bids
+            if not getattr(order, "_stop_triggered", False) and levels:
+                price = levels[0][0]
+                if (order.isbuy() and price >= order.price) or (
+                    not order.isbuy() and price <= order.price
+                ):
+                    order._stop_triggered = True
+            if getattr(order, "_stop_triggered", False):
+                if order.isbuy():
+                    return self._match_buy_orderbook(
+                        levels, target_size, max_levels, order.pricelimit
+                    )
+                return self._match_sell_orderbook(levels, target_size, max_levels, order.pricelimit)
+
         return None
 
     def _match_buy_orderbook(self, asks, target_size, max_levels, limit_price):
@@ -1404,6 +1183,8 @@ class TickBroker(BrokerBase):
 
             if self.get_param("enable_impact") and self._impact_model:
                 price = self._apply_market_impact(price, fill_at_level, is_buy=True)
+            if limit_price is not None and price > limit_price:
+                break
 
             total_cost += price * fill_at_level
             total_filled += fill_at_level
@@ -1431,6 +1212,8 @@ class TickBroker(BrokerBase):
 
             if self.get_param("enable_impact") and self._impact_model:
                 price = self._apply_market_impact(price, fill_at_level, is_buy=False)
+            if limit_price is not None and price < limit_price:
+                break
 
             total_revenue += price * fill_at_level
             total_filled += fill_at_level
@@ -1567,6 +1350,7 @@ class TickBroker(BrokerBase):
 
         popened = opened
         if opened:
+            cash_before_open = cash
             if self.get_param("shortcash"):
                 openedvalue = comminfo.getvaluesize(opened, fill_price)
             else:
@@ -1580,9 +1364,11 @@ class TickBroker(BrokerBase):
             cash -= openedcomm
 
             if cash < 0.0:
+                cash = cash_before_open
                 opened = 0
                 openedvalue = 0.0
                 openedcomm = 0.0
+                psize, pprice, _, _ = position.pseudoupdate(closed, fill_price)
             else:
                 if abs(psize) > abs(opened) and position.adjbase is not None:
                     adjsize = psize - opened
@@ -1706,6 +1492,7 @@ class TickBroker(BrokerBase):
 
         popened = opened
         if opened:
+            cash_before_open = cash
             if self.get_param("shortcash"):
                 openedvalue = comminfo.getvaluesize(opened, fill_price)
             else:
@@ -1719,9 +1506,11 @@ class TickBroker(BrokerBase):
             cash -= openedcomm
 
             if cash < 0.0:
+                cash = cash_before_open
                 opened = 0
                 openedvalue = 0.0
                 openedcomm = 0.0
+                psize, pprice, _, _ = signed_position.pseudoupdate(closed, fill_price)
             else:
                 if abs(psize) > abs(opened) and signed_position.adjbase is not None:
                     adjsize = psize - opened

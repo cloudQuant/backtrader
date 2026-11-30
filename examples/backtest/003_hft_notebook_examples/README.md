@@ -16,3 +16,22 @@ python examples/backtest/003_hft_notebook_examples/run_backtrader.py --strategy 
 Missing source or prepared data exits 2 with a BLOCKED message. The comparison
 and hftbacktest entrypoints also require a compatible optional `hftbacktest`
 installation. Downloads and provider behavior are not exercised by local tests.
+
+## Timing provenance and latency policy
+
+The default `--latency-policy require_causal_sample` requires each trade to
+have a previously available book delay sample; preparation fails if a trade
+has no such sample. To retain those trades only for a zero-delay **simulation**,
+explicitly pass `--latency-policy simulation_zero_before_first` when preparing
+the data. This is an assumption, not an observed local receive time.
+
+The source archives do not provide measured local trade receive timestamps.
+CSV and NPZ output preserve per-trade timing provenance; book `event_time` is
+an exchange timestamp proxy, not a measured local receive time. The generated
+latency archive is synthetic too. Results derived from these inputs must be
+interpreted as simulations.
+
+BTC preparation and runners both default to `2024-01-02`; use the same
+`--btc-date YYYY-MM-DD` at preparation and at each BTC runner when choosing
+another date. Basis and APT precomputations carry the `bucket_end_v1`
+availability contract: regenerate older precomputed NPZ files before use.

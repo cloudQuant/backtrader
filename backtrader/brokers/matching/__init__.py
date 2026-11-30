@@ -47,7 +47,7 @@ from .examples import (
 from .exchange import ExchangeModel, FillRole, OrderResult, QueueExchangeModel, SimpleExchangeModel
 from .impact_models import LinearImpactModel, MarketImpactModel, SquareRootImpactModel
 from .latency import ConstantLatencyModel, IntpLatencyModel, LatencyEngine, LatencyModel
-from .matching_core import CancelResult, FillReport, MatchingCore, MatchResult
+from .matching_core import CancelResult, FillReport, MatchingCore, MatchResult, OrderRejection
 from .queue import NoQueueModel, ProbQueueModel
 from .recorder import Recorder
 from .state import StateTracker
@@ -70,6 +70,7 @@ __all__ = [
     "Recorder",
     "FillReport",
     "MatchResult",
+    "OrderRejection",
     "CancelResult",
     "MatchingCore",
     "BinanceBBOConversionResult",

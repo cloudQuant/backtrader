@@ -141,11 +141,14 @@ def _resolve_required_input_path(market_data_path, patterns):
 
 def _load_precompute_data(precompute_path):
     with np.load(str(precompute_path)) as payload:
+        contract = payload.get("availability_contract")
+        if contract is None or contract.shape != () or contract.item() != "bucket_end_v1":
+            raise ValueError(
+                f"Precompute data in {precompute_path} lacks the bucket-end availability "
+                "contract; regenerate it with prepare_data.py"
+            )
         if "data" in payload:
             return payload["data"]
-        keys = list(payload.keys())
-        if keys:
-            return payload[keys[0]]
     raise ValueError(f"Unable to load precompute data from {precompute_path}")
 
 
@@ -659,6 +662,7 @@ def _run_backtrader_strategy(
     )
     _bbo_feed = _bbo_store.getdata(dataname=symbol, depth=1)
     _bbo_feed._start_event_source()
+
     def _iter_store_orderbooks():
         while True:
             state, _item = _bbo_feed._peek_event()

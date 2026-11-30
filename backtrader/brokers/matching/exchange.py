@@ -8,6 +8,7 @@ matching core.
 
 from dataclasses import dataclass, field
 from enum import Enum
+import copy
 
 from backtrader.order import Order
 
@@ -136,10 +137,18 @@ class SimpleExchangeModel(ExchangeModel):
             OrderResult: ``"FILL"`` with taker fills when the order matches
             against depth, otherwise ``"PENDING"``.
         """
-        if order.exectype == Order.Market:
-            return self._match_against_depth(order, ob_snapshot, FillRole.TAKER)
-        if order.exectype == Order.Limit and self._crosses_spread(order, ob_snapshot):
-            return self._match_against_depth(order, ob_snapshot, FillRole.TAKER)
+        tif = getattr(order, "time_in_force", "GTC")
+        crossing = order.exectype == Order.Limit and self._crosses_spread(order, ob_snapshot)
+        if crossing and tif == "GTX":
+            return OrderResult(action="REJECT", reject_reason="GTX_CROSSED")
+        if order.exectype == Order.Market or crossing:
+            result = self._match_against_depth(order, ob_snapshot, FillRole.TAKER)
+            remaining = getattr(getattr(order, "executed", None), "remsize", order.size)
+            if tif == "FOK" and sum(fill[1] for fill in result.fills) < abs(remaining):
+                return OrderResult(action="REJECT", reject_reason="FOK_INSUFFICIENT")
+            return result
+        if tif == "FOK":
+            return OrderResult(action="REJECT", reject_reason="FOK_INSUFFICIENT")
         return OrderResult(action="PENDING")
 
     def on_trade(self, trade_event, pending_orders):
@@ -275,21 +284,25 @@ class QueueExchangeModel(SimpleExchangeModel):
             makers, or ``"REJECT"`` for ``GTX``/``FOK`` violations.
         """
         if order.exectype == Order.Market:
-            return self._match_against_depth(order, ob_snapshot, FillRole.TAKER)
+            return super().on_new_order(order, ob_snapshot)
 
         if order.exectype == Order.Limit:
             if self._crosses_spread(order, ob_snapshot):
                 tif = getattr(order, "time_in_force", "GTC")
                 taker_result = self._match_against_depth(order, ob_snapshot, FillRole.TAKER)
                 filled_qty = sum(fill[1] for fill in taker_result.fills)
-                order_qty = abs(getattr(order, "size", 0.0))
+                remaining = getattr(getattr(order, "executed", None), "remsize", order.size)
+                order_qty = abs(remaining)
                 if tif == "GTX":
                     return OrderResult(action="REJECT", reject_reason="GTX_CROSSED")
                 if tif == "FOK" and filled_qty < order_qty:
                     return OrderResult(action="REJECT", reject_reason="FOK_INSUFFICIENT")
                 return taker_result
 
-            self._queue_model.on_new_order(order, ob_snapshot)
+            if getattr(order, "time_in_force", "GTC") == "FOK":
+                return OrderResult(action="REJECT", reject_reason="FOK_INSUFFICIENT")
+            if getattr(order, "_fill_role", None) != FillRole.MAKER:
+                self._queue_model.on_new_order(order, ob_snapshot)
             order._fill_role = FillRole.MAKER
             return OrderResult(action="PENDING")
 
@@ -314,6 +327,8 @@ class QueueExchangeModel(SimpleExchangeModel):
             for orders that filled, possibly empty.
         """
         fills = []
+        claimed = 0.0
+        event_volume = abs(float(getattr(trade_event, "volume", 0.0)))
         for order in pending_orders:
             if getattr(order, "_fill_role", None) != FillRole.MAKER:
                 continue
@@ -328,7 +343,19 @@ class QueueExchangeModel(SimpleExchangeModel):
                     continue
             elif float(trade_price) != float(order_price):
                 continue
-            fillable = self._queue_model.update_on_trade(order, trade_event)
+            # All resting orders observe depletion of shared displayed depth,
+            # but volume attributed to an earlier own order cannot fill a
+            # later one. Reserve sub-lot remainder for the first order too.
+            available = max(0.0, event_volume - claimed)
+            adjusted = copy.copy(trade_event)
+            adjusted.volume = available
+            ahead = float(getattr(order, "_queue_ahead", 0.0))
+            remaining = getattr(getattr(order, "executed", None), "remsize", None)
+            if remaining is None:
+                remaining = getattr(order, "size", 0.0)
+            remaining = abs(float(remaining or 0.0))
+            claimed += min(remaining, max(0.0, available - ahead))
+            fillable = min(remaining, self._queue_model.update_on_trade(order, adjusted))
             if fillable > 0:
                 fills.append((order, trade_price, fillable, FillRole.MAKER))
         return fills

@@ -1,0 +1,27 @@
+{
+  "scope": "7 files explicitly named by primary; formatting only",
+  "changed_files": [
+    "tools/convert_binance_bbo.py",
+    "tools/crypto_tests/test_buy_sell_order_strategy.py",
+    "examples/backtest/003_hft_notebook_examples/common.py",
+    "tests/iteration78/test_tools_bbo_cli.py",
+    "tests/iteration78/test_tools_legacy_crypto_security.py"
+  ],
+  "ast": "all 7 AST unchanged",
+  "black": "26.1.0: 5 reformatted, 2 unchanged",
+  "ruff": {
+    "version": "0.16.2",
+    "diagnostic_count": 19,
+    "diagnostic_by_file": {
+      "prepare_data.py": 1,
+      "test_buy_sell_order_strategy.py": 18
+    },
+    "detail": "quality-phase5-ruff-after.json",
+    "note": "tools/examples outside current backtrader/ CI Ruff target; legacy pre-import refusal intentionally kept; no inline ignores or runtime edits"
+  },
+  "pytest": "9 passed, 1 asyncio config warning (plugin autoload disabled)",
+  "diff_check": "PASS",
+  "limitations": [
+    "repository integration, platform CI and release acceptance not assessed"
+  ]
+}

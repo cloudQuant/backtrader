@@ -3,6 +3,7 @@
 This script downloads, processes, and prepares Binance BBO demo data
 for use in the hftbacktest notebook examples.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -22,7 +23,23 @@ from pathlib import Path
 
 import numpy as np
 
-from backtrader.brokers.matching import convert_binance_bbo_zip_pair, generate_latency_from_hft_events
+from backtrader.brokers.matching import (
+    convert_binance_bbo_zip_pair,
+    generate_latency_from_hft_events,
+)
+
+try:
+    from .common import DEFAULT_BTC_DATE
+except ImportError:
+    # Direct script execution and import-by-path have no package context.
+    import importlib.util
+
+    _common_spec = importlib.util.spec_from_file_location(
+        "hft_example_common", Path(__file__).with_name("common.py")
+    )
+    _common = importlib.util.module_from_spec(_common_spec)
+    _common_spec.loader.exec_module(_common)
+    DEFAULT_BTC_DATE = _common.DEFAULT_BTC_DATE
 
 EXAMPLE_ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA_ROOT = EXAMPLE_ROOT / "data"
@@ -39,15 +56,34 @@ _SHIFT = 1500
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Prepare local datasets for migrated hftbacktest notebook strategies from a local binance-public-data checkout")
+    parser = argparse.ArgumentParser(
+        description="Prepare local datasets for migrated hftbacktest notebook strategies from a local binance-public-data checkout"
+    )
     parser.add_argument("--data-root", default=str(DEFAULT_DATA_ROOT))
     parser.add_argument("--binance-project-root", default=str(DEFAULT_BINANCE_PROJECT_ROOT))
-    parser.add_argument("--binance-source-root", default=None, help="source data directory (default: <binance-project-root>/data)")
-    parser.add_argument("--btc-date", default="2024-09-01")
+    parser.add_argument(
+        "--binance-source-root",
+        default=None,
+        help="source data directory (default: <binance-project-root>/data)",
+    )
+    parser.add_argument("--btc-date", default=DEFAULT_BTC_DATE)
     parser.add_argument("--eth-date", default="2024-01-01")
+    parser.add_argument(
+        "--latency-policy",
+        choices=("require_causal_sample", "simulation_zero_before_first"),
+        default="require_causal_sample",
+        help=(
+            "require a causally available book delay sample (default), or explicitly "
+            "simulate zero delay for trades before the first sample"
+        ),
+    )
     downloads = parser.add_mutually_exclusive_group()
-    downloads.add_argument("--download", action="store_true", help="explicitly allow downloading missing source files")
-    downloads.add_argument("--skip-download", action="store_true", help="use local source files only (default)")
+    downloads.add_argument(
+        "--download", action="store_true", help="explicitly allow downloading missing source files"
+    )
+    downloads.add_argument(
+        "--skip-download", action="store_true", help="use local source files only (default)"
+    )
     parser.add_argument("--prepare-btc-alpha", action="store_true")
     parser.add_argument("--prepare-glft", action="store_true")
     return parser
@@ -126,7 +162,8 @@ def _resample_last(points: list[tuple[int, float]]) -> tuple[np.ndarray, np.ndar
             index += 1
         values[grid_index] = current
     mask = np.isfinite(values)
-    return grid[mask], values[mask]
+    # The last value of a bucket is available only after the bucket closes.
+    return grid[mask] + _INTERVAL_NS, values[mask]
 
 
 def _load_book_ticker_series(zip_path: Path) -> tuple[np.ndarray, np.ndarray]:
@@ -165,7 +202,9 @@ def _load_trade_price_series(zip_path: Path, date_text: str) -> tuple[np.ndarray
     return _resample_last(points)
 
 
-def _align_resampled_series(left_ts: np.ndarray, left_values: np.ndarray, right_ts: np.ndarray, right_values: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _align_resampled_series(
+    left_ts: np.ndarray, left_values: np.ndarray, right_ts: np.ndarray, right_values: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     start = max(int(left_ts[0]), int(right_ts[0]))
     end = min(int(left_ts[-1]), int(right_ts[-1]))
     if end < start:
@@ -195,27 +234,40 @@ def _shift(values: np.ndarray, periods: int) -> np.ndarray:
     return output
 
 
-def _save_basis_precompute(spot_source_zip: Path, futures_book_zip: Path, date_text: str, output_path: Path) -> Path:
+def _save_basis_precompute(
+    spot_source_zip: Path, futures_book_zip: Path, date_text: str, output_path: Path
+) -> Path:
     spot_ts, spot_values = _load_trade_price_series(spot_source_zip, date_text)
     futures_ts, futures_values = _load_book_ticker_series(futures_book_zip)
-    common_ts, spot_values, futures_values = _align_resampled_series(spot_ts, spot_values, futures_ts, futures_values)
+    common_ts, spot_values, futures_values = _align_resampled_series(
+        spot_ts, spot_values, futures_ts, futures_values
+    )
     basis = _rolling_mean(futures_values - spot_values, _ROLLING_WINDOW)
     mask = np.isfinite(basis)
     data = np.column_stack((common_ts[mask].astype(np.float64), spot_values[mask], basis[mask]))
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(output_path, data=data)
+    np.savez_compressed(output_path, data=data, availability_contract="bucket_end_v1")
     return output_path
 
 
-def _save_apt_precompute(spot_source_zip: Path, futures_book_zip: Path, date_text: str, output_path: Path) -> Path:
+def _save_apt_precompute(
+    spot_source_zip: Path, futures_book_zip: Path, date_text: str, output_path: Path
+) -> Path:
     spot_ts, spot_values = _load_trade_price_series(spot_source_zip, date_text)
     futures_ts, futures_values = _load_book_ticker_series(futures_book_zip)
-    common_ts, spot_values, futures_values = _align_resampled_series(spot_ts, spot_values, futures_ts, futures_values)
+    common_ts, spot_values, futures_values = _align_resampled_series(
+        spot_ts, spot_values, futures_ts, futures_values
+    )
     spot_past = _shift(_rolling_mean(spot_values, _ROLLING_WINDOW), _SHIFT)
     futures_past = _shift(_rolling_mean(futures_values, _ROLLING_WINDOW), _SHIFT)
     spot_return = spot_values / spot_past - 1.0
     futures_return = futures_values / futures_past - 1.0
-    mask = np.isfinite(spot_return) & np.isfinite(spot_past) & np.isfinite(futures_return) & np.isfinite(futures_past)
+    mask = (
+        np.isfinite(spot_return)
+        & np.isfinite(spot_past)
+        & np.isfinite(futures_return)
+        & np.isfinite(futures_past)
+    )
     data = np.column_stack(
         (
             common_ts[mask].astype(np.float64),
@@ -226,7 +278,7 @@ def _save_apt_precompute(spot_source_zip: Path, futures_book_zip: Path, date_tex
         )
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(output_path, data=data)
+    np.savez_compressed(output_path, data=data, availability_contract="bucket_end_v1")
     return output_path
 
 
@@ -238,26 +290,48 @@ def _stage_raw_file(source_path: Path, raw_dir: Path, staged_name: str | None = 
     return destination
 
 
-def _local_futures_daily_path(source_root: Path, symbol: str, data_type: str, date_text: str) -> Path:
-    return source_root / "futures" / "um" / "daily" / data_type / symbol / f"{symbol}-{data_type}-{date_text}.zip"
+def _local_futures_daily_path(
+    source_root: Path, symbol: str, data_type: str, date_text: str
+) -> Path:
+    return (
+        source_root
+        / "futures"
+        / "um"
+        / "daily"
+        / data_type
+        / symbol
+        / f"{symbol}-{data_type}-{date_text}.zip"
+    )
 
 
 def _local_spot_monthly_candidates(source_root: Path, symbol: str, date_text: str) -> list[Path]:
     month_text = date_text[:7]
     return [
         source_root / "spot" / "monthly" / "trades" / symbol / f"{symbol}-trades-{month_text}.zip",
-        source_root / "spot" / "monthly" / "aggTrades" / symbol / f"{symbol}-aggTrades-{month_text}.zip",
+        source_root
+        / "spot"
+        / "monthly"
+        / "aggTrades"
+        / symbol
+        / f"{symbol}-aggTrades-{month_text}.zip",
     ]
 
 
 def _local_spot_daily_candidates(source_root: Path, symbol: str, date_text: str) -> list[Path]:
     return [
         source_root / "spot" / "daily" / "trades" / symbol / f"{symbol}-trades-{date_text}.zip",
-        source_root / "spot" / "daily" / "aggTrades" / symbol / f"{symbol}-aggTrades-{date_text}.zip",
+        source_root
+        / "spot"
+        / "daily"
+        / "aggTrades"
+        / symbol
+        / f"{symbol}-aggTrades-{date_text}.zip",
     ]
 
 
-def _run_local_downloader(project_root: Path, script_name: str, symbol: str, date_text: str, source_root: Path) -> None:
+def _run_local_downloader(
+    project_root: Path, script_name: str, symbol: str, date_text: str, source_root: Path
+) -> None:
     script_path = project_root / "scripts" / script_name
     if not script_path.exists():
         raise FileNotFoundError(f"Missing local downloader script: {script_path}")
@@ -279,7 +353,9 @@ def _run_local_downloader(project_root: Path, script_name: str, symbol: str, dat
     )
 
 
-def _direct_download_futures_daily(source_root: Path, symbol: str, data_type: str, date_text: str) -> Path:
+def _direct_download_futures_daily(
+    source_root: Path, symbol: str, data_type: str, date_text: str
+) -> Path:
     candidate = _local_futures_daily_path(source_root, symbol, data_type, date_text)
     candidate.parent.mkdir(parents=True, exist_ok=True)
     url = f"{BINANCE_DATA_ROOT_URL}/futures/um/daily/{data_type}/{symbol}/{symbol}-{data_type}-{date_text}.zip"
@@ -288,12 +364,23 @@ def _direct_download_futures_daily(source_root: Path, symbol: str, data_type: st
     return candidate
 
 
-def _direct_download_spot_daily(source_root: Path, symbol: str, data_type: str, date_text: str) -> Path:
+def _direct_download_spot_daily(
+    source_root: Path, symbol: str, data_type: str, date_text: str
+) -> Path:
     if data_type == "trades":
-        candidate = source_root / "spot" / "daily" / "trades" / symbol / f"{symbol}-trades-{date_text}.zip"
+        candidate = (
+            source_root / "spot" / "daily" / "trades" / symbol / f"{symbol}-trades-{date_text}.zip"
+        )
         url = f"{BINANCE_DATA_ROOT_URL}/spot/daily/trades/{symbol}/{symbol}-trades-{date_text}.zip"
     else:
-        candidate = source_root / "spot" / "daily" / "aggTrades" / symbol / f"{symbol}-aggTrades-{date_text}.zip"
+        candidate = (
+            source_root
+            / "spot"
+            / "daily"
+            / "aggTrades"
+            / symbol
+            / f"{symbol}-aggTrades-{date_text}.zip"
+        )
         url = f"{BINANCE_DATA_ROOT_URL}/spot/daily/aggTrades/{symbol}/{symbol}-aggTrades-{date_text}.zip"
     candidate.parent.mkdir(parents=True, exist_ok=True)
     with urllib.request.urlopen(url) as response, candidate.open("wb") as handle:
@@ -301,7 +388,14 @@ def _direct_download_spot_daily(source_root: Path, symbol: str, data_type: str, 
     return candidate
 
 
-def _ensure_local_futures_daily(source_root: Path, project_root: Path, symbol: str, data_type: str, date_text: str, skip_download: bool) -> Path:
+def _ensure_local_futures_daily(
+    source_root: Path,
+    project_root: Path,
+    symbol: str,
+    data_type: str,
+    date_text: str,
+    skip_download: bool,
+) -> Path:
     candidate = _local_futures_daily_path(source_root, symbol, data_type, date_text)
     if candidate.exists():
         return candidate
@@ -322,7 +416,9 @@ def _ensure_local_futures_daily(source_root: Path, project_root: Path, symbol: s
     return candidate
 
 
-def _resolve_local_spot_source(source_root: Path, symbol: str, date_text: str, skip_download: bool) -> Path:
+def _resolve_local_spot_source(
+    source_root: Path, symbol: str, date_text: str, skip_download: bool
+) -> Path:
     for candidate in _local_spot_daily_candidates(source_root, symbol, date_text):
         if candidate.exists():
             return candidate
@@ -357,12 +453,23 @@ def _resolve_local_spot_source(source_root: Path, symbol: str, date_text: str, s
     )
 
 
-def _prepare_btc_alpha_dataset(data_root: Path, source_root: Path, project_root: Path, btc_date: str, skip_download: bool) -> dict[str, str]:
+def _prepare_btc_alpha_dataset(
+    data_root: Path,
+    source_root: Path,
+    project_root: Path,
+    btc_date: str,
+    skip_download: bool,
+    latency_policy: str = "require_causal_sample",
+) -> dict[str, str]:
     yyyymmdd = btc_date.replace("-", "")
     target_dir = data_root / f"btcusdt_{yyyymmdd}"
     raw_dir = target_dir / "raw"
-    futures_book_source = _ensure_local_futures_daily(source_root, project_root, "BTCUSDT", "bookTicker", btc_date, skip_download)
-    futures_trades_source = _ensure_local_futures_daily(source_root, project_root, "BTCUSDT", "trades", btc_date, skip_download)
+    futures_book_source = _ensure_local_futures_daily(
+        source_root, project_root, "BTCUSDT", "bookTicker", btc_date, skip_download
+    )
+    futures_trades_source = _ensure_local_futures_daily(
+        source_root, project_root, "BTCUSDT", "trades", btc_date, skip_download
+    )
     spot_source = _resolve_local_spot_source(source_root, "BTCUSDT", btc_date, skip_download)
     futures_book_zip = _stage_raw_file(futures_book_source, raw_dir)
     futures_trades_zip = _stage_raw_file(futures_trades_source, raw_dir)
@@ -376,15 +483,26 @@ def _prepare_btc_alpha_dataset(data_root: Path, source_root: Path, project_root:
         asset_type="futures",
         tick_size=0.1,
         lot_size=0.001,
+        latency_policy=latency_policy,
     )
-    latency = generate_latency_from_hft_events(conversion.hft_npz_path, target_dir / f"latency_{yyyymmdd}.npz")
-    basis_path = _save_basis_precompute(spot_source_zip, futures_book_zip, btc_date, target_dir / "px_basis_BTCUSDT_5m.npz")
-    apt_path = _save_apt_precompute(spot_source_zip, futures_book_zip, btc_date, target_dir / "precompute_px_return_BTCUSDT_5m.npz")
+    latency = generate_latency_from_hft_events(
+        conversion.hft_npz_path, target_dir / f"latency_{yyyymmdd}.npz"
+    )
+    basis_path = _save_basis_precompute(
+        spot_source_zip, futures_book_zip, btc_date, target_dir / "px_basis_BTCUSDT_5m.npz"
+    )
+    apt_path = _save_apt_precompute(
+        spot_source_zip,
+        futures_book_zip,
+        btc_date,
+        target_dir / "precompute_px_return_BTCUSDT_5m.npz",
+    )
     return {
         "market_data": str(conversion.hft_npz_path),
         "orderbook": str(conversion.backtrader_orderbook_path),
         "ticks": str(conversion.backtrader_ticks_path),
         "latency": str(latency.latency_npz_path),
+        "latency_policy": latency_policy,
         "basis_precompute": str(basis_path),
         "apt_precompute": str(apt_path),
         "spot_source": str(spot_source_zip),
@@ -393,12 +511,23 @@ def _prepare_btc_alpha_dataset(data_root: Path, source_root: Path, project_root:
     }
 
 
-def _prepare_glft_dataset(data_root: Path, source_root: Path, project_root: Path, eth_date: str, skip_download: bool) -> dict[str, str]:
+def _prepare_glft_dataset(
+    data_root: Path,
+    source_root: Path,
+    project_root: Path,
+    eth_date: str,
+    skip_download: bool,
+    latency_policy: str = "require_causal_sample",
+) -> dict[str, str]:
     yyyymmdd = eth_date.replace("-", "")
     target_dir = data_root / f"ethusdt_{yyyymmdd}"
     raw_dir = target_dir / "raw"
-    futures_book_source = _ensure_local_futures_daily(source_root, project_root, "ETHUSDT", "bookTicker", eth_date, skip_download)
-    futures_trades_source = _ensure_local_futures_daily(source_root, project_root, "ETHUSDT", "trades", eth_date, skip_download)
+    futures_book_source = _ensure_local_futures_daily(
+        source_root, project_root, "ETHUSDT", "bookTicker", eth_date, skip_download
+    )
+    futures_trades_source = _ensure_local_futures_daily(
+        source_root, project_root, "ETHUSDT", "trades", eth_date, skip_download
+    )
     futures_book_zip = _stage_raw_file(futures_book_source, raw_dir)
     futures_trades_zip = _stage_raw_file(futures_trades_source, raw_dir)
     conversion = convert_binance_bbo_zip_pair(
@@ -410,13 +539,17 @@ def _prepare_glft_dataset(data_root: Path, source_root: Path, project_root: Path
         asset_type="futures",
         tick_size=0.01,
         lot_size=0.001,
+        latency_policy=latency_policy,
     )
-    latency = generate_latency_from_hft_events(conversion.hft_npz_path, target_dir / f"latency_{yyyymmdd}.npz")
+    latency = generate_latency_from_hft_events(
+        conversion.hft_npz_path, target_dir / f"latency_{yyyymmdd}.npz"
+    )
     return {
         "market_data": str(conversion.hft_npz_path),
         "orderbook": str(conversion.backtrader_orderbook_path),
         "ticks": str(conversion.backtrader_ticks_path),
         "latency": str(latency.latency_npz_path),
+        "latency_policy": latency_policy,
         "futures_book_source": str(futures_book_zip),
         "futures_trades_source": str(futures_trades_zip),
     }
@@ -431,16 +564,36 @@ def main() -> int:
     args = _build_parser().parse_args()
     data_root = Path(args.data_root)
     project_root = Path(args.binance_project_root).expanduser()
-    source_root = Path(args.binance_source_root).expanduser() if args.binance_source_root else project_root / "data"
+    source_root = (
+        Path(args.binance_source_root).expanduser()
+        if args.binance_source_root
+        else project_root / "data"
+    )
     skip_download = not args.download
-    prepare_btc_alpha = args.prepare_btc_alpha or (not args.prepare_btc_alpha and not args.prepare_glft)
+    prepare_btc_alpha = args.prepare_btc_alpha or (
+        not args.prepare_btc_alpha and not args.prepare_glft
+    )
     prepare_glft = args.prepare_glft or (not args.prepare_btc_alpha and not args.prepare_glft)
     payload = {}
     try:
         if prepare_btc_alpha:
-            payload["btc_alpha"] = _prepare_btc_alpha_dataset(data_root, source_root, project_root, args.btc_date, skip_download)
+            payload["btc_alpha"] = _prepare_btc_alpha_dataset(
+                data_root,
+                source_root,
+                project_root,
+                args.btc_date,
+                skip_download,
+                args.latency_policy,
+            )
         if prepare_glft:
-            payload["glft"] = _prepare_glft_dataset(data_root, source_root, project_root, args.eth_date, skip_download)
+            payload["glft"] = _prepare_glft_dataset(
+                data_root,
+                source_root,
+                project_root,
+                args.eth_date,
+                skip_download,
+                args.latency_policy,
+            )
     except FileNotFoundError as exc:
         print(f"BLOCKED: {exc}; provide local source files or explicitly select --download")
         return 2

@@ -5,6 +5,7 @@ and the matching engine that turns tick/depth events plus pending orders into
 fills, applying the configured exchange and queue models.
 """
 
+import copy
 from dataclasses import dataclass, field
 
 from backtrader.order import Order
@@ -42,6 +43,14 @@ class FillReport:
 
 
 @dataclass
+class OrderRejection:
+    """A rejected order and its matching reason within an event batch."""
+
+    order: object
+    reason: str
+
+
+@dataclass
 class MatchResult:
     """Outcome of an operation against the matching engine.
 
@@ -52,13 +61,15 @@ class MatchResult:
         fills: List of :class:`FillReport` entries produced by this
             operation. Empty when no fill happened (e.g. an order was
             accepted but no market data was available yet).
-        reject_reason: Human-readable explanation populated when
-            ``action == "REJECT"``. Empty otherwise.
+        reject_reason: First rejection reason, for callers handling a single order.
+        rejections: Per-order rejection records. An event can contain both
+            fills and rejections; consumers must process both collections.
     """
 
     action: str
     fills: list = field(default_factory=list)
     reject_reason: str = ""
+    rejections: list = field(default_factory=list)
 
 
 @dataclass
@@ -353,36 +364,88 @@ class MatchingCore:
         """
         symbol = getattr(tick_event, "symbol", "")
         fills = []
+        rejections = []
+        available_volume = abs(float(getattr(tick_event, "volume", 0.0)))
         pending = list(self.pending_for_symbol(symbol))
+        handled_by_exchange = set()
         if self._exchange_model is not None:
+            prior_credit = {
+                id(order): max(0.0, -float(getattr(order, "_queue_ahead", 0.0)))
+                for order in pending
+            }
+            by_order = {id(order): [] for order in pending}
             for order, price, size, role in self._exchange_model.on_trade(tick_event, pending):
-                fills.append(
-                    self._build_fill(
-                        order, price, size, tick_event.timestamp, source=role.value, role=role.value
+                if order not in pending:
+                    raise ValueError("exchange trade fill is not for a pending order")
+                by_order[id(order)].append((price, float(size), role))
+            for order in pending:
+                proposals = by_order[id(order)]
+                if proposals:
+                    handled_by_exchange.add(id(order))
+                before = prior_credit[id(order)]
+                after = max(0.0, -float(getattr(order, "_queue_ahead", 0.0)))
+                size_total = sum(size for _, size, _ in proposals)
+                if (
+                    any(size <= 0 for _, size, _ in proposals)
+                    or size_total + after > before + available_volume + 1e-12
+                ):
+                    raise ValueError("exchange trade fills exceed available event volume")
+                if (
+                    getattr(order, "time_in_force", "GTC") == "FOK"
+                    and proposals
+                    and size_total < self._remaining_size(order)
+                ):
+                    rejections.append(OrderRejection(order, "FOK_INSUFFICIENT"))
+                    continue
+                for price, size, role in proposals:
+                    fills.append(
+                        self._build_fill(
+                            order,
+                            price,
+                            size,
+                            tick_event.timestamp,
+                            source=role.value,
+                            role=role.value,
+                        )
                     )
+                available_volume = max(
+                    0.0, available_volume - max(0.0, size_total + after - before)
                 )
 
         for order in pending:
+            if id(order) in handled_by_exchange:
+                continue
             if (
                 self._exchange_model is not None
                 and getattr(order, "_fill_role", None) == FillRole.MAKER
             ):
                 continue
             result = self._match_tick_order(order, tick_event)
+            tif = getattr(order, "time_in_force", "GTC")
+            if tif == "FOK" and (result is None or available_volume < self._remaining_size(order)):
+                rejections.append(OrderRejection(order, "FOK_INSUFFICIENT"))
+                continue
+            if tif == "GTX" and order.exectype == Order.Limit and result is not None:
+                rejections.append(OrderRejection(order, "GTX_CROSSED"))
+                continue
             if result is None:
                 continue
             price, size = result
+            size = min(size, available_volume)
+            if size <= 0:
+                continue
             fills.append(self._build_fill(order, price, size, tick_event.timestamp))
+            available_volume = max(0.0, available_volume - size)
 
-        return MatchResult(action="FILL" if fills else "PENDING", fills=fills)
+        return self._event_result(fills, rejections)
 
     def on_orderbook(self, ob_event):
         """Match a single order-book snapshot against the pending book of its symbol.
 
         For each pending order of ``ob_event.symbol`` the method first
         consults the configured exchange model (``on_new_order``). If
-        the model reports ``"REJECT"`` the engine short-circuits and
-        returns a :class:`MatchResult` with that reject reason; if it
+        the model reports ``"REJECT"`` the engine records the order and
+        reason and continues with the remaining orders; if it
         reports ``"FILL"`` the aggregated fill price/size is recorded
         and the loop continues with the next order. Otherwise the
         built-in order-book matcher (:meth:`_match_orderbook_order`)
@@ -396,20 +459,23 @@ class MatchingCore:
 
         Returns:
             MatchResult: ``MatchResult(action="FILL", fills=[...])``
-            when at least one fill was produced;
-            ``MatchResult(action="REJECT", reject_reason=...)`` when
-            the exchange model rejected an order;
-            ``MatchResult(action="PENDING", fills=[])`` when no fill
-            happened. The ``"REJECT"`` path returns immediately, so any
-            remaining orders are not processed in the same call.
+            when at least one fill was produced without rejections;
+            ``MatchResult(action="REJECT", rejections=[...])`` when any
+            order was rejected. Its fills must also be processed;
+            ``PENDING`` means neither a fill nor a rejection occurred.
         """
         symbol = getattr(ob_event, "symbol", "")
         fills = []
+        rejections = []
+        available_book = copy.copy(ob_event)
+        available_book.asks = list(ob_event.asks or [])
+        available_book.bids = list(ob_event.bids or [])
         for order in list(self.pending_for_symbol(symbol)):
             if self._exchange_model is not None and order.exectype in (Order.Market, Order.Limit):
-                exchange_result = self._exchange_model.on_new_order(order, ob_event)
+                exchange_result = self._exchange_model.on_new_order(order, available_book)
                 if exchange_result.action == "REJECT":
-                    return MatchResult(action="REJECT", reject_reason=exchange_result.reject_reason)
+                    rejections.append(OrderRejection(order, exchange_result.reject_reason))
+                    continue
                 if exchange_result.action == "FILL":
                     price, size = self._aggregate_exchange_fills(exchange_result.fills)
                     if size > 0:
@@ -418,19 +484,59 @@ class MatchingCore:
                                 order, price, size, ob_event.timestamp, source="orderbook_depth"
                             )
                         )
+                        self._consume_depth(available_book, order.isbuy(), size)
                     continue
                 if getattr(order, "_fill_role", None) == FillRole.MAKER:
                     continue
 
-            result = self._match_orderbook_order(order, ob_event)
+            result = self._match_orderbook_order(order, available_book)
+            if (
+                getattr(order, "time_in_force", "GTC") == "GTX"
+                and order.exectype == Order.Limit
+                and result is not None
+            ):
+                rejections.append(OrderRejection(order, "GTX_CROSSED"))
+                continue
+            if getattr(order, "time_in_force", "GTC") == "FOK" and (
+                result is None or result[1] < self._remaining_size(order)
+            ):
+                rejections.append(OrderRejection(order, "FOK_INSUFFICIENT"))
+                continue
             if result is None:
                 continue
             price, size = result
             fills.append(
                 self._build_fill(order, price, size, ob_event.timestamp, source="orderbook_depth")
             )
+            self._consume_depth(available_book, order.isbuy(), size)
 
+        return self._event_result(fills, rejections)
+
+    @staticmethod
+    def _event_result(fills, rejections):
+        if rejections:
+            return MatchResult(
+                action="REJECT",
+                fills=fills,
+                reject_reason=rejections[0].reason,
+                rejections=rejections,
+            )
         return MatchResult(action="FILL" if fills else "PENDING", fills=fills)
+
+    @staticmethod
+    def _consume_depth(book, is_buy, size):
+        levels = book.asks if is_buy else book.bids
+        remaining = size
+        updated = []
+        for price, quantity in levels:
+            used = min(max(0.0, quantity), remaining)
+            remaining -= used
+            if quantity - used > 1e-12:
+                updated.append((price, quantity - used))
+        if is_buy:
+            book.asks = updated
+        else:
+            book.bids = updated
 
     def _build_fill(self, order, price, size, timestamp, source="tick", role="taker"):
         return FillReport(

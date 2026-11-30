@@ -3,6 +3,7 @@
 Provides shared configuration, argument parsing, and path resolution
 for Binance BBO comparison strategies.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -60,9 +61,12 @@ DEFAULT_DATA_ROOT = EXAMPLE_ROOT / "data"
 STRATEGY_NAMES = tuple(STRATEGY_CONFIG)
 DEFAULT_STRATEGY = STRATEGY_NAMES[0]
 DEFAULT_MAX_DECISIONS = 200
+DEFAULT_BTC_DATE = "2024-01-02"
 
 
-def default_paths(strategy: str, data_root: Path) -> dict[str, Path]:
+def default_paths(
+    strategy: str, data_root: Path, btc_date: str = DEFAULT_BTC_DATE
+) -> dict[str, Path]:
     """Build paths to data files for a given strategy.
 
     Args:
@@ -73,13 +77,21 @@ def default_paths(strategy: str, data_root: Path) -> dict[str, Path]:
         Dict with paths to root, orderbook, ticks, market_data, and latency files.
     """
     config = STRATEGY_CONFIG[strategy]
-    root = Path(data_root) / config["data_subdir"]
+    from datetime import date
+
+    date_token = date.fromisoformat(btc_date).strftime("%Y%m%d")
+    btc_strategy = strategy in ("basis_alpha_market_making", "apt_alpha_market_making")
+
+    def resolved(value):
+        return value.replace("20240102", date_token) if btc_strategy else value
+
+    root = Path(data_root) / resolved(config["data_subdir"])
     return {
         "root": root,
-        "orderbook": root / config["orderbook_name"],
-        "ticks": root / config["ticks_name"],
-        "market_data": root / config["market_data_name"],
-        "latency": root / config["latency_name"],
+        "orderbook": root / resolved(config["orderbook_name"]),
+        "ticks": root / resolved(config["ticks_name"]),
+        "market_data": root / resolved(config["market_data_name"]),
+        "latency": root / resolved(config["latency_name"]),
     }
 
 
@@ -97,14 +109,32 @@ def resolve_runtime(args) -> dict[str, float | int | str]:
         "symbol": args.symbol or config["symbol"],
         "tick_size": float(args.tick_size if args.tick_size is not None else config["tick_size"]),
         "lot_size": float(args.lot_size if args.lot_size is not None else config["lot_size"]),
-        "decision_interval_ns": int(args.decision_interval_ns if args.decision_interval_ns is not None else config["decision_interval_ns"]),
-        "maker_commission": float(args.maker_commission if args.maker_commission is not None else config["maker_commission"]),
-        "taker_commission": float(args.taker_commission if args.taker_commission is not None else config["taker_commission"]),
-        "queue_model_power": float(args.queue_model_power if args.queue_model_power is not None else config["queue_model_power"]),
+        "decision_interval_ns": int(
+            args.decision_interval_ns
+            if args.decision_interval_ns is not None
+            else config["decision_interval_ns"]
+        ),
+        "maker_commission": float(
+            args.maker_commission
+            if args.maker_commission is not None
+            else config["maker_commission"]
+        ),
+        "taker_commission": float(
+            args.taker_commission
+            if args.taker_commission is not None
+            else config["taker_commission"]
+        ),
+        "queue_model_power": float(
+            args.queue_model_power
+            if args.queue_model_power is not None
+            else config["queue_model_power"]
+        ),
     }
 
 
-def add_common_arguments(parser: argparse.ArgumentParser, include_strategy: bool = True) -> argparse.ArgumentParser:
+def add_common_arguments(
+    parser: argparse.ArgumentParser, include_strategy: bool = True
+) -> argparse.ArgumentParser:
     """Add common command-line arguments for notebook example scripts.
 
     Args:
@@ -117,6 +147,7 @@ def add_common_arguments(parser: argparse.ArgumentParser, include_strategy: bool
     if include_strategy:
         parser.add_argument("--strategy", default=DEFAULT_STRATEGY, choices=STRATEGY_NAMES)
     parser.add_argument("--data-root", default=str(DEFAULT_DATA_ROOT))
+    parser.add_argument("--btc-date", default=DEFAULT_BTC_DATE, help="BTC data date, YYYY-MM-DD")
     parser.add_argument("--symbol", default=None)
     parser.add_argument("--tick-size", type=float, default=None)
     parser.add_argument("--lot-size", type=float, default=None)
@@ -137,7 +168,9 @@ def resolve_paths(args) -> dict[str, Path]:
     Returns:
         Dict of paths to data files.
     """
-    return default_paths(args.strategy, Path(args.data_root))
+    return default_paths(
+        args.strategy, Path(args.data_root), getattr(args, "btc_date", DEFAULT_BTC_DATE)
+    )
 
 
 def fill_counter(fills) -> Counter:
@@ -149,13 +182,19 @@ def fill_counter(fills) -> Counter:
     Returns:
         Counter mapping (side, price, size) to occurrence count.
     """
-    return Counter((item.side, round(float(item.price), 8), round(float(item.size), 8)) for item in fills)
+    return Counter(
+        (item.side, round(float(item.price), 8), round(float(item.size), 8)) for item in fills
+    )
 
 
 def missing_data(paths, required=("orderbook", "ticks", "market_data")):
     missing = [paths[name] for name in required if not paths[name].is_file()]
     if missing:
-        print("BLOCKED: missing data: " + ", ".join(map(str, missing)) + "; prepare local data or select --data-root")
+        print(
+            "BLOCKED: missing data: "
+            + ", ".join(map(str, missing))
+            + "; prepare local data or select --data-root"
+        )
         return True
     return False
 
@@ -169,6 +208,8 @@ def hftbacktest_blocked():
         for name in ("BUY", "GTX", "LIMIT", "PARTIALLY_FILLED", "SELL"):
             getattr(orders, name)
     except (ImportError, AttributeError) as exc:
-        print(f"BLOCKED: optional engine 'hftbacktest' unavailable ({exc}); install a compatible hftbacktest and its dependencies")
+        print(
+            f"BLOCKED: optional engine 'hftbacktest' unavailable ({exc}); install a compatible hftbacktest and its dependencies"
+        )
         return True
     return False

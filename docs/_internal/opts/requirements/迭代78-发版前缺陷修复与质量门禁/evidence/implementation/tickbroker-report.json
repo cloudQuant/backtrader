@@ -1,0 +1,41 @@
+{
+  "group": "tickbroker",
+  "files": [
+    "backtrader/brokers/tickbroker.py",
+    "backtrader/brokers/mixbroker.py",
+    "backtrader/brokers/matching/exchange.py",
+    "backtrader/brokers/matching/queue.py",
+    "backtrader/brokers/matching/matching_core.py",
+    "backtrader/brokers/matching/binance_bbo.py",
+    "backtrader/brokers/matching/binance_bbo_compare.py",
+    "tests/iteration78/test_tickbroker_fixes.py",
+    "backtrader/brokers/matching/__init__.py"
+  ],
+  "findings": {
+    "F78-17": "Maker queue initialized once; update retains progress.",
+    "F78-18": "Per-event private book depth consumed in order for default/exchange matching and public MatchingCore; shared trade allocation reserves prior order volume; no fill inferred solely from disappearing quotes.",
+    "F78-19": "Decimal-based floor and fraction carry; near-lot negative control.",
+    "F78-176": "Rollback open debit including fees when margin insufficient; recompute post-close position projection for failed reversal in net and dual.",
+    "F78-177": "Orderbook StopLimit triggers persistently, checks limit; mixed tick test.",
+    "F78-178": "Check impacted level against limit.",
+    "F78-179": "FOK precheck liquidity, reduce-only and cash on broker; handle in Simple and Queue exchange and MatchingCore tick/book; default GTX crosses rejected.",
+    "F78-180": "Use configured default SMA cache.",
+    "F78-181": "Unknown pre-first-book quotes emitted empty rather than future.",
+    "F78-76 integration": "Reject old unmarked precomputed NPZ; producer owner writes bucket_end_v1 metadata."
+  },
+  "validation": "141 passed, 1 PytestConfigWarning due disabled plugin autoload; Black --check and Ruff passed on all 9 owned files; git diff --check to be done by primary after integration. Converters tested with synthetic ZIP and nonzero future latency.",
+  "limits": [
+    "No whole-project test, performance benchmark, reference engine equivalence, or remote/live tests. Decimal queue operations may affect performance.",
+    "MatchingCore public callers must process fills AND per-order rejections; no existing internal runtime caller of on_tick/on_orderbook was found.",
+    "Custom depth callbacks are required to demonstrate executable book liquidity; unsupported/inconsistent synthetic fills now fail closed.",
+    "BBO pre-first-quote consumers must handle empty optional fields.",
+    "Old NPZ precompute files must be regenerated; marker alone does not prove timestamps."
+  ],
+  "primary_review_followup": {
+    "shared_tick": "TickBroker regular GTC/IOC share residual tick quantity; maker prior fractional credit is reserved and deducted before nonmaker allocation. MatchingCore same; parameterized event-path and fractional interleaving tests.",
+    "rejections": "MatchingCore now exposes OrderRejection(order,reason) in MatchResult.rejections, reports all prior/later fills and continues; integration test applies records to real TickBroker accounting. No in-repository runtime caller invokes MatchingCore.on_tick/on_orderbook: TickBroker uses its own process methods. Public consumers must process both fills and rejections.",
+    "depth_callback": "Custom on_depth_update results validated against active orders, limits and available executable depth, successful actual fills debited from per-event book before processing later orders; invalid oversize fails before fill.",
+    "fok_fees": "FOK preflight now uses actual selected exchange fill price; raw built-in impacted price cached for subsequent execution; callback price and maker/taker role honored. Regression tests model-specific impact, maker/taker commission and insufficient funds.",
+    "bbo_causal_latency": "Default missing causal sample fails without modifying inputs or prior outputs; explicit simulation_zero_before_first keeps every trade and marks timing unknown_zero_simulation; otherwise estimate uses only earlier arrived event-time proxy. CSV/NPZ store trade source/reference; quote and generated latency metadata identify proxies. Sorted output verified; actual local receive time is never claimed."
+  }
+}

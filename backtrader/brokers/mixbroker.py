@@ -773,8 +773,8 @@ class MidFreqContext:
     def get_sma(self, symbol, period=20):
         """Return the simple moving average of the last ``period`` closes.
 
-        Uses the maintained ``sma_{period}`` indicator when ``period ==
-        20`` (the default and most common case) and falls back to
+        Uses the maintained ``sma_{period}`` indicator for the configured
+        default period and falls back to
         computing a fresh average from the completed bars otherwise.
         Returns ``None`` when fewer than ``period`` bars are available.
 
@@ -786,8 +786,10 @@ class MidFreqContext:
             float | None: Simple moving average, or ``None`` if the
             buffer is not yet warm.
         """
-        if period == 20:
-            return self._broker.get_bar_indicator(symbol, "sma_20")
+        if period <= 0:
+            raise ValueError("period must be positive")
+        if period == int(self._broker.get_param("default_sma_period")):
+            return self._broker.get_bar_indicator(symbol, f"sma_{period}")
 
         bars = self._broker.get_completed_bars(symbol, period)
         if len(bars) < period:
