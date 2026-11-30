@@ -1,0 +1,130 @@
+{
+  "scope": "LOCAL SOURCE: same frozen package and data except TimeLine; neither account nor release acceptance",
+  "head_at_archive": "54548f2341eec4bd2b400b1ed4ee8cbc7f0d3f36",
+  "python": "3.11.8",
+  "input": {
+    "path": "tests/datas/RB889.csv",
+    "sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+    "note": "CSV has no exchange trading-day field"
+  },
+  "source_sha256": {
+    "old": "acb720e449a806bf3624d06db942e417ea9592c63fed08b3563ec9ddfc7d50a6",
+    "natural": "ba5304d348250d557d1ceb71e37d4ba0913446c1436b4b83f5856cf45ad958ba",
+    "wall": "9ae7b88df2fe362582312b8063c93d4ce520f4a8654f7ad5dae94e361b378734"
+  },
+  "isolation": {
+    "package_file_count": 752,
+    "package_differences": [
+      "backtrader/indicators/contrib/time_line.py"
+    ],
+    "exception": "test strategy class code unchanged; only fixture expectations and explanatory doc differ",
+    "snapshot_original": "/tmp/iteration78-implementation/timeline-frozen",
+    "snapshot_wall": "/tmp/iteration78-implementation/timeline-frozen-wall"
+  },
+  "runs": {
+    "old": {
+      "false": {
+        "mode": "old",
+        "runonce": false,
+        "input_sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+        "timeline_current_sha256": "ba5304d348250d557d1ceb71e37d4ba0913446c1436b4b83f5856cf45ad958ba",
+        "bars": 19481,
+        "buy": 162,
+        "sell": 119,
+        "trades": 281,
+        "sharpe": 0.19464996569754328,
+        "return": 0.0180465724397756,
+        "drawdown": 0.17075848708181204,
+        "equity": 1020651.1042944718
+      },
+      "true": {
+        "mode": "old",
+        "runonce": true,
+        "input_sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+        "timeline_current_sha256": "ba5304d348250d557d1ceb71e37d4ba0913446c1436b4b83f5856cf45ad958ba",
+        "bars": 19481,
+        "buy": 162,
+        "sell": 119,
+        "trades": 281,
+        "sharpe": 0.19464996569754328,
+        "return": 0.0180465724397756,
+        "drawdown": 0.17075848708181204,
+        "equity": 1020651.1042944718
+      }
+    },
+    "natural": {
+      "false": {
+        "mode": "current",
+        "runonce": false,
+        "input_sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+        "timeline_current_sha256": "ba5304d348250d557d1ceb71e37d4ba0913446c1436b4b83f5856cf45ad958ba",
+        "bars": 19481,
+        "buy": 178,
+        "sell": 132,
+        "trades": 310,
+        "sharpe": 0.2977495581258276,
+        "return": 0.03403462218060888,
+        "drawdown": 0.1333391699915051,
+        "equity": 1038990.3654355258
+      },
+      "true": {
+        "mode": "current",
+        "runonce": true,
+        "input_sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+        "timeline_current_sha256": "ba5304d348250d557d1ceb71e37d4ba0913446c1436b4b83f5856cf45ad958ba",
+        "bars": 19481,
+        "buy": 178,
+        "sell": 132,
+        "trades": 310,
+        "sharpe": 0.2977495581258276,
+        "return": 0.03403462218060888,
+        "drawdown": 0.1333391699915051,
+        "equity": 1038990.3654355258
+      }
+    },
+    "wall": {
+      "false": {
+        "mode": "current",
+        "runonce": false,
+        "input_sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+        "timeline_current_sha256": "9ae7b88df2fe362582312b8063c93d4ce520f4a8654f7ad5dae94e361b378734",
+        "bars": 19481,
+        "buy": 167,
+        "sell": 121,
+        "trades": 288,
+        "sharpe": -0.03579235444840332,
+        "return": -0.015962075999402418,
+        "drawdown": 0.1730556636229765,
+        "equity": 981778.5220043405
+      },
+      "true": {
+        "mode": "current",
+        "runonce": true,
+        "input_sha256": "39b22f5f402345e3536b9990edd18d5aa2578db7417f5f686807f7d8f5fd18bd",
+        "timeline_current_sha256": "9ae7b88df2fe362582312b8063c93d4ce520f4a8654f7ad5dae94e361b378734",
+        "bars": 19481,
+        "buy": 167,
+        "sell": 121,
+        "trades": 288,
+        "sharpe": -0.03579235444840332,
+        "return": -0.015962075999402418,
+        "drawdown": 0.1730556636229765,
+        "equity": 981778.5220043405
+      }
+    }
+  },
+  "trace_sha256": {
+    "old-false.json.gz": "e3fc89d508a1aab752f2572a7e230f80eb5da72edd21e1faaf5686dbb01e18ea",
+    "old-true.json.gz": "b23d7933af07b77d9b98dde64517b6a58d829c925fc790a9ca04c7d5ddb5d0fa",
+    "natural-false.json.gz": "581e520059e24a2bb0e18ad8475b759c9291e685162d86040b680254dba139c7",
+    "natural-true.json.gz": "bdd5a17e6fe28af1d6c8d4503adeea1fd0d2614b199f02ea3ffea589421770da",
+    "wall-false.json.gz": "793ad78ce254681213fd9adf9ee7995b6920e6ccc1f79373affe38e43ed59a26",
+    "wall-true.json.gz": "be6415027c29e8eb8aff239eaf234c5e660d4d19a5e0875f3b7c939ecac22d43"
+  },
+  "oracle": {
+    "script": "oracle.py",
+    "note": "unweighted close means; 19,481 bar oracle compares all 3 contracts; dates are wall-clock, not exchange trading-day proof"
+  },
+  "test_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -o addopts='' -q tests/functional/strategies/trend_following/test_15_fenshi_ma_strategy.py tests/iteration78/test_timeline_session.py tests/iteration78/test_contrib2.py::test_timeline_cross_date_missing_end_and_replay_revision",
+  "test_result": "10 passed, 1 asyncio plugin-autoload config warning"
+}

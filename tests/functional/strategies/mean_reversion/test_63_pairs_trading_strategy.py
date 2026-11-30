@@ -311,12 +311,15 @@ def test_pairs_trading_strategy(runonce):
     print(f"  final_value: {final_value:.2f}")
     print("=" * 50)
 
+    # F78-104: the requested 20-period fit now uses 20 bars, not the former
+    # implicit 10-bar fit. See evidence/implementation/ols-isolation for the
+    # same-source old/new comparison and independent covariance calculation.
     # final_value tolerance: 0.01, other metrics tolerance: 1e-6
     assert strat.bar_num == 451, f"Expected bar_num=451, got {strat.bar_num}"
-    assert abs(final_value - 99699.43) < 0.01, f"Expected final_value=99699.43, got {final_value}"
-    assert abs(sharpe_ratio - (-0.3156462969633222)) < 1e-6, f"Expected sharpe_ratio=-0.3156462969633222, got {sharpe_ratio}"
-    assert abs(annual_return - (-0.0015160238352949257)) < 1e-6, f"Expected annual_return=-0.0015160238352949257, got {annual_return}"
-    assert abs(max_drawdown - 1.1570119745556364) < 1e-6, f"Expected max_drawdown=0.0, got {max_drawdown}"
+    assert abs(final_value - 102368.06) < 0.01, f"Expected final_value=102368.06, got {final_value}"
+    assert abs(sharpe_ratio - 0.6535299164223676) < 1e-6, f"Unexpected sharpe_ratio={sharpe_ratio}"
+    assert abs(annual_return - 0.011865758614391996) < 1e-6, f"Unexpected annual_return={annual_return}"
+    assert abs(max_drawdown - 2.48905478163554) < 1e-6, f"Unexpected max_drawdown={max_drawdown}"
 
     print("\nTest passed!")
 

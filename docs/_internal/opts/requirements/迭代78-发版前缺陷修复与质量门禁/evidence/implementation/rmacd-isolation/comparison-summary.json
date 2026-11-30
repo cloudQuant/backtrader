@@ -1,0 +1,286 @@
+{
+  "method": "same complete source snapshot, same strategy and public data; only TRVI target replaced with 0dbf0f86b version, subprocess isolation, runonce=True",
+  "reference_commit": "0dbf0f86b",
+  "snapshot_head": "715cea73d14486fe3ee8565ca0b0ad4212c65335",
+  "manifest_sha256": "d70815b2911b0c828b4e66d4e48019d7ed52c489a0772d487ad3397c6102869c",
+  "old_target_sha256": "0f6156817c05a06079c417e07116384b62518bdb8e8f68b3a9ffb0315d1bc025",
+  "new_target_sha256": "e7d5e9e916052bc3fc82e9577f4034d85fcafe41127f80363834b633bc2f21a5",
+  "strategy_sha256": "60614d288a5a1521b3850eacf9ff5c6fa91c4df6049de7bb583cca69996425eb",
+  "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+  "independent_formula": "TRVI numerator/denominator each use 1,8,8,1 temporal four-bar OHLCV terms; most recent of 26 receives weight 26, oldest receives 1; 4-bar signal uses newest->oldest weights 4,3,2,1",
+  "volume_mode": "tick; historical-volume source fix does not alter this mode",
+  "sample_count": 4,
+  "new_independent_samples": [
+    {
+      "time": "2025-12-03T21:00:00",
+      "feed_length": 80,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        -26442.259999998154,
+        163146.5999999909
+      ],
+      "weighted_numerator": -9287675.19000003,
+      "weighted_denominator": 91502200.11999856,
+      "independent_trvi": -0.10150220626192497,
+      "observed_trvi": -0.101502206261925,
+      "independent_trvi_signal": -0.08548981949011206,
+      "observed_trvi_signal": -0.08548981949011207,
+      "independent_rmacd": 38.14804493840685,
+      "observed_rmacd": 38.14804493840685
+    },
+    {
+      "time": "2025-12-04T05:30:00",
+      "feed_length": 110,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        -88512.3899999999,
+        203565.92999999857
+      ],
+      "weighted_numerator": -6880535.390000498,
+      "weighted_denominator": 41271977.519999854,
+      "independent_trvi": -0.16671203570670393,
+      "observed_trvi": -0.1667120357067039,
+      "independent_trvi_signal": -0.12423821431629134,
+      "observed_trvi_signal": -0.12423821431629134,
+      "independent_rmacd": 30.9421401627512,
+      "observed_rmacd": 30.9421401627512
+    },
+    {
+      "time": "2025-12-11T08:00:00",
+      "feed_length": 580,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        -154440.6900000109,
+        561345.7200000418
+      ],
+      "weighted_numerator": -65433320.64999991,
+      "weighted_denominator": 292345302.78999716,
+      "independent_trvi": -0.2238220351944672,
+      "observed_trvi": -0.22382203519446725,
+      "independent_trvi_signal": -0.22123507524848446,
+      "observed_trvi_signal": -0.22123507524848446,
+      "independent_rmacd": 32.11570430668202,
+      "observed_rmacd": 32.11570430668202
+    },
+    {
+      "time": "2026-01-21T21:15:00",
+      "feed_length": 3080,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        914119.2200000248,
+        1425839.5699999465
+      ],
+      "weighted_numerator": -99579454.73000021,
+      "weighted_denominator": 1171026084.6500013,
+      "independent_trvi": -0.0850360688248569,
+      "observed_trvi": -0.08503606882485688,
+      "independent_trvi_signal": -0.10972152944311535,
+      "observed_trvi_signal": -0.10972152944311539,
+      "independent_rmacd": 54.8482500021265,
+      "observed_rmacd": 54.8482500021265
+    }
+  ],
+  "old_independent_samples": [
+    {
+      "time": "2025-12-03T21:00:00",
+      "feed_length": 80,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        -26442.259999998154,
+        163146.5999999909
+      ],
+      "weighted_numerator": -9287675.19000003,
+      "weighted_denominator": 91502200.11999856,
+      "independent_trvi": -0.10150220626192497,
+      "observed_trvi": 0.039063879551804646,
+      "independent_trvi_signal": -0.08548981949011206,
+      "observed_trvi_signal": 0.05390451992355401,
+      "independent_rmacd": 38.14804493840685,
+      "observed_rmacd": 38.00865059899318
+    },
+    {
+      "time": "2025-12-04T05:30:00",
+      "feed_length": 110,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        -88512.3899999999,
+        203565.92999999857
+      ],
+      "weighted_numerator": -6880535.390000498,
+      "weighted_denominator": 41271977.519999854,
+      "independent_trvi": -0.16671203570670393,
+      "observed_trvi": 0.016148512682149847,
+      "independent_trvi_signal": -0.12423821431629134,
+      "observed_trvi_signal": 0.07760804005865124,
+      "independent_rmacd": 30.9421401627512,
+      "observed_rmacd": 30.740293908376255
+    },
+    {
+      "time": "2025-12-11T08:00:00",
+      "feed_length": 580,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        -154440.6900000109,
+        561345.7200000418
+      ],
+      "weighted_numerator": -65433320.64999991,
+      "weighted_denominator": 292345302.78999716,
+      "independent_trvi": -0.2238220351944672,
+      "observed_trvi": -0.1340488293397277,
+      "independent_trvi_signal": -0.22123507524848446,
+      "observed_trvi_signal": -0.12793130180017373,
+      "independent_rmacd": 32.11570430668202,
+      "observed_rmacd": 32.02240053323371
+    },
+    {
+      "time": "2026-01-21T21:15:00",
+      "feed_length": 3080,
+      "period": 26,
+      "volume_type": "tick",
+      "current_raw_numerator_and_denominator": [
+        914119.2200000248,
+        1425839.5699999465
+      ],
+      "weighted_numerator": -99579454.73000021,
+      "weighted_denominator": 1171026084.6500013,
+      "independent_trvi": -0.0850360688248569,
+      "observed_trvi": -0.1394248197244699,
+      "independent_trvi_signal": -0.10972152944311535,
+      "observed_trvi_signal": -0.1392318321407992,
+      "independent_rmacd": 54.8482500021265,
+      "observed_rmacd": 54.877760304824186
+    }
+  ],
+  "metrics_diff": {
+    "sqn": [
+      0.1577853673286597,
+      0.17097233124719527
+    ],
+    "net_pnl": [
+      614.0000000009313,
+      661.4000000011874
+    ],
+    "win_rate": [
+      51.40898705255141,
+      51.56847742922723
+    ],
+    "sharpe_ratio": [
+      1.2268818679805418,
+      1.328317903843767
+    ],
+    "max_drawdown": [
+      0.29717324808332624,
+      0.32208232042833584
+    ],
+    "total_return_pct": [
+      0.06140000000010026,
+      0.06614000000011444
+    ],
+    "buy_count": [
+      656,
+      653
+    ],
+    "profit_factor": [
+      1.0152691498515332,
+      1.0165806382066618
+    ],
+    "annual_return_pct": [
+      3.7010414292764695,
+      3.9922922573908406
+    ],
+    "final_value": [
+      1000614.0000000009,
+      1000661.4000000012
+    ],
+    "won": [
+      675,
+      674
+    ],
+    "loss_count": [
+      638,
+      633
+    ],
+    "trade_count": [
+      1313,
+      1307
+    ],
+    "win_count": [
+      675,
+      674
+    ],
+    "total_trades": [
+      1313,
+      1307
+    ],
+    "lost": [
+      638,
+      633
+    ],
+    "sell_count": [
+      657,
+      654
+    ]
+  },
+  "signal_difference_count": 6050,
+  "first_signal_difference": {
+    "index": 0,
+    "old": [
+      "2025-12-03T21:00:00",
+      38.00865059899318,
+      43.21743266551796,
+      0.039063879551804646,
+      0.05390451992355401,
+      38.062555118916734,
+      0,
+      0,
+      0
+    ],
+    "new": [
+      "2025-12-03T21:00:00",
+      38.14804493840685,
+      43.34894212277049,
+      -0.101502206261925,
+      -0.08548981949011207,
+      38.062555118916734,
+      0,
+      0,
+      0
+    ]
+  },
+  "last_signal_difference": {
+    "index": 6049,
+    "old": [
+      "2026-03-10T09:00:00",
+      60.211844692562416,
+      61.06725392154161,
+      0.2106220835132675,
+      0.19849923468300074,
+      60.410343927245414,
+      656,
+      657,
+      0.0
+    ],
+    "new": [
+      "2026-03-10T09:00:00",
+      60.26375775937125,
+      61.075252971710356,
+      0.1333058489720537,
+      0.14658616787416096,
+      60.410343927245414,
+      653,
+      654,
+      0.0
+    ]
+  },
+  "old_event_changes": 2271,
+  "new_event_changes": 2261,
+  "old_result_sha256": "8f79975050bd6492b36e5f0468b7bd09a6f190f3fbce5f0d03e2c0b18c57c849",
+  "new_result_sha256": "03d58715f3a324ecee172f5a6f3f44c54451028f7367a0c6789f28547c25b503"
+}

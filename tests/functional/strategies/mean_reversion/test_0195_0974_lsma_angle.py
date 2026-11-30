@@ -598,25 +598,26 @@ def test_196_0195_0974_lsma_angle() -> None:
     results = cerebro.run(runonce=True)
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
+    # Iteration 78: isolated indicator comparison and independent formula evidence.
     assert metrics.get('bar_num') == 6006, f"bar_num: expected=6006, got={metrics.get('bar_num')!r}"
-    assert metrics.get('win_count') == 85, f"win_count: expected=85, got={metrics.get('win_count')!r}"
-    assert metrics.get('loss_count') == 126, f"loss_count: expected=126, got={metrics.get('loss_count')!r}"
-    assert metrics.get('total_trades') == 211, f"total_trades: expected=211, got={metrics.get('total_trades')!r}"
-    assert metrics.get('trade_count') == 211, f"trade_count: expected=211, got={metrics.get('trade_count')!r}"
+    assert metrics.get('win_count') == 78, f"win_count: expected=78, got={metrics.get('win_count')!r}"
+    assert metrics.get('loss_count') == 120, f"loss_count: expected=120, got={metrics.get('loss_count')!r}"
+    assert metrics.get('total_trades') == 198, f"total_trades: expected=198, got={metrics.get('total_trades')!r}"
+    assert metrics.get('trade_count') == 198, f"trade_count: expected=198, got={metrics.get('trade_count')!r}"
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
-    _close(metrics.get('buy_signal_count'), 123.0, tol=1.230000e-04, key='buy_signal_count')
-    _close(metrics.get('sell_signal_count'), 110.0, tol=1.100000e-04, key='sell_signal_count')
-    _close(metrics.get('completed_order_count'), 422.0, tol=4.220000e-04, key='completed_order_count')
+    _close(metrics.get('buy_signal_count'), 128.0, tol=1.230000e-04, key='buy_signal_count')
+    _close(metrics.get('sell_signal_count'), 109.0, tol=1.100000e-04, key='sell_signal_count')
+    _close(metrics.get('completed_order_count'), 396.0, tol=4.220000e-04, key='completed_order_count')
     _close(metrics.get('rejected_order_count'), 0.0, tol=1.000000e-06, key='rejected_order_count')
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_value'), 998251.0000000009, tol=9.982510e-01, key='final_value')
-    _close(metrics.get('net_pnl'), -1748.9999999990687, tol=1.749000e-03, key='net_pnl')
-    _close(metrics.get('total_return_pct'), -0.17505312862393438, tol=1.000000e-06, key='total_return_pct')
-    _close(metrics.get('win_rate'), 40.28436018957346, tol=4.028436e-05, key='win_rate')
-    _close(metrics.get('sharpe_ratio'), -3.4293995637850734, tol=3.429400e-06, key='sharpe_ratio')
-    _close(metrics.get('annual_return_pct'), -9.845362055633316, tol=9.845362e-06, key='annual_return_pct')
-    _close(metrics.get('max_drawdown'), 0.6479701706810497, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('sqn'), -0.45855466841222225, tol=1.000000e-06, key='sqn')
+    _close(metrics.get('final_value'), 998327.1999999972, tol=9.982510e-01, key='final_value')
+    _close(metrics.get('net_pnl'), -1672.8000000028405, tol=1.749000e-03, key='net_pnl')
+    _close(metrics.get('total_return_pct'), -0.16742006921926847, tol=1.000000e-06, key='total_return_pct')
+    _close(metrics.get('win_rate'), 39.39393939393939, tol=4.028436e-05, key='win_rate')
+    _close(metrics.get('sharpe_ratio'), -3.546693014438419, tol=3.429400e-06, key='sharpe_ratio')
+    _close(metrics.get('annual_return_pct'), -9.43700331803702, tol=9.845362e-06, key='annual_return_pct')
+    _close(metrics.get('max_drawdown'), 0.36631820611958954, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('sqn'), -0.4881478298621546, tol=1.000000e-06, key='sqn')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (
         _total_trades

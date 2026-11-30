@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-11-30T09:25:07.069303+00:00",
+  "git_head": "715cea73d14486fe3ee8565ca0b0ad4212c65335",
+  "working_tree_dirty": true,
+  "python": "3.11.8 | packaged by conda-forge | (main, Feb 16 2024, 20:49:36) [Clang 16.0.6 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_contrib2.py tests/functional/strategies/trend_following/test_0320_1290_rmacd.py -k 'trvi or rmacd'",
+  "exit_code": 0,
+  "result": "2 passed, 13 deselected, 1 warning (pytest asyncio configuration with plugin autoload disabled)",
+  "paths_sha256": {
+    "backtrader/indicators/contrib/trvi_indicator.py": "e7d5e9e916052bc3fc82e9577f4034d85fcafe41127f80363834b633bc2f21a5",
+    "tests/iteration78/test_contrib2.py": "50ccd8a970cb7a590619183ae3a5eff97ffc3cb20332f915c0c3ca100ff34eb2",
+    "tests/functional/strategies/trend_following/test_0320_1290_rmacd.py": "8f8db29a5589c3d473d4d917e3c6cffb1abf0a4c71295c99ee02261c52797721"
+  },
+  "interpretation": "Targeted tests only; dirty checkout, not unified release acceptance"
+}

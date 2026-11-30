@@ -195,7 +195,7 @@ def test_calmar_analyzer(runonce):
         - Annual return: -0.33% (slight loss)
         - Maximum drawdown: 3.24%
         - Total trades: 16
-        - Calmar ratio: -4.71e-05 (very poor risk-adjusted performance)
+        - Calmar ratio: -0.2178082590 (36-month rolling period-close drawdown)
 
     Raises:
         AssertionError: If any of the calculated metrics do not match expected
@@ -275,7 +275,9 @@ def test_calmar_analyzer(runonce):
     assert total_trades == 16, f"Expected total_trades=16, got {total_trades}"
     # Calmar ratio assertions
     assert calmar_ratio is not None, "Calmar ratio should not be None"
-    assert abs(calmar_ratio - (-4.713556837089328e-05)) < 1e-6, f"Expected calmar_ratio=-4.713556837089328e-05, got {calmar_ratio}"
+    # 36 monthly returns, annualized, divided by the rolling period-close
+    # maximum drawdown (December 2007 through December 2010 observations).
+    assert abs(calmar_ratio - (-0.21780825902670506)) < 1e-6, f"Expected calmar_ratio=-0.21780825902670506, got {calmar_ratio}"
 
     print("\nTest passed!")
 

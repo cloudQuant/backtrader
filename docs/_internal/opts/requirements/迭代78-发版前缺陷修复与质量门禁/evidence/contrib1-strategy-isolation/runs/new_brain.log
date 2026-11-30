@@ -1,0 +1,228 @@
+Loaded 6129 bars: 2025-12-03 01:15:00 -> 2026-03-10 09:00:00
+2025-12-10T00:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2025-12-10T01:15:00, ENTRY FILLED system=A side=long price=4208.02000 size=0.1
+2025-12-10T12:45:00, STOP FILLED price=4188.05000 size=-0.1
+2025-12-10T12:45:00, TRADE CLOSED system=A side=long pnl=-199.70 net=999800.30
+2025-12-10T18:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2025-12-10T18:15:00, ENTRY FILLED system=A side=short price=4193.67000 size=-0.1
+2025-12-10T21:15:00, STOP FILLED price=4213.67000 size=0.1
+2025-12-10T21:15:00, TRADE CLOSED system=A side=short pnl=-200.00 net=999600.30
+2025-12-11T00:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2025-12-11T01:15:00, ENTRY FILLED system=A side=long price=4227.08000 size=0.1
+2025-12-11T07:45:00, STOP FILLED price=4207.99000 size=-0.1
+2025-12-11T07:45:00, TRADE CLOSED system=A side=long pnl=-190.90 net=999409.40
+2025-12-12T00:00:00, OPEN C LONG size=0.1 reason=X2MACandle buy
+2025-12-12T01:15:00, ENTRY FILLED system=C side=long price=4281.53000 size=0.1
+2025-12-12T03:00:00, STOP FILLED price=4269.30000 size=-0.1
+2025-12-12T03:00:00, TRADE CLOSED system=C side=long pnl=-122.30 net=999287.10
+2025-12-16T00:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2025-12-16T01:15:00, ENTRY FILLED system=A side=short price=4308.55000 size=-0.1
+2025-12-16T16:30:00, STOP FILLED price=4325.12000 size=0.1
+2025-12-16T16:30:00, TRADE CLOSED system=A side=short pnl=-165.70 net=999121.40
+2025-12-16T18:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2025-12-16T18:15:00, ENTRY FILLED system=A side=long price=4319.77000 size=0.01
+2025-12-16T18:45:00, STOP FILLED price=4299.77000 size=-0.01
+2025-12-16T18:45:00, TRADE CLOSED system=A side=long pnl=-20.00 net=999101.40
+2025-12-17T12:00:00, OPEN B LONG size=0.1 reason=AbsolutelyNoLagLwma buy
+2025-12-17T12:15:00, ENTRY FILLED system=B side=long price=4316.90000 size=0.1
+2025-12-18T18:15:00, TAKE PROFIT FILLED price=4366.91000 size=-0.1
+2025-12-18T18:15:00, TRADE CLOSED system=B side=long pnl=500.10 net=999601.50
+2025-12-23T18:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2025-12-23T18:15:00, ENTRY FILLED system=A side=short price=4458.43000 size=-0.01
+2025-12-23T19:15:00, STOP FILLED price=4478.43000 size=0.01
+2025-12-23T19:15:00, TRADE CLOSED system=A side=short pnl=-20.00 net=999581.50
+2025-12-26T06:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2025-12-26T06:15:00, ENTRY FILLED system=A side=long price=4501.85000 size=0.01
+2025-12-29T02:45:00, STOP FILLED price=4481.85000 size=-0.01
+2025-12-29T02:45:00, TRADE CLOSED system=A side=long pnl=-20.00 net=999561.50
+2025-12-29T06:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2025-12-29T06:15:00, ENTRY FILLED system=A side=short price=4516.48000 size=-0.01
+2025-12-29T09:15:00, TAKE PROFIT FILLED price=4466.48000 size=0.01
+2025-12-29T09:15:00, TRADE CLOSED system=A side=short pnl=50.00 net=999611.50
+2025-12-29T18:00:00, OPEN B SHORT size=0.1 reason=AbsolutelyNoLagLwma sell
+2025-12-29T18:15:00, ENTRY FILLED system=B side=short price=4325.29000 size=-0.1
+2025-12-29T19:00:00, STOP FILLED price=4345.29000 size=0.1
+2025-12-29T19:00:00, TRADE CLOSED system=B side=short pnl=-200.00 net=999411.50
+2025-12-30T18:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2025-12-30T18:15:00, ENTRY FILLED system=A side=long price=4365.25000 size=0.01
+2025-12-30T22:00:00, STOP FILLED price=4345.08000 size=-0.01
+2025-12-30T22:00:00, TRADE CLOSED system=A side=long pnl=-20.17 net=999391.33
+2025-12-31T12:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2025-12-31T12:15:00, ENTRY FILLED system=A side=short price=4325.87000 size=-0.1
+2025-12-31T16:00:00, STOP FILLED price=4345.88000 size=0.1
+2025-12-31T16:00:00, TRADE CLOSED system=A side=short pnl=-200.10 net=999191.23
+2026-01-02T12:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-01-02T12:15:00, ENTRY FILLED system=A side=long price=4385.54000 size=0.01
+2026-01-02T16:00:00, STOP FILLED price=4365.55000 size=-0.01
+2026-01-02T16:00:00, TRADE CLOSED system=A side=long pnl=-19.99 net=999171.24
+2026-01-02T18:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-01-02T18:15:00, ENTRY FILLED system=A side=short price=4335.39000 size=-0.1
+2026-01-05T01:15:00, STOP FILLED price=4355.42000 size=0.1
+2026-01-05T01:15:00, TRADE CLOSED system=A side=short pnl=-200.30 net=998970.94
+2026-01-05T06:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-01-05T06:15:00, ENTRY FILLED system=A side=long price=4399.95000 size=0.01
+2026-01-05T17:15:00, TAKE PROFIT FILLED price=4449.94000 size=-0.01
+2026-01-05T17:15:00, TRADE CLOSED system=A side=long pnl=49.99 net=999020.93
+2026-01-05T18:00:00, OPEN C LONG size=0.1 reason=X2MACandle buy
+2026-01-05T18:15:00, ENTRY FILLED system=C side=long price=4448.50000 size=0.1
+2026-01-05T19:15:00, STOP FILLED price=4438.51000 size=-0.1
+2026-01-05T19:15:00, TRADE CLOSED system=C side=long pnl=-99.90 net=998921.03
+2026-01-07T12:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2026-01-07T12:15:00, ENTRY FILLED system=A side=short price=4463.22000 size=-0.01
+2026-01-08T14:15:00, TAKE PROFIT FILLED price=4413.37000 size=0.01
+2026-01-08T14:15:00, TRADE CLOSED system=A side=short pnl=49.85 net=998970.88
+2026-01-09T00:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2026-01-09T01:15:00, ENTRY FILLED system=A side=long price=4477.80000 size=0.1
+2026-01-09T03:15:00, STOP FILLED price=4457.80000 size=-0.1
+2026-01-09T03:15:00, TRADE CLOSED system=A side=long pnl=-200.00 net=998770.88
+2026-01-09T12:00:00, OPEN B LONG size=0.1 reason=AbsolutelyNoLagLwma buy
+2026-01-09T12:15:00, ENTRY FILLED system=B side=long price=4471.18000 size=0.1
+2026-01-12T01:15:00, TAKE PROFIT FILLED price=4521.18000 size=-0.1
+2026-01-12T01:15:00, TRADE CLOSED system=B side=long pnl=500.00 net=999270.88
+2026-01-15T06:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-01-15T06:15:00, ENTRY FILLED system=A side=short price=4592.26000 size=-0.1
+2026-01-15T09:30:00, STOP FILLED price=4612.27000 size=0.1
+2026-01-15T09:30:00, TRADE CLOSED system=A side=short pnl=-200.10 net=999070.78
+2026-01-16T06:00:00, OPEN B SHORT size=0.1 reason=AbsolutelyNoLagLwma sell
+2026-01-16T06:15:00, ENTRY FILLED system=B side=short price=4596.41000 size=-0.1
+2026-01-16T17:15:00, STOP FILLED price=4616.41000 size=0.1
+2026-01-16T17:15:00, TRADE CLOSED system=B side=short pnl=-200.00 net=998870.78
+2026-01-16T18:00:00, OPEN C SHORT size=0.1 reason=X2MACandle sell
+2026-01-16T18:15:00, ENTRY FILLED system=C side=short price=4571.27000 size=-0.1
+2026-01-16T18:30:00, STOP FILLED price=4592.99000 size=0.1
+2026-01-16T18:30:00, TRADE CLOSED system=C side=short pnl=-217.20 net=998653.58
+2026-01-19T06:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2026-01-19T06:15:00, ENTRY FILLED system=A side=long price=4658.39000 size=0.1
+2026-01-20T08:00:00, TAKE PROFIT FILLED price=4708.39000 size=-0.1
+2026-01-20T08:00:00, TRADE CLOSED system=A side=long pnl=500.00 net=999153.58
+2026-01-22T00:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-01-22T01:15:00, ENTRY FILLED system=A side=short price=4832.06000 size=-0.1
+2026-01-22T02:00:00, TAKE PROFIT FILLED price=4782.06000 size=0.1
+2026-01-22T02:00:00, TRADE CLOSED system=A side=short pnl=500.00 net=999653.58
+2026-01-23T00:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2026-01-23T01:15:00, ENTRY FILLED system=A side=long price=4935.83000 size=0.1
+2026-01-23T10:30:00, STOP FILLED price=4915.83000 size=-0.1
+2026-01-23T10:30:00, TRADE CLOSED system=A side=long pnl=-200.00 net=999453.58
+2026-01-27T00:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-01-27T01:15:00, ENTRY FILLED system=A side=short price=5010.27000 size=-0.1
+2026-01-27T01:30:00, STOP FILLED price=5040.09000 size=0.1
+2026-01-27T01:30:00, TRADE CLOSED system=A side=short pnl=-298.20 net=999155.38
+2026-01-28T00:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2026-01-28T01:15:00, ENTRY FILLED system=A side=long price=5178.58000 size=0.1
+2026-01-28T02:15:00, STOP FILLED price=5158.58000 size=-0.1
+2026-01-28T02:15:00, TRADE CLOSED system=A side=long pnl=-200.00 net=998955.38
+2026-01-29T18:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-01-29T18:15:00, ENTRY FILLED system=A side=short price=5182.81000 size=-0.1
+2026-01-29T18:30:00, STOP FILLED price=5274.28000 size=0.1
+2026-01-29T18:30:00, TRADE CLOSED system=A side=short pnl=-914.70 net=998040.68
+2026-01-30T12:00:00, OPEN B SHORT size=0.01 reason=AbsolutelyNoLagLwma sell
+2026-01-30T12:15:00, ENTRY FILLED system=B side=short price=5013.62000 size=-0.01
+2026-01-30T12:30:00, STOP FILLED price=5039.09000 size=0.01
+2026-01-30T12:30:00, TRADE CLOSED system=B side=short pnl=-25.47 net=998015.21
+2026-01-31T00:00:00, OPEN C SHORT size=0.1 reason=X2MACandle sell
+2026-02-02T01:15:00, ENTRY FILLED system=C side=short price=4773.75000 size=-0.1
+2026-02-02T01:30:00, TAKE PROFIT FILLED price=4741.13000 size=0.1
+2026-02-02T01:30:00, TRADE CLOSED system=C side=short pnl=326.20 net=998341.41
+2026-02-03T12:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-02-03T12:15:00, ENTRY FILLED system=A side=long price=4916.24000 size=0.01
+2026-02-03T13:15:00, STOP FILLED price=4896.09000 size=-0.01
+2026-02-03T13:15:00, TRADE CLOSED system=A side=long pnl=-20.15 net=998321.26
+2026-02-04T00:00:00, OPEN B LONG size=0.1 reason=AbsolutelyNoLagLwma buy
+2026-02-04T01:15:00, ENTRY FILLED system=B side=long price=4946.26000 size=0.1
+2026-02-04T01:30:00, STOP FILLED price=4926.26000 size=-0.1
+2026-02-04T01:30:00, TRADE CLOSED system=B side=long pnl=-200.00 net=998121.26
+2026-02-04T18:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2026-02-04T18:15:00, ENTRY FILLED system=A side=short price=4920.56000 size=-0.01
+2026-02-04T19:00:00, TAKE PROFIT FILLED price=4870.56000 size=0.01
+2026-02-04T19:00:00, TRADE CLOSED system=A side=short pnl=50.00 net=998171.26
+2026-02-05T00:00:00, OPEN C LONG size=0.01 reason=X2MACandle buy
+2026-02-05T01:15:00, ENTRY FILLED system=C side=long price=4965.57000 size=0.01
+2026-02-05T01:30:00, TAKE PROFIT FILLED price=5009.76000 size=-0.01
+2026-02-05T01:30:00, TRADE CLOSED system=C side=long pnl=44.19 net=998215.45
+2026-02-05T18:00:00, OPEN B SHORT size=0.01 reason=AbsolutelyNoLagLwma sell
+2026-02-05T18:15:00, ENTRY FILLED system=B side=short price=4817.91000 size=-0.01
+2026-02-05T18:30:00, STOP FILLED price=4837.94000 size=0.01
+2026-02-05T18:30:00, TRADE CLOSED system=B side=short pnl=-20.03 net=998195.42
+2026-02-06T18:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-02-06T18:15:00, ENTRY FILLED system=A side=long price=4943.66000 size=0.01
+2026-02-06T18:30:00, STOP FILLED price=4923.66000 size=-0.01
+2026-02-06T18:30:00, TRADE CLOSED system=A side=long pnl=-20.00 net=998175.42
+2026-02-07T00:00:00, OPEN B LONG size=0.1 reason=AbsolutelyNoLagLwma buy
+2026-02-09T01:15:00, ENTRY FILLED system=B side=long price=4986.72000 size=0.1
+2026-02-09T01:30:00, TAKE PROFIT FILLED price=5014.88000 size=-0.1
+2026-02-09T01:30:00, TRADE CLOSED system=B side=long pnl=281.60 net=998457.02
+2026-02-09T06:00:00, OPEN C SHORT size=0.1 reason=X2MACandle sell
+2026-02-09T06:15:00, ENTRY FILLED system=C side=short price=5016.08000 size=-0.1
+2026-02-09T07:30:00, STOP FILLED price=5026.08000 size=0.1
+2026-02-09T07:30:00, TRADE CLOSED system=C side=short pnl=-100.00 net=998357.02
+2026-02-09T18:00:00, OPEN C LONG size=0.1 reason=X2MACandle buy
+2026-02-09T18:15:00, ENTRY FILLED system=C side=long price=5058.90000 size=0.1
+2026-02-09T18:30:00, TAKE PROFIT FILLED price=5078.90000 size=-0.1
+2026-02-09T18:30:00, TRADE CLOSED system=C side=long pnl=200.00 net=998557.02
+2026-02-10T06:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-02-10T06:15:00, ENTRY FILLED system=A side=short price=5030.09000 size=-0.1
+2026-02-10T11:00:00, STOP FILLED price=5050.14000 size=0.1
+2026-02-10T11:00:00, TRADE CLOSED system=A side=short pnl=-200.50 net=998356.52
+2026-02-11T18:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-02-11T18:15:00, ENTRY FILLED system=A side=long price=5060.23000 size=0.01
+2026-02-12T17:00:00, STOP FILLED price=5040.23000 size=-0.01
+2026-02-12T17:00:00, TRADE CLOSED system=A side=long pnl=-20.00 net=998336.52
+2026-02-13T00:00:00, OPEN A SHORT size=0.1 reason=BrainTrend2 sell
+2026-02-13T01:15:00, ENTRY FILLED system=A side=short price=4921.61000 size=-0.1
+2026-02-13T02:15:00, STOP FILLED price=4941.61000 size=0.1
+2026-02-13T02:15:00, TRADE CLOSED system=A side=short pnl=-200.00 net=998136.52
+2026-02-18T18:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-02-18T18:15:00, ENTRY FILLED system=A side=long price=4998.11000 size=0.01
+2026-02-18T21:30:00, STOP FILLED price=4977.99000 size=-0.01
+2026-02-18T21:30:00, TRADE CLOSED system=A side=long pnl=-20.12 net=998116.40
+2026-02-19T00:00:00, OPEN B LONG size=0.1 reason=AbsolutelyNoLagLwma buy
+2026-02-19T01:15:00, ENTRY FILLED system=B side=long price=4975.99000 size=0.1
+2026-02-20T08:30:00, TAKE PROFIT FILLED price=5025.99000 size=-0.1
+2026-02-20T08:30:00, TRADE CLOSED system=B side=long pnl=500.00 net=998616.40
+2026-02-24T18:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2026-02-24T18:15:00, ENTRY FILLED system=A side=short price=5150.39000 size=-0.01
+2026-02-24T22:45:00, STOP FILLED price=5170.39000 size=0.01
+2026-02-24T22:45:00, TRADE CLOSED system=A side=short pnl=-20.00 net=998596.40
+2026-02-26T00:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-02-26T01:15:00, ENTRY FILLED system=A side=long price=5163.68000 size=0.01
+2026-02-26T16:45:00, STOP FILLED price=5143.68000 size=-0.01
+2026-02-26T16:45:00, TRADE CLOSED system=A side=long pnl=-20.00 net=998576.40
+2026-02-26T18:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2026-02-26T18:15:00, ENTRY FILLED system=A side=short price=5185.77000 size=-0.01
+2026-02-27T15:15:00, STOP FILLED price=5205.71000 size=0.01
+2026-02-27T15:15:00, TRADE CLOSED system=A side=short pnl=-19.94 net=998556.46
+2026-02-27T18:00:00, OPEN A LONG size=0.01 reason=BrainTrend2 buy
+2026-02-27T18:15:00, ENTRY FILLED system=A side=long price=5239.62000 size=0.01
+2026-03-02T01:15:00, TAKE PROFIT FILLED price=5363.14000 size=-0.01
+2026-03-02T01:15:00, TRADE CLOSED system=A side=long pnl=123.52 net=998679.98
+2026-03-03T00:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2026-03-03T01:15:00, ENTRY FILLED system=A side=short price=5321.06000 size=-0.01
+2026-03-03T01:30:00, STOP FILLED price=5341.06000 size=0.01
+2026-03-03T01:30:00, TRADE CLOSED system=A side=short pnl=-20.00 net=998659.98
+2026-03-03T18:00:00, OPEN B SHORT size=0.01 reason=AbsolutelyNoLagLwma sell
+2026-03-03T18:15:00, ENTRY FILLED system=B side=short price=5095.49000 size=-0.01
+2026-03-03T18:30:00, STOP FILLED price=5115.54000 size=0.01
+2026-03-03T18:30:00, TRADE CLOSED system=B side=short pnl=-20.05 net=998639.93
+2026-03-06T18:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2026-03-06T18:15:00, ENTRY FILLED system=A side=long price=5141.80000 size=0.1
+2026-03-09T01:15:00, STOP FILLED price=5121.88000 size=-0.1
+2026-03-09T01:15:00, TRADE CLOSED system=A side=long pnl=-199.20 net=998440.73
+2026-03-09T06:00:00, OPEN A SHORT size=0.01 reason=BrainTrend2 sell
+2026-03-09T06:15:00, ENTRY FILLED system=A side=short price=5091.49000 size=-0.01
+2026-03-09T07:45:00, STOP FILLED price=5111.49000 size=0.01
+2026-03-09T07:45:00, TRADE CLOSED system=A side=short pnl=-20.00 net=998420.73
+2026-03-10T06:00:00, OPEN A LONG size=0.1 reason=BrainTrend2 buy
+2026-03-10T06:15:00, ENTRY FILLED system=A side=long price=5157.52000 size=0.1
+
+# Backtest Summary
+- Start Value: 1000000.00
+- End Value: 998598.93
+- Net PnL: -1401.07
+- Max Drawdown: 0.21%
+- Total Closed Trades: 53
+- Won Trades: 14
+- Lost Trades: 39
+- Strike Rate: 26.42%
+- Sharpe: -5.536796031820359
+- SQN: -0.8977501989756033
+- Total Return: -0.001402

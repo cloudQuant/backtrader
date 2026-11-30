@@ -148,10 +148,15 @@ def test_rdp_price_history(mode, offset):
     aligned(a, run_indicator('KwanRdpIndicator', prices, params, runonce=True))
     aligned(a, run_indicator('KwanRdpIndicator', prices, params, repeat=True))
     # Increasing highs/lows => DeMarker=1, MFI=100, zero negative flow.
-    # Default JJMA recurrence starts at first bar with a valid 2-period history.
+    # Sampling starts at the declared minimum period; two preceding samples
+    # are then required before momentum becomes available.
     alpha = min(.99, (2/3) * 1.35)
     smooth = None
-    for i in range(2, len(prices)):
+    first = min(a)
+    for i in range(first, len(prices)):
+        if i < first + 2:
+            assert a[i][0] == 0
+            continue
         momentum = 100 * (prices[i]+offset) / (prices[i-2]+offset)
         raw = 10000 / momentum
         smooth = raw if smooth is None else smooth + alpha * (raw - smooth)

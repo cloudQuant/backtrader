@@ -1,0 +1,600 @@
+{
+  "candidate_git_sha": "715cea73d14486fe3ee8565ca0b0ad4212c65335",
+  "baseline_git_sha": "0dbf0f86b",
+  "snapshot_manifest_sha256": "689fc23fff2a95151ca42bc354f1616ab7c158323307f982274005e4cee914bd",
+  "rdp_fixed_snapshot_manifest_sha256": "3507107ca4d4558773d916be8c2134307123a9ddfdbf2147186c1e45399a14b5",
+  "method": "same copied package source and same repository strategy/input per pair; only target module replaced with git baseline; test assertions stripped solely for metrics capture; all production strategy code unmodified. Evidence records are not a test PASS.",
+  "pairs": {
+    "rdp": {
+      "source": {
+        "file": "indicators/contrib/kwan_rdp_indicator.py",
+        "old_sha256": "aac63d4e480341b99df336a0e09116740f990977a7cae7559d49cc32e01655ae",
+        "new_sha256": "626e1c6ae261a52db9392eec2bdc4abd181f8f72c94910f1456c09fac523166d"
+      },
+      "strategy_sha256": "6f0784d2a8e4fe1defb3edc48e31f754392d0af9b2f172923b348637ecc11649",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "initial_cash": 1000000,
+        "final_value": 1001254.9000000001,
+        "net_pnl": 1254.9000000001397,
+        "max_drawdown": 0.3019755063423944,
+        "total_trades": 275,
+        "win_count": 121,
+        "loss_count": 154,
+        "win_rate": 44.0,
+        "sharpe_ratio": 2.8709288351843116,
+        "sqn": 0.375591068539947,
+        "total_return_pct": 0.12541132711037814,
+        "annual_return_pct": 32.783102947418634,
+        "bars": 6129
+      },
+      "new_metrics": {
+        "initial_cash": 1000000,
+        "final_value": 1001254.9000000001,
+        "net_pnl": 1254.9000000001397,
+        "max_drawdown": 0.3019755063423944,
+        "total_trades": 275,
+        "win_count": 121,
+        "loss_count": 154,
+        "win_rate": 44.0,
+        "sharpe_ratio": 2.8709288351843116,
+        "sqn": 0.375591068539947,
+        "total_return_pct": 0.12541132711037814,
+        "annual_return_pct": 32.783102947418634,
+        "bars": 6129
+      },
+      "trace_bar_count": 6033,
+      "first_difference": null,
+      "independent": []
+    },
+    "ccc": {
+      "source": {
+        "file": "indicators/contrib/kwan_ccc_indicator.py",
+        "old_sha256": "b323326213b751eb326f96e7d687fadbd625d1495afdc45ae2807248c7c70d5c",
+        "new_sha256": "ea60beb9351a6232171bb4cddccc095f4d70d47a4aa8d6639aadd5fa2471e92a"
+      },
+      "strategy_sha256": "5feff2a9cf1bce3a998b7d6df825d9cb5c9394606b05ac9bc2020d7f0e0778ac",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "initial_cash": 1000000,
+        "final_value": 997945.900000003,
+        "net_pnl": -2054.09999999695,
+        "max_drawdown": 0.679910859327724,
+        "total_trades": 300,
+        "win_count": 130,
+        "loss_count": 170,
+        "win_rate": 43.333333333333336,
+        "sharpe_ratio": -4.017655161341913,
+        "sqn": -0.5236889773060733,
+        "total_return_pct": -0.20562125568330164,
+        "annual_return_pct": -37.17996955519087,
+        "bars": 6129
+      },
+      "new_metrics": {
+        "initial_cash": 1000000,
+        "final_value": 997637.1000000029,
+        "net_pnl": -2362.899999997113,
+        "max_drawdown": 0.6801206186063866,
+        "total_trades": 304,
+        "win_count": 130,
+        "loss_count": 174,
+        "win_rate": 42.76315789473684,
+        "sharpe_ratio": -4.611832782607191,
+        "sqn": -0.601997657407287,
+        "total_return_pct": -0.2365696053600475,
+        "annual_return_pct": -41.4253631409479,
+        "bars": 6129
+      },
+      "trace_bar_count": 6033,
+      "first_difference": {
+        "index": 0,
+        "old": [
+          "2025-12-04T04:00:00",
+          0.0,
+          1.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ],
+        "new": [
+          "2025-12-04T04:00:00",
+          266.51546712549083,
+          2.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ]
+      },
+      "independent": [
+        {
+          "time": "2025-12-04T04:00:00",
+          "expected_ccc": 266.51546712549083,
+          "observed_ccc": 266.51546712549083,
+          "sample_count": 26
+        }
+      ]
+    },
+    "brain": {
+      "source": {
+        "file": "indicators/contrib/brain_trend2_indicator.py",
+        "old_sha256": "bcf2f81d1c172941527c62550c30754816d483f4832be7f416333fec58d39897",
+        "new_sha256": "063379e691b5df0c0d0a8c6bb576513bbe8165bdbe7fa607ed99224f21ce94af"
+      },
+      "strategy_sha256": "7a80121ceb0cc269d0046201d58c33b175b81603e6b62504a6623adc9a33b936",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "final_value": 999618.2400000014,
+        "initial_cash": 1000000.0,
+        "max_drawdown": 0.1929375503864138,
+        "annual_return": -0.0826098886482936,
+        "return_rate": -0.0003818328888986662,
+        "sharpe_ratio": -1.4484450811541247,
+        "sqn": -0.2966370644889035,
+        "total_trades": 53,
+        "trade_num": 53,
+        "win_count": 15,
+        "loss_count": 38
+      },
+      "new_metrics": {
+        "final_value": 998598.9300000013,
+        "initial_cash": 1000000.0,
+        "max_drawdown": 0.21251972561805033,
+        "annual_return": -0.27137811764808945,
+        "return_rate": -0.0014020524163010106,
+        "sharpe_ratio": -5.536796031820359,
+        "sqn": -0.8977501989756033,
+        "total_trades": 53,
+        "trade_num": 53,
+        "win_count": 14,
+        "loss_count": 39
+      },
+      "trace_bar_count": 6135,
+      "first_difference": {
+        "index": 159,
+        "old": [
+          "2025-12-04T18:00:00",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          0.0
+        ],
+        "new": [
+          "2025-12-04T18:00:00",
+          3.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          0.0
+        ]
+      },
+      "independent": [
+        {
+          "time": "2025-12-04T18:00:00",
+          "expected_color": 3,
+          "observed_color": 3.0,
+          "sample_count": 7
+        },
+        {
+          "time": "2025-12-08T06:00:00",
+          "expected_double_lwma": 4213.341989795918,
+          "observed_double_lwma": 4213.341989795918
+        }
+      ]
+    },
+    "lsma": {
+      "source": {
+        "file": "indicators/contrib/lsma_angle_indicator.py",
+        "old_sha256": "0f96c7252d73b3558c8b189af2e9c58fac3143d86382beb67d7b8a9ab84f385a",
+        "new_sha256": "380df4c83643fbb354c3c5ce02acc8aa50e6b67f1a2bfbfe6a3cfce06d00a2c6"
+      },
+      "strategy_sha256": "b3893f1f2946dbce283b4b2c950d63128b5be69cc697969f75595e5e74f4b8a4",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6006,
+        "buy_signal_count": 123,
+        "sell_signal_count": 110,
+        "completed_order_count": 422,
+        "rejected_order_count": 0,
+        "trade_count": 211,
+        "initial_cash": 1000000,
+        "final_value": 998251.0000000009,
+        "net_pnl": -1748.9999999990687,
+        "total_return_pct": -0.17505312862393438,
+        "total_trades": 211,
+        "win_count": 85,
+        "loss_count": 126,
+        "win_rate": 40.28436018957346,
+        "sharpe_ratio": -3.4293995637850734,
+        "annual_return_pct": -9.845362055633316,
+        "max_drawdown": 0.6479701706810497,
+        "sqn": -0.45855466841222225
+      },
+      "new_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6006,
+        "buy_signal_count": 128,
+        "sell_signal_count": 109,
+        "completed_order_count": 396,
+        "rejected_order_count": 0,
+        "trade_count": 198,
+        "initial_cash": 1000000,
+        "final_value": 998327.1999999972,
+        "net_pnl": -1672.8000000028405,
+        "total_return_pct": -0.16742006921926847,
+        "total_trades": 198,
+        "win_count": 78,
+        "loss_count": 120,
+        "win_rate": 39.39393939393939,
+        "sharpe_ratio": -3.546693014438419,
+        "annual_return_pct": -9.43700331803702,
+        "max_drawdown": 0.36631820611958954,
+        "sqn": -0.4881478298621546
+      },
+      "trace_bar_count": 6006,
+      "first_difference": {
+        "index": 0,
+        "old": [
+          "2025-12-04T09:00:00",
+          -35705.384615391726,
+          2.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ],
+        "new": [
+          "2025-12-04T09:00:00",
+          -84704.6153846236,
+          2.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ]
+      },
+      "independent": [
+        {
+          "time": "2025-12-04T09:00:00",
+          "expected_angle": -84704.6153846236,
+          "observed_angle": -84704.6153846236,
+          "end_fit": 4197.733046153845,
+          "start_fit": 4204.509415384615
+        }
+      ]
+    },
+    "brake_exp": {
+      "source": {
+        "file": "indicators/contrib/shared_strategy_indicators.py",
+        "old_sha256": "0d37b925f31162753e3b2433218aed0893efab12f4df5b7cf33599a9df1972ed",
+        "new_sha256": "dc070fac7629c20c43c678324c085e9c41957bc24c3296077a3cf8e7ce68bfb5"
+      },
+      "strategy_sha256": "41efc4d127b16d042dc78304c4248ac1ce876550c8fe70471bf96244ed43e5ce",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6125,
+        "buy_count": 86,
+        "sell_count": 86,
+        "trade_count": 172,
+        "win_count": 77,
+        "loss_count": 95,
+        "initial_cash": 1000000,
+        "final_value": 998091.2999999999,
+        "net_pnl": -1908.7000000000698,
+        "total_return_pct": -0.19087000000000964,
+        "total_trades": 172,
+        "won": 77,
+        "lost": 95,
+        "win_rate": 44.76744186046512,
+        "profit_factor": 0.7563258010979198,
+        "max_drawdown": 0.24864127379173892,
+        "sharpe_ratio": -7.159352657329188,
+        "annual_return_pct": -10.695336844245752,
+        "sqn": -0.9355235125625242
+      },
+      "new_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6125,
+        "buy_count": 86,
+        "sell_count": 86,
+        "trade_count": 171,
+        "win_count": 68,
+        "loss_count": 103,
+        "initial_cash": 1000000,
+        "final_value": 1009002.3999999993,
+        "net_pnl": 9002.399999999325,
+        "total_return_pct": 0.90023999999993,
+        "total_trades": 172,
+        "won": 68,
+        "lost": 103,
+        "win_rate": 39.53488372093023,
+        "profit_factor": 1.3256832202674955,
+        "max_drawdown": 0.49210133117839305,
+        "sharpe_ratio": 7.856100421551757,
+        "annual_return_pct": 69.99871136659422,
+        "sqn": 1.1354976128545076
+      },
+      "trace_bar_count": 6125,
+      "first_difference": {
+        "index": 4,
+        "old": [
+          "2025-12-03T03:15:00",
+          4204.6,
+          0.0,
+          0.0,
+          4204.6,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ],
+        "new": [
+          "2025-12-03T03:15:00",
+          4204.6,
+          0.0,
+          4204.6,
+          0.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ]
+      },
+      "independent": [
+        {
+          "time": "2025-12-03T03:15:00",
+          "previous_up": 0.0,
+          "previous_down": 4212.929985403969,
+          "current_up": 4204.6,
+          "current_down": 0.0,
+          "expected_buy": 4204.6,
+          "expected_sell": 0,
+          "observed_buy": 4204.6,
+          "observed_sell": 0.0
+        }
+      ]
+    },
+    "brake_ma": {
+      "source": {
+        "file": "indicators/contrib/shared_strategy_indicators.py",
+        "old_sha256": "0d37b925f31162753e3b2433218aed0893efab12f4df5b7cf33599a9df1972ed",
+        "new_sha256": "dc070fac7629c20c43c678324c085e9c41957bc24c3296077a3cf8e7ce68bfb5"
+      },
+      "strategy_sha256": "4d1a4af9d6e951c7b67bb25e9404daeac4120b01b1dc6758d321b11dac884a9c",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6125,
+        "buy_count": 86,
+        "sell_count": 86,
+        "trade_count": 172,
+        "win_count": 77,
+        "loss_count": 95,
+        "initial_cash": 1000000,
+        "final_value": 998091.2999999999,
+        "net_pnl": -1908.7000000000698,
+        "total_return_pct": -0.19087000000000964,
+        "total_trades": 172,
+        "won": 77,
+        "lost": 95,
+        "win_rate": 44.76744186046512,
+        "profit_factor": 0.7563258010979198,
+        "max_drawdown": 0.24864127379173892,
+        "sharpe_ratio": -7.159352657329188,
+        "annual_return_pct": -10.695336844245752,
+        "sqn": -0.9355235125625242
+      },
+      "new_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6125,
+        "buy_count": 86,
+        "sell_count": 86,
+        "trade_count": 171,
+        "win_count": 68,
+        "loss_count": 103,
+        "initial_cash": 1000000,
+        "final_value": 1009002.3999999993,
+        "net_pnl": 9002.399999999325,
+        "total_return_pct": 0.90023999999993,
+        "total_trades": 172,
+        "won": 68,
+        "lost": 103,
+        "win_rate": 39.53488372093023,
+        "profit_factor": 1.3256832202674955,
+        "max_drawdown": 0.49210133117839305,
+        "sharpe_ratio": 7.856100421551757,
+        "annual_return_pct": 69.99871136659422,
+        "sqn": 1.1354976128545076
+      },
+      "trace_bar_count": 6125,
+      "first_difference": {
+        "index": 4,
+        "old": [
+          "2025-12-03T03:15:00",
+          4204.6,
+          0.0,
+          0.0,
+          4204.6,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ],
+        "new": [
+          "2025-12-03T03:15:00",
+          4204.6,
+          0.0,
+          4204.6,
+          0.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ]
+      },
+      "independent": [
+        {
+          "time": "2025-12-03T03:15:00",
+          "previous_up": 0.0,
+          "previous_down": 4212.929985403969,
+          "current_up": 4204.6,
+          "current_down": 0.0,
+          "expected_buy": 4204.6,
+          "expected_sell": 0,
+          "observed_buy": 4204.6,
+          "observed_sell": 0.0
+        }
+      ]
+    },
+    "brakeparb": {
+      "source": {
+        "file": "indicators/contrib/brake_parb_indicator.py",
+        "old_sha256": "1da76a1006392aeb522f11cca6a8549c6b73d68a8612bbd18447a8b2ab87bb70",
+        "new_sha256": "3548ab1f7e630ae034d15b057c703caffedb37aca9521c0b9d08e398f5ceee61"
+      },
+      "strategy_sha256": "fcf2f8063b888ecd479395db19ecba0a7fdf6f1f01ef479ef55149724911ca9d",
+      "data_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "old_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6125,
+        "buy_count": 3,
+        "sell_count": 4,
+        "trade_count": 6,
+        "win_count": 6,
+        "loss_count": 0,
+        "initial_cash": 1000000,
+        "final_value": 993265.7999999952,
+        "net_pnl": -6734.200000004843,
+        "total_return_pct": -0.6734200000004797,
+        "total_trades": 7,
+        "won": 6,
+        "lost": 0,
+        "win_rate": 85.71428571428571,
+        "profit_factor": null,
+        "max_drawdown": 1.3267360965290804,
+        "sharpe_ratio": -5.807390671072798,
+        "annual_return_pct": -32.97206190297102,
+        "sqn": 4.2805000948461105
+      },
+      "new_metrics": {
+        "fromdate": "2025-12-03 01:15:00",
+        "todate": "2026-03-10 09:00:00",
+        "bars": 6129,
+        "bar_num": 6125,
+        "buy_count": 4,
+        "sell_count": 3,
+        "trade_count": 6,
+        "win_count": 0,
+        "loss_count": 6,
+        "initial_cash": 1000000,
+        "final_value": 1006734.2000000048,
+        "net_pnl": 6734.200000004843,
+        "total_return_pct": 0.6734200000004797,
+        "total_trades": 7,
+        "won": 0,
+        "lost": 6,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "max_drawdown": 1.1206225634741318,
+        "sharpe_ratio": 5.890854395450154,
+        "annual_return_pct": 48.7914684442469,
+        "sqn": -4.2805000948461105
+      },
+      "trace_bar_count": 6125,
+      "first_difference": {
+        "index": 4,
+        "old": [
+          "2025-12-03T03:15:00",
+          0.0,
+          4204.5999,
+          4204.5999,
+          0.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ],
+        "new": [
+          "2025-12-03T03:15:00",
+          4204.5999,
+          0.0,
+          4204.5999,
+          0.0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0
+        ]
+      },
+      "independent": [
+        {
+          "time": "2025-12-03T03:15:00",
+          "previous_up": 0.0,
+          "previous_down": 4212.929320577137,
+          "current_up": 4204.5999,
+          "current_down": 0.0,
+          "expected_buy": 4204.5999,
+          "expected_sell": 0,
+          "observed_buy": 4204.5999,
+          "observed_sell": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "new",
+    "runonce": false,
+    "bar_num": 451,
+    "buy_count": 5,
+    "sell_count": 5,
+    "final_value": 102368.06249231,
+    "sharpe": 0.6535299164223676,
+    "annual_return": 0.011865758614391996,
+    "max_drawdown": 2.48905478163554,
+    "fit_period": 20,
+    "last_slope": 0.4231245784662456,
+    "last_intercept": 8.678886146731031,
+    "last_spread": 0.9406593416924665,
+    "last_zscore": 1.3066635143721668,
+    "oracle_slope_10": 0.6427905722591125,
+    "oracle_slope_20": 0.42312457846624607
+  },
+  {
+    "mode": "new",
+    "runonce": true,
+    "bar_num": 451,
+    "buy_count": 5,
+    "sell_count": 5,
+    "final_value": 102368.06249231,
+    "sharpe": 0.6535299164223676,
+    "annual_return": 0.011865758614391996,
+    "max_drawdown": 2.48905478163554,
+    "fit_period": 20,
+    "last_slope": 0.4231245784662456,
+    "last_intercept": 8.678886146731031,
+    "last_spread": 0.9406593416924665,
+    "last_zscore": 1.3066635143721668,
+    "oracle_slope_10": 0.6427905722591125,
+    "oracle_slope_20": 0.42312457846624607
+  }
+]

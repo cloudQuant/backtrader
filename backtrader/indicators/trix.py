@@ -140,6 +140,9 @@ class TrixSignal(Trix):
       - http://stockcharts.com/school/doku.php?id=chart_school:technical_indicators:trix
     """
 
+    # Do not let subclass registration replace the public TRIX alias with
+    # this longer-warmup, two-line variant.
+    alias = ()
     lines = ("signal",)
     params = (("sigperiod", 9),)
 
@@ -179,5 +182,20 @@ class TrixSignal(Trix):
         seed = self._minperiod - 1
         if start <= seed < min(end, len(trix)):
             out[seed] = sum(trix[seed - self.p.sigperiod + 1 : seed + 1]) / self.p.sigperiod
-        for i in range(max(start, seed + 1), min(end, len(trix))):
-            out[i] = out[i - 1] * self.signal_alpha1 + trix[i] * self.signal_alpha
+        first = max(start, seed + 1)
+        if first >= min(end, len(trix)):
+            return
+        previous = out[first - 1]
+        if previous != previous:
+            # An independently requested segment may not have a computed
+            # signal prefix. Reconstruct its state without writing that prefix.
+            ema3 = self.ema3.lines[0].array
+            previous = sum(
+                self._value_at(i, ema3)
+                for i in range(seed - self.p.sigperiod + 1, seed + 1)
+            ) / self.p.sigperiod
+            for i in range(seed + 1, first):
+                previous = previous * self.signal_alpha1 + self._value_at(i, ema3) * self.signal_alpha
+        for i in range(first, min(end, len(trix))):
+            previous = previous * self.signal_alpha1 + trix[i] * self.signal_alpha
+            out[i] = previous

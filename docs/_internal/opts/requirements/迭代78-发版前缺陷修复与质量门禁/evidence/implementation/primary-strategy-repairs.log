@@ -1,0 +1,18 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 52%]
+................................................................         [100%]
+=============================== warnings summary ===============================
+../../../opt/anaconda3/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+../../../opt/anaconda3/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+../../../opt/anaconda3/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+../../../opt/anaconda3/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+../../../opt/anaconda3/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+  /Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /tmp/iteration78-implementation/primary-strategy-repairs.xml -
+136 passed, 5 warnings in 9.88s

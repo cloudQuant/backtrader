@@ -1,6 +1,9 @@
 """Test cases for TimeLine MA Futures Strategy
 
-Test the TimeLine MA strategy using rebar futures data RB889.csv
+Test the TimeLine MA strategy using rebar futures data RB889.csv.
+The input has no exchange trading-day field; TimeLine uses explicit wall-clock
+windows ending at 15:00, so a weekend gap crosses a window boundary. These
+results are a wall-clock simulation, not an exchange trading-day benchmark.
 - Use PandasData to load single contract data
 - Intraday strategy based on time average price line and moving average filter, with trailing stop loss
 """
@@ -332,15 +335,14 @@ def test_timeline_ma_strategy(runonce):
 
     # Assert test results (exact values) - based on data after 2020-06-01
     assert strat.bar_num == 19481, f"Expected bar_num=19481, got {strat.bar_num}"
-    assert strat.buy_count == 162, f"Expected buy_count=162, got {strat.buy_count}"
-    assert strat.sell_count == 119, f"Expected sell_count=119, got {strat.sell_count}"
-    assert total_trades == 281, f"Expected total_trades=281, got {total_trades}"
+    assert strat.buy_count == 167, f"Expected buy_count=167, got {strat.buy_count}"
+    assert strat.sell_count == 121, f"Expected sell_count=121, got {strat.sell_count}"
+    assert total_trades == 288, f"Expected total_trades=288, got {total_trades}"
     assert total_trades > 0, "trade count must be > 0"
-    # assert sharpe_ratio is None or -20 < sharpe_ratio < 20, f"Expected sharpe_ratio=0.691750545190999, got {sharpe_ratio}"
-    assert abs(sharpe_ratio - 0.19464996569754328) < 1e-6, f"Expected sharpe_ratio=0.195, got {sharpe_ratio}"
-    assert abs(annual_return - 0.0180465724397756) < 1e-6, f"Expected annual_return=0.0180465724397756, got {annual_return}"
-    assert abs(max_drawdown - 0.17075848708181204) < 1e-6, f"Expected max_drawdown=0.17075848708181204, got {max_drawdown}"
-    assert abs(final_value - 1020651.1042944718) < 0.01, f"Expected final_value=1020651.1042944718, got {final_value}"
+    assert abs(sharpe_ratio - (-0.03579235444840332)) < 1e-6, f"Unexpected sharpe_ratio={sharpe_ratio}"
+    assert abs(annual_return - (-0.015962075999402418)) < 1e-6, f"Unexpected annual_return={annual_return}"
+    assert abs(max_drawdown - 0.1730556636229765) < 1e-6, f"Unexpected max_drawdown={max_drawdown}"
+    assert abs(final_value - 981778.5220043405) < 0.01, f"Unexpected final_value={final_value}"
 
     print("\nAll tests passed!")
 

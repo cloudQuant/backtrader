@@ -1,0 +1,16 @@
+Loaded 6129 bars: 2025-12-03 01:15:00 -> 2026-03-10 09:00:00
+
+Starting backtest...
+2025-12-03T03:30:00, buy up=4204.60005 down=0.00000
+2025-12-03T08:15:00, close long & sell up=0.00000 down=4228.80995
+2025-12-03T08:30:00, trade closed pnl=-89.80
+2025-12-03T16:15:00, close short & buy up=4194.61005 down=0.00000
+2025-12-03T16:30:00, trade closed pnl=-190.30
+2025-12-04T05:30:00, close long & sell up=0.00000 down=4241.34995
+2025-12-04T05:45:00, trade closed pnl=-334.90
+2025-12-05T17:15:00, close short & buy up=4175.07005 down=0.00000
+2025-12-05T17:30:00, trade closed pnl=-463.30
+2025-12-09T08:30:00, close long & sell up=0.00000 down=4259.09995
+2025-12-09T08:45:00, trade closed pnl=-609.60
+2025-12-11T18:15:00, close short & buy up=4174.22005 down=0.00000
+2025-12-11T18:30:00, trade closed pnl=-772.20

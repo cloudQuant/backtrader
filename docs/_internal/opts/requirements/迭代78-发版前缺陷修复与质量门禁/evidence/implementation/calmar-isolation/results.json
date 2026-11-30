@@ -1,0 +1,427 @@
+{
+  "candidate_git_sha": "715cea73d14486fe3ee8565ca0b0ad4212c65335",
+  "input_data": "/Users/yunjinqi/Documents/new_projects/backtrader/tests/datas/yhoo-1996-2014.txt",
+  "input_sha256": "6aa6b8cc0f213ebe34ecf99d37b7a8eabc2cae087e336ab80a2390018e25e8c8",
+  "strategy_file": "/Users/yunjinqi/Documents/new_projects/backtrader/tests/functional/strategies/misc/test_49_calmar_analyzer.py",
+  "strategy_sha256": "ef24a8725a485c84ee045cf4ce2f44e9bcb37dc5bd66acc25118098c0abab42c",
+  "current_calmar_sha256": "7e3f73b47571257a5c5f6f635f4a926342883706998de8b9b0a5e58e016063b2",
+  "old_calmar_git": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "old_calmar_sha256": "8bea7697acd8c05c1da9075c2cf9e4256887370aae8bbddabc9cf9ce969869e3",
+  "results": [
+    {
+      "runonce": true,
+      "bars": 1460,
+      "buys": 16,
+      "sells": 15,
+      "final_value": 98020.0,
+      "monthly_count": 72,
+      "window_start_month": "2007-12",
+      "window_end_month": "2010-12",
+      "start_equity": 98506.0,
+      "end_equity": 98020.0,
+      "maxdrawdown": 0.007562991086837334,
+      "peak_month": "2007-12",
+      "trough_month": "2010-09",
+      "cagr": -0.0016472819216585277,
+      "independent_calmar": -0.21780825902670506,
+      "new_calmar": -0.21780825902670506,
+      "old_calmar": -4.713556837089328e-05,
+      "points": [
+        {
+          "month": "2007-12",
+          "last_dt": "2007-12-31",
+          "equity": 98506.0
+        },
+        {
+          "month": "2008-01",
+          "last_dt": "2008-01-31",
+          "equity": 98506.0
+        },
+        {
+          "month": "2008-02",
+          "last_dt": "2008-02-29",
+          "equity": 98303.0
+        },
+        {
+          "month": "2008-03",
+          "last_dt": "2008-03-31",
+          "equity": 98418.0
+        },
+        {
+          "month": "2008-04",
+          "last_dt": "2008-04-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-05",
+          "last_dt": "2008-05-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-06",
+          "last_dt": "2008-06-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-07",
+          "last_dt": "2008-07-31",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-08",
+          "last_dt": "2008-08-29",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-09",
+          "last_dt": "2008-09-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-10",
+          "last_dt": "2008-10-31",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-11",
+          "last_dt": "2008-11-28",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-12",
+          "last_dt": "2008-12-31",
+          "equity": 98237.0
+        },
+        {
+          "month": "2009-01",
+          "last_dt": "2009-01-30",
+          "equity": 98190.0
+        },
+        {
+          "month": "2009-02",
+          "last_dt": "2009-02-27",
+          "equity": 98240.0
+        },
+        {
+          "month": "2009-03",
+          "last_dt": "2009-03-31",
+          "equity": 98198.0
+        },
+        {
+          "month": "2009-04",
+          "last_dt": "2009-04-30",
+          "equity": 98346.0
+        },
+        {
+          "month": "2009-05",
+          "last_dt": "2009-05-29",
+          "equity": 98501.0
+        },
+        {
+          "month": "2009-06",
+          "last_dt": "2009-06-30",
+          "equity": 98483.0
+        },
+        {
+          "month": "2009-07",
+          "last_dt": "2009-07-31",
+          "equity": 98054.0
+        },
+        {
+          "month": "2009-08",
+          "last_dt": "2009-08-31",
+          "equity": 98076.0
+        },
+        {
+          "month": "2009-09",
+          "last_dt": "2009-09-30",
+          "equity": 98134.0
+        },
+        {
+          "month": "2009-10",
+          "last_dt": "2009-10-30",
+          "equity": 97943.0
+        },
+        {
+          "month": "2009-11",
+          "last_dt": "2009-11-30",
+          "equity": 97961.0
+        },
+        {
+          "month": "2009-12",
+          "last_dt": "2009-12-31",
+          "equity": 97956.0
+        },
+        {
+          "month": "2010-01",
+          "last_dt": "2010-01-29",
+          "equity": 97779.0
+        },
+        {
+          "month": "2010-02",
+          "last_dt": "2010-02-26",
+          "equity": 97779.0
+        },
+        {
+          "month": "2010-03",
+          "last_dt": "2010-03-31",
+          "equity": 97785.0
+        },
+        {
+          "month": "2010-04",
+          "last_dt": "2010-04-30",
+          "equity": 97785.0
+        },
+        {
+          "month": "2010-05",
+          "last_dt": "2010-05-28",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-06",
+          "last_dt": "2010-06-30",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-07",
+          "last_dt": "2010-07-30",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-08",
+          "last_dt": "2010-08-31",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-09",
+          "last_dt": "2010-09-30",
+          "equity": 97761.0
+        },
+        {
+          "month": "2010-10",
+          "last_dt": "2010-10-29",
+          "equity": 97993.0
+        },
+        {
+          "month": "2010-11",
+          "last_dt": "2010-11-30",
+          "equity": 97926.0
+        },
+        {
+          "month": "2010-12",
+          "last_dt": "2010-12-30",
+          "equity": 98020.0
+        }
+      ]
+    },
+    {
+      "runonce": false,
+      "bars": 1460,
+      "buys": 16,
+      "sells": 15,
+      "final_value": 98020.0,
+      "monthly_count": 72,
+      "window_start_month": "2007-12",
+      "window_end_month": "2010-12",
+      "start_equity": 98506.0,
+      "end_equity": 98020.0,
+      "maxdrawdown": 0.007562991086837334,
+      "peak_month": "2007-12",
+      "trough_month": "2010-09",
+      "cagr": -0.0016472819216585277,
+      "independent_calmar": -0.21780825902670506,
+      "new_calmar": -0.21780825902670506,
+      "old_calmar": -4.713556837089328e-05,
+      "points": [
+        {
+          "month": "2007-12",
+          "last_dt": "2007-12-31",
+          "equity": 98506.0
+        },
+        {
+          "month": "2008-01",
+          "last_dt": "2008-01-31",
+          "equity": 98506.0
+        },
+        {
+          "month": "2008-02",
+          "last_dt": "2008-02-29",
+          "equity": 98303.0
+        },
+        {
+          "month": "2008-03",
+          "last_dt": "2008-03-31",
+          "equity": 98418.0
+        },
+        {
+          "month": "2008-04",
+          "last_dt": "2008-04-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-05",
+          "last_dt": "2008-05-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-06",
+          "last_dt": "2008-06-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-07",
+          "last_dt": "2008-07-31",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-08",
+          "last_dt": "2008-08-29",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-09",
+          "last_dt": "2008-09-30",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-10",
+          "last_dt": "2008-10-31",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-11",
+          "last_dt": "2008-11-28",
+          "equity": 98330.0
+        },
+        {
+          "month": "2008-12",
+          "last_dt": "2008-12-31",
+          "equity": 98237.0
+        },
+        {
+          "month": "2009-01",
+          "last_dt": "2009-01-30",
+          "equity": 98190.0
+        },
+        {
+          "month": "2009-02",
+          "last_dt": "2009-02-27",
+          "equity": 98240.0
+        },
+        {
+          "month": "2009-03",
+          "last_dt": "2009-03-31",
+          "equity": 98198.0
+        },
+        {
+          "month": "2009-04",
+          "last_dt": "2009-04-30",
+          "equity": 98346.0
+        },
+        {
+          "month": "2009-05",
+          "last_dt": "2009-05-29",
+          "equity": 98501.0
+        },
+        {
+          "month": "2009-06",
+          "last_dt": "2009-06-30",
+          "equity": 98483.0
+        },
+        {
+          "month": "2009-07",
+          "last_dt": "2009-07-31",
+          "equity": 98054.0
+        },
+        {
+          "month": "2009-08",
+          "last_dt": "2009-08-31",
+          "equity": 98076.0
+        },
+        {
+          "month": "2009-09",
+          "last_dt": "2009-09-30",
+          "equity": 98134.0
+        },
+        {
+          "month": "2009-10",
+          "last_dt": "2009-10-30",
+          "equity": 97943.0
+        },
+        {
+          "month": "2009-11",
+          "last_dt": "2009-11-30",
+          "equity": 97961.0
+        },
+        {
+          "month": "2009-12",
+          "last_dt": "2009-12-31",
+          "equity": 97956.0
+        },
+        {
+          "month": "2010-01",
+          "last_dt": "2010-01-29",
+          "equity": 97779.0
+        },
+        {
+          "month": "2010-02",
+          "last_dt": "2010-02-26",
+          "equity": 97779.0
+        },
+        {
+          "month": "2010-03",
+          "last_dt": "2010-03-31",
+          "equity": 97785.0
+        },
+        {
+          "month": "2010-04",
+          "last_dt": "2010-04-30",
+          "equity": 97785.0
+        },
+        {
+          "month": "2010-05",
+          "last_dt": "2010-05-28",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-06",
+          "last_dt": "2010-06-30",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-07",
+          "last_dt": "2010-07-30",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-08",
+          "last_dt": "2010-08-31",
+          "equity": 97777.0
+        },
+        {
+          "month": "2010-09",
+          "last_dt": "2010-09-30",
+          "equity": 97761.0
+        },
+        {
+          "month": "2010-10",
+          "last_dt": "2010-10-29",
+          "equity": 97993.0
+        },
+        {
+          "month": "2010-11",
+          "last_dt": "2010-11-30",
+          "equity": 97926.0
+        },
+        {
+          "month": "2010-12",
+          "last_dt": "2010-12-30",
+          "equity": 98020.0
+        }
+      ]
+    }
+  ],
+  "strategy_file_sha256_note": "strategy_sha256 identifies pre-assertion-update file used in isolation; the strategy class and inputs are unchanged by updating the result assertion and docstring.",
+  "test_after_assertion_update_sha256": "d85f08bc319ec48191fa376b6ce949ac1bff88794910aa69d326dba4f3d7d0a1",
+  "test_after_assertion_update": "70 passed, 1 asyncio configuration warning; see tests.log; no plugin autoload; includes runonce True and False"
+}

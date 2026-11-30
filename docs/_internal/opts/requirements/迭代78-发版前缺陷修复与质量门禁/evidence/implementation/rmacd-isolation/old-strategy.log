@@ -1,0 +1,3586 @@
+Loaded 6129 bars: 2025-12-03 01:15:00 -> 2026-03-10 09:00:00
+
+Starting backtest...
+2025-12-03T21:45:00, sell macd=49.4227 signal=44.1769
+2025-12-03T22:00:00, close short macd=48.4842 signal=44.2251
+2025-12-03T22:15:00, trade closed pnl=10.60
+2025-12-03T23:15:00, buy macd=50.7398 signal=48.4079
+2025-12-03T23:30:00, close long & sell macd=47.6278 signal=48.9973
+2025-12-03T23:45:00, trade closed pnl=-29.10
+2025-12-03T23:45:00, close short & buy macd=50.6226 signal=49.4254
+2025-12-04T00:00:00, trade closed pnl=-25.70
+2025-12-04T00:00:00, close long & sell macd=43.4640 signal=48.7634
+2025-12-04T01:15:00, trade closed pnl=-55.40
+2025-12-04T01:15:00, close short & buy macd=47.6352 signal=48.6690
+2025-12-04T01:30:00, trade closed pnl=-24.90
+2025-12-04T01:30:00, close long macd=48.2900 signal=48.2893
+2025-12-04T01:45:00, trade closed pnl=5.00
+2025-12-04T01:45:00, sell macd=47.4368 signal=47.9327
+2025-12-04T02:00:00, close short & buy macd=48.8543 signal=47.9167
+2025-12-04T02:15:00, trade closed pnl=-10.80
+2025-12-04T02:15:00, close long & sell macd=49.6117 signal=48.2536
+2025-12-04T02:30:00, trade closed pnl=5.10
+2025-12-04T02:30:00, close short macd=55.3342 signal=48.7641
+2025-12-04T02:45:00, trade closed pnl=-39.10
+2025-12-04T04:15:00, buy macd=42.5319 signal=53.1742
+2025-12-04T04:30:00, close long macd=44.5480 signal=52.6116
+2025-12-04T04:45:00, trade closed pnl=12.10
+2025-12-04T06:30:00, sell macd=41.6374 signal=37.4214
+2025-12-04T06:45:00, close short macd=39.8127 signal=36.8952
+2025-12-04T07:00:00, trade closed pnl=12.30
+2025-12-04T07:30:00, buy macd=42.2222 signal=38.0878
+2025-12-04T07:45:00, close long & sell macd=28.0830 signal=37.7925
+2025-12-04T08:00:00, trade closed pnl=-125.70
+2025-12-04T08:00:00, close short & buy macd=25.7833 signal=36.4843
+2025-12-04T08:15:00, trade closed pnl=31.90
+2025-12-04T08:15:00, close long macd=25.1762 signal=35.2326
+2025-12-04T08:30:00, trade closed pnl=-7.30
+2025-12-04T09:00:00, sell macd=43.3441 signal=34.7258
+2025-12-04T09:15:00, close short macd=46.8230 signal=35.5379
+2025-12-04T09:30:00, trade closed pnl=-22.40
+2025-12-04T11:15:00, buy macd=45.8235 signal=45.6135
+2025-12-04T11:30:00, close long & sell macd=49.1269 signal=45.8695
+2025-12-04T11:45:00, trade closed pnl=19.10
+2025-12-04T11:45:00, close short macd=56.0747 signal=47.3078
+2025-12-04T12:00:00, trade closed pnl=-54.90
+2025-12-04T13:45:00, buy macd=56.5482 signal=57.8100
+2025-12-04T14:00:00, close long macd=53.7291 signal=57.5494
+2025-12-04T14:15:00, trade closed pnl=-16.70
+2025-12-04T15:45:00, sell macd=45.7143 signal=48.2489
+2025-12-04T16:00:00, close short & buy macd=53.6443 signal=47.9263
+2025-12-04T16:15:00, trade closed pnl=-64.70
+2025-12-04T16:15:00, close long & sell macd=60.1044 signal=48.6346
+2025-12-04T16:30:00, trade closed pnl=64.80
+2025-12-04T16:30:00, close short macd=62.9592 signal=49.3195
+2025-12-04T16:45:00, trade closed pnl=-33.10
+2025-12-04T19:30:00, buy macd=57.6716 signal=61.1382
+2025-12-04T19:45:00, close long macd=60.2011 signal=61.2934
+2025-12-04T20:00:00, trade closed pnl=26.10
+2025-12-04T20:15:00, sell macd=58.7668 signal=61.5372
+2025-12-04T20:30:00, close short & buy macd=57.5316 signal=60.8666
+2025-12-04T20:45:00, trade closed pnl=11.60
+2025-12-04T20:45:00, close long macd=54.9527 signal=59.3681
+2025-12-04T21:00:00, trade closed pnl=-13.10
+2025-12-04T23:15:00, sell macd=53.0155 signal=49.7732
+2025-12-04T23:30:00, close short macd=51.2714 signal=50.5657
+2025-12-04T23:45:00, trade closed pnl=7.80
+2025-12-05T01:15:00, buy macd=49.6157 signal=51.1213
+2025-12-05T01:30:00, close long macd=49.3821 signal=51.1220
+2025-12-05T01:45:00, trade closed pnl=1.10
+2025-12-05T02:30:00, sell macd=44.5722 signal=49.1284
+2025-12-05T02:45:00, close short & buy macd=43.0606 signal=48.2161
+2025-12-05T03:00:00, trade closed pnl=8.90
+2025-12-05T03:00:00, close long macd=36.8209 signal=46.3613
+2025-12-05T03:15:00, trade closed pnl=-33.40
+2025-12-05T04:15:00, sell macd=44.0743 signal=40.9181
+2025-12-05T04:30:00, close short macd=37.7423 signal=39.3583
+2025-12-05T04:45:00, trade closed pnl=42.00
+2025-12-05T04:45:00, buy macd=50.8351 signal=40.0542
+2025-12-05T05:00:00, close long & sell macd=55.3094 signal=41.4151
+2025-12-05T05:15:00, trade closed pnl=28.90
+2025-12-05T05:15:00, close short macd=48.1145 signal=42.6700
+2025-12-05T05:30:00, trade closed pnl=44.50
+2025-12-05T09:15:00, buy macd=71.2744 signal=70.2834
+2025-12-05T09:30:00, close long & sell macd=74.1603 signal=71.3501
+2025-12-05T09:45:00, trade closed pnl=27.20
+2025-12-05T09:45:00, close short macd=61.3173 signal=70.5532
+2025-12-05T10:00:00, trade closed pnl=54.10
+2025-12-05T10:00:00, buy macd=60.6378 signal=69.5967
+2025-12-05T10:15:00, close long macd=57.8269 signal=68.2922
+2025-12-05T10:30:00, trade closed pnl=-13.80
+2025-12-05T12:00:00, sell macd=56.3688 signal=55.5371
+2025-12-05T12:15:00, close short macd=58.0299 signal=55.2473
+2025-12-05T12:30:00, trade closed pnl=-9.60
+2025-12-05T13:15:00, buy macd=57.0385 signal=55.4308
+2025-12-05T13:30:00, close long & sell macd=48.9149 signal=55.5956
+2025-12-05T13:45:00, trade closed pnl=-29.30
+2025-12-05T13:45:00, close short & buy macd=53.0126 signal=55.6445
+2025-12-05T14:00:00, trade closed pnl=-17.10
+2025-12-05T14:00:00, close long macd=54.7997 signal=55.2976
+2025-12-05T14:15:00, trade closed pnl=6.90
+2025-12-05T14:30:00, sell macd=55.5314 signal=55.3468
+2025-12-05T14:45:00, close short macd=57.8397 signal=55.4042
+2025-12-05T15:00:00, trade closed pnl=-9.70
+2025-12-05T16:45:00, buy macd=65.5189 signal=66.5559
+2025-12-05T17:00:00, close long macd=72.0917 signal=68.1395
+2025-12-05T17:15:00, trade closed pnl=57.50
+2025-12-05T17:15:00, sell macd=66.2468 signal=68.3431
+2025-12-05T17:30:00, close short & buy macd=74.1138 signal=69.6605
+2025-12-05T17:45:00, trade closed pnl=-90.70
+2025-12-05T17:45:00, close long & sell macd=77.3851 signal=70.4777
+2025-12-05T18:00:00, trade closed pnl=52.20
+2025-12-05T18:00:00, close short macd=60.5115 signal=69.2769
+2025-12-05T18:15:00, trade closed pnl=100.60
+2025-12-05T18:15:00, buy macd=31.3348 signal=64.6976
+2025-12-05T18:30:00, close long macd=41.5665 signal=60.8702
+2025-12-05T18:45:00, trade closed pnl=126.40
+2025-12-05T20:15:00, sell macd=44.9081 signal=41.0663
+2025-12-05T20:30:00, close short macd=41.2437 signal=42.1673
+2025-12-05T20:45:00, trade closed pnl=52.80
+2025-12-05T20:45:00, buy macd=40.7499 signal=42.0766
+2025-12-05T21:00:00, close long macd=38.3811 signal=42.0361
+2025-12-05T21:15:00, trade closed pnl=-36.70
+2025-12-08T01:15:00, sell macd=35.2940 signal=33.9230
+2025-12-08T01:30:00, close short macd=41.4764 signal=34.4891
+2025-12-08T01:45:00, trade closed pnl=-34.90
+2025-12-08T04:15:00, buy macd=41.4652 signal=49.8529
+2025-12-08T04:30:00, close long macd=46.2284 signal=49.3987
+2025-12-08T04:45:00, trade closed pnl=27.90
+2025-12-08T05:00:00, sell macd=54.4371 signal=49.4426
+2025-12-08T05:15:00, close short macd=56.6712 signal=49.3832
+2025-12-08T05:30:00, trade closed pnl=-14.70
+2025-12-08T07:15:00, buy macd=52.9112 signal=54.7869
+2025-12-08T07:30:00, close long macd=46.8659 signal=53.6975
+2025-12-08T07:45:00, trade closed pnl=-24.00
+2025-12-08T08:00:00, sell macd=64.9978 signal=55.7094
+2025-12-08T08:15:00, close short macd=60.9091 signal=56.2272
+2025-12-08T08:30:00, trade closed pnl=19.10
+2025-12-08T09:30:00, buy macd=55.3339 signal=59.6114
+2025-12-08T09:45:00, close long macd=46.8773 signal=59.6126
+2025-12-08T10:00:00, trade closed pnl=-39.40
+2025-12-08T11:45:00, sell macd=44.1754 signal=46.6531
+2025-12-08T12:00:00, close short & buy macd=44.4077 signal=46.3787
+2025-12-08T12:15:00, trade closed pnl=0.30
+2025-12-08T12:15:00, close long macd=47.7180 signal=47.1258
+2025-12-08T12:30:00, trade closed pnl=15.20
+2025-12-08T12:30:00, sell macd=41.0327 signal=46.0369
+2025-12-08T12:45:00, close short & buy macd=41.8853 signal=45.4919
+2025-12-08T13:00:00, trade closed pnl=-3.60
+2025-12-08T13:00:00, close long macd=36.6764 signal=44.4448
+2025-12-08T13:15:00, trade closed pnl=-29.50
+2025-12-08T13:45:00, sell macd=58.7775 signal=44.7708
+2025-12-08T14:00:00, close short macd=49.0177 signal=45.3089
+2025-12-08T14:15:00, trade closed pnl=47.90
+2025-12-08T15:30:00, buy macd=39.5292 signal=52.5598
+2025-12-08T15:45:00, close long macd=38.9057 signal=51.1157
+2025-12-08T16:00:00, trade closed pnl=-3.20
+2025-12-08T16:30:00, sell macd=50.8587 signal=48.5665
+2025-12-08T16:45:00, close short macd=37.5350 signal=46.7175
+2025-12-08T17:00:00, trade closed pnl=107.30
+2025-12-08T17:00:00, buy macd=35.6699 signal=44.5030
+2025-12-08T17:15:00, close long macd=23.4796 signal=40.7125
+2025-12-08T17:30:00, trade closed pnl=-185.70
+2025-12-08T17:45:00, sell macd=36.9778 signal=39.2121
+2025-12-08T18:00:00, close short & buy macd=34.6086 signal=38.7347
+2025-12-08T18:15:00, trade closed pnl=39.70
+2025-12-08T18:15:00, close long macd=35.7613 signal=38.5685
+2025-12-08T18:30:00, trade closed pnl=8.50
+2025-12-08T18:45:00, sell macd=45.9041 signal=37.4321
+2025-12-08T19:00:00, close short macd=44.2327 signal=38.1763
+2025-12-08T19:15:00, trade closed pnl=19.00
+2025-12-08T20:45:00, buy macd=45.3058 signal=44.7868
+2025-12-08T21:00:00, close long & sell macd=42.9216 signal=44.4554
+2025-12-08T21:15:00, trade closed pnl=-26.70
+2025-12-08T21:15:00, close short & buy macd=40.9953 signal=44.0957
+2025-12-08T21:30:00, trade closed pnl=19.40
+2025-12-08T21:30:00, close long macd=44.5390 signal=44.5180
+2025-12-08T21:45:00, trade closed pnl=24.70
+2025-12-08T21:45:00, sell macd=43.6248 signal=44.2825
+2025-12-08T22:00:00, close short & buy macd=43.5927 signal=44.3230
+2025-12-08T22:15:00, trade closed pnl=-0.20
+2025-12-08T22:15:00, close long macd=46.0208 signal=43.9630
+2025-12-08T22:30:00, trade closed pnl=15.60
+2025-12-08T22:30:00, sell macd=46.9768 signal=44.2265
+2025-12-08T22:45:00, close short macd=54.3856 signal=45.3736
+2025-12-08T23:00:00, trade closed pnl=-50.30
+2025-12-09T02:30:00, buy macd=50.4123 signal=51.5531
+2025-12-09T02:45:00, close long macd=50.1148 signal=51.7111
+2025-12-09T03:00:00, trade closed pnl=0.20
+2025-12-09T03:30:00, sell macd=54.0046 signal=53.0664
+2025-12-09T03:45:00, close short macd=57.0689 signal=53.5040
+2025-12-09T04:00:00, trade closed pnl=-14.30
+2025-12-09T04:30:00, buy macd=45.2828 signal=51.6727
+2025-12-09T04:45:00, close long macd=42.7484 signal=50.8212
+2025-12-09T05:00:00, trade closed pnl=-12.90
+2025-12-09T05:30:00, sell macd=60.8601 signal=51.2558
+2025-12-09T05:45:00, close short macd=52.6618 signal=51.1066
+2025-12-09T06:00:00, trade closed pnl=36.40
+2025-12-09T07:00:00, buy macd=38.1788 signal=50.0619
+2025-12-09T07:15:00, close long macd=36.9799 signal=49.2483
+2025-12-09T07:30:00, trade closed pnl=-7.30
+2025-12-09T09:00:00, sell macd=41.1827 signal=33.9307
+2025-12-09T09:15:00, close short macd=42.8354 signal=34.4480
+2025-12-09T09:30:00, trade closed pnl=-4.50
+2025-12-09T13:00:00, buy macd=66.6613 signal=67.6503
+2025-12-09T13:15:00, close long macd=62.6896 signal=67.9734
+2025-12-09T13:30:00, trade closed pnl=-16.30
+2025-12-09T15:15:00, sell macd=64.0333 signal=61.9520
+2025-12-09T15:30:00, close short macd=54.8849 signal=61.0848
+2025-12-09T15:45:00, trade closed pnl=33.70
+2025-12-09T15:45:00, buy macd=51.1256 signal=59.5697
+2025-12-09T16:00:00, close long macd=52.8838 signal=58.1064
+2025-12-09T16:15:00, trade closed pnl=8.50
+2025-12-09T17:00:00, sell macd=57.9016 signal=52.9827
+2025-12-09T17:15:00, close short macd=44.3433 signal=50.9713
+2025-12-09T17:30:00, trade closed pnl=93.60
+2025-12-09T17:30:00, buy macd=56.6545 signal=50.1514
+2025-12-09T17:45:00, close long & sell macd=55.0555 signal=50.1704
+2025-12-09T18:00:00, trade closed pnl=-9.90
+2025-12-09T18:00:00, close short macd=61.8104 signal=51.3576
+2025-12-09T18:15:00, trade closed pnl=-80.70
+2025-12-09T19:15:00, buy macd=55.5916 signal=57.8699
+2025-12-09T19:30:00, close long macd=51.5902 signal=58.6752
+2025-12-09T19:45:00, trade closed pnl=-36.40
+2025-12-09T21:15:00, sell macd=55.6122 signal=51.5650
+2025-12-09T21:30:00, close short macd=51.9429 signal=51.1596
+2025-12-09T21:45:00, trade closed pnl=25.30
+2025-12-09T22:45:00, buy macd=52.6988 signal=54.0636
+2025-12-09T23:00:00, close long macd=55.3618 signal=54.7218
+2025-12-09T23:15:00, trade closed pnl=20.40
+2025-12-09T23:15:00, sell macd=54.0830 signal=54.8149
+2025-12-09T23:30:00, close short & buy macd=51.7300 signal=54.3835
+2025-12-09T23:45:00, trade closed pnl=11.30
+2025-12-09T23:45:00, close long macd=49.1682 signal=54.0752
+2025-12-10T00:00:00, trade closed pnl=-14.50
+2025-12-10T01:45:00, sell macd=54.4547 signal=51.9664
+2025-12-10T02:00:00, close short macd=53.6065 signal=52.0672
+2025-12-10T02:15:00, trade closed pnl=4.30
+2025-12-10T02:30:00, buy macd=49.5937 signal=50.9128
+2025-12-10T02:45:00, close long macd=45.8697 signal=50.2617
+2025-12-10T03:00:00, trade closed pnl=-15.30
+2025-12-10T03:30:00, sell macd=64.9184 signal=53.4168
+2025-12-10T03:45:00, close short macd=54.0671 signal=53.5532
+2025-12-10T04:00:00, trade closed pnl=45.20
+2025-12-10T04:45:00, buy macd=61.8345 signal=56.3081
+2025-12-10T05:00:00, close long & sell macd=60.4988 signal=57.9336
+2025-12-10T05:15:00, trade closed pnl=-6.80
+2025-12-10T05:15:00, close short macd=46.4111 signal=57.7409
+2025-12-10T05:30:00, trade closed pnl=68.80
+2025-12-10T05:30:00, buy macd=43.2684 signal=55.6749
+2025-12-10T05:45:00, close long macd=41.7706 signal=53.1030
+2025-12-10T06:00:00, trade closed pnl=-10.10
+2025-12-10T08:00:00, sell macd=53.9964 signal=44.7522
+2025-12-10T08:15:00, close short macd=49.7639 signal=45.7868
+2025-12-10T08:30:00, trade closed pnl=20.50
+2025-12-10T08:45:00, buy macd=43.8459 signal=46.0012
+2025-12-10T09:00:00, close long macd=47.0032 signal=46.3419
+2025-12-10T09:15:00, trade closed pnl=11.30
+2025-12-10T09:15:00, sell macd=43.7411 signal=46.4204
+2025-12-10T09:30:00, close short & buy macd=47.3916 signal=47.6010
+2025-12-10T09:45:00, trade closed pnl=-14.90
+2025-12-10T09:45:00, close long macd=46.6729 signal=48.1110
+2025-12-10T10:00:00, trade closed pnl=-2.70
+2025-12-10T13:00:00, sell macd=32.8015 signal=30.9286
+2025-12-10T13:15:00, close short macd=38.8829 signal=31.6714
+2025-12-10T13:30:00, trade closed pnl=-19.70
+2025-12-10T15:30:00, buy macd=48.9630 signal=45.5948
+2025-12-10T15:45:00, close long & sell macd=58.5710 signal=47.9023
+2025-12-10T16:00:00, trade closed pnl=45.80
+2025-12-10T16:00:00, close short macd=53.8882 signal=49.5932
+2025-12-10T16:15:00, trade closed pnl=19.30
+2025-12-10T16:45:00, buy macd=47.5626 signal=50.4002
+2025-12-10T17:00:00, close long macd=40.3097 signal=49.4653
+2025-12-10T17:15:00, trade closed pnl=-51.70
+2025-12-10T18:45:00, sell macd=57.9809 signal=47.0912
+2025-12-10T19:00:00, close short macd=61.1012 signal=48.5955
+2025-12-10T19:15:00, trade closed pnl=-23.00
+2025-12-10T20:00:00, buy macd=51.6707 signal=52.1965
+2025-12-10T20:15:00, close long macd=50.4865 signal=53.0170
+2025-12-10T20:30:00, trade closed pnl=-6.10
+2025-12-10T21:30:00, sell macd=49.6032 signal=50.2748
+2025-12-10T21:45:00, close short & buy macd=39.8327 signal=48.7938
+2025-12-10T22:00:00, trade closed pnl=113.80
+2025-12-10T22:00:00, close long macd=61.1749 signal=49.9624
+2025-12-10T22:15:00, trade closed pnl=291.50
+2025-12-10T22:15:00, sell macd=68.8565 signal=51.8719
+2025-12-10T22:30:00, close short macd=66.9358 signal=53.6996
+2025-12-10T22:45:00, trade closed pnl=24.20
+2025-12-11T01:15:00, buy macd=58.9764 signal=63.8156
+2025-12-11T01:30:00, close long macd=59.4103 signal=62.7660
+2025-12-11T01:45:00, trade closed pnl=2.70
+2025-12-11T02:15:00, sell macd=71.0177 signal=62.6167
+2025-12-11T02:30:00, close short macd=68.7683 signal=63.2702
+2025-12-11T02:45:00, trade closed pnl=17.20
+2025-12-11T03:15:00, buy macd=64.8112 signal=64.5314
+2025-12-11T03:30:00, close long & sell macd=59.5323 signal=64.5932
+2025-12-11T03:45:00, trade closed pnl=-40.90
+2025-12-11T03:45:00, close short & buy macd=61.0877 signal=64.7795
+2025-12-11T04:00:00, trade closed pnl=-18.80
+2025-12-11T04:00:00, close long macd=61.4073 signal=64.7839
+2025-12-11T04:15:00, trade closed pnl=2.70
+2025-12-11T07:15:00, sell macd=37.4369 signal=37.6096
+2025-12-11T07:30:00, close short & buy macd=37.3112 signal=37.9732
+2025-12-11T07:45:00, trade closed pnl=0.50
+2025-12-11T07:45:00, close long macd=35.0317 signal=37.9902
+2025-12-11T08:00:00, trade closed pnl=-19.70
+2025-12-11T08:30:00, sell macd=44.4119 signal=37.4144
+2025-12-11T08:45:00, close short macd=44.9113 signal=38.3258
+2025-12-11T09:00:00, trade closed pnl=-1.40
+2025-12-11T10:45:00, buy macd=52.8970 signal=47.4480
+2025-12-11T11:00:00, close long & sell macd=51.2319 signal=48.1503
+2025-12-11T11:15:00, trade closed pnl=-8.00
+2025-12-11T11:15:00, close short macd=42.7414 signal=47.8423
+2025-12-11T11:30:00, trade closed pnl=45.30
+2025-12-11T11:30:00, buy macd=47.2709 signal=48.3805
+2025-12-11T11:45:00, close long macd=53.6966 signal=49.4456
+2025-12-11T12:00:00, trade closed pnl=34.50
+2025-12-11T12:00:00, sell macd=54.9885 signal=49.6809
+2025-12-11T12:15:00, close short macd=58.5262 signal=50.6529
+2025-12-11T12:30:00, trade closed pnl=-21.30
+2025-12-11T13:00:00, buy macd=50.9422 signal=50.9645
+2025-12-11T13:15:00, close long macd=47.8130 signal=50.5846
+2025-12-11T13:30:00, trade closed pnl=-16.10
+2025-12-11T14:45:00, sell macd=56.6599 signal=48.2339
+2025-12-11T15:00:00, close short macd=58.8308 signal=49.4637
+2025-12-11T15:15:00, trade closed pnl=-12.70
+2025-12-11T15:30:00, buy macd=45.1535 signal=48.2666
+2025-12-11T15:45:00, close long macd=55.8043 signal=49.2581
+2025-12-11T16:00:00, trade closed pnl=66.10
+2025-12-11T16:00:00, sell macd=57.5541 signal=50.4709
+2025-12-11T16:15:00, close short macd=64.8905 signal=53.2461
+2025-12-11T16:30:00, trade closed pnl=-62.20
+2025-12-11T17:15:00, buy macd=63.7750 signal=59.3620
+2025-12-11T17:30:00, close long & sell macd=64.5952 signal=61.7807
+2025-12-11T17:45:00, trade closed pnl=12.70
+2025-12-11T17:45:00, close short macd=72.9191 signal=64.8657
+2025-12-11T18:00:00, trade closed pnl=-157.00
+2025-12-11T20:45:00, buy macd=79.6512 signal=80.2090
+2025-12-11T21:00:00, close long macd=58.9762 signal=78.3095
+2025-12-11T21:15:00, trade closed pnl=-144.50
+2025-12-11T23:15:00, sell macd=57.9447 signal=60.5274
+2025-12-11T23:30:00, close short & buy macd=64.0317 signal=60.8200
+2025-12-11T23:45:00, trade closed pnl=-66.50
+2025-12-11T23:45:00, close long & sell macd=66.2237 signal=61.2110
+2025-12-12T00:00:00, trade closed pnl=28.50
+2025-12-12T00:00:00, close short macd=61.8827 signal=61.0330
+2025-12-12T01:15:00, trade closed pnl=6.30
+2025-12-12T01:45:00, buy macd=54.8939 signal=61.5452
+2025-12-12T02:00:00, close long macd=55.8111 signal=61.0327
+2025-12-12T02:15:00, trade closed pnl=8.40
+2025-12-12T04:30:00, sell macd=51.7941 signal=50.1941
+2025-12-12T04:45:00, close short macd=52.6457 signal=49.5623
+2025-12-12T05:00:00, trade closed pnl=-7.00
+2025-12-12T05:15:00, buy macd=51.2024 signal=49.5756
+2025-12-12T05:30:00, close long & sell macd=46.7959 signal=49.0042
+2025-12-12T05:45:00, trade closed pnl=-33.80
+2025-12-12T05:45:00, close short & buy macd=49.5077 signal=49.8047
+2025-12-12T06:00:00, trade closed pnl=-19.30
+2025-12-12T06:00:00, close long macd=47.6121 signal=49.9719
+2025-12-12T06:15:00, trade closed pnl=-13.70
+2025-12-12T07:30:00, sell macd=55.6856 signal=46.8646
+2025-12-12T07:45:00, close short macd=60.4619 signal=48.3830
+2025-12-12T08:00:00, trade closed pnl=-35.40
+2025-12-12T12:00:00, buy macd=81.2434 signal=80.3555
+2025-12-12T12:15:00, close long & sell macd=81.7213 signal=81.6382
+2025-12-12T12:30:00, trade closed pnl=11.30
+2025-12-12T12:30:00, close short macd=76.4219 signal=81.6027
+2025-12-12T12:45:00, trade closed pnl=25.40
+2025-12-12T12:45:00, buy macd=81.8936 signal=82.0841
+2025-12-12T13:00:00, close long macd=82.5961 signal=81.9542
+2025-12-12T13:15:00, trade closed pnl=19.00
+2025-12-12T13:15:00, sell macd=84.6945 signal=81.8458
+2025-12-12T13:30:00, close short macd=82.0250 signal=81.1040
+2025-12-12T13:45:00, trade closed pnl=13.90
+2025-12-12T14:30:00, buy macd=74.7955 signal=80.3460
+2025-12-12T14:45:00, close long macd=66.5606 signal=79.2503
+2025-12-12T15:00:00, trade closed pnl=-41.70
+2025-12-12T16:15:00, sell macd=73.7941 signal=70.9815
+2025-12-12T16:30:00, close short macd=70.8479 signal=70.4482
+2025-12-12T16:45:00, trade closed pnl=14.60
+2025-12-12T17:00:00, buy macd=74.6577 signal=70.7078
+2025-12-12T17:15:00, close long & sell macd=67.9474 signal=71.3629
+2025-12-12T17:30:00, trade closed pnl=-35.00
+2025-12-12T17:30:00, close short & buy macd=30.8752 signal=66.8676
+2025-12-12T17:45:00, trade closed pnl=425.60
+2025-12-12T17:45:00, close long macd=43.7403 signal=64.0081
+2025-12-12T18:00:00, trade closed pnl=164.50
+2025-12-12T19:45:00, sell macd=43.9976 signal=35.4221
+2025-12-12T20:00:00, close short macd=44.4469 signal=35.5006
+2025-12-12T20:15:00, trade closed pnl=-7.30
+2025-12-12T22:45:00, buy macd=49.6435 signal=46.7506
+2025-12-12T23:00:00, close long & sell macd=49.9718 signal=47.4321
+2025-12-12T23:15:00, trade closed pnl=4.00
+2025-12-12T23:15:00, close short macd=50.3391 signal=47.9445
+2025-12-12T23:30:00, trade closed pnl=-3.60
+2025-12-15T02:45:00, buy macd=54.9064 signal=53.0983
+2025-12-15T03:00:00, close long & sell macd=57.3573 signal=53.7352
+2025-12-15T03:15:00, trade closed pnl=21.80
+2025-12-15T03:15:00, close short macd=63.2381 signal=55.2472
+2025-12-15T03:30:00, trade closed pnl=-56.70
+2025-12-15T05:30:00, buy macd=64.7930 signal=68.8600
+2025-12-15T05:45:00, close long macd=68.5353 signal=69.2615
+2025-12-15T06:00:00, trade closed pnl=39.10
+2025-12-15T07:45:00, sell macd=77.1066 signal=67.5139
+2025-12-15T08:00:00, close short macd=79.9627 signal=68.7836
+2025-12-15T08:15:00, trade closed pnl=-43.50
+2025-12-15T09:30:00, buy macd=73.4520 signal=75.9551
+2025-12-15T09:45:00, close long macd=62.6474 signal=75.3474
+2025-12-15T10:00:00, trade closed pnl=-42.90
+2025-12-15T11:15:00, sell macd=72.5298 signal=68.4633
+2025-12-15T11:30:00, close short macd=69.2615 signal=68.1927
+2025-12-15T11:45:00, trade closed pnl=11.30
+2025-12-15T12:00:00, buy macd=56.3778 signal=66.2386
+2025-12-15T12:15:00, close long macd=57.5635 signal=65.8040
+2025-12-15T12:30:00, trade closed pnl=7.10
+2025-12-15T14:15:00, sell macd=57.9922 signal=52.7047
+2025-12-15T14:30:00, close short macd=62.9968 signal=53.3084
+2025-12-15T14:45:00, trade closed pnl=-26.60
+2025-12-15T15:30:00, buy macd=47.2202 signal=54.2710
+2025-12-15T15:45:00, close long macd=45.1230 signal=53.5165
+2025-12-15T16:00:00, trade closed pnl=-13.90
+2025-12-15T18:00:00, sell macd=35.0283 signal=32.8151
+2025-12-15T18:15:00, close short macd=25.8849 signal=31.6190
+2025-12-15T18:30:00, trade closed pnl=153.60
+2025-12-15T18:30:00, buy macd=22.9950 signal=30.4996
+2025-12-15T18:45:00, close long macd=23.5672 signal=29.8967
+2025-12-15T19:00:00, trade closed pnl=4.00
+2025-12-15T19:45:00, sell macd=35.4509 signal=29.4095
+2025-12-15T20:00:00, close short macd=35.8228 signal=29.0344
+2025-12-15T20:15:00, trade closed pnl=-2.60
+2025-12-15T22:45:00, buy macd=41.4191 signal=46.4421
+2025-12-15T23:00:00, close long macd=40.4604 signal=45.9195
+2025-12-15T23:15:00, trade closed pnl=-7.90
+2025-12-16T01:15:00, sell macd=45.1932 signal=41.5835
+2025-12-16T01:45:00, close short macd=46.9136 signal=41.4463
+2025-12-16T02:00:00, trade closed pnl=5.50
+2025-12-16T03:30:00, buy macd=54.4187 signal=48.6582
+2025-12-16T03:45:00, close long & sell macd=58.4961 signal=50.1363
+2025-12-16T04:00:00, trade closed pnl=32.40
+2025-12-16T04:00:00, close short macd=49.6822 signal=50.4439
+2025-12-16T04:15:00, trade closed pnl=58.70
+2025-12-16T04:15:00, buy macd=52.4082 signal=51.5666
+2025-12-16T04:30:00, close long & sell macd=52.8133 signal=52.0111
+2025-12-16T04:45:00, trade closed pnl=3.40
+2025-12-16T04:45:00, close short macd=50.0442 signal=51.7333
+2025-12-16T05:00:00, trade closed pnl=18.10
+2025-12-16T05:00:00, buy macd=30.7735 signal=48.9063
+2025-12-16T05:15:00, close long macd=26.6057 signal=46.4208
+2025-12-16T05:30:00, trade closed pnl=-73.40
+2025-12-16T07:00:00, sell macd=38.9171 signal=35.1222
+2025-12-16T07:15:00, close short macd=36.2660 signal=35.7325
+2025-12-16T07:30:00, trade closed pnl=28.60
+2025-12-16T07:45:00, buy macd=30.8573 signal=35.9676
+2025-12-16T08:00:00, close long macd=38.2440 signal=36.6216
+2025-12-16T08:15:00, trade closed pnl=45.50
+2025-12-16T08:15:00, sell macd=42.0247 signal=36.9190
+2025-12-16T08:30:00, close short macd=42.5460 signal=37.5191
+2025-12-16T08:45:00, trade closed pnl=-3.60
+2025-12-16T09:45:00, buy macd=42.0714 signal=41.1710
+2025-12-16T10:00:00, close long & sell macd=47.1889 signal=42.9857
+2025-12-16T10:15:00, trade closed pnl=35.10
+2025-12-16T10:15:00, close short macd=40.4273 signal=43.2282
+2025-12-16T10:30:00, trade closed pnl=60.90
+2025-12-16T10:30:00, buy macd=38.1048 signal=42.7927
+2025-12-16T10:45:00, close long macd=44.1561 signal=42.9716
+2025-12-16T11:00:00, trade closed pnl=41.40
+2025-12-16T11:00:00, sell macd=47.4425 signal=42.8214
+2025-12-16T11:15:00, close short macd=46.7063 signal=42.8623
+2025-12-16T11:30:00, trade closed pnl=6.50
+2025-12-16T11:45:00, buy macd=44.5543 signal=43.7151
+2025-12-16T12:00:00, close long & sell macd=41.4961 signal=43.6512
+2025-12-16T12:15:00, trade closed pnl=-23.70
+2025-12-16T12:15:00, close short & buy macd=38.3898 signal=42.6735
+2025-12-16T12:30:00, trade closed pnl=25.80
+2025-12-16T12:30:00, close long macd=38.2701 signal=42.4338
+2025-12-16T12:45:00, trade closed pnl=-1.20
+2025-12-16T14:15:00, sell macd=58.8587 signal=41.5146
+2025-12-16T14:30:00, close short macd=63.2945 signal=44.2818
+2025-12-16T14:45:00, trade closed pnl=-37.70
+2025-12-16T17:45:00, buy macd=75.4654 signal=80.6788
+2025-12-16T18:00:00, close long macd=70.6368 signal=80.1511
+2025-12-16T18:15:00, trade closed pnl=-21.90
+2025-12-16T21:00:00, sell macd=56.8868 signal=49.0578
+2025-12-16T21:15:00, close short macd=49.8715 signal=49.6614
+2025-12-16T21:30:00, trade closed pnl=55.20
+2025-12-16T21:45:00, buy macd=54.7666 signal=50.6876
+2025-12-16T22:00:00, close long & sell macd=55.7066 signal=51.2877
+2025-12-16T22:15:00, trade closed pnl=8.10
+2025-12-16T22:15:00, close short macd=57.4014 signal=52.3719
+2025-12-16T22:30:00, trade closed pnl=-14.30
+2025-12-16T23:00:00, buy macd=46.4301 signal=53.2118
+2025-12-16T23:15:00, close long macd=43.2821 signal=51.7002
+2025-12-16T23:30:00, trade closed pnl=-24.30
+2025-12-17T01:45:00, sell macd=50.8753 signal=46.9190
+2025-12-17T02:00:00, close short macd=55.2687 signal=47.1953
+2025-12-17T02:15:00, trade closed pnl=-17.90
+2025-12-17T04:30:00, buy macd=62.6464 signal=66.3615
+2025-12-17T04:45:00, close long macd=54.9340 signal=65.4279
+2025-12-17T05:00:00, trade closed pnl=-41.00
+2025-12-17T06:00:00, sell macd=64.2454 signal=60.4374
+2025-12-17T06:15:00, close short macd=65.2860 signal=59.1543
+2025-12-17T06:30:00, trade closed pnl=-8.70
+2025-12-17T08:15:00, buy macd=68.6701 signal=68.4043
+2025-12-17T08:30:00, close long & sell macd=60.7174 signal=67.8967
+2025-12-17T08:45:00, trade closed pnl=-42.60
+2025-12-17T08:45:00, close short & buy macd=55.2610 signal=67.2280
+2025-12-17T09:00:00, trade closed pnl=32.50
+2025-12-17T09:00:00, close long macd=54.6181 signal=65.5744
+2025-12-17T09:15:00, trade closed pnl=-4.70
+2025-12-17T11:15:00, sell macd=48.8879 signal=42.5477
+2025-12-17T11:30:00, close short macd=50.8244 signal=42.7702
+2025-12-17T11:45:00, trade closed pnl=-12.50
+2025-12-17T12:15:00, buy macd=47.4037 signal=44.1800
+2025-12-17T12:30:00, close long & sell macd=48.0428 signal=45.5226
+2025-12-17T12:45:00, trade closed pnl=3.10
+2025-12-17T12:45:00, close short macd=40.9841 signal=45.5751
+2025-12-17T13:00:00, trade closed pnl=47.40
+2025-12-17T13:00:00, buy macd=45.7682 signal=46.2998
+2025-12-17T13:15:00, close long macd=46.0588 signal=46.3007
+2025-12-17T13:30:00, trade closed pnl=1.80
+2025-12-17T13:45:00, sell macd=43.5444 signal=45.2442
+2025-12-17T14:00:00, close short & buy macd=44.0125 signal=45.0404
+2025-12-17T14:15:00, trade closed pnl=-1.60
+2025-12-17T14:15:00, close long macd=44.2506 signal=45.1915
+2025-12-17T14:30:00, trade closed pnl=1.10
+2025-12-17T14:45:00, sell macd=46.9846 signal=45.8435
+2025-12-17T15:00:00, close short macd=47.0563 signal=46.5182
+2025-12-17T15:15:00, trade closed pnl=-1.10
+2025-12-17T16:30:00, buy macd=55.7523 signal=58.8465
+2025-12-17T16:45:00, close long macd=63.2968 signal=59.8428
+2025-12-17T17:00:00, trade closed pnl=91.30
+2025-12-17T17:00:00, sell macd=63.2259 signal=61.6474
+2025-12-17T17:15:00, close short macd=66.6092 signal=63.8199
+2025-12-17T17:30:00, trade closed pnl=-46.10
+2025-12-17T18:00:00, buy macd=50.8040 signal=61.0950
+2025-12-17T18:15:00, close long macd=47.9874 signal=57.9709
+2025-12-17T18:30:00, trade closed pnl=-27.40
+2025-12-17T19:45:00, sell macd=59.8432 signal=53.1960
+2025-12-17T20:00:00, close short macd=63.4045 signal=54.3822
+2025-12-17T20:15:00, trade closed pnl=-37.00
+2025-12-17T21:00:00, buy macd=52.5702 signal=57.3253
+2025-12-17T21:15:00, close long macd=53.8113 signal=57.2474
+2025-12-17T21:30:00, trade closed pnl=10.70
+2025-12-17T22:30:00, sell macd=58.1881 signal=54.4974
+2025-12-17T22:45:00, close short macd=58.8735 signal=54.1971
+2025-12-17T23:00:00, trade closed pnl=-5.50
+2025-12-18T00:00:00, buy macd=50.2940 signal=56.5560
+2025-12-18T01:15:00, close long macd=50.0581 signal=56.2411
+2025-12-18T01:30:00, trade closed pnl=-28.90
+2025-12-18T02:15:00, sell macd=49.9745 signal=54.4448
+2025-12-18T02:30:00, close short & buy macd=48.7482 signal=53.4293
+2025-12-18T02:45:00, trade closed pnl=6.40
+2025-12-18T02:45:00, close long macd=46.8975 signal=51.8673
+2025-12-18T03:00:00, trade closed pnl=-9.60
+2025-12-18T04:15:00, sell macd=43.3919 signal=41.9377
+2025-12-18T04:30:00, close short macd=49.7272 signal=41.9102
+2025-12-18T04:45:00, trade closed pnl=-35.10
+2025-12-18T06:00:00, buy macd=47.7024 signal=47.4176
+2025-12-18T06:15:00, close long & sell macd=42.7529 signal=47.2555
+2025-12-18T06:30:00, trade closed pnl=-27.40
+2025-12-18T06:30:00, close short & buy macd=42.9725 signal=47.2089
+2025-12-18T06:45:00, trade closed pnl=-0.80
+2025-12-18T06:45:00, close long macd=41.2104 signal=46.2626
+2025-12-18T07:00:00, trade closed pnl=-9.50
+2025-12-18T07:15:00, sell macd=57.7478 signal=47.2370
+2025-12-18T07:30:00, close short macd=54.5130 signal=47.4751
+2025-12-18T07:45:00, trade closed pnl=14.50
+2025-12-18T08:45:00, buy macd=49.4875 signal=50.6622
+2025-12-18T09:00:00, close long macd=50.3099 signal=51.6732
+2025-12-18T09:15:00, trade closed pnl=3.30
+2025-12-18T09:45:00, sell macd=49.2798 signal=50.1015
+2025-12-18T10:00:00, close short & buy macd=45.3750 signal=48.8682
+2025-12-18T10:15:00, trade closed pnl=18.80
+2025-12-18T10:15:00, close long macd=39.6779 signal=47.8320
+2025-12-18T10:30:00, trade closed pnl=-30.80
+2025-12-18T12:30:00, sell macd=34.7275 signal=36.3053
+2025-12-18T12:45:00, close short & buy macd=45.8446 signal=37.2235
+2025-12-18T13:00:00, trade closed pnl=-33.80
+2025-12-18T13:00:00, close long & sell macd=42.1442 signal=37.3270
+2025-12-18T13:15:00, trade closed pnl=-16.30
+2025-12-18T13:15:00, close short macd=47.4681 signal=38.4156
+2025-12-18T13:30:00, trade closed pnl=-17.30
+2025-12-18T14:30:00, buy macd=31.6720 signal=41.7727
+2025-12-18T14:45:00, close long macd=41.2230 signal=42.4944
+2025-12-18T15:00:00, trade closed pnl=32.50
+2025-12-18T15:45:00, sell macd=64.3529 signal=42.1373
+2025-12-18T16:00:00, close short macd=64.2465 signal=44.1493
+2025-12-18T16:15:00, trade closed pnl=-0.60
+2025-12-18T17:00:00, buy macd=51.4660 signal=49.9882
+2025-12-18T17:15:00, close long & sell macd=53.2219 signal=51.6806
+2025-12-18T17:30:00, trade closed pnl=20.80
+2025-12-18T17:30:00, close short macd=55.3813 signal=54.3410
+2025-12-18T17:45:00, trade closed pnl=-25.00
+2025-12-18T19:30:00, buy macd=43.5261 signal=61.1073
+2025-12-18T19:45:00, close long macd=49.7025 signal=60.4763
+2025-12-18T20:00:00, trade closed pnl=96.10
+2025-12-18T21:45:00, sell macd=45.4222 signal=47.5243
+2025-12-18T22:00:00, close short & buy macd=42.2530 signal=46.6966
+2025-12-18T22:15:00, trade closed pnl=46.00
+2025-12-18T22:15:00, close long macd=49.4437 signal=46.9380
+2025-12-18T22:30:00, trade closed pnl=86.60
+2025-12-18T22:30:00, sell macd=48.5170 signal=46.6528
+2025-12-18T22:45:00, close short macd=51.4879 signal=47.1866
+2025-12-18T23:00:00, trade closed pnl=-35.90
+2025-12-18T23:45:00, buy macd=46.6003 signal=47.8516
+2025-12-19T00:00:00, close long macd=48.8550 signal=48.2331
+2025-12-19T01:15:00, trade closed pnl=43.80
+2025-12-19T01:15:00, sell macd=52.4246 signal=49.3632
+2025-12-19T01:30:00, close short macd=52.1647 signal=49.6656
+2025-12-19T01:45:00, trade closed pnl=11.00
+2025-12-19T02:30:00, buy macd=46.8312 signal=49.2590
+2025-12-19T02:45:00, close long macd=43.3822 signal=48.7580
+2025-12-19T03:00:00, trade closed pnl=-28.30
+2025-12-19T04:15:00, sell macd=44.7254 signal=40.8986
+2025-12-19T04:30:00, close short macd=45.0898 signal=40.9225
+2025-12-19T04:45:00, trade closed pnl=-2.70
+2025-12-19T05:00:00, buy macd=37.9040 signal=39.1785
+2025-12-19T05:15:00, close long macd=37.4195 signal=38.8252
+2025-12-19T05:30:00, trade closed pnl=-5.00
+2025-12-19T05:45:00, sell macd=42.7698 signal=40.6180
+2025-12-19T06:00:00, close short macd=40.7815 signal=41.2111
+2025-12-19T06:15:00, trade closed pnl=16.20
+2025-12-19T06:15:00, buy macd=42.6237 signal=41.1205
+2025-12-19T06:30:00, close long & sell macd=40.5327 signal=40.6546
+2025-12-19T06:45:00, trade closed pnl=-16.00
+2025-12-19T06:45:00, close short & buy macd=46.1256 signal=40.7697
+2025-12-19T07:00:00, trade closed pnl=-30.00
+2025-12-19T07:00:00, close long & sell macd=50.0043 signal=42.2576
+2025-12-19T07:15:00, trade closed pnl=22.80
+2025-12-19T07:15:00, close short macd=44.0471 signal=42.9402
+2025-12-19T07:30:00, trade closed pnl=39.70
+2025-12-19T09:00:00, buy macd=55.0396 signal=52.3520
+2025-12-19T09:15:00, close long & sell macd=56.5213 signal=53.0761
+2025-12-19T09:30:00, trade closed pnl=9.00
+2025-12-19T09:30:00, close short macd=57.0314 signal=54.5188
+2025-12-19T09:45:00, trade closed pnl=-3.00
+2025-12-19T10:00:00, buy macd=46.6598 signal=54.2353
+2025-12-19T10:15:00, close long macd=47.0415 signal=53.2947
+2025-12-19T10:30:00, trade closed pnl=1.90
+2025-12-19T11:00:00, sell macd=52.7202 signal=52.8241
+2025-12-19T11:15:00, close short & buy macd=54.4736 signal=52.7612
+2025-12-19T11:30:00, trade closed pnl=-8.80
+2025-12-19T11:30:00, close long & sell macd=54.7351 signal=52.5628
+2025-12-19T11:45:00, trade closed pnl=1.30
+2025-12-19T11:45:00, close short macd=61.6573 signal=53.0768
+2025-12-19T12:00:00, trade closed pnl=-36.40
+2025-12-19T12:45:00, buy macd=52.1046 signal=55.9812
+2025-12-19T13:00:00, close long macd=53.5042 signal=55.5586
+2025-12-19T13:15:00, trade closed pnl=5.20
+2025-12-19T15:15:00, sell macd=60.4523 signal=50.6658
+2025-12-19T15:30:00, close short macd=69.1874 signal=52.8293
+2025-12-19T15:45:00, trade closed pnl=-47.00
+2025-12-19T16:15:00, buy macd=51.1086 signal=52.9715
+2025-12-19T16:30:00, close long macd=50.1769 signal=53.8098
+2025-12-19T16:45:00, trade closed pnl=-2.50
+2025-12-19T17:00:00, sell macd=57.9626 signal=56.6462
+2025-12-19T17:15:00, close short macd=69.4534 signal=58.6741
+2025-12-19T17:30:00, trade closed pnl=-91.30
+2025-12-19T19:00:00, buy macd=67.9782 signal=65.0752
+2025-12-19T19:15:00, close long & sell macd=63.0982 signal=65.6458
+2025-12-19T19:30:00, trade closed pnl=-28.20
+2025-12-19T19:30:00, close short & buy macd=67.4432 signal=65.4224
+2025-12-19T19:45:00, trade closed pnl=-48.50
+2025-12-19T19:45:00, close long & sell macd=66.5443 signal=65.9882
+2025-12-19T20:00:00, trade closed pnl=-5.00
+2025-12-19T20:00:00, close short macd=68.4027 signal=66.4531
+2025-12-19T20:15:00, trade closed pnl=-20.70
+2025-12-19T21:00:00, buy macd=56.8023 signal=64.4985
+2025-12-19T21:15:00, close long macd=54.7566 signal=63.0294
+2025-12-19T21:30:00, trade closed pnl=-13.40
+2025-12-22T01:30:00, sell macd=60.6941 signal=45.6694
+2025-12-22T01:45:00, close short macd=59.2828 signal=46.5492
+2025-12-22T02:15:00, trade closed pnl=-146.00
+2025-12-22T04:45:00, buy macd=78.8454 signal=77.3755
+2025-12-22T05:00:00, close long & sell macd=79.8424 signal=78.2927
+2025-12-22T05:15:00, trade closed pnl=19.90
+2025-12-22T05:15:00, close short macd=80.1645 signal=78.9739
+2025-12-22T05:30:00, trade closed pnl=-6.30
+2025-12-22T06:45:00, buy macd=80.5752 signal=81.3498
+2025-12-22T07:00:00, close long macd=82.4277 signal=81.7479
+2025-12-22T07:15:00, trade closed pnl=32.40
+2025-12-22T07:15:00, sell macd=83.8938 signal=82.1980
+2025-12-22T07:30:00, close short macd=85.6287 signal=82.8052
+2025-12-22T07:45:00, trade closed pnl=-37.80
+2025-12-22T08:00:00, buy macd=73.2941 signal=81.2243
+2025-12-22T08:15:00, close long macd=76.2037 signal=80.4450
+2025-12-22T08:30:00, trade closed pnl=36.30
+2025-12-22T09:15:00, sell macd=70.6217 signal=77.0915
+2025-12-22T09:30:00, close short & buy macd=72.3065 signal=75.8040
+2025-12-22T09:45:00, trade closed pnl=-27.70
+2025-12-22T09:45:00, close long macd=72.6229 signal=74.3589
+2025-12-22T10:00:00, trade closed pnl=5.20
+2025-12-22T12:30:00, sell macd=58.1941 signal=61.6804
+2025-12-22T12:45:00, close short & buy macd=53.8095 signal=60.2445
+2025-12-22T13:00:00, trade closed pnl=23.60
+2025-12-22T13:00:00, close long macd=53.1923 signal=59.3617
+2025-12-22T13:15:00, trade closed pnl=-3.00
+2025-12-22T15:15:00, sell macd=74.8968 signal=57.3449
+2025-12-22T15:30:00, close short macd=61.2322 signal=58.1152
+2025-12-22T15:45:00, trade closed pnl=68.90
+2025-12-22T17:00:00, buy macd=55.1533 signal=65.2832
+2025-12-22T17:15:00, close long macd=50.1125 signal=63.6688
+2025-12-22T17:30:00, trade closed pnl=-31.90
+2025-12-22T18:00:00, sell macd=67.5572 signal=61.6848
+2025-12-22T18:15:00, close short macd=72.0775 signal=62.3473
+2025-12-22T18:30:00, trade closed pnl=-62.30
+2025-12-22T19:45:00, buy macd=61.7467 signal=67.6374
+2025-12-22T20:00:00, close long macd=64.3362 signal=67.6686
+2025-12-22T20:15:00, trade closed pnl=27.10
+2025-12-22T22:30:00, sell macd=51.3543 signal=55.0586
+2025-12-22T22:45:00, close short & buy macd=54.3622 signal=54.7322
+2025-12-22T23:00:00, trade closed pnl=-22.70
+2025-12-22T23:00:00, close long macd=59.0636 signal=55.1817
+2025-12-22T23:15:00, trade closed pnl=38.70
+2025-12-22T23:15:00, sell macd=63.8038 signal=55.8228
+2025-12-22T23:30:00, close short macd=68.0957 signal=57.8256
+2025-12-22T23:45:00, trade closed pnl=-47.60
+2025-12-23T03:45:00, buy macd=76.1703 signal=76.5752
+2025-12-23T04:00:00, close long macd=76.9126 signal=77.1884
+2025-12-23T04:15:00, trade closed pnl=18.30
+2025-12-23T05:00:00, sell macd=75.8234 signal=77.3528
+2025-12-23T05:15:00, close short & buy macd=66.0884 signal=75.8818
+2025-12-23T05:30:00, trade closed pnl=70.80
+2025-12-23T05:30:00, close long macd=66.4632 signal=73.7948
+2025-12-23T05:45:00, trade closed pnl=6.30
+2025-12-23T09:15:00, sell macd=56.3309 signal=51.3449
+2025-12-23T09:30:00, close short macd=59.5837 signal=51.8324
+2025-12-23T09:45:00, trade closed pnl=-24.50
+2025-12-23T11:30:00, buy macd=51.3523 signal=60.3415
+2025-12-23T11:45:00, close long macd=49.3408 signal=59.2034
+2025-12-23T12:00:00, trade closed pnl=-13.70
+2025-12-23T13:15:00, sell macd=52.9941 signal=51.3656
+2025-12-23T13:30:00, close short macd=52.0433 signal=51.7210
+2025-12-23T13:45:00, trade closed pnl=4.70
+2025-12-23T14:30:00, buy macd=51.1006 signal=54.7530
+2025-12-23T14:45:00, close long macd=52.3571 signal=54.3915
+2025-12-23T15:00:00, trade closed pnl=8.10
+2025-12-23T15:30:00, sell macd=54.3358 signal=56.0367
+2025-12-23T15:45:00, close short & buy macd=55.3307 signal=56.4020
+2025-12-23T16:00:00, trade closed pnl=-6.30
+2025-12-23T16:00:00, close long macd=41.7085 signal=54.4231
+2025-12-23T16:15:00, trade closed pnl=-105.90
+2025-12-23T18:00:00, sell macd=40.4545 signal=30.3970
+2025-12-23T18:15:00, close short macd=42.6259 signal=30.4990
+2025-12-23T18:30:00, trade closed pnl=-22.80
+2025-12-23T21:00:00, buy macd=62.3928 signal=56.8931
+2025-12-23T21:15:00, close long & sell macd=68.8284 signal=58.3943
+2025-12-23T21:30:00, trade closed pnl=93.40
+2025-12-23T21:30:00, close short macd=64.0387 signal=59.2511
+2025-12-23T21:45:00, trade closed pnl=37.60
+2025-12-23T23:00:00, buy macd=67.6990 signal=64.9174
+2025-12-23T23:15:00, close long & sell macd=58.6012 signal=64.4961
+2025-12-23T23:30:00, trade closed pnl=-63.00
+2025-12-23T23:30:00, close short & buy macd=56.9206 signal=63.1730
+2025-12-23T23:45:00, trade closed pnl=13.10
+2025-12-23T23:45:00, close long macd=55.4996 signal=62.2242
+2025-12-24T00:00:00, trade closed pnl=-9.00
+2025-12-24T02:30:00, sell macd=71.8654 signal=60.6131
+2025-12-24T02:45:00, close short macd=73.7168 signal=61.7555
+2025-12-24T03:00:00, trade closed pnl=-39.40
+2025-12-24T04:30:00, buy macd=54.5238 signal=67.0670
+2025-12-24T04:45:00, close long macd=56.1826 signal=65.3245
+2025-12-24T05:00:00, trade closed pnl=19.30
+2025-12-24T06:45:00, sell macd=52.1651 signal=46.5637
+2025-12-24T07:00:00, close short macd=51.3924 signal=46.0315
+2025-12-24T07:15:00, trade closed pnl=8.60
+2025-12-24T07:30:00, buy macd=45.8975 signal=47.7447
+2025-12-24T07:45:00, close long macd=49.0175 signal=48.2007
+2025-12-24T08:00:00, trade closed pnl=32.80
+2025-12-24T08:00:00, sell macd=43.1303 signal=47.7047
+2025-12-24T08:15:00, close short & buy macd=47.2675 signal=47.7982
+2025-12-24T08:30:00, trade closed pnl=-42.90
+2025-12-24T08:30:00, close long macd=43.0626 signal=47.3104
+2025-12-24T08:45:00, trade closed pnl=-52.70
+2025-12-24T09:00:00, sell macd=48.7821 signal=46.9436
+2025-12-24T09:15:00, close short macd=48.7663 signal=46.6518
+2025-12-24T09:30:00, trade closed pnl=0.20
+2025-12-24T09:45:00, buy macd=43.8699 signal=46.7114
+2025-12-24T10:00:00, close long macd=39.8923 signal=45.6975
+2025-12-24T10:15:00, trade closed pnl=-45.40
+2025-12-24T11:00:00, sell macd=40.4699 signal=44.4385
+2025-12-24T11:15:00, close short & buy macd=47.0005 signal=44.2406
+2025-12-24T11:30:00, trade closed pnl=-55.00
+2025-12-24T11:30:00, close long & sell macd=48.8698 signal=44.2521
+2025-12-24T11:45:00, trade closed pnl=17.00
+2025-12-24T11:45:00, close short macd=50.9642 signal=44.7101
+2025-12-24T12:00:00, trade closed pnl=-19.20
+2025-12-24T13:00:00, buy macd=48.6337 signal=48.6824
+2025-12-24T13:15:00, close long macd=46.9446 signal=49.4018
+2025-12-24T13:30:00, trade closed pnl=-16.60
+2025-12-24T14:15:00, sell macd=56.3247 signal=49.5051
+2025-12-24T14:30:00, close short macd=53.4117 signal=49.9392
+2025-12-24T14:45:00, trade closed pnl=20.70
+2025-12-24T15:15:00, buy macd=42.9273 signal=49.4544
+2025-12-24T15:30:00, close long macd=35.9340 signal=48.2310
+2025-12-24T15:45:00, trade closed pnl=-69.00
+2025-12-24T16:15:00, sell macd=45.8798 signal=47.5959
+2025-12-24T16:30:00, close short & buy macd=45.5524 signal=46.3990
+2025-12-24T16:45:00, trade closed pnl=3.60
+2025-12-24T16:45:00, close long macd=41.2162 signal=45.0440
+2025-12-24T17:00:00, trade closed pnl=-38.40
+2025-12-24T18:30:00, sell macd=43.0089 signal=37.7649
+2025-12-24T18:45:00, close short macd=48.6345 signal=38.1074
+2025-12-24T19:00:00, trade closed pnl=-67.90
+2025-12-26T01:15:00, buy macd=59.8488 signal=52.5476
+2025-12-26T01:45:00, close long & sell macd=65.9225 signal=54.3300
+2025-12-26T02:15:00, trade closed pnl=-55.60
+2025-12-26T02:15:00, close short macd=68.4417 signal=55.8167
+2025-12-26T02:30:00, trade closed pnl=-100.60
+2025-12-26T04:00:00, buy macd=59.2955 signal=67.3687
+2025-12-26T04:15:00, close long macd=61.2398 signal=66.8484
+2025-12-26T04:30:00, trade closed pnl=25.50
+2025-12-26T05:30:00, sell macd=53.5163 signal=59.6149
+2025-12-26T05:45:00, close short & buy macd=53.3700 signal=58.1466
+2025-12-26T06:00:00, trade closed pnl=2.40
+2025-12-26T06:00:00, close long macd=52.2960 signal=56.9794
+2025-12-26T06:15:00, trade closed pnl=-10.20
+2025-12-26T06:30:00, sell macd=59.1692 signal=56.5703
+2025-12-26T06:45:00, close short macd=57.2472 signal=56.6963
+2025-12-26T07:00:00, trade closed pnl=15.80
+2025-12-26T07:45:00, buy macd=60.9686 signal=57.0318
+2025-12-26T08:00:00, close long & sell macd=57.4964 signal=57.4903
+2025-12-26T08:15:00, trade closed pnl=-20.80
+2025-12-26T08:15:00, close short macd=60.5558 signal=58.4081
+2025-12-26T08:30:00, trade closed pnl=-26.60
+2025-12-26T09:15:00, buy macd=58.2807 signal=59.8975
+2025-12-26T09:30:00, close long macd=51.4378 signal=59.1217
+2025-12-26T09:45:00, trade closed pnl=-50.50
+2025-12-26T10:30:00, sell macd=58.1539 signal=57.4533
+2025-12-26T10:45:00, close short macd=57.3147 signal=56.4759
+2025-12-26T11:00:00, trade closed pnl=4.80
+2025-12-26T12:00:00, buy macd=51.3767 signal=56.6563
+2025-12-26T12:15:00, close long macd=59.5258 signal=57.3238
+2025-12-26T12:30:00, trade closed pnl=60.80
+2025-12-26T12:30:00, sell macd=61.7475 signal=57.7503
+2025-12-26T12:45:00, close short macd=52.8001 signal=57.1554
+2025-12-26T13:00:00, trade closed pnl=54.50
+2025-12-26T13:00:00, buy macd=51.4913 signal=56.5084
+2025-12-26T13:15:00, close long macd=45.3086 signal=54.6167
+2025-12-26T13:30:00, trade closed pnl=-44.40
+2025-12-26T14:45:00, sell macd=51.4477 signal=47.7572
+2025-12-26T15:00:00, close short macd=45.2050 signal=46.9133
+2025-12-26T15:15:00, trade closed pnl=39.20
+2025-12-26T15:15:00, buy macd=54.1806 signal=47.2121
+2025-12-26T15:30:00, close long & sell macd=58.3788 signal=48.6643
+2025-12-26T15:45:00, trade closed pnl=32.40
+2025-12-26T15:45:00, close short macd=62.9053 signal=51.2272
+2025-12-26T16:00:00, trade closed pnl=-40.70
+2025-12-26T17:00:00, buy macd=55.7442 signal=59.4967
+2025-12-26T17:15:00, close long macd=62.2298 signal=61.3884
+2025-12-26T17:30:00, trade closed pnl=59.20
+2025-12-26T17:30:00, sell macd=67.7765 signal=62.8991
+2025-12-26T17:45:00, close short macd=71.2117 signal=64.3249
+2025-12-26T18:00:00, trade closed pnl=-47.60
+2025-12-26T18:30:00, buy macd=69.4769 signal=65.9944
+2025-12-26T18:45:00, close long & sell macd=61.9119 signal=65.0585
+2025-12-26T19:00:00, trade closed pnl=-61.50
+2025-12-26T19:00:00, close short & buy macd=58.2837 signal=65.3468
+2025-12-26T19:15:00, trade closed pnl=32.40
+2025-12-26T19:15:00, close long macd=48.5323 signal=64.5455
+2025-12-26T19:30:00, trade closed pnl=-101.20
+2025-12-26T21:00:00, sell macd=55.6136 signal=47.9017
+2025-12-26T21:15:00, close short macd=57.9483 signal=47.8645
+2025-12-26T21:30:00, trade closed pnl=-27.30
+2025-12-26T22:00:00, buy macd=47.3681 signal=49.8338
+2025-12-26T22:15:00, close long macd=56.2164 signal=51.2150
+2025-12-26T22:30:00, trade closed pnl=91.00
+2025-12-26T22:30:00, sell macd=47.2774 signal=51.7161
+2025-12-26T22:45:00, close short & buy macd=53.3408 signal=52.7393
+2025-12-26T23:00:00, trade closed pnl=-70.10
+2025-12-26T23:00:00, close long & sell macd=53.7870 signal=52.6623
+2025-12-26T23:15:00, trade closed pnl=5.20
+2025-12-26T23:15:00, close short macd=51.2638 signal=52.1789
+2025-12-26T23:30:00, trade closed pnl=26.00
+2025-12-26T23:30:00, buy macd=53.8846 signal=51.7274
+2025-12-26T23:45:00, close long & sell macd=54.7865 signal=51.8729
+2025-12-27T00:00:00, trade closed pnl=10.70
+2025-12-27T00:00:00, close short macd=55.7325 signal=52.6286
+2025-12-29T02:00:00, trade closed pnl=19.70
+2025-12-29T02:15:00, buy macd=45.4343 signal=51.8413
+2025-12-29T02:30:00, close long macd=24.6165 signal=49.3235
+2025-12-29T02:45:00, trade closed pnl=-369.90
+2025-12-29T03:30:00, sell macd=39.4381 signal=42.0275
+2025-12-29T03:45:00, close short & buy macd=40.9965 signal=40.4953
+2025-12-29T04:00:00, trade closed pnl=-22.60
+2025-12-29T04:00:00, close long & sell macd=38.7112 signal=38.6040
+2025-12-29T04:15:00, trade closed pnl=-46.30
+2025-12-29T04:15:00, close short macd=45.7728 signal=38.0160
+2025-12-29T04:30:00, trade closed pnl=-100.90
+2025-12-29T06:45:00, buy macd=51.6647 signal=50.6213
+2025-12-29T07:00:00, close long & sell macd=51.6011 signal=50.9523
+2025-12-29T07:15:00, trade closed pnl=-0.40
+2025-12-29T07:15:00, close short macd=50.3795 signal=51.0917
+2025-12-29T07:30:00, trade closed pnl=10.30
+2025-12-29T07:30:00, buy macd=49.5251 signal=50.9053
+2025-12-29T07:45:00, close long macd=52.6474 signal=51.2703
+2025-12-29T08:00:00, trade closed pnl=23.50
+2025-12-29T08:00:00, sell macd=41.5105 signal=50.0686
+2025-12-29T08:15:00, close short & buy macd=40.7535 signal=48.7896
+2025-12-29T08:30:00, trade closed pnl=7.70
+2025-12-29T08:30:00, close long macd=29.1592 signal=46.3699
+2025-12-29T08:45:00, trade closed pnl=-153.60
+2025-12-29T10:30:00, sell macd=35.2865 signal=26.8263
+2025-12-29T10:45:00, close short macd=29.3519 signal=26.8477
+2025-12-29T11:00:00, trade closed pnl=99.20
+2025-12-29T11:15:00, buy macd=32.7806 signal=27.8470
+2025-12-29T11:30:00, close long & sell macd=31.9933 signal=29.0541
+2025-12-29T11:45:00, trade closed pnl=-15.30
+2025-12-29T11:45:00, close short macd=42.0895 signal=31.4740
+2025-12-29T12:00:00, trade closed pnl=-95.80
+2025-12-29T12:45:00, buy macd=32.3509 signal=34.0636
+2025-12-29T13:00:00, close long macd=33.5385 signal=34.5287
+2025-12-29T13:15:00, trade closed pnl=9.80
+2025-12-29T13:45:00, sell macd=32.6411 signal=36.1893
+2025-12-29T14:00:00, close short & buy macd=29.5562 signal=34.7967
+2025-12-29T14:15:00, trade closed pnl=61.50
+2025-12-29T14:15:00, close long macd=35.7764 signal=34.3534
+2025-12-29T14:30:00, trade closed pnl=57.90
+2025-12-29T14:30:00, sell macd=40.0011 signal=34.4429
+2025-12-29T14:45:00, close short macd=45.2470 signal=35.7101
+2025-12-29T15:00:00, trade closed pnl=-55.90
+2025-12-29T15:45:00, buy macd=27.5422 signal=37.5475
+2025-12-29T16:00:00, close long macd=24.7770 signal=36.6737
+2025-12-29T16:15:00, trade closed pnl=-81.10
+2025-12-29T18:00:00, sell macd=16.4144 signal=15.8523
+2025-12-29T18:15:00, close short macd=22.2230 signal=15.5686
+2025-12-29T18:30:00, trade closed pnl=-86.70
+2025-12-29T23:45:00, buy macd=36.6619 signal=39.8789
+2025-12-30T00:00:00, close long macd=39.8047 signal=40.3461
+2025-12-30T01:15:00, trade closed pnl=100.20
+2025-12-30T02:00:00, sell macd=53.1075 signal=42.1414
+2025-12-30T02:15:00, close short macd=54.4341 signal=43.3342
+2025-12-30T02:30:00, trade closed pnl=-70.30
+2025-12-30T03:30:00, buy macd=44.5567 signal=48.2192
+2025-12-30T03:45:00, close long macd=55.0518 signal=49.9133
+2025-12-30T04:00:00, trade closed pnl=105.60
+2025-12-30T04:00:00, sell macd=64.1712 signal=51.7238
+2025-12-30T04:15:00, close short macd=59.4983 signal=52.4339
+2025-12-30T04:30:00, trade closed pnl=45.80
+2025-12-30T06:15:00, buy macd=58.6303 signal=60.7464
+2025-12-30T06:30:00, close long macd=60.0793 signal=60.8109
+2025-12-30T06:45:00, trade closed pnl=17.80
+2025-12-30T07:00:00, sell macd=58.6521 signal=61.2333
+2025-12-30T07:15:00, close short & buy macd=59.1374 signal=60.6945
+2025-12-30T07:30:00, trade closed pnl=-5.80
+2025-12-30T07:30:00, close long macd=65.8263 signal=61.1409
+2025-12-30T07:45:00, trade closed pnl=83.30
+2025-12-30T07:45:00, sell macd=67.4567 signal=61.2374
+2025-12-30T08:00:00, close short macd=69.4398 signal=62.1276
+2025-12-30T08:15:00, trade closed pnl=-29.50
+2025-12-30T08:45:00, buy macd=49.7111 signal=61.2191
+2025-12-30T09:00:00, close long macd=52.5469 signal=60.0647
+2025-12-30T09:15:00, trade closed pnl=29.20
+2025-12-30T10:00:00, sell macd=57.7807 signal=58.0902
+2025-12-30T10:15:00, close short & buy macd=55.2303 signal=56.5114
+2025-12-30T10:30:00, trade closed pnl=20.50
+2025-12-30T10:30:00, close long macd=39.9202 signal=53.9538
+2025-12-30T10:45:00, trade closed pnl=-171.10
+2025-12-30T11:30:00, sell macd=52.7741 signal=53.0997
+2025-12-30T11:45:00, close short & buy macd=52.5075 signal=52.7282
+2025-12-30T12:00:00, trade closed pnl=2.90
+2025-12-30T12:00:00, close long macd=55.6964 signal=51.8721
+2025-12-30T12:15:00, trade closed pnl=38.50
+2025-12-30T12:15:00, sell macd=58.4934 signal=51.9512
+2025-12-30T12:30:00, close short macd=63.0314 signal=52.8180
+2025-12-30T12:45:00, trade closed pnl=-64.30
+2025-12-30T14:15:00, buy macd=69.9856 signal=64.0663
+2025-12-30T14:30:00, close long & sell macd=66.7390 signal=64.9825
+2025-12-30T14:45:00, trade closed pnl=-23.60
+2025-12-30T14:45:00, close short macd=70.5400 signal=65.8168
+2025-12-30T15:00:00, trade closed pnl=-59.50
+2025-12-30T15:45:00, buy macd=45.8632 signal=64.0547
+2025-12-30T16:00:00, close long macd=53.5612 signal=63.1328
+2025-12-30T16:15:00, trade closed pnl=90.10
+2025-12-30T18:45:00, sell macd=43.7868 signal=39.6721
+2025-12-30T19:00:00, close short macd=52.3476 signal=40.9501
+2025-12-30T19:15:00, trade closed pnl=-105.70
+2025-12-30T21:00:00, buy macd=41.9297 signal=47.1257
+2025-12-30T21:15:00, close long macd=44.5526 signal=46.2596
+2025-12-30T21:30:00, trade closed pnl=21.50
+2025-12-30T23:30:00, sell macd=35.1746 signal=34.3491
+2025-12-30T23:45:00, close short macd=38.3578 signal=33.7427
+2025-12-31T00:00:00, trade closed pnl=-23.00
+2025-12-31T01:15:00, buy macd=39.7088 signal=33.7599
+2025-12-31T01:30:00, close long & sell macd=32.3311 signal=34.0184
+2025-12-31T01:45:00, trade closed pnl=-115.70
+2025-12-31T01:45:00, close short & buy macd=38.1292 signal=34.5695
+2025-12-31T02:00:00, trade closed pnl=-53.30
+2025-12-31T02:00:00, close long & sell macd=37.7381 signal=35.2051
+2025-12-31T02:15:00, trade closed pnl=-5.60
+2025-12-31T02:15:00, close short macd=40.7472 signal=36.6881
+2025-12-31T02:30:00, trade closed pnl=-26.60
+2025-12-31T05:15:00, buy macd=53.0042 signal=56.9787
+2025-12-31T05:30:00, close long macd=46.4174 signal=56.1303
+2025-12-31T05:45:00, trade closed pnl=-107.60
+2025-12-31T07:45:00, sell macd=35.3239 signal=42.6331
+2025-12-31T08:00:00, close short & buy macd=23.1682 signal=39.8160
+2025-12-31T08:15:00, trade closed pnl=389.20
+2025-12-31T08:15:00, close long macd=31.8200 signal=38.2006
+2025-12-31T08:30:00, trade closed pnl=131.80
+2025-12-31T09:00:00, sell macd=47.5939 signal=37.2358
+2025-12-31T09:15:00, close short macd=48.8772 signal=38.6176
+2025-12-31T09:30:00, trade closed pnl=-27.10
+2025-12-31T11:00:00, buy macd=37.4539 signal=46.2072
+2025-12-31T11:15:00, close long macd=44.0431 signal=45.8126
+2025-12-31T11:30:00, trade closed pnl=96.30
+2025-12-31T11:45:00, sell macd=54.9327 signal=46.2728
+2025-12-31T12:00:00, close short macd=49.1773 signal=46.2296
+2025-12-31T12:15:00, trade closed pnl=103.10
+2025-12-31T12:45:00, buy macd=39.8925 signal=45.7064
+2025-12-31T13:00:00, close long macd=39.6144 signal=45.4393
+2025-12-31T13:15:00, trade closed pnl=-6.10
+2025-12-31T15:00:00, sell macd=46.6353 signal=43.6721
+2025-12-31T15:15:00, close short macd=45.0706 signal=44.2783
+2025-12-31T15:30:00, trade closed pnl=20.70
+2025-12-31T17:30:00, buy macd=55.7647 signal=59.9149
+2025-12-31T17:45:00, close long macd=51.3785 signal=59.2599
+2025-12-31T18:00:00, trade closed pnl=-61.50
+2025-12-31T20:00:00, sell macd=46.1370 signal=47.4401
+2025-12-31T20:15:00, close short & buy macd=50.8942 signal=46.9565
+2025-12-31T20:30:00, trade closed pnl=-56.90
+2025-12-31T20:30:00, close long & sell macd=51.6893 signal=47.5207
+2025-12-31T20:45:00, trade closed pnl=9.70
+2025-12-31T20:45:00, close short macd=46.2387 signal=47.3654
+2025-12-31T21:00:00, trade closed pnl=64.90
+2025-12-31T21:00:00, buy macd=44.3068 signal=47.3832
+2025-12-31T21:15:00, close long macd=42.8157 signal=46.9703
+2025-12-31T21:30:00, trade closed pnl=-19.10
+2025-12-31T23:00:00, sell macd=42.5354 signal=42.4806
+2025-12-31T23:15:00, close short macd=42.0137 signal=42.2258
+2025-12-31T23:30:00, trade closed pnl=6.20
+2025-12-31T23:30:00, buy macd=39.2721 signal=41.8321
+2025-12-31T23:45:00, close long macd=45.4762 signal=42.1460
+2026-01-01T00:00:00, trade closed pnl=49.50
+2026-01-01T00:00:00, sell macd=50.3262 signal=43.5918
+2026-01-02T01:15:00, close short macd=61.0877 signal=46.1626
+2026-01-02T01:30:00, trade closed pnl=-121.70
+2026-01-02T03:30:00, buy macd=65.1960 signal=69.2351
+2026-01-02T03:45:00, close long macd=61.8426 signal=68.6019
+2026-01-02T04:00:00, trade closed pnl=-25.10
+2026-01-02T05:00:00, sell macd=73.7048 signal=65.5912
+2026-01-02T05:15:00, close short macd=76.8675 signal=65.9281
+2026-01-02T05:30:00, trade closed pnl=-61.80
+2026-01-02T07:15:00, buy macd=76.2455 signal=77.2641
+2026-01-02T07:30:00, close long macd=76.6815 signal=77.2435
+2026-01-02T07:45:00, trade closed pnl=7.30
+2026-01-02T08:15:00, sell macd=65.7747 signal=75.6285
+2026-01-02T08:30:00, close short & buy macd=70.1296 signal=74.6284
+2026-01-02T08:45:00, trade closed pnl=-47.10
+2026-01-02T08:45:00, close long macd=60.5613 signal=72.8329
+2026-01-02T09:00:00, trade closed pnl=-53.60
+2026-01-02T10:15:00, sell macd=68.9939 signal=63.8385
+2026-01-02T10:30:00, close short macd=69.1485 signal=64.2134
+2026-01-02T10:45:00, trade closed pnl=-2.10
+2026-01-02T11:45:00, buy macd=66.4826 signal=67.4240
+2026-01-02T12:00:00, close long macd=60.1779 signal=67.4533
+2026-01-02T12:15:00, trade closed pnl=-32.70
+2026-01-02T13:00:00, sell macd=70.0052 signal=65.5112
+2026-01-02T13:15:00, close short macd=67.9192 signal=65.6828
+2026-01-02T13:30:00, trade closed pnl=10.20
+2026-01-02T14:15:00, buy macd=65.4390 signal=65.6025
+2026-01-02T14:30:00, close long macd=60.6973 signal=65.3159
+2026-01-02T14:45:00, trade closed pnl=-21.20
+2026-01-02T15:30:00, sell macd=37.8002 signal=59.5232
+2026-01-02T15:45:00, close short & buy macd=36.5239 signal=56.2004
+2026-01-02T16:00:00, trade closed pnl=18.90
+2026-01-02T16:00:00, close long macd=32.4217 signal=52.3402
+2026-01-02T16:15:00, trade closed pnl=-66.00
+2026-01-02T18:00:00, sell macd=27.4915 signal=29.6436
+2026-01-02T18:15:00, close short & buy macd=23.2222 signal=28.6214
+2026-01-02T18:30:00, trade closed pnl=128.60
+2026-01-02T18:30:00, close long macd=22.9996 signal=27.0149
+2026-01-02T18:45:00, trade closed pnl=-8.10
+2026-01-02T19:00:00, sell macd=27.9710 signal=25.8909
+2026-01-02T19:15:00, close short macd=32.0314 signal=26.3508
+2026-01-02T19:30:00, trade closed pnl=-37.60
+2026-01-02T20:30:00, buy macd=29.6426 signal=28.2701
+2026-01-02T20:45:00, close long & sell macd=26.7368 signal=28.6853
+2026-01-02T21:00:00, trade closed pnl=-58.30
+2026-01-02T21:00:00, close short & buy macd=30.1069 signal=28.9918
+2026-01-02T21:15:00, trade closed pnl=-25.50
+2026-01-02T21:15:00, close long & sell macd=37.4471 signal=30.0447
+2026-01-02T21:30:00, trade closed pnl=63.10
+2026-01-02T21:30:00, close short macd=35.5812 signal=30.4391
+2026-01-02T21:45:00, trade closed pnl=29.60
+2026-01-05T03:45:00, buy macd=76.6348 signal=75.2727
+2026-01-05T04:00:00, close long & sell macd=74.0859 signal=76.0015
+2026-01-05T04:15:00, trade closed pnl=-23.30
+2026-01-05T04:15:00, close short & buy macd=66.6163 signal=75.4255
+2026-01-05T04:30:00, trade closed pnl=77.20
+2026-01-05T04:30:00, close long macd=69.9502 signal=75.0103
+2026-01-05T04:45:00, trade closed pnl=79.60
+2026-01-05T07:45:00, sell macd=55.6929 signal=63.1198
+2026-01-05T08:00:00, close short & buy macd=62.8351 signal=62.3241
+2026-01-05T08:15:00, trade closed pnl=-108.10
+2026-01-05T08:15:00, close long & sell macd=65.9669 signal=62.9605
+2026-01-05T08:30:00, trade closed pnl=56.90
+2026-01-05T08:30:00, close short macd=68.8455 signal=63.9051
+2026-01-05T08:45:00, trade closed pnl=-56.80
+2026-01-05T10:15:00, buy macd=65.8017 signal=65.7165
+2026-01-05T10:30:00, close long & sell macd=67.4486 signal=65.8812
+2026-01-05T10:45:00, trade closed pnl=22.20
+2026-01-05T10:45:00, close short macd=69.9252 signal=66.0011
+2026-01-05T11:00:00, trade closed pnl=-34.90
+2026-01-05T12:30:00, buy macd=67.0356 signal=69.8654
+2026-01-05T12:45:00, close long macd=68.7643 signal=70.0116
+2026-01-05T13:00:00, trade closed pnl=18.20
+2026-01-05T16:00:00, sell macd=49.2108 signal=39.7632
+2026-01-05T16:15:00, close short macd=57.2000 signal=41.1694
+2026-01-05T16:30:00, trade closed pnl=-94.00
+2026-01-05T18:45:00, buy macd=61.6880 signal=63.8886
+2026-01-05T19:00:00, close long macd=58.1832 signal=63.8280
+2026-01-05T19:15:00, trade closed pnl=-33.00
+2026-01-05T20:30:00, sell macd=53.9835 signal=58.3100
+2026-01-05T20:45:00, close short & buy macd=55.8469 signal=57.9962
+2026-01-05T21:00:00, trade closed pnl=-21.70
+2026-01-05T21:00:00, close long macd=60.0003 signal=57.8087
+2026-01-05T21:15:00, trade closed pnl=50.90
+2026-01-05T21:15:00, sell macd=51.0445 signal=57.0155
+2026-01-05T21:30:00, close short & buy macd=52.5549 signal=56.3374
+2026-01-05T21:45:00, trade closed pnl=-16.90
+2026-01-05T21:45:00, close long macd=53.3950 signal=55.4535
+2026-01-05T22:00:00, trade closed pnl=9.10
+2026-01-05T22:45:00, sell macd=47.5927 signal=53.4313
+2026-01-05T23:00:00, close short & buy macd=54.2434 signal=53.2531
+2026-01-05T23:15:00, trade closed pnl=-67.00
+2026-01-05T23:15:00, close long & sell macd=56.2003 signal=52.8309
+2026-01-05T23:30:00, trade closed pnl=21.50
+2026-01-05T23:30:00, close short macd=54.5298 signal=53.2181
+2026-01-05T23:45:00, trade closed pnl=15.20
+2026-01-06T02:00:00, buy macd=46.5299 signal=54.6379
+2026-01-06T02:15:00, close long macd=46.4530 signal=53.7723
+2026-01-06T02:30:00, trade closed pnl=-0.60
+2026-01-06T03:30:00, sell macd=41.6951 signal=46.7981
+2026-01-06T03:45:00, close short & buy macd=47.5931 signal=45.7546
+2026-01-06T04:00:00, trade closed pnl=-42.50
+2026-01-06T04:00:00, close long & sell macd=59.6364 signal=46.9016
+2026-01-06T04:15:00, trade closed pnl=114.00
+2026-01-06T04:15:00, close short macd=66.2076 signal=49.0880
+2026-01-06T04:30:00, trade closed pnl=-88.50
+2026-01-06T06:45:00, buy macd=60.7576 signal=63.9491
+2026-01-06T07:00:00, close long macd=65.1980 signal=64.7130
+2026-01-06T07:15:00, trade closed pnl=46.90
+2026-01-06T07:15:00, sell macd=65.1133 signal=65.3457
+2026-01-06T07:30:00, close short & buy macd=67.3521 signal=65.5884
+2026-01-06T07:45:00, trade closed pnl=-23.90
+2026-01-06T07:45:00, close long & sell macd=56.2875 signal=64.5288
+2026-01-06T08:00:00, trade closed pnl=-64.90
+2026-01-06T08:00:00, close short & buy macd=43.8327 signal=61.8822
+2026-01-06T08:15:00, trade closed pnl=107.20
+2026-01-06T08:15:00, close long macd=48.9870 signal=59.6994
+2026-01-06T08:30:00, trade closed pnl=44.00
+2026-01-06T09:15:00, sell macd=60.4386 signal=56.5819
+2026-01-06T09:30:00, close short macd=55.1466 signal=55.4745
+2026-01-06T09:45:00, trade closed pnl=38.50
+2026-01-06T09:45:00, buy macd=55.1765 signal=54.1217
+2026-01-06T10:00:00, close long & sell macd=48.5507 signal=53.2620
+2026-01-06T10:15:00, trade closed pnl=-50.60
+2026-01-06T10:15:00, close short & buy macd=51.5341 signal=54.1177
+2026-01-06T10:30:00, trade closed pnl=-24.10
+2026-01-06T10:30:00, close long macd=60.8312 signal=55.4337
+2026-01-06T10:45:00, trade closed pnl=90.40
+2026-01-06T10:45:00, sell macd=54.2457 signal=55.5268
+2026-01-06T11:00:00, close short & buy macd=56.7858 signal=55.6337
+2026-01-06T11:15:00, trade closed pnl=-25.20
+2026-01-06T11:15:00, close long & sell macd=45.7312 signal=54.2712
+2026-01-06T11:30:00, trade closed pnl=-104.00
+2026-01-06T11:30:00, close short & buy macd=44.6800 signal=52.5202
+2026-01-06T11:45:00, trade closed pnl=11.90
+2026-01-06T11:45:00, close long macd=43.9238 signal=51.2732
+2026-01-06T12:00:00, trade closed pnl=-7.80
+2026-01-06T13:45:00, sell macd=56.4249 signal=43.6286
+2026-01-06T14:00:00, close short macd=57.6474 signal=45.1534
+2026-01-06T14:15:00, trade closed pnl=-11.50
+2026-01-06T15:45:00, buy macd=52.0648 signal=55.6122
+2026-01-06T16:00:00, close long macd=60.0540 signal=56.0154
+2026-01-06T16:15:00, trade closed pnl=67.50
+2026-01-06T16:15:00, sell macd=63.7245 signal=56.6907
+2026-01-06T16:30:00, close short macd=56.3273 signal=56.7393
+2026-01-06T16:45:00, trade closed pnl=49.80
+2026-01-06T16:45:00, buy macd=67.0722 signal=57.6780
+2026-01-06T17:00:00, close long & sell macd=71.8163 signal=59.5670
+2026-01-06T17:15:00, trade closed pnl=79.90
+2026-01-06T17:15:00, close short macd=62.8243 signal=60.2386
+2026-01-06T17:30:00, trade closed pnl=72.80
+2026-01-06T18:00:00, buy macd=59.3171 signal=62.3868
+2026-01-06T18:15:00, close long macd=59.6283 signal=62.3395
+2026-01-06T18:30:00, trade closed pnl=4.30
+2026-01-06T18:45:00, sell macd=66.6724 signal=63.4469
+2026-01-06T19:00:00, close short macd=66.7369 signal=63.4097
+2026-01-06T19:15:00, trade closed pnl=-1.60
+2026-01-06T20:00:00, buy macd=64.7849 signal=63.4965
+2026-01-06T20:15:00, close long & sell macd=66.2045 signal=64.2617
+2026-01-06T20:30:00, trade closed pnl=16.40
+2026-01-06T20:30:00, close short macd=58.1969 signal=64.1027
+2026-01-06T20:45:00, trade closed pnl=51.10
+2026-01-06T20:45:00, buy macd=58.4777 signal=63.5618
+2026-01-06T21:00:00, close long macd=60.8849 signal=62.9187
+2026-01-06T21:15:00, trade closed pnl=22.00
+2026-01-06T22:30:00, sell macd=56.3895 signal=54.7484
+2026-01-06T22:45:00, close short macd=61.8522 signal=55.1545
+2026-01-06T23:00:00, trade closed pnl=-42.10
+2026-01-07T02:00:00, buy macd=57.3208 signal=64.4988
+2026-01-07T02:15:00, close long macd=56.9793 signal=63.4685
+2026-01-07T02:30:00, trade closed pnl=-1.20
+2026-01-07T04:45:00, sell macd=43.2539 signal=39.5681
+2026-01-07T05:00:00, close short macd=42.1452 signal=38.6885
+2026-01-07T05:15:00, trade closed pnl=11.60
+2026-01-07T06:30:00, buy macd=34.4631 signal=41.8148
+2026-01-07T06:45:00, close long macd=33.7317 signal=41.0269
+2026-01-07T07:00:00, trade closed pnl=-8.90
+2026-01-07T07:45:00, sell macd=26.8232 signal=37.0460
+2026-01-07T08:00:00, close short & buy macd=29.9634 signal=35.1047
+2026-01-07T08:15:00, trade closed pnl=-19.30
+2026-01-07T08:15:00, close long macd=33.1773 signal=34.0098
+2026-01-07T08:30:00, trade closed pnl=19.80
+2026-01-07T09:30:00, sell macd=40.9756 signal=32.2152
+2026-01-07T09:45:00, close short macd=45.9856 signal=32.7909
+2026-01-07T10:00:00, trade closed pnl=-40.20
+2026-01-07T11:45:00, buy macd=47.0562 signal=51.1630
+2026-01-07T12:00:00, close long macd=49.8731 signal=51.5949
+2026-01-07T12:15:00, trade closed pnl=17.70
+2026-01-07T12:30:00, sell macd=44.9791 signal=50.9960
+2026-01-07T12:45:00, close short & buy macd=53.7371 signal=51.0772
+2026-01-07T13:00:00, trade closed pnl=-62.00
+2026-01-07T13:00:00, close long & sell macd=51.4736 signal=50.7132
+2026-01-07T13:15:00, trade closed pnl=-15.40
+2026-01-07T13:15:00, close short macd=47.7952 signal=49.7549
+2026-01-07T13:30:00, trade closed pnl=27.60
+2026-01-07T13:30:00, buy macd=44.0707 signal=48.7559
+2026-01-07T13:45:00, close long macd=35.2053 signal=47.3598
+2026-01-07T14:00:00, trade closed pnl=-87.00
+2026-01-07T15:45:00, sell macd=41.7343 signal=34.9269
+2026-01-07T16:00:00, close short macd=49.4962 signal=36.5148
+2026-01-07T16:15:00, trade closed pnl=-74.30
+2026-01-07T17:30:00, buy macd=45.3623 signal=41.8699
+2026-01-07T17:45:00, close long & sell macd=45.3788 signal=42.7100
+2026-01-07T18:00:00, trade closed pnl=-0.40
+2026-01-07T18:00:00, close short macd=48.7446 signal=43.4889
+2026-01-07T18:15:00, trade closed pnl=-39.30
+2026-01-07T20:00:00, buy macd=49.2830 signal=55.0804
+2026-01-07T20:15:00, close long macd=47.4138 signal=54.9326
+2026-01-07T20:30:00, trade closed pnl=-21.10
+2026-01-07T22:00:00, sell macd=54.9041 signal=49.9954
+2026-01-07T22:15:00, close short macd=56.2564 signal=50.7702
+2026-01-07T22:30:00, trade closed pnl=-13.30
+2026-01-07T23:15:00, buy macd=50.1187 signal=51.6327
+2026-01-07T23:30:00, close long macd=48.0856 signal=51.7625
+2026-01-07T23:45:00, trade closed pnl=-15.50
+2026-01-08T01:15:00, sell macd=58.3100 signal=52.5578
+2026-01-08T01:30:00, close short macd=60.9508 signal=53.0794
+2026-01-08T01:45:00, trade closed pnl=-22.00
+2026-01-08T02:45:00, buy macd=43.0044 signal=55.9372
+2026-01-08T03:00:00, close long macd=41.6382 signal=55.0977
+2026-01-08T03:15:00, trade closed pnl=-12.20
+2026-01-08T05:45:00, sell macd=38.0145 signal=38.2476
+2026-01-08T06:00:00, close short & buy macd=36.0116 signal=37.7558
+2026-01-08T06:15:00, trade closed pnl=17.00
+2026-01-08T06:15:00, close long macd=35.9032 signal=37.0989
+2026-01-08T06:30:00, trade closed pnl=-1.10
+2026-01-08T08:15:00, sell macd=28.4869 signal=27.2200
+2026-01-08T08:30:00, close short macd=37.1267 signal=27.3560
+2026-01-08T08:45:00, trade closed pnl=-51.50
+2026-01-08T10:30:00, buy macd=40.7424 signal=44.9257
+2026-01-08T10:45:00, close long macd=35.2205 signal=44.7139
+2026-01-08T11:00:00, trade closed pnl=-56.00
+2026-01-08T11:15:00, sell macd=48.2468 signal=44.7609
+2026-01-08T11:30:00, close short macd=47.5779 signal=44.4680
+2026-01-08T11:45:00, trade closed pnl=5.80
+2026-01-08T12:45:00, buy macd=51.2627 signal=46.6439
+2026-01-08T13:00:00, close long & sell macd=52.0474 signal=48.5136
+2026-01-08T13:15:00, trade closed pnl=6.50
+2026-01-08T13:15:00, close short macd=46.1118 signal=48.1917
+2026-01-08T13:30:00, trade closed pnl=49.50
+2026-01-08T13:30:00, buy macd=44.0079 signal=47.7207
+2026-01-08T13:45:00, close long macd=44.0522 signal=47.3289
+2026-01-08T14:00:00, trade closed pnl=0.50
+2026-01-08T15:00:00, sell macd=49.6788 signal=44.4092
+2026-01-08T15:15:00, close short macd=43.0676 signal=43.4114
+2026-01-08T15:30:00, trade closed pnl=72.20
+2026-01-08T15:30:00, buy macd=55.5579 signal=44.4610
+2026-01-08T15:45:00, close long & sell macd=54.5316 signal=45.6303
+2026-01-08T16:00:00, trade closed pnl=-11.50
+2026-01-08T16:00:00, close short macd=46.4528 signal=45.8970
+2026-01-08T16:15:00, trade closed pnl=95.60
+2026-01-08T16:30:00, buy macd=50.2065 signal=48.7491
+2026-01-08T16:45:00, close long & sell macd=48.5834 signal=49.4791
+2026-01-08T17:00:00, trade closed pnl=-17.30
+2026-01-08T17:00:00, close short & buy macd=54.7703 signal=49.8973
+2026-01-08T17:15:00, trade closed pnl=-69.80
+2026-01-08T17:15:00, close long & sell macd=64.7085 signal=51.5673
+2026-01-08T17:30:00, trade closed pnl=149.90
+2026-01-08T17:30:00, close short macd=64.3418 signal=53.9310
+2026-01-08T17:45:00, trade closed pnl=3.40
+2026-01-08T19:30:00, buy macd=66.8198 signal=66.1271
+2026-01-08T19:45:00, close long & sell macd=66.4479 signal=66.3611
+2026-01-08T20:00:00, trade closed pnl=-2.90
+2026-01-08T20:00:00, close short macd=67.7940 signal=66.4051
+2026-01-08T20:15:00, trade closed pnl=-19.90
+2026-01-08T20:30:00, buy macd=54.0916 signal=64.3853
+2026-01-08T20:45:00, close long macd=54.1561 signal=63.2490
+2026-01-08T21:00:00, trade closed pnl=0.80
+2026-01-08T22:15:00, sell macd=60.8143 signal=53.4823
+2026-01-08T22:30:00, close short macd=70.0802 signal=55.0422
+2026-01-08T22:45:00, trade closed pnl=-118.70
+2026-01-09T01:30:00, buy macd=69.8128 signal=71.0509
+2026-01-09T01:45:00, close long macd=66.9473 signal=70.7028
+2026-01-09T02:00:00, trade closed pnl=-14.40
+2026-01-09T04:15:00, sell macd=58.2292 signal=49.4550
+2026-01-09T04:30:00, close short macd=58.6507 signal=49.4562
+2026-01-09T04:45:00, trade closed pnl=-4.30
+2026-01-09T05:30:00, buy macd=45.2539 signal=51.4014
+2026-01-09T05:45:00, close long macd=45.8740 signal=52.1903
+2026-01-09T06:00:00, trade closed pnl=3.80
+2026-01-09T07:15:00, sell macd=45.6473 signal=45.8399
+2026-01-09T07:30:00, close short & buy macd=49.1718 signal=46.1520
+2026-01-09T07:45:00, trade closed pnl=-16.20
+2026-01-09T07:45:00, close long & sell macd=54.8583 signal=47.2192
+2026-01-09T08:00:00, trade closed pnl=27.80
+2026-01-09T08:00:00, close short macd=55.9838 signal=48.3425
+2026-01-09T08:15:00, trade closed pnl=-6.10
+2026-01-09T09:45:00, buy macd=57.4451 signal=58.9184
+2026-01-09T10:00:00, close long macd=54.1842 signal=58.8435
+2026-01-09T10:15:00, trade closed pnl=-13.10
+2026-01-09T10:30:00, sell macd=58.4607 signal=59.9464
+2026-01-09T10:45:00, close short & buy macd=45.3236 signal=57.7810
+2026-01-09T11:00:00, trade closed pnl=65.10
+2026-01-09T11:00:00, close long macd=48.8575 signal=55.7808
+2026-01-09T11:15:00, trade closed pnl=18.10
+2026-01-09T11:30:00, sell macd=57.1131 signal=55.1538
+2026-01-09T11:45:00, close short macd=52.9782 signal=54.9475
+2026-01-09T12:00:00, trade closed pnl=21.40
+2026-01-09T12:00:00, buy macd=51.9387 signal=54.3357
+2026-01-09T12:15:00, close long macd=53.3760 signal=54.2459
+2026-01-09T12:30:00, trade closed pnl=8.30
+2026-01-09T13:15:00, sell macd=53.3516 signal=53.0388
+2026-01-09T13:30:00, close short macd=50.1551 signal=52.0879
+2026-01-09T13:45:00, trade closed pnl=14.40
+2026-01-09T13:45:00, buy macd=50.1542 signal=51.3147
+2026-01-09T14:00:00, close long macd=59.5338 signal=52.0431
+2026-01-09T14:15:00, trade closed pnl=47.20
+2026-01-09T14:15:00, sell macd=56.6811 signal=52.5701
+2026-01-09T14:30:00, close short macd=43.7366 signal=51.4990
+2026-01-09T14:45:00, trade closed pnl=65.30
+2026-01-09T14:45:00, buy macd=41.1033 signal=50.7819
+2026-01-09T15:00:00, close long macd=41.0819 signal=50.0340
+2026-01-09T15:15:00, trade closed pnl=0.30
+2026-01-09T15:45:00, sell macd=71.0141 signal=51.4190
+2026-01-09T16:00:00, close short macd=63.7781 signal=52.9328
+2026-01-09T16:15:00, trade closed pnl=41.90
+2026-01-09T18:30:00, buy macd=63.8730 signal=69.5765
+2026-01-09T18:45:00, close long macd=64.5758 signal=68.6885
+2026-01-09T19:00:00, trade closed pnl=10.20
+2026-01-09T21:45:00, sell macd=51.2901 signal=51.0432
+2026-01-09T22:00:00, close short macd=53.5251 signal=50.5419
+2026-01-09T22:15:00, trade closed pnl=-24.70
+2026-01-12T03:30:00, buy macd=79.5514 signal=81.9826
+2026-01-12T03:45:00, close long macd=70.7398 signal=81.1049
+2026-01-12T04:00:00, trade closed pnl=-91.10
+2026-01-12T05:45:00, sell macd=61.3875 signal=67.2345
+2026-01-12T06:00:00, close short & buy macd=59.3056 signal=65.9640
+2026-01-12T06:15:00, trade closed pnl=21.50
+2026-01-12T06:15:00, close long macd=57.4012 signal=64.8424
+2026-01-12T06:30:00, trade closed pnl=-19.50
+2026-01-12T07:45:00, sell macd=68.0747 signal=59.6095
+2026-01-12T08:00:00, close short macd=66.7817 signal=60.2088
+2026-01-12T08:15:00, trade closed pnl=9.20
+2026-01-12T08:30:00, buy macd=56.8761 signal=59.7776
+2026-01-12T08:45:00, close long macd=57.6396 signal=59.8198
+2026-01-12T09:00:00, trade closed pnl=7.50
+2026-01-12T09:15:00, sell macd=65.6109 signal=61.3161
+2026-01-12T09:30:00, close short macd=62.9103 signal=61.7971
+2026-01-12T09:45:00, trade closed pnl=18.40
+2026-01-12T10:30:00, buy macd=61.6196 signal=62.3402
+2026-01-12T10:45:00, close long macd=63.5268 signal=63.0791
+2026-01-12T11:00:00, trade closed pnl=19.80
+2026-01-12T11:00:00, sell macd=72.2506 signal=64.7026
+2026-01-12T11:15:00, close short macd=72.3215 signal=65.9067
+2026-01-12T11:30:00, trade closed pnl=-1.90
+2026-01-12T12:15:00, buy macd=61.7931 signal=65.8479
+2026-01-12T12:30:00, close long macd=62.0787 signal=65.9126
+2026-01-12T12:45:00, trade closed pnl=2.80
+2026-01-12T15:15:00, sell macd=68.1449 signal=53.1032
+2026-01-12T15:30:00, close short macd=66.1194 signal=54.0914
+2026-01-12T15:45:00, trade closed pnl=15.50
+2026-01-12T16:30:00, buy macd=45.3406 signal=58.3845
+2026-01-12T16:45:00, close long macd=56.6024 signal=59.5335
+2026-01-12T17:00:00, trade closed pnl=176.20
+2026-01-12T17:30:00, sell macd=63.8529 signal=60.4128
+2026-01-12T17:45:00, close short macd=65.6858 signal=60.3646
+2026-01-12T18:00:00, trade closed pnl=-39.60
+2026-01-12T18:45:00, buy macd=53.9820 signal=60.9895
+2026-01-12T19:00:00, close long macd=56.6739 signal=60.9975
+2026-01-12T19:15:00, trade closed pnl=46.40
+2026-01-12T21:30:00, sell macd=56.6069 signal=52.2855
+2026-01-12T21:45:00, close short macd=56.1666 signal=52.2918
+2026-01-12T22:00:00, trade closed pnl=4.00
+2026-01-12T22:15:00, buy macd=43.0621 signal=50.5521
+2026-01-12T22:30:00, close long macd=42.7218 signal=49.8525
+2026-01-12T22:45:00, trade closed pnl=-4.50
+2026-01-13T01:15:00, sell macd=31.2854 signal=37.7516
+2026-01-13T01:30:00, close short & buy macd=37.1663 signal=37.0965
+2026-01-13T01:45:00, trade closed pnl=-54.10
+2026-01-13T01:45:00, close long & sell macd=38.8698 signal=36.6685
+2026-01-13T02:00:00, trade closed pnl=15.60
+2026-01-13T02:00:00, close short macd=50.9360 signal=38.4096
+2026-01-13T02:15:00, trade closed pnl=-133.60
+2026-01-13T03:45:00, buy macd=41.1793 signal=43.5541
+2026-01-13T04:00:00, close long macd=37.6670 signal=43.4205
+2026-01-13T04:15:00, trade closed pnl=-52.60
+2026-01-13T04:30:00, sell macd=43.8975 signal=42.6116
+2026-01-13T04:45:00, close short macd=48.8206 signal=43.2558
+2026-01-13T05:00:00, trade closed pnl=-54.70
+2026-01-13T07:15:00, buy macd=50.7297 signal=53.9037
+2026-01-13T07:30:00, close long macd=58.5144 signal=54.2034
+2026-01-13T07:45:00, trade closed pnl=70.00
+2026-01-13T07:45:00, sell macd=49.8418 signal=53.7708
+2026-01-13T08:00:00, close short & buy macd=47.2562 signal=53.2380
+2026-01-13T08:15:00, trade closed pnl=23.20
+2026-01-13T08:15:00, close long macd=45.4187 signal=52.4964
+2026-01-13T08:30:00, trade closed pnl=-16.80
+2026-01-13T10:30:00, sell macd=51.6782 signal=42.4060
+2026-01-13T10:45:00, close short macd=55.5567 signal=44.1380
+2026-01-13T11:00:00, trade closed pnl=-36.50
+2026-01-13T12:15:00, buy macd=42.8071 signal=50.7046
+2026-01-13T12:30:00, close long macd=44.4919 signal=50.1683
+2026-01-13T12:45:00, trade closed pnl=11.00
+2026-01-13T13:45:00, sell macd=53.0447 signal=47.3660
+2026-01-13T14:00:00, close short macd=50.9138 signal=47.3043
+2026-01-13T14:15:00, trade closed pnl=12.60
+2026-01-13T14:30:00, buy macd=39.6006 signal=46.6989
+2026-01-13T14:45:00, close long macd=48.3288 signal=47.1252
+2026-01-13T15:00:00, trade closed pnl=52.30
+2026-01-13T15:00:00, sell macd=57.7439 signal=48.1760
+2026-01-13T15:15:00, close short macd=66.3315 signal=50.3131
+2026-01-13T15:30:00, trade closed pnl=-95.40
+2026-01-13T17:30:00, buy macd=53.1045 signal=67.4911
+2026-01-13T17:45:00, close long macd=57.1061 signal=66.8508
+2026-01-13T18:00:00, trade closed pnl=60.50
+2026-01-13T21:00:00, sell macd=43.7365 signal=46.5077
+2026-01-13T21:15:00, close short & buy macd=44.9744 signal=45.4896
+2026-01-13T21:30:00, trade closed pnl=-15.70
+2026-01-13T21:30:00, close long macd=43.3910 signal=44.6751
+2026-01-13T21:45:00, trade closed pnl=-23.80
+2026-01-13T22:00:00, sell macd=47.1179 signal=43.9450
+2026-01-13T22:15:00, close short macd=43.5334 signal=44.4080
+2026-01-13T22:30:00, trade closed pnl=46.20
+2026-01-13T22:30:00, buy macd=40.5994 signal=44.1980
+2026-01-13T22:45:00, close long macd=38.0380 signal=43.8715
+2026-01-13T23:00:00, trade closed pnl=-37.30
+2026-01-13T23:45:00, sell macd=43.8929 signal=41.9872
+2026-01-14T00:00:00, close short macd=41.3156 signal=41.4891
+2026-01-14T01:15:00, trade closed pnl=28.60
+2026-01-14T01:15:00, buy macd=52.0394 signal=42.0360
+2026-01-14T01:30:00, close long & sell macd=53.2544 signal=43.1161
+2026-01-14T01:45:00, trade closed pnl=13.00
+2026-01-14T01:45:00, close short macd=50.1512 signal=44.1774
+2026-01-14T02:00:00, trade closed pnl=28.80
+2026-01-14T05:30:00, buy macd=58.5702 signal=67.1147
+2026-01-14T05:45:00, close long macd=67.9269 signal=67.2810
+2026-01-14T06:00:00, trade closed pnl=90.10
+2026-01-14T06:00:00, sell macd=71.1455 signal=67.8061
+2026-01-14T06:15:00, close short macd=69.6216 signal=67.7664
+2026-01-14T06:30:00, trade closed pnl=8.00
+2026-01-14T08:15:00, buy macd=61.0564 signal=67.8697
+2026-01-14T08:30:00, close long macd=60.4589 signal=66.8516
+2026-01-14T08:45:00, trade closed pnl=-5.10
+2026-01-14T11:15:00, sell macd=60.2138 signal=55.9221
+2026-01-14T11:30:00, close short macd=59.0005 signal=56.0709
+2026-01-14T11:45:00, trade closed pnl=9.30
+2026-01-14T12:00:00, buy macd=50.5876 signal=53.4658
+2026-01-14T12:15:00, close long macd=51.8448 signal=53.0795
+2026-01-14T12:30:00, trade closed pnl=12.40
+2026-01-14T12:45:00, sell macd=56.1121 signal=54.7218
+2026-01-14T13:00:00, close short macd=52.5393 signal=54.4837
+2026-01-14T13:15:00, trade closed pnl=27.10
+2026-01-14T13:15:00, buy macd=55.2829 signal=54.2813
+2026-01-14T13:30:00, close long & sell macd=48.6023 signal=52.9911
+2026-01-14T13:45:00, trade closed pnl=-51.60
+2026-01-14T13:45:00, close short & buy macd=49.3001 signal=51.9133
+2026-01-14T14:00:00, trade closed pnl=-5.00
+2026-01-14T14:00:00, close long macd=48.7915 signal=52.0376
+2026-01-14T14:15:00, trade closed pnl=-3.90
+2026-01-14T14:30:00, sell macd=56.2105 signal=53.0962
+2026-01-14T14:45:00, close short macd=53.7973 signal=52.9317
+2026-01-14T15:00:00, trade closed pnl=14.80
+2026-01-14T15:30:00, buy macd=48.8054 signal=51.7300
+2026-01-14T15:45:00, close long macd=54.9984 signal=52.4407
+2026-01-14T16:00:00, trade closed pnl=53.10
+2026-01-14T16:00:00, sell macd=53.7307 signal=52.9330
+2026-01-14T16:15:00, close short macd=51.7367 signal=53.2602
+2026-01-14T16:30:00, trade closed pnl=14.90
+2026-01-14T16:30:00, buy macd=53.2051 signal=52.9775
+2026-01-14T16:45:00, close long & sell macd=35.8937 signal=50.7201
+2026-01-14T17:00:00, trade closed pnl=-165.00
+2026-01-14T17:00:00, close short & buy macd=34.9126 signal=48.6218
+2026-01-14T17:15:00, trade closed pnl=13.10
+2026-01-14T17:15:00, close long macd=33.3464 signal=45.7670
+2026-01-14T17:30:00, trade closed pnl=-19.40
+2026-01-14T18:30:00, sell macd=45.1124 signal=38.3737
+2026-01-14T18:45:00, close short macd=38.5566 signal=36.7461
+2026-01-14T19:00:00, trade closed pnl=61.20
+2026-01-14T19:45:00, buy macd=29.3820 signal=37.5207
+2026-01-14T20:00:00, close long macd=43.5685 signal=38.8802
+2026-01-14T20:15:00, trade closed pnl=99.10
+2026-01-14T20:15:00, sell macd=53.3267 signal=40.4590
+2026-01-14T20:30:00, close short macd=57.2740 signal=42.4709
+2026-01-14T20:45:00, trade closed pnl=-46.20
+2026-01-14T22:30:00, buy macd=57.0691 signal=61.3346
+2026-01-14T22:45:00, close long macd=47.0693 signal=60.2007
+2026-01-14T23:00:00, trade closed pnl=-84.10
+2026-01-15T02:30:00, sell macd=44.6691 signal=42.0946
+2026-01-15T02:45:00, close short macd=42.1213 signal=41.8536
+2026-01-15T03:00:00, trade closed pnl=29.00
+2026-01-15T03:30:00, buy macd=32.3657 signal=39.8158
+2026-01-15T03:45:00, close long macd=34.9007 signal=39.7675
+2026-01-15T04:00:00, trade closed pnl=19.90
+2026-01-15T04:30:00, sell macd=46.4479 signal=40.5334
+2026-01-15T04:45:00, close short macd=43.4550 signal=40.3985
+2026-01-15T05:00:00, trade closed pnl=37.30
+2026-01-15T05:15:00, buy macd=32.7271 signal=38.9335
+2026-01-15T05:30:00, close long macd=29.6934 signal=37.9529
+2026-01-15T05:45:00, trade closed pnl=-60.70
+2026-01-15T06:00:00, sell macd=38.5349 signal=39.3290
+2026-01-15T06:15:00, close short & buy macd=40.1791 signal=40.1021
+2026-01-15T06:30:00, trade closed pnl=-17.30
+2026-01-15T06:30:00, close long & sell macd=40.1067 signal=39.1489
+2026-01-15T06:45:00, trade closed pnl=-0.90
+2026-01-15T06:45:00, close short macd=37.9755 signal=38.2075
+2026-01-15T07:00:00, trade closed pnl=30.50
+2026-01-15T07:00:00, buy macd=39.5289 signal=37.7713
+2026-01-15T07:15:00, close long & sell macd=36.1669 signal=37.3366
+2026-01-15T07:30:00, trade closed pnl=-46.20
+2026-01-15T07:30:00, close short & buy macd=42.5624 signal=38.4294
+2026-01-15T07:45:00, trade closed pnl=-55.10
+2026-01-15T07:45:00, close long & sell macd=39.9267 signal=39.5664
+2026-01-15T08:00:00, trade closed pnl=-33.50
+2026-01-15T08:00:00, close short macd=46.0364 signal=40.1130
+2026-01-15T08:15:00, trade closed pnl=-55.80
+2026-01-15T10:00:00, buy macd=48.8617 signal=54.0236
+2026-01-15T10:15:00, close long macd=51.0873 signal=54.5848
+2026-01-15T10:30:00, trade closed pnl=19.70
+2026-01-15T11:00:00, sell macd=51.3393 signal=53.5432
+2026-01-15T11:15:00, close short & buy macd=51.0083 signal=52.6587
+2026-01-15T11:30:00, trade closed pnl=2.60
+2026-01-15T11:30:00, close long macd=51.9110 signal=51.9604
+2026-01-15T11:45:00, trade closed pnl=6.40
+2026-01-15T12:00:00, sell macd=61.5624 signal=53.0091
+2026-01-15T12:15:00, close short macd=61.2776 signal=54.3887
+2026-01-15T12:30:00, trade closed pnl=1.20
+2026-01-15T14:30:00, buy macd=58.6317 signal=63.9134
+2026-01-15T14:45:00, close long macd=59.6422 signal=63.8137
+2026-01-15T15:00:00, trade closed pnl=6.70
+2026-01-15T16:45:00, sell macd=45.3306 signal=42.1946
+2026-01-15T17:00:00, close short macd=54.4177 signal=41.6141
+2026-01-15T17:15:00, trade closed pnl=-82.60
+2026-01-15T18:45:00, buy macd=47.3373 signal=54.1700
+2026-01-15T19:00:00, close long macd=45.7811 signal=54.2200
+2026-01-15T19:15:00, trade closed pnl=-17.70
+2026-01-15T20:00:00, sell macd=56.7535 signal=52.9767
+2026-01-15T20:15:00, close short macd=58.0518 signal=53.0855
+2026-01-15T20:30:00, trade closed pnl=-13.30
+2026-01-15T22:00:00, buy macd=52.8560 signal=56.4097
+2026-01-15T22:15:00, close long macd=39.6258 signal=54.5066
+2026-01-15T22:30:00, trade closed pnl=-101.20
+2026-01-15T23:30:00, sell macd=52.8859 signal=47.8735
+2026-01-15T23:45:00, close short macd=54.6950 signal=47.6163
+2026-01-16T00:00:00, trade closed pnl=-14.90
+2026-01-16T01:45:00, buy macd=43.9240 signal=48.7546
+2026-01-16T02:00:00, close long macd=47.3842 signal=49.1545
+2026-01-16T02:15:00, trade closed pnl=19.90
+2026-01-16T03:45:00, sell macd=44.6658 signal=42.4054
+2026-01-16T04:00:00, close short macd=38.8618 signal=41.8429
+2026-01-16T04:15:00, trade closed pnl=46.00
+2026-01-16T04:15:00, buy macd=36.3247 signal=40.6141
+2026-01-16T04:30:00, close long macd=39.7318 signal=40.4413
+2026-01-16T04:45:00, trade closed pnl=17.70
+2026-01-16T05:30:00, sell macd=37.4928 signal=39.2333
+2026-01-16T05:45:00, close short & buy macd=38.9169 signal=38.4583
+2026-01-16T06:00:00, trade closed pnl=-7.20
+2026-01-16T06:00:00, close long & sell macd=39.1439 signal=37.8448
+2026-01-16T06:15:00, trade closed pnl=1.20
+2026-01-16T06:15:00, close short macd=43.6675 signal=38.3788
+2026-01-16T06:30:00, trade closed pnl=-21.60
+2026-01-16T07:30:00, buy macd=50.3921 signal=43.3608
+2026-01-16T07:45:00, close long & sell macd=58.9237 signal=45.7420
+2026-01-16T08:00:00, trade closed pnl=57.40
+2026-01-16T08:00:00, close short macd=64.5222 signal=48.5871
+2026-01-16T08:15:00, trade closed pnl=-46.40
+2026-01-16T09:00:00, buy macd=44.8610 signal=50.7671
+2026-01-16T09:15:00, close long macd=58.5329 signal=51.7917
+2026-01-16T09:30:00, trade closed pnl=120.40
+2026-01-16T09:30:00, sell macd=53.5522 signal=53.1861
+2026-01-16T09:45:00, close short macd=50.2323 signal=53.1683
+2026-01-16T10:00:00, trade closed pnl=29.90
+2026-01-16T10:00:00, buy macd=54.9104 signal=52.7224
+2026-01-16T10:15:00, close long & sell macd=52.0040 signal=51.3315
+2026-01-16T10:30:00, trade closed pnl=-24.90
+2026-01-16T10:30:00, close short macd=54.4846 signal=51.4805
+2026-01-16T10:45:00, trade closed pnl=-22.80
+2026-01-16T11:00:00, buy macd=49.6127 signal=51.8464
+2026-01-16T11:15:00, close long macd=51.5372 signal=52.5882
+2026-01-16T11:30:00, trade closed pnl=18.90
+2026-01-16T12:30:00, sell macd=54.8854 signal=50.6775
+2026-01-16T12:45:00, close short macd=54.8259 signal=50.7155
+2026-01-16T13:00:00, trade closed pnl=0.50
+2026-01-16T13:15:00, buy macd=52.9044 signal=50.7308
+2026-01-16T13:30:00, close long & sell macd=57.8258 signal=51.4295
+2026-01-16T13:45:00, trade closed pnl=47.30
+2026-01-16T13:45:00, close short macd=61.8205 signal=53.0717
+2026-01-16T14:00:00, trade closed pnl=-43.40
+2026-01-16T14:45:00, buy macd=46.4463 signal=53.5905
+2026-01-16T15:00:00, close long macd=44.7227 signal=52.4680
+2026-01-16T15:15:00, trade closed pnl=-15.50
+2026-01-16T16:15:00, sell macd=53.6705 signal=46.2170
+2026-01-16T16:30:00, close short macd=46.3842 signal=45.1983
+2026-01-16T16:45:00, trade closed pnl=80.70
+2026-01-16T17:45:00, buy macd=29.0034 signal=47.0711
+2026-01-16T18:00:00, close long macd=38.6380 signal=46.2003
+2026-01-16T18:15:00, trade closed pnl=157.30
+2026-01-16T18:30:00, sell macd=48.5493 signal=45.6612
+2026-01-16T18:45:00, close short macd=50.5979 signal=46.1294
+2026-01-16T19:00:00, trade closed pnl=-43.90
+2026-01-16T19:45:00, buy macd=43.7123 signal=44.2774
+2026-01-16T20:00:00, close long macd=44.1502 signal=45.9603
+2026-01-16T20:15:00, trade closed pnl=7.10
+2026-01-16T20:45:00, sell macd=52.9558 signal=47.3521
+2026-01-16T21:00:00, close short macd=45.3762 signal=46.7719
+2026-01-16T21:15:00, trade closed pnl=126.10
+2026-01-16T21:15:00, buy macd=46.2627 signal=46.5402
+2026-01-16T21:30:00, close long macd=46.2507 signal=46.3346
+2026-01-16T21:45:00, trade closed pnl=-0.10
+2026-01-16T22:00:00, sell macd=50.9976 signal=47.9907
+2026-01-16T22:15:00, close short macd=52.9088 signal=48.9639
+2026-01-16T22:30:00, trade closed pnl=-25.90
+2026-01-16T22:45:00, buy macd=45.8744 signal=48.8536
+2026-01-16T23:00:00, close long macd=44.1296 signal=47.8729
+2026-01-16T23:15:00, trade closed pnl=-23.60
+2026-01-16T23:30:00, sell macd=53.2762 signal=49.0022
+2026-01-16T23:45:00, close short macd=54.9968 signal=49.9740
+2026-01-17T00:00:00, trade closed pnl=-20.90
+2026-01-19T03:15:00, buy macd=65.9110 signal=76.5391
+2026-01-19T03:30:00, close long macd=65.0231 signal=74.9018
+2026-01-19T03:45:00, trade closed pnl=-11.70
+2026-01-19T05:30:00, sell macd=62.4612 signal=63.2982
+2026-01-19T05:45:00, close short & buy macd=60.8537 signal=62.8349
+2026-01-19T06:00:00, trade closed pnl=16.00
+2026-01-19T06:00:00, close long macd=56.3416 signal=61.8597
+2026-01-19T06:15:00, trade closed pnl=-45.60
+2026-01-19T07:30:00, sell macd=64.0284 signal=60.4903
+2026-01-19T07:45:00, close short macd=57.5901 signal=59.9491
+2026-01-19T08:00:00, trade closed pnl=48.60
+2026-01-19T08:00:00, buy macd=62.4179 signal=60.1229
+2026-01-19T08:15:00, close long & sell macd=61.5810 signal=60.7051
+2026-01-19T08:30:00, trade closed pnl=-6.90
+2026-01-19T08:30:00, close short macd=62.1085 signal=61.0421
+2026-01-19T08:45:00, trade closed pnl=-5.00
+2026-01-19T09:30:00, buy macd=54.6576 signal=61.5126
+2026-01-19T09:45:00, close long macd=51.4735 signal=60.1176
+2026-01-19T10:00:00, trade closed pnl=-26.90
+2026-01-19T11:30:00, sell macd=51.4930 signal=53.5510
+2026-01-19T11:45:00, close short & buy macd=54.8329 signal=53.5704
+2026-01-19T12:00:00, trade closed pnl=-29.60
+2026-01-19T12:00:00, close long & sell macd=53.2324 signal=53.7659
+2026-01-19T12:15:00, trade closed pnl=-12.00
+2026-01-19T12:15:00, close short & buy macd=55.4951 signal=54.1698
+2026-01-19T12:30:00, trade closed pnl=-18.30
+2026-01-19T12:30:00, close long & sell macd=49.3263 signal=53.3544
+2026-01-19T12:45:00, trade closed pnl=-44.30
+2026-01-19T12:45:00, close short & buy macd=44.2056 signal=51.9850
+2026-01-19T13:00:00, trade closed pnl=42.30
+2026-01-19T13:00:00, close long macd=47.1927 signal=51.2130
+2026-01-19T13:15:00, trade closed pnl=21.40
+2026-01-19T13:45:00, sell macd=48.7166 signal=50.3250
+2026-01-19T14:00:00, close short & buy macd=43.2023 signal=49.0327
+2026-01-19T14:15:00, trade closed pnl=41.80
+2026-01-19T14:15:00, close long macd=50.6964 signal=48.7509
+2026-01-19T14:30:00, trade closed pnl=51.80
+2026-01-19T14:30:00, sell macd=56.9022 signal=48.9073
+2026-01-19T14:45:00, close short macd=57.6737 signal=49.8348
+2026-01-19T15:00:00, trade closed pnl=-6.80
+2026-01-19T16:00:00, buy macd=48.0147 signal=53.1993
+2026-01-19T16:15:00, close long macd=45.9191 signal=53.5012
+2026-01-19T16:30:00, trade closed pnl=-13.60
+2026-01-19T17:30:00, sell macd=48.9945 signal=50.4284
+2026-01-19T17:45:00, close short & buy macd=55.5174 signal=50.2395
+2026-01-19T18:00:00, trade closed pnl=-35.70
+2026-01-19T18:00:00, close long & sell macd=61.5453 signal=51.3381
+2026-01-19T18:15:00, trade closed pnl=40.10
+2026-01-19T18:15:00, close short macd=57.6880 signal=52.4129
+2026-01-19T18:30:00, trade closed pnl=18.20
+2026-01-19T19:30:00, buy macd=53.3632 signal=55.7065
+2026-01-19T19:45:00, close long macd=62.8017 signal=57.2406
+2026-01-19T20:00:00, trade closed pnl=52.40
+2026-01-19T20:00:00, sell macd=62.8654 signal=58.0571
+2026-01-19T20:15:00, close short macd=60.8252 signal=57.9771
+2026-01-19T20:30:00, trade closed pnl=7.30
+2026-01-19T21:30:00, buy macd=46.4816 signal=58.2633
+2026-01-20T01:15:00, close long macd=46.5799 signal=57.5096
+2026-01-20T01:30:00, trade closed pnl=-39.00
+2026-01-20T03:30:00, sell macd=53.4581 signal=40.6769
+2026-01-20T03:45:00, close short macd=56.4120 signal=42.7308
+2026-01-20T04:00:00, trade closed pnl=-21.30
+2026-01-20T05:15:00, buy macd=52.6665 signal=52.3436
+2026-01-20T05:30:00, close long & sell macd=54.7676 signal=52.6046
+2026-01-20T05:45:00, trade closed pnl=16.50
+2026-01-20T05:45:00, close short macd=59.0750 signal=53.2287
+2026-01-20T06:00:00, trade closed pnl=-36.40
+2026-01-20T09:00:00, buy macd=75.2265 signal=76.2596
+2026-01-20T09:15:00, close long macd=76.9706 signal=76.4484
+2026-01-20T09:30:00, trade closed pnl=30.40
+2026-01-20T09:30:00, sell macd=78.4413 signal=76.5158
+2026-01-20T09:45:00, close short macd=79.4723 signal=77.4471
+2026-01-20T10:00:00, trade closed pnl=-18.90
+2026-01-20T10:15:00, buy macd=76.7528 signal=76.4429
+2026-01-20T10:30:00, close long & sell macd=67.2502 signal=75.2311
+2026-01-20T10:45:00, trade closed pnl=-58.60
+2026-01-20T10:45:00, close short & buy macd=70.1234 signal=74.4421
+2026-01-20T11:00:00, trade closed pnl=-42.20
+2026-01-20T11:00:00, close long macd=73.9190 signal=74.4113
+2026-01-20T11:15:00, trade closed pnl=64.60
+2026-01-20T12:00:00, sell macd=70.1475 signal=71.4760
+2026-01-20T12:15:00, close short & buy macd=68.5069 signal=71.1383
+2026-01-20T12:30:00, trade closed pnl=10.50
+2026-01-20T12:30:00, close long macd=63.1333 signal=69.6250
+2026-01-20T12:45:00, trade closed pnl=-35.20
+2026-01-20T14:00:00, sell macd=66.7017 signal=63.7306
+2026-01-20T14:15:00, close short macd=61.2795 signal=62.7453
+2026-01-20T14:30:00, trade closed pnl=28.80
+2026-01-20T14:30:00, buy macd=55.6363 signal=61.3152
+2026-01-20T14:45:00, close long macd=55.7961 signal=60.5000
+2026-01-20T15:00:00, trade closed pnl=0.70
+2026-01-20T16:00:00, sell macd=64.4394 signal=56.9939
+2026-01-20T16:15:00, close short macd=67.3960 signal=57.0710
+2026-01-20T16:30:00, trade closed pnl=-37.90
+2026-01-20T17:00:00, buy macd=60.4763 signal=59.2515
+2026-01-20T17:15:00, close long & sell macd=62.8309 signal=59.9062
+2026-01-20T17:30:00, trade closed pnl=33.80
+2026-01-20T17:30:00, close short macd=44.8591 signal=59.2904
+2026-01-20T17:45:00, trade closed pnl=206.00
+2026-01-20T17:45:00, buy macd=51.3512 signal=60.1048
+2026-01-20T18:00:00, close long macd=54.4769 signal=59.7433
+2026-01-20T18:15:00, trade closed pnl=46.90
+2026-01-20T19:00:00, sell macd=64.6493 signal=56.8927
+2026-01-20T19:15:00, close short macd=64.8553 signal=57.3793
+2026-01-20T19:30:00, trade closed pnl=-3.70
+2026-01-20T21:00:00, buy macd=64.1669 signal=66.1336
+2026-01-20T21:15:00, close long macd=63.9251 signal=66.0531
+2026-01-20T21:30:00, trade closed pnl=-1.60
+2026-01-20T22:00:00, sell macd=62.9363 signal=65.8444
+2026-01-20T22:15:00, close short & buy macd=61.8105 signal=65.1426
+2026-01-20T22:30:00, trade closed pnl=6.30
+2026-01-20T22:30:00, close long macd=48.1711 signal=62.6555
+2026-01-20T22:45:00, trade closed pnl=-96.70
+2026-01-20T23:30:00, sell macd=58.2433 signal=58.3844
+2026-01-20T23:45:00, close short & buy macd=57.6339 signal=57.6579
+2026-01-21T00:00:00, trade closed pnl=3.90
+2026-01-21T00:00:00, close long macd=61.9941 signal=57.0194
+2026-01-21T01:15:00, trade closed pnl=40.30
+2026-01-21T01:15:00, sell macd=54.3279 signal=56.0629
+2026-01-21T01:30:00, close short & buy macd=56.0983 signal=55.4282
+2026-01-21T01:45:00, trade closed pnl=-15.90
+2026-01-21T01:45:00, close long & sell macd=68.3003 signal=57.6647
+2026-01-21T02:00:00, trade closed pnl=140.10
+2026-01-21T02:00:00, close short macd=69.7494 signal=60.1389
+2026-01-21T02:15:00, trade closed pnl=-21.10
+2026-01-21T04:30:00, buy macd=73.0211 signal=78.2614
+2026-01-21T04:45:00, close long macd=74.9382 signal=78.7376
+2026-01-21T05:00:00, trade closed pnl=60.50
+2026-01-21T06:00:00, sell macd=77.4635 signal=76.0892
+2026-01-21T06:15:00, close short macd=77.3597 signal=75.5100
+2026-01-21T06:30:00, trade closed pnl=0.60
+2026-01-21T09:00:00, buy macd=51.3308 signal=78.0330
+2026-01-21T09:15:00, close long macd=45.1536 signal=73.7806
+2026-01-21T09:30:00, trade closed pnl=-104.90
+2026-01-21T10:45:00, sell macd=57.8378 signal=55.0652
+2026-01-21T11:00:00, close short macd=53.3198 signal=54.1491
+2026-01-21T11:15:00, trade closed pnl=59.00
+2026-01-21T11:15:00, buy macd=56.0951 signal=54.6785
+2026-01-21T11:30:00, close long & sell macd=60.7950 signal=56.4164
+2026-01-21T11:45:00, trade closed pnl=85.80
+2026-01-21T11:45:00, close short macd=59.5864 signal=57.2306
+2026-01-21T12:00:00, trade closed pnl=14.70
+2026-01-21T12:30:00, buy macd=53.8794 signal=57.5995
+2026-01-21T12:45:00, close long macd=57.1851 signal=57.0763
+2026-01-21T13:00:00, trade closed pnl=44.90
+2026-01-21T13:00:00, sell macd=54.5183 signal=56.7075
+2026-01-21T13:15:00, close short & buy macd=56.9731 signal=57.1134
+2026-01-21T13:30:00, trade closed pnl=-31.40
+2026-01-21T13:30:00, close long macd=58.3758 signal=57.3668
+2026-01-21T13:45:00, trade closed pnl=17.70
+2026-01-21T13:45:00, sell macd=53.3997 signal=56.5451
+2026-01-21T14:00:00, close short & buy macd=57.2662 signal=56.2873
+2026-01-21T14:15:00, trade closed pnl=-45.70
+2026-01-21T14:15:00, close long & sell macd=52.5044 signal=55.6269
+2026-01-21T14:30:00, trade closed pnl=-46.40
+2026-01-21T14:30:00, close short & buy macd=54.7633 signal=55.4295
+2026-01-21T14:45:00, trade closed pnl=-25.20
+2026-01-21T14:45:00, close long macd=55.4497 signal=55.6039
+2026-01-21T15:00:00, trade closed pnl=8.10
+2026-01-21T15:30:00, sell macd=57.4746 signal=55.9098
+2026-01-21T15:45:00, close short macd=65.4494 signal=56.6957
+2026-01-21T16:00:00, trade closed pnl=-92.60
+2026-01-21T16:30:00, buy macd=48.5053 signal=55.5142
+2026-01-21T16:45:00, close long macd=48.5998 signal=54.8294
+2026-01-21T17:00:00, trade closed pnl=1.10
+2026-01-21T18:30:00, sell macd=41.8620 signal=44.1476
+2026-01-21T18:45:00, close short & buy macd=39.5662 signal=43.1544
+2026-01-21T19:00:00, trade closed pnl=52.90
+2026-01-21T19:00:00, close long macd=38.9521 signal=42.0824
+2026-01-21T19:15:00, trade closed pnl=-12.90
+2026-01-21T20:15:00, sell macd=41.5480 signal=38.6026
+2026-01-21T20:30:00, close short macd=46.8100 signal=38.7842
+2026-01-21T20:45:00, trade closed pnl=-85.00
+2026-01-21T21:45:00, buy macd=26.4963 signal=42.9004
+2026-01-21T22:00:00, close long macd=33.7194 signal=43.2319
+2026-01-21T22:15:00, trade closed pnl=153.90
+2026-01-21T23:00:00, sell macd=51.4578 signal=43.0752
+2026-01-21T23:15:00, close short macd=50.5082 signal=42.5036
+2026-01-21T23:30:00, trade closed pnl=26.00
+2026-01-22T01:30:00, buy macd=39.3960 signal=48.7327
+2026-01-22T01:45:00, close long macd=37.1320 signal=48.3369
+2026-01-22T02:00:00, trade closed pnl=-77.00
+2026-01-22T03:00:00, sell macd=45.4917 signal=41.9576
+2026-01-22T03:15:00, close short macd=42.9146 signal=40.8200
+2026-01-22T03:30:00, trade closed pnl=66.60
+2026-01-22T04:45:00, buy macd=39.3954 signal=44.1680
+2026-01-22T05:00:00, close long macd=43.8927 signal=44.2455
+2026-01-22T05:15:00, trade closed pnl=71.50
+2026-01-22T05:30:00, sell macd=46.1549 signal=44.4826
+2026-01-22T05:45:00, close short macd=44.7353 signal=44.4338
+2026-01-22T06:00:00, trade closed pnl=22.30
+2026-01-22T07:45:00, buy macd=52.7549 signal=49.2838
+2026-01-22T08:00:00, close long & sell macd=65.6242 signal=51.6048
+2026-01-22T08:15:00, trade closed pnl=205.70
+2026-01-22T08:15:00, close short macd=62.7226 signal=53.1376
+2026-01-22T08:30:00, trade closed pnl=31.80
+2026-01-22T10:15:00, buy macd=60.8253 signal=66.1385
+2026-01-22T10:30:00, close long macd=59.2847 signal=65.7565
+2026-01-22T10:45:00, trade closed pnl=-14.10
+2026-01-22T13:00:00, sell macd=57.2931 signal=56.2498
+2026-01-22T13:15:00, close short macd=53.9218 signal=55.2753
+2026-01-22T13:30:00, trade closed pnl=27.00
+2026-01-22T13:30:00, buy macd=55.3391 signal=54.2809
+2026-01-22T13:45:00, close long & sell macd=58.5346 signal=54.1504
+2026-01-22T14:00:00, trade closed pnl=31.00
+2026-01-22T14:00:00, close short macd=58.8353 signal=55.5874
+2026-01-22T14:15:00, trade closed pnl=-2.90
+2026-01-22T14:30:00, buy macd=57.5156 signal=55.9324
+2026-01-22T14:45:00, close long & sell macd=54.9976 signal=55.9008
+2026-01-22T15:00:00, trade closed pnl=-19.50
+2026-01-22T15:00:00, close short & buy macd=44.1222 signal=54.5259
+2026-01-22T15:15:00, trade closed pnl=99.70
+2026-01-22T15:15:00, close long macd=51.5178 signal=53.8842
+2026-01-22T15:30:00, trade closed pnl=70.00
+2026-01-22T16:30:00, sell macd=54.4603 signal=50.3949
+2026-01-22T16:45:00, close short macd=64.9937 signal=51.2258
+2026-01-22T17:00:00, trade closed pnl=-164.60
+2026-01-22T21:45:00, buy macd=73.0804 signal=80.8079
+2026-01-22T22:00:00, close long macd=70.9309 signal=79.8293
+2026-01-22T22:15:00, trade closed pnl=-18.30
+2026-01-23T00:00:00, sell macd=72.5492 signal=72.3099
+2026-01-23T01:15:00, close short macd=75.3721 signal=72.8033
+2026-01-23T01:30:00, trade closed pnl=-71.10
+2026-01-23T01:45:00, buy macd=70.4929 signal=71.6338
+2026-01-23T02:00:00, close long macd=78.2497 signal=72.2417
+2026-01-23T02:15:00, trade closed pnl=202.00
+2026-01-23T02:15:00, sell macd=71.0785 signal=72.8148
+2026-01-23T02:30:00, close short & buy macd=71.1251 signal=73.0460
+2026-01-23T02:45:00, trade closed pnl=-0.90
+2026-01-23T02:45:00, close long macd=68.2418 signal=72.8278
+2026-01-23T03:00:00, trade closed pnl=-27.20
+2026-01-23T03:15:00, sell macd=60.9725 signal=71.3762
+2026-01-23T03:30:00, close short & buy macd=59.6454 signal=69.6288
+2026-01-23T03:45:00, trade closed pnl=17.90
+2026-01-23T03:45:00, close long macd=61.6279 signal=68.4520
+2026-01-23T04:00:00, trade closed pnl=38.10
+2026-01-23T05:00:00, sell macd=62.4783 signal=62.9712
+2026-01-23T05:15:00, close short & buy macd=61.7307 signal=61.5376
+2026-01-23T05:30:00, trade closed pnl=7.10
+2026-01-23T05:30:00, close long & sell macd=51.2400 signal=60.4562
+2026-01-23T05:45:00, trade closed pnl=-109.60
+2026-01-23T05:45:00, close short & buy macd=55.5212 signal=59.9979
+2026-01-23T06:00:00, trade closed pnl=-57.30
+2026-01-23T06:00:00, close long macd=57.2244 signal=59.5086
+2026-01-23T06:15:00, trade closed pnl=23.70
+2026-01-23T07:00:00, sell macd=60.2873 signal=58.3302
+2026-01-23T07:15:00, close short macd=60.3279 signal=58.0912
+2026-01-23T07:30:00, trade closed pnl=-0.40
+2026-01-23T08:30:00, buy macd=52.8188 signal=59.4577
+2026-01-23T08:45:00, close long macd=52.9767 signal=58.9087
+2026-01-23T09:00:00, trade closed pnl=0.90
+2026-01-23T09:45:00, sell macd=42.8634 signal=55.4251
+2026-01-23T10:00:00, close short & buy macd=40.8499 signal=52.7580
+2026-01-23T10:15:00, trade closed pnl=18.20
+2026-01-23T10:15:00, close long macd=38.4559 signal=49.9147
+2026-01-23T10:30:00, trade closed pnl=-21.50
+2026-01-23T12:00:00, sell macd=38.4730 signal=32.6051
+2026-01-23T12:15:00, close short macd=40.9112 signal=32.6119
+2026-01-23T12:30:00, trade closed pnl=-27.50
+2026-01-23T15:45:00, buy macd=50.0785 signal=52.3279
+2026-01-23T16:00:00, close long macd=56.8722 signal=53.6674
+2026-01-23T16:15:00, trade closed pnl=72.90
+2026-01-23T16:15:00, sell macd=61.1378 signal=55.5172
+2026-01-23T16:30:00, close short macd=56.0898 signal=55.7516
+2026-01-23T16:45:00, trade closed pnl=45.50
+2026-01-23T17:45:00, buy macd=64.5203 signal=58.6452
+2026-01-23T18:00:00, close long & sell macd=65.2437 signal=60.3302
+2026-01-23T18:15:00, trade closed pnl=15.20
+2026-01-23T18:15:00, close short macd=70.1451 signal=61.8050
+2026-01-23T18:30:00, trade closed pnl=-104.70
+2026-01-23T20:15:00, buy macd=62.3053 signal=68.7054
+2026-01-23T20:30:00, close long macd=60.4849 signal=67.6320
+2026-01-23T20:45:00, trade closed pnl=-22.50
+2026-01-23T22:00:00, sell macd=61.9696 signal=57.1372
+2026-01-23T22:15:00, close short macd=59.3231 signal=57.7299
+2026-01-23T22:30:00, trade closed pnl=29.20
+2026-01-23T23:30:00, buy macd=59.2705 signal=59.3460
+2026-01-23T23:45:00, close long macd=59.6025 signal=59.5183
+2026-01-24T00:00:00, trade closed pnl=4.40
+2026-01-24T00:00:00, sell macd=63.4914 signal=60.0293
+2026-01-26T01:15:00, close short macd=80.3682 signal=62.0736
+2026-01-26T01:30:00, trade closed pnl=-135.00
+2026-01-26T03:15:00, buy macd=80.1201 signal=80.8554
+2026-01-26T03:30:00, close long macd=83.6214 signal=81.2169
+2026-01-26T03:45:00, trade closed pnl=167.50
+2026-01-26T03:45:00, sell macd=85.1193 signal=82.0634
+2026-01-26T04:00:00, close short macd=74.5476 signal=81.5161
+2026-01-26T04:15:00, trade closed pnl=123.50
+2026-01-26T04:15:00, buy macd=75.6454 signal=80.6843
+2026-01-26T04:30:00, close long macd=78.6317 signal=80.2352
+2026-01-26T04:45:00, trade closed pnl=126.00
+2026-01-26T08:15:00, sell macd=55.4381 signal=57.1950
+2026-01-26T08:30:00, close short & buy macd=58.8574 signal=56.4374
+2026-01-26T08:45:00, trade closed pnl=-59.10
+2026-01-26T08:45:00, close long & sell macd=66.7406 signal=56.9286
+2026-01-26T09:00:00, trade closed pnl=167.60
+2026-01-26T09:00:00, close short macd=56.5244 signal=56.8381
+2026-01-26T09:15:00, trade closed pnl=143.90
+2026-01-26T09:15:00, buy macd=62.4182 signal=57.1615
+2026-01-26T09:30:00, close long & sell macd=64.0253 signal=58.6468
+2026-01-26T09:45:00, trade closed pnl=43.10
+2026-01-26T09:45:00, close short macd=59.4166 signal=59.1806
+2026-01-26T10:00:00, trade closed pnl=67.90
+2026-01-26T10:15:00, buy macd=62.9368 signal=60.6719
+2026-01-26T10:30:00, close long & sell macd=63.2518 signal=61.5401
+2026-01-26T10:45:00, trade closed pnl=5.60
+2026-01-26T10:45:00, close short macd=60.4984 signal=61.7224
+2026-01-26T11:00:00, trade closed pnl=33.90
+2026-01-26T11:00:00, buy macd=53.0762 signal=60.2041
+2026-01-26T11:15:00, close long macd=57.5832 signal=60.3218
+2026-01-26T11:30:00, trade closed pnl=78.20
+2026-01-26T11:45:00, sell macd=56.5107 signal=59.2771
+2026-01-26T12:00:00, close short & buy macd=51.2693 signal=58.3719
+2026-01-26T12:15:00, trade closed pnl=73.90
+2026-01-26T12:15:00, close long macd=54.4950 signal=57.7947
+2026-01-26T12:30:00, trade closed pnl=51.80
+2026-01-26T13:00:00, sell macd=55.5543 signal=55.4254
+2026-01-26T13:15:00, close short macd=52.4585 signal=55.3568
+2026-01-26T13:30:00, trade closed pnl=36.60
+2026-01-26T13:30:00, buy macd=51.8368 signal=54.7183
+2026-01-26T13:45:00, close long macd=54.0839 signal=54.0020
+2026-01-26T14:00:00, trade closed pnl=27.10
+2026-01-26T14:00:00, sell macd=55.2965 signal=53.8670
+2026-01-26T14:15:00, close short macd=54.1097 signal=54.1826
+2026-01-26T14:30:00, trade closed pnl=11.00
+2026-01-26T14:30:00, buy macd=53.6559 signal=54.0894
+2026-01-26T14:45:00, close long macd=46.7170 signal=53.3726
+2026-01-26T15:00:00, trade closed pnl=-65.10
+2026-01-26T16:45:00, sell macd=51.0696 signal=42.0090
+2026-01-26T17:00:00, close short macd=63.0595 signal=43.8249
+2026-01-26T17:15:00, trade closed pnl=-143.40
+2026-01-26T18:00:00, buy macd=55.4143 signal=50.4239
+2026-01-26T18:15:00, close long & sell macd=61.8482 signal=53.4627
+2026-01-26T18:30:00, trade closed pnl=107.70
+2026-01-26T18:30:00, close short macd=44.8245 signal=54.1851
+2026-01-26T18:45:00, trade closed pnl=260.20
+2026-01-26T18:45:00, buy macd=45.8192 signal=54.0247
+2026-01-26T19:00:00, close long macd=52.9803 signal=54.2370
+2026-01-26T19:15:00, trade closed pnl=123.70
+2026-01-26T19:30:00, sell macd=51.7961 signal=52.2391
+2026-01-26T19:45:00, close short & buy macd=58.7898 signal=52.5116
+2026-01-26T20:00:00, trade closed pnl=-137.40
+2026-01-26T20:00:00, close long & sell macd=57.9419 signal=53.8732
+2026-01-26T20:15:00, trade closed pnl=-12.90
+2026-01-26T20:15:00, close short macd=45.3111 signal=52.7506
+2026-01-26T20:30:00, trade closed pnl=225.40
+2026-01-26T20:30:00, buy macd=48.9005 signal=51.3120
+2026-01-26T20:45:00, close long macd=39.9517 signal=50.7706
+2026-01-26T21:00:00, trade closed pnl=-208.20
+2026-01-26T22:30:00, sell macd=45.3145 signal=39.1695
+2026-01-26T22:45:00, close short macd=41.9187 signal=38.3938
+2026-01-26T23:00:00, trade closed pnl=97.40
+2026-01-26T23:45:00, buy macd=31.2369 signal=38.3904
+2026-01-27T00:00:00, close long macd=33.9226 signal=38.4745
+2026-01-27T01:15:00, trade closed pnl=52.40
+2026-01-27T01:30:00, sell macd=48.6134 signal=40.8259
+2026-01-27T01:45:00, close short macd=52.6661 signal=41.6428
+2026-01-27T02:00:00, trade closed pnl=-114.80
+2026-01-27T03:00:00, buy macd=44.3701 signal=46.4273
+2026-01-27T03:15:00, close long macd=58.0859 signal=49.1121
+2026-01-27T03:30:00, trade closed pnl=387.20
+2026-01-27T03:30:00, sell macd=56.2725 signal=50.1730
+2026-01-27T03:45:00, close short macd=55.1024 signal=50.8940
+2026-01-27T04:00:00, trade closed pnl=29.40
+2026-01-27T05:30:00, buy macd=52.9967 signal=55.6207
+2026-01-27T05:45:00, close long macd=57.3745 signal=55.7432
+2026-01-27T06:00:00, trade closed pnl=100.20
+2026-01-27T06:00:00, sell macd=58.2760 signal=56.0958
+2026-01-27T06:15:00, close short macd=53.8713 signal=56.1350
+2026-01-27T06:30:00, trade closed pnl=74.70
+2026-01-27T06:30:00, buy macd=56.4579 signal=56.3054
+2026-01-27T06:45:00, close long & sell macd=51.6617 signal=55.7633
+2026-01-27T07:00:00, trade closed pnl=-81.90
+2026-01-27T07:00:00, close short & buy macd=52.3171 signal=54.8544
+2026-01-27T07:15:00, trade closed pnl=-12.50
+2026-01-27T07:15:00, close long macd=49.7876 signal=54.0547
+2026-01-27T07:30:00, trade closed pnl=-40.70
+2026-01-27T08:00:00, sell macd=60.4955 signal=54.3531
+2026-01-27T08:15:00, close short macd=60.7896 signal=54.6324
+2026-01-27T08:30:00, trade closed pnl=-5.60
+2026-01-27T10:15:00, buy macd=59.0246 signal=61.3532
+2026-01-27T10:30:00, close long macd=50.1150 signal=60.1671
+2026-01-27T10:45:00, trade closed pnl=-90.60
+2026-01-27T11:45:00, sell macd=58.3436 signal=56.7932
+2026-01-27T12:00:00, close short macd=65.9251 signal=56.7559
+2026-01-27T12:15:00, trade closed pnl=-105.20
+2026-01-27T12:45:00, buy macd=51.0671 signal=56.9185
+2026-01-27T13:00:00, close long macd=52.6174 signal=56.7612
+2026-01-27T13:15:00, trade closed pnl=17.50
+2026-01-27T15:00:00, sell macd=50.9803 signal=50.4314
+2026-01-27T15:15:00, close short macd=55.5170 signal=50.7535
+2026-01-27T15:30:00, trade closed pnl=-52.00
+2026-01-27T15:45:00, buy macd=41.7138 signal=48.5915
+2026-01-27T16:00:00, close long macd=45.3729 signal=47.9343
+2026-01-27T16:15:00, trade closed pnl=39.90
+2026-01-27T17:00:00, sell macd=37.8687 signal=44.2725
+2026-01-27T17:15:00, close short & buy macd=39.9623 signal=43.0483
+2026-01-27T17:30:00, trade closed pnl=-32.20
+2026-01-27T17:30:00, close long macd=46.8983 signal=42.0907
+2026-01-27T17:45:00, trade closed pnl=116.00
+2026-01-27T17:45:00, sell macd=52.8064 signal=42.7151
+2026-01-27T18:00:00, close short macd=57.4416 signal=44.4626
+2026-01-27T18:15:00, trade closed pnl=-102.80
+2026-01-27T19:45:00, buy macd=49.7322 signal=55.2720
+2026-01-27T20:00:00, close long macd=49.2931 signal=54.8816
+2026-01-27T20:15:00, trade closed pnl=-6.60
+2026-01-27T21:00:00, sell macd=54.2039 signal=52.4871
+2026-01-27T21:15:00, close short macd=53.2405 signal=52.4195
+2026-01-27T21:30:00, trade closed pnl=9.90
+2026-01-28T01:15:00, buy macd=72.9225 signal=81.5590
+2026-01-28T01:30:00, close long macd=72.4946 signal=80.7156
+2026-01-28T01:45:00, trade closed pnl=-4.90
+2026-01-28T03:30:00, sell macd=74.7573 signal=68.8175
+2026-01-28T03:45:00, close short macd=80.1170 signal=69.6645
+2026-01-28T04:00:00, trade closed pnl=-215.40
+2026-01-28T05:45:00, buy macd=72.7684 signal=76.0529
+2026-01-28T06:00:00, close long macd=73.3121 signal=75.2968
+2026-01-28T06:15:00, trade closed pnl=16.80
+2026-01-28T07:15:00, sell macd=79.6684 signal=75.8300
+2026-01-28T07:30:00, close short macd=81.1504 signal=75.8384
+2026-01-28T07:45:00, trade closed pnl=-52.80
+2026-01-28T08:45:00, buy macd=73.8022 signal=77.4802
+2026-01-28T09:00:00, close long macd=76.8498 signal=77.6812
+2026-01-28T09:15:00, trade closed pnl=82.60
+2026-01-28T09:30:00, sell macd=80.4750 signal=77.8970
+2026-01-28T09:45:00, close short macd=80.5753 signal=77.8331
+2026-01-28T10:00:00, trade closed pnl=-3.30
+2026-01-28T11:00:00, buy macd=75.1728 signal=79.7361
+2026-01-28T11:15:00, close long macd=62.9932 signal=78.1965
+2026-01-28T11:30:00, trade closed pnl=-117.70
+2026-01-28T15:00:00, sell macd=60.7619 signal=48.0652
+2026-01-28T15:15:00, close short macd=56.9183 signal=48.7819
+2026-01-28T15:30:00, trade closed pnl=37.60
+2026-01-28T16:00:00, buy macd=48.7809 signal=51.3040
+2026-01-28T16:15:00, close long macd=46.0416 signal=51.3865
+2026-01-28T16:30:00, trade closed pnl=-41.10
+2026-01-28T17:00:00, sell macd=60.8769 signal=53.4268
+2026-01-28T17:15:00, close short macd=44.1264 signal=51.5784
+2026-01-28T17:30:00, trade closed pnl=293.50
+2026-01-28T17:30:00, buy macd=50.6155 signal=50.8781
+2026-01-28T17:45:00, close long macd=55.3182 signal=50.2029
+2026-01-28T18:00:00, trade closed pnl=106.20
+2026-01-28T18:00:00, sell macd=54.2814 signal=51.2414
+2026-01-28T18:15:00, close short macd=57.0113 signal=52.1559
+2026-01-28T18:30:00, trade closed pnl=-60.90
+2026-01-28T20:00:00, buy macd=58.4821 signal=58.2492
+2026-01-28T20:15:00, close long & sell macd=59.2657 signal=58.8030
+2026-01-28T20:30:00, trade closed pnl=19.00
+2026-01-28T20:30:00, close short macd=61.5447 signal=59.3068
+2026-01-28T20:45:00, trade closed pnl=-53.40
+2026-01-28T21:00:00, buy macd=49.5230 signal=57.1477
+2026-01-28T21:15:00, close long macd=55.3741 signal=56.3042
+2026-01-28T21:30:00, trade closed pnl=141.20
+2026-01-28T22:00:00, sell macd=63.0736 signal=55.6287
+2026-01-28T22:15:00, close short macd=63.4282 signal=56.1782
+2026-01-28T22:30:00, trade closed pnl=-12.20
+2026-01-29T02:30:00, buy macd=74.6888 signal=79.0735
+2026-01-29T02:45:00, close long macd=76.1429 signal=79.4792
+2026-01-29T03:00:00, trade closed pnl=114.50
+2026-01-29T05:30:00, sell macd=61.6965 signal=67.2701
+2026-01-29T05:45:00, close short & buy macd=63.0475 signal=66.7638
+2026-01-29T06:00:00, trade closed pnl=-61.00
+2026-01-29T06:00:00, close long macd=66.7105 signal=66.1855
+2026-01-29T06:15:00, trade closed pnl=174.70
+2026-01-29T06:15:00, sell macd=62.3923 signal=65.0502
+2026-01-29T06:30:00, close short & buy macd=65.1292 signal=65.0624
+2026-01-29T06:45:00, trade closed pnl=-123.30
+2026-01-29T06:45:00, close long & sell macd=67.3219 signal=65.2469
+2026-01-29T07:00:00, trade closed pnl=104.70
+2026-01-29T07:00:00, close short macd=67.5380 signal=65.4578
+2026-01-29T07:15:00, trade closed pnl=-9.20
+2026-01-29T07:45:00, buy macd=61.8302 signal=64.6099
+2026-01-29T08:00:00, close long macd=65.2155 signal=64.8508
+2026-01-29T08:15:00, trade closed pnl=128.00
+2026-01-29T08:15:00, sell macd=70.1005 signal=65.2275
+2026-01-29T08:30:00, close short macd=70.5199 signal=66.1305
+2026-01-29T08:45:00, trade closed pnl=-17.20
+2026-01-29T09:15:00, buy macd=58.8469 signal=64.5954
+2026-01-29T09:30:00, close long macd=50.4083 signal=62.6547
+2026-01-29T09:45:00, trade closed pnl=-202.80
+2026-01-29T12:00:00, sell macd=44.8823 signal=44.6588
+2026-01-29T12:15:00, close short macd=48.4902 signal=44.1521
+2026-01-29T12:30:00, trade closed pnl=-97.00
+2026-01-29T13:00:00, buy macd=36.4185 signal=43.9459
+2026-01-29T13:15:00, close long macd=45.4659 signal=44.2623
+2026-01-29T13:30:00, trade closed pnl=231.10
+2026-01-29T13:30:00, sell macd=48.6540 signal=45.0015
+2026-01-29T13:45:00, close short macd=48.2190 signal=45.3322
+2026-01-29T14:00:00, trade closed pnl=13.50
+2026-01-29T15:30:00, buy macd=48.6050 signal=51.5036
+2026-01-29T15:45:00, close long macd=51.3875 signal=51.8073
+2026-01-29T16:00:00, trade closed pnl=68.10
+2026-01-29T16:30:00, sell macd=57.5342 signal=51.8402
+2026-01-29T16:45:00, close short macd=47.9671 signal=50.8004
+2026-01-29T17:00:00, trade closed pnl=260.80
+2026-01-29T17:00:00, buy macd=41.8802 signal=49.5969
+2026-01-29T17:15:00, close long macd=23.9999 signal=46.2281
+2026-01-29T17:30:00, trade closed pnl=-1123.20
+2026-01-29T18:30:00, sell macd=37.6364 signal=32.4124
+2026-01-29T18:45:00, close short macd=36.3392 signal=30.0574
+2026-01-29T19:00:00, trade closed pnl=172.90
+2026-01-29T21:30:00, buy macd=44.3915 signal=46.3413
+2026-01-29T21:45:00, close long macd=44.1565 signal=45.8434
+2026-01-29T22:00:00, trade closed pnl=-16.80
+2026-01-29T22:45:00, sell macd=52.3260 signal=45.0947
+2026-01-29T23:00:00, close short macd=58.3994 signal=46.3765
+2026-01-29T23:15:00, trade closed pnl=-394.40
+2026-01-30T02:45:00, buy macd=54.6939 signal=58.9150
+2026-01-30T03:00:00, close long macd=53.5855 signal=58.7587
+2026-01-30T03:15:00, trade closed pnl=-43.50
+2026-01-30T06:15:00, sell macd=40.9654 signal=33.4292
+2026-01-30T06:30:00, close short macd=40.5598 signal=34.7232
+2026-01-30T06:45:00, trade closed pnl=37.90
+2026-01-30T08:15:00, buy macd=39.4185 signal=41.6841
+2026-01-30T08:30:00, close long macd=34.6542 signal=40.9829
+2026-01-30T08:45:00, trade closed pnl=-338.80
+2026-01-30T09:30:00, sell macd=39.9255 signal=39.0799
+2026-01-30T09:45:00, close short macd=35.0254 signal=37.9670
+2026-01-30T10:00:00, trade closed pnl=279.20
+2026-01-30T10:00:00, buy macd=44.2445 signal=37.8291
+2026-01-30T10:15:00, close long & sell macd=38.1376 signal=37.8484
+2026-01-30T10:30:00, trade closed pnl=-355.40
+2026-01-30T10:30:00, close short macd=39.8918 signal=37.9010
+2026-01-30T10:45:00, trade closed pnl=-68.30
+2026-01-30T11:00:00, buy macd=37.0412 signal=37.8278
+2026-01-30T11:15:00, close long macd=27.3847 signal=37.0251
+2026-01-30T11:30:00, trade closed pnl=-889.60
+2026-01-30T12:30:00, sell macd=40.3321 signal=32.7616
+2026-01-30T12:45:00, close short macd=44.6708 signal=33.2926
+2026-01-30T13:00:00, trade closed pnl=-181.40
+2026-01-30T15:00:00, buy macd=39.2744 signal=49.6908
+2026-01-30T15:15:00, close long macd=42.1544 signal=48.7566
+2026-01-30T15:30:00, trade closed pnl=115.50
+2026-01-30T16:30:00, sell macd=46.9962 signal=41.8636
+2026-01-30T16:45:00, close short macd=48.8317 signal=41.7249
+2026-01-30T17:00:00, trade closed pnl=-87.50
+2026-01-30T17:15:00, buy macd=39.6158 signal=40.8500
+2026-01-30T17:30:00, close long macd=43.8363 signal=41.0369
+2026-01-30T17:45:00, trade closed pnl=183.00
+2026-01-30T17:45:00, sell macd=46.8872 signal=42.4130
+2026-01-30T18:00:00, close short macd=45.1906 signal=43.2768
+2026-01-30T18:15:00, trade closed pnl=85.10
+2026-01-30T18:30:00, buy macd=35.6144 signal=43.2041
+2026-01-30T18:45:00, close long macd=39.4316 signal=42.3635
+2026-01-30T19:00:00, trade closed pnl=149.40
+2026-01-30T21:15:00, sell macd=43.5316 signal=28.0704
+2026-01-30T21:30:00, close short macd=44.0477 signal=29.9491
+2026-01-30T21:45:00, trade closed pnl=-34.70
+2026-01-30T23:00:00, buy macd=38.5668 signal=44.0565
+2026-01-30T23:15:00, close long macd=37.6194 signal=43.5526
+2026-01-30T23:30:00, trade closed pnl=-77.10
+2026-01-30T23:45:00, sell macd=42.4681 signal=43.4819
+2026-01-31T00:00:00, close short & buy macd=48.7155 signal=43.4590
+2026-02-02T01:15:00, trade closed pnl=869.20
+2026-02-02T01:15:00, close long & sell macd=31.7854 signal=41.4592
+2026-02-02T01:30:00, trade closed pnl=-326.20
+2026-02-02T01:30:00, close short & buy macd=30.7461 signal=39.8532
+2026-02-02T01:45:00, trade closed pnl=139.10
+2026-02-02T01:45:00, close long macd=38.3888 signal=39.2288
+2026-02-02T02:00:00, trade closed pnl=472.60
+2026-02-02T02:30:00, sell macd=49.1355 signal=41.1323
+2026-02-02T02:45:00, close short macd=44.5945 signal=41.1456
+2026-02-02T03:00:00, trade closed pnl=424.90
+2026-02-02T03:15:00, buy macd=31.6390 signal=39.0807
+2026-02-02T03:30:00, close long macd=38.3048 signal=39.8050
+2026-02-02T03:45:00, trade closed pnl=534.20
+2026-02-02T04:15:00, sell macd=42.4155 signal=42.1559
+2026-02-02T04:30:00, close short macd=43.2514 signal=41.5150
+2026-02-02T04:45:00, trade closed pnl=-72.30
+2026-02-02T05:30:00, buy macd=39.9988 signal=41.6243
+2026-02-02T05:45:00, close long macd=36.9395 signal=41.4726
+2026-02-02T06:00:00, trade closed pnl=-299.40
+2026-02-02T07:00:00, sell macd=41.4286 signal=39.3195
+2026-02-02T07:15:00, close short macd=39.0218 signal=39.0831
+2026-02-02T07:30:00, trade closed pnl=174.50
+2026-02-02T07:30:00, buy macd=38.5220 signal=38.9875
+2026-02-02T07:45:00, close long macd=29.1805 signal=37.7855
+2026-02-02T08:00:00, trade closed pnl=-825.40
+2026-02-02T09:15:00, sell macd=37.2020 signal=29.9891
+2026-02-02T09:30:00, close short macd=41.1786 signal=30.2288
+2026-02-02T09:45:00, trade closed pnl=-231.80
+2026-02-02T12:45:00, buy macd=54.2564 signal=58.7370
+2026-02-02T13:00:00, close long macd=59.3801 signal=59.3378
+2026-02-02T13:15:00, trade closed pnl=318.50
+2026-02-02T13:15:00, sell macd=65.1964 signal=60.5944
+2026-02-02T13:30:00, close short macd=65.7304 signal=61.7970
+2026-02-02T13:45:00, trade closed pnl=-43.80
+2026-02-02T15:30:00, buy macd=53.4928 signal=65.7553
+2026-02-02T15:45:00, close long macd=42.8919 signal=63.2177
+2026-02-02T16:00:00, trade closed pnl=-534.90
+2026-02-02T17:00:00, sell macd=49.1969 signal=53.8818
+2026-02-02T17:15:00, close short & buy macd=47.8259 signal=51.5019
+2026-02-02T17:30:00, trade closed pnl=75.70
+2026-02-02T17:30:00, close long macd=42.3337 signal=48.9383
+2026-02-02T17:45:00, trade closed pnl=-307.40
+2026-02-02T18:30:00, sell macd=44.8365 signal=46.0034
+2026-02-02T18:45:00, close short & buy macd=44.5682 signal=45.3837
+2026-02-02T19:00:00, trade closed pnl=22.40
+2026-02-02T19:00:00, close long macd=44.0486 signal=44.0238
+2026-02-02T19:15:00, trade closed pnl=-34.10
+2026-02-02T19:15:00, sell macd=51.6961 signal=44.3015
+2026-02-02T19:30:00, close short macd=45.2423 signal=44.0144
+2026-02-02T19:45:00, trade closed pnl=400.40
+2026-02-02T20:30:00, buy macd=39.8651 signal=44.8438
+2026-02-02T20:45:00, close long macd=45.3800 signal=44.9042
+2026-02-02T21:00:00, trade closed pnl=247.20
+2026-02-02T21:00:00, sell macd=45.5049 signal=45.0082
+2026-02-02T21:15:00, close short macd=43.5017 signal=44.9475
+2026-02-02T21:30:00, trade closed pnl=106.80
+2026-02-02T21:30:00, buy macd=42.8377 signal=43.9632
+2026-02-02T21:45:00, close long macd=54.1937 signal=44.9578
+2026-02-02T22:00:00, trade closed pnl=510.70
+2026-02-02T22:00:00, sell macd=52.2003 signal=45.5862
+2026-02-02T22:15:00, close short macd=53.6521 signal=46.3918
+2026-02-02T22:30:00, trade closed pnl=-69.80
+2026-02-02T23:15:00, buy macd=50.0306 signal=48.9558
+2026-02-02T23:30:00, close long & sell macd=51.3786 signal=49.8310
+2026-02-02T23:45:00, trade closed pnl=59.10
+2026-02-02T23:45:00, close short macd=48.6141 signal=50.4729
+2026-02-03T00:00:00, trade closed pnl=117.30
+2026-02-03T00:00:00, buy macd=46.1354 signal=49.5775
+2026-02-03T01:15:00, close long macd=58.9934 signal=50.3323
+2026-02-03T01:30:00, trade closed pnl=599.00
+2026-02-03T01:30:00, sell macd=62.2108 signal=51.2833
+2026-02-03T01:45:00, close short macd=60.4259 signal=52.6001
+2026-02-03T02:00:00, trade closed pnl=66.20
+2026-02-03T03:15:00, buy macd=67.9792 signal=65.7612
+2026-02-03T03:30:00, close long & sell macd=70.6060 signal=67.0515
+2026-02-03T03:45:00, trade closed pnl=238.70
+2026-02-03T03:45:00, close short macd=68.5232 signal=67.7529
+2026-02-03T04:00:00, trade closed pnl=81.60
+2026-02-03T04:15:00, buy macd=57.3709 signal=67.4668
+2026-02-03T04:30:00, close long macd=51.5476 signal=65.5658
+2026-02-03T04:45:00, trade closed pnl=-281.70
+2026-02-03T06:00:00, sell macd=58.0076 signal=55.0242
+2026-02-03T06:15:00, close short macd=59.2087 signal=54.1133
+2026-02-03T06:30:00, trade closed pnl=-65.20
+2026-02-03T08:00:00, buy macd=57.8418 signal=58.1988
+2026-02-03T08:15:00, close long macd=61.7356 signal=58.6130
+2026-02-03T08:30:00, trade closed pnl=181.70
+2026-02-03T08:30:00, sell macd=66.9210 signal=59.4699
+2026-02-03T08:45:00, close short macd=70.0326 signal=60.9560
+2026-02-03T09:00:00, trade closed pnl=-200.50
+2026-02-03T11:15:00, buy macd=64.7587 signal=70.4089
+2026-02-03T11:30:00, close long macd=55.1143 signal=68.9063
+2026-02-03T11:45:00, trade closed pnl=-249.50
+2026-02-03T14:15:00, sell macd=60.4699 signal=57.3045
+2026-02-03T14:30:00, close short macd=51.0416 signal=56.0926
+2026-02-03T14:45:00, trade closed pnl=222.60
+2026-02-03T14:45:00, buy macd=54.3356 signal=55.6113
+2026-02-03T15:00:00, close long macd=54.8688 signal=55.0225
+2026-02-03T15:15:00, trade closed pnl=15.50
+2026-02-03T15:30:00, sell macd=61.6006 signal=56.4887
+2026-02-03T15:45:00, close short macd=63.9291 signal=57.7353
+2026-02-03T16:00:00, trade closed pnl=-75.10
+2026-02-03T16:30:00, buy macd=55.5712 signal=57.3061
+2026-02-03T16:45:00, close long macd=52.1811 signal=57.4327
+2026-02-03T17:00:00, trade closed pnl=-67.90
+2026-02-03T17:30:00, sell macd=54.0359 signal=57.0490
+2026-02-03T17:45:00, close short & buy macd=53.3596 signal=56.1334
+2026-02-03T18:00:00, trade closed pnl=13.20
+2026-02-03T18:00:00, close long macd=58.3056 signal=55.5085
+2026-02-03T18:15:00, trade closed pnl=116.00
+2026-02-03T18:15:00, sell macd=61.6369 signal=55.7624
+2026-02-03T18:30:00, close short macd=70.2450 signal=57.4363
+2026-02-03T18:45:00, trade closed pnl=-289.70
+2026-02-03T19:15:00, buy macd=54.1984 signal=60.3162
+2026-02-03T19:30:00, close long macd=55.8030 signal=59.8613
+2026-02-03T19:45:00, trade closed pnl=46.60
+2026-02-03T21:45:00, sell macd=54.6873 signal=47.3822
+2026-02-03T22:00:00, close short macd=49.5884 signal=47.8021
+2026-02-03T22:15:00, trade closed pnl=133.40
+2026-02-03T22:30:00, buy macd=54.0293 signal=47.7423
+2026-02-03T22:45:00, close long & sell macd=58.0094 signal=49.4666
+2026-02-03T23:00:00, trade closed pnl=125.30
+2026-02-03T23:00:00, close short macd=55.0230 signal=50.9337
+2026-02-03T23:15:00, trade closed pnl=73.80
+2026-02-04T00:00:00, buy macd=54.0192 signal=53.9296
+2026-02-04T01:15:00, close long & sell macd=48.6054 signal=53.8204
+2026-02-04T01:30:00, trade closed pnl=-134.40
+2026-02-04T01:30:00, close short & buy macd=45.4363 signal=53.6061
+2026-02-04T01:45:00, trade closed pnl=87.20
+2026-02-04T01:45:00, close long macd=54.6721 signal=53.6775
+2026-02-04T02:00:00, trade closed pnl=246.70
+2026-02-04T02:00:00, sell macd=54.1117 signal=53.2444
+2026-02-04T02:15:00, close short macd=65.3099 signal=54.3874
+2026-02-04T02:30:00, trade closed pnl=-395.90
+2026-02-04T05:15:00, buy macd=65.4794 signal=70.3879
+2026-02-04T05:30:00, close long macd=66.2231 signal=69.2707
+2026-02-04T05:45:00, trade closed pnl=25.70
+2026-02-04T06:15:00, sell macd=70.9132 signal=69.2441
+2026-02-04T06:30:00, close short macd=64.8880 signal=68.3155
+2026-02-04T06:45:00, trade closed pnl=108.90
+2026-02-04T06:45:00, buy macd=67.6585 signal=67.8005
+2026-02-04T07:00:00, close long macd=69.8217 signal=67.4742
+2026-02-04T07:15:00, trade closed pnl=85.00
+2026-02-04T07:15:00, sell macd=70.4561 signal=68.2645
+2026-02-04T07:30:00, close short macd=68.6942 signal=68.6217
+2026-02-04T07:45:00, trade closed pnl=27.50
+2026-02-04T08:15:00, buy macd=55.0370 signal=67.1316
+2026-02-04T08:30:00, close long macd=52.4089 signal=65.0755
+2026-02-04T08:45:00, trade closed pnl=-48.80
+2026-02-04T09:45:00, sell macd=59.0560 signal=60.1726
+2026-02-04T10:00:00, close short & buy macd=60.4688 signal=59.2282
+2026-02-04T10:15:00, trade closed pnl=-40.50
+2026-02-04T10:15:00, close long & sell macd=56.7696 signal=58.0084
+2026-02-04T10:30:00, trade closed pnl=-73.90
+2026-02-04T10:30:00, close short & buy macd=59.2839 signal=58.4803
+2026-02-04T10:45:00, trade closed pnl=-67.30
+2026-02-04T10:45:00, close long & sell macd=56.6914 signal=58.9561
+2026-02-04T11:00:00, trade closed pnl=-48.10
+2026-02-04T11:00:00, close short & buy macd=58.4639 signal=58.8681
+2026-02-04T11:15:00, trade closed pnl=-42.60
+2026-02-04T11:15:00, close long macd=50.9118 signal=57.6856
+2026-02-04T11:30:00, trade closed pnl=-143.20
+2026-02-04T13:00:00, sell macd=43.7873 signal=47.0692
+2026-02-04T13:15:00, close short & buy macd=41.2717 signal=45.1590
+2026-02-04T13:30:00, trade closed pnl=60.80
+2026-02-04T13:30:00, close long macd=34.6982 signal=43.3575
+2026-02-04T13:45:00, trade closed pnl=-185.20
+2026-02-04T14:15:00, sell macd=46.1874 signal=42.7703
+2026-02-04T14:30:00, close short macd=47.3863 signal=43.1387
+2026-02-04T14:45:00, trade closed pnl=-23.40
+2026-02-04T15:30:00, buy macd=49.5724 signal=44.5141
+2026-02-04T15:45:00, close long & sell macd=44.8955 signal=45.6471
+2026-02-04T16:00:00, trade closed pnl=-121.40
+2026-02-04T16:00:00, close short & buy macd=51.9625 signal=47.0257
+2026-02-04T16:15:00, trade closed pnl=-170.70
+2026-02-04T16:15:00, close long & sell macd=49.5276 signal=47.2913
+2026-02-04T16:30:00, trade closed pnl=-61.60
+2026-02-04T16:30:00, close short macd=43.4373 signal=46.9857
+2026-02-04T16:45:00, trade closed pnl=166.60
+2026-02-04T16:45:00, buy macd=33.9898 signal=45.4972
+2026-02-04T17:00:00, close long macd=31.5840 signal=43.2743
+2026-02-04T17:15:00, trade closed pnl=-111.40
+2026-02-04T19:30:00, sell macd=31.8202 signal=26.5872
+2026-02-04T19:45:00, close short macd=29.9360 signal=26.8654
+2026-02-04T20:00:00, trade closed pnl=97.00
+2026-02-04T22:45:00, buy macd=49.5639 signal=45.2061
+2026-02-04T23:00:00, close long & sell macd=48.1043 signal=46.2457
+2026-02-04T23:15:00, trade closed pnl=-40.10
+2026-02-04T23:15:00, close short macd=53.6541 signal=47.5638
+2026-02-04T23:30:00, trade closed pnl=-148.20
+2026-02-05T02:30:00, buy macd=65.2232 signal=64.2299
+2026-02-05T02:45:00, close long & sell macd=65.8670 signal=65.3761
+2026-02-05T03:00:00, trade closed pnl=26.40
+2026-02-05T03:00:00, close short macd=60.3289 signal=65.7958
+2026-02-05T03:15:00, trade closed pnl=115.00
+2026-02-05T03:15:00, buy macd=45.9715 signal=64.4639
+2026-02-05T03:30:00, close long macd=41.6332 signal=61.2958
+2026-02-05T03:45:00, trade closed pnl=-158.90
+2026-02-05T06:00:00, sell macd=41.3858 signal=37.0389
+2026-02-05T06:15:00, close short macd=40.4870 signal=36.5487
+2026-02-05T06:30:00, trade closed pnl=56.00
+2026-02-05T07:30:00, buy macd=41.7147 signal=40.1344
+2026-02-05T07:45:00, close long & sell macd=46.2215 signal=41.2251
+2026-02-05T08:00:00, trade closed pnl=167.80
+2026-02-05T08:00:00, close short macd=49.0155 signal=42.4092
+2026-02-05T08:15:00, trade closed pnl=-108.70
+2026-02-05T10:00:00, buy macd=51.6073 signal=53.6703
+2026-02-05T10:15:00, close long macd=58.5826 signal=54.7333
+2026-02-05T10:30:00, trade closed pnl=256.80
+2026-02-05T10:30:00, sell macd=52.3030 signal=54.7102
+2026-02-05T10:45:00, close short & buy macd=52.6713 signal=54.2439
+2026-02-05T11:00:00, trade closed pnl=-13.20
+2026-02-05T11:00:00, close long macd=49.3439 signal=53.4084
+2026-02-05T11:15:00, trade closed pnl=-104.00
+2026-02-05T13:00:00, sell macd=45.2912 signal=42.8712
+2026-02-05T13:15:00, close short macd=48.3527 signal=42.7611
+2026-02-05T13:30:00, trade closed pnl=-103.10
+2026-02-05T14:00:00, buy macd=43.2348 signal=44.2675
+2026-02-05T14:15:00, close long macd=36.5471 signal=44.1049
+2026-02-05T14:30:00, trade closed pnl=-281.70
+2026-02-05T15:45:00, sell macd=38.1637 signal=40.1814
+2026-02-05T16:00:00, close short & buy macd=41.6576 signal=39.9008
+2026-02-05T16:15:00, trade closed pnl=-105.10
+2026-02-05T16:15:00, close long & sell macd=37.0715 signal=39.2160
+2026-02-05T16:30:00, trade closed pnl=-209.50
+2026-02-05T16:30:00, close short & buy macd=43.7581 signal=40.0173
+2026-02-05T16:45:00, trade closed pnl=-205.20
+2026-02-05T16:45:00, close long & sell macd=50.5004 signal=41.2501
+2026-02-05T17:00:00, trade closed pnl=242.70
+2026-02-05T17:00:00, close short macd=47.1359 signal=42.1129
+2026-02-05T17:15:00, trade closed pnl=134.20
+2026-02-05T17:45:00, buy macd=39.2800 signal=42.4095
+2026-02-05T18:00:00, close long macd=41.4167 signal=42.7709
+2026-02-05T18:15:00, trade closed pnl=62.30
+2026-02-05T18:45:00, sell macd=59.0237 signal=46.1707
+2026-02-05T19:00:00, close short macd=61.1903 signal=47.3584
+2026-02-05T19:15:00, trade closed pnl=-98.70
+2026-02-05T20:30:00, buy macd=54.4078 signal=55.3859
+2026-02-05T20:45:00, close long macd=54.7332 signal=55.7223
+2026-02-05T21:00:00, trade closed pnl=10.20
+2026-02-06T02:45:00, sell macd=43.6670 signal=25.9608
+2026-02-06T03:00:00, close short macd=45.0632 signal=28.5583
+2026-02-06T03:15:00, trade closed pnl=-46.50
+2026-02-06T06:00:00, buy macd=59.2699 signal=56.8207
+2026-02-06T06:15:00, close long & sell macd=57.6414 signal=57.5708
+2026-02-06T06:30:00, trade closed pnl=-48.20
+2026-02-06T06:30:00, close short macd=59.3890 signal=58.2092
+2026-02-06T06:45:00, trade closed pnl=-70.50
+2026-02-06T07:00:00, buy macd=54.6593 signal=57.3257
+2026-02-06T07:15:00, close long macd=57.6872 signal=57.2710
+2026-02-06T07:30:00, trade closed pnl=101.50
+2026-02-06T07:30:00, sell macd=64.7719 signal=58.0775
+2026-02-06T07:45:00, close short macd=67.6938 signal=59.3020
+2026-02-06T08:00:00, trade closed pnl=-139.50
+2026-02-06T08:45:00, buy macd=55.5515 signal=61.2462
+2026-02-06T09:00:00, close long macd=55.4391 signal=60.9757
+2026-02-06T09:15:00, trade closed pnl=-2.30
+2026-02-06T10:45:00, sell macd=56.9672 signal=56.4886
+2026-02-06T11:00:00, close short macd=57.4958 signal=56.7046
+2026-02-06T11:15:00, trade closed pnl=-16.10
+2026-02-06T11:30:00, buy macd=56.5677 signal=56.0139
+2026-02-06T11:45:00, close long & sell macd=54.5592 signal=55.5407
+2026-02-06T12:00:00, trade closed pnl=-52.50
+2026-02-06T12:00:00, close short & buy macd=57.1961 signal=55.4410
+2026-02-06T12:15:00, trade closed pnl=-84.10
+2026-02-06T12:15:00, close long & sell macd=58.8712 signal=56.2095
+2026-02-06T12:30:00, trade closed pnl=54.60
+2026-02-06T12:30:00, close short macd=51.9023 signal=55.8314
+2026-02-06T12:45:00, trade closed pnl=169.30
+2026-02-06T12:45:00, buy macd=58.2882 signal=55.6420
+2026-02-06T13:00:00, close long & sell macd=59.2153 signal=55.8918
+2026-02-06T13:15:00, trade closed pnl=31.80
+2026-02-06T13:15:00, close short macd=60.9978 signal=56.2809
+2026-02-06T13:30:00, trade closed pnl=-59.70
+2026-02-06T14:45:00, buy macd=60.4240 signal=60.2438
+2026-02-06T15:00:00, close long & sell macd=62.3768 signal=60.6981
+2026-02-06T15:15:00, trade closed pnl=58.80
+2026-02-06T15:15:00, close short macd=65.2110 signal=61.3643
+2026-02-06T15:30:00, trade closed pnl=-92.90
+2026-02-06T16:45:00, buy macd=64.7064 signal=64.3753
+2026-02-06T17:00:00, close long & sell macd=68.4631 signal=65.2686
+2026-02-06T17:15:00, trade closed pnl=154.50
+2026-02-06T17:15:00, close short macd=68.4361 signal=65.9418
+2026-02-06T17:30:00, trade closed pnl=0.40
+2026-02-06T18:00:00, buy macd=63.5870 signal=65.4851
+2026-02-06T18:15:00, close long macd=62.0281 signal=64.6819
+2026-02-06T18:30:00, trade closed pnl=-28.90
+2026-02-06T19:15:00, sell macd=67.6293 signal=64.7604
+2026-02-06T19:30:00, close short macd=65.5352 signal=64.4381
+2026-02-06T19:45:00, trade closed pnl=28.90
+2026-02-06T20:45:00, buy macd=65.5406 signal=65.5811
+2026-02-06T21:00:00, close long macd=63.9981 signal=65.8825
+2026-02-06T21:15:00, trade closed pnl=-19.70
+2026-02-07T00:00:00, sell macd=61.2846 signal=55.4163
+2026-02-09T01:15:00, close short macd=68.6864 signal=56.5382
+2026-02-09T01:30:00, trade closed pnl=67.90
+2026-02-09T03:00:00, buy macd=65.9950 signal=73.5987
+2026-02-09T03:15:00, close long macd=65.3403 signal=74.0494
+2026-02-09T03:30:00, trade closed pnl=-10.30
+2026-02-09T05:30:00, sell macd=62.4288 signal=55.7855
+2026-02-09T05:45:00, close short macd=62.3400 signal=55.6155
+2026-02-09T06:00:00, trade closed pnl=-0.70
+2026-02-09T06:30:00, buy macd=57.2542 signal=57.1028
+2026-02-09T06:45:00, close long & sell macd=57.6799 signal=57.5865
+2026-02-09T07:00:00, trade closed pnl=8.80
+2026-02-09T07:00:00, close short macd=53.3365 signal=57.8978
+2026-02-09T07:15:00, trade closed pnl=64.40
+2026-02-09T07:15:00, buy macd=55.1392 signal=57.8376
+2026-02-09T07:30:00, close long macd=62.5441 signal=58.0316
+2026-02-09T07:45:00, trade closed pnl=149.30
+2026-02-09T07:45:00, sell macd=64.3486 signal=58.2449
+2026-02-09T08:00:00, close short macd=65.2426 signal=58.5674
+2026-02-09T08:15:00, trade closed pnl=-20.40
+2026-02-09T08:45:00, buy macd=61.7896 signal=59.9958
+2026-02-09T09:00:00, close long & sell macd=58.4954 signal=60.0865
+2026-02-09T09:15:00, trade closed pnl=-43.30
+2026-02-09T09:15:00, close short & buy macd=46.9258 signal=59.3742
+2026-02-09T09:30:00, trade closed pnl=182.40
+2026-02-09T09:30:00, close long macd=44.6635 signal=58.2102
+2026-02-09T09:45:00, trade closed pnl=-42.70
+2026-02-09T10:45:00, sell macd=57.1686 signal=51.9245
+2026-02-09T11:00:00, close short macd=55.5105 signal=51.2268
+2026-02-09T11:15:00, trade closed pnl=22.70
+2026-02-09T12:00:00, buy macd=42.0464 signal=51.0674
+2026-02-09T12:15:00, close long macd=44.0499 signal=51.1087
+2026-02-09T12:30:00, trade closed pnl=24.30
+2026-02-09T13:45:00, sell macd=49.3729 signal=41.0752
+2026-02-09T14:00:00, close short macd=50.9523 signal=41.5954
+2026-02-09T14:15:00, trade closed pnl=-22.70
+2026-02-09T15:45:00, buy macd=41.7849 signal=51.0333
+2026-02-09T16:00:00, close long macd=48.0256 signal=50.8836
+2026-02-09T16:15:00, trade closed pnl=84.10
+2026-02-09T16:30:00, sell macd=56.6858 signal=51.3672
+2026-02-09T16:45:00, close short macd=64.3064 signal=52.6410
+2026-02-09T17:00:00, trade closed pnl=-155.30
+2026-02-09T19:30:00, buy macd=66.0887 signal=69.8698
+2026-02-09T19:45:00, close long macd=61.6224 signal=69.9904
+2026-02-09T20:00:00, trade closed pnl=-58.30
+2026-02-09T21:30:00, sell macd=64.2409 signal=58.7136
+2026-02-09T21:45:00, close short macd=64.8913 signal=58.5806
+2026-02-09T22:00:00, trade closed pnl=-14.50
+2026-02-09T23:30:00, buy macd=44.6437 signal=61.0297
+2026-02-09T23:45:00, close long macd=49.4315 signal=59.3842
+2026-02-10T00:00:00, trade closed pnl=63.80
+2026-02-10T02:30:00, sell macd=42.1585 signal=41.3711
+2026-02-10T02:45:00, close short macd=37.9668 signal=40.6292
+2026-02-10T03:00:00, trade closed pnl=104.50
+2026-02-10T03:00:00, buy macd=36.0872 signal=39.1465
+2026-02-10T03:15:00, close long macd=43.6182 signal=38.7710
+2026-02-10T03:30:00, trade closed pnl=122.80
+2026-02-10T03:30:00, sell macd=38.0877 signal=39.9029
+2026-02-10T03:45:00, close short & buy macd=44.4769 signal=41.0172
+2026-02-10T04:00:00, trade closed pnl=-117.10
+2026-02-10T04:00:00, close long & sell macd=46.5639 signal=41.3388
+2026-02-10T04:15:00, trade closed pnl=40.40
+2026-02-10T04:15:00, close short macd=51.1024 signal=42.5029
+2026-02-10T04:30:00, trade closed pnl=-90.90
+2026-02-10T05:30:00, buy macd=41.1480 signal=46.8855
+2026-02-10T05:45:00, close long macd=42.7032 signal=47.3983
+2026-02-10T06:00:00, trade closed pnl=26.40
+2026-02-10T07:15:00, sell macd=47.2533 signal=44.7281
+2026-02-10T07:30:00, close short macd=40.8821 signal=44.4655
+2026-02-10T07:45:00, trade closed pnl=106.70
+2026-02-10T07:45:00, buy macd=50.1295 signal=45.4635
+2026-02-10T08:00:00, close long & sell macd=54.1049 signal=46.7303
+2026-02-10T08:15:00, trade closed pnl=67.60
+2026-02-10T08:15:00, close short macd=52.4642 signal=47.4230
+2026-02-10T08:30:00, trade closed pnl=22.90
+2026-02-10T09:00:00, buy macd=44.3030 signal=48.1760
+2026-02-10T09:15:00, close long macd=47.6832 signal=48.0901
+2026-02-10T09:30:00, trade closed pnl=42.70
+2026-02-10T10:15:00, sell macd=51.2765 signal=48.5746
+2026-02-10T10:30:00, close short macd=53.3539 signal=48.6734
+2026-02-10T10:45:00, trade closed pnl=-25.30
+2026-02-10T12:15:00, buy macd=52.1873 signal=57.4106
+2026-02-10T12:30:00, close long macd=56.9230 signal=58.0380
+2026-02-10T12:45:00, trade closed pnl=63.60
+2026-02-10T13:00:00, sell macd=54.5286 signal=58.0414
+2026-02-10T13:15:00, close short & buy macd=56.9996 signal=58.1305
+2026-02-10T13:30:00, trade closed pnl=-35.10
+2026-02-10T13:30:00, close long macd=54.5231 signal=57.2797
+2026-02-10T13:45:00, trade closed pnl=-26.80
+2026-02-10T14:15:00, sell macd=49.9060 signal=55.6903
+2026-02-10T14:30:00, close short & buy macd=51.8038 signal=55.6477
+2026-02-10T14:45:00, trade closed pnl=-24.60
+2026-02-10T14:45:00, close long macd=40.3859 signal=53.8102
+2026-02-10T15:00:00, trade closed pnl=-168.10
+2026-02-10T16:00:00, sell macd=55.2615 signal=50.4546
+2026-02-10T16:15:00, close short macd=58.0120 signal=50.1561
+2026-02-10T16:30:00, trade closed pnl=-48.70
+2026-02-10T17:15:00, buy macd=47.6557 signal=53.3757
+2026-02-10T17:30:00, close long macd=42.7502 signal=52.5622
+2026-02-10T17:45:00, trade closed pnl=-100.70
+2026-02-10T19:00:00, sell macd=44.0434 signal=41.4684
+2026-02-10T19:15:00, close short macd=44.4446 signal=41.2847
+2026-02-10T19:30:00, trade closed pnl=-6.30
+2026-02-10T20:30:00, buy macd=37.3441 signal=43.8705
+2026-02-10T20:45:00, close long macd=42.1954 signal=44.6150
+2026-02-10T21:00:00, trade closed pnl=70.90
+2026-02-10T21:45:00, sell macd=49.1675 signal=44.0505
+2026-02-10T22:00:00, close short macd=51.5157 signal=43.9675
+2026-02-10T22:15:00, trade closed pnl=-35.00
+2026-02-10T23:45:00, buy macd=47.4269 signal=51.2330
+2026-02-11T00:00:00, close long macd=48.4307 signal=51.1512
+2026-02-11T01:15:00, trade closed pnl=11.00
+2026-02-11T01:30:00, sell macd=64.1998 signal=53.2217
+2026-02-11T01:45:00, close short macd=60.1815 signal=54.1532
+2026-02-11T02:00:00, trade closed pnl=41.00
+2026-02-11T02:30:00, buy macd=56.7388 signal=54.9171
+2026-02-11T02:45:00, close long & sell macd=57.6286 signal=55.8246
+2026-02-11T03:00:00, trade closed pnl=12.20
+2026-02-11T03:00:00, close short macd=53.9807 signal=56.5528
+2026-02-11T03:15:00, trade closed pnl=35.60
+2026-02-11T03:15:00, buy macd=56.9785 signal=57.5026
+2026-02-11T03:30:00, close long macd=53.3280 signal=57.1933
+2026-02-11T03:45:00, trade closed pnl=-37.00
+2026-02-11T04:00:00, sell macd=64.0600 signal=56.9866
+2026-02-11T04:15:00, close short macd=50.2927 signal=55.9760
+2026-02-11T04:30:00, trade closed pnl=155.30
+2026-02-11T04:30:00, buy macd=53.7468 signal=56.1350
+2026-02-11T04:45:00, close long macd=60.8088 signal=56.5872
+2026-02-11T05:00:00, trade closed pnl=119.00
+2026-02-11T05:00:00, sell macd=61.6886 signal=57.0383
+2026-02-11T05:15:00, close short macd=56.2173 signal=57.2868
+2026-02-11T05:30:00, trade closed pnl=64.70
+2026-02-11T05:30:00, buy macd=60.8700 signal=57.7192
+2026-02-11T05:45:00, close long & sell macd=61.5518 signal=58.6329
+2026-02-11T06:00:00, trade closed pnl=11.70
+2026-02-11T06:00:00, close short macd=57.9352 signal=58.5746
+2026-02-11T06:15:00, trade closed pnl=40.00
+2026-02-11T06:15:00, buy macd=59.9856 signal=58.1219
+2026-02-11T06:30:00, close long & sell macd=60.5383 signal=59.2603
+2026-02-11T06:45:00, trade closed pnl=8.30
+2026-02-11T06:45:00, close short macd=54.5619 signal=59.3508
+2026-02-11T07:00:00, trade closed pnl=61.10
+2026-02-11T07:00:00, buy macd=49.3658 signal=58.0794
+2026-02-11T07:15:00, close long macd=50.9536 signal=56.8866
+2026-02-11T07:30:00, trade closed pnl=18.70
+2026-02-11T08:00:00, sell macd=52.7576 signal=55.8579
+2026-02-11T08:15:00, close short & buy macd=54.1120 signal=55.4331
+2026-02-11T08:30:00, trade closed pnl=-18.60
+2026-02-11T08:30:00, close long macd=55.6656 signal=54.9531
+2026-02-11T08:45:00, trade closed pnl=19.90
+2026-02-11T08:45:00, sell macd=53.1466 signal=54.1318
+2026-02-11T09:00:00, close short & buy macd=60.6714 signal=54.8107
+2026-02-11T09:15:00, trade closed pnl=-103.10
+2026-02-11T09:15:00, close long & sell macd=56.0537 signal=55.5538
+2026-02-11T09:30:00, trade closed pnl=-48.10
+2026-02-11T09:30:00, close short macd=56.5057 signal=56.1707
+2026-02-11T09:45:00, trade closed pnl=-6.10
+2026-02-11T10:00:00, buy macd=52.1524 signal=54.7275
+2026-02-11T10:15:00, close long macd=48.6470 signal=54.2708
+2026-02-11T10:30:00, trade closed pnl=-36.20
+2026-02-11T11:45:00, sell macd=61.8488 signal=51.4582
+2026-02-11T12:00:00, close short macd=59.6609 signal=52.3669
+2026-02-11T12:15:00, trade closed pnl=16.50
+2026-02-11T14:30:00, buy macd=60.9311 signal=72.1344
+2026-02-11T14:45:00, close long macd=44.2255 signal=69.6362
+2026-02-11T15:00:00, trade closed pnl=-265.90
+2026-02-11T17:30:00, sell macd=40.8490 signal=44.4288
+2026-02-11T17:45:00, close short & buy macd=40.6876 signal=43.2068
+2026-02-11T18:00:00, trade closed pnl=5.00
+2026-02-11T18:00:00, close long macd=46.5589 signal=43.8660
+2026-02-11T18:15:00, trade closed pnl=116.70
+2026-02-11T18:15:00, sell macd=44.9298 signal=43.9948
+2026-02-11T18:30:00, close short macd=47.3556 signal=43.8782
+2026-02-11T18:45:00, trade closed pnl=-48.60
+2026-02-11T20:30:00, buy macd=49.8838 signal=55.0231
+2026-02-11T20:45:00, close long macd=54.8135 signal=55.8517
+2026-02-11T21:00:00, trade closed pnl=97.50
+2026-02-11T21:30:00, sell macd=58.8051 signal=56.3704
+2026-02-11T21:45:00, close short macd=54.7718 signal=55.8508
+2026-02-11T22:00:00, trade closed pnl=57.90
+2026-02-11T22:00:00, buy macd=52.2496 signal=54.6527
+2026-02-11T22:15:00, close long macd=55.8889 signal=54.1935
+2026-02-11T22:30:00, trade closed pnl=61.50
+2026-02-11T22:30:00, sell macd=53.4942 signal=54.6370
+2026-02-11T22:45:00, close short & buy macd=54.5516 signal=55.1557
+2026-02-11T23:00:00, trade closed pnl=-16.80
+2026-02-11T23:00:00, close long macd=54.6656 signal=55.1392
+2026-02-11T23:15:00, trade closed pnl=1.80
+2026-02-11T23:30:00, sell macd=50.3027 signal=54.4945
+2026-02-11T23:45:00, close short & buy macd=48.8402 signal=53.3873
+2026-02-12T00:00:00, trade closed pnl=16.20
+2026-02-12T00:00:00, close long macd=52.0889 signal=53.0892
+2026-02-12T01:15:00, trade closed pnl=37.40
+2026-02-12T03:15:00, sell macd=33.9583 signal=38.3328
+2026-02-12T03:30:00, close short & buy macd=42.2420 signal=38.8418
+2026-02-12T03:45:00, trade closed pnl=-88.80
+2026-02-12T03:45:00, close long & sell macd=44.0804 signal=39.0485
+2026-02-12T04:00:00, trade closed pnl=22.50
+2026-02-12T04:00:00, close short macd=46.4939 signal=39.8991
+2026-02-12T04:15:00, trade closed pnl=-28.30
+2026-02-12T05:00:00, buy macd=49.2502 signal=44.3962
+2026-02-12T05:15:00, close long & sell macd=51.3915 signal=45.4236
+2026-02-12T05:30:00, trade closed pnl=26.40
+2026-02-12T05:30:00, close short macd=44.8152 signal=46.6300
+2026-02-12T05:45:00, trade closed pnl=86.20
+2026-02-12T05:45:00, buy macd=49.2669 signal=47.4105
+2026-02-12T06:00:00, close long & sell macd=43.2956 signal=47.3233
+2026-02-12T06:15:00, trade closed pnl=-84.70
+2026-02-12T06:15:00, close short & buy macd=42.0582 signal=46.8305
+2026-02-12T06:30:00, trade closed pnl=18.90
+2026-02-12T06:30:00, close long macd=43.2875 signal=46.0736
+2026-02-12T06:45:00, trade closed pnl=13.00
+2026-02-12T07:15:00, sell macd=58.4372 signal=48.0141
+2026-02-12T07:30:00, close short macd=55.6627 signal=48.4887
+2026-02-12T07:45:00, trade closed pnl=30.30
+2026-02-12T08:45:00, buy macd=43.5939 signal=51.6793
+2026-02-12T09:00:00, close long macd=45.3975 signal=51.7401
+2026-02-12T09:15:00, trade closed pnl=19.40
+2026-02-12T10:15:00, sell macd=53.6644 signal=47.3826
+2026-02-12T10:30:00, close short macd=46.7986 signal=46.8146
+2026-02-12T10:45:00, trade closed pnl=72.80
+2026-02-12T10:45:00, buy macd=48.9788 signal=47.6518
+2026-02-12T11:00:00, close long & sell macd=54.0849 signal=48.8175
+2026-02-12T11:15:00, trade closed pnl=55.30
+2026-02-12T11:15:00, close short macd=58.5890 signal=50.2832
+2026-02-12T11:30:00, trade closed pnl=-55.00
+2026-02-12T12:30:00, buy macd=44.6350 signal=52.4963
+2026-02-12T12:45:00, close long macd=45.8837 signal=52.3946
+2026-02-12T13:00:00, trade closed pnl=10.90
+2026-02-12T14:15:00, sell macd=46.4086 signal=46.6288
+2026-02-12T14:30:00, close short & buy macd=46.4605 signal=46.3137
+2026-02-12T14:45:00, trade closed pnl=-0.20
+2026-02-12T14:45:00, close long & sell macd=39.7547 signal=45.7715
+2026-02-12T15:00:00, trade closed pnl=-47.50
+2026-02-12T15:00:00, close short & buy macd=34.0572 signal=44.4574
+2026-02-12T15:15:00, trade closed pnl=50.40
+2026-02-12T15:15:00, close long macd=52.9110 signal=45.2654
+2026-02-12T15:30:00, trade closed pnl=129.10
+2026-02-12T15:30:00, sell macd=49.1239 signal=45.7998
+2026-02-12T15:45:00, close short macd=61.4077 signal=47.4391
+2026-02-12T16:00:00, trade closed pnl=-130.30
+2026-02-12T16:45:00, buy macd=42.2959 signal=48.4511
+2026-02-12T17:00:00, close long macd=34.3420 signal=47.8497
+2026-02-12T17:15:00, trade closed pnl=-117.10
+2026-02-12T17:30:00, sell macd=52.3954 signal=49.7497
+2026-02-12T17:45:00, close short macd=55.5251 signal=50.4610
+2026-02-12T18:00:00, trade closed pnl=-46.50
+2026-02-12T18:15:00, buy macd=18.5765 signal=44.2574
+2026-02-12T18:30:00, close long macd=13.9872 signal=40.2423
+2026-02-12T18:45:00, trade closed pnl=-540.10
+2026-02-12T19:45:00, sell macd=38.0625 signal=34.6699
+2026-02-12T20:00:00, close short macd=32.8432 signal=32.1497
+2026-02-12T20:15:00, trade closed pnl=285.30
+2026-02-12T20:45:00, buy macd=35.2818 signal=34.0543
+2026-02-12T21:00:00, close long & sell macd=34.3107 signal=34.1976
+2026-02-12T21:15:00, trade closed pnl=-50.20
+2026-02-12T21:15:00, close short macd=33.8193 signal=34.2556
+2026-02-12T21:30:00, trade closed pnl=22.20
+2026-02-12T21:30:00, buy macd=33.4001 signal=34.0994
+2026-02-12T21:45:00, close long macd=40.1131 signal=34.4799
+2026-02-12T22:00:00, trade closed pnl=152.10
+2026-02-12T22:00:00, sell macd=39.8021 signal=34.6732
+2026-02-12T22:15:00, close short macd=38.3961 signal=35.2902
+2026-02-12T22:30:00, trade closed pnl=47.40
+2026-02-12T22:45:00, buy macd=32.9565 signal=35.7243
+2026-02-12T23:00:00, close long macd=31.4740 signal=35.3013
+2026-02-12T23:15:00, trade closed pnl=-58.80
+2026-02-13T01:15:00, sell macd=32.3741 signal=34.0027
+2026-02-13T01:30:00, close short & buy macd=38.8586 signal=34.0540
+2026-02-13T01:45:00, trade closed pnl=-97.60
+2026-02-13T01:45:00, close long & sell macd=36.4753 signal=34.3914
+2026-02-13T02:00:00, trade closed pnl=-61.80
+2026-02-13T02:00:00, close short macd=40.3555 signal=35.2135
+2026-02-13T02:15:00, trade closed pnl=-60.20
+2026-02-13T05:30:00, buy macd=59.2666 signal=63.9268
+2026-02-13T05:45:00, close long macd=58.5590 signal=63.5613
+2026-02-13T06:00:00, trade closed pnl=-10.30
+2026-02-13T06:30:00, sell macd=62.3260 signal=62.7246
+2026-02-13T06:45:00, close short & buy macd=55.3986 signal=61.5370
+2026-02-13T07:00:00, trade closed pnl=83.90
+2026-02-13T07:00:00, close long macd=55.1679 signal=60.4438
+2026-02-13T07:15:00, trade closed pnl=-2.00
+2026-02-13T09:15:00, sell macd=46.5251 signal=46.5248
+2026-02-13T09:30:00, close short macd=51.5791 signal=46.0110
+2026-02-13T09:45:00, trade closed pnl=-82.70
+2026-02-13T11:30:00, buy macd=45.1940 signal=55.3476
+2026-02-13T11:45:00, close long macd=49.9568 signal=55.1673
+2026-02-13T12:00:00, trade closed pnl=61.00
+2026-02-13T12:45:00, sell macd=48.1792 signal=52.6712
+2026-02-13T13:00:00, close short & buy macd=36.4729 signal=50.0168
+2026-02-13T13:15:00, trade closed pnl=192.10
+2026-02-13T13:15:00, close long macd=37.7447 signal=47.5644
+2026-02-13T13:30:00, trade closed pnl=14.60
+2026-02-13T14:30:00, sell macd=52.5499 signal=43.5048
+2026-02-13T14:45:00, close short macd=51.6431 signal=43.1275
+2026-02-13T15:00:00, trade closed pnl=11.30
+2026-02-13T18:15:00, buy macd=56.6114 signal=64.1539
+2026-02-13T18:30:00, close long macd=66.6580 signal=63.7110
+2026-02-13T18:45:00, trade closed pnl=303.00
+2026-02-13T18:45:00, sell macd=61.0689 signal=62.4661
+2026-02-13T19:00:00, close short & buy macd=56.7496 signal=61.8951
+2026-02-13T19:15:00, trade closed pnl=90.70
+2026-02-13T19:15:00, close long macd=59.4160 signal=61.3877
+2026-02-13T19:30:00, trade closed pnl=77.60
+2026-02-13T20:00:00, sell macd=60.9336 signal=58.8653
+2026-02-13T20:15:00, close short macd=63.9521 signal=60.8107
+2026-02-13T20:30:00, trade closed pnl=-80.70
+2026-02-13T20:45:00, buy macd=62.6876 signal=60.7090
+2026-02-13T21:00:00, close long & sell macd=63.1754 signal=60.9430
+2026-02-13T21:15:00, trade closed pnl=12.30
+2026-02-13T21:15:00, close short macd=66.4550 signal=62.0214
+2026-02-13T21:30:00, trade closed pnl=-84.10
+2026-02-13T22:00:00, buy macd=54.3851 signal=62.2450
+2026-02-13T22:15:00, close long macd=57.1564 signal=61.8253
+2026-02-13T22:30:00, trade closed pnl=53.20
+2026-02-13T23:45:00, sell macd=63.2186 signal=58.8600
+2026-02-14T00:00:00, close short macd=65.4061 signal=59.2639
+2026-02-16T01:15:00, trade closed pnl=45.20
+2026-02-16T01:30:00, buy macd=52.7812 signal=58.0868
+2026-02-16T01:45:00, close long macd=45.8902 signal=56.8418
+2026-02-16T02:00:00, trade closed pnl=-104.10
+2026-02-16T03:30:00, sell macd=55.7025 signal=47.4561
+2026-02-16T03:45:00, close short macd=56.5319 signal=47.8728
+2026-02-16T04:00:00, trade closed pnl=-11.30
+2026-02-16T04:30:00, buy macd=46.6174 signal=49.2863
+2026-02-16T04:45:00, close long macd=35.1791 signal=48.5551
+2026-02-16T05:00:00, trade closed pnl=-171.80
+2026-02-16T07:30:00, sell macd=37.7754 signal=29.4593
+2026-02-16T07:45:00, close short macd=37.4548 signal=29.9555
+2026-02-16T08:00:00, trade closed pnl=4.40
+2026-02-16T10:30:00, buy macd=57.4164 signal=53.0182
+2026-02-16T10:45:00, close long & sell macd=57.5488 signal=54.2452
+2026-02-16T11:00:00, trade closed pnl=1.30
+2026-02-16T11:00:00, close short macd=58.9999 signal=54.5427
+2026-02-16T11:15:00, trade closed pnl=-17.30
+2026-02-16T12:30:00, buy macd=51.3320 signal=58.4350
+2026-02-16T12:45:00, close long macd=54.7807 signal=58.1421
+2026-02-16T13:00:00, trade closed pnl=33.70
+2026-02-16T15:00:00, sell macd=48.3351 signal=48.1924
+2026-02-16T15:15:00, close short macd=44.2864 signal=47.3529
+2026-02-16T15:30:00, trade closed pnl=39.20
+2026-02-16T15:30:00, buy macd=40.7451 signal=46.7495
+2026-02-16T15:45:00, close long macd=42.1370 signal=45.8532
+2026-02-16T16:00:00, trade closed pnl=10.40
+2026-02-16T18:45:00, sell macd=47.4509 signal=35.5370
+2026-02-16T19:00:00, close short macd=46.3781 signal=36.6798
+2026-02-16T19:15:00, trade closed pnl=8.90
+2026-02-16T21:30:00, buy macd=51.9630 signal=53.1389
+2026-02-17T01:15:00, close long macd=48.2064 signal=52.3492
+2026-02-17T01:30:00, trade closed pnl=-42.00
+2026-02-17T01:45:00, sell macd=46.2585 signal=51.9271
+2026-02-17T02:00:00, close short & buy macd=46.0616 signal=51.0770
+2026-02-17T02:15:00, trade closed pnl=1.20
+2026-02-17T02:15:00, close long macd=33.1523 signal=48.7039
+2026-02-17T02:30:00, trade closed pnl=-104.50
+2026-02-17T03:45:00, sell macd=40.4097 signal=33.1179
+2026-02-17T04:00:00, close short macd=37.5348 signal=32.1486
+2026-02-17T04:15:00, trade closed pnl=55.40
+2026-02-17T05:45:00, buy macd=37.7830 signal=41.1635
+2026-02-17T06:00:00, close long macd=40.8247 signal=41.2097
+2026-02-17T06:15:00, trade closed pnl=31.10
+2026-02-17T06:45:00, sell macd=40.0598 signal=41.0317
+2026-02-17T07:00:00, close short & buy macd=40.6751 signal=41.0146
+2026-02-17T07:15:00, trade closed pnl=-6.40
+2026-02-17T07:15:00, close long macd=28.5272 signal=39.0809
+2026-02-17T07:30:00, trade closed pnl=-247.40
+2026-02-17T09:00:00, sell macd=38.4073 signal=28.9572
+2026-02-17T09:15:00, close short macd=36.9770 signal=28.5463
+2026-02-17T09:30:00, trade closed pnl=36.00
+2026-02-17T13:00:00, buy macd=42.4115 signal=49.2261
+2026-02-17T13:15:00, close long macd=51.5805 signal=49.6942
+2026-02-17T13:30:00, trade closed pnl=129.90
+2026-02-17T13:30:00, sell macd=52.5835 signal=50.1793
+2026-02-17T13:45:00, close short macd=52.6613 signal=50.9008
+2026-02-17T14:00:00, trade closed pnl=-1.00
+2026-02-17T15:15:00, buy macd=45.5244 signal=53.9151
+2026-02-17T15:30:00, close long macd=43.7634 signal=53.0466
+2026-02-17T15:45:00, trade closed pnl=-26.20
+2026-02-17T18:00:00, sell macd=41.3704 signal=34.0563
+2026-02-17T18:15:00, close short macd=44.1245 signal=36.2317
+2026-02-17T18:30:00, trade closed pnl=-52.20
+2026-02-17T19:30:00, buy macd=39.1316 signal=38.7727
+2026-02-17T19:45:00, close long & sell macd=37.2361 signal=39.3753
+2026-02-17T20:00:00, trade closed pnl=-50.90
+2026-02-17T20:00:00, close short & buy macd=40.4975 signal=39.8909
+2026-02-17T20:15:00, trade closed pnl=-52.40
+2026-02-17T20:15:00, close long & sell macd=41.7401 signal=39.9319
+2026-02-17T20:30:00, trade closed pnl=19.20
+2026-02-17T20:30:00, close short macd=52.7514 signal=40.8905
+2026-02-17T20:45:00, trade closed pnl=-199.30
+2026-02-17T22:15:00, buy macd=47.3185 signal=50.7178
+2026-02-17T22:30:00, close long macd=46.1441 signal=51.2072
+2026-02-17T22:45:00, trade closed pnl=-18.90
+2026-02-17T23:30:00, sell macd=48.3538 signal=47.8730
+2026-02-17T23:45:00, close short macd=47.4089 signal=47.6274
+2026-02-18T00:00:00, trade closed pnl=8.90
+2026-02-18T00:00:00, buy macd=45.9487 signal=47.1697
+2026-02-18T01:15:00, close long macd=50.7986 signal=47.5135
+2026-02-18T01:30:00, trade closed pnl=48.10
+2026-02-18T01:30:00, sell macd=45.9276 signal=47.3589
+2026-02-18T01:45:00, close short & buy macd=44.8557 signal=47.2158
+2026-02-18T02:00:00, trade closed pnl=12.10
+2026-02-18T02:00:00, close long macd=32.5359 signal=45.6408
+2026-02-18T02:15:00, trade closed pnl=-172.30
+2026-02-18T03:00:00, sell macd=48.0362 signal=44.5103
+2026-02-18T03:15:00, close short macd=56.7180 signal=45.7069
+2026-02-18T03:30:00, trade closed pnl=-118.40
+2026-02-18T08:15:00, buy macd=64.3734 signal=78.0275
+2026-02-18T08:30:00, close long macd=67.4832 signal=76.7298
+2026-02-18T08:45:00, trade closed pnl=36.80
+2026-02-18T09:30:00, sell macd=73.7389 signal=72.2552
+2026-02-18T09:45:00, close short macd=64.6076 signal=70.4799
+2026-02-18T10:00:00, trade closed pnl=48.20
+2026-02-18T10:00:00, buy macd=58.2004 signal=68.1317
+2026-02-18T10:15:00, close long macd=56.8049 signal=65.9523
+2026-02-18T10:30:00, trade closed pnl=-9.30
+2026-02-18T12:30:00, sell macd=48.8622 signal=45.6522
+2026-02-18T12:45:00, close short macd=37.6903 signal=44.0986
+2026-02-18T13:00:00, trade closed pnl=93.70
+2026-02-18T13:00:00, buy macd=41.2977 signal=43.6333
+2026-02-18T13:15:00, close long macd=43.5489 signal=43.9259
+2026-02-18T13:30:00, trade closed pnl=13.50
+2026-02-18T14:30:00, sell macd=53.2771 signal=44.5538
+2026-02-18T14:45:00, close short macd=61.9598 signal=46.0091
+2026-02-18T15:00:00, trade closed pnl=-79.00
+2026-02-18T18:15:00, buy macd=80.4663 signal=82.7159
+2026-02-18T18:30:00, close long macd=76.8805 signal=82.8143
+2026-02-18T18:45:00, trade closed pnl=-26.40
+2026-02-18T23:00:00, sell macd=52.0381 signal=49.8798
+2026-02-18T23:15:00, close short macd=47.8652 signal=49.1927
+2026-02-18T23:30:00, trade closed pnl=40.10
+2026-02-18T23:30:00, buy macd=48.5977 signal=48.1311
+2026-02-18T23:45:00, close long & sell macd=46.9762 signal=48.2972
+2026-02-19T00:00:00, trade closed pnl=-14.70
+2026-02-19T00:00:00, close short & buy macd=42.8635 signal=47.6173
+2026-02-19T01:15:00, trade closed pnl=39.80
+2026-02-19T01:15:00, close long macd=44.3147 signal=47.2846
+2026-02-19T01:30:00, trade closed pnl=9.80
+2026-02-19T01:45:00, sell macd=50.5414 signal=48.5229
+2026-02-19T02:00:00, close short macd=43.7690 signal=47.5431
+2026-02-19T02:15:00, trade closed pnl=56.90
+2026-02-19T02:15:00, buy macd=36.3436 signal=45.7992
+2026-02-19T02:30:00, close long macd=35.7682 signal=44.4551
+2026-02-19T02:45:00, trade closed pnl=-7.00
+2026-02-19T04:00:00, sell macd=48.9519 signal=38.9024
+2026-02-19T04:15:00, close short macd=50.2540 signal=39.6229
+2026-02-19T04:30:00, trade closed pnl=-10.50
+2026-02-19T05:15:00, buy macd=44.8115 signal=44.6626
+2026-02-19T05:30:00, close long & sell macd=44.8104 signal=45.4160
+2026-02-19T05:45:00, trade closed pnl=0.00
+2026-02-19T05:45:00, close short & buy macd=56.0453 signal=47.5859
+2026-02-19T06:00:00, trade closed pnl=-75.80
+2026-02-19T06:00:00, close long & sell macd=61.0764 signal=49.2853
+2026-02-19T06:15:00, trade closed pnl=44.20
+2026-02-19T06:15:00, close short macd=61.0267 signal=50.6269
+2026-02-19T06:30:00, trade closed pnl=0.10
+2026-02-19T10:00:00, buy macd=68.5477 signal=78.6560
+2026-02-19T10:15:00, close long macd=69.5740 signal=78.2031
+2026-02-19T10:30:00, trade closed pnl=12.70
+2026-02-19T14:30:00, sell macd=47.2777 signal=40.1293
+2026-02-19T14:45:00, close short macd=41.8072 signal=40.7572
+2026-02-19T15:00:00, trade closed pnl=57.40
+2026-02-19T15:15:00, buy macd=39.3102 signal=40.5218
+2026-02-19T15:30:00, close long macd=39.6422 signal=40.1209
+2026-02-19T15:45:00, trade closed pnl=-12.20
+2026-02-19T16:00:00, sell macd=55.9171 signal=44.1834
+2026-02-19T16:15:00, close short macd=35.7855 signal=43.9632
+2026-02-19T16:30:00, trade closed pnl=242.50
+2026-02-19T16:30:00, buy macd=41.0436 signal=43.7619
+2026-02-19T16:45:00, close long macd=52.1958 signal=44.3084
+2026-02-19T17:00:00, trade closed pnl=142.60
+2026-02-19T17:00:00, sell macd=59.8330 signal=46.3112
+2026-02-19T17:15:00, close short macd=55.3877 signal=47.9438
+2026-02-19T17:30:00, trade closed pnl=61.00
+2026-02-19T18:45:00, buy macd=55.1482 signal=57.3490
+2026-02-19T19:00:00, close long macd=47.9536 signal=56.8776
+2026-02-19T19:15:00, trade closed pnl=-112.40
+2026-02-19T21:30:00, sell macd=48.3261 signal=43.5111
+2026-02-19T21:45:00, close short macd=45.0807 signal=43.2713
+2026-02-19T22:00:00, trade closed pnl=43.90
+2026-02-19T23:45:00, buy macd=54.9975 signal=52.8640
+2026-02-20T00:00:00, close long & sell macd=52.5487 signal=53.6938
+2026-02-20T01:15:00, trade closed pnl=-24.00
+2026-02-20T01:15:00, close short & buy macd=54.6893 signal=54.4714
+2026-02-20T01:30:00, trade closed pnl=-22.00
+2026-02-20T01:30:00, close long & sell macd=53.0070 signal=54.7685
+2026-02-20T01:45:00, trade closed pnl=-15.30
+2026-02-20T01:45:00, close short & buy macd=52.1194 signal=54.5443
+2026-02-20T02:00:00, trade closed pnl=8.00
+2026-02-20T02:00:00, close long macd=43.1709 signal=53.0115
+2026-02-20T02:15:00, trade closed pnl=-85.70
+2026-02-20T03:15:00, sell macd=65.7691 signal=53.0049
+2026-02-20T03:30:00, close short macd=52.3662 signal=52.7468
+2026-02-20T03:45:00, trade closed pnl=139.20
+2026-02-20T03:45:00, buy macd=50.8023 signal=52.5018
+2026-02-20T04:00:00, close long macd=50.2479 signal=52.2939
+2026-02-20T04:15:00, trade closed pnl=-5.80
+2026-02-20T06:30:00, sell macd=49.4602 signal=46.8383
+2026-02-20T06:45:00, close short macd=54.8082 signal=47.3056
+2026-02-20T07:00:00, trade closed pnl=-44.60
+2026-02-20T09:45:00, buy macd=59.4103 signal=66.2280
+2026-02-20T10:00:00, close long macd=48.7634 signal=65.6210
+2026-02-20T10:15:00, trade closed pnl=-96.60
+2026-02-20T11:00:00, sell macd=66.2255 signal=60.4309
+2026-02-20T11:15:00, close short macd=71.7159 signal=60.9570
+2026-02-20T11:30:00, trade closed pnl=-103.00
+2026-02-20T12:15:00, buy macd=56.9603 signal=62.0960
+2026-02-20T12:30:00, close long macd=57.4310 signal=62.4447
+2026-02-20T12:45:00, trade closed pnl=6.00
+2026-02-20T13:00:00, sell macd=63.6005 signal=63.0487
+2026-02-20T13:15:00, close short macd=59.3442 signal=62.2841
+2026-02-20T13:30:00, trade closed pnl=33.50
+2026-02-20T13:30:00, buy macd=56.1699 signal=60.5568
+2026-02-20T13:45:00, close long macd=54.1712 signal=59.2515
+2026-02-20T14:00:00, trade closed pnl=-16.80
+2026-02-20T15:30:00, sell macd=55.5726 signal=50.7784
+2026-02-20T15:45:00, close short macd=57.4588 signal=50.9216
+2026-02-20T16:00:00, trade closed pnl=-21.50
+2026-02-20T17:30:00, buy macd=46.1069 signal=59.9741
+2026-02-20T17:45:00, close long macd=57.5579 signal=60.1947
+2026-02-20T18:00:00, trade closed pnl=196.40
+2026-02-20T18:30:00, sell macd=61.2091 signal=59.0762
+2026-02-20T18:45:00, close short macd=65.3300 signal=59.2743
+2026-02-20T19:00:00, trade closed pnl=-92.50
+2026-02-20T20:45:00, buy macd=60.2212 signal=64.4205
+2026-02-20T21:00:00, close long macd=62.7000 signal=64.1283
+2026-02-20T21:15:00, trade closed pnl=46.50
+2026-02-20T22:00:00, sell macd=66.7637 signal=62.9103
+2026-02-20T22:15:00, close short macd=66.8188 signal=62.6892
+2026-02-20T22:30:00, trade closed pnl=-0.70
+2026-02-23T02:30:00, buy macd=71.4108 signal=79.4057
+2026-02-23T02:45:00, close long macd=63.8882 signal=78.3571
+2026-02-23T03:00:00, trade closed pnl=-125.60
+2026-02-23T05:00:00, sell macd=70.8780 signal=68.2802
+2026-02-23T05:15:00, close short macd=59.6033 signal=67.6672
+2026-02-23T05:30:00, trade closed pnl=156.80
+2026-02-23T05:30:00, buy macd=62.1280 signal=67.2279
+2026-02-23T05:45:00, close long macd=63.9584 signal=66.5915
+2026-02-23T06:00:00, trade closed pnl=44.90
+2026-02-23T08:30:00, sell macd=49.5144 signal=55.5910
+2026-02-23T08:45:00, close short & buy macd=45.4119 signal=54.2251
+2026-02-23T09:00:00, trade closed pnl=43.70
+2026-02-23T09:00:00, close long macd=43.1058 signal=52.6718
+2026-02-23T09:15:00, trade closed pnl=-26.10
+2026-02-23T11:15:00, sell macd=51.8037 signal=39.0421
+2026-02-23T11:30:00, close short macd=54.5409 signal=40.1625
+2026-02-23T11:45:00, trade closed pnl=-32.40
+2026-02-23T13:30:00, buy macd=51.8571 signal=55.9141
+2026-02-23T13:45:00, close long macd=52.2153 signal=55.6557
+2026-02-23T14:00:00, trade closed pnl=4.30
+2026-02-23T15:00:00, sell macd=63.6310 signal=55.9059
+2026-02-23T15:15:00, close short macd=53.1618 signal=54.6817
+2026-02-23T15:30:00, trade closed pnl=90.90
+2026-02-23T15:30:00, buy macd=48.2241 signal=54.0055
+2026-02-23T15:45:00, close long macd=51.1416 signal=53.9260
+2026-02-23T16:00:00, trade closed pnl=30.50
+2026-02-23T16:30:00, sell macd=60.3335 signal=54.6192
+2026-02-23T16:45:00, close short macd=72.1051 signal=56.9349
+2026-02-23T17:00:00, trade closed pnl=-254.50
+2026-02-23T19:00:00, buy macd=71.6559 signal=72.9669
+2026-02-23T19:15:00, close long macd=65.2217 signal=72.1372
+2026-02-23T19:30:00, trade closed pnl=-62.80
+2026-02-23T21:30:00, sell macd=60.8153 signal=62.3558
+2026-02-23T21:45:00, close short & buy macd=65.5662 signal=62.0432
+2026-02-23T22:00:00, trade closed pnl=-76.20
+2026-02-23T22:00:00, close long & sell macd=64.0656 signal=62.6298
+2026-02-23T22:15:00, trade closed pnl=-13.80
+2026-02-23T22:15:00, close short macd=68.4443 signal=63.2193
+2026-02-23T22:30:00, trade closed pnl=-75.90
+2026-02-23T23:45:00, buy macd=65.3401 signal=68.2672
+2026-02-24T00:00:00, close long macd=64.6129 signal=68.1612
+2026-02-24T01:15:00, trade closed pnl=-5.50
+2026-02-24T01:30:00, sell macd=64.8622 signal=68.8786
+2026-02-24T01:45:00, close short & buy macd=68.1178 signal=68.7276
+2026-02-24T02:00:00, trade closed pnl=-60.20
+2026-02-24T02:00:00, close long macd=61.1840 signal=67.6487
+2026-02-24T02:15:00, trade closed pnl=-68.20
+2026-02-24T05:00:00, sell macd=43.5063 signal=34.9657
+2026-02-24T05:15:00, close short macd=43.1077 signal=34.1870
+2026-02-24T05:30:00, trade closed pnl=8.50
+2026-02-24T06:15:00, buy macd=33.3239 signal=37.3024
+2026-02-24T06:30:00, close long macd=36.6145 signal=37.8896
+2026-02-24T06:45:00, trade closed pnl=37.00
+2026-02-24T07:30:00, sell macd=37.2967 signal=36.6563
+2026-02-24T07:45:00, close short macd=42.1728 signal=36.9090
+2026-02-24T08:00:00, trade closed pnl=-54.30
+2026-02-24T09:00:00, buy macd=44.9894 signal=42.5145
+2026-02-24T09:15:00, close long & sell macd=43.5100 signal=43.3005
+2026-02-24T09:30:00, trade closed pnl=-21.70
+2026-02-24T09:30:00, close short macd=53.0961 signal=44.7683
+2026-02-24T09:45:00, trade closed pnl=-120.40
+2026-02-24T10:30:00, buy macd=43.0990 signal=45.6201
+2026-02-24T10:45:00, close long macd=46.9686 signal=46.2917
+2026-02-24T11:00:00, trade closed pnl=42.40
+2026-02-24T11:00:00, sell macd=45.8788 signal=46.8232
+2026-02-24T11:15:00, close short & buy macd=45.0810 signal=46.8333
+2026-02-24T11:30:00, trade closed pnl=9.70
+2026-02-24T11:30:00, close long macd=41.7587 signal=46.6388
+2026-02-24T11:45:00, trade closed pnl=-38.40
+2026-02-24T12:15:00, sell macd=48.9673 signal=44.8816
+2026-02-24T12:30:00, close short macd=50.5729 signal=45.6481
+2026-02-24T12:45:00, trade closed pnl=-13.90
+2026-02-24T13:00:00, buy macd=47.4263 signal=45.8276
+2026-02-24T13:15:00, close long & sell macd=51.5042 signal=46.4527
+2026-02-24T13:30:00, trade closed pnl=34.60
+2026-02-24T13:30:00, close short macd=49.6274 signal=46.9578
+2026-02-24T13:45:00, trade closed pnl=15.20
+2026-02-24T14:15:00, buy macd=41.7416 signal=48.3026
+2026-02-24T14:30:00, close long macd=36.4048 signal=46.9067
+2026-02-24T14:45:00, trade closed pnl=-60.70
+2026-02-24T17:00:00, sell macd=38.8088 signal=31.3630
+2026-02-24T17:15:00, close short macd=43.7281 signal=33.0278
+2026-02-24T17:30:00, trade closed pnl=-83.90
+2026-02-24T19:15:00, buy macd=55.4655 signal=48.5637
+2026-02-24T19:30:00, close long & sell macd=56.6803 signal=50.0028
+2026-02-24T19:45:00, trade closed pnl=21.10
+2026-02-24T19:45:00, close short macd=57.7893 signal=51.4733
+2026-02-24T20:00:00, trade closed pnl=-19.30
+2026-02-24T21:30:00, buy macd=47.8145 signal=55.5693
+2026-02-24T21:45:00, close long macd=48.5405 signal=54.6648
+2026-02-24T22:00:00, trade closed pnl=7.50
+2026-02-24T22:45:00, sell macd=63.6349 signal=53.4343
+2026-02-24T23:00:00, close short macd=55.8832 signal=53.5083
+2026-02-24T23:15:00, trade closed pnl=80.40
+2026-02-24T23:30:00, buy macd=48.4528 signal=52.7553
+2026-02-24T23:45:00, close long macd=44.8790 signal=52.4291
+2026-02-25T00:00:00, trade closed pnl=-46.20
+2026-02-25T02:00:00, sell macd=46.5720 signal=44.8807
+2026-02-25T02:15:00, close short macd=42.6916 signal=43.4149
+2026-02-25T02:30:00, trade closed pnl=59.60
+2026-02-25T02:30:00, buy macd=42.6731 signal=42.2588
+2026-02-25T02:45:00, close long & sell macd=48.5390 signal=42.2683
+2026-02-25T03:00:00, trade closed pnl=72.30
+2026-02-25T03:00:00, close short macd=52.2638 signal=43.0889
+2026-02-25T03:15:00, trade closed pnl=-48.00
+2026-02-25T05:15:00, buy macd=63.0994 signal=65.1736
+2026-02-25T05:30:00, close long macd=63.1326 signal=64.9589
+2026-02-25T05:45:00, trade closed pnl=1.20
+2026-02-25T07:30:00, sell macd=67.8771 signal=61.0362
+2026-02-25T07:45:00, close short macd=72.0610 signal=62.0283
+2026-02-25T08:00:00, trade closed pnl=-75.10
+2026-02-25T08:30:00, buy macd=56.1178 signal=62.9107
+2026-02-25T08:45:00, close long macd=57.7865 signal=62.7470
+2026-02-25T09:00:00, trade closed pnl=20.60
+2026-02-25T10:45:00, sell macd=56.7388 signal=54.6778
+2026-02-25T11:00:00, close short macd=48.6937 signal=53.6675
+2026-02-25T11:15:00, trade closed pnl=67.70
+2026-02-25T11:15:00, buy macd=46.8052 signal=52.1773
+2026-02-25T11:30:00, close long macd=50.4531 signal=51.8256
+2026-02-25T11:45:00, trade closed pnl=30.60
+2026-02-25T12:00:00, sell macd=57.3114 signal=52.6693
+2026-02-25T12:15:00, close short macd=47.3748 signal=52.4983
+2026-02-25T12:30:00, trade closed pnl=84.00
+2026-02-25T12:30:00, buy macd=39.0197 signal=51.0622
+2026-02-25T12:45:00, close long macd=41.0806 signal=49.1560
+2026-02-25T13:00:00, trade closed pnl=17.50
+2026-02-25T14:15:00, sell macd=50.8237 signal=42.1986
+2026-02-25T14:30:00, close short macd=52.4444 signal=42.7619
+2026-02-25T14:45:00, trade closed pnl=-16.80
+2026-02-25T16:15:00, buy macd=53.0302 signal=53.5864
+2026-02-25T16:30:00, close long macd=43.2188 signal=52.7414
+2026-02-25T16:45:00, trade closed pnl=-75.90
+2026-02-25T17:15:00, sell macd=60.0947 signal=52.9349
+2026-02-25T17:30:00, close short macd=47.0329 signal=51.9474
+2026-02-25T17:45:00, trade closed pnl=129.10
+2026-02-25T17:45:00, buy macd=55.7179 signal=51.8412
+2026-02-25T18:00:00, close long & sell macd=58.4841 signal=52.1689
+2026-02-25T18:15:00, trade closed pnl=39.80
+2026-02-25T18:15:00, close short macd=56.1859 signal=52.5346
+2026-02-25T18:30:00, trade closed pnl=23.60
+2026-02-25T20:00:00, buy macd=60.0193 signal=63.4363
+2026-02-25T20:15:00, close long macd=60.2401 signal=63.6314
+2026-02-25T20:30:00, trade closed pnl=2.20
+2026-02-26T01:30:00, sell macd=39.6258 signal=34.0302
+2026-02-26T01:45:00, close short macd=42.0673 signal=34.6579
+2026-02-26T02:00:00, trade closed pnl=-26.70
+2026-02-26T04:30:00, buy macd=48.4491 signal=53.4160
+2026-02-26T04:45:00, close long macd=45.1999 signal=52.4659
+2026-02-26T05:00:00, trade closed pnl=-43.60
+2026-02-26T05:30:00, sell macd=54.7086 signal=51.8150
+2026-02-26T05:45:00, close short macd=52.7677 signal=52.1960
+2026-02-26T06:00:00, trade closed pnl=20.60
+2026-02-26T07:15:00, buy macd=60.5179 signal=56.9006
+2026-02-26T07:30:00, close long & sell macd=62.5934 signal=57.8782
+2026-02-26T07:45:00, trade closed pnl=25.80
+2026-02-26T07:45:00, close short macd=61.3302 signal=58.6139
+2026-02-26T08:00:00, trade closed pnl=9.00
+2026-02-26T08:30:00, buy macd=52.9659 signal=58.6127
+2026-02-26T08:45:00, close long macd=56.1713 signal=58.4179
+2026-02-26T09:00:00, trade closed pnl=27.30
+2026-02-26T11:30:00, sell macd=43.0117 signal=41.5093
+2026-02-26T11:45:00, close short macd=43.7721 signal=41.7142
+2026-02-26T12:00:00, trade closed pnl=-5.50
+2026-02-26T12:45:00, buy macd=35.8048 signal=42.8336
+2026-02-26T13:00:00, close long macd=35.1886 signal=43.0494
+2026-02-26T13:15:00, trade closed pnl=-7.70
+2026-02-26T14:45:00, sell macd=57.3681 signal=41.3482
+2026-02-26T15:00:00, close short macd=53.6574 signal=43.3318
+2026-02-26T15:15:00, trade closed pnl=38.40
+2026-02-26T16:00:00, buy macd=40.1920 signal=44.9007
+2026-02-26T16:15:00, close long macd=40.2110 signal=45.6339
+2026-02-26T16:30:00, trade closed pnl=2.30
+2026-02-26T17:00:00, sell macd=40.5579 signal=44.1401
+2026-02-26T17:15:00, close short & buy macd=38.5767 signal=42.4644
+2026-02-26T17:30:00, trade closed pnl=25.40
+2026-02-26T17:30:00, close long macd=26.9491 signal=40.3963
+2026-02-26T17:45:00, trade closed pnl=-206.80
+2026-02-26T18:00:00, sell macd=57.4147 signal=43.1457
+2026-02-26T18:15:00, close short macd=52.3140 signal=44.4926
+2026-02-26T18:30:00, trade closed pnl=88.90
+2026-02-26T19:45:00, buy macd=49.8777 signal=53.1104
+2026-02-26T20:00:00, close long macd=44.6963 signal=52.2287
+2026-02-26T20:15:00, trade closed pnl=-75.80
+2026-02-26T20:45:00, sell macd=54.8352 signal=51.3839
+2026-02-26T21:00:00, close short macd=54.2033 signal=51.2350
+2026-02-26T21:15:00, trade closed pnl=6.30
+2026-02-27T03:45:00, buy macd=56.5162 signal=55.6046
+2026-02-27T04:00:00, close long & sell macd=59.7210 signal=56.4520
+2026-02-27T04:15:00, trade closed pnl=55.50
+2026-02-27T04:15:00, close short macd=60.0204 signal=57.0281
+2026-02-27T04:30:00, trade closed pnl=-5.10
+2026-02-27T04:45:00, buy macd=49.5417 signal=55.7438
+2026-02-27T05:00:00, close long macd=51.1692 signal=55.0216
+2026-02-27T05:15:00, trade closed pnl=21.40
+2026-02-27T05:45:00, sell macd=53.9127 signal=54.0744
+2026-02-27T06:00:00, close short & buy macd=50.8459 signal=53.4444
+2026-02-27T06:15:00, trade closed pnl=31.30
+2026-02-27T06:15:00, close long macd=53.3102 signal=52.7321
+2026-02-27T06:30:00, trade closed pnl=26.10
+2026-02-27T06:30:00, sell macd=53.8866 signal=52.0505
+2026-02-27T06:45:00, close short macd=53.9781 signal=52.3161
+2026-02-27T07:00:00, trade closed pnl=-0.80
+2026-02-27T07:15:00, buy macd=53.5332 signal=52.3499
+2026-02-27T07:30:00, close long & sell macd=60.2436 signal=53.4405
+2026-02-27T07:45:00, trade closed pnl=74.90
+2026-02-27T07:45:00, close short macd=57.2919 signal=53.8315
+2026-02-27T08:00:00, trade closed pnl=24.00
+2026-02-27T08:45:00, buy macd=56.3292 signal=56.4054
+2026-02-27T09:00:00, close long macd=46.9538 signal=55.6249
+2026-02-27T09:15:00, trade closed pnl=-79.80
+2026-02-27T11:00:00, sell macd=43.2728 signal=42.5165
+2026-02-27T11:15:00, close short macd=42.9409 signal=42.0706
+2026-02-27T11:30:00, trade closed pnl=2.90
+2026-02-27T12:15:00, buy macd=38.5715 signal=42.7207
+2026-02-27T12:30:00, close long macd=37.5533 signal=42.2324
+2026-02-27T12:45:00, trade closed pnl=-8.50
+2026-02-27T13:00:00, sell macd=45.5206 signal=42.4634
+2026-02-27T13:15:00, close short macd=40.2648 signal=42.1292
+2026-02-27T13:30:00, trade closed pnl=37.30
+2026-02-27T13:30:00, buy macd=47.0318 signal=42.5837
+2026-02-27T13:45:00, close long & sell macd=47.2276 signal=42.9320
+2026-02-27T14:00:00, trade closed pnl=0.70
+2026-02-27T14:00:00, close short macd=59.0897 signal=44.2497
+2026-02-27T14:15:00, trade closed pnl=-79.20
+2026-02-27T17:00:00, buy macd=65.0911 signal=70.7104
+2026-02-27T17:15:00, close long macd=71.1603 signal=71.8960
+2026-02-27T17:30:00, trade closed pnl=142.10
+2026-02-27T18:15:00, sell macd=74.1496 signal=68.8109
+2026-02-27T18:30:00, close short macd=59.2124 signal=67.5536
+2026-02-27T18:45:00, trade closed pnl=194.60
+2026-02-27T18:45:00, buy macd=59.8283 signal=66.1798
+2026-02-27T19:00:00, close long macd=55.3592 signal=64.9228
+2026-02-27T19:15:00, trade closed pnl=-64.70
+2026-02-27T21:00:00, sell macd=63.7084 signal=57.6203
+2026-02-27T21:15:00, close short macd=64.5732 signal=58.6441
+2026-02-27T21:30:00, trade closed pnl=-15.30
+2026-03-02T02:45:00, buy macd=77.8164 signal=84.8147
+2026-03-02T03:00:00, close long macd=66.9284 signal=83.7616
+2026-03-02T03:15:00, trade closed pnl=-178.80
+2026-03-02T05:00:00, sell macd=60.0805 signal=58.1746
+2026-03-02T05:15:00, close short macd=62.6647 signal=57.7008
+2026-03-02T05:30:00, trade closed pnl=-86.50
+2026-03-02T06:30:00, buy macd=62.8082 signal=61.9767
+2026-03-02T06:45:00, close long & sell macd=57.6630 signal=62.1501
+2026-03-02T07:00:00, trade closed pnl=-92.70
+2026-03-02T07:00:00, close short & buy macd=58.3911 signal=61.7379
+2026-03-02T07:15:00, trade closed pnl=-18.00
+2026-03-02T07:15:00, close long macd=55.0789 signal=61.1822
+2026-03-02T07:30:00, trade closed pnl=-58.10
+2026-03-02T08:15:00, sell macd=65.8669 signal=59.7402
+2026-03-02T08:30:00, close short macd=67.9520 signal=60.6012
+2026-03-02T08:45:00, trade closed pnl=-56.00
+2026-03-02T11:00:00, buy macd=57.7597 signal=69.8282
+2026-03-02T11:15:00, close long macd=58.0479 signal=68.6404
+2026-03-02T11:30:00, trade closed pnl=6.40
+2026-03-02T13:00:00, sell macd=51.7157 signal=56.5563
+2026-03-02T13:15:00, close short & buy macd=51.0607 signal=55.8120
+2026-03-02T13:30:00, trade closed pnl=8.50
+2026-03-02T13:30:00, close long macd=52.4642 signal=55.1916
+2026-03-02T13:45:00, trade closed pnl=18.60
+2026-03-02T14:30:00, sell macd=55.2911 signal=53.0867
+2026-03-02T14:45:00, close short macd=57.3526 signal=53.4776
+2026-03-02T15:00:00, trade closed pnl=-25.10
+2026-03-02T15:30:00, buy macd=58.5216 signal=53.2810
+2026-03-02T15:45:00, close long & sell macd=51.8370 signal=53.2113
+2026-03-02T16:00:00, trade closed pnl=-86.40
+2026-03-02T16:00:00, close short & buy macd=52.4596 signal=53.3358
+2026-03-02T16:15:00, trade closed pnl=-8.40
+2026-03-02T16:15:00, close long macd=40.6671 signal=52.5232
+2026-03-02T16:30:00, trade closed pnl=-185.40
+2026-03-02T18:00:00, sell macd=29.6474 signal=34.8041
+2026-03-02T18:15:00, close short & buy macd=26.2504 signal=31.8920
+2026-03-02T18:30:00, trade closed pnl=149.00
+2026-03-02T18:30:00, close long macd=31.5010 signal=30.8735
+2026-03-02T18:45:00, trade closed pnl=92.70
+2026-03-02T18:45:00, sell macd=29.4435 signal=31.2335
+2026-03-02T19:00:00, close short & buy macd=26.8837 signal=30.3589
+2026-03-02T19:15:00, trade closed pnl=112.50
+2026-03-02T19:15:00, close long macd=31.7634 signal=30.4558
+2026-03-02T19:30:00, trade closed pnl=84.00
+2026-03-02T19:30:00, sell macd=35.1686 signal=30.9176
+2026-03-02T19:45:00, close short macd=35.0786 signal=31.4546
+2026-03-02T20:00:00, trade closed pnl=4.70
+2026-03-02T23:15:00, buy macd=53.8400 signal=53.7592
+2026-03-02T23:30:00, close long & sell macd=51.9107 signal=53.6379
+2026-03-02T23:45:00, trade closed pnl=-30.30
+2026-03-02T23:45:00, close short & buy macd=51.0518 signal=53.4029
+2026-03-03T00:00:00, trade closed pnl=13.50
+2026-03-03T00:00:00, close long macd=44.7553 signal=52.8240
+2026-03-03T01:15:00, trade closed pnl=-99.00
+2026-03-03T01:30:00, sell macd=54.1005 signal=52.8441
+2026-03-03T01:45:00, close short macd=50.3890 signal=52.4450
+2026-03-03T02:00:00, trade closed pnl=58.40
+2026-03-03T02:00:00, buy macd=58.4110 signal=52.4618
+2026-03-03T02:15:00, close long & sell macd=59.5552 signal=53.2627
+2026-03-03T02:30:00, trade closed pnl=25.10
+2026-03-03T02:30:00, close short macd=63.7624 signal=54.3652
+2026-03-03T02:45:00, trade closed pnl=-94.50
+2026-03-03T04:00:00, buy macd=47.2954 signal=60.4149
+2026-03-03T04:15:00, close long macd=52.0092 signal=59.7036
+2026-03-03T04:30:00, trade closed pnl=106.70
+2026-03-03T05:15:00, sell macd=58.8978 signal=58.2737
+2026-03-03T05:30:00, close short macd=59.2021 signal=57.5234
+2026-03-03T05:45:00, trade closed pnl=-5.70
+2026-03-03T06:30:00, buy macd=60.1603 signal=58.0537
+2026-03-03T06:45:00, close long & sell macd=58.3534 signal=58.3527
+2026-03-03T07:00:00, trade closed pnl=-23.20
+2026-03-03T07:00:00, close short macd=52.1216 signal=57.8706
+2026-03-03T07:15:00, trade closed pnl=84.00
+2026-03-03T07:15:00, buy macd=52.8003 signal=57.1902
+2026-03-03T07:30:00, close long macd=50.2304 signal=56.2271
+2026-03-03T07:45:00, trade closed pnl=-34.30
+2026-03-03T09:30:00, sell macd=38.4150 signal=37.0663
+2026-03-03T09:45:00, close short macd=45.6872 signal=36.5615
+2026-03-03T10:00:00, trade closed pnl=-130.60
+2026-03-03T10:45:00, buy macd=36.8384 signal=40.1678
+2026-03-03T11:00:00, close long macd=33.4103 signal=39.8422
+2026-03-03T11:15:00, trade closed pnl=-93.70
+2026-03-03T12:15:00, sell macd=36.9245 signal=34.8787
+2026-03-03T12:30:00, close short macd=38.7469 signal=34.4236
+2026-03-03T12:45:00, trade closed pnl=-37.20
+2026-03-03T13:15:00, buy macd=22.2934 signal=31.9455
+2026-03-03T13:30:00, close long macd=15.4900 signal=29.9149
+2026-03-03T13:45:00, trade closed pnl=-717.10
+2026-03-03T14:30:00, sell macd=41.2389 signal=28.8626
+2026-03-03T14:45:00, close short macd=40.9430 signal=29.1066
+2026-03-03T15:00:00, trade closed pnl=14.90
+2026-03-03T16:15:00, buy macd=38.6388 signal=39.2997
+2026-03-03T16:30:00, close long macd=35.3944 signal=38.9848
+2026-03-03T16:45:00, trade closed pnl=-189.30
+2026-03-03T18:15:00, sell macd=42.4137 signal=31.4985
+2026-03-03T18:30:00, close short macd=43.5301 signal=32.0419
+2026-03-03T18:45:00, trade closed pnl=-45.90
+2026-03-03T19:45:00, buy macd=36.4153 signal=39.4782
+2026-03-03T20:00:00, close long macd=36.5268 signal=40.1795
+2026-03-03T20:15:00, trade closed pnl=3.70
+2026-03-03T20:30:00, sell macd=48.0384 signal=41.4558
+2026-03-03T20:45:00, close short macd=54.1640 signal=42.6374
+2026-03-03T21:00:00, trade closed pnl=-210.70
+2026-03-03T23:00:00, buy macd=42.6400 signal=48.7239
+2026-03-03T23:15:00, close long macd=43.2688 signal=47.4295
+2026-03-03T23:30:00, trade closed pnl=12.60
+2026-03-04T01:30:00, sell macd=56.0553 signal=46.0890
+2026-03-04T01:45:00, close short macd=55.6309 signal=46.5500
+2026-03-04T02:00:00, trade closed pnl=9.70
+2026-03-04T05:15:00, buy macd=54.6896 signal=63.8140
+2026-03-04T05:30:00, close long macd=57.0833 signal=62.6807
+2026-03-04T05:45:00, trade closed pnl=66.10
+2026-03-04T06:30:00, sell macd=57.6226 signal=59.5298
+2026-03-04T06:45:00, close short & buy macd=54.0025 signal=58.2563
+2026-03-04T07:00:00, trade closed pnl=63.50
+2026-03-04T07:00:00, close long macd=51.3073 signal=56.5995
+2026-03-04T07:15:00, trade closed pnl=-47.70
+2026-03-04T09:15:00, sell macd=56.9672 signal=49.8817
+2026-03-04T09:30:00, close short macd=56.9652 signal=50.2756
+2026-03-04T09:45:00, trade closed pnl=0.20
+2026-03-04T10:30:00, buy macd=52.9841 signal=52.4089
+2026-03-04T10:45:00, close long & sell macd=59.8675 signal=54.7587
+2026-03-04T11:00:00, trade closed pnl=129.70
+2026-03-04T11:00:00, close short macd=54.4909 signal=55.5217
+2026-03-04T11:15:00, trade closed pnl=81.40
+2026-03-04T11:15:00, buy macd=52.3093 signal=55.3531
+2026-03-04T11:30:00, close long macd=56.1233 signal=55.2593
+2026-03-04T11:45:00, trade closed pnl=67.80
+2026-03-04T11:45:00, sell macd=61.8099 signal=55.7976
+2026-03-04T12:00:00, close short macd=61.6060 signal=56.2045
+2026-03-04T12:15:00, trade closed pnl=2.20
+2026-03-04T13:00:00, buy macd=61.2487 signal=59.5459
+2026-03-04T13:15:00, close long & sell macd=63.6946 signal=60.5686
+2026-03-04T13:30:00, trade closed pnl=52.70
+2026-03-04T13:30:00, close short macd=63.5384 signal=61.8162
+2026-03-04T13:45:00, trade closed pnl=1.90
+2026-03-04T14:00:00, buy macd=61.0862 signal=62.3663
+2026-03-04T14:15:00, close long macd=64.1478 signal=62.6488
+2026-03-04T14:30:00, trade closed pnl=52.80
+2026-03-04T14:30:00, sell macd=48.9245 signal=60.5076
+2026-03-04T14:45:00, close short & buy macd=42.3646 signal=58.4393
+2026-03-04T15:00:00, trade closed pnl=114.10
+2026-03-04T15:00:00, close long macd=45.2647 signal=56.8964
+2026-03-04T15:15:00, trade closed pnl=41.70
+2026-03-04T15:30:00, sell macd=56.9392 signal=55.7490
+2026-03-04T15:45:00, close short macd=54.3564 signal=54.7288
+2026-03-04T16:00:00, trade closed pnl=39.40
+2026-03-04T16:00:00, buy macd=43.2745 signal=52.6707
+2026-03-04T16:15:00, close long macd=42.0705 signal=50.5578
+2026-03-04T16:30:00, trade closed pnl=-27.00
+2026-03-04T18:15:00, sell macd=42.0151 signal=40.6408
+2026-03-04T18:30:00, close short macd=41.1030 signal=40.5333
+2026-03-04T18:45:00, trade closed pnl=23.50
+2026-03-04T19:45:00, buy macd=38.8562 signal=40.8425
+2026-03-04T20:00:00, close long macd=41.3982 signal=41.0757
+2026-03-04T20:15:00, trade closed pnl=35.30
+2026-03-04T20:15:00, sell macd=34.2777 signal=40.0947
+2026-03-04T20:30:00, close short & buy macd=34.0013 signal=39.2043
+2026-03-04T20:45:00, trade closed pnl=7.20
+2026-03-04T20:45:00, close long macd=35.0158 signal=38.5279
+2026-03-04T21:00:00, trade closed pnl=12.50
+2026-03-04T21:15:00, sell macd=40.3846 signal=38.2297
+2026-03-04T21:30:00, close short macd=37.0429 signal=37.6526
+2026-03-04T21:45:00, trade closed pnl=65.60
+2026-03-04T21:45:00, buy macd=42.0281 signal=38.3152
+2026-03-04T22:00:00, close long & sell macd=47.1393 signal=39.2356
+2026-03-04T22:15:00, trade closed pnl=68.90
+2026-03-04T22:15:00, close short macd=42.5440 signal=39.3629
+2026-03-04T22:30:00, trade closed pnl=78.00
+2026-03-05T00:00:00, buy macd=49.9270 signal=48.1138
+2026-03-05T01:15:00, close long & sell macd=54.5891 signal=48.9416
+2026-03-05T01:30:00, trade closed pnl=68.20
+2026-03-05T01:30:00, close short macd=59.2386 signal=50.7965
+2026-03-05T01:45:00, trade closed pnl=-77.90
+2026-03-05T04:00:00, buy macd=64.0534 signal=67.0557
+2026-03-05T04:15:00, close long macd=67.9696 signal=67.3938
+2026-03-05T04:30:00, trade closed pnl=59.70
+2026-03-05T04:30:00, sell macd=71.1322 signal=67.7691
+2026-03-05T04:45:00, close short macd=60.6814 signal=66.8621
+2026-03-05T05:00:00, trade closed pnl=85.40
+2026-03-05T05:00:00, buy macd=69.8665 signal=67.1980
+2026-03-05T05:15:00, close long & sell macd=63.7327 signal=66.7874
+2026-03-05T05:30:00, trade closed pnl=-61.60
+2026-03-05T05:30:00, close short & buy macd=62.9642 signal=66.0593
+2026-03-05T05:45:00, trade closed pnl=8.10
+2026-03-05T05:45:00, close long macd=65.0187 signal=65.4997
+2026-03-05T06:00:00, trade closed pnl=35.40
+2026-03-05T09:15:00, sell macd=48.6375 signal=42.4084
+2026-03-05T09:30:00, close short macd=51.0695 signal=42.3193
+2026-03-05T09:45:00, trade closed pnl=-42.00
+2026-03-05T10:30:00, buy macd=40.3906 signal=44.8589
+2026-03-05T10:45:00, close long macd=50.3176 signal=46.5053
+2026-03-05T11:00:00, trade closed pnl=166.30
+2026-03-05T11:00:00, sell macd=52.6165 signal=47.7519
+2026-03-05T11:15:00, close short macd=59.0813 signal=48.5730
+2026-03-05T11:30:00, trade closed pnl=-138.60
+2026-03-05T12:15:00, buy macd=45.5070 signal=48.7363
+2026-03-05T12:30:00, close long macd=46.6588 signal=49.6398
+2026-03-05T12:45:00, trade closed pnl=17.50
+2026-03-05T13:15:00, sell macd=52.0487 signal=50.5350
+2026-03-05T13:30:00, close short macd=50.9262 signal=49.6289
+2026-03-05T13:45:00, trade closed pnl=15.10
+2026-03-05T14:45:00, buy macd=50.0172 signal=50.8811
+2026-03-05T15:00:00, close long macd=50.0874 signal=51.1979
+2026-03-05T15:15:00, trade closed pnl=1.50
+2026-03-05T18:15:00, sell macd=33.2575 signal=29.6941
+2026-03-05T18:30:00, close short macd=28.4788 signal=29.7530
+2026-03-05T18:45:00, trade closed pnl=192.70
+2026-03-05T18:45:00, buy macd=32.4337 signal=29.5978
+2026-03-05T19:00:00, close long & sell macd=36.1304 signal=30.6586
+2026-03-05T19:15:00, trade closed pnl=67.90
+2026-03-05T19:15:00, close short macd=40.6664 signal=31.8475
+2026-03-05T19:30:00, trade closed pnl=-88.30
+2026-03-05T20:00:00, buy macd=33.4136 signal=34.9270
+2026-03-05T20:15:00, close long macd=38.6503 signal=34.8472
+2026-03-05T20:30:00, trade closed pnl=89.90
+2026-03-05T20:30:00, sell macd=38.4081 signal=35.4195
+2026-03-05T20:45:00, close short macd=45.1436 signal=37.2711
+2026-03-05T21:00:00, trade closed pnl=-119.90
+2026-03-05T22:15:00, buy macd=47.3948 signal=40.9728
+2026-03-05T22:30:00, close long & sell macd=48.3325 signal=42.0486
+2026-03-05T22:45:00, trade closed pnl=15.60
+2026-03-05T22:45:00, close short macd=48.3156 signal=43.1494
+2026-03-05T23:00:00, trade closed pnl=0.20
+2026-03-06T00:00:00, buy macd=50.0466 signal=46.5432
+2026-03-06T01:15:00, close long & sell macd=53.5015 signal=48.1382
+2026-03-06T01:30:00, trade closed pnl=48.10
+2026-03-06T01:30:00, close short macd=56.8608 signal=49.1900
+2026-03-06T01:45:00, trade closed pnl=-47.90
+2026-03-06T02:30:00, buy macd=54.1592 signal=52.5554
+2026-03-06T02:45:00, close long & sell macd=49.1039 signal=52.5813
+2026-03-06T03:00:00, trade closed pnl=-70.50
+2026-03-06T03:00:00, close short & buy macd=49.7800 signal=53.0884
+2026-03-06T03:15:00, trade closed pnl=-9.20
+2026-03-06T03:15:00, close long macd=44.6219 signal=52.4856
+2026-03-06T03:30:00, trade closed pnl=-74.80
+2026-03-06T04:00:00, sell macd=71.7575 signal=54.3345
+2026-03-06T04:15:00, close short macd=68.7944 signal=56.2846
+2026-03-06T04:30:00, trade closed pnl=44.50
+2026-03-06T06:00:00, buy macd=64.3699 signal=67.2066
+2026-03-06T06:15:00, close long macd=66.3814 signal=66.6093
+2026-03-06T06:30:00, trade closed pnl=41.10
+2026-03-06T10:15:00, sell macd=47.4725 signal=48.1221
+2026-03-06T10:30:00, close short & buy macd=35.9260 signal=46.8060
+2026-03-06T10:45:00, trade closed pnl=148.40
+2026-03-06T10:45:00, close long macd=42.9093 signal=45.8832
+2026-03-06T11:00:00, trade closed pnl=68.40
+2026-03-06T13:15:00, sell macd=38.5974 signal=35.7500
+2026-03-06T13:30:00, close short macd=45.9552 signal=36.8742
+2026-03-06T13:45:00, trade closed pnl=-84.40
+2026-03-06T14:15:00, buy macd=46.0663 signal=38.2306
+2026-03-06T14:30:00, close long & sell macd=45.2464 signal=39.9109
+2026-03-06T14:45:00, trade closed pnl=-13.60
+2026-03-06T14:45:00, close short macd=50.6942 signal=41.6163
+2026-03-06T15:00:00, trade closed pnl=-77.50
+2026-03-06T15:30:00, buy macd=44.4570 signal=43.0557
+2026-03-06T15:45:00, close long & sell macd=62.4437 signal=44.8877
+2026-03-06T16:00:00, trade closed pnl=392.60
+2026-03-06T16:00:00, close short macd=47.0107 signal=45.8766
+2026-03-06T16:15:00, trade closed pnl=366.90
+2026-03-06T17:00:00, buy macd=60.3901 signal=49.8318
+2026-03-06T17:15:00, close long & sell macd=64.5633 signal=52.2350
+2026-03-06T17:30:00, trade closed pnl=189.00
+2026-03-06T17:30:00, close short macd=67.0524 signal=55.4693
+2026-03-06T17:45:00, trade closed pnl=-125.20
+2026-03-06T18:45:00, buy macd=59.0209 signal=60.1695
+2026-03-06T19:00:00, close long macd=57.9455 signal=61.2444
+2026-03-06T19:15:00, trade closed pnl=-22.00
+2026-03-06T20:30:00, sell macd=61.4505 signal=58.3256
+2026-03-06T20:45:00, close short macd=67.0449 signal=59.2007
+2026-03-06T21:00:00, trade closed pnl=-148.30
+2026-03-06T22:00:00, buy macd=59.6925 signal=62.1672
+2026-03-06T22:15:00, close long macd=56.5625 signal=62.0839
+2026-03-06T22:30:00, trade closed pnl=-44.80
+2026-03-06T23:30:00, sell macd=62.4822 signal=58.8714
+2026-03-06T23:45:00, close short macd=63.4818 signal=58.8547
+2026-03-07T00:00:00, trade closed pnl=-21.90
+2026-03-09T01:30:00, buy macd=32.1103 signal=53.5067
+2026-03-09T01:45:00, close long macd=25.1993 signal=50.1429
+2026-03-09T02:00:00, trade closed pnl=-316.50
+2026-03-09T03:30:00, sell macd=38.2650 signal=29.1881
+2026-03-09T03:45:00, close short macd=41.9969 signal=30.2866
+2026-03-09T04:00:00, trade closed pnl=-82.80
+2026-03-09T09:00:00, buy macd=47.2819 signal=57.2332
+2026-03-09T09:15:00, close long macd=46.8229 signal=57.0225
+2026-03-09T09:30:00, trade closed pnl=-7.50
+2026-03-09T11:15:00, sell macd=57.5254 signal=48.4515
+2026-03-09T11:30:00, close short macd=63.4086 signal=50.2943
+2026-03-09T11:45:00, trade closed pnl=-125.70
+2026-03-09T12:00:00, buy macd=51.1236 signal=50.2341
+2026-03-09T12:15:00, close long & sell macd=53.1350 signal=50.8100
+2026-03-09T12:30:00, trade closed pnl=39.20
+2026-03-09T12:30:00, close short macd=47.8886 signal=50.7391
+2026-03-09T12:45:00, trade closed pnl=94.70
+2026-03-09T12:45:00, buy macd=45.8438 signal=51.0003
+2026-03-09T13:00:00, close long macd=41.6017 signal=50.8863
+2026-03-09T13:15:00, trade closed pnl=-86.00
+2026-03-09T14:30:00, sell macd=57.2939 signal=45.7350
+2026-03-09T14:45:00, close short macd=55.5732 signal=46.5889
+2026-03-09T15:00:00, trade closed pnl=24.30
+2026-03-09T15:30:00, buy macd=47.9357 signal=47.7901
+2026-03-09T15:45:00, close long & sell macd=37.6749 signal=47.3781
+2026-03-09T16:00:00, trade closed pnl=-187.10
+2026-03-09T16:00:00, close short & buy macd=36.7419 signal=46.8630
+2026-03-09T16:15:00, trade closed pnl=19.50
+2026-03-09T16:15:00, close long macd=35.4360 signal=46.0060
+2026-03-09T16:30:00, trade closed pnl=-27.40
+2026-03-09T17:00:00, sell macd=50.4072 signal=45.0985
+2026-03-09T17:15:00, close short macd=49.3016 signal=45.2770
+2026-03-09T17:30:00, trade closed pnl=23.50
+2026-03-09T19:30:00, buy macd=48.3636 signal=53.2241
+2026-03-09T19:45:00, close long macd=45.5846 signal=52.3903
+2026-03-09T20:00:00, trade closed pnl=-42.10
+2026-03-09T20:45:00, sell macd=63.3542 signal=53.0099
+2026-03-09T21:00:00, close short macd=65.8744 signal=53.9953
+2026-03-09T21:15:00, trade closed pnl=-52.10
+2026-03-09T23:15:00, buy macd=67.5666 signal=68.9260
+2026-03-10T01:15:00, close long macd=72.1790 signal=69.6743
+2026-03-10T01:30:00, trade closed pnl=-68.20
+2026-03-10T01:30:00, sell macd=70.3566 signal=69.4133
+2026-03-10T01:45:00, close short macd=60.8850 signal=68.5669
+2026-03-10T02:00:00, trade closed pnl=75.60
+2026-03-10T02:00:00, buy macd=62.6105 signal=67.6579
+2026-03-10T02:15:00, close long macd=59.1623 signal=66.4968
+2026-03-10T02:30:00, trade closed pnl=-28.50
+2026-03-10T03:45:00, sell macd=71.6697 signal=60.5937
+2026-03-10T04:00:00, close short macd=77.3999 signal=62.4286
+2026-03-10T04:15:00, trade closed pnl=-181.30
+2026-03-10T05:15:00, buy macd=59.4426 signal=67.7436
+2026-03-10T05:30:00, close long macd=59.5991 signal=67.6133
+2026-03-10T05:45:00, trade closed pnl=2.40
+2026-03-10T07:30:00, sell macd=61.1537 signal=57.3289
+2026-03-10T07:45:00, close short macd=58.0442 signal=57.1561
+2026-03-10T08:00:00, trade closed pnl=30.30

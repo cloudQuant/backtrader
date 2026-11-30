@@ -746,17 +746,18 @@ def test_70_0070_0241_exp_braintrend2_absolutelynolaglwma_x2macandle_mmrec() -> 
 
     assert metrics, "no metrics derived"
 
-    assert metrics.get('win_count') == 15, f"win_count: expected=15, got={metrics.get('win_count')!r}"
-    assert metrics.get('loss_count') == 38, f"loss_count: expected=38, got={metrics.get('loss_count')!r}"
+    # Iteration 78: isolated indicator comparison and independent formula evidence.
+    assert metrics.get('win_count') == 14, f"win_count: expected=14, got={metrics.get('win_count')!r}"
+    assert metrics.get('loss_count') == 39, f"loss_count: expected=39, got={metrics.get('loss_count')!r}"
     assert metrics.get('trade_num') == 53, f"trade_num: expected=53, got={metrics.get('trade_num')!r}"
     assert metrics.get('total_trades') == 53, f"total_trades: expected=53, got={metrics.get('total_trades')!r}"
-    _close(metrics.get('final_value'), 999618.2400000014, tol=9.996182e-01, key='final_value')
+    _close(metrics.get('final_value'), 998598.9300000013, tol=9.996182e-01, key='final_value')
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('max_drawdown'), 0.1929375503864138, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('annual_return'), -0.0826098886482936, tol=1.000000e-06, key='annual_return')
-    _close(metrics.get('return_rate'), -0.0003818328888986662, tol=1.000000e-06, key='return_rate')
-    _close(metrics.get('sharpe_ratio'), -1.4484450811541247, tol=1.448445e-06, key='sharpe_ratio')
-    _close(metrics.get('sqn'), -0.2966370644889035, tol=1.000000e-06, key='sqn')
+    _close(metrics.get('max_drawdown'), 0.21251972561805033, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('annual_return'), -0.27137811764808945, tol=1.000000e-06, key='annual_return')
+    _close(metrics.get('return_rate'), -0.0014020524163010106, tol=1.000000e-06, key='return_rate')
+    _close(metrics.get('sharpe_ratio'), -5.536796031820359, tol=1.448445e-06, key='sharpe_ratio')
+    _close(metrics.get('sqn'), -0.8977501989756033, tol=1.000000e-06, key='sqn')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (
         _total_trades

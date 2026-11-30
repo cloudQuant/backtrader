@@ -57,9 +57,6 @@ class KwanRdpIndicator(Indicator):
         self._state_bar = None
         self._state_before_bar = None
 
-    def prenext(self):
-        self.next()
-
     def _select_price(self, mode):
         """Return the selected price value (open/high/low/median/typical/weighted/close)."""
         mode = str(mode).upper()

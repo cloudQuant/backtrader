@@ -1,0 +1,26 @@
+{
+  "files": {
+    "tests/datas/V.csv": "de2f63a8474dacbfe7c0d6748fba28958d454156406460c5331ac11ae3fe5fe9",
+    "tests/datas/MA.csv": "128d4dee301ca10bcca0fb9cc025a15c014e3bb255f93c4dfaca8a672a89f7a8"
+  },
+  "old_fit10_spread20": {
+    "fit_period": 10,
+    "spread_period": 20,
+    "slope": 0.6427905722591125,
+    "intercept": 1.0051209494887203,
+    "spread": 0.30775520332350936,
+    "mean_spread": 0.21365620877946717,
+    "std_spread": 0.24666437289081658,
+    "zscore": 0.38148595778642963
+  },
+  "new_fit20_spread20": {
+    "fit_period": 20,
+    "spread_period": 20,
+    "slope": 0.42312457846624607,
+    "intercept": 8.678886146731024,
+    "spread": 0.9406593416924558,
+    "mean_spread": 0.4309710251313505,
+    "std_spread": 0.390068530233671,
+    "zscore": 1.3066635143721435
+  }
+}

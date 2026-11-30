@@ -519,3 +519,24 @@ def test_constant_simple_windows_do_not_rebuild_on_every_bar():
         state.update(1e12)
         assert state.result() == (1e12, 0.0)
     assert state.steps == 800
+
+
+def test_trix_public_alias_does_not_resolve_to_signal_subclass():
+    from backtrader.indicators.trix import Trix, TrixSignal
+    assert bt.ind.TRIX is Trix
+    assert bt.ind.TrixSignal is TrixSignal
+    assert bt.ind.TRIX is not TrixSignal
+
+
+def test_trix_signal_independent_batch_segment_reconstructs_full_window_seed():
+    class Strategy(bt.Strategy):
+        def __init__(self):
+            self.trix = bt.ind.TrixSignal(self.data.close, period=3, sigperiod=3)
+    result = run(Strategy, runonce=True)
+    indicator = result.trix
+    expected = list(indicator.signal.array)
+    for index in range(len(indicator.signal.array)):
+        indicator.signal.array[index] = float("nan")
+    indicator.once(12, len(VALUES))
+    assert all(math.isnan(value) for value in indicator.signal.array[:12])
+    assert list(indicator.signal.array)[12:] == pytest.approx(expected[12:])

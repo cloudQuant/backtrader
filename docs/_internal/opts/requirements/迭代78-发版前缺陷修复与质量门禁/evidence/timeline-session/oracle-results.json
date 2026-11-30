@@ -1,0 +1,11 @@
+{
+  "rows": 19481,
+  "max_absolute_error": {
+    "old": 0.0,
+    "natural": 0.0,
+    "wall": 0.0
+  },
+  "old_vs_wall_changed_weekdays": {
+    "Mon": 2430
+  }
+}

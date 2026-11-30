@@ -637,18 +637,19 @@ def test_125_0125_0399_exp_kwan_ccc() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
+    # Iteration 78: isolated indicator comparison and independent formula evidence.
     assert metrics.get('win_count') == 130, f"win_count: expected=130, got={metrics.get('win_count')!r}"
-    assert metrics.get('loss_count') == 170, f"loss_count: expected=170, got={metrics.get('loss_count')!r}"
-    assert metrics.get('total_trades') == 300, f"total_trades: expected=300, got={metrics.get('total_trades')!r}"
+    assert metrics.get('loss_count') == 174, f"loss_count: expected=174, got={metrics.get('loss_count')!r}"
+    assert metrics.get('total_trades') == 304, f"total_trades: expected=304, got={metrics.get('total_trades')!r}"
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_value'), 997945.900000003, tol=9.979459e-01, key='final_value')
-    _close(metrics.get('net_pnl'), -2054.09999999695, tol=2.054100e-03, key='net_pnl')
-    _close(metrics.get('max_drawdown'), 0.679910859327724, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('win_rate'), 43.333333333333336, tol=4.333333e-05, key='win_rate')
-    _close(metrics.get('sharpe_ratio'), -4.017655161341913, tol=4.017655e-06, key='sharpe_ratio')
-    _close(metrics.get('sqn'), -0.5236889773060733, tol=1.000000e-06, key='sqn')
-    _close(metrics.get('total_return_pct'), -0.20562125568330164, tol=1.000000e-06, key='total_return_pct')
-    _close(metrics.get('annual_return_pct'), -37.17996955519087, tol=3.717997e-05, key='annual_return_pct')
+    _close(metrics.get('final_value'), 997637.1000000029, tol=9.979459e-01, key='final_value')
+    _close(metrics.get('net_pnl'), -2362.899999997113, tol=2.054100e-03, key='net_pnl')
+    _close(metrics.get('max_drawdown'), 0.6801206186063866, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('win_rate'), 42.76315789473684, tol=4.333333e-05, key='win_rate')
+    _close(metrics.get('sharpe_ratio'), -4.611832782607191, tol=4.017655e-06, key='sharpe_ratio')
+    _close(metrics.get('sqn'), -0.601997657407287, tol=1.000000e-06, key='sqn')
+    _close(metrics.get('total_return_pct'), -0.2365696053600475, tol=1.000000e-06, key='total_return_pct')
+    _close(metrics.get('annual_return_pct'), -41.4253631409479, tol=3.717997e-05, key='annual_return_pct')
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (

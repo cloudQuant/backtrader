@@ -1,0 +1,346 @@
+Loaded 6129 bars: 2025-12-03 01:15:00 -> 2026-03-10 09:00:00
+
+Starting backtest...
+2025-12-03T03:30:00, buy up=4204.60000 down=0.00000
+2025-12-03T08:15:00, close long & sell up=0.00000 down=4228.81000
+2025-12-03T08:30:00, trade closed pnl=-89.80
+2025-12-03T16:15:00, close short & buy up=4194.61000 down=0.00000
+2025-12-03T16:30:00, trade closed pnl=-190.30
+2025-12-04T04:30:00, close long & sell up=0.00000 down=4241.35000
+2025-12-04T04:45:00, trade closed pnl=-208.60
+2025-12-04T17:00:00, close short & buy up=4175.07000 down=0.00000
+2025-12-04T17:15:00, trade closed pnl=48.00
+2025-12-05T06:30:00, close long & sell up=0.00000 down=4219.38000
+2025-12-05T06:45:00, trade closed pnl=113.00
+2025-12-05T07:45:00, close short & buy up=4211.21000 down=0.00000
+2025-12-05T08:00:00, trade closed pnl=-76.60
+2025-12-05T18:30:00, close long & sell up=0.00000 down=4259.10000
+2025-12-05T18:45:00, trade closed pnl=-35.30
+2025-12-08T08:15:00, close short & buy up=4191.89000 down=0.00000
+2025-12-08T08:30:00, trade closed pnl=14.00
+2025-12-08T17:30:00, close long & sell up=0.00000 down=4218.82000
+2025-12-08T17:45:00, trade closed pnl=-231.80
+2025-12-09T06:45:00, close short & buy up=4176.64000 down=0.00000
+2025-12-09T07:00:00, trade closed pnl=28.60
+2025-12-09T08:30:00, close long & sell up=0.00000 down=4195.60000
+2025-12-09T08:45:00, trade closed pnl=-104.50
+2025-12-09T11:30:00, close short & buy up=4174.22000 down=0.00000
+2025-12-09T11:45:00, trade closed pnl=-285.00
+2025-12-10T01:15:00, close long & sell up=0.00000 down=4221.43000
+2025-12-10T01:30:00, trade closed pnl=14.40
+2025-12-10T13:45:00, close short & buy up=4187.98000 down=0.00000
+2025-12-10T14:00:00, trade closed pnl=136.00
+2025-12-10T22:00:00, close long & sell up=0.00000 down=4219.75000
+2025-12-10T22:15:00, trade closed pnl=215.50
+2025-12-10T22:30:00, close short & buy up=4186.95000 down=0.00000
+2025-12-10T22:45:00, trade closed pnl=-161.70
+2025-12-11T12:00:00, close long & sell up=0.00000 down=4247.63000
+2025-12-11T12:15:00, trade closed pnl=-142.50
+2025-12-11T18:00:00, close short & buy up=4205.37000 down=0.00000
+2025-12-11T18:15:00, trade closed pnl=-374.70
+2025-12-12T08:15:00, close long & sell up=0.00000 down=4285.86000
+2025-12-12T08:30:00, trade closed pnl=219.60
+2025-12-12T09:30:00, close short & buy up=4276.66000 down=0.00000
+2025-12-12T09:45:00, trade closed pnl=-79.40
+2025-12-12T18:30:00, close long & sell up=0.00000 down=4353.51000
+2025-12-12T18:45:00, trade closed pnl=40.60
+2025-12-15T07:45:00, close short & buy up=4257.44000 down=0.00000
+2025-12-15T08:00:00, trade closed pnl=-493.40
+2025-12-15T20:30:00, close long & sell up=0.00000 down=4350.24000
+2025-12-15T20:45:00, trade closed pnl=-335.40
+2025-12-16T11:00:00, close short & buy up=4271.54000 down=0.00000
+2025-12-16T11:15:00, trade closed pnl=201.40
+2025-12-16T23:30:00, close long & sell up=0.00000 down=4335.08000
+2025-12-16T23:45:00, trade closed pnl=167.40
+2025-12-17T07:45:00, close short & buy up=4300.72000 down=0.00000
+2025-12-17T08:00:00, trade closed pnl=-359.40
+2025-12-17T20:30:00, close long & sell up=0.00000 down=4349.03000
+2025-12-17T20:45:00, trade closed pnl=34.20
+2025-12-18T09:45:00, close short & buy up=4324.45000 down=0.00000
+2025-12-18T10:00:00, trade closed pnl=83.20
+2025-12-18T11:15:00, close long & sell up=0.00000 down=4337.74000
+2025-12-18T11:30:00, trade closed pnl=-70.30
+2025-12-18T16:00:00, close short & buy up=4314.64000 down=0.00000
+2025-12-18T16:15:00, trade closed pnl=-102.10
+2025-12-18T17:00:00, close long & sell up=0.00000 down=4343.10000
+2025-12-18T17:15:00, trade closed pnl=-79.10
+2025-12-18T18:30:00, close short & buy up=4308.62000 down=0.00000
+2025-12-18T18:45:00, trade closed pnl=-387.40
+2025-12-19T07:00:00, close long & sell up=0.00000 down=4374.63000
+2025-12-19T07:15:00, trade closed pnl=-446.30
+2025-12-19T19:15:00, close short & buy up=4317.63000 down=0.00000
+2025-12-19T19:30:00, trade closed pnl=-243.00
+2025-12-22T10:00:00, close long & sell up=0.00000 down=4420.46000
+2025-12-22T10:15:00, trade closed pnl=674.20
+2025-12-22T15:30:00, close short & buy up=4406.09000 down=0.00000
+2025-12-22T15:45:00, trade closed pnl=-41.60
+2025-12-23T06:00:00, close long & sell up=0.00000 down=4497.79000
+2025-12-23T06:15:00, trade closed pnl=682.90
+2025-12-23T15:45:00, close short & buy up=4469.53000 down=0.00000
+2025-12-23T16:00:00, trade closed pnl=-28.30
+2025-12-23T16:30:00, close long & sell up=0.00000 down=4492.58000
+2025-12-23T16:45:00, trade closed pnl=-248.40
+2025-12-23T21:30:00, close short & buy up=4430.63000 down=0.00000
+2025-12-23T21:45:00, trade closed pnl=-251.00
+2025-12-24T12:30:00, close long & sell up=0.00000 down=4525.94000
+2025-12-24T12:45:00, trade closed pnl=42.70
+2025-12-26T03:30:00, close short & buy up=4448.33000 down=0.00000
+2025-12-26T03:45:00, trade closed pnl=-157.80
+2025-12-26T16:45:00, close long & sell up=4519.11000 down=0.00000
+2025-12-26T17:00:00, trade closed pnl=111.50
+2025-12-26T17:00:00, close short & buy up=0.00000 down=4526.61000
+2025-12-26T17:15:00, trade closed pnl=1.40
+2025-12-26T17:15:00, close long & sell up=4519.57000 down=0.00000
+2025-12-26T17:30:00, trade closed pnl=59.20
+2025-12-26T17:30:00, close short & buy up=4519.57000 down=0.00000
+2025-12-26T17:45:00, trade closed pnl=-63.50
+2025-12-26T19:45:00, close long & sell up=0.00000 down=4549.92000
+2025-12-26T20:00:00, trade closed pnl=-169.10
+2025-12-29T10:45:00, close short & buy up=4445.40000 down=0.00000
+2025-12-29T11:00:00, trade closed pnl=463.90
+2025-12-29T14:00:00, close long & sell up=0.00000 down=4480.73000
+2025-12-29T14:15:00, trade closed pnl=-231.70
+2025-12-30T05:15:00, close short & buy up=4302.53000 down=0.00000
+2025-12-30T05:30:00, trade closed pnl=861.00
+2025-12-30T18:15:00, close long & sell up=0.00000 down=4404.25000
+2025-12-30T18:30:00, trade closed pnl=-22.70
+2025-12-31T08:45:00, close short & buy up=4274.49000 down=0.00000
+2025-12-31T09:00:00, trade closed pnl=439.60
+2025-12-31T21:30:00, close long & sell up=0.00000 down=4353.35000
+2025-12-31T21:45:00, trade closed pnl=31.20
+2026-01-02T03:15:00, close short & buy up=4304.62000 down=0.00000
+2026-01-02T03:30:00, trade closed pnl=-289.50
+2026-01-02T16:15:00, close long & sell up=0.00000 down=4402.31000
+2026-01-02T16:30:00, trade closed pnl=237.70
+2026-01-05T03:30:00, close short & buy up=4309.97000 down=0.00000
+2026-01-05T03:45:00, trade closed pnl=-256.80
+2026-01-05T17:00:00, close long & sell up=4428.13000 down=0.00000
+2026-01-05T17:15:00, trade closed pnl=406.20
+2026-01-05T17:15:00, close short & buy up=4428.13000 down=0.00000
+2026-01-05T17:30:00, trade closed pnl=-125.70
+2026-01-06T03:30:00, close long & sell up=0.00000 down=4460.12000
+2026-01-06T03:45:00, trade closed pnl=-142.40
+2026-01-06T04:30:00, close short & buy up=4432.72000 down=0.00000
+2026-01-06T04:45:00, trade closed pnl=-252.80
+2026-01-06T17:00:00, close long & sell up=4479.45000 down=0.00000
+2026-01-06T17:15:00, trade closed pnl=272.40
+2026-01-06T17:15:00, close short & buy up=0.00000 down=4490.93000
+2026-01-06T17:30:00, trade closed pnl=72.80
+2026-01-06T17:30:00, close long & sell up=0.00000 down=4490.93000
+2026-01-06T17:45:00, trade closed pnl=7.50
+2026-01-06T20:15:00, close short & buy up=4463.08000 down=0.00000
+2026-01-06T20:30:00, trade closed pnl=-101.10
+2026-01-07T04:15:00, close long & sell up=0.00000 down=4500.42000
+2026-01-07T04:30:00, trade closed pnl=-187.60
+2026-01-07T17:15:00, close short & buy up=0.00000 down=4444.99000
+2026-01-07T17:30:00, trade closed pnl=456.10
+2026-01-07T17:30:00, close long & sell up=0.00000 down=4444.99000
+2026-01-07T17:45:00, trade closed pnl=154.40
+2026-01-07T18:00:00, close short & buy up=4423.48000 down=0.00000
+2026-01-07T18:15:00, trade closed pnl=-38.90
+2026-01-08T06:45:00, close long & sell up=0.00000 down=4468.29000
+2026-01-08T07:00:00, trade closed pnl=-140.20
+2026-01-08T18:30:00, close short & buy up=4407.73000 down=0.00000
+2026-01-08T18:45:00, trade closed pnl=-215.30
+2026-01-09T08:30:00, close long & sell up=0.00000 down=4483.92000
+2026-01-09T08:45:00, trade closed pnl=200.00
+2026-01-09T16:00:00, close short & buy up=4458.95000 down=0.00000
+2026-01-09T16:15:00, trade closed pnl=-92.10
+2026-01-12T06:30:00, close long & sell up=0.00000 down=4601.17000
+2026-01-12T06:45:00, trade closed pnl=858.00
+2026-01-12T15:30:00, close short & buy up=4563.41000 down=0.00000
+2026-01-12T15:45:00, trade closed pnl=-364.20
+2026-01-13T04:30:00, close long & sell up=0.00000 down=4630.13000
+2026-01-13T04:45:00, trade closed pnl=-212.50
+2026-01-13T16:00:00, close short & buy up=4573.56000 down=0.00000
+2026-01-13T16:15:00, trade closed pnl=-277.30
+2026-01-13T23:00:00, close long & sell up=0.00000 down=4634.60000
+2026-01-13T23:15:00, trade closed pnl=-255.20
+2026-01-14T07:30:00, close short & buy up=4582.37000 down=0.00000
+2026-01-14T07:45:00, trade closed pnl=-482.20
+2026-01-14T19:45:00, close long & sell up=0.00000 down=4641.92000
+2026-01-14T20:00:00, trade closed pnl=-298.20
+2026-01-14T21:30:00, close short & buy up=4601.18000 down=0.00000
+2026-01-14T21:45:00, trade closed pnl=-306.50
+2026-01-15T03:45:00, close long & sell up=0.00000 down=4641.52000
+2026-01-15T04:00:00, trade closed pnl=-325.60
+2026-01-15T16:30:00, close short & buy up=4581.14000 down=0.00000
+2026-01-15T16:45:00, trade closed pnl=-2.80
+2026-01-16T05:15:00, close long & sell up=0.00000 down=4624.82000
+2026-01-16T05:30:00, trade closed pnl=-42.10
+2026-01-16T17:00:00, close short & buy up=4582.40000 down=0.00000
+2026-01-16T17:15:00, trade closed pnl=-90.10
+2026-01-16T17:45:00, close long & sell up=0.00000 down=4620.33000
+2026-01-16T18:00:00, trade closed pnl=-520.00
+2026-01-19T01:30:00, close short & buy up=4536.85000 down=0.00000
+2026-01-19T01:45:00, trade closed pnl=-1229.90
+2026-01-19T15:15:00, close long & sell up=0.00000 down=4690.69000
+2026-01-19T15:30:00, trade closed pnl=-82.20
+2026-01-20T06:15:00, close short & buy up=4659.50000 down=0.00000
+2026-01-20T06:30:00, trade closed pnl=-100.90
+2026-01-20T19:45:00, close long & sell up=4752.16000 down=0.00000
+2026-01-20T20:00:00, trade closed pnl=761.30
+2026-01-20T20:00:00, close short & buy up=4752.16000 down=0.00000
+2026-01-20T20:15:00, trade closed pnl=-27.20
+2026-01-20T22:45:00, close long & sell up=0.00000 down=4766.23000
+2026-01-20T23:00:00, trade closed pnl=-94.50
+2026-01-21T02:00:00, close short & buy up=4748.86000 down=0.00000
+2026-01-21T02:15:00, trade closed pnl=-260.60
+2026-01-21T15:45:00, close long & sell up=0.00000 down=4888.43000
+2026-01-21T16:00:00, trade closed pnl=1014.20
+2026-01-22T06:15:00, close short & buy up=4755.93000 down=0.00000
+2026-01-22T06:30:00, trade closed pnl=790.90
+2026-01-22T20:00:00, close long & sell up=4896.43000 down=0.00000
+2026-01-22T20:15:00, trade closed pnl=1063.30
+2026-01-22T20:15:00, close short & buy up=4896.43000 down=0.00000
+2026-01-22T20:30:00, trade closed pnl=-40.10
+2026-01-23T10:15:00, close long & sell up=0.00000 down=4967.36000
+2026-01-23T10:30:00, trade closed pnl=337.50
+2026-01-23T18:30:00, close short & buy up=4899.74000 down=0.00000
+2026-01-23T18:45:00, trade closed pnl=-431.20
+2026-01-26T09:30:00, close long & sell up=0.00000 down=5111.03000
+2026-01-26T09:45:00, trade closed pnl=1099.80
+2026-01-26T22:30:00, close short & buy up=5008.51000 down=0.00000
+2026-01-26T22:45:00, trade closed pnl=390.20
+2026-01-27T00:00:00, close long & sell up=0.00000 down=5062.24000
+2026-01-27T01:15:00, trade closed pnl=-460.90
+2026-01-27T03:30:00, close short & buy up=5004.11000 down=0.00000
+2026-01-27T03:45:00, trade closed pnl=-565.60
+2026-01-27T16:30:00, close long & sell up=0.00000 down=5100.74000
+2026-01-27T16:45:00, trade closed pnl=-73.10
+2026-01-27T18:45:00, close short & buy up=5046.65000 down=0.00000
+2026-01-27T19:00:00, trade closed pnl=-290.20
+2026-01-28T10:00:00, close long & sell up=5278.01000 down=0.00000
+2026-01-28T10:15:00, trade closed pnl=2019.40
+2026-01-28T10:15:00, close short & buy up=5278.01000 down=0.00000
+2026-01-28T10:30:00, trade closed pnl=-28.00
+2026-01-28T11:45:00, close long & sell up=0.00000 down=5311.56000
+2026-01-28T12:00:00, trade closed pnl=-263.70
+2026-01-28T20:45:00, close short & buy up=5235.23000 down=0.00000
+2026-01-28T21:00:00, trade closed pnl=-67.40
+2026-01-29T12:15:00, close long & sell up=0.00000 down=5598.03000
+2026-01-29T12:30:00, trade closed pnl=2501.80
+2026-01-30T03:15:00, close short & buy up=5098.23000 down=0.00000
+2026-01-30T03:30:00, trade closed pnl=2139.00
+2026-01-30T11:00:00, close long & sell up=0.00000 down=5409.95000
+2026-01-30T11:15:00, trade closed pnl=-1924.60
+2026-02-02T03:00:00, close short & buy up=4682.18000 down=0.00000
+2026-02-02T03:15:00, trade closed pnl=3505.90
+2026-02-02T03:30:00, close long & sell up=0.00000 down=4807.69000
+2026-02-02T03:45:00, trade closed pnl=-696.20
+2026-02-02T15:15:00, close short & buy up=4402.14000 down=0.00000
+2026-02-02T15:30:00, trade closed pnl=-855.70
+2026-02-03T07:00:00, close long & sell up=0.00000 down=4856.59000
+2026-02-03T07:15:00, trade closed pnl=262.50
+2026-02-03T08:45:00, close short & buy up=4808.07000 down=0.00000
+2026-02-03T09:00:00, trade closed pnl=-823.90
+2026-02-03T22:30:00, close long & sell up=0.00000 down=4993.77000
+2026-02-03T22:45:00, trade closed pnl=477.30
+2026-02-04T02:45:00, close short & buy up=4910.22000 down=0.00000
+2026-02-04T03:00:00, trade closed pnl=-477.40
+2026-02-04T16:30:00, close long & sell up=0.00000 down=5091.94000
+2026-02-04T16:45:00, trade closed pnl=442.70
+2026-02-05T07:45:00, close short & buy up=4788.86000 down=0.00000
+2026-02-05T08:00:00, trade closed pnl=1456.60
+2026-02-05T21:00:00, close long & sell up=0.00000 down=4943.62000
+2026-02-05T21:15:00, trade closed pnl=-272.30
+2026-02-06T11:15:00, close short & buy up=4655.27000 down=0.00000
+2026-02-06T11:30:00, trade closed pnl=181.30
+2026-02-09T03:00:00, close long & sell up=0.00000 down=5047.39000
+2026-02-09T03:15:00, trade closed pnl=1798.60
+2026-02-09T15:30:00, close short & buy up=4969.11000 down=0.00000
+2026-02-09T15:45:00, trade closed pnl=156.60
+2026-02-10T05:30:00, close long & sell up=0.00000 down=5086.61000
+2026-02-10T05:45:00, trade closed pnl=175.70
+2026-02-10T17:00:00, close short & buy up=5011.42000 down=0.00000
+2026-02-10T17:15:00, trade closed pnl=-177.40
+2026-02-10T18:00:00, close long & sell up=0.00000 down=5056.23000
+2026-02-10T18:15:00, trade closed pnl=-200.50
+2026-02-11T04:30:00, close short & buy up=5004.60000 down=0.00000
+2026-02-11T04:45:00, trade closed pnl=-224.80
+2026-02-11T17:00:00, close long & sell up=0.00000 down=5119.13000
+2026-02-11T17:15:00, trade closed pnl=174.00
+2026-02-12T07:00:00, close short & buy up=5039.24000 down=0.00000
+2026-02-12T07:15:00, trade closed pnl=-100.00
+2026-02-12T17:15:00, close long & sell up=0.00000 down=5083.82000
+2026-02-12T17:30:00, trade closed pnl=-44.70
+2026-02-13T07:45:00, close short & buy up=4878.71000 down=0.00000
+2026-02-13T08:00:00, trade closed pnl=1008.50
+2026-02-13T21:45:00, close long & sell up=0.00000 down=5046.13000
+2026-02-13T22:00:00, trade closed pnl=702.30
+2026-02-16T11:30:00, close short & buy up=4965.56000 down=0.00000
+2026-02-16T11:45:00, trade closed pnl=209.40
+2026-02-17T02:30:00, close long & sell up=0.00000 down=5017.28000
+2026-02-17T02:45:00, trade closed pnl=-400.40
+2026-02-17T16:00:00, close short & buy up=4859.08000 down=0.00000
+2026-02-17T16:15:00, trade closed pnl=1026.60
+2026-02-17T16:30:00, close long & sell up=0.00000 down=4924.47000
+2026-02-17T16:45:00, trade closed pnl=274.40
+2026-02-18T05:30:00, close short & buy up=4849.17000 down=0.00000
+2026-02-18T05:45:00, trade closed pnl=-210.70
+2026-02-18T19:30:00, close long & sell up=0.00000 down=5011.10000
+2026-02-18T19:45:00, trade closed pnl=801.30
+2026-02-19T08:15:00, close short & buy up=4956.26000 down=0.00000
+2026-02-19T08:30:00, trade closed pnl=2.30
+2026-02-19T20:30:00, close long & sell up=0.00000 down=5022.24000
+2026-02-19T20:45:00, trade closed pnl=-211.10
+2026-02-20T08:30:00, close short & buy up=4975.30000 down=0.00000
+2026-02-20T08:45:00, trade closed pnl=-440.40
+2026-02-20T22:00:00, close long & sell up=5072.20000 down=0.00000
+2026-02-20T22:15:00, trade closed pnl=573.80
+2026-02-20T22:15:00, close short & buy up=5072.20000 down=0.00000
+2026-02-20T22:30:00, trade closed pnl=-0.70
+2026-02-23T12:30:00, close long & sell up=0.00000 down=5176.81000
+2026-02-23T12:45:00, trade closed pnl=764.40
+2026-02-23T17:00:00, close short & buy up=5141.43000 down=0.00000
+2026-02-23T17:15:00, trade closed pnl=-365.90
+2026-02-24T06:30:00, close long & sell up=0.00000 down=5249.76000
+2026-02-24T06:45:00, trade closed pnl=-205.90
+2026-02-24T20:00:00, close short & buy up=5094.14000 down=0.00000
+2026-02-24T20:15:00, trade closed pnl=82.20
+2026-02-25T10:30:00, close long & sell up=0.00000 down=5210.76000
+2026-02-25T10:45:00, trade closed pnl=298.00
+2026-02-25T19:15:00, close short & buy up=5155.27000 down=0.00000
+2026-02-25T19:30:00, trade closed pnl=-215.30
+2026-02-25T23:15:00, close long & sell up=0.00000 down=5217.80000
+2026-02-25T23:30:00, trade closed pnl=-533.10
+2026-02-26T12:45:00, close short & buy up=5150.23000 down=0.00000
+2026-02-26T13:00:00, trade closed pnl=-103.00
+2026-02-26T17:00:00, close long & sell up=0.00000 down=5187.95000
+2026-02-26T17:15:00, trade closed pnl=-71.40
+2026-02-26T18:15:00, close short & buy up=5130.65000 down=0.00000
+2026-02-26T18:30:00, trade closed pnl=-118.90
+2026-02-27T12:15:00, close long & sell up=0.00000 down=5200.37000
+2026-02-27T12:30:00, trade closed pnl=-23.90
+2026-02-27T15:30:00, close short & buy up=5168.70000 down=0.00000
+2026-02-27T15:45:00, trade closed pnl=-610.00
+2026-03-02T06:30:00, close long & sell up=0.00000 down=5393.50000
+2026-03-02T06:45:00, trade closed pnl=1279.40
+2026-03-02T09:30:00, close short & buy up=5340.62000 down=0.00000
+2026-03-02T09:45:00, trade closed pnl=-451.70
+2026-03-02T16:45:00, close long & sell up=0.00000 down=5419.26000
+2026-03-02T17:00:00, trade closed pnl=-609.50
+2026-03-03T06:45:00, close short & buy up=5260.77000 down=0.00000
+2026-03-03T07:00:00, trade closed pnl=-219.80
+2026-03-03T11:45:00, close long & sell up=0.00000 down=5375.46000
+2026-03-03T12:00:00, trade closed pnl=-1056.00
+2026-03-04T03:00:00, close short & buy up=4995.97000 down=0.00000
+2026-03-04T03:15:00, trade closed pnl=1253.30
+2026-03-04T17:00:00, close long & sell up=0.00000 down=5206.14000
+2026-03-04T17:15:00, trade closed pnl=67.80
+2026-03-05T06:00:00, close short & buy up=5108.83000 down=0.00000
+2026-03-05T06:15:00, trade closed pnl=-347.80
+2026-03-05T15:45:00, close long & sell up=0.00000 down=5191.11000
+2026-03-05T16:00:00, trade closed pnl=-488.10
+2026-03-06T05:45:00, close short & buy up=5050.88000 down=0.00000
+2026-03-06T06:00:00, trade closed pnl=-9.70
+2026-03-06T19:00:00, close long & sell up=0.00000 down=5171.78000
+2026-03-06T19:15:00, trade closed pnl=74.60
+2026-03-06T21:45:00, close short & buy up=5128.98000 down=0.00000
+2026-03-06T22:00:00, trade closed pnl=-182.90
+2026-03-09T01:30:00, close long & sell up=0.00000 down=5176.07000
+2026-03-09T01:45:00, trade closed pnl=-535.40
+2026-03-09T14:45:00, close short & buy up=5014.71000 down=0.00000
+2026-03-09T15:00:00, trade closed pnl=-23.40
+2026-03-10T06:15:00, close long & sell up=0.00000 down=5187.08000
+2026-03-10T06:30:00, trade closed pnl=574.20
