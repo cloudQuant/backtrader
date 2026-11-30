@@ -1,0 +1,700 @@
+{
+  "batch": "strategies13",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "tests/functional/strategies/trend_following/test_0262_1066_slope_direction_line.py",
+      "line_count": 816,
+      "sha256": "5b2e3779d1beb2ce608e479908a494b91aac1c28586191da018f1e7f9ebe04f9",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0286_1065_tsi_demarker.py",
+      "line_count": 763,
+      "sha256": "b9aecf2237653119f64622f743ead8fdc7f3de0a4ab6b6f8d183a17ab1211f84",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0063_0197_exp_finetuningmacandle_duplex.py",
+      "line_count": 731,
+      "sha256": "bc800f46269c2679da5951539904d8b0ad617ad4c8a2ac746e0559bab6957a29",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0048_0154_exp_finetuningmacandle.py",
+      "line_count": 719,
+      "sha256": "374e17b159ea6e440cca8f9101ded3806f8d344db8d94c15cc31a081accbbd46",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0055_0178_exp_timezonepivotsopensystem_tm_plus.py",
+      "line_count": 699,
+      "sha256": "9a949973a1041b82adc5e361747825073c59474dc86be76a57a10cc25773c327",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0106_1021_color_schaff_rvi_trend_cycle.py",
+      "line_count": 687,
+      "sha256": "0f64f0d1b05dad54afe6bcab5d971ed4c25c7b03ce8efe0091cf2257f87ec003",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0110_1039_adx_crossing.py",
+      "line_count": 668,
+      "sha256": "a974f111df40af692da9cc727ea8012b7c968f7188582d61843a36d7ff12fd62",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0003_gold_overnight_momentum.py",
+      "line_count": 651,
+      "sha256": "ab84fdee2605a215de90ea1c164df8b4ad2176ddaf847dd7d18084840249bd0a",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0033_0408_universal_macross_ea.py",
+      "line_count": 647,
+      "sha256": "ed232f23c657f901f120735c05358a6fcf1e36dd5a683243448b2b411a74d509",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0236_0146_rsi_ea_v2.py",
+      "line_count": 627,
+      "sha256": "6a1ac892cd70607068c06adaa1a9379c8555f1917a9159908eafea25dd14255a",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0030_1100_the_20s_v020.py",
+      "line_count": 621,
+      "sha256": "658052c993e88b3cf80f5a19e7cb39ddd7ae4bdd8288f0a11f5c1d58a1f1a5ea",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0244_0800_20_200_ants.py",
+      "line_count": 610,
+      "sha256": "702d0bc52e34a3fb298657420b32d7acce1d74a04827f6b94c4a0d876211219f",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0003_gold_enhanced_60_40.py",
+      "line_count": 598,
+      "sha256": "e5631bb07dc4ea6e06b870aebe2bf461fc323a819b2acb0ec2dc4f6056743e54",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0189_0955_i_gap.py",
+      "line_count": 595,
+      "sha256": "1e436d6e866f0067d2ae0eef0c0618e1e03afdf7076173a4071c552b6afc3433",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0105_0320_gaps.py",
+      "line_count": 583,
+      "sha256": "f0a8dcea7b8698166368b328593061025362dd1221fbaa20804ca152c6776a93",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0003_risk_parity_trend.py",
+      "line_count": 582,
+      "sha256": "e5c7a0c2168613af4b31efd92a667c0ecf6a24bdffe822c60807c441de6f1fbb",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0028_0145_yesterday_today.py",
+      "line_count": 565,
+      "sha256": "1a1f4475d7cf3c7db02135b2f85f742b7a16d9380320d44f284327e0fb130986",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0209_1163_gpftcpivotlimit.py",
+      "line_count": 562,
+      "sha256": "b56deca40ec3900cf0b47e26ea294e2cfd4be22be73ca5a9f4636b208a2b4c59",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0021_1320_meetinglines_mfi.py",
+      "line_count": 551,
+      "sha256": "d64e5e1673ebd37855c7fd60bbd2f624301085a4df3e7c139533ec323725f094",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0032_0716_10_pips_eurusd.py",
+      "line_count": 547,
+      "sha256": "45c0d65739556b5b1ff030e2bbb65d7782183429b09889f0c189fcd5c858aec5",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0099_0989_instantaneous_trendfilter.py",
+      "line_count": 534,
+      "sha256": "9f221f8c0218b72d2050747485337129295de99e28efdc29e65a28ceaad6f541",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0018_1273_corrected_average.py",
+      "line_count": 530,
+      "sha256": "75ffaa2bb376bf6e002fa5730710b3241f50c2baed13a00458ebeb2587e213b9",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0241_0524_rsi_eraser.py",
+      "line_count": 521,
+      "sha256": "09e210fab9e30cb65b5767e465c73caa8fe286b67d628ac40f96e5abfcdf790c",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0100_0296_exp_candlestop_system_tm_plus.py",
+      "line_count": 517,
+      "sha256": "3e9e4cc42b54f560bb6d24d510d641a69e8ed60fc96baa7a5ea859630e2cb1ca",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0041_0500_ema_6_12.py",
+      "line_count": 514,
+      "sha256": "625e3ad0ebb947eb0b8fcc82d58d30ceaff8befdd740e4f921344c9dad154407",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0020_fifty_fifty.py",
+      "line_count": 501,
+      "sha256": "5ac7ca742d05f05ab2f080bdd5e3153bb37f04b5b66b2d711b2ba71a20929ea7",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/rotation/test_0006_rotational_trading_strategy.py",
+      "line_count": 498,
+      "sha256": "cc2beae2ee8989f48d9ceffbd8d736e8d4acfd068930be49c8d17ffa335a437d",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0011_0040_moving_average_crossover.py",
+      "line_count": 489,
+      "sha256": "eadaafa037a07029aa6b76691c9897d0e0bb2e459cab74086990a0648e15bb9b",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0309_1254_brake_ma.py",
+      "line_count": 485,
+      "sha256": "4d1a4af9d6e951c7b67bb25e9404daeac4120b01b1dc6758d321b11dac884a9c",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0086_0909_stalin.py",
+      "line_count": 476,
+      "sha256": "bc4e7a17f54d472179ee8a8d6fdada1261d2f3599e5a92f8b89dc6174e68a36a",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0233_improved_rsi_strategy.py",
+      "line_count": 473,
+      "sha256": "5930ad7d23b6a1dc97148b8e998eff3e9883e069110b00660024530fdd85798d",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0049_0628_macd.py",
+      "line_count": 465,
+      "sha256": "55767e30bf0a5500c2e02edb2c3c3e62f42a196c0df69e6fee46fbdb0fdba035",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0037_overnight_intraday.py",
+      "line_count": 458,
+      "sha256": "6693cd7d60d4809f2b3a5ac6f4b3575b04183852ca1c5876941719a1b0d91b07",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0020_mql5_wizard_macd_parabolic_sar.py",
+      "line_count": 453,
+      "sha256": "6ec3495c7758643dd71d10c1faa60efef27901abcb258a00ad98608a2c8d2794",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0001_gap_n_go_fade_from_50_day_low.py",
+      "line_count": 448,
+      "sha256": "5baa736fcb83d976d1b87f95cc3986a94bef39917086fc9ae8defcfad2ad561c",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0154_1310_morningstar_stoch.py",
+      "line_count": 441,
+      "sha256": "97152b18f799916595d52af70bbdeb1ba71d17c5d5390c5881c18d99d144249e",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0315_1261_qqecloud.py",
+      "line_count": 431,
+      "sha256": "2b5df0fa7fe83441e4b9fe2d191ee48678f3879e623508bbde426e783adcad7a",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0044_cheap_stocks_factor.py",
+      "line_count": 425,
+      "sha256": "97bc29d803ed510d9bb85989ca9200d1694bef27e7cf8cc1400b89a971368cc9",
+      "status": "excluded_by_user",
+      "batch": "strategies13"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0055_0646_supportresisttrade.py",
+      "line_count": 407,
+      "sha256": "f38a689aebf3955c79c819b80f7bac71c668297734d203db420bd6eb46f82f62",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          407
+        ]
+      ],
+      "responsibility": "支撑阻力突破与跟踪止损策略及内联基准",
+      "checks": [
+        "核对历史高低通道、订单引用和止损逻辑",
+        "同模板吞掉未定义 print_report，见 strategies13-03",
+        "同根 bar 内先按收盘上调止损再用整根 high/low 判断触发，时序是否失真待专门复现"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [
+        "strategies13-03"
+      ],
+      "conclusion": "已确认入口异常掩盖；bar 内止损时序待核验。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0164_1328_two_ema_cross.py",
+      "line_count": 396,
+      "sha256": "55aeb4bda55c581b43414dece15e6367fb7800b4da514a1a36349f7a260ba28c",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          396
+        ]
+      ],
+      "responsibility": "双 EMA 反转交易和内联回测基准",
+      "checks": [
+        "核对使用 -1/-2 已完成 EMA，反手订单与交易计数",
+        "指标捕获后的未定义 print_report 被异常包装吞掉，重复缺陷 strategies13-03",
+        "仅 runonce=True，基准源为迁移记录"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [
+        "strategies13-03"
+      ],
+      "conclusion": "回归运行入口异常被掩盖。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_94_mean_reversion_sma_strategy.py",
+      "line_count": 326,
+      "sha256": "2de2951168b0afd683e959f9faaa6ea74da5c09ce7f98a1088fdc8af053e1e3c",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          326
+        ]
+      ],
+      "responsibility": "SMA 偏离及回归的仓位策略和双模式回归",
+      "checks": [
+        "检查订单存续、资金固定比例和下一 bar 成交边界",
+        "双模式固定总价值与分析器断言，预期历史数据来源未独立复算"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现独立确认问题。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/test_108_keltner_channel_strategy.py",
+      "line_count": 316,
+      "sha256": "6eb22fee19af08b993432eb177bbbce1132439012bb86ed2236610435232c1b8",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          316
+        ]
+      ],
+      "responsibility": "Keltner 通道突破策略及双模式回归",
+      "checks": [
+        "当前 bar 收盘与上下轨信号，订单 pending 阻止重复",
+        "历史固定指标和净值断言；无对指标线本身的独立参考"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现独立确认问题。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0001_gold_kalman_filter_pairs_trading.py",
+      "line_count": 283,
+      "sha256": "809e6ca02a002c3312577ca2675769fc29f123ceb7b8102151023bc6fe77f961",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          283
+        ]
+      ],
+      "responsibility": "黄金白银卡尔曼动态对冲回测策略",
+      "checks": [
+        "检查交集时间戳、在线滤波、预热与分位、双腿订单终态",
+        "合成保证金拒单显示状态与实际持仓不符，见 strategies13-02",
+        "固定回归对交易计数和净值断言，仅 runonce=True"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [
+        "strategies13-02"
+      ],
+      "conclusion": "双腿拒单/成交缺少事实对账。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0262_0860_fisher_org_v1_sign.py",
+      "line_count": 244,
+      "sha256": "43de1db3334db48dbe7bac36d354344860c934b3ad93b238b027a19f2fdaca17",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          244
+        ]
+      ],
+      "responsibility": "双周期 Fisher 交易策略及固定回测",
+      "checks": [
+        "检查已收盘数据聚合和 4 小时时钟、开平与退出条件及历史信号扫描",
+        "测试精确断言交易统计和净值，仅 runonce=True；历史基准未独立核验"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [],
+      "conclusion": "暂无独立确认问题。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_54_commission_schemes.py",
+      "line_count": 228,
+      "sha256": "bb622594cd4b540c7096355fb860c029cf7f65e786a3e5cf54c6bae4fe04b86e",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          228
+        ]
+      ],
+      "responsibility": "双均线策略的百分比佣金回测",
+      "checks": [
+        "真实固定佣金总额、价值和分析器双模式断言",
+        "模块称多种费率，但实际只配置百分比一种；不能据此证明固定佣金及期货型覆盖"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [],
+      "conclusion": "验证范围限于百分比佣金，文档宣称更广。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_57_sharpe_timereturn.py",
+      "line_count": 212,
+      "sha256": "41e08a777adb84c742625fddec7c95d64d26cb7bca8849af5804f975d28c885d",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          212
+        ]
+      ],
+      "responsibility": "双均线策略与 Sharpe、TimeReturn 回测测试",
+      "checks": [
+        "分析器和 CSV 路径依赖公共回测输入",
+        "只对 Sharpe、Returns、DrawDown、交易和净值断言，TimeReturn 未验证见 strategies13-01"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [
+        "strategies13-01"
+      ],
+      "conclusion": "TimeReturn 断言缺失；需补独立基准。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_116_triple_ema_strategy.py",
+      "line_count": 189,
+      "sha256": "96de44e145c0ff639fb17af05db545d177b639d5dc5c9c902efcb87c2be9d5cc",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          189
+        ]
+      ],
+      "responsibility": "三 EMA 排列多头进出策略及离线双模式回测",
+      "checks": [
+        "使用当前 EMA 的数值，订单引用由终态清理",
+        "两模式检验回测数值及风险指标，未独立核验历史基准来源"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认新问题。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0152_1308_engulfing_cci.py",
+      "line_count": 155,
+      "sha256": "f92cdb41b04943f1967a7f9e422edc70a4dd3ba5c7716da8fa55908a1156ebc2",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          155
+        ]
+      ],
+      "responsibility": "吞没形态与 CCI 交易策略和离线固定基准",
+      "checks": [
+        "历史两根 K 线与当前指标在 bar close 求值，未发现读取后续行情",
+        "交易计数、损益、最终净值与活动量有精确断言，仅 runonce=True"
+      ],
+      "callers_or_tests": [
+        "pytest 本文件功能回测入口",
+        "backtrader.Cerebro 与 BackBroker 离线执行"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认新问题；CCI 的既有算法合同差异另列主线程。"
+    },
+    {
+      "path": "tests/functional/strategies/breakout/__init__.py",
+      "line_count": 1,
+      "sha256": "5b4be83fc17fe18e50ee21887f05e9cf60e362bdc0309ccefbe3815975bc2856",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "功能策略测试包标记，仅模块 docstring，无运行行为",
+      "checks": [
+        "完整读取包标记，确认无导入、执行或副作用"
+      ],
+      "callers_or_tests": [
+        "pytest 包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行逻辑，无发现。"
+    },
+    {
+      "path": "tests/functional/strategies/grid_trading/__init__.py",
+      "line_count": 1,
+      "sha256": "09cbccc4918376fb67a410a0ea7920e9d304363e4cb6c246dc38468efdd23f49",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "功能策略测试包标记，仅模块 docstring，无运行行为",
+      "checks": [
+        "完整读取包标记，确认无导入、执行或副作用"
+      ],
+      "callers_or_tests": [
+        "pytest 包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行逻辑，无发现。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/__init__.py",
+      "line_count": 1,
+      "sha256": "e1ba2d04c91d3f09292425a45c564bf0c23f0441ecba2f4187199d9972676509",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "功能策略测试包标记，仅模块 docstring，无运行行为",
+      "checks": [
+        "完整读取包标记，确认无导入、执行或副作用"
+      ],
+      "callers_or_tests": [
+        "pytest 包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行逻辑，无发现。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/__init__.py",
+      "line_count": 1,
+      "sha256": "022313d653444cdfe5252dced6e3dd79006f1303f702e948158a75dda473c70d",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "功能策略测试包标记，仅模块 docstring，无运行行为",
+      "checks": [
+        "完整读取包标记，确认无导入、执行或副作用"
+      ],
+      "callers_or_tests": [
+        "pytest 包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行逻辑，无发现。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/__init__.py",
+      "line_count": 1,
+      "sha256": "1e06e3071c0e569943cbe98bddb901d71ff325c78c38d8a55d76b55bc5457822",
+      "status": "reviewed",
+      "batch": "strategies13",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "功能策略测试包标记，仅模块 docstring，无运行行为",
+      "checks": [
+        "完整读取包标记，确认无导入、执行或副作用"
+      ],
+      "callers_or_tests": [
+        "pytest 包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行逻辑，无发现。"
+    }
+  ],
+  "count": 53,
+  "lines": 24242,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/strategies13-rules.json",
+  "status": "stopped_by_user_scope_change",
+  "findings": [
+    {
+      "id": "strategies13-01",
+      "title": "TimeReturn 功能测试未验证年度或月度收益",
+      "path": "tests/functional/strategies/misc/test_57_sharpe_timereturn.py",
+      "start_line": 169,
+      "end_line": 175,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "TimeReturn 返回错误或空的年度/月度序列，而其他分析器和回测价值保持原样。",
+      "call_chain": "test_sharpe_timereturn → 注册并取得 yearly/monthly 分析 → 仅打印 yearly，monthly 未消费 → 后续断言其他分析器和组合指标",
+      "evidence": "源码 157–158 行注册 TimeReturn，170–171 行取得结果；197–203 行断言没有任何 TimeReturn 值或键，分析器本身结果出错不会使这些断言失败。",
+      "impact": "标题所称 TimeReturn 功能在两种模式均无验证，测试通过不能证明年度/月度收益准确；本项只说明测试缺口。",
+      "fix": "建立与独立逐期净值一致的年度和月度收益预期，精确校验键、数值和期末边界。",
+      "acceptance": "人为替换 TimeReturn 输出或注入错误时该测试失败，正确合成序列及 runonce True/False 均通过。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies13-02",
+      "title": "配对策略一腿拒单后仍将自身视为完整持仓",
+      "path": "tests/functional/strategies/pairs_trading/test_0001_gold_kalman_filter_pairs_trading.py",
+      "start_line": 159,
+      "end_line": 166,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "双腿开仓中其中一笔被保证金拒绝、取消或未完全成交，而另一笔完成。",
+      "call_chain": "GoldKalmanFilterPairsStrategy._submit_pair_orders 提交后立即设置 position_state 及预估数量价格；notify_order 对全部终态只丢弃 ref、不检查状态或各腿实际成交；next 继续按完整配对仓位计算。",
+      "evidence": "真实 Cerebro 合成两条四根恒价100数据、初始资金100并显式 max_capital_pct=10 迫使拒单：黄金买单 Margin，白银卖单 Completed -5；第三根实际两腿持仓 0/-5，position_state=1 且 pending=0。",
+      "impact": "该测试内策略存在单边敞口时会错误认为配对完成，并以信号价/目标量估计收益与平仓；固定回归基准无法覆盖拒单情景。不推断其他产品策略或真实账户。",
+      "fix": "按每笔成交状态与累计成交量建立各腿事实；只有两腿达到一致预期后进入已建仓状态，拒单/部分成交执行明确的对冲或失败处理；收盘统计依据成交回报。",
+      "acceptance": "用内存 BackBroker 注入一腿拒单、部分成交、双腿成功与平仓失败；对比策略状态、实际持仓和成交 PnL，确保没有静默单边残仓。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies13_pairs_probe.py"
+    },
+    {
+      "id": "strategies13-03",
+      "title": "两份回归测试吞掉 run 入口未定义报告函数异常",
+      "path": "tests/functional/strategies/trend_following/test_0164_1328_two_ema_cross.py",
+      "start_line": 354,
+      "end_line": 360,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "run() 提取指标后继续调用未定义的 print_report，或运行入口在指标提取后抛出异常。",
+      "call_chain": "run → 被 hook 的 extract_metrics 写入 captured → 未定义 print_report 抛 NameError → 测试 wrapper 在 captured 存在时吞掉 Exception → 使用已捕获结果继续断言。",
+      "evidence": "two_ema_cross.py:290 及 supportresisttrade.py:305 使用 print_report，两个文件既无定义亦无导入；各测试 358–360 和 368–370 对捕获后异常直接吞掉。与 strategies07-01 等相同模板缺口，非独立重复计数。",
+      "impact": "入口没有成功完成却可能显示测试通过；metrics 快照之前的断言仍执行，不应表述为完全没验证回测。",
+      "fix": "运行入口异常必须传播；删除或正确实现报表函数，且避免通过全局 monkeypatch 捕获生命周期错误。",
+      "acceptance": "提取 metrics 后人为抛错必须使测试失败；正常入口完整返回并检验清理和指标。",
+      "known_duplicate": "strategies07-01",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies13_pairs_probe.py",
+      "result": "单腿 Margin、另一腿 -5 成交后错误 state=1/pending=0，确认"
+    }
+  ],
+  "gaps": [
+    "用户要求停止所有 tests 文件审查；尚未审核项按 excluded_by_user 标记，不代表通过。"
+  ]
+}

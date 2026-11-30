@@ -1,0 +1,11 @@
+import datetime as dt
+import runpy
+t = runpy.run_path("tests/unit/test_live_bar_cohort.py")
+make_cohort, make_event, BASE = t["make_cohort"], t["make_event"], t["BASE"]
+c, feeds = make_cohort(member_count=1,count=1,wait_timeout_ns=10_000_000_000)
+f=feeds['asset-0']; x=make_event('asset-0',0); x['available_at']=BASE+dt.timedelta(minutes=1,seconds=2)
+c.capture_bar(f,x,source_role='live')
+y=dict(x); y['available_at']=BASE+dt.timedelta(minutes=1,seconds=8)
+r=c.capture_bar(f,y,source_role='live')
+p=c.prepare_round(1_000,source_time_utc=BASE+dt.timedelta(minutes=1,seconds=3))
+print('duplicate',r.duplicate,'stored_available_at',r.envelope.available_at.isoformat(),'second_available_at',y['available_at'].isoformat(),'prepare',p.status,'frozen',c.frozen)

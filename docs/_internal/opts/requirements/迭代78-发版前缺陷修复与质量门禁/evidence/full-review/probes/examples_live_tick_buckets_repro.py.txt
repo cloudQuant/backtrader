@@ -1,0 +1,10 @@
+import datetime, importlib.util, sys
+from types import SimpleNamespace
+path='examples/live/007_ctp_direct/mixbroker_single_symbol_direct/single_symbol_mix_strategy.py'
+spec=importlib.util.spec_from_file_location('mix_tick_buckets_offline',path)
+module=importlib.util.module_from_spec(spec)
+sys.modules[spec.name]=module
+spec.loader.exec_module(module)
+fake=SimpleNamespace(p=SimpleNamespace(bar_seconds=45))
+for value in [datetime.datetime(2026,1,1,9,0,50),datetime.datetime(2026,1,1,9,1,2)]:
+ print(value, module.SingleSymbolMixStrategy._tick_bucket_start(fake,SimpleNamespace(datetime=value)))

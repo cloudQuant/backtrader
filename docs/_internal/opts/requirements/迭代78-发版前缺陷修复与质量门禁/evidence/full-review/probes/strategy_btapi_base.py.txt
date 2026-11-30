@@ -1,0 +1,9 @@
+import backtrader as bt
+import pandas as pd
+class S(bt.BtApiStrategy):
+ def __init__(self): pass
+ def next(self):
+  if len(self)==1: self.buy(size=1)
+c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=pd.DataFrame({'open':[1.,1.],'high':[1.,1.], 'low':[1.,1.], 'close':[1.,1.], 'volume':[1.,1.]},index=pd.date_range('2024-01-01',periods=2))));c.addstrategy(S)
+try: c.run()
+except Exception as e: print(type(e).__name__,str(e))

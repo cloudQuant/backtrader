@@ -1,0 +1,1624 @@
+{
+  "batch": "utils",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/__init__.py",
+      "line_count": 221,
+      "sha256": "346a6be100a58628ca06afa5e7e99e702899c0f8ca24f78f04645cd1f337db51",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          221
+        ]
+      ],
+      "responsibility": "包根公共符号及可选导入",
+      "checks": [
+        "检查 light/default 分支与 lazy 导出"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_iter77_lazy_live_imports.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/btrun/__init__.py",
+      "line_count": 12,
+      "sha256": "468625d8c11ae9ac90a72e0851834dec8d7d680f8f02ea90e22bc61129c1dfae",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "responsibility": "重导出命令行入口",
+      "checks": [
+        "检查入口指向"
+      ],
+      "callers_or_tests": [
+        "backtrader/btrun/btrun.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/btrun/btrun.py",
+      "line_count": 1217,
+      "sha256": "4a12ef3afb63c03d01a24d1b09303151a9612f0f820768ec9e4f0ac640a3908d",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          620
+        ],
+        [
+          621,
+          1217
+        ]
+      ],
+      "responsibility": "命令行回测入口、组件加载和参数解析",
+      "checks": [
+        "核对导入、参数解析、数据与策略装配、broker、绘图与错误退出"
+      ],
+      "callers_or_tests": [
+        "backtrader/btrun/__init__.py",
+        "parse_args 合成调用"
+      ],
+      "finding_ids": [
+        "utils-04"
+      ],
+      "conclusion": "字符串参数与文档合同不符；见 utils-04。"
+    },
+    {
+      "path": "backtrader/configs/account_config_example.yaml",
+      "line_count": 8,
+      "sha256": "fc10930e39b8d7f0c49702cd20560df5a44fa19b432e58d29ac9c7e0c77dda57",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "responsibility": "公开示例账户字段",
+      "checks": [
+        "检查仅占位值"
+      ],
+      "callers_or_tests": [
+        "配置使用方"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/errors.py",
+      "line_count": 472,
+      "sha256": "65bd0c82a1fe33143bbeafedca4a6e0d7c01a09c22b14cb6db0b76e4feb66e86",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          472
+        ]
+      ],
+      "responsibility": "框架、研究及组合错误类型与结构化上下文",
+      "checks": [
+        "核对异常层次、因子归属、结构化错误及转换"
+      ],
+      "callers_or_tests": [
+        "backtrader/research 与 stores"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅。"
+    },
+    {
+      "path": "backtrader/mathsupport.py",
+      "line_count": 94,
+      "sha256": "bc57cdf8f44e3da7b6bcf5b5c350f3775fa0f24db8d099035054419ba7256a32",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "均值、样本方差分量、标准差工具",
+      "checks": [
+        "检查空值、Bessel 和有限值边界"
+      ],
+      "callers_or_tests": [
+        "指标统计调用方"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/notifications/__init__.py",
+      "line_count": 192,
+      "sha256": "d0da7448906aa0e628d2e985b857a8c24ab4e6f2f3507417fc99aab8c0b7f7fb",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          192
+        ]
+      ],
+      "responsibility": "导出通知 API 及绑定调用",
+      "checks": [
+        "核对公开包装与 transport 和 anchor 更新"
+      ],
+      "callers_or_tests": [
+        "notifications/session.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读全部源码；具体问题另行记录。"
+    },
+    {
+      "path": "backtrader/notifications/_windows_anchor.py",
+      "line_count": 999,
+      "sha256": "6b9670eda097e214974aead79f539ad490967740f7465f96221af3f692964657",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          500
+        ],
+        [
+          501,
+          999
+        ]
+      ],
+      "responsibility": "Windows 上通过验证句柄安全创建及更新通知 anchor",
+      "checks": [
+        "核查本机卷、ACL、SID、reparse、链接数、原地写和句柄清理"
+      ],
+      "callers_or_tests": [
+        "backtrader/notifications/session.py:persist_anchor",
+        "tests/test_windows_anchor.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅；未在 Windows 原生系统验证。"
+    },
+    {
+      "path": "backtrader/notifications/adapters.py",
+      "line_count": 489,
+      "sha256": "fc0f14be60fa05c7baa3467704d0ede6cd14824855cf1ed8206787786142932d",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          489
+        ]
+      ],
+      "responsibility": "Telegram、企业微信及 SMTP 驱动",
+      "checks": [
+        "核对令牌获取、消息响应和失败分类"
+      ],
+      "callers_or_tests": [
+        "notifications/config.py:_build_driver"
+      ],
+      "finding_ids": [
+        "utils-02"
+      ],
+      "conclusion": "企业微信发送响应存在误报成功，见 utils-02。"
+    },
+    {
+      "path": "backtrader/notifications/channels.py",
+      "line_count": 1094,
+      "sha256": "d847af41e2183fee818c35d01beb501c5c2576d0c32fe63e60b97176b63cf614",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          1094
+        ]
+      ],
+      "responsibility": "通知对象、格式转换与各 webhook 的请求和结果分类",
+      "checks": [
+        "核对内容截断、协议错误、速率限制与自定义模板"
+      ],
+      "callers_or_tests": [
+        "notifications/config.py:_build_driver"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/notifications/config.py",
+      "line_count": 646,
+      "sha256": "c9195a9dd87a9a2b8ee78cfa1193a38a9bc0ce7d87d707907d0fabea187c0735",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          646
+        ]
+      ],
+      "responsibility": "配置通知实例、进程隔离和公开发送 API",
+      "checks": [
+        "核对配置交换、子进程、退出清理与参数限制"
+      ],
+      "callers_or_tests": [
+        "notifications/__init__.py 公开入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读全部源码；具体问题另行记录。"
+    },
+    {
+      "path": "backtrader/notifications/core.py",
+      "line_count": 979,
+      "sha256": "4d1400383d6a7702a766ed20588e5e6ba2413a906361075fbc9f5fca27831b97",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          979
+        ]
+      ],
+      "responsibility": "每渠道队列、重试、速率限制、同步发送和停止投递",
+      "checks": [
+        "核对入队、去重、失败统计、在途与 worker 关闭交接"
+      ],
+      "callers_or_tests": [
+        "notifications/config.py:_atexit_flush"
+      ],
+      "finding_ids": [
+        "utils-01"
+      ],
+      "conclusion": "见 utils-01"
+    },
+    {
+      "path": "backtrader/notifications/security.py",
+      "line_count": 115,
+      "sha256": "eb92f64d3564f8075c2b33164e367b9bc6e8d7ed312e93989e65ad423d919add",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "responsibility": "通知 URL、文本敏感信息遮蔽",
+      "checks": [
+        "检查正则覆盖 query、路径、授权和异常"
+      ],
+      "callers_or_tests": [
+        "notifications/transport.py:TransportError"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/notifications/session.py",
+      "line_count": 785,
+      "sha256": "57e48cfe52febe92aa84dd404df6a49c65c9ee417ce38542322d36ece11a237c",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          785
+        ]
+      ],
+      "responsibility": "微信与 QQ session 锚点、绑定及发送",
+      "checks": [
+        "核对锚点权限、过期状态、锁与响应处理"
+      ],
+      "callers_or_tests": [
+        "notifications/__init__.py 绑定包装"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读全部源码；具体问题另行记录。"
+    },
+    {
+      "path": "backtrader/notifications/signatures.py",
+      "line_count": 101,
+      "sha256": "f6ff3f16a65fc65ffb9842c09fb319f3300e86d77e2685170b3ab265cc6fac44",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "钉钉和飞书 HMAC 计算",
+      "checks": [
+        "检查时间单位、key/message 以及签名编码"
+      ],
+      "callers_or_tests": [
+        "notifications/channels.py:_build_dingtalk"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/notifications/transport.py",
+      "line_count": 322,
+      "sha256": "9439635a34a615744bc393fae370d816859d52d8391c63baca4d349ea078edb2",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          322
+        ]
+      ],
+      "responsibility": "HTTP/SMTP 可替换传输与异常归类",
+      "checks": [
+        "核对超时、响应、关闭与隐私掩码"
+      ],
+      "callers_or_tests": [
+        "notifications/adapters.py:EmailDriver"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/profiles.py",
+      "line_count": 256,
+      "sha256": "da025f733636262af27be9f3efa53dab10f8db62bb4616e49cf9003e5575a717",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          256
+        ]
+      ],
+      "responsibility": "根据声明配置装配 Cerebro、store、broker 与 feeds",
+      "checks": [
+        "核查来源互斥、工厂及 live 分支装配"
+      ],
+      "callers_or_tests": [
+        "backtrader/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/test_helpers.py",
+      "line_count": 96,
+      "sha256": "a01dbc75f147ca5ab93516e3613594437b763aef12aff9c62174fcab0e8717ce",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "测试预期值注册读取与测试模式识别",
+      "checks": [
+        "检查缺失值与异常回退"
+      ],
+      "callers_or_tests": [
+        "tests"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/__init__.py",
+      "line_count": 90,
+      "sha256": "3cb585daa2e2c59f178761b5e74fb80d80a3f97dac7049c195c90e7f717701bd",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "responsibility": "工具类与日期/数据/日志的导出",
+      "checks": [
+        "检查公开别名"
+      ],
+      "callers_or_tests": [
+        "utils/*"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/autodict.py",
+      "line_count": 316,
+      "sha256": "5a5b57a2b38ca2dcd3f541f0cfd593bf296d68df83deebc0e60ea9a9814a7698",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          316
+        ]
+      ],
+      "responsibility": "自动创建嵌套、点访问及关闭的字典",
+      "checks": [
+        "检查属性行为、原位运算、递归关闭"
+      ],
+      "callers_or_tests": [
+        "backtrader/analyzers/tradeanalyzer.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/utils/coercion.py",
+      "line_count": 102,
+      "sha256": "4db4913b400ab4739e5f8f08904bbe387164f15d8053848ddb8df18313626917",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "基础数值及文本类型转换",
+      "checks": [
+        "检查空值、无限值与数值文本转换"
+      ],
+      "callers_or_tests": [
+        "tests/unit/utils/test_coercion.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/utils/date.py",
+      "line_count": 141,
+      "sha256": "80f71740d1e17494f26e5368f20f6cb115e07516dfa361662cf30a9d6402a690",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "responsibility": "日期转换导出与时区索引校验",
+      "checks": [
+        "检查无效值、无时区、重复及顺序"
+      ],
+      "callers_or_tests": [
+        "utils/dateintern.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/utils/dateintern.py",
+      "line_count": 509,
+      "sha256": "788bf9a0c9195faa6a1877d1c076436a77e2413a9d1c49bfb928b627667319f8",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          509
+        ]
+      ],
+      "responsibility": "时间序列内部日期数值、时区转换",
+      "checks": [
+        "核对 DST、非法值、tzinfo 适配、精度及日期数值转换"
+      ],
+      "callers_or_tests": [
+        "feed.py:_gettz / _gettzinput"
+      ],
+      "finding_ids": [
+        "utils-03"
+      ],
+      "conclusion": "见 utils-03"
+    },
+    {
+      "path": "backtrader/utils/flushfile.py",
+      "line_count": 94,
+      "sha256": "2e5b421ad1b8c1ee7a9476aa18daa0014dd3ccc2f6dd5b93dbe24e4f25948791",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "Windows 输出刷新包装",
+      "checks": [
+        "检查 flush 和 stdout/stderr 安装"
+      ],
+      "callers_or_tests": [
+        "backtrader/btrun/btrun.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅。"
+    },
+    {
+      "path": "backtrader/utils/fractal.py",
+      "line_count": 101,
+      "sha256": "28c91ed4b4cb1e2a23102e9394ebdbe968fdd5b48105f562155f05d95085877b",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "窗口分形高低点检测",
+      "checks": [
+        "检查极值中心、回写位置和参数默认"
+      ],
+      "callers_or_tests": [
+        "示例文档"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/get_metrics.py",
+      "line_count": 101,
+      "sha256": "fb5641a7e5c818f491913845e0ee8cfc08e89a49227a80966297288e9e83e593",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "回测分析器指标提取和 JSON 写出",
+      "checks": [
+        "检查初始资金、分析器名字和指标计算"
+      ],
+      "callers_or_tests": [
+        "STANDARD_METRIC_FIELDS"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/load_data.py",
+      "line_count": 325,
+      "sha256": "d7d2ea0b9791aebf9096f68b7d515c2d1000bb82b56aa3cd2468b5f082c0124f",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          325
+        ]
+      ],
+      "responsibility": "面板验证、CSV/MT5 加载与缓存",
+      "checks": [
+        "检查布尔、索引、时间排序和缓存副本"
+      ],
+      "callers_or_tests": [
+        "research/panel.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/log_message.py",
+      "line_count": 1096,
+      "sha256": "31c39a8679950e34e957e3cb0fe27407a6abd8d525d650479cb0e2059ee7010c",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          1096
+        ]
+      ],
+      "responsibility": "日志配置、分级文件、轮转、限流与脱敏",
+      "checks": [
+        "核对句柄关闭、进程隔离、输出和回收"
+      ],
+      "callers_or_tests": [
+        "tests/unit/utils/test_logging_split_files.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/ordereddefaultdict.py",
+      "line_count": 75,
+      "sha256": "05bfefc5ef19c5b13d9d596f211509959d8065e96dde1a64dcb422800014fdce",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "responsibility": "具有默认值工厂的有序字典",
+      "checks": [
+        "检查缺省工厂与 pickle"
+      ],
+      "callers_or_tests": [
+        "backtrader/utils/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅。"
+    },
+    {
+      "path": "backtrader/utils/paths.py",
+      "line_count": 132,
+      "sha256": "722232f517fa520661196ce8b33d7e75f1e84f4f5eadbd7694ec22f7e82820ec",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "responsibility": "示例和测试的 checkout 根目录与数据定位",
+      "checks": [
+        "检查向上查找、绝对路径、符号链接和越界"
+      ],
+      "callers_or_tests": [
+        "read_data_from_csv"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅。"
+    },
+    {
+      "path": "backtrader/utils/py3.py",
+      "line_count": 296,
+      "sha256": "840aa54b668e6ee0d0de25fcc188e6dfc4bc24b0198d9ed82afd3274877b46f2",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          296
+        ]
+      ],
+      "responsibility": "兼容类型及网络超时封装",
+      "checks": [
+        "检查 urlopen 参数和默认值"
+      ],
+      "callers_or_tests": [
+        "tests/unit/utils/test_urlopen_timeout.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/utils/redaction.py",
+      "line_count": 157,
+      "sha256": "78dd906fea816e52d2bc746417ed068d14f4fbefb9ceae617323d66102d95711",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "responsibility": "通用诊断信息脱敏与递归安全副本",
+      "checks": [
+        "检查敏感字段、字符串及循环引用"
+      ],
+      "callers_or_tests": [
+        "utils/runtime_redaction.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/utils/runtime_redaction.py",
+      "line_count": 167,
+      "sha256": "12cd909bbcbbc4a0e7f10a664094eba2e11df224b95bfd84c8bc8c3310685c84",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          167
+        ]
+      ],
+      "responsibility": "基于配置密钥值的运行时脱敏",
+      "checks": [
+        "核对提取、嵌套映射、异常字段与失败警告"
+      ],
+      "callers_or_tests": [
+        "utils/redaction.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/utils/tick_snapshot.py",
+      "line_count": 184,
+      "sha256": "81148ca7e9bf0360622757449dc61a71b1c980997d327eb04dfbc047f6786974",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          184
+        ]
+      ],
+      "responsibility": "行情快照结构共享与可变对象隔离",
+      "checks": [
+        "检查 memo、嵌套代理和冻结对象缓存"
+      ],
+      "callers_or_tests": [
+        "tests/unit/utils/test_tick_snapshot_nested_proxy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已阅读；待后续交叉验证。"
+    },
+    {
+      "path": "backtrader/version.py",
+      "line_count": 21,
+      "sha256": "f310bbc5fe6524af650cbfe68416dc69eb49e1361682f69516332e75a62c4a0f",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "responsibility": "发布版本字符串及版本元组",
+      "checks": [
+        "检查二者一致"
+      ],
+      "callers_or_tests": [
+        "backtrader/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部源码已审阅；未将未覆盖路径视为通过。"
+    },
+    {
+      "path": "backtrader/writer.py",
+      "line_count": 372,
+      "sha256": "1c04bd996025425b37abc4dfee6f2db8712c0b63f565431ec19e0cd7b201b542",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          372
+        ]
+      ],
+      "responsibility": "策略运行的 CSV 与格式化报告输出",
+      "checks": [
+        "核对流生命周期、CSV 行和嵌套报告"
+      ],
+      "callers_or_tests": [
+        "tests/unit/core/test_cerebro_loop_features.py::test_order_writer_csv"
+      ],
+      "finding_ids": [
+        "utils-05"
+      ],
+      "conclusion": "CSV 字段未转义，见 utils-05。"
+    },
+    {
+      "path": "tests/fixtures/iteration51/r10_frozen_disabled/i51_root_golden_minute_actual_r10_memory_supervised_20261028.py",
+      "line_count": 2461,
+      "sha256": "d38858651ce7a7efe71d466ec8afedea32b34cd7a3ee6f2b350272fea1a46b0a",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          2461
+        ]
+      ],
+      "responsibility": "已冻结禁用的历史 R10 supervisor 草案",
+      "checks": [
+        "核对禁止执行闸门、时间见证、进程身份、错误和证据范围"
+      ],
+      "callers_or_tests": [
+        "DRAFT_UNEXECUTABLE=True；_dispatch_r10"
+      ],
+      "finding_ids": [],
+      "conclusion": "只读静态审阅；历史私有宿主及关联输入未访问。"
+    },
+    {
+      "path": "tests/test_utils/benchmark_metrics.py",
+      "line_count": 1002,
+      "sha256": "bedac5b04be7fde3676f0921018d5a59cdef464445df7e7a4281d862eb0930d8",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          1002
+        ]
+      ],
+      "responsibility": "基准指标提取、单位规范化与 Python/C++ hook",
+      "checks": [
+        "核对时间、别名、年化、子进程输出及钩子范围；未验证跨引擎单位口径"
+      ],
+      "callers_or_tests": [
+        "文件内明示的被测模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，本轮未执行文件。"
+    },
+    {
+      "path": "tests/unit/utils/test_logging_split_files.py",
+      "line_count": 832,
+      "sha256": "c76fd04e640398bf20675ab936f8c4d1b2e0327d0ad7db0a4c571e24c725f287",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          832
+        ]
+      ],
+      "responsibility": "日志分文件、轮转、多进程及脱敏测试",
+      "checks": [
+        "fake 与可选 spdlog 条件；核对线程、进程、清理和敏感日志断言"
+      ],
+      "callers_or_tests": [
+        "文件内明示的被测模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，本轮未执行文件。"
+    },
+    {
+      "path": "tests/integration/test_improved_examples.py",
+      "line_count": 753,
+      "sha256": "1bb8c001348cb8127f7965ebc7bf610a16522edd83787a195021ccf74c1919bd",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          753
+        ]
+      ],
+      "responsibility": "示例测试组织与主要组件 smoke",
+      "checks": [
+        "许多断言只要求正数或非空，注册标志未被检查，不作为精确数值证据"
+      ],
+      "callers_or_tests": [
+        "文件内明示的被测模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，本轮未执行文件。"
+    },
+    {
+      "path": "tests/test_windows_anchor.py",
+      "line_count": 719,
+      "sha256": "e3d3cc08800e7941ef0e32f039d60c158b65483372ba7505ec8a3dee53607c37",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          719
+        ]
+      ],
+      "responsibility": "Windows handle、ACL 与符号链接测试",
+      "checks": [
+        "fake 和 Windows 原生条件 skip；未执行原生验证"
+      ],
+      "callers_or_tests": [
+        "文件内明示的被测模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，本轮未执行文件。"
+    },
+    {
+      "path": "tests/integration/live/test_track2_five_component_sdk_integration.py",
+      "line_count": 581,
+      "sha256": "c010699b6772cbf99b7f4e0eea5f4b29dbb1385cee5dc4c8a9d06ed8620fab74",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          581
+        ]
+      ],
+      "responsibility": "跨仓模拟 proof、路由、持久化与健康合同",
+      "checks": [
+        "fake/本地 SQLite 证据，Windows Runtime 路径缺失时分支静默略过"
+      ],
+      "callers_or_tests": [
+        "文件内明示的被测模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，本轮未执行文件。"
+    },
+    {
+      "path": "tests/unit/execution/test_strategy_notification_outbox.py",
+      "line_count": 547,
+      "sha256": "7eca9612f3370e1bf46aec50c02c4b83efc9724ef358a0c917fb7eaf9a3599e1",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          547
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "逐项核对输入来源、断言、退出和兼容性"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅，未执行测试。"
+    },
+    {
+      "path": "tests/unit/research/test_live_restart_gap.py",
+      "line_count": 503,
+      "sha256": "010e75eb33e307f9767c7742f70943d0a2778b7e4cfb2846b2da6c1e6efa7a8b",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          503
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "逐项核对输入来源、断言、退出和兼容性"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅，未执行测试。"
+    },
+    {
+      "path": "tests/unit/test_fnn_embedding_example.py",
+      "line_count": 386,
+      "sha256": "67f7d3119118b23bba9a018336817f66f7dfd29409b34642708778b3a1f224fd",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          386
+        ]
+      ],
+      "responsibility": "手工特征、检索、无前视和可选神经网络测试",
+      "checks": [
+        "合成时间、成熟标签及 torch 可选 skip"
+      ],
+      "callers_or_tests": [
+        "文件内明示的被测模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，本轮未执行文件。"
+    },
+    {
+      "path": "tests/testcommon.py",
+      "line_count": 346,
+      "sha256": "4264eae6b03cedfc89bc6912e565aa8b34c5f22cc7df037eff3decd3a85c92af",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          346
+        ]
+      ],
+      "responsibility": "原测试套件的数据源、运行矩阵及共享指标断言策略",
+      "checks": [
+        "核对运行矩阵数据重建和 stop 中预期指标及最小周期验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_ema.py",
+        "tests/unit/feeds/test_data_multiframe.py"
+      ],
+      "finding_ids": [
+        "utils-06"
+      ],
+      "conclusion": "共享策略没有检查传入的预期值，见 utils-06。"
+    },
+    {
+      "path": "tests/unit/execution/test_iter77_notification_journal_recovery.py",
+      "line_count": 338,
+      "sha256": "503bed94f3bf42cc4c794c3438e09e77cdabd7791bb95c2ee26ac4513ab8dce7",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          338
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "逐项核对输入来源、断言、退出和兼容性"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅，未执行测试。"
+    },
+    {
+      "path": "tests/unit/test_iter77_lazy_live_imports.py",
+      "line_count": 322,
+      "sha256": "d951f82b33321c38e328c881a0c7318fb1d279a6ebc0f24d444511e8ef4444f6",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          322
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "逐项核对输入来源、断言、退出和兼容性"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅，未执行测试。"
+    },
+    {
+      "path": "tests/assets/style.css",
+      "line_count": 319,
+      "sha256": "7b2fb477d4754d3c4b29316b7334a4805e06ec0951681fac8f82af4e7d1a0418",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          319
+        ]
+      ],
+      "responsibility": "测试 HTML 报告样式",
+      "checks": [
+        "核对结果状态配色与表格布局"
+      ],
+      "callers_or_tests": [
+        "pytest HTML 报告"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已阅读，无可执行逻辑。"
+    },
+    {
+      "path": "tests/integration/live/test_persistence_windows_w1_w2_w3.py",
+      "line_count": 254,
+      "sha256": "b84b86dbe7793ace5b9f1641016a3cd6edc4bd0cf10fd5482c0b210955b79d52",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          254
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "检查 W1/W2/W3 人工状态推进与本地 SQLite，W2 重建 router 但复用连接且行数检查较粗"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅提供模拟证据，并非真实进程崩溃或网关验收。"
+    },
+    {
+      "path": "tests/test_mixbroker_multi_symbol.py",
+      "line_count": 254,
+      "sha256": "c157042320cfe82a181ba8f419a783f6fc55c375bbcfa0d806fd8ddc99850aec",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          254
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "逐项核对输入来源、断言、退出和兼容性"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅，未执行测试。"
+    },
+    {
+      "path": "tests/unit/research/test_import_boundaries.py",
+      "line_count": 225,
+      "sha256": "73c6bb31af977abf6a7519ad9f540c07bd324954786b9e8c83366455f87ed0be",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          225
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对断言、模拟与实际被测入口"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/test_service_writer_lifecycle.py",
+      "line_count": 210,
+      "sha256": "3cac3bcca1f5b20845f57dcb9fe5beb0728c1a38fa6923a25adaf34f574b78d1",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对断言、模拟与实际被测入口"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/unit/test_quality_fixes.py",
+      "line_count": 202,
+      "sha256": "d95c736a21598a05c69ede0c6a7505f4659281fdb3829168e6aebc870770173e",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          202
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对 NaN guard 测试仅验证语言性质而未调用产品，其他测试核对对象状态"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/benchmark_core.py",
+      "line_count": 180,
+      "sha256": "1a2b62138385997c18efecdd63e36dbc74f929de422a05dd09e29f52cc656f50",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          180
+        ]
+      ],
+      "responsibility": "离线测试与合成基准",
+      "checks": [
+        "逐项核对输入来源、断言、退出和兼容性"
+      ],
+      "callers_or_tests": [
+        "文件中显式导入的被测组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审阅，未执行测试。"
+    },
+    {
+      "path": "tests/unit/scripts/test_run_minimum_python_core.py",
+      "line_count": 168,
+      "sha256": "1114f0195551722e5e4d3142bc0e4364c1ffaf16f109ebccf24b2ee834e7f6c8",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          168
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对断言、模拟与实际被测入口"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/unit/test_order_zero_price_edge_cases.py",
+      "line_count": 146,
+      "sha256": "3fa3b22d1463ab6a40614f4b28cc4dfc45d6f5c1c8a32d2aa1c2a2a5411b497a",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "订单构造有真实断言；pannotated 测试仅验证 MagicMock，不执行 broker 逻辑"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/unit/scripts/test_scan_logging_baseline.py",
+      "line_count": 141,
+      "sha256": "2bf7b6e50e5dfe37cf6a266ccfd66f84d6611a4f20d2fc76b1573a9025948655",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对断言、模拟与实际被测入口"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/unit/scripts/test_classify_pr_risk.py",
+      "line_count": 119,
+      "sha256": "ce24920c839a781543b22ebe6f66be54fac944e112660f4860b2432848ede010",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对断言、模拟与实际被测入口"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/unit/utils/test_tick_snapshot_nested_proxy.py",
+      "line_count": 103,
+      "sha256": "6e7d9697852fb86f488491a6d27a9d4947e5e4790df434d923b5b2917692f6e4",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "检查嵌套代理隔离、共享和循环，真实 SDK 对象按可用性 skip"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    },
+    {
+      "path": "tests/unit/utils/test_redaction.py",
+      "line_count": 84,
+      "sha256": "db38999be902f6d5928e4944ce6df9f8207f2a1dcc717df8ef14195049db72df",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "断言字段和文本脱敏、递归及异常"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    },
+    {
+      "path": "tests/unit/scripts/test_tracked_build_artifacts.py",
+      "line_count": 68,
+      "sha256": "70d272ae552289b9147ab573e8fc026ddd45ffff2c7138bd986eda2b28a43ee1",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "responsibility": "对应功能及质量门禁的离线测试",
+      "checks": [
+        "核对断言、模拟与实际被测入口"
+      ],
+      "callers_or_tests": [
+        "文件导入或引用的具体产品模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文审阅，未将这些静态检查作为实际测试通过。"
+    },
+    {
+      "path": "tests/unit/utils/test_runtime_redaction.py",
+      "line_count": 58,
+      "sha256": "18684b5495798f5f87ecffc6cff40e10be1b9bd226d0ddad0e68ff11c349aa69",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "断言多层 dataclass/代理对象及已知密钥遮蔽"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    },
+    {
+      "path": "tests/unit/utils/test_coercion.py",
+      "line_count": 55,
+      "sha256": "6817981ec83a3b20cd91e9fe9353ef7fdb1035d4d021332ca50794dcc61e8f96",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "检查非有限数、文本整数和解码"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    },
+    {
+      "path": "tests/unit/test_proxy_env_isolation.py",
+      "line_count": 36,
+      "sha256": "9ebac54d2af0b29d10db6c59f81284873210908c2f255ad4e15c4716eec8492f",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "断言测试 fixture 移除代理变量"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    },
+    {
+      "path": "tests/unit/utils/test_urlopen_timeout.py",
+      "line_count": 31,
+      "sha256": "9df01a686cd0c00e558757bf4bfdd57d2726bf976b7f21b166c6900b9bdfbb3c",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "替身验证默认和显式超时参数"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    },
+    {
+      "path": "tests/unit/conftest.py",
+      "line_count": 10,
+      "sha256": "2212a9bbfcd0234764fb633db18cbf7fa9ee46b752b5024d0e455dc6ab7b4970",
+      "status": "reviewed",
+      "batch": "utils",
+      "read_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "responsibility": "离线测试/测试配置",
+      "checks": [
+        "将 tests 加入导入路径"
+      ],
+      "callers_or_tests": [
+        "相应 backtrader/utils 组件"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项检查断言及数据来源；本轮未执行整个测试文件。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "utils-01",
+      "title": "关闭期间未等待在途 worker 即重复发送相同通知",
+      "path": "backtrader/notifications/core.py",
+      "start_line": 591,
+      "end_line": 600,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "退出钩子运行时一个发送操作超过一秒仍未完成。",
+      "call_chain": "config._atexit_flush -> Notifier.drain_and_deliver -> _ChannelRuntime.deliver_pending。",
+      "evidence": "使用阻塞 Event 的离线替身 driver 通过真实 Notifier 入队，并发运行 drain_and_deliver；worker.join 一秒到期后替身观察到同一个 synthetic 两次。",
+      "impact": "相同告警可能重复投递并造成误报，且同一个驱动并发使用破坏逐渠道串行合同。",
+      "fix": "只有在原发送完成且明确没有执行时才交接消息；未决在途不得无凭据重放，保留未完成状态。",
+      "acceptance": "慢于一秒发送的替身与 queued messages 测试：原发送调用仅一次，结束后各消息不重复且退出时限明确。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/utils-repro-shutdown.py"
+    },
+    {
+      "id": "utils-02",
+      "title": "企业微信应用消息将无效响应误判发送成功",
+      "path": "backtrader/notifications/adapters.py",
+      "start_line": 334,
+      "end_line": 337,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "企业微信消息发送接口返回 HTTP 2xx 但响应为空、非 JSON 或缺失 errcode。",
+      "call_chain": "send_message(wait=True) -> Notifier.send_now -> WecomAppDriver.deliver -> _send",
+      "evidence": "离线 FakeTransport 先返回有效合成 access token，发送再返回 HTTP 200 HTML；真实 WecomAppDriver 返回 Attempt(ok=True)。parse_json 把无效响应变为空字典，get(errcode,0) 将缺失视为 0。",
+      "impact": "上层收到成功而无实际服务端接收证明，告警可能遗漏。",
+      "fix": "使用严格对象解析并要求 errcode 是整数 0 才认定成功。",
+      "acceptance": "覆盖正常成功、空/HTML/非对象/缺字段/布尔和非零错误码，均经假的传输。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/utils-repro-wecom.py"
+    },
+    {
+      "id": "utils-03",
+      "title": "标准库 tzinfo 用于 Feed 时启动失败",
+      "path": "backtrader/utils/dateintern.py",
+      "start_line": 203,
+      "end_line": 205,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "PandasData 或其他 Feed 的 tz 或 tzinput 接收 datetime.timezone.utc 或不可修改属性的 zoneinfo.ZoneInfo 对象。",
+      "call_chain": "Cerebro.run -> Feed 启动 -> Feed._gettz -> tzparse -> Localizer",
+      "evidence": "使用合成单条 DataFrame 和 datetime.timezone.utc，真实 Cerebro.run 抛 AttributeError。Localizer 尝试直接写 tz.localize 属性，标准库时区对象不可修改。",
+      "impact": "合法的 tzinfo 对象使回测启动失败；字符串 pytz 时区不受此问题影响。",
+      "fix": "通过包装器或独立本地化辅助兼容标准 tzinfo，不修改不可变时区对象；保留 DST 语义。",
+      "acceptance": "覆盖 timezone.utc、固定偏移、ZoneInfo、pytz 字符串和转换输入，并以真实 Feed 验证启动和时间结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/utils-repro-tz.py"
+    },
+    {
+      "id": "utils-04",
+      "title": "程序化 btrun 字符串参数逐字符解析导致失败",
+      "path": "backtrader/btrun/btrun.py",
+      "start_line": 1209,
+      "end_line": 1210,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "按 btrun 文档示例通过字符串传入参数，例如 btrun(\"--data test.csv\")。",
+      "call_chain": "btrun(pargs) -> parse_args(pargs) -> argparse.ArgumentParser.parse_args",
+      "evidence": "离线调用 parse_args(\"--data test.csv\") 退出 2，提示缺少 --data；argparse 将字符串视为字符序列，而文档显式接受字符串。",
+      "impact": "公开程序化调用无法按文档启动回测。",
+      "fix": "将字符串按 shell 规则分词后传给 argparse，列表和默认 sys.argv 保持现有语义。",
+      "acceptance": "合成参数覆盖字符串/列表、引号路径与空值，并验证数据路径未被拆分。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "utils-05",
+      "title": "WriterFile CSV 未转义分隔符导致字段损坏",
+      "path": "backtrader/writer.py",
+      "start_line": 207,
+      "end_line": 207,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "csv=True 且数据源名称或输出字段含逗号、引号或换行。",
+      "call_chain": "Cerebro.run -> WriterFile.next -> writeiterable",
+      "evidence": "真实 Cerebro 和内存 DataFrame 使用名称 A,B，内存输出为 Id,A,B,len,... 及 0,A,B,1,...，csv.reader 将单个名称错误拆成两列。",
+      "impact": "标准 CSV 消费者无法恢复原数据名称和字段布局，换行导致行被拆分。",
+      "fix": "通过 csv.writer 对所有字段按 csvsep 正确转义；评估兼容旧文本输出与行终止符。",
+      "acceptance": "覆盖含逗号、双引号、换行的名称和数据，csv.reader 往返原值，普通数值输出兼容。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/utils-repro-writer.py"
+    },
+    {
+      "id": "utils-06",
+      "title": "共享指标测试策略忽略全部预期值",
+      "path": "tests/testcommon.py",
+      "start_line": 287,
+      "end_line": 328,
+      "severity": "high",
+      "category": "test",
+      "trigger": "调用共享 testcommon.runtest(..., testcommon.TestStrategy, chkvals=..., chkmin=...) 的指标及数据测试。",
+      "call_chain": "test_ind_ema.test_run -> testcommon.runtest -> Cerebro.run -> TestStrategy.stop",
+      "evidence": "stop 只计算 chkpts 并在两个分支执行 pass，未读取 chkvals 或比较 chkmin/chknext；EMA test_run 无额外断言。tests/unit 下 81 文件引用该策略，未宣称全部只依赖此断言。",
+      "impact": "预期指标数值和运行节奏错误不会导致依赖该公共策略的测试失败，质量门禁覆盖被高估。",
+      "fix": "基于正确运行矩阵的实例化与可用 buffer 语义恢复断言，明确无法断言配置并单独覆盖，禁止仅靠空断言通过。",
+      "acceptance": "错误期望值、最小周期及 next 次数各自导致可预期失败；正确值在支持的逐 bar 和 runonce 测试配置通过。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/utils-repro-shutdown.py",
+      "result": "两次 synthetic，使用内存替身无网络。"
+    },
+    {
+      "command": "sha256 全批对照清单",
+      "result": "67 个文件摘要一致"
+    },
+    {
+      "command": "utils-repro-tz.py、utils-repro-wecom.py、utils-repro-shutdown.py、utils-repro-writer.py",
+      "result": "合成 DataFrame、内存流、Fake transport/driver 验证，不访问网络或账户"
+    }
+  ],
+  "gaps": []
+}

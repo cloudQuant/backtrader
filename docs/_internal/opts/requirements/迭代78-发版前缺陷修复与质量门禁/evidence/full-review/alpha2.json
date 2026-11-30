@@ -1,0 +1,1453 @@
+{
+  "batch": "alpha2",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/research/alpha101/alpha036.py",
+      "line_count": 159,
+      "sha256": "5edd596e9a401ce3e2ffd28d1b22d040771fb394c528af5c26450982e0775ac8",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          159
+        ]
+      ],
+      "responsibility": "Alpha036 研究因子：五个加权 rank 项：15 日 close-open 与延迟量相关、open-close、延迟收益 TS 排序、VWAP/ADV 相关绝对值及 200 日均价偏离",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha100.py",
+      "line_count": 149,
+      "sha256": "beb6f3149cd64aac2373e5df321107aeda767c1a4455f2262ead344eab274aee",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "responsibility": "Alpha100 研究因子：两次 subindustry 中性化及 scale 与另一个相关减 argmin 分支，乘量/ADV 后取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha097.py",
+      "line_count": 116,
+      "sha256": "7515e4ac330d99823cc30633ede9c4cbefcee44b97ae3ab16dd65cb2e1d2eee5",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "responsibility": "Alpha097 研究因子：行业中性价格 delta/decay 横截面排序与 low/ADV 嵌套时序排序分支的负差",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha021.py",
+      "line_count": 103,
+      "sha256": "4889518ae9cb64390f9a795c26ca969bd91f727c0c96c6a17509e0d682c323ed",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "responsibility": "Alpha021 研究因子：8 日均值±标准差与 2 日均值的双条件，末尾 volume/ADV 大于等于 1",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha064.py",
+      "line_count": 101,
+      "sha256": "f3460fdcb380fde42916a8a6944acd038ad4361455ff8968f7e4996fafc59fe4",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "Alpha064 研究因子：open/low 加权滚动和与 ADV120 和相关对比 midpoint/VWAP 变动排名，取负布尔",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha091.py",
+      "line_count": 98,
+      "sha256": "468f9981ad8161479ee0ca3175844f16eedeb9f96e687776551aef77a06202ca",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "responsibility": "Alpha091 研究因子：行业中性 close/volume 相关两次 decay 和时序排名，减 VWAP/ADV30 相关衰减横截面排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha089.py",
+      "line_count": 95,
+      "sha256": "02a180468f051999568a068c5615a5da41a52823eb53005251d1836903d0f198",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "Alpha089 研究因子：两项 low 加权和 ADV10 相关、industry 中性 VWAP delta 各自 decay/时序排序后作差",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha099.py",
+      "line_count": 95,
+      "sha256": "d19508bce86a6b6e93eb14768d6f054807a81c05cae982712c301a2b851397f4",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "Alpha099 研究因子：midpoint 和 ADV60 的 19 格和相关排名与 low/volume 相关排名比较并取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha047.py",
+      "line_count": 93,
+      "sha256": "3a980cfa624de8c78c0c779a22a4e3dcdb7f3946d1504286e73846da312be4ce",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "Alpha047 研究因子：倒数 close 排名量/ADV 加权、高价与排名和五日均值比，再减五日 VWAP 变化排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha093.py",
+      "line_count": 93,
+      "sha256": "bb3e085ec4a301a84de97880a185b53003621370147c5ebf3cde675720568063",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "Alpha093 研究因子：industry 中性 VWAP/ADV81 相关的 decay 时序排名除以加权价格 delta 衰减排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha046.py",
+      "line_count": 91,
+      "sha256": "1817e603889bd0516198de2db316ee0ef94f746d72822a4084302cd6cee63cc6",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "responsibility": "Alpha046 研究因子：20/10 延迟斜率按 0.25、0 嵌套阈值，回退负一日变动",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha080.py",
+      "line_count": 90,
+      "sha256": "88ed3f45b0d45490000abb712d97a64778d7a9188612f0b2993e2bdaa8949c9e",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "responsibility": "Alpha080 研究因子：industry 中性 open/high 混合差分符号的横截面排名，幂指数为 high/ADV10 相关的时序排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha088.py",
+      "line_count": 89,
+      "sha256": "5bb2fc694f7308f1753e488b46ca2255f55baa5a4e37dca641d5dd733ca9c990",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "responsibility": "Alpha088 研究因子：OHLC 横截面 rank spread decay 排名与 close/ADV60 嵌套时序相关衰减排名取最小",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha078.py",
+      "line_count": 88,
+      "sha256": "26445522701fb755dda2cf31acd19dc817d36c1551e5e68fffd0e242b18ea93c",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "Alpha078 研究因子：low/VWAP 加权和与 ADV40 和的相关排名为底，VWAP/volume 横截面 rank 相关排名为指数",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha029.py",
+      "line_count": 87,
+      "sha256": "e3cf6d9c7d3716aa41167dc6f24e34853a6f3213e48af939f55f605f541707cd",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "responsibility": "Alpha029 研究因子：close delta 后多层 rank、短期最小、log、scale、product 及 5 日最小，加延迟负收益 TS 排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha030.py",
+      "line_count": 86,
+      "sha256": "4706f1c1087bc0c75f129a00616cd308416a0eb6a327a49e8ae343f6a81be0d5",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "Alpha030 研究因子：连续三次 close 变动各自 sign 求和排名，经五日量与二十日量的比例加权",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha024.py",
+      "line_count": 85,
+      "sha256": "679fe260a5fde484dd25680aed42eb8f228d6bc0b74947ae87b5888e792c5597",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "Alpha024 研究因子：100 日均价 100 日 delta 除以延迟 close，与 0.05 比较选择 100 日最低距离或三日 delta",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha059.py",
+      "line_count": 84,
+      "sha256": "bcde77bf588d3558e49328b997cf7fc7600742157030a64285c76b712bec420f",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "responsibility": "Alpha059 研究因子：加权 VWAP 行业中性后与量相关，再 decay、时序排名并取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha076.py",
+      "line_count": 83,
+      "sha256": "fcd201c8ddf6801dd56654dd2e303b27b85f245f9d264dd469df6bad27a8502b",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "responsibility": "Alpha076 研究因子：VWAP delta 的 decay 横截面排名与 sector 中性 low/ADV81 多层 TS 分支最大后取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha032.py",
+      "line_count": 82,
+      "sha256": "16951e3fd3e31f62f14124396a95ca9454014da8c45a8cdaf8f38e25e5887efa",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "Alpha032 研究因子：七日均价差 cross-scale，加 20 倍 VWAP/五日延迟 close 的 230 格相关 cross-scale",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha081.py",
+      "line_count": 82,
+      "sha256": "4b540d092ccf5373bd09166f6f4e42445795b5d30d373ed9ea900d60ad2863c0",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "Alpha081 研究因子：VWAP 与 ADV10 的滚动和相关后多层 rank、四次幂、product、log，对比 rank(VWAP)/rank(volume) 相关排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha052.py",
+      "line_count": 81,
+      "sha256": "3c6c5f0e296f22d1d0aa6a7c26ebd0df085e8531c83a271cde85bd619ee72f35",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "responsibility": "Alpha052 研究因子：五格 low 最小值的五格延迟差，乘 240/20 收益和差排名与 volume 时序排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha071.py",
+      "line_count": 81,
+      "sha256": "87a0d4c153106a38febc991a3905a288b53b3b67b44b9bbeab766020acffdbf0",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "responsibility": "Alpha071 研究因子：close 与 ADV180 的 TS 排名相关分支和 low/open/VWAP 价差排名平方分支，分别 decay/TS 排名后取最大",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha051.py",
+      "line_count": 80,
+      "sha256": "c5003a8a9178830a7ef9d5850322d9dcca83ce5097295aeb2db0f41c70108b30",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "Alpha051 研究因子：20/10 延迟 close 斜率低于 -0.05 输出 1，否则负一日变动",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha072.py",
+      "line_count": 80,
+      "sha256": "94cbf4f5e6183f954093403c15e0b910aeb9d261816057c1b358032753bb0d0e",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "Alpha072 研究因子：midpoint/ADV40 相关 decay 横截面排名除以 VWAP/volume 时序排名相关 decay 的横截面排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha077.py",
+      "line_count": 79,
+      "sha256": "5d066060c9945c49b69914242ae2d3a1f3480b31f06e328c2b67e62183c69e0e",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "Alpha077 研究因子：midpoint+high 减 VWAP+high 的 decay 排名和 midpoint/ADV40 相关 decay 排名取最小",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha090.py",
+      "line_count": 78,
+      "sha256": "5593d96a6af06ed15d2fc6ec5a281e3867e84c848ddb212bbf20b24c0c962c94",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "responsibility": "Alpha090 研究因子：close 距离滚动最高的横截面排名为底，subindustry 中性 ADV40 与 low 相关的时序排名为指数，取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha096.py",
+      "line_count": 76,
+      "sha256": "40b9d2fc563d4db7b8a2d20a9a0664d9144f6d7b31a393f64f376d0a1007aff4",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "Alpha096 研究因子：rank VWAP/volume 相关 decay TS 排名和 close/ADV60 时序排名相关 argmax decay TS 排名取最大后取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha035.py",
+      "line_count": 75,
+      "sha256": "0f89a645436f9d3d0f3648621b6cea9a7b1f2c6a76d8e3bfa559e5fca2306bb6",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "responsibility": "Alpha035 研究因子：volume 的 TS 排名乘 1 减 close+high-low 的 TS 排名，乘 1 减收益 TS 排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha005.py",
+      "line_count": 72,
+      "sha256": "7c12c96e82a40cef27d7e62a24eadc80364d0323df1177e10d0fec9101ae9488",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "responsibility": "Alpha005 研究因子：open 减十格 VWAP 均值的排名乘 close-VWAP 排名绝对值的负数",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha070.py",
+      "line_count": 72,
+      "sha256": "0adf014f8c7d1e4ce82b2f54a7a94654d6647dc34f0e46bad01e85b7c5430e8e",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "responsibility": "Alpha070 研究因子：VWAP delta 排名为底，industry 中性 close 与 ADV50 相关的 TS 排名为幂，取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha020.py",
+      "line_count": 70,
+      "sha256": "8ca41d804ccbdde928f0462e5f9318c82739779ba1e1e5e0fe649f34950d19b7",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "Alpha020 研究因子：open 分别减前一格 high、close、low 后分别横截面排名的负乘积",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha056.py",
+      "line_count": 67,
+      "sha256": "b014944fa7d3ba9d54be99ae3d2ce677617418d56eea1aa62e1a7af0c29f908a",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "Alpha056 研究因子：收益 10 格和除嵌套两格、三格和的排名乘收益与市值乘积排名，再零减",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha038.py",
+      "line_count": 66,
+      "sha256": "eeccd5a59e128b5a6f20bab03f23e1f1f2ca9e061f6c5317491853d839f4ec83",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "responsibility": "Alpha038 研究因子：close 十格 TS 排名的截面排名取负，再乘 close/open 截面排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha054.py",
+      "line_count": 65,
+      "sha256": "5d5ae01ad6abc4b0dbfaa081134ecd612afdf5cc01685185fcf887008bcc5133",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "Alpha054 研究因子：low-close 乘 open 五次幂的负值除 low-high 乘 close 五次幂，声明 paper delay 0",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha007.py",
+      "line_count": 64,
+      "sha256": "b56a4d3a1716e6dfdf7ce9ee61aa7870f61f0dad252aa0f7f4dce9a235de592a",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "responsibility": "Alpha007 研究因子：ADV20 与 volume 比较，选择 close 七格 delta 的绝对值 60 格 TS 排名乘 sign 的负值或 -1",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha028.py",
+      "line_count": 64,
+      "sha256": "851f983af0345a4415401d4fba2edf1c6cc9bf8a359404fc746801fabb25ecf9",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "responsibility": "Alpha028 研究因子：ADV20 与 low 相关加 high/low midpoint 减 close，最后 cross-scale",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha037.py",
+      "line_count": 63,
+      "sha256": "9046c324d764fdf33c5e102e52540bd50cebc3d3e8117dcecfdb92f397d62e3e",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "responsibility": "Alpha037 研究因子：延迟 open-close 与 close 的 200 格相关排名，加当格 open-close 排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha011.py",
+      "line_count": 62,
+      "sha256": "6d8c4062e6c5d25785d33b0db5cf66dd2d6caca1a698d0fc80c09a6bed098e30",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "responsibility": "Alpha011 研究因子：VWAP-close 三格最大与最小排名之和乘 volume 三格 delta 排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha057.py",
+      "line_count": 62,
+      "sha256": "2778d8786c894d7bf52ed716f9f842b3a16b0c69de8b39b5635bd470ab97ce69",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "responsibility": "Alpha057 研究因子：close-VWAP 除 close 30 格 argmax 排名的两格 decay 后取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha061.py",
+      "line_count": 61,
+      "sha256": "6b7ae6dc4d2a0d20cd3823d4ed79ecbdfaec74866d58a6118153941424c76229",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "responsibility": "Alpha061 研究因子：VWAP 与其 16 格最小值距离排名比较 VWAP/ADV180 相关排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha014.py",
+      "line_count": 59,
+      "sha256": "cf1289ed4f7c0dcfb8d555ffa9811d36b42bf332f32aa8fb70bd9d4f4844761b",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "responsibility": "Alpha014 研究因子：收益三格 delta 截面排名取负，再乘 open/volume 十格相关",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha023.py",
+      "line_count": 58,
+      "sha256": "0f15b6473bfde07ad1601f81d7815ca50c8229b2f8dcb56203e9460553b30f37",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "responsibility": "Alpha023 研究因子：high 高于其 20 格平均时返回负二格变动，否则零",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha053.py",
+      "line_count": 57,
+      "sha256": "4010427452d9600aaa7e437ac1f669624610f32937faef8326e04442442f143f",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "responsibility": "Alpha053 研究因子：close 与 low 的差、high 与 close 的差形成价位比率，计算九格变化并取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha003.py",
+      "line_count": 54,
+      "sha256": "e797feb543dcea3a4687a080538e7ba8096773ea777e1460d864383a85a7fd50",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "responsibility": "Alpha003 研究因子：open 与 volume 截面排名的十格相关取负；原生路径采用成对物理 panel",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/unit/test_alpha101_native_l0.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha043.py",
+      "line_count": 53,
+      "sha256": "653d109759750176ea8e3afdd9444f1c37970a482dc8a59dcf7444ef1321926e",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "responsibility": "Alpha043 研究因子：volume/ADV20 的 20 格 TS 排名乘负 close 七格 delta 的八格 TS 排名",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果",
+        "直接 ADV 仍强制 dollar_volume，见 alpha2-01"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [
+        "alpha2-01"
+      ],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha015.py",
+      "line_count": 52,
+      "sha256": "66a21d1fc6eb0790ced579b62854af3933f5f92ccf246e19ae4d6870909176db",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "responsibility": "Alpha015 研究因子：high 与 volume 的截面排名相关再排名，三格求和后取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha026.py",
+      "line_count": 52,
+      "sha256": "3290f4499b5f4085cf5aee3bd3eb51e6bc276b3702370ccc3bc5a324568fe8f5",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "responsibility": "Alpha026 研究因子：volume 与 high 各五格 TS 排名的五格相关，取三格最大后取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha013.py",
+      "line_count": 50,
+      "sha256": "dd26cd5e99ea50c1fe2b541f1794d473b2f758d2b031b128c7d5ad886bda3353",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "responsibility": "Alpha013 研究因子：close 和 volume 横截面排名的五格协方差再排名取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha101.py",
+      "line_count": 50,
+      "sha256": "27bb0802cb0790a80e3eeb742d6cef5423413ff03db456f797068132e28ab442",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "responsibility": "Alpha101 研究因子：close-open 除 high-low 加 0.001",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha041.py",
+      "line_count": 48,
+      "sha256": "ec53862f34ca306563f10cdaf51d27dbbc0234d4b41be827882adcfebf79ebce",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "responsibility": "Alpha041 研究因子：high*low 的平方根减 VWAP",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha004.py",
+      "line_count": 44,
+      "sha256": "7b29ace5ebf707b3571ffbeb6f3f015eccff9b28f5d498281ee5e5826c7cfcb2",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "responsibility": "Alpha004 研究因子：low 的截面排名再做九格 TS 排名并取负",
+      "checks": [
+        "逐项核对声明表达式与原生节点/图构建操作顺序、输入、窗口与符号；检查 minperiod=lookback_h+1 和 next 按目标复制结果"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码表达式与两套图路径按所审顺序一致；共同算子数值行为以其独立审查为准。"
+    },
+    {
+      "path": "tests/test_utils/alpha101_trace_validation.py",
+      "line_count": 1334,
+      "sha256": "366901a4a1bb4e9879cc325bf264cc60e664245f96a4475a4e3c889ced989d39",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          1334
+        ]
+      ],
+      "responsibility": "对真实运行实例的字段、节点 AST、逐格数值和 collector 输出进行溯源对比",
+      "checks": [
+        "检查 AST 规范化、节点身份、分组、去重、网格、输入校验、逐节点容差和生产节点替换的局部独立性"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_alpha101_trace_validation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查；有限样本和静态目录的证据边界如检查项所述。"
+    },
+    {
+      "path": "tests/test_utils/alpha101_native_harness.py",
+      "line_count": 746,
+      "sha256": "6c2f8dab1b520a8c9e3d9da2fa2aab1961d29402c63870977860227e0c1c8f99",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          746
+        ]
+      ],
+      "responsibility": "构造确定性行情并通过 Cerebro 执行指定模式与因子，提供参考矩阵和生命周期断言",
+      "checks": [
+        "检查选择器、输入轴、显式模式身份、broker 禁止下单、有限性及资产顺序；oracle_expected 是未调用辅助方法"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_alpha101_native_l0.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查；有限样本和静态目录的证据边界如检查项所述。"
+    },
+    {
+      "path": "tests/unit/test_alpha101_dependency_registry.py",
+      "line_count": 577,
+      "sha256": "280f1adf92f56f93ab9607eded8ebdd322f4aac705ba666a4ded9c371f712e0f",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          577
+        ]
+      ],
+      "responsibility": "独立解析静态目录表达式与依赖元数据",
+      "checks": [
+        "检查词法、字段、窗口取整、分类、嵌套与静态目录散列；源文本来自同一冻结目录而非另行核验原论文"
+      ],
+      "callers_or_tests": [
+        "tests/fixtures/research/alpha101_dependencies.json"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查；有限样本和静态目录的证据边界如检查项所述。"
+    },
+    {
+      "path": "tests/unit/test_alpha101_native_l0.py",
+      "line_count": 265,
+      "sha256": "ebc531d13e39107e052b878b8b76f86a654a8ce6a3487c46b574bd9c771df2f9",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          265
+        ]
+      ],
+      "responsibility": "用合成行情和 Fraction/Decimal 参考验收 Alpha003/009",
+      "checks": [
+        "检查逐格 NaN、完整时间轴、两种 runonce、符号和条件分支；样本仅 10 日和三个资产"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/alpha003.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查；有限样本和静态目录的证据边界如检查项所述。"
+    },
+    {
+      "path": "tests/unit/test_alpha101_reference_contract.py",
+      "line_count": 232,
+      "sha256": "542ce93a1eee1eadaa8e4036e1772a11d0444f1f2d440b5edc0e0368512f56a9",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          232
+        ]
+      ],
+      "responsibility": "核查参考引擎隔离导入、字段形状、已知窗口及算子边界",
+      "checks": [
+        "检查固定锚点、数学域、时间窗口、缺失成员、输入突变和参考导入；未对全部公式提供独立手算预期"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_full_reference.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查；有限样本和静态目录的证据边界如检查项所述。"
+    },
+    {
+      "path": "tests/unit/test_alpha101_trace_validation.py",
+      "line_count": 141,
+      "sha256": "b5000da81cd88b9fac6c791d4e067db23c56ab45e3e7e05941fdd2c165e0f324",
+      "status": "reviewed",
+      "batch": "alpha2",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "responsibility": "检测溯源对比器对错位、缺失、排序与数值偏差的拒绝",
+      "checks": [
+        "核对错轴、NaN 掩码、近邻次序、容差、条件分支、相关边界测试的实际断言"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_trace_validation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查；有限样本和静态目录的证据边界如检查项所述。"
+    }
+  ],
+  "count": 58,
+  "lines": 7339,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/alpha2-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "alpha2-01",
+      "title": "直接预计算 ADV 仍被强制要求绑定 dollar_volume",
+      "path": "backtrader/research/alpha101/alpha028.py",
+      "start_line": 24,
+      "end_line": 25,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "使用已经提供 adv20 的真实或合成数据源、仅绑定公式所需 low/high/close/adv20，不提供 dollar_volume。",
+      "call_chain": "Alpha028Native.formula_fields 声明 dollar_volume → FactorSpec.__init__ 验证每个声明字段均显式绑定 → DatasetError；即使绑定无效 dollar_volume，FactorIndicator 初始化和 FactorStrategy 输入完整性检查仍处理该未用字段。",
+      "evidence": "alpha2_repro_direct_adv.py 构造真实 FactorSpec 输出 DatasetError: factor is missing explicit field bindings: ['dollar_volume']。alpha101-native.md:242 明确允许直接绑定 advN 或从 dollar_volume 派生；公式及本类节点只用 adv20。本批其余含 ADV 的文件同样声明两项，需逐项梳理影响。 本批共 25 个因子包含此声明。",
+      "impact": "只具备预计算 ADV 的调用者无法使用文档支持的接入方式；额外 dollar_volume 在完整性窗口中还可能导致有效因子被屏蔽。",
+      "fix": "将真正的公式字段与条件派生依赖区分，基于绑定方式只要求并检查选中的 ADV 来源，且对动态历史长度重新审阅。",
+      "acceptance": "直接 ADV 无 dollar_volume 可运行并与独立预期一致；派生 ADV 缺来源仍失败关闭；无关字段缺失不抑制结果，覆盖 native/build 两种路径和各类 ADV 因子。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/alpha2_repro_direct_adv.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "topic": "直接 ADV 的静态 lookback_h 含派生窗口",
+      "detail": "Alpha028 固定 H=23，直接 ADV 加五格相关的理论依赖 H=4。是否允许直接 ADV 从更短历史产生结果需要结合项目历史和显式生命周期合同进一步判定，未独立报告。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/alpha2_repro_direct_adv.py",
+      "result": "预期拒绝被复现：缺少 dollar_volume，虽已绑定 adv20。"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/unit/test_alpha101_dependency_registry.py tests/unit/test_alpha101_native_l0.py tests/unit/test_alpha101_reference_contract.py tests/unit/test_alpha101_trace_validation.py",
+      "result": "25 passed in 2.30s；禁用自动插件后 1 条未知 pytest 配置项警告；仅为合成离线测试。"
+    },
+    {
+      "command": "SHA256 + line count for all 58 manifest entries",
+      "result": "全部与清单一致；HEAD cf429d5aa。"
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,179 @@
+{
+  "status": "complete",
+  "baseline": "cf429d5aa",
+  "reviews": [
+    {
+      "id": "storelife-01",
+      "title": "Store managed/group 桥属性不可调用且全部委托漏传 Store",
+      "status": "confirmed",
+      "reason": "模块级 property 被当函数调用；其他委托缺少 store 实参，命中的相关路径报 TypeError。",
+      "evidence": [
+        "storelife-repro-bridge.py 离线运行复现 property object is not callable 和缺少位置参数；backtrader/stores/btapistore/_store_execution_bridge.py 与 btapistore.py:1015-1079。"
+      ]
+    },
+    {
+      "id": "storelife-02",
+      "title": "并发注销最后一个等待者与注册新等待者会解绑仍被使用的 SDK 唤醒器",
+      "status": "confirmed",
+      "reason": "注销最后等待者与注册新等待者交错可解绑仍需使用的唤醒器；后续实际等待多久取决于调用方轮询。",
+      "evidence": [
+        "storelife-repro-waker.py 用屏障确定性复现 waiters=True、sdk_bound=False、sdk_callbacks=0。"
+      ]
+    },
+    {
+      "id": "storelife-03",
+      "title": "异步对账导入已删除位置的线程辅助函数，执行前直接失败",
+      "status": "confirmed",
+      "reason": "两个异步对账入口从错误模块导入线程辅助函数，导入发生在异常保护之前。",
+      "evidence": [
+        "storelife-repro-reconcile.py 对两个入口均得到 ImportError；backtrader/stores/btapistore/_store_reconciliation.py。"
+      ]
+    },
+    {
+      "id": "storelife-04",
+      "title": "只读观察会话将 Store 未完成停止标记为关闭成功",
+      "status": "confirmed",
+      "reason": "观察会话将 store.stop 返回 INCOMPLETE 仍报告 PASS；不推断底层写入准入结果。",
+      "evidence": [
+        "storelife-repro-observation-close.py 实例化真实观察会话及客户端、使用假 Store，得到 status=PASS 且 runtime_closed=True。"
+      ]
+    },
+    {
+      "id": "storelife-05",
+      "title": "订单级对账命令被分派至普通下单适配器",
+      "status": "confirmed",
+      "reason": "订单级对账命令与分发识别的命令名不一致，流入关联下单适配器而非对账分支；实际 SDK 适配器的后续表现未独立验证。",
+      "evidence": [
+        "backtrader/stores/btapistore/_store_reconciliation.py:188 入队 order_reconciliation，_store_execution.py:485 只识别 reconcile/reconciliation；storelife-repro-order-route.py 的假适配器记录并拒绝该命令。"
+      ]
+    },
+    {
+      "id": "broker_common-01",
+      "title": "三个 Broker 回归测试文件没有可收集的测试",
+      "status": "confirmed",
+      "reason": "指定三个文件确实未收集到测试；本结论不证明这些合同没有其他测试覆盖。",
+      "evidence": [
+        "禁用插件自动加载后对 test_btapibroker_terminal_confirmation_writeback.py、test_managed_refresh_budget.py、test_btapibroker_normalized_validation.py 联合运行 pytest --collect-only，no tests collected，退出码 5。"
+      ]
+    },
+    {
+      "id": "broker_common-02",
+      "title": "双向持仓成交投影因方向函数缺少参数而抛异常",
+      "status": "confirmed",
+      "reason": "_trade_update_is_buy 调用模块级 _explicit_trade_side 漏传 broker；实际影响限于进入双向成交投影的调用链。",
+      "evidence": [
+        "backtrader/brokers/btapibroker/_broker_fills.py:393,654-661；合成 {side: buy} 实得 TypeError missing update。"
+      ]
+    },
+    {
+      "id": "broker_common-03",
+      "title": "批量撤单遇到远端订单时因参数缺失在候选收集阶段失败",
+      "status": "confirmed",
+      "reason": "远端订单候选的 ID 解析调用模块函数缺 broker 参数，候选收集不能完成；未执行实际撤单。",
+      "evidence": [
+        "backtrader/brokers/btapibroker/_broker_commands.py:1317；合成远端订单行调用 _remote_order_id 得 TypeError missing update。"
+      ]
+    },
+    {
+      "id": "broker_common-04",
+      "title": "非空对账订单快照投影因缺少参数抛异常",
+      "status": "confirmed",
+      "reason": "非空中立订单对账投影调用辅助函数漏传 broker，首行即抛异常；无订单的路径不触发。",
+      "evidence": [
+        "backtrader/brokers/btapibroker/_btapi_reconciliation.py:79-82；合成字典调用 _neutral_order_update 得 TypeError missing observation。"
+      ]
+    },
+    {
+      "id": "broker_common-05",
+      "title": "父单绑定缺少必填字段时错误地抛 KeyError",
+      "status": "confirmed",
+      "reason": "必填集合校验对缺少必填字段且包含可选字段的输入失效，破坏有限错误返回合同；未证明会派发交易。",
+      "evidence": [
+        "backtrader/brokers/btapibroker/_execution_routing_apply.py:163-173,459-461；合成 binding 缺 bt_ref 且有 strategy_ref，register 抛 KeyError bt_ref。"
+      ]
+    },
+    {
+      "id": "broker_common-06",
+      "title": "父单完成事实未验证成交数量导致零成交订单显示完成",
+      "status": "needs_scope",
+      "reason": "完成事实带可读空成交时 Completed 与已执行数 0 并存的现象成立，但现有测试明确要求该行为；需要先确认权威 completion 与迟到成交的合同和策略使用要求，不能独立判定是否必须阻止完成。",
+      "evidence": [
+        "backtrader/brokers/btapibroker/_execution_parent_projection.py:1751-1762 未比较 fill_total；tests/unit/brokers/direct/test_direct_execution_routing_apply.py:441-456 明确断言 Completed、executed.size=0、position=0 且不伪造成交；当前探针并未证明完整成交必然会永久丢失。"
+      ]
+    },
+    {
+      "id": "statefactor-01",
+      "title": "快照允许非有限持仓价格，恢复时静默替换为零",
+      "status": "confirmed",
+      "reason": "非有限快照持仓成本被接受并在恢复时静默归零，影响入场均价；证据限于合成快照。",
+      "evidence": [
+        "statefactor_snapshot_repro.py 输出 stored long price nan，restored long price 0.0；本地持久化与恢复调用链均已执行。"
+      ]
+    },
+    {
+      "id": "statefactor-02",
+      "title": "只读导出允许输出路径覆盖旧路由或活动 Gateway 数据库",
+      "status": "confirmed",
+      "reason": "导出路径等于输入路径时真实覆写来源，即使返回 readonly_verified=True；未对实际运行的 Gateway 数据库做探针。",
+      "evidence": [
+        "statefactor_export_repro.py 使用临时 SQLite 文件，导出后头变 JSON，SQLite 打开报 DatabaseError。"
+      ]
+    },
+    {
+      "id": "statefactor-03",
+      "title": "等待订单读取未校验交易字段，异常方向会恢复为卖单",
+      "status": "confirmed",
+      "reason": "被污染的持久化 side 值 BUY 被接受并按卖单恢复；通过其余交易门槛后可向适配器发出相反方向。",
+      "evidence": [
+        "primary_peer_waiting_corrupt.py 真实 Direct Broker + Fake SDK + 临时目录重启/接管/推进后输出 restored_side SELL, send_count 1, sent_side sell；未连接账户。"
+      ]
+    },
+    {
+      "id": "statefactor-04",
+      "title": "等待订单历史上限会丢弃尚未接管的恢复拒单通知",
+      "status": "confirmed",
+      "reason": "达到历史限制时尚未消费的恢复拒单通知被裁掉；默认限制更大，不能推定常见发生频率。",
+      "evidence": [
+        "statefactor_waiting_history_repro.py 使用 history_limit=2 输出通知数量 before 1 after 0。"
+      ]
+    },
+    {
+      "id": "statefactor-05",
+      "title": "截断已终结 marker 使恢复中的等待单被误判为未发送并重新排队",
+      "status": "confirmed",
+      "reason": "已终结 marker 被历史裁剪后，恢复把 DISPATCHING 变为 WAITING，无法区分已发送与未发送；真实重复派发及全部门槛未在此探针运行。",
+      "evidence": [
+        "statefactor_pending_history_repro.py 使用 history_limit=1，裁剪后 marker=None，_direct_adopt_waiting 输出 WAITING。"
+      ]
+    },
+    {
+      "id": "storemarket-01",
+      "title": "Tick SDK 丢失计数重复累加",
+      "status": "confirmed",
+      "reason": "tick 分支对 tick_sdk_dropped 同一字段累加两次；仅证实统计错误，stale/gap 不因此被放行。",
+      "evidence": [
+        "backtrader/stores/btapistore/_market_delivery_state.py:151-155；独立合成 dropped_events=3，得到 tick_sdk_dropped=6、sdk_tick_dropped=3。"
+      ]
+    },
+    {
+      "id": "storemarket-02",
+      "title": "元数据探测关闭证明函数无限递归",
+      "status": "confirmed",
+      "reason": "Store 包装函数调用自身且没有终止条件，关闭证明入口命中即 RecursionError；不推断实际交易准入。",
+      "evidence": [
+        "backtrader/stores/btapistore/_store_metadata.py:25-27；本地合成调用得到 RecursionError，底层真正实现在 _contract_metadata.py。"
+      ]
+    }
+  ],
+  "checks": [
+    "运行 5 个 statefactor 和 5 个 storelife 离线复现，退出码均为 0；另独立执行等待单方向污染后的真实 Broker/Fake SDK 派发探针。",
+    "独立对三个 Broker 参数问题、缺失 binding、metadata 停止证明和行情计数运行纯内存合成探针；输出分别为 3 个 TypeError、KeyError、RecursionError、tick 丢失 3 计 6。",
+    "禁用 pytest 插件自动加载，对三个指定测试文件运行 --collect-only：no tests collected，退出码 5。",
+    "核对 completion 的现有反例测试；零成交完成是明确测试行为，完成事实权威性及后续迟到成交合同待进一步界定。"
+  ],
+  "gaps": [
+    "本次仅对已有 18 项发现进行独立针对性复核；无真实账户、无网络连接、无全系统验收。",
+    "storelife-05 真实 SDK 适配器后续表现未独立探测；statefactor-05 尚未在真实交易门槛下演示重复发送；statefactor-02 未修改或读取活动 Gateway 数据库。",
+    "broker_common-06 是否构成合同缺陷有现有测试反证，标记 needs_scope。"
+  ]
+}

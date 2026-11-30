@@ -1,0 +1,7 @@
+Example:
+
+```python
+print("中文 abc")
+
+```bash
+[指南](docs/迭代 78-计划.md)

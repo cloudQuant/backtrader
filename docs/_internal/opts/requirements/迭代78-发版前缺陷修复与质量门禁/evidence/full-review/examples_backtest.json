@@ -1,0 +1,2077 @@
+{
+  "batch": "examples_backtest",
+  "baseline": "cf429d5aa",
+  "status": "complete_in_user_scope",
+  "files": [
+    {
+      "path": "examples/backtest/001_multi_extend_data/run.py",
+      "line_count": 198,
+      "sha256": "726a678ac110f1dc358c6ee1b51f6ce4133c638f4710af44f9db122c79d1db36",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          198
+        ]
+      ],
+      "responsibility": "读取本地债券与指数行情、装配 Cerebro、手续费和分析器并运行",
+      "checks": [
+        "配置 max_bonds 和实际入选数、每只债手续费注册顺序",
+        "确认输入行情与策略实例调用链"
+      ],
+      "callers_or_tests": [
+        "strategy_multi_extend_data.BondConvertTwoFactor",
+        "examples_backtest_probe_001.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-04"
+      ],
+      "conclusion": "存在已索引的问题"
+    },
+    {
+      "path": "examples/backtest/001_multi_extend_data/strategy_multi_extend_data.py",
+      "line_count": 245,
+      "sha256": "7f545ecaa09d8d2a1b08cd6e084631105af1065087967f22a4eeb8cd98153fcf",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          245
+        ]
+      ],
+      "responsibility": "按债券价格和转换溢价排名并按月换仓",
+      "checks": [
+        "首根历史读取、未来日期及未来 3 根数据读取",
+        "双低排序方向、订单状态与可交易标的"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run 默认 runonce",
+        "examples_backtest_probe_001.py",
+        "examples_backtest_probe_001_guard.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-01",
+        "examples_backtest-02",
+        "examples_backtest-03"
+      ],
+      "conclusion": "存在已索引的问题"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/common.py",
+      "line_count": 119,
+      "sha256": "45a8f09f4c9b3b4602b535ccb3eacae53bbc41069b9537473350492bbf99bf33",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "responsibility": "定义 HFT 比较命令的共享参数、数据路径及依赖预检",
+      "checks": [
+        "共享费率、时间和策略参数传递",
+        "缺失文件与可选依赖阻断"
+      ],
+      "callers_or_tests": [
+        "binance_bbo_compare.py",
+        "002 脚本 main"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认可执行缺陷；未运行外部引擎比较"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/compare.py",
+      "line_count": 67,
+      "sha256": "2a2a48ecc093b4fdd9530e34e57874225ed87d6bf6e29487479c7848fb046709",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "运行单策略双引擎比较并打印结果",
+      "checks": [
+        "数据预检、参数映射与结果比较字段"
+      ],
+      "callers_or_tests": [
+        "compare_binance_bbo_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认可执行缺陷；未运行外部引擎比较"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/compare_all.py",
+      "line_count": 76,
+      "sha256": "4ebdba5c9801b5bea0db944ff4b982592ba10ed7c6b296548248b56a71726262",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "遍历示例策略进行双引擎比较",
+      "checks": [
+        "策略遍历、参数映射和结果输出"
+      ],
+      "callers_or_tests": [
+        "get_hftbacktest_demo_example_specs",
+        "compare_binance_bbo_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认可执行缺陷；未运行外部引擎比较"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/run_backtrader.py",
+      "line_count": 49,
+      "sha256": "da3bd35b6d2f096b72333adce4ec38d80d65e3459f79dfc7fcfc801433016b57",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "responsibility": "调用 Backtrader 单引擎演示并输出 JSON",
+      "checks": [
+        "参数及所需输入传递"
+      ],
+      "callers_or_tests": [
+        "run_binance_bbo_backtrader_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认可执行缺陷；未运行外部引擎比较"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/run_hftbacktest.py",
+      "line_count": 53,
+      "sha256": "206fdc39053c75afb2864a35a4ca644f447386699501ea6b2c102d35dcc4c02d",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "responsibility": "调用可选 HFT 引擎并输出 JSON",
+      "checks": [
+        "可选依赖和 market_data 输入预检",
+        "参数映射"
+      ],
+      "callers_or_tests": [
+        "run_binance_bbo_hftbacktest_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认可执行缺陷；未运行外部引擎比较"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/common.py",
+      "line_count": 174,
+      "sha256": "734ce98ec9b69ca62d41fb39dffaea01ccb1b95dc0a30195b50e7618524835ec",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "responsibility": "提供三种策略默认参数、固定文件路径与输入检查",
+      "checks": [
+        "默认日期与 prepare_data 的输出目录",
+        "运行参数传递和可选依赖预检"
+      ],
+      "callers_or_tests": [
+        "prepare_data.py",
+        "compare.py",
+        "run_backtrader.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-06"
+      ],
+      "conclusion": "存在已索引问题"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/compare.py",
+      "line_count": 66,
+      "sha256": "d6ef6dae479bce1df1e774f6bc3f0e2e7f3587f10baa0b06b4f6f9b2f8be5e75",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "responsibility": "运行并打印单策略双引擎比较",
+      "checks": [
+        "参数映射、数据预检和比较字段"
+      ],
+      "callers_or_tests": [
+        "compare_binance_bbo_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；实际双引擎对比未执行"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/prepare_data.py",
+      "line_count": 452,
+      "sha256": "44951d1ab772e6dfe4166f3d28456541e7173c89a7dac4725c80ed11a891a54c",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          452
+        ]
+      ],
+      "responsibility": "从显式本地数据源准备 BBO、成交、延迟及 basis/APT 预计算",
+      "checks": [
+        "100ms 重采样时间、滚动及 shift 因果性",
+        "本地目录、日期和缺失输入逻辑；未运行下载"
+      ],
+      "callers_or_tests": [
+        "BasisAlphaQuoteBuilder._advance",
+        "APTQuoteBuilder._advance",
+        "examples_backtest_probe_003.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-05",
+        "examples_backtest-06"
+      ],
+      "conclusion": "存在已索引问题"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/run_backtrader.py",
+      "line_count": 50,
+      "sha256": "4e4a1eb69eb6a4a45a36e5b6d6c7b25265328822a8e6e9ed5c502ed07d6e0b7d",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "responsibility": "执行预计算数据上 Backtrader 策略",
+      "checks": [
+        "输入和参数映射"
+      ],
+      "callers_or_tests": [
+        "run_binance_bbo_backtrader_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；实际双引擎对比未执行"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/run_hftbacktest.py",
+      "line_count": 52,
+      "sha256": "e5c7d35c866250469f14c74af50cbfc03af9cc7ac8ebb82d39a0b5e842ce53e7",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "responsibility": "执行预计算数据上 HFT 策略",
+      "checks": [
+        "可选依赖、数据检查和参数映射"
+      ],
+      "callers_or_tests": [
+        "run_binance_bbo_hftbacktest_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；实际双引擎对比未执行"
+    },
+    {
+      "path": "examples/backtest/004_midfreq_demo/run.py",
+      "line_count": 200,
+      "sha256": "c387c97336b8a1b898386195e07f49f59cca7f041d9b4172e97de3fbabc9d6a3",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "responsibility": "合成事件驱动的单标的中频策略示例",
+      "checks": [
+        "事件时间、订单挂起与完成处理",
+        "使用合成数据直接运行当前 Store/Feed/Broker"
+      ],
+      "callers_or_tests": [
+        "memory_sources.memory_source",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成默认数据运行完成并产生开平仓；未证明其他模式"
+    },
+    {
+      "path": "examples/backtest/005_midfreq_arbitrage/run.py",
+      "line_count": 252,
+      "sha256": "60ec2540b8e442ef2bd7113cde42c0f42da074f137180782cb986cd6b16c2dd3",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          252
+        ]
+      ],
+      "responsibility": "合成双标的盘口与价差交易示例",
+      "checks": [
+        "事件时间、订单挂起与完成处理",
+        "使用合成数据直接运行当前 Store/Feed/Broker"
+      ],
+      "callers_or_tests": [
+        "memory_sources.memory_source",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成默认数据运行完成并产生开平仓；未证明其他模式"
+    },
+    {
+      "path": "examples/backtest/006_plots/example_bokeh_charts.py",
+      "line_count": 346,
+      "sha256": "e0e94a2c6b66fb385935740f7a9be22f7f30c163f417dd17273c82994277542a",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          346
+        ]
+      ],
+      "responsibility": "Bokeh 主题、标签、HTML 绘图和示例策略",
+      "checks": [
+        "策略指标、日期数据映射与图表/报告 API 接口",
+        "输出文件路径、异常处理和运行入口"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "Cerebro.plot / report APIs"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；仅合成 Plotly 输出路径执行，其他可选画图后端未实测"
+    },
+    {
+      "path": "examples/backtest/006_plots/example_plotly_charts.py",
+      "line_count": 236,
+      "sha256": "0d06fe8b376cb622211b3fa9a08d8375c63340899a181ecaf51017f098139d99",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          236
+        ]
+      ],
+      "responsibility": "Plotly 主题、样式和导出示例",
+      "checks": [
+        "策略指标、日期数据映射与图表/报告 API 接口",
+        "输出文件路径、异常处理和运行入口"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "PlotlyPlot.plot"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；仅合成 Plotly 输出路径执行，其他可选画图后端未实测"
+    },
+    {
+      "path": "examples/backtest/006_plots/example_report_generation.py",
+      "line_count": 331,
+      "sha256": "393504972892b9517fd9eaf3aeae92d9c417ffaa079d75f7d7bf49befcaa26c2",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          331
+        ]
+      ],
+      "responsibility": "报告分析器、HTML/JSON/PDF、绩效计算器示例",
+      "checks": [
+        "策略指标、日期数据映射与图表/报告 API 接口",
+        "输出文件路径、异常处理和运行入口"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "Cerebro.plot / report APIs"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；仅合成 Plotly 输出路径执行，其他可选画图后端未实测"
+    },
+    {
+      "path": "examples/backtest/006_plots/plot_plotly_example.py",
+      "line_count": 218,
+      "sha256": "1ea424622cfac5741f2f35b00dbab62701c1398971aad60bfa5e55b9b7ee17d9",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          218
+        ]
+      ],
+      "responsibility": "固定随机种子的 SMA 交叉回测和 Plotly HTML 输出",
+      "checks": [
+        "策略指标、日期数据映射与图表/报告 API 接口",
+        "输出文件路径、异常处理和运行入口"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "PlotlyPlot.plot"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；仅合成 Plotly 输出路径执行，其他可选画图后端未实测"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "line_count": 1040,
+      "sha256": "2111ae72dacce644c84adebc7a9b07e2905f948fd7eec07da885b8e8a1af0ec9",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          1040
+        ]
+      ],
+      "responsibility": "五秒 K 线生成、期货委托状态和双腿价差策略（同哈希副本）",
+      "checks": [
+        "数据源及 bar 去重、双腿开平和终态顺序",
+        "强制入场/退出与持仓/委托状态转换"
+      ],
+      "callers_or_tests": [
+        "各目录 run.py",
+        "examples_backtest_probe_007.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-08"
+      ],
+      "conclusion": "首腿失败而末腿成功时强制状态错误；哈希与全文版本相同"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/run.py",
+      "line_count": 231,
+      "sha256": "0fa017f84cf4ebafe3d4b9ffcacd7641ae3689856abba36115f662d82c29d675",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          231
+        ]
+      ],
+      "responsibility": "合成配置场景装配标准 K 线、BackBroker 和策略日志",
+      "checks": [
+        "数据构造、日期和 broker 参数",
+        "调用各策略及摘要输出"
+      ],
+      "callers_or_tests": [
+        "PairSpreadStrategy / SingleSymbolMaStrategy",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行真实配置；未确认 runner 额外缺陷"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_single_symbol/run.py",
+      "line_count": 231,
+      "sha256": "774b6e6275fb2378d027da57899570a362fc7abad133527ac338d2ac4f85a500",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          231
+        ]
+      ],
+      "responsibility": "合成配置场景装配标准 K 线、BackBroker 和策略日志",
+      "checks": [
+        "数据构造、日期和 broker 参数",
+        "调用各策略及摘要输出"
+      ],
+      "callers_or_tests": [
+        "PairSpreadStrategy / SingleSymbolMaStrategy",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行真实配置；未确认 runner 额外缺陷"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_single_symbol/single_symbol_ma_strategy.py",
+      "line_count": 965,
+      "sha256": "83548cac1bfc1654a82310b32ba81e04b9e2a7d4c810fdb8bf27d8d0c40169fc",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          965
+        ]
+      ],
+      "responsibility": "单标的五秒移动均线和强制交易策略（共用 5s 基类）",
+      "checks": [
+        "与配对策略前 783 行逐字一致、单策略的订单及仓位状态机",
+        "三份文件逐字一致"
+      ],
+      "callers_or_tests": [
+        "相应目录 run.py",
+        "pair_spread_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认单策略独立问题，强制单成交/多终态边界未行为验证"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "line_count": 1040,
+      "sha256": "2111ae72dacce644c84adebc7a9b07e2905f948fd7eec07da885b8e8a1af0ec9",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          1040
+        ]
+      ],
+      "responsibility": "五秒 K 线生成、期货委托状态和双腿价差策略（同哈希副本）",
+      "checks": [
+        "数据源及 bar 去重、双腿开平和终态顺序",
+        "强制入场/退出与持仓/委托状态转换"
+      ],
+      "callers_or_tests": [
+        "各目录 run.py",
+        "examples_backtest_probe_007.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-08"
+      ],
+      "conclusion": "首腿失败而末腿成功时强制状态错误；哈希与全文版本相同"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/run.py",
+      "line_count": 359,
+      "sha256": "b7ac06e05411cb53d985ef0dd013e88fb27e80a510897014150e17c05d0a2967",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          359
+        ]
+      ],
+      "responsibility": "配置内 bar 构建 MixBroker 合成 tick/bar 数据并执行对应策略",
+      "checks": [
+        "bar 与 tick 的数据时点一致性",
+        "与配对 runner 比对全文，仅策略类和说明不同"
+      ],
+      "callers_or_tests": [
+        "build_mix_backtest_channel",
+        "examples_backtest_probe_007_bar_time.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-09"
+      ],
+      "conclusion": "bar 与同一 bar 派生 tick 的时点不一致，触发策略前视"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_single_symbol/run.py",
+      "line_count": 361,
+      "sha256": "db174929abbfba7abd489e47a2bd6593b92a7502dda8b173d7e46bfbac523cf5",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          361
+        ]
+      ],
+      "responsibility": "配置内 bar 构建 MixBroker 合成 tick/bar 数据并执行对应策略",
+      "checks": [
+        "bar 与 tick 的数据时点一致性",
+        "与配对 runner 比对全文，仅策略类和说明不同"
+      ],
+      "callers_or_tests": [
+        "build_mix_backtest_channel",
+        "examples_backtest_probe_007_bar_time.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-09"
+      ],
+      "conclusion": "bar 与同一 bar 派生 tick 的时点不一致，触发策略前视"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_single_symbol/single_symbol_ma_strategy.py",
+      "line_count": 965,
+      "sha256": "83548cac1bfc1654a82310b32ba81e04b9e2a7d4c810fdb8bf27d8d0c40169fc",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          965
+        ]
+      ],
+      "responsibility": "单标的五秒移动均线和强制交易策略（共用 5s 基类）",
+      "checks": [
+        "与配对策略前 783 行逐字一致、单策略的订单及仓位状态机",
+        "三份文件逐字一致"
+      ],
+      "callers_or_tests": [
+        "相应目录 run.py",
+        "pair_spread_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认单策略独立问题，强制单成交/多终态边界未行为验证"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_pair_arbitrage/pair_mix_arbitrage_strategy.py",
+      "line_count": 803,
+      "sha256": "b2d85ec122cb9e7ed3d609c05aef2ca91399af4353b1798ad2c370a263c74954",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          803
+        ]
+      ],
+      "responsibility": "共享期货委托基类及配对 tick/mix 策略",
+      "checks": [
+        "共享基类与 5 秒策略全文比对，差别仅导入",
+        "独有策略行情/信号与终态状态"
+      ],
+      "callers_or_tests": [
+        "对应 run.py",
+        "after_terminal_order"
+      ],
+      "finding_ids": [
+        "examples_backtest-08"
+      ],
+      "conclusion": "配对策略存在同一终态错误"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_pair_arbitrage/run.py",
+      "line_count": 338,
+      "sha256": "0053a11e8563757781fdc137881b681c6cae358e9aad32b044d5a751df212fcc",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          338
+        ]
+      ],
+      "responsibility": "配置内合成事件、适配源和 Store/Broker 运行器",
+      "checks": [
+        "数据时间、输入解析、回测装配",
+        "同类单腿和配对文件全文比对差异"
+      ],
+      "callers_or_tests": [
+        "legacy_channel_adapter.sources_from_legacy_channel",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行配置；未确认运行器额外问题"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_single_symbol/run.py",
+      "line_count": 338,
+      "sha256": "b2030ef4a911d80cc12b15b555cc919e46e28a9427c7bc55c194a87cbf6fb206",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          338
+        ]
+      ],
+      "responsibility": "配置内合成事件、适配源和 Store/Broker 运行器",
+      "checks": [
+        "数据时间、输入解析、回测装配",
+        "同类单腿和配对文件全文比对差异"
+      ],
+      "callers_or_tests": [
+        "legacy_channel_adapter.sources_from_legacy_channel",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行配置；未确认运行器额外问题"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_single_symbol/single_symbol_mix_strategy.py",
+      "line_count": 724,
+      "sha256": "111e14ab9127c3e3d1626d9b912cf9bc966df8f489fef3484f5576dfd360ff84",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          724
+        ]
+      ],
+      "responsibility": "共享期货委托基类及单标的 tick/mix 策略",
+      "checks": [
+        "共享基类与 5 秒策略全文比对，差别仅导入",
+        "独有策略行情/信号与终态状态"
+      ],
+      "callers_or_tests": [
+        "对应 run.py",
+        "after_terminal_order"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认独立问题，未运行真实交易"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "line_count": 1040,
+      "sha256": "2111ae72dacce644c84adebc7a9b07e2905f948fd7eec07da885b8e8a1af0ec9",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          1040
+        ]
+      ],
+      "responsibility": "五秒 K 线生成、期货委托状态和双腿价差策略（同哈希副本）",
+      "checks": [
+        "数据源及 bar 去重、双腿开平和终态顺序",
+        "强制入场/退出与持仓/委托状态转换"
+      ],
+      "callers_or_tests": [
+        "各目录 run.py",
+        "examples_backtest_probe_007.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-08"
+      ],
+      "conclusion": "首腿失败而末腿成功时强制状态错误；哈希与全文版本相同"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/run.py",
+      "line_count": 310,
+      "sha256": "6c7948193d292885d45f9983962858f94637ce13bef9d8a570525ea760c3d426",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          310
+        ]
+      ],
+      "responsibility": "将配置中的 bar 收盘合成为 tick 驱动五秒策略",
+      "checks": [
+        "合成 tick 时间、Store 数据源和策略装配",
+        "两份文件全文比对，仅策略类和说明不同"
+      ],
+      "callers_or_tests": [
+        "build_tick_backtest_channel",
+        "legacy_channel_adapter"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认运行器独立问题；合成 tick 不重建 bar 高低点"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_single_symbol/run.py",
+      "line_count": 310,
+      "sha256": "f7d6ad24816a06a8ee385b5c2f3587246f2b9fdcd82cd871a7b516e95c4ee16d",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          310
+        ]
+      ],
+      "responsibility": "将配置中的 bar 收盘合成为 tick 驱动五秒策略",
+      "checks": [
+        "合成 tick 时间、Store 数据源和策略装配",
+        "两份文件全文比对，仅策略类和说明不同"
+      ],
+      "callers_or_tests": [
+        "build_tick_backtest_channel",
+        "legacy_channel_adapter"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认运行器独立问题；合成 tick 不重建 bar 高低点"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_single_symbol/single_symbol_ma_strategy.py",
+      "line_count": 965,
+      "sha256": "83548cac1bfc1654a82310b32ba81e04b9e2a7d4c810fdb8bf27d8d0c40169fc",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          965
+        ]
+      ],
+      "responsibility": "单标的五秒移动均线和强制交易策略（共用 5s 基类）",
+      "checks": [
+        "与配对策略前 783 行逐字一致、单策略的订单及仓位状态机",
+        "三份文件逐字一致"
+      ],
+      "callers_or_tests": [
+        "相应目录 run.py",
+        "pair_spread_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认单策略独立问题，强制单成交/多终态边界未行为验证"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_pair_arbitrage/pair_tick_arbitrage_strategy.py",
+      "line_count": 744,
+      "sha256": "1aa6e1d2c9a61c4e23fddd3409b1b709596f35ed6ce53f07b009e74e5e502b50",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          744
+        ]
+      ],
+      "responsibility": "共享期货委托基类及配对 tick/mix 策略",
+      "checks": [
+        "共享基类与 5 秒策略全文比对，差别仅导入",
+        "独有策略行情/信号与终态状态"
+      ],
+      "callers_or_tests": [
+        "对应 run.py",
+        "after_terminal_order"
+      ],
+      "finding_ids": [
+        "examples_backtest-08"
+      ],
+      "conclusion": "配对策略存在同一终态错误"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_pair_arbitrage/run.py",
+      "line_count": 273,
+      "sha256": "c2dbe14a491fce2bbcf3da3a7a7cd2de8a7fd125c3c00b35a3c3e1bfa0b53a14",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          273
+        ]
+      ],
+      "responsibility": "配置内合成事件、适配源和 Store/Broker 运行器",
+      "checks": [
+        "数据时间、输入解析、回测装配",
+        "同类单腿和配对文件全文比对差异"
+      ],
+      "callers_or_tests": [
+        "legacy_channel_adapter.sources_from_legacy_channel",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行配置；未确认运行器额外问题"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_single_symbol/run.py",
+      "line_count": 273,
+      "sha256": "6c0834025f200618987cdfdebdaff316d684ba44566a5c23409f2f8687ca0c8e",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          273
+        ]
+      ],
+      "responsibility": "配置内合成事件、适配源和 Store/Broker 运行器",
+      "checks": [
+        "数据时间、输入解析、回测装配",
+        "同类单腿和配对文件全文比对差异"
+      ],
+      "callers_or_tests": [
+        "legacy_channel_adapter.sources_from_legacy_channel",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行配置；未确认运行器额外问题"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_single_symbol/single_symbol_tick_strategy.py",
+      "line_count": 680,
+      "sha256": "e725a3627ffb251005387f7632f35d6425b866cc47f17cdb5fa43a28951a7393",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          680
+        ]
+      ],
+      "responsibility": "共享期货委托基类及单标的 tick/mix 策略",
+      "checks": [
+        "共享基类与 5 秒策略全文比对，差别仅导入",
+        "独有策略行情/信号与终态状态"
+      ],
+      "callers_or_tests": [
+        "对应 run.py",
+        "after_terminal_order"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认独立问题，未运行真实交易"
+    },
+    {
+      "path": "examples/backtest/008_dual_side/dual_side_basic.py",
+      "line_count": 156,
+      "sha256": "e4e7e79ffd9bf40f9b8496cb600152b5941bc4497d02a53b8c96d7f85e80f1df",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          156
+        ]
+      ],
+      "responsibility": "多空独立开平仓及持仓查询示例",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/008_dual_side/dual_side_hedge.py",
+      "line_count": 176,
+      "sha256": "d8813208ec882aa17e29a7e354d1c7804f78d9b3a214e710b200edd36fee39a7",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          176
+        ]
+      ],
+      "responsibility": "RSI 对冲与双边交易示例",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/008_dual_side/dual_side_vs_net.py",
+      "line_count": 151,
+      "sha256": "605ae792a4b29a617329d1728146d2d8c800f4b7c3b7f9ccf6f0e678ecce895d",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          151
+        ]
+      ],
+      "responsibility": "净仓和双边模式的独立回测对比示例",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/009_trade_logger/trade_logger_example.py",
+      "line_count": 158,
+      "sha256": "2b943849cfba48ef1208dd9f6539a7a58be5e5587bd28e250816a33603859bb8",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "responsibility": "SMA 与 RSI 策略和 TradeLogger 输出示例",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/009_trade_logger/trade_logger_heikin_ashi_example.py",
+      "line_count": 181,
+      "sha256": "74b7b5856dd27587d1426d38d0663a7f20bd1d113d2551b633a1e52fbfc7d973",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          181
+        ]
+      ],
+      "responsibility": "HeikinAshi 指标与均线策略，日志及固定绩效断言",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/011_hft_backtest/orderbook_backtest.py",
+      "line_count": 152,
+      "sha256": "8391bcb4a65f35042f88317615bce1a99c788050d7f170e9d5771ba77c8fea89",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "responsibility": "盘口价差策略及 TickStore/Broker 行情匹配演示",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [
+        "examples_backtest-07"
+      ],
+      "conclusion": "存在仓位及成交统计问题"
+    },
+    {
+      "path": "examples/backtest/011_hft_backtest/tick_backtest.py",
+      "line_count": 135,
+      "sha256": "9ca886add21bdd329a8d6139a4ef931a2fe45030ffad51e6bbb212a72abbaf17",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "responsibility": "Tick 移动平均策略及 TickStore/Broker 行情匹配演示",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [
+        "examples_backtest-07"
+      ],
+      "conclusion": "存在仓位及成交统计问题"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/.gitignore",
+      "line_count": 7,
+      "sha256": "62fdfcf9902c8c50bdb597b0250a848c33aec4316fe50260f8b3244aceceb7bc",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "responsibility": "忽略示例日志、结果及缓存",
+      "checks": [
+        "输出文件忽略范围"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/__init__.py",
+      "line_count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [],
+      "responsibility": "空包标记",
+      "checks": [
+        "确认零字节"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/run.py",
+      "line_count": 488,
+      "sha256": "20b8ef8b5407bb4876af94d63fcfd4d042719962042dbbbed49857c472842af0",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          488
+        ]
+      ],
+      "responsibility": "校验配置并执行单次或参数网格回测、生成指标",
+      "checks": [
+        "输入时间切片、年化与结果统计",
+        "期末持仓和声称的强制清仓"
+      ],
+      "callers_or_tests": [
+        "build_result_payload",
+        "examples_backtest_probe_016.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-10"
+      ],
+      "conclusion": "期末清仓报告问题"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/self_similarity_strategy.py",
+      "line_count": 526,
+      "sha256": "3d70cd2e3b63f5fbdeacb08b338b97db3bc5e55221adf5b94f655491a469bbaf",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          526
+        ]
+      ],
+      "responsibility": "按历史同时间窗口统计相关性并提交交易，管理出场和日志",
+      "checks": [
+        "时间窗仅选过往日期、前向收益计算及样本边界",
+        "订单、止盈止损及期末状态"
+      ],
+      "callers_or_tests": [
+        "SimilarityEngine.evaluate",
+        "SelfSimilarityStrategy.next/notify_order/stop"
+      ],
+      "finding_ids": [
+        "examples_backtest-10"
+      ],
+      "conclusion": "期末清仓报告问题"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/fnn_autoencoder.py",
+      "line_count": 330,
+      "sha256": "7575576829b2a60602a9f2d402c3edf167ae31d390ee4e8c285e8ac28bbe06b2",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          330
+        ]
+      ],
+      "responsibility": "确定性训练、缓存并按已实现标签切片滚动重训自编码器",
+      "checks": [
+        "cutoff 及训练样本资格、缓存键及权重读取",
+        "训练与 embedding 生命周期"
+      ],
+      "callers_or_tests": [
+        "RollingTrainer.advance_to",
+        "run._cache_key"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；未运行真实训练"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/fnn_embedding_strategy.py",
+      "line_count": 830,
+      "sha256": "843da7190d4b6c37cb8cece1ea3517b7b07d5a4ac91b857a319eac5ba60c25ac",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          830
+        ]
+      ],
+      "responsibility": "滑动窗口特征、过往标准化、相似检索、决策与 bracket 执行",
+      "checks": [
+        "标签可用时间与 query 排除",
+        "ATR 历史 true range、保护价格和订单通知"
+      ],
+      "callers_or_tests": [
+        "FnnRetrievalEngine.evaluate",
+        "examples_backtest_probe_017_atr.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-11"
+      ],
+      "conclusion": "存在已索引问题"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/run.py",
+      "line_count": 682,
+      "sha256": "c69359f7e141be07e98deaa9a9964e62febb465aa3152dfd0cfa9826b6be762c",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          682
+        ]
+      ],
+      "responsibility": "构建引擎、滚动训练器，执行回测、网格与诊断并生成统计",
+      "checks": [
+        "缓存身份、起止日期与策略参数",
+        "期末持仓与清仓结果口径"
+      ],
+      "callers_or_tests": [
+        "FnnEmbeddingStrategy.stop",
+        "build_result_payload"
+      ],
+      "finding_ids": [
+        "examples_backtest-10"
+      ],
+      "conclusion": "存在已索引问题"
+    },
+    {
+      "path": "examples/backtest/018_sma_crossover/run.py",
+      "line_count": 98,
+      "sha256": "12172f8a1f5c9f11010984c0dc7c4d1e5a75c6426de80c116497bfcfa36b2e18",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "responsibility": "读取显式配置和 CSV 并启动均线交叉回测",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/018_sma_crossover/sma_crossover_strategy.py",
+      "line_count": 124,
+      "sha256": "30235d7eee4d5cada17ea227de5b542cf9786971d9f14cd50343a281adb4ad63",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "responsibility": "参数化多空均线交叉的仅做多策略",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_test.py",
+      "line_count": 482,
+      "sha256": "3ca7c2070b955df47a6fa87c8af13b6123f223a29b3d70844f8541afa7b7e8a8",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          482
+        ]
+      ],
+      "responsibility": "DOGE 布林带样本外测试和绘图",
+      "checks": [
+        "训练/测试时段、持仓与手续费",
+        "Sharpe 接口及绘图参数和统计口径"
+      ],
+      "callers_or_tests": [
+        "SharpeRatio._timeframe_ratio",
+        "examples_backtest_probe_019_sharpe.py",
+        "examples_backtest_probe_019_plot.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-12",
+        "examples_backtest-13",
+        "examples_backtest-14"
+      ],
+      "conclusion": "存在已索引问题"
+    },
+    {
+      "path": "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_train.py",
+      "line_count": 635,
+      "sha256": "8975beb10380dbcd8ff8d9591060fdef57033882d6c839ed6758be3f06fabf26",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          635
+        ]
+      ],
+      "responsibility": "DOGE 布林带训练网格与绩效优化",
+      "checks": [
+        "训练/测试时段、持仓与手续费",
+        "Sharpe 接口及绘图参数和统计口径"
+      ],
+      "callers_or_tests": [
+        "SharpeRatio._timeframe_ratio",
+        "examples_backtest_probe_019_sharpe.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-12"
+      ],
+      "conclusion": "存在已索引问题"
+    },
+    {
+      "path": "examples/backtest/020_bollinger_binance_optimizer/optimize_bollinger_strategy.py",
+      "line_count": 703,
+      "sha256": "7b4b4c29192344733fa67ba794a2fb3f876369d85d434ac276c1301fb898b45d",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          703
+        ]
+      ],
+      "responsibility": "Binance ZIP 数据加载、布林/ATR 策略和本地参数优化",
+      "checks": [
+        "日期过滤、CSV 时间、手续费和止损状态",
+        "优化参数及失败结果处理"
+      ],
+      "callers_or_tests": [
+        "load_binance_data",
+        "examples_backtest_probe_020.py"
+      ],
+      "finding_ids": [
+        "examples_backtest-15"
+      ],
+      "conclusion": "结束日期截断当日绝大多数分钟行情"
+    },
+    {
+      "path": "examples/backtest/021_premium_rate_crossover/run.py",
+      "line_count": 468,
+      "sha256": "9ae4ceffe85014c23716bf5f48ea8d9521afba9f6c46e88aaaf998436f4debb3",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          468
+        ]
+      ],
+      "responsibility": "可转债溢价率均线交叉、绩效和本地图表",
+      "checks": [
+        "扩展字段映射、订单状态、佣金和收益绘图",
+        "外部文件路径与非交互输出"
+      ],
+      "callers_or_tests": [
+        "PremiumRateCrossoverStrategy.next",
+        "run_strategy",
+        "plot_results"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认核心缺陷；未读取数据文件"
+    },
+    {
+      "path": "examples/backtest/022_cryptohftdata_sma/run.py",
+      "line_count": 86,
+      "sha256": "50f19e08946ab5f80576447a4c52975fa5e0e743e024e26cec4c5d84258ee578",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "显式启用远端行情后执行 SMA 示例",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/023_mixed_mode_backtest/run.py",
+      "line_count": 186,
+      "sha256": "08217e9925e98b295242f30520cf83228fa574bb31664bc92234b4b6e99aafbe",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          186
+        ]
+      ],
+      "responsibility": "本地合成 Tick 和 bar 的混合策略及执行示例",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [
+        "examples_backtest-07"
+      ],
+      "conclusion": "存在仓位及成交统计问题"
+    },
+    {
+      "path": "examples/backtest/024_bond_two_factor_rank_legacy/optimize_strategy.py",
+      "line_count": 560,
+      "sha256": "dd583a6d9b08dc32fc0bd0fd7bbe32761ec7fd2fadae0e0adcfd1e2a7d8ced00",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          560
+        ]
+      ],
+      "responsibility": "历史可转债双因子排名和独立回测入口",
+      "checks": [
+        "首 bar、未来日期和价格读取",
+        "低因子排序方向及资产数上限、费用配置"
+      ],
+      "callers_or_tests": [
+        "BondConvertTwoFactor.next",
+        "run_test_strategy",
+        "001 对应策略"
+      ],
+      "finding_ids": [
+        "examples_backtest-01",
+        "examples_backtest-02",
+        "examples_backtest-03",
+        "examples_backtest-04"
+      ],
+      "conclusion": "同 001 的四项问题均存在，硬上限为 61 只"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/_iteration49_factor_asset_batch.py",
+      "line_count": 206,
+      "sha256": "867e5dbd00bfe910dcac865ceb21907edbead75e66c3a9e1cc18dbc68088268f",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          206
+        ]
+      ],
+      "responsibility": "按资产批次收集因子并检查元数据、无委托与引用释放",
+      "checks": [
+        "因子前置长度、逐 bar 和一次性计算",
+        "资产顺序、研究窗口及标签一致性"
+      ],
+      "callers_or_tests": [
+        "run_batched_factor_collection",
+        "run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码检查未确认缺陷，因子数值等价性未另行实测"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/close_ma_factor_strategy.py",
+      "line_count": 82,
+      "sha256": "910758794ab31a80b29a58b6d86a40615a1e305785bd5f49ff47be425ea81fbd",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "声明收盘价除 SMA 的单因子",
+      "checks": [
+        "因子前置长度、逐 bar 和一次性计算",
+        "资产顺序、研究窗口及标签一致性"
+      ],
+      "callers_or_tests": [
+        "run_batched_factor_collection",
+        "run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码检查未确认缺陷，因子数值等价性未另行实测"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/run.py",
+      "line_count": 545,
+      "sha256": "a54b05dbf70d5e8e61fc9d365448f77db6389e9390f8600b55330d5ce421be61",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          545
+        ]
+      ],
+      "responsibility": "研究行情网格、因子收集和离线评估命令入口",
+      "checks": [
+        "因子构建/批次身份、分段和研究网格",
+        "离线 panel、输出状态与错误码",
+        "两份文件全文 diff 并检查各自因子差异"
+      ],
+      "callers_or_tests": [
+        "_iteration49_factor_asset_batch",
+        "FactorStrategy",
+        "FactorPanel.from_csv"
+      ],
+      "finding_ids": [
+        "F78-30"
+      ],
+      "conclusion": "离线 panel 路径受已登记 F78-30 影响；未执行真实数据评估"
+    },
+    {
+      "path": "examples/backtest/026_factor_multi/multi_factor_strategy.py",
+      "line_count": 279,
+      "sha256": "b795bd5dfa8939210a738c53575de0e18e6327365bcfbbbda6b359d9f6ef9f47",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          279
+        ]
+      ],
+      "responsibility": "声明 close/SMA、ROC、KDJ 三个因子",
+      "checks": [
+        "因子前置长度、逐 bar 和一次性计算",
+        "资产顺序、研究窗口及标签一致性"
+      ],
+      "callers_or_tests": [
+        "run_batched_factor_collection",
+        "run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码检查未确认缺陷，因子数值等价性未另行实测"
+    },
+    {
+      "path": "examples/backtest/026_factor_multi/run.py",
+      "line_count": 555,
+      "sha256": "8d10256dd485e9a243e2f60ed3e30cf227b41a0a7e9c0bf3564be0577de0e902",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          555
+        ]
+      ],
+      "responsibility": "研究行情网格、因子收集和离线评估命令入口",
+      "checks": [
+        "因子构建/批次身份、分段和研究网格",
+        "离线 panel、输出状态与错误码",
+        "两份文件全文 diff 并检查各自因子差异"
+      ],
+      "callers_or_tests": [
+        "_iteration49_factor_asset_batch",
+        "FactorStrategy",
+        "FactorPanel.from_csv"
+      ],
+      "finding_ids": [
+        "F78-30"
+      ],
+      "conclusion": "离线 panel 路径受已登记 F78-30 影响；未执行真实数据评估"
+    },
+    {
+      "path": "examples/backtest/027_alpha003_panel_acceptance/run.py",
+      "line_count": 341,
+      "sha256": "00665d365fbc04c4ffcc7ec1396b93e28618bf26e2a2490ffea0464c93126ae4",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          341
+        ]
+      ],
+      "responsibility": "按观察日历构建 Alpha003 因子面板及结果导出",
+      "checks": [
+        "因子身份、网格和无订单记录",
+        "参数模式和结果输出"
+      ],
+      "callers_or_tests": [
+        "FactorStrategy",
+        "get_alpha(3)"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；未运行真实数据"
+    },
+    {
+      "path": "examples/backtest/027_alpha003_panel_acceptance/run_daily.py",
+      "line_count": 1360,
+      "sha256": "ac626600dcfcc56ff2aaf8ddc2a3cd84070faacc948dd31e2074a66bcf8fcbc9",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          340
+        ],
+        [
+          341,
+          680
+        ],
+        [
+          681,
+          1020
+        ],
+        [
+          1021,
+          1360
+        ]
+      ],
+      "responsibility": "按日分块构建 Alpha003 完整面板，独立 oracle 核对和恢复",
+      "checks": [
+        "输入及代码身份哈希、分块预热和原子持久化",
+        "完整截面和独立秩相关 oracle 的数值/缺失口径",
+        "worker 产物身份、恢复与完成状态"
+      ],
+      "callers_or_tests": [
+        "_run_parent",
+        "_run_worker",
+        "_verify_chunk",
+        "_oracle"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；未运行真实数据和全量验收"
+    },
+    {
+      "path": "examples/backtest/legacy_channel_adapter.py",
+      "line_count": 79,
+      "sha256": "41d9e541679a95cf479e6d3e118751387be8da5a25c02890ea1fb5740ebed4a8",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "将历史内存通道转为按品种类型分组的事件工厂",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    },
+    {
+      "path": "examples/backtest/memory_sources.py",
+      "line_count": 27,
+      "sha256": "883802635be3311cd28a122b95f60d24b757cea5826faa4e56398117021dd6ec",
+      "status": "reviewed",
+      "batch": "examples_backtest",
+      "read_ranges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "responsibility": "生成可重复读取的内存事件迭代工厂",
+      "checks": [
+        "策略信号、API 路径和生命周期",
+        "仓位/订单状态、结果输出和边界"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "相关 broker/strategy 公开 API"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题；无远程访问，非全部场景执行"
+    }
+  ],
+  "findings": [
+    {
+      "id": "examples_backtest-01",
+      "title": "双低策略首根 bar 无条件读取上一根导致回测中断",
+      "path": "examples/backtest/001_multi_extend_data/strategy_multi_extend_data.py",
+      "start_line": 97,
+      "end_line": 97,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "001 run.py 默认 Cerebro 运行，数据从第一根 bar 开始调度策略。",
+      "call_chain": "run -> Cerebro.run -> strategy.nextstart -> next -> datetime.date(-1)",
+      "evidence": "合成 4 日期、指数及两资产 PandasData，通过真实 Cerebro 默认 runonce 执行，在首根 bar 抛 IndexError: array index out of range。pre_date 没有其他读取。 历史副本 024_bond_two_factor_rank_legacy/optimize_strategy.py:212 存在相同首根读取。",
+      "impact": "示例默认策略不能开始或产出回测结果。",
+      "fix": "移除未使用的前一日读取，或明确检查历史长度后访问。",
+      "acceptance": "公开合成数据从首根启动并完整结束，同时覆盖 runonce 和逐 bar。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_001.py"
+    },
+    {
+      "id": "examples_backtest-02",
+      "title": "双低策略选取价格与溢价更高的债券",
+      "path": "examples/backtest/001_multi_extend_data/strategy_multi_extend_data.py",
+      "start_line": 195,
+      "end_line": 202,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "首根历史读取问题修复后月末持仓选择，两个因子均越低越优。",
+      "call_chain": "next -> get_target_symbol -> rank(默认升序) -> sort_values(total_score, ascending=False) -> result[:num]",
+      "evidence": "合成实际 Cerebro 仅跳过首根后 2024-01-31 排名 low=(90,1) 得 1.0、high=(150,30) 得 2.0；实际列表为 high 再 low。 历史副本 024_bond_two_factor_rank_legacy/optimize_strategy.py:337-345 同样降序。",
+      "impact": "与文件首段、策略说明的低价格低溢价目标相反，持仓及回测收益错误。",
+      "fix": "按加权排名升序选择并保留确定性 tie-break。",
+      "acceptance": "合成低高及并列债券验证方向与稳定顺序。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_001_guard.py"
+    },
+    {
+      "id": "examples_backtest-03",
+      "title": "双低策略通过未来价格是否存在提前清仓",
+      "path": "examples/backtest/001_multi_extend_data/strategy_multi_extend_data.py",
+      "start_line": 165,
+      "end_line": 173,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "修复首根回测异常后，在预加载历史上某债券未来不足三条 bar。",
+      "call_chain": "next -> expire_order_close -> close[3] -> IndexError -> self.close",
+      "evidence": "策略读取未来第 3 根 close 的存在性，并在缺少时立即下单清仓；月末判断同样在第 102 行通过 datetime.date(1) 查看未来交易日。默认 Cerebro 预加载使此未来信息可用。 历史副本 024_bond_two_factor_rank_legacy/optimize_strategy.py:299 同样查未来 3 根。",
+      "impact": "已持仓债在离数据结束不足三根时基于未来样本边界提前退出，策略收益取决于截取窗口的未来末尾，不能视为可执行历史决策。",
+      "fix": "仅以当时已知的到期日、交易日历或截至当前时间的数据质量规则决定退出，禁止 future line 索引。",
+      "acceptance": "固定当前前缀改变或截断未来数据时，同一时点订单保持一致；在当时可知到期日场景补充测试。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "examples_backtest-04",
+      "title": "回测默认最多加入 11 只债且最后一只缺少手续费配置",
+      "path": "examples/backtest/001_multi_extend_data/run.py",
+      "start_line": 119,
+      "end_line": 127,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "数据集有 11 只以上符合条件的债，调用 run(max_bonds=None) 或显式请求超过 10 只。",
+      "call_chain": "run -> 遍历并 adddata -> added_count 加一 -> 大于 10 即 break -> addcommissioninfo",
+      "evidence": "第 11 只已 adddata 后直接 break，既绕过 125–127 手续费注册，也绕过传入的 max_bonds 设定；__main__ 明确调用 None。 历史副本 024_bond_two_factor_rank_legacy/optimize_strategy.py:439-443 同样在第 61 只之后提前退出，漏配置该只手续费。",
+      "impact": "资产池被静默截断，最后一只使用 broker 默认佣金参数，资产选择及收益与调用参数不符。",
+      "fix": "删除硬编码 break，以 max_bonds 控制，在加入每只数据时配置费用。",
+      "acceptance": "合成 12 只，验证 None 与 12 各加入 12 且均有预期手续费；max_bonds=3 仅添加 3。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "examples_backtest-05",
+      "title": "预计算 100ms 桶将未来成交价格提前到桶起点",
+      "path": "examples/backtest/003_hft_notebook_examples/prepare_data.py",
+      "start_line": 110,
+      "end_line": 126,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "准备 BTC basis 或 APT 数据，桶内同一 100ms 有多次价格且决策时间早于该桶最后一次价格。",
+      "call_chain": "_load_trade_price_series / _load_book_ticker_series -> _resample_last -> _save_basis_precompute / _save_apt_precompute -> BasisAlphaQuoteBuilder / APTQuoteBuilder._advance -> 报价",
+      "evidence": "合成输入 1.000000001 秒=100 和 1.090 秒=200，重采样输出时间 1.000 秒、值 200，真实 BasisAlphaQuoteBuilder 在 1.010 秒读取 last_spot=200。滚动均值/滞后不防止当前桶最后值进入 basis 或 spot return。",
+      "impact": "策略在桶结束前看到未来数据，污染报价及高频回测与比较结论。",
+      "fix": "输出时刻采用桶结束（或实际最后事件时刻）并在该时刻可用，或在每次决策时仅使用截至该时间的最后事件；重算所有预计算输入。",
+      "acceptance": "改变桶内决策时点后的事件值时，之前的预计算和报价不变；覆盖边界、basis 和 APT。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_003.py"
+    },
+    {
+      "id": "examples_backtest-06",
+      "title": "默认 BTC 准备日期与策略运行器固定目录不一致",
+      "path": "examples/backtest/003_hft_notebook_examples/prepare_data.py",
+      "start_line": 46,
+      "end_line": 46,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "使用默认 --btc-date 准备 BTC basis/APT 输入后，按默认参数或 --data-root 运行 BTC 策略。",
+      "call_chain": "prepare_data.main 默认 btc_date=2024-09-01 -> _prepare_btc_alpha_dataset 输出 btcusdt_20240901 -> common.default_paths 固定寻找 btcusdt_20240102/BTCUSDT_20240102.npz",
+      "evidence": "解析器及 common.py:14-40 明确分别固定 2024-09-01 和 20240102；运行器未提供日期选择参数。",
+      "impact": "即便默认准备成功，运行器也找不到生成的输入而报告 BLOCKED；用户需额外指定 --btc-date 2024-01-02 才匹配。",
+      "fix": "共享同一日期默认值并允许运行器选择日期，以准备输出 manifest 或公共配置定位路径。",
+      "acceptance": "合成输入下默认准备后直接运行器预检通过，覆盖非默认日期和两种 BTC 策略。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "examples_backtest-07",
+      "title": "事件策略把委托当成交并维护虚构仓位",
+      "path": "examples/backtest/023_mixed_mode_backtest/run.py",
+      "start_line": 85,
+      "end_line": 93,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "买单因资金不足等原因失败，或者仅部分成交；之后价格触发反向信号。011 的 tick_backtest.py:68-76、orderbook_backtest.py:83-92 具有同样机制。",
+      "call_chain": "notify_bar -> buy/sell 返回后立即修改 self.pos 与 self.trades -> 后续 notify_bar 依虚构仓位决定反向委托 -> stop/main 报告成交数",
+      "evidence": "真实 MixStore/MixBroker 使用示例生成的合成数据、现金 0：买单未成交，随后卖单成交开空 -0.1；策略报告 2 trades、pos=0，broker order_history 仅 1 笔卖出且持仓 -0.1。默认样本足额资金可运行但不能覆盖失败分支。",
+      "impact": "错误的自维护仓位可导致意外反向开仓，成交统计失真；011 两种示例同样在发送后立即更新，不依据通知。",
+      "fix": "维护在途委托，依据成交或 broker 仓位更新状态并正确处理拒绝、取消与部分成交；交易数按明确定义的成交事件统计。",
+      "acceptance": "合成资金不足、拒单、部分成交和正常双向成交，验证策略持仓与 broker 一致，失败买单后不得错误发出卖单，成交计数与实际结果一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_023.py"
+    },
+    {
+      "id": "examples_backtest-08",
+      "title": "配对强制交易只检查最后终态，单腿拒绝仍标记已开仓",
+      "path": "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "start_line": 998,
+      "end_line": 1009,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "强制配对开仓时 A 腿先拒绝、B 腿后完成；强制平仓同类路径也只检查最后一单。",
+      "call_chain": "notify_order -> 清除 pending_refs -> after_terminal_order: 累积每个 terminal ref，直到最后一单时只检查最后 order.status -> phase=open",
+      "evidence": "合成真实 after_terminal_order 方法，第一笔 status=Rejected 时另一笔仍 pending，第二笔 status=Completed 后，得到 _forced_phase=open、_observed_open_pair=True；三个 5s 回测策略文件相同哈希。 mixbroker_pair_arbitrage/pair_mix_arbitrage_strategy.py:743-753 和 tickbroker_pair_arbitrage/pair_tick_arbitrage_strategy.py:687-697 采用同样的最终单检查逻辑。",
+      "impact": "仅一腿持仓却声称配对已开启，后续可尝试平掉未持仓一腿，roundtrip 和停止条件不可信；实际订单约束取决于 Broker。",
+      "fix": "逐腿保存完整终态及实际成交数量，成功转态前验证两腿均满足目标持仓；单腿失败进入明确未配平状态并安全处理。",
+      "acceptance": "分别先后顺序注入拒绝、取消、部分成交和两腿成功，验证不能误报 open/roundtrip，也不能超出可平数量。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_007.py"
+    },
+    {
+      "id": "examples_backtest-09",
+      "title": "MixBroker 五秒示例在 bar 开始时投递完整收盘价",
+      "path": "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/run.py",
+      "start_line": 180,
+      "end_line": 186,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "scenario 使用 5 秒 bar，策略 bar_source=channel_bar 或 bar_event；相同构造也在 mixbroker_5s_single_symbol/run.py。",
+      "call_chain": "build_mix_backtest_channel -> _build_bar_events -> BarEvent(timestamp=start+offset, close=当前完整bar收盘价) -> legacy_channel_adapter -> MixStore -> notify_bar -> on_completed_bar；同一源 _build_ticks_from_bars 将收盘 tick 放在 start+offset+bar_seconds−0.001。",
+      "evidence": "合成 5 秒 bar offset=0、open=100、close=200：完整 BarEvent timestamp=1000、close=200，而同根派生 tick 价格 200 timestamp=1004.999。",
+      "impact": "策略在同根最后 tick 之前获得完整收盘、高低价，可提前近 5 秒计算均线或价差，污染订单和回测结果。",
+      "fix": "统一 offset 的事件时间定义，仅在 bar 收盘确认后投递完整 bar，并确定同时间的 tick 与 bar 排序。",
+      "acceptance": "逐事件验证 bar 前不暴露该 bar 收盘与极值；改变未来 bar 尾部时此前决策不变，覆盖双标的和单标的。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_007_bar_time.py"
+    },
+    {
+      "id": "examples_backtest-10",
+      "title": "自相似回测报告虚构期末强制清仓",
+      "path": "examples/backtest/016_self_similarity/run.py",
+      "start_line": 302,
+      "end_line": 302,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "回测最后一根 bar 后仍有未平仓位。",
+      "call_chain": "run_single -> Cerebro.run -> SelfSimilarityStrategy.stop 仅关闭日志 -> build_result_payload 根据 strat.position 写 forced_liquidation_count=1",
+      "evidence": "真实 Cerebro 使用 4 根合成 bar 和恒定买入引擎、持有周期 100、无 bracket：结束实际 position=1、closed_trades=0，但结果 forced_liquidation_count=1。 017_fnn_embedding/run.py:379 和策略 stop 使用同一错误计数方式。",
+      "impact": "结果称已强制平仓，实际仍持仓且未计算平仓成本/闭合交易；优化结果亦使用该字段。",
+      "fix": "若合同要求清仓，提供可执行的结束清仓并基于真实成交统计；否则将其改为未平仓计数，并清楚说明期末价值为盯市。",
+      "acceptance": "覆盖末期有/无持仓，核对真实成交、仓位、佣金及计数，禁止仅凭持仓宣称清仓完成。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_016.py"
+    },
+    {
+      "id": "examples_backtest-11",
+      "title": "FNN 保护价 ATR 对历史 bar 使用下一根收盘",
+      "path": "examples/backtest/017_fnn_embedding/fnn_embedding_strategy.py",
+      "start_line": 712,
+      "end_line": 719,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "前 14 根 OHLC=100、当前 bar OHLC=110 的历史跳空；use_bracket=True，ATR floor 参与价格。",
+      "call_chain": "next -> _update_atr_fast（逆向遍历，每次把当前 bar close 留作下一次历史 bar 的 prev_close）-> _on_entry_filled -> stop_take_prices_floored",
+      "evidence": "15 根合成 line：正确当前及前 13 根 true range 之和为 10，均值 10/14；真实方法返回 20/14，跳空多算一次。",
+      "impact": "ATR 偏高或偏低，保护止盈止损触发价和回测交易不正确。",
+      "fix": "每一根 bar 的 TR 与同一根之前的收盘价比较，需要至少 n+1 根可用历史，边界时按明确合同处理。",
+      "acceptance": "合成向上/向下跳空、逐步连续与不足历史场景，与逐 bar 标准 TR 算术均值比较，并验证 bracket 使用该数值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_017_atr.py"
+    },
+    {
+      "id": "examples_backtest-12",
+      "title": "布林带分钟 Sharpe 缺少年度因子，优化静默改按收益选参",
+      "path": "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_train.py",
+      "start_line": 231,
+      "end_line": 231,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "任何训练或测试回测使用当前 SharpeRatio，配置 annualize=True 和 Minutes 而未传 factor；test.py:202-203 相同。",
+      "call_chain": "run_backtest -> SharpeRatio._timeframe_ratio -> _resolve_factor 无分钟默认 -> 返回 None -> optimize_parameters 的 valid_results 为空而改用 total_return",
+      "evidence": "真实策略和 Cerebro，100 根合成 15 分钟价格运行，产生 16 笔交易但 sharpe_ratio=None；SharpeRatio 源码对未指定年度因子的 subday 年化直接返回 None。",
+      "impact": "训练无法按预期的 Sharpe 选择最优参数，测试的 Sharpe 始终缺失，报告优化目标静默变化。",
+      "fix": "按所用 15 分钟加密市场日历设置正确 timeframe/compression 及年度周期数 factor，明确实际选参指标。",
+      "acceptance": "合成已知收益序列与手算年化一致，并验证训练确按 Sharpe 排序；显式缺失因子失败提示。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_019_sharpe.py"
+    },
+    {
+      "id": "examples_backtest-13",
+      "title": "标称 2025 样本外测试包含后续年份",
+      "path": "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_test.py",
+      "start_line": 388,
+      "end_line": 389,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "输入包括 2026 行，文件名明确包含截至 2026-01-26。",
+      "call_chain": "main -> load_data -> df[df.index >= 2025-01-01] -> run_backtest -> test_2025_metrics.csv",
+      "evidence": "筛选无上界，但脚本及输出重复标称 2025；2026 日期满足该谓词。",
+      "impact": "2025 测试指标与比较包含 2026 数据，时间范围不符合报告且无法按所述实验复现。",
+      "fix": "采用 >=2025-01-01 且 <2026-01-01；输出实际首末时刻。",
+      "acceptance": "合成 2024/2025/2026 边界输入，断言只纳入 2025。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "examples_backtest-14",
+      "title": "权益图将 DOGE 价格与资金画在同一个坐标轴",
+      "path": "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_test.py",
+      "start_line": 284,
+      "end_line": 316,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "生成测试 HTML 交互图，价格与约 100 万初始资金数值数量级差异很大。",
+      "call_chain": "plot_equity_curve -> make_subplots 未启用 secondary_y -> add_trace 在 row=1 col=1 重置 yaxis -> update_yaxes secondary_y=True 找不到右侧轴",
+      "evidence": "用合成单点数据调用原函数（禁用 show）：Portfolio Value、BTC Price 两条 trace 均为 y；y2 属于第二行收益率，未建立价格右轴。",
+      "impact": "价格曲线在权益量级下几乎不可见，图表无法正确比较价格走势。",
+      "fix": "在第一行 specs 设置 secondary_y=True，add_trace 显式 secondary_y=True 并以输入资产命名。",
+      "acceptance": "合成数据验证两条 trace 使用不同坐标轴、右轴标价，其他两行布局正常。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_019_plot.py"
+    },
+    {
+      "id": "examples_backtest-15",
+      "title": "优化器 end-date 仅包含指定日零点 bar",
+      "path": "examples/backtest/020_bollinger_binance_optimizer/optimize_bollinger_strategy.py",
+      "start_line": 122,
+      "end_line": 123,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "使用公开 CLI --end-date YYYY-MM-DD 过滤日内分钟 bar。",
+      "call_chain": "main -> run_optimization -> load_binance_data -> combined.datetime <= end_date（日期解析为当日 00:00）",
+      "evidence": "本地合成 ZIP 含 2023-12-31 00:00 和 23:45 两条记录；start/end 均为 2023-12-31 时只保留 00:00。",
+      "impact": "日内策略错过结束日剩余行情，收益和优化结果不符合给定的日期范围。",
+      "fix": "日期-only 结束边界使用次日 00:00 的半开区间；如接受具体时间则明确该时刻语义。",
+      "acceptance": "合成 00:00、23:45 和次日 00:00 边界分别保留、保留、排除。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_backtest_probe_020.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "examples/backtest/017_fnn_embedding/run.py",
+      "line": 170,
+      "question": "缓存键仅包括数据路径、日期、窗口及训练参数；不同 horizon 或同路径数据变更可能复用旧权重。尚未以端到端真实训练确认交易影响。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_001.py",
+      "result": "真实 Cerebro 首根 IndexError；合成数据，无私密输入"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_001_guard.py",
+      "result": "仅跳过首根后，high 排在 low 之前"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_003.py",
+      "result": "1.010 秒 builder 消费 1.090 秒价格 200"
+    },
+    {
+      "command": "conda run -n base python examples/backtest/004_midfreq_demo/run.py",
+      "result": "合成事件执行成功，买卖完成，期末现金 981"
+    },
+    {
+      "command": "conda run -n base python examples/backtest/005_midfreq_arbitrage/run.py",
+      "result": "合成事件执行成功，两腿开平完成，期末现金 999"
+    },
+    {
+      "command": "conda run -n base python examples/backtest/006_plots/plot_plotly_example.py --output /tmp/backtrader-ocr-full-20261130/examples_backtest_plotly.html",
+      "result": "合成数据策略完成并在 /tmp 产生 HTML"
+    },
+    {
+      "command": "conda run -n base python examples/backtest/023_mixed_mode_backtest/run.py --output-dir /tmp/backtrader-ocr-full-20261130/examples_backtest_mixed",
+      "result": "默认合成事件运行并报告两笔交易"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_023.py",
+      "result": "零现金时成交数与真实仓位不一致并误开空仓"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_007.py",
+      "result": "首腿拒绝、第二腿完成后错误进入 open"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_007_bar_time.py",
+      "result": "bar timestamp 1000 收盘 200；相同收盘 tick timestamp 1004.999"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_016.py",
+      "result": "仓位 1、闭合交易 0，但 forced_liquidation_count=1"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_017_atr.py",
+      "result": "真实 ATR 方法 1.428571，标准计算 0.714286"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_019_sharpe.py",
+      "result": "合成 16 trades, sharpe None"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_019_plot.py",
+      "result": "价格与权益均绑定 y，无右轴"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_backtest_probe_020.py",
+      "result": "合成当日 00:00、23:45 仅保留前者"
+    },
+    {
+      "command": "SHA-256 and line-count verification over batch manifest",
+      "result": "70/70 文件字节哈希及行数匹配，25,962 行"
+    }
+  ],
+  "gaps": [
+    "本批不读取实际配置、私密数据或账户，不执行联网脚本；除报告列出的合成验证外，示例实际外部数据、可选 hftbacktest 引擎和完整回测结果未行为验证。",
+    "用户后续排除测试审核；examples/ 下已完成的历史示例/测试式文件证据保留，没有进一步阅读或运行测试目录。"
+  ]
+}

@@ -1,0 +1,9 @@
+import importlib.util,sys
+spec=importlib.util.spec_from_file_location('barrier_fixture','tests/unit/feeds/test_barrier.py')
+m=importlib.util.module_from_spec(spec); sys.modules[spec.name]=m; spec.loader.exec_module(m)
+b=m._barrier()
+for s,seal in [('F',.5),('C',.6),('P',.7)]:
+    bar=m._bar(s,seal=seal,open=100,high=11,low=9,close=200)
+    result=b.ingest(bar)
+    print(s,result.reason)
+print('last decision close:',result.decision_input.bars['F'].close if result.decision_input else None)

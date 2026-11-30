@@ -1,0 +1,1578 @@
+{
+  "batch": "alpha1",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/research/alpha101/__init__.py",
+      "line_count": 344,
+      "sha256": "a004c32ac7952ad25b9b9301b8747c8a07d124f517147b89ac72c23d2f46bad1",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          344
+        ]
+      ],
+      "responsibility": "集中导入 101 个原生类，提供不可变 ID 注册表、严格类型查询与公开导出",
+      "checks": [
+        "逐项核对 ID/类映射、升序列表、bool/非 int 和越界行为、__all__ 与导入一致"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_alpha101_native_promotion.py:test_public_registry_aliases_and_direct_factor_subclasses_cover_all_formulas",
+        "tests/unit/test_alpha101_native_promotion.py:test_registry_is_immutable_and_rejects_invalid_ids"
+      ],
+      "finding_ids": [],
+      "conclusion": "注册表及公开身份检查通过。",
+      "observed_sha256": "a004c32ac7952ad25b9b9301b8747c8a07d124f517147b89ac72c23d2f46bad1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha087.py",
+      "line_count": 109,
+      "sha256": "6b8379194c72773692eaf907c2bc4b7c878af4b09f5adced29bfbe4c1d4ff5e1",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "responsibility": "Alpha087：Alpha #87: maximum of a weighted-price rank and industry-neutral branch.",
+      "checks": [
+        "字段 ('close', 'vwap', 'dollar_volume', 'adv81', 'industry')；lookback_h=108；节点包含 Subtract, Multiply, Add, Delta, DecayLinear, CrossSectionalRank, IndNeutralize, RollingCorrelation, Abs, TsRank, Maximum",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "6b8379194c72773692eaf907c2bc4b7c878af4b09f5adced29bfbe4c1d4ff5e1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha085.py",
+      "line_count": 102,
+      "sha256": "881728b80471e0d495c94eeaa6cce24632cb5f0759578ed0cb0c54256193e033",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "Alpha085：Alpha #85: ordinary power of two ranked rolling correlations.",
+      "checks": [
+        "字段 ('high', 'close', 'low', 'volume', 'dollar_volume', 'adv30')；lookback_h=37；节点包含 Subtract, Multiply, Add, RollingCorrelation, CrossSectionalRank, Divide, TsRank, Power",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "881728b80471e0d495c94eeaa6cce24632cb5f0759578ed0cb0c54256193e033"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha031.py",
+      "line_count": 100,
+      "sha256": "c9e0b109275bf4151314de2bea32f6f38396efa23362c1b8ab0109bef4fd5322",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "responsibility": "Alpha031：AF46-031: nested rank/decay terms plus a scaled ADV/low correlation sign.",
+      "checks": [
+        "字段 ('close', 'low', 'dollar_volume', 'adv20')；lookback_h=30；节点包含 Delta, CrossSectionalRank, Multiply, DecayLinear, RollingCorrelation, CrossSectionalScale, Sign, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "c9e0b109275bf4151314de2bea32f6f38396efa23362c1b8ab0109bef4fd5322"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha074.py",
+      "line_count": 96,
+      "sha256": "ace2bfa265a825816b5d17c9fdc9de0a56521754ddbc8ffef8eb67db1996be11",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "Alpha074：Native implementation of Alpha074.",
+      "checks": [
+        "字段 ('close', 'high', 'vwap', 'volume', 'dollar_volume', 'adv30')；lookback_h=79；节点包含 RollingSum, RollingCorrelation, CrossSectionalRank, Multiply, LessThan, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "ace2bfa265a825816b5d17c9fdc9de0a56521754ddbc8ffef8eb67db1996be11"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha095.py",
+      "line_count": 95,
+      "sha256": "ad3a74258d714e46a019c08a52b565658c3dfe5fc483d09132ee7b2ea10cfe64",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "Alpha095：Alpha #95: compare the open range rank with a powered TS rank.",
+      "checks": [
+        "字段 ('open', 'high', 'low', 'dollar_volume', 'adv40')；lookback_h=78；节点包含 TsMin, Subtract, CrossSectionalRank, Divide, RollingSum, RollingCorrelation, Power, TsRank, LessThan, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "ad3a74258d714e46a019c08a52b565658c3dfe5fc483d09132ee7b2ea10cfe64"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha060.py",
+      "line_count": 94,
+      "sha256": "31ee9a74b76b7f9eef7b89648c77895f0712cdf4afb58fc8c7643e4c54ecb135",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "Alpha060：Alpha#60: difference of scaled ranked money-flow and argmax signals.",
+      "checks": [
+        "字段 ('close', 'low', 'high', 'volume')；lookback_h=9；节点包含 Subtract, Divide, Multiply, CrossSectionalRank, CrossSectionalScale, TsArgMax",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "31ee9a74b76b7f9eef7b89648c77895f0712cdf4afb58fc8c7643e4c54ecb135"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha063.py",
+      "line_count": 93,
+      "sha256": "ecdfde1a394d72bb4f1412d56e3b4d5dd79684d6ce854c936577d7fa31ea3433",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "Alpha063：AF46-063: industry-neutral delta versus long ADV correlation branch.",
+      "checks": [
+        "字段 ('close', 'vwap', 'open', 'dollar_volume', 'adv180', 'industry')；lookback_h=238；节点包含 IndNeutralize, Delta, DecayLinear, CrossSectionalRank, Multiply, Add, RollingSum, RollingCorrelation, Subtract",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "ecdfde1a394d72bb4f1412d56e3b4d5dd79684d6ce854c936577d7fa31ea3433"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha039.py",
+      "line_count": 91,
+      "sha256": "43ee57364a40fc5571fe0db2847b5c6842c3c4433852cafff3f26aea39e047a7",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "responsibility": "Alpha039：AF46-039: ranked seven-grid price change, decay gate, and 250-grid return sum.",
+      "checks": [
+        "字段 ('close', 'volume', 'dollar_volume', 'adv20')；lookback_h=250；节点包含 Divide, DecayLinear, CrossSectionalRank, Subtract, Delta, Multiply, RollingSum, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "43ee57364a40fc5571fe0db2847b5c6842c3c4433852cafff3f26aea39e047a7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha066.py",
+      "line_count": 91,
+      "sha256": "946c25e68466e4e94191f35042af097e98061ffdd141ad5835f7acf6eec5bad3",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "responsibility": "Alpha066：Native implementation of Alpha066.",
+      "checks": [
+        "字段 ('vwap', 'low', 'open', 'high')；lookback_h=15；节点包含 Delta, DecayLinear, CrossSectionalRank, Multiply, Add, Subtract, Divide, TsRank",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "946c25e68466e4e94191f35042af097e98061ffdd141ad5835f7acf6eec5bad3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha082.py",
+      "line_count": 89,
+      "sha256": "c54023c106ea2025533799b3eada5c9212f28cfa5f21b54fa210828962c53ac2",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "responsibility": "Alpha082：Alpha #82: pointwise minimum of a ranked open change and sector branch.",
+      "checks": [
+        "字段 ('open', 'volume', 'sector')；lookback_h=33；节点包含 Delta, DecayLinear, CrossSectionalRank, Multiply, Subtract, Add, IndNeutralize, RollingCorrelation, TsRank, Minimum",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "c54023c106ea2025533799b3eada5c9212f28cfa5f21b54fa210828962c53ac2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha069.py",
+      "line_count": 88,
+      "sha256": "9c9fa24f56f6eefa3bc47b7bfea3bc1067c00f169814c41208abbef09cedf14b",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "Alpha069：Native implementation of Alpha069.",
+      "checks": [
+        "字段 ('vwap', 'close', 'dollar_volume', 'adv20', 'industry')；lookback_h=30；节点包含 IndNeutralize, Delta, TsMax, CrossSectionalRank, Multiply, RollingCorrelation, TsRank, Power, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "9c9fa24f56f6eefa3bc47b7bfea3bc1067c00f169814c41208abbef09cedf14b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha098.py",
+      "line_count": 88,
+      "sha256": "5235e0a813316c7c923de9ba6e6aacf57d626ef5dd956676eea56434b7e9cdb0",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "Alpha098：Alpha #98: subtract a nested open/ADV argmin branch from a VWAP branch.",
+      "checks": [
+        "字段 ('vwap', 'open', 'dollar_volume', 'adv5', 'adv15')；lookback_h=52；节点包含 RollingSum, RollingCorrelation, DecayLinear, CrossSectionalRank, TsArgMin, TsRank, Subtract",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "5235e0a813316c7c923de9ba6e6aacf57d626ef5dd956676eea56434b7e9cdb0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha062.py",
+      "line_count": 87,
+      "sha256": "0f830ec5718cd2ef404e9377ac72d170e46661ed14b1475318e60b243841c81c",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "responsibility": "Alpha062：AF46-062: cross-ranked correlation versus nested comparison rank.",
+      "checks": [
+        "字段 ('open', 'high', 'low', 'vwap', 'dollar_volume', 'adv20')；lookback_h=48；节点包含 RollingSum, RollingCorrelation, CrossSectionalRank, Add, Divide, LessThan, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "0f830ec5718cd2ef404e9377ac72d170e46661ed14b1475318e60b243841c81c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha079.py",
+      "line_count": 86,
+      "sha256": "db21c976edd7a7c52e6a5129b47e4fc65dadfc4db77c7738eada488c68ee967c",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "Alpha079：Native implementation of Alpha079.",
+      "checks": [
+        "字段 ('close', 'open', 'vwap', 'dollar_volume', 'adv150', 'sector')；lookback_h=170；节点包含 Multiply, IndNeutralize, Delta, CrossSectionalRank, TsRank, RollingCorrelation, LessThan, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "db21c976edd7a7c52e6a5129b47e4fc65dadfc4db77c7738eada488c68ee967c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha073.py",
+      "line_count": 85,
+      "sha256": "2769eb6871b63b2c6e040b4fd5f23d9722fabee170439e8f6d1a0fcea99af086",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "Alpha073：Native implementation of Alpha073.",
+      "checks": [
+        "字段 ('vwap', 'open', 'low')；lookback_h=19；节点包含 Delta, DecayLinear, CrossSectionalRank, Multiply, Add, Divide, TsRank, Maximum",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "2769eb6871b63b2c6e040b4fd5f23d9722fabee170439e8f6d1a0fcea99af086"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha067.py",
+      "line_count": 83,
+      "sha256": "908c20cb256abfb2e4b43780dde8d35e45c277405fe34d615a3a5fdc715aecc7",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "responsibility": "Alpha067：AF46-067: ordinary power of ranks, then negate (no outer rank).",
+      "checks": [
+        "字段 ('high', 'vwap', 'dollar_volume', 'adv20', 'sector', 'subindustry')；lookback_h=24；节点包含 TsMin, Subtract, CrossSectionalRank, IndNeutralize, RollingCorrelation, Power, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness",
+        "tests/unit/test_alpha101_native_corrections.py:test_alpha067_has_no_rank_after_ordinary_power"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "908c20cb256abfb2e4b43780dde8d35e45c277405fe34d615a3a5fdc715aecc7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha092.py",
+      "line_count": 83,
+      "sha256": "9bb6667385a5bd7b81578582c30c8d2e80f004d237e508ae171106be7c94e710",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "responsibility": "Alpha092：AF46-092: pointwise minimum of two independently ranked time branches.",
+      "checks": [
+        "字段 ('open', 'high', 'low', 'close', 'dollar_volume', 'adv30')；lookback_h=45；节点包含 Add, Divide, LessThan, DecayLinear, TsRank, CrossSectionalRank, RollingCorrelation, Minimum",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "9bb6667385a5bd7b81578582c30c8d2e80f004d237e508ae171106be7c94e710"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha045.py",
+      "line_count": 82,
+      "sha256": "7cd93ac7fcc9f6e8963c883be02ecfeb18ef22c61cb45c50610c70cd545137b7",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "Alpha045：Alpha#45: nested ranks, delayed sum, and short rolling correlations.",
+      "checks": [
+        "字段 ('close', 'volume')；lookback_h=24；节点包含 Delay, RollingSum, Divide, CrossSectionalRank, RollingCorrelation, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "7cd93ac7fcc9f6e8963c883be02ecfeb18ef22c61cb45c50610c70cd545137b7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha083.py",
+      "line_count": 82,
+      "sha256": "50ea65bb6a47df709e039cbbe88eb2622d8273773aba5185be54164eb2f66d59",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "Alpha083：Alpha #83: delayed range rank, nested volume rank, and VWAP ratio.",
+      "checks": [
+        "字段 ('high', 'low', 'close', 'volume', 'vwap')；lookback_h=6；节点包含 Subtract, Divide, Delay, CrossSectionalRank, Multiply, RollingSum",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "50ea65bb6a47df709e039cbbe88eb2622d8273773aba5185be54164eb2f66d59"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha065.py",
+      "line_count": 81,
+      "sha256": "218da333d27f623361a89bcc9df3246e4c2d3b63f03e943946c2db6d1bbc5eff",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "responsibility": "Alpha065：Native implementation of Alpha065.",
+      "checks": [
+        "字段 ('open', 'vwap', 'dollar_volume', 'adv60')；lookback_h=71；节点包含 Multiply, Add, RollingSum, RollingCorrelation, CrossSectionalRank, TsMin, Subtract, LessThan",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "218da333d27f623361a89bcc9df3246e4c2d3b63f03e943946c2db6d1bbc5eff"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha049.py",
+      "line_count": 80,
+      "sha256": "c18bd9de721702a3482b9bdb0e057c00409b0d9f6d04323fab840efcf50f143d",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "Alpha049：Alpha#49: strict negative-slope threshold with a one-grid fallback.",
+      "checks": [
+        "字段 ('close',)；lookback_h=20；节点包含 Delay, Subtract, Divide, LessThan, Multiply, Where",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "c18bd9de721702a3482b9bdb0e057c00409b0d9f6d04323fab840efcf50f143d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha068.py",
+      "line_count": 80,
+      "sha256": "d73701fe7bfce8ec8d288ff76ae0e396a4c321b98e8a8c987e73c7eb0d0c1f41",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "Alpha068：Native implementation of Alpha068.",
+      "checks": [
+        "字段 ('high', 'close', 'low', 'dollar_volume', 'adv15')；lookback_h=33；节点包含 CrossSectionalRank, RollingCorrelation, TsRank, Multiply, Delta, LessThan, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "d73701fe7bfce8ec8d288ff76ae0e396a4c321b98e8a8c987e73c7eb0d0c1f41"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha048.py",
+      "line_count": 79,
+      "sha256": "218a39d9028698f3757aaa36fa1229bd11393abb80897ea25e11bd7a59246a6e",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "Alpha048：AF46-048: subindustry-neutralized long correlation divided by return power.",
+      "checks": [
+        "字段 ('close', 'subindustry')；lookback_h=251；节点包含 Delta, Delay, RollingCorrelation, Multiply, Divide, IndNeutralize, Power, RollingSum",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "218a39d9028698f3757aaa36fa1229bd11393abb80897ea25e11bd7a59246a6e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha086.py",
+      "line_count": 79,
+      "sha256": "bc391d816a5186d10a5b784352de3afb7bd77623cf271fb448e6fee46e15b047",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "Alpha086：Alpha #86: threshold the ranked open/close/VWAP expression by TS rank.",
+      "checks": [
+        "字段 ('close', 'open', 'vwap', 'dollar_volume', 'adv20')；lookback_h=56；节点包含 RollingSum, RollingCorrelation, TsRank, Add, Subtract, CrossSectionalRank, LessThan, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "bc391d816a5186d10a5b784352de3afb7bd77623cf271fb448e6fee46e15b047"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha017.py",
+      "line_count": 77,
+      "sha256": "e8be7132371a5dd1a33b1b4a02a2b4a9c61d67d79b08880025b545ef96ce5b64",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "responsibility": "Alpha017：Alpha #17: three cross-ranked branches, including dollar-volume ADV.",
+      "checks": [
+        "字段 ('close', 'volume', 'dollar_volume', 'adv20')；lookback_h=23；节点包含 TsRank, CrossSectionalRank, Multiply, Delta, Divide",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "e8be7132371a5dd1a33b1b4a02a2b4a9c61d67d79b08880025b545ef96ce5b64"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha034.py",
+      "line_count": 75,
+      "sha256": "7aa3feccf131b461239dd1ce91e2c0e48d490a7d7aa1b80ecddfe633dfd24d9e",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "responsibility": "Alpha034：AF46-034: ranked combination of relative volatility and close change ranks.",
+      "checks": [
+        "字段 ('close',)；lookback_h=5；节点包含 RollingStd, Divide, CrossSectionalRank, Subtract, Delta, Add",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "7aa3feccf131b461239dd1ce91e2c0e48d490a7d7aa1b80ecddfe633dfd24d9e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha094.py",
+      "line_count": 74,
+      "sha256": "7cca6e48ba2a5dde6fbf100f3ef51c13cf30b2b6548043412a4fc44ae690e694",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          74
+        ]
+      ],
+      "responsibility": "Alpha094：Alpha #94: ordinary power of VWAP range rank and a ranked TS branch.",
+      "checks": [
+        "字段 ('vwap', 'dollar_volume', 'adv60')；lookback_h=80；节点包含 TsMin, Subtract, CrossSectionalRank, TsRank, RollingCorrelation, Power, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "7cca6e48ba2a5dde6fbf100f3ef51c13cf30b2b6548043412a4fc44ae690e694"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha019.py",
+      "line_count": 72,
+      "sha256": "bb184b671894f30b4104c7d53b819105afac1c3fea395d5ac516ede2f835e48a",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "responsibility": "Alpha019：Alpha #19: seven-grid close direction times the ranked 250-grid return sum.",
+      "checks": [
+        "字段 ('close',)；lookback_h=250；节点包含 Delay, Subtract, Delta, Add, Sign, Multiply, RollingSum, CrossSectionalRank",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "bb184b671894f30b4104c7d53b819105afac1c3fea395d5ac516ede2f835e48a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha055.py",
+      "line_count": 71,
+      "sha256": "ea494b515c0e048dd159312b59a415c971f5d5b76321a7481768576634d5dbac",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "responsibility": "Alpha055：Alpha#55: rolling high/low channel rank correlated with ranked volume.",
+      "checks": [
+        "字段 ('close', 'low', 'high', 'volume')；lookback_h=16；节点包含 TsMin, TsMax, Subtract, Divide, CrossSectionalRank, RollingCorrelation, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "ea494b515c0e048dd159312b59a415c971f5d5b76321a7481768576634d5dbac"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha040.py",
+      "line_count": 67,
+      "sha256": "cadfbb3d98742aefb14bd5c1c4c526e6bcd25e0a43244350d3964f4baaf8ab4d",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "Alpha040：AF46-040: negative ranked high volatility times high/volume correlation.",
+      "checks": [
+        "字段 ('high', 'volume')；lookback_h=9；节点包含 RollingStd, CrossSectionalRank, Multiply, RollingCorrelation",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "cadfbb3d98742aefb14bd5c1c4c526e6bcd25e0a43244350d3964f4baaf8ab4d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha018.py",
+      "line_count": 66,
+      "sha256": "f09e48095b9be247da47262e8cde36be115b716ecc1f7bd97c58acc88126fe41",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "responsibility": "Alpha018：Alpha #18: negative rank of the sum of spread volatility, spread and correlation.",
+      "checks": [
+        "字段 ('close', 'open')；lookback_h=9；节点包含 Subtract, Abs, RollingStd, Add, RollingCorrelation, CrossSectionalRank, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "f09e48095b9be247da47262e8cde36be115b716ecc1f7bd97c58acc88126fe41"
+    },
+    {
+      "path": "backtrader/research/alpha101/_metadata.py",
+      "line_count": 65,
+      "sha256": "2b9e561e75b5bd28b1033837aad53a6aaeba46865498aaf3bb12d4f0dba34dc7",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "装饰并验证 native Alpha 声明的 ID、公式、历史、输入字段及默认配置",
+      "checks": [
+        "核对精确整型 ID 范围、非空公式、非负 H、字段元组和默认 operator/input policy；这些声明不证明数值结果"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对声明验证和调用；未新增确认问题。",
+      "observed_sha256": "2b9e561e75b5bd28b1033837aad53a6aaeba46865498aaf3bb12d4f0dba34dc7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha002.py",
+      "line_count": 64,
+      "sha256": "ed7a8f52a1fcf28033929c92bd70e0607080512a3d7030b46e8ddeed3dc502f9",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "responsibility": "Alpha002：AF46-002: two ranked series and six-grid rolling correlation.",
+      "checks": [
+        "字段 ('open', 'close', 'volume')；lookback_h=7；节点包含 Log, Delta, CrossSectionalRank, Subtract, Divide, RollingCorrelation, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "ed7a8f52a1fcf28033929c92bd70e0607080512a3d7030b46e8ddeed3dc502f9"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha027.py",
+      "line_count": 64,
+      "sha256": "321a3bb4c67f12b569e6486df389027619308abe68e9baca6862236d05e3458c",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "responsibility": "Alpha027：AF46-027: rank of a two-grid sum of cross-rank correlation.",
+      "checks": [
+        "字段 ('volume', 'vwap')；lookback_h=6；节点包含 CrossSectionalRank, RollingCorrelation, RollingSum, Divide, LessThan, Where",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "321a3bb4c67f12b569e6486df389027619308abe68e9baca6862236d05e3458c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha058.py",
+      "line_count": 64,
+      "sha256": "1cb0a6c2b09dd355013d87d660afe079db2e4468350675a41e8f785dfaadfef3",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "responsibility": "Alpha058：AF46-058: sector-neutral VWAP correlation, decay and time rank.",
+      "checks": [
+        "字段 ('vwap', 'volume', 'sector')；lookback_h=12；节点包含 IndNeutralize, RollingCorrelation, DecayLinear, TsRank, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "1cb0a6c2b09dd355013d87d660afe079db2e4468350675a41e8f785dfaadfef3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha010.py",
+      "line_count": 62,
+      "sha256": "20c27ed66d7e4f1d5314d6ab67c3cef6c1949b24e3e1719a94716eb99d0b6e95",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "responsibility": "Alpha010：Alpha #10: nested four-grid delta-extrema branch and cross-rank.",
+      "checks": [
+        "字段 ('close',)；lookback_h=4；节点包含 Delta, TsMin, GreaterThan, TsMax, LessThan, Multiply, Where, CrossSectionalRank",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "20c27ed66d7e4f1d5314d6ab67c3cef6c1949b24e3e1719a94716eb99d0b6e95"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha022.py",
+      "line_count": 62,
+      "sha256": "e370f09b98c4a12a919677e34911441f2d981e80228e060b47360e923b17970e",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "responsibility": "Alpha022：AF46-022: delta of high/volume correlation times ranked close volatility.",
+      "checks": [
+        "字段 ('high', 'volume', 'close')；lookback_h=19；节点包含 RollingCorrelation, Delta, RollingStd, CrossSectionalRank, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "e370f09b98c4a12a919677e34911441f2d981e80228e060b47360e923b17970e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha001.py",
+      "line_count": 61,
+      "sha256": "81a7e97e451470db61afbe459c64a2a87ca38a55852ea3371f27498920957a67",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "responsibility": "Alpha001：AF46-001: signed-power condition, five-grid argmax and cross rank.",
+      "checks": [
+        "字段 ('close',)；lookback_h=24；节点包含 LessThan, RollingStd, Where, SignedPower, TsArgMax, CrossSectionalRank, Subtract",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "81a7e97e451470db61afbe459c64a2a87ca38a55852ea3371f27498920957a67"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha009.py",
+      "line_count": 60,
+      "sha256": "6a2d7776e910ddb3e91d0e2c60e69de400672185ca6dda82db1ff04afaea225e",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "responsibility": "Alpha009：AF46-009: nested five-grid extrema condition over one-grid change.",
+      "checks": [
+        "字段 ('close',)；lookback_h=5；节点包含 Delta, TsMin, TsMax, GreaterThan, LessThan, Multiply, Where",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness",
+        "tests/unit/test_alpha101_formula_membership.py:test_alpha009_positive_negative_constant_and_missing_bar_branches"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "6a2d7776e910ddb3e91d0e2c60e69de400672185ca6dda82db1ff04afaea225e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha075.py",
+      "line_count": 59,
+      "sha256": "f36ec12a24ad117d6ea9f7403a0418a27703171a9a68c465c1433d7c5041bdd2",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "responsibility": "Alpha075：Native implementation of Alpha075.",
+      "checks": [
+        "字段 ('vwap', 'volume', 'low', 'dollar_volume', 'adv50')；lookback_h=60；节点包含 RollingCorrelation, CrossSectionalRank, LessThan",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "f36ec12a24ad117d6ea9f7403a0418a27703171a9a68c465c1433d7c5041bdd2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha025.py",
+      "line_count": 57,
+      "sha256": "d19a35075004a5fa0ead301f4711a7b23859801d5cd79d0e486bf14fe1d24bc7",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "responsibility": "Alpha025：AF46-025: cross-sectional rank of the return/ADV/VWAP price term.",
+      "checks": [
+        "字段 ('vwap', 'high', 'close', 'dollar_volume', 'adv20')；lookback_h=19；节点包含 Multiply, Subtract, CrossSectionalRank",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "d19a35075004a5fa0ead301f4711a7b23859801d5cd79d0e486bf14fe1d24bc7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha008.py",
+      "line_count": 55,
+      "sha256": "3fd5cbfbab44608fe3c8c125070100be07f0255416298ee44f9754fdee988617",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "responsibility": "Alpha008：Alpha #8: negative cross-rank of the delayed product difference.",
+      "checks": [
+        "字段 ('open', 'close')；lookback_h=15；节点包含 RollingSum, Multiply, Delay, Subtract, CrossSectionalRank",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "3fd5cbfbab44608fe3c8c125070100be07f0255416298ee44f9754fdee988617"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha033.py",
+      "line_count": 53,
+      "sha256": "236fe57a379769d13239a1397077cec866de2081efc7bfb76d50f8297b19b670",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "responsibility": "Alpha033：AF46-033: cross-sectional rank of the ordinary-power open/close term.",
+      "checks": [
+        "字段 ('open', 'close')；lookback_h=0；节点包含 Divide, Subtract, Power, Multiply, CrossSectionalRank",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "236fe57a379769d13239a1397077cec866de2081efc7bfb76d50f8297b19b670"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha042.py",
+      "line_count": 53,
+      "sha256": "609bdbdb97a918fa0ed9b28e610684b420b4bb888143b52482b82cf32434cdde",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "responsibility": "Alpha042：Alpha#42: ratio of cross-sectional VWAP/close difference and sum ranks.",
+      "checks": [
+        "字段 ('vwap', 'close')；lookback_h=0；节点包含 Subtract, CrossSectionalRank, Add, Divide",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "609bdbdb97a918fa0ed9b28e610684b420b4bb888143b52482b82cf32434cdde"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha050.py",
+      "line_count": 53,
+      "sha256": "723d59cbe85936701b1b28acb1eab3a2faa7c820d4aed87f497c2cfa09e19bc3",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "responsibility": "Alpha050：Alpha#50: negative five-grid maximum of ranked rank-correlation.",
+      "checks": [
+        "字段 ('volume', 'vwap')；lookback_h=8；节点包含 CrossSectionalRank, RollingCorrelation, TsMax, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "723d59cbe85936701b1b28acb1eab3a2faa7c820d4aed87f497c2cfa09e19bc3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha016.py",
+      "line_count": 51,
+      "sha256": "9d6e5e48b19eac2aabdec845ae98f8fb39b82b95607a4625cfa31c4a5161b5a8",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "responsibility": "Alpha016：Alpha #16: negative cross-rank of five-grid rank covariance.",
+      "checks": [
+        "字段 ('high', 'volume')；lookback_h=4；节点包含 CrossSectionalRank, RollingCovariance, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "9d6e5e48b19eac2aabdec845ae98f8fb39b82b95607a4625cfa31c4a5161b5a8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha044.py",
+      "line_count": 51,
+      "sha256": "3f195cac0129811bd22fd1791e97c8fb4fc50db494a588b49f468036ba5e8b84",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "responsibility": "Alpha044：Alpha#44: negative rolling correlation of high with ranked volume.",
+      "checks": [
+        "字段 ('high', 'volume')；lookback_h=4；节点包含 CrossSectionalRank, RollingCorrelation, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "3f195cac0129811bd22fd1791e97c8fb4fc50db494a588b49f468036ba5e8b84"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha012.py",
+      "line_count": 49,
+      "sha256": "5b412c173880534ce68d2b09c2c49d42fdf5277cdb364725e4f19b078833acf0",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "responsibility": "Alpha012：Alpha #12: sign of volume change times negative close change.",
+      "checks": [
+        "字段 ('volume', 'close')；lookback_h=1；节点包含 Delta, Sign, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "5b412c173880534ce68d2b09c2c49d42fdf5277cdb364725e4f19b078833acf0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha006.py",
+      "line_count": 48,
+      "sha256": "cd5481c9844fd01502920d743df9f304543c58144fc7ded66021ea4f1d33e3ea",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "responsibility": "Alpha006：Alpha #6: negative ten-grid open/volume correlation (pure time series).",
+      "checks": [
+        "字段 ('open', 'volume')；lookback_h=9；节点包含 RollingCorrelation, Multiply",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "cd5481c9844fd01502920d743df9f304543c58144fc7ded66021ea4f1d33e3ea"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha084.py",
+      "line_count": 48,
+      "sha256": "d52bf0b1c03b4c3c69d3dd4e3a595f09988f0fef68b8c7061c8726a638c71e1f",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "responsibility": "Alpha084：AF46-084: signed power with dynamic close-change exponent.",
+      "checks": [
+        "字段 ('close', 'vwap')；lookback_h=33；节点包含 TsMax, Subtract, TsRank, Delta, SignedPower",
+        "核对 native 节点图和 build 的字段、算子、窗口、分支及符号，并与类内公式及冻结目录的元数据合同对照",
+        "公共算子逐期窗口使用 floor、delta/delay 使用当前及历史，缺失窗口与横截面成员按相应算子合同；未对所有数据组合运行实测"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101/__init__.py:get_alpha",
+        "tests/unit/test_alpha101_native_promotion.py:test_native_class_metadata_matches_the_static_formula_catalog",
+        "tests/unit/test_alpha101_oracle_witnesses.py:test_each_formula_has_a_finite_post_history_mutation_witness"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；公式见证是参考实现的变异检查，不等于本次逐公式生产执行验收。",
+      "observed_sha256": "d52bf0b1c03b4c3c69d3dd4e3a595f09988f0fef68b8c7061c8726a638c71e1f"
+    },
+    {
+      "path": "tests/test_utils/alpha101_full_reference.py",
+      "line_count": 1082,
+      "sha256": "17ef9dff8f298a48b1e370d541bfb847c18122286552a1b7ccd3e181e98eed38",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          1082
+        ]
+      ],
+      "responsibility": "逐节点解析冻结公式并独立计算时间×资产矩阵的测试 oracle",
+      "checks": [
+        "解析结合律与一元号、delay/delta 只读过去、完整窗口、floor、argmax 方向、三值条件、成员与行业分类、H 计算",
+        "检查直接 ADV 与从 dollar_volume 推导的历史区别及输入形状校验"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_alpha101_reference_contract.py",
+        "tests/unit/test_alpha101_oracle_witnesses.py",
+        "tests/test_utils/alpha101_native_harness.py:oracle_expected"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "17ef9dff8f298a48b1e370d541bfb847c18122286552a1b7ccd3e181e98eed38"
+    },
+    {
+      "path": "tests/test_utils/alpha101_live_cohort_harness.py",
+      "line_count": 814,
+      "sha256": "d7eabb422441038e42eb486fa2f02f79553374ef4eac315b890c0d606e06d71e",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          814
+        ]
+      ],
+      "responsibility": "生成确定性数据、通过 BtApiFeed 和 Cerebro 运行 cohort，验证快照和调用覆盖",
+      "checks": [
+        "核对时间/available_at、成员和精确 feed、快照值与 reason 的身份及排序、目标池、诊断截断和完整网格",
+        "所有 target 为完整 GOOD 合成行；该工具不能证明真实来源或缺失事件"
+      ],
+      "callers_or_tests": [
+        "make_live_alpha_batch",
+        "validate_live_run",
+        "tests/test_utils/alpha101_native_harness.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "d7eabb422441038e42eb486fa2f02f79553374ef4eac315b890c0d606e06d71e"
+    },
+    {
+      "path": "tests/unit/test_alpha101_oracle_witnesses.py",
+      "line_count": 702,
+      "sha256": "4cd4968c7604835f748a1b5e4351218db7f2d39b4520c89d6249a5d28a2fcde8",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          702
+        ]
+      ],
+      "responsibility": "验证每个冻结源公式存在可区分变异的有限数值见证",
+      "checks": [
+        "读取 AST 重写、生成六资产 320 行、发现器和所有 101 个冻结变异类别；所测对象为 oracle 而非生产实现",
+        "分类见证显式比较不同的 PIT 类别；窗口变异多数只选第一个节点"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/alpha101_full_reference.py",
+        "pytest 本次 120 个用例包含在参考合同/变异见证 130 项中"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "4cd4968c7604835f748a1b5e4351218db7f2d39b4520c89d6249a5d28a2fcde8"
+    },
+    {
+      "path": "tests/unit/test_alpha101_formula_membership.py",
+      "line_count": 324,
+      "sha256": "a7c17a2d5d23ff98f5b714bafadbc3567ca15664867ab2d654351bca1eae94e9",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          324
+        ]
+      ],
+      "responsibility": "验证普通 feed presence、研究池、分组和未来尾部扰动",
+      "checks": [
+        "核对 Alpha009 缺 bar 的完整窗口、Alpha029 横截面实际成员和名次、Alpha100 行业均值与 scale",
+        "universe 在该合同中只控制评估；尾部变更和重排只覆盖测试列明因子"
+      ],
+      "callers_or_tests": [
+        "_run -> FactorStrategy -> get_alpha",
+        "本次 19 项定向测试的一部分"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "a7c17a2d5d23ff98f5b714bafadbc3567ca15664867ab2d654351bca1eae94e9"
+    },
+    {
+      "path": "tests/unit/test_alpha101_scalar_clock.py",
+      "line_count": 157,
+      "sha256": "030ab59b8656a86934175ebe3e5c149e8a65639ae2020145e4d01b08887ae4b3",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "responsibility": "验证嵌套纯常数与跨目标资产的节点时钟绑定",
+      "checks": [
+        "runonce 两模式均覆盖常数子树和拒绝其他资产输入；未知节点不能仅因元数据形状当中性常数",
+        "_WeightedVwapNeutralizer 定义但本文件未运行，不把它计作验证"
+      ],
+      "callers_or_tests": [
+        "_run_subset",
+        "本次 19 项定向测试的一部分"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "030ab59b8656a86934175ebe3e5c149e8a65639ae2020145e4d01b08887ae4b3"
+    },
+    {
+      "path": "tests/unit/test_alpha101_native_promotion.py",
+      "line_count": 147,
+      "sha256": "1ac010643505a7e3e74d59ccaa883d8729deacdcf26cb589d33e555ee366dee4",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "responsibility": "验证 101 类注册、公共导出、声明和静态公式目录一致性",
+      "checks": [
+        "逐类检查 ID、公式、H、字段、profile、映射、不可变性及 native/build 声明",
+        "字符串及类身份检查不能单独证明数值正确"
+      ],
+      "callers_or_tests": [
+        "ALPHA_REGISTRY",
+        "tests/test_utils/alpha101_full_reference.py:history_h",
+        "本次 19 项定向测试的一部分"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "1ac010643505a7e3e74d59ccaa883d8729deacdcf26cb589d33e555ee366dee4"
+    },
+    {
+      "path": "tests/unit/test_alpha101_native_corrections.py",
+      "line_count": 65,
+      "sha256": "7cfb4bdab8d23dbdcb64b8789cc009964a75826fa972a432d4c006e65ec93b16",
+      "status": "reviewed",
+      "batch": "alpha1",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "验证生产公式及 H 台账与 Alpha067 数值回归",
+      "checks": [
+        "逐类核对元数据和独立结构 H；Alpha067 在两种 runonce 模式比较矩阵并构造错误外层排名见证",
+        "其他公式只验证元数据，不能推断全部执行模式行为"
+      ],
+      "callers_or_tests": [
+        "_run_subset",
+        "tests/test_utils/alpha101_full_reference.py:reference",
+        "本次 19 项定向测试的一部分"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核查完成；通过的定向测试及未运行范围见顶层 checks、gaps。",
+      "observed_sha256": "7cfb4bdab8d23dbdcb64b8789cc009964a75826fa972a432d4c006e65ec93b16"
+    }
+  ],
+  "findings": [],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q tests/unit/test_alpha101_native_promotion.py tests/unit/test_alpha101_native_corrections.py tests/unit/test_alpha101_scalar_clock.py tests/unit/test_alpha101_formula_membership.py",
+      "result": "19 passed，1 warning（禁用插件自动加载导致未知 asyncio 配置）；离线合成。"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q tests/unit/test_alpha101_reference_contract.py tests/unit/test_alpha101_oracle_witnesses.py",
+      "result": "130 passed，1 warning（禁用插件自动加载导致未知 asyncio 配置）；变异主要检验独立参考，不证明生产全部公式。"
+    },
+    {
+      "command": "SHA-256 compare manifest",
+      "result": "58/58 一致"
+    }
+  ],
+  "gaps": [
+    "未运行全部 Alpha101 公式的生产 native/build × runonce 全矩阵，也未运行 live cohort 全量组合；上述测试为离线合成，不能当作实盘或来源证明。",
+    "仅对本批指定文件及相关调用/公共算子做审查；外部原论文原始公式文本未单独核验，使用仓库冻结目录与本地合同。"
+  ]
+}

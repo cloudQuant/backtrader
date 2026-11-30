@@ -1,0 +1,10 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.reports.performance import PerformanceCalculator
+from backtrader.reports import ReportGenerator
+idx=pd.to_datetime(['2020-01-01','2020-01-02','2020-01-03'])
+df=pd.DataFrame({'open':[100,120,150],'high':[100,120,150],'low':[100,120,150],'close':[100,120,150],'volume':[0,0,0]},index=idx)
+c=bt.Cerebro(stdstats=False);c.broker.setcash(10000);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(bt.Strategy)
+s=c.run()[0]; calc=PerformanceCalculator(s)
+print('broker_end=',s.broker.getvalue(),'equity=',calc.get_equity_curve(),'benchmark=',calc.get_buynhold_curve())
+r=ReportGenerator(s); ctx=r._build_context(); print('report_equity_chart_present=',bool(ctx['equity_curve_img']),'reported_end=',ctx['end_value']);r.charts.close_all()

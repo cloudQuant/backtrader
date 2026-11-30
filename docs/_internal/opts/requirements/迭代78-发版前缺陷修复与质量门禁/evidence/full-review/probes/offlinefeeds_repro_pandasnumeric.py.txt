@@ -1,0 +1,6 @@
+import pandas as pd
+import backtrader as bt
+idx=pd.to_datetime(['2024-01-01'])
+df=pd.DataFrame([[1.,2.,0.,1.5,10.]],index=idx,columns=[0,1,2,3,4])
+d=bt.feeds.PandasData(dataname=df,open=0,high=1,low=2,close=3,volume=4)
+c=bt.Cerebro(stdstats=False); c.adddata(d); c.run()

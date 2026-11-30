@@ -1,0 +1,1128 @@
+{
+  "batch": "scripts_research",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "scripts/benchmark_data_loading.py",
+      "sha256": "0c87b7f3cdaf6cd99dde1f16a8ced9b9d58ba126bb9cf6daff7b3805410ee48e",
+      "line_count": 152,
+      "read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "读取大CSV与日期列解析时间报告",
+      "checks": [
+        "文件缺失跳过、3次取最优、日期检测与错误静默",
+        "文档提及第三种预加载但实现仅两种"
+      ],
+      "callers_or_tests": [
+        "pandas.read_csv",
+        "tests/datas"
+      ],
+      "finding_ids": [],
+      "conclusion": "为手动诊断，未执行重数据；第三种预加载测量未实现。"
+    },
+    {
+      "path": "scripts/benchmark_factor_collection_pair.py",
+      "sha256": "6e8e67eaf84e42767333f1749ae1bc505178b1fb4fb079a1bbceef318be9290c",
+      "line_count": 993,
+      "read_ranges": [
+        [
+          1,
+          993
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "025/026因子采集及panel归并的双版本交替计时和逐键CSV比对",
+      "checks": [
+        "选择symbol和grid输入哈希、每对结果身份、NaN mask与数值容差",
+        "报告明确限采集和panel，50-symbol/runnext仅诊断"
+      ],
+      "callers_or_tests": [
+        "benchmark_factor_research_pair.py共享helper",
+        "examples/backtest/025_factor_single/run.py",
+        "examples/backtest/026_factor_multi/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态复核；未执行大样本或读取示例config。"
+    },
+    {
+      "path": "scripts/benchmark_factor_examples.py",
+      "sha256": "2adcafad9f5a8cf6d597a41d8d06053c8b97228dac97f3d22125d02108cb4893",
+      "line_count": 769,
+      "read_ranges": [
+        [
+          1,
+          769
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "固定500/全样本的真实示例主函数新进程基准及报告语义捕捉",
+      "checks": [
+        "源、模块、数据hash和重验，示例结束、订单计数与输出形状",
+        "观察engine并拒绝输入改变，递归阶段计时不叠加"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/025_factor_single/run.py",
+        "examples/backtest/026_factor_multi/run.py",
+        "examples/backtest/027_alpha003_panel_acceptance/run.py",
+        "tests/unit/test_factor_examples_benchmark_universe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态复核，未读取配置或运行基准。"
+    },
+    {
+      "path": "scripts/benchmark_factor_research.py",
+      "sha256": "4cabb5b4578099d39bae675ac4a7335a9e6238930e72375d96a1c8fdd6314edf",
+      "line_count": 807,
+      "read_ranges": [
+        [
+          1,
+          807
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "025/026/027分阶段研究测量；子进程记录CPU/RSS",
+      "checks": [
+        "采集包含于Cerebro避免重复加总；阶段状态失败与未运行区分",
+        "CSV/HTML及evaluation可选，027评价明确不适用"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_research_attribution.py",
+        "tests/unit/test_factor_benchmark.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅测panel处理阶段，明确非端到端；未运行数据基准。"
+    },
+    {
+      "path": "scripts/benchmark_factor_research_attribution.py",
+      "sha256": "ef6f0bdd50559f325bf8b8b9a86e620fbdc9610a6eb0cb492844913f3fb9fe8a",
+      "line_count": 1526,
+      "read_ranges": [
+        [
+          1,
+          1526
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "隔离滚动kernel及fincore报告复用的交替版本归因工具",
+      "checks": [
+        "旧方法仅patch两类，逐key数值语义比较和输入hash",
+        "报告比较模型、HTML与性能；smoke不作目标结论",
+        "Unix resource仅限Unix，tests/unit/test_factor_attribution.py显式按win32跳过"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_research.py",
+        "tests/unit/test_factor_attribution.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "Unix限定已在测试中明确标注；未调用Git归档或配置。"
+    },
+    {
+      "path": "scripts/benchmark_factor_research_pair.py",
+      "sha256": "f6d8e5774548acdd71bf738a9fcf67c9892919f17c9bef7a8939a23fb0d204cd",
+      "line_count": 2363,
+      "read_ranges": [
+        [
+          1,
+          2363
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "025–027真实主函数跨版本及factor模式配对基准",
+      "checks": [
+        "运行状态、输出schema与图表、进程资源、源码漂移及mode模式严格语义比较",
+        "实测普通跨版本路径未绑定实际输入CSV，见scripts_research-02"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_factor_benchmark.py",
+        "scripts/verify_factor_research_pair_semantics.py"
+      ],
+      "finding_ids": [
+        "scripts_research-02"
+      ],
+      "conclusion": "普通版本比较的输入快照保障不完整；mode-pair路径单独验证前后输入。"
+    },
+    {
+      "path": "scripts/diagnose_factor_research_pipeline.py",
+      "sha256": "81fbe6b2d9285d5117a815adfa23751c3a52a7383f2ea4beed224a05292cda2a",
+      "line_count": 2350,
+      "read_ranges": [
+        [
+          1,
+          2350
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子stage/scaling/operator插桩诊断及输入契约",
+      "checks": [
+        "记录采样开销，绑定选择清单、窗口、factor顺序及分组",
+        "失败worker/比较导致非零；模式均是DIAGNOSTIC_ONLY"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_research.py",
+        "scripts/benchmark_factor_research_pair.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态复核，无真实配置或重运行。"
+    },
+    {
+      "path": "scripts/iter28_m0_exports.py",
+      "sha256": "986c385d20629b5bf06c7e122797388918bab45a88b48cf8c4d13e0b6ef1e053",
+      "line_count": 81,
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "输出 Cerebro 公开导出、身份和描述符基线",
+      "checks": [
+        "默认与light模式、类局部属性和描述符输出"
+      ],
+      "callers_or_tests": [
+        "backtrader.cerebro",
+        "ParameterDescriptor"
+      ],
+      "finding_ids": [],
+      "conclusion": "历史基线工具；没有外部写入。"
+    },
+    {
+      "path": "scripts/iter28_spawn_probe.py",
+      "sha256": "cc3b14f187e371a854aaaf057813937435e1ba5e3b1a8c7c79adf625e99f9738",
+      "line_count": 129,
+      "read_ranges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Cerebro spawn 优化对比串行与两进程",
+      "checks": [
+        "逐 optreturn/optdatas 对比结果及callback，检查工作进程退出",
+        "子进程最多两个"
+      ],
+      "callers_or_tests": [
+        "Cerebro.optstrategy",
+        "SpawnAnalysis"
+      ],
+      "finding_ids": [],
+      "conclusion": "只读源码未跑多进程实测。"
+    },
+    {
+      "path": "scripts/observe_iteration51_process_memory.py",
+      "sha256": "a3943f00862fb34b0557578102c24b69908f4d5a2d7acb8f0ebee8932090b080",
+      "line_count": 878,
+      "read_ranges": [
+        [
+          1,
+          878
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "单进程树有界RSS采样与同次收尾receipt观测",
+      "checks": [
+        "PID创建时间、receipt受限字段/长度及样本覆盖率",
+        "区分 UTC 仅静态窗口与 monotonic校验，单次执行不拼接"
+      ],
+      "callers_or_tests": [
+        "tests/fixtures/iteration51/r10_frozen_disabled 对此脚本有hash引用"
+      ],
+      "finding_ids": [],
+      "conclusion": "冻结证据工具；未触及进程或真实receipt。"
+    },
+    {
+      "path": "scripts/profile_factor_examples.py",
+      "sha256": "a0865b079c83f89c529d1ea5e4e1f8fbf2019772621fba883bbe4b6f692f1ef5",
+      "line_count": 223,
+      "read_ranges": [
+        [
+          1,
+          223
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "025/026/027公开入口采样与分阶段耗时诊断",
+      "checks": [
+        "来源路径约束、输入hash、单次仪器化计时及输出校验",
+        "核对四个活动示例和FactorStrategy hook名称存在"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/025_factor_single/run.py",
+        "examples/backtest/026_factor_multi/run.py",
+        "examples/backtest/027_alpha003_panel_acceptance/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态诊断，未读取配置或运行基准。"
+    },
+    {
+      "path": "scripts/profile_performance.py",
+      "sha256": "80354261fd1a409dc487d6941b8b61570ee4cda22d7ddce031e34b5009c2acfd",
+      "line_count": 625,
+      "read_ranges": [
+        [
+          1,
+          625
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "发现并并行profile策略测试，汇总调用统计",
+      "checks": [
+        "发现路径为旧 tests/strategies 的非递归glob；--list无结果并退出0",
+        "当前用例已位于 tests/functional/strategies 的多级目录"
+      ],
+      "callers_or_tests": [
+        "scripts/profile_performance.py --list（未启动worker）"
+      ],
+      "finding_ids": [
+        "scripts_research-03"
+      ],
+      "conclusion": "确认 scripts_research-03：策略测试迁移后入口失效。"
+    },
+    {
+      "path": "scripts/validate_iteration51_saved_factor_tape.py",
+      "sha256": "13fe3098b0a2b7363edd592dc7640cd6d63c29150234a94d3db1ba0ebcf8982a",
+      "line_count": 1306,
+      "read_ranges": [
+        [
+          1,
+          1306
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "已保存DecisonTape的只读Alpha003重算和来源绑定",
+      "checks": [
+        "输入上限及hash前后核验、grid/目标/时钟/序号检查",
+        "两种离线模式比较数值与reason；订单调用被拒绝"
+      ],
+      "callers_or_tests": [
+        "examples/unified/028_alpha003_simnow_minute历史runner",
+        "tests/fixtures/iteration51/r10_frozen_disabled"
+      ],
+      "finding_ids": [],
+      "conclusion": "冻结证据，旧示例源码若缺失会返回受限失败；未读取任何tape。"
+    },
+    {
+      "path": "scripts/verify_factor_examples_benchmark.py",
+      "sha256": "dd65de0a4e759701452688b3ffa967a12ea2bbd71c3e0103bfcf746451e768e9",
+      "line_count": 1537,
+      "read_ranges": [
+        [
+          1,
+          1537
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "固定样本的因子与评估报告单次输出和A/B精确验证",
+      "checks": [
+        "固定输入pin、UTC网格顺序、CSV结构和float位一致",
+        "捕捉语义模型、HTML图表内容、PNG格式并核对评估元数据",
+        "结果显式不证明运行时身份及性能"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_examples.py",
+        "tests/unit/test_factor_examples_benchmark_universe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行真实输入或基准。"
+    },
+    {
+      "path": "scripts/verify_factor_research_installed.py",
+      "sha256": "60060c4b38e63ecb559bdce4021df7c4ca0bc6b323bb6876226179dcf1723861",
+      "line_count": 2823,
+      "read_ranges": [
+        [
+          1,
+          2823
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "固定Git快照 wheel构建、隔离目录安装及因子消费验证",
+      "checks": [
+        "witness blob、每公式双引擎/模式、JUnit缺失与skip失败",
+        "wheel RECORD与archive逐字节比对，明确共享base依赖",
+        "4公式pair-only与完整Alpha101模式范围区分"
+      ],
+      "callers_or_tests": [
+        "tests/integration/test_factor_research_installed_representatives.py",
+        "tests/integration/test_iter61_alpha101_installed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未执行构建或跨仓读取，未声明发行验收。"
+    },
+    {
+      "path": "scripts/verify_factor_research_pair_semantics.py",
+      "sha256": "f217f3f6cd286bf29a4b39a2612b00b128a7a7370b08d5888159f9fba719ba15",
+      "line_count": 1553,
+      "read_ranges": [
+        [
+          1,
+          1553
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "以SQLite keyed对比因子结果、评价表、报告与panel",
+      "checks": [
+        "重复key、顺序、数据类型、有限值mask、fingerprint和mode identity",
+        "mode-pair验证报告和panel是调用时可选合同"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_research_pair.py",
+        "scripts/verify_factor_research_installed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "相等性不证明真实输入来源，调用者负责；静态审查。"
+    },
+    {
+      "path": "tests/integration/test_reports_module.py",
+      "sha256": "f90fdeadbf5c960c7f1e7c98ac54f6275af6fe2da70f755b5d1983f767d420c0",
+      "line_count": 659,
+      "read_ranges": [
+        [
+          1,
+          659
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "报告模块导入、指标、HTML/JSON及策略报告集成测试",
+      "checks": [
+        "五个集成测试缺失行情文件时直接return，使pytest计为passed",
+        "独立合成驱动确认5 passed"
+      ],
+      "callers_or_tests": [
+        "Makefile test-all/test-fast收集 tests",
+        "scripts_research_report_missing_data_test.py"
+      ],
+      "finding_ids": [
+        "scripts_research-01"
+      ],
+      "conclusion": "确认 TEST-01；当前数据文件为tracked，风险在缺失或精简数据环境。"
+    },
+    {
+      "path": "tests/test_utils/hft_scenarios.py",
+      "sha256": "0f31ce1116d249a73a2e27954140e7e6221ceac6c44c3cb600afa51f4a05009f",
+      "line_count": 507,
+      "read_ranges": [
+        [
+          1,
+          507
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "HFT做市样例场景及队列参考实现比较辅助",
+      "checks": [
+        "比较cash/position/fill，逐对zip订单簿和成交，样例仅一档",
+        "参考runner每笔重复使用tick成交量，多订单时不可当通用流动性oracle"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_hftbacktest_examples_adapted.py",
+        "tests/bench/test_hft_quick_baseline.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "现有样例对外返回matches，未证实多订单重用在当前场景触发。"
+    },
+    {
+      "path": "tests/unit/test_self_similarity_example.py",
+      "sha256": "7577aef75283627805fec62a71803aa1213218e522c32a53e2b4bdf4d37cfdda",
+      "line_count": 436,
+      "read_ranges": [
+        [
+          1,
+          436
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史自相似策略数据、匹配统计、无前视与交易时间测试",
+      "checks": [
+        "历史候选排除当前日，显式未来数据扰动对过去信号无影响",
+        "买卖与出场时间、成交价断言"
+      ],
+      "callers_or_tests": [
+        "examples.backtest.016_self_similarity.self_similarity_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行长合成回测。"
+    },
+    {
+      "path": "tests/unit/test_iter77_account_book_lifecycle.py",
+      "sha256": "cf05fdb77661b8b5d7a1cda718eecd5da489c195f749eb47f3c835f089495bd2",
+      "line_count": 421,
+      "read_ranges": [
+        [
+          1,
+          421
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "会话及broker策略账户视图所有权生命周期的fake测试",
+      "checks": [
+        "运行失败/关闭失败清理、旧owner不得清新视图、退役后失败关闭",
+        "依赖外部Runtime/SDK，跳过真实账户"
+      ],
+      "callers_or_tests": [
+        "ServiceExecutionSession",
+        "backtrader.account_book"
+      ],
+      "finding_ids": [],
+      "conclusion": "审查测试断言，不宣称跨包或账户验收。"
+    },
+    {
+      "path": "tests/integration/test_logging_lifecycle.py",
+      "sha256": "cdd084a683ae15d9b192f49047983e11a2efee6d5b0233750d99a4da86d2fff2",
+      "line_count": 369,
+      "read_ranges": [
+        [
+          1,
+          369
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "回测日志生命周期及外部broker读的边界测试",
+      "checks": [
+        "两种执行模式及日志后端、敏感异常脱敏、停止后访问约束",
+        "明确 monkeypatch stop_writers 隔离日志本身"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "backtrader.utils.log_message"
+      ],
+      "finding_ids": [],
+      "conclusion": "隔离的logger行为测试，不能证明writer后置访问。"
+    },
+    {
+      "path": "tests/unit/scripts/test_verify_release_wheel.py",
+      "sha256": "5bdd95f27fe732f8a6a1f91dbac9c61d5e7aca97009e37e742180bef0db88bec",
+      "line_count": 336,
+      "read_ranges": [
+        [
+          1,
+          336
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "wheel来源、hash、资源和元数据审计合成测试",
+      "checks": [
+        "payload身份、重复zip条目、路径及RECORD损坏",
+        "合成 fixture 写死9个_cerebro文件且旧版license路径，实际wheel差异见 F78-02/03"
+      ],
+      "callers_or_tests": [
+        "scripts/ci/verify_release_wheel.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "原测试fixture与现行真实wheel不一致，已知发现。"
+    },
+    {
+      "path": "tests/unit/test_iter77_run_status_writer_ownership.py",
+      "sha256": "44143dbdcecabc2b0c7862957d7ede23774b991bff5a12315e311864b22b188a",
+      "line_count": 325,
+      "read_ranges": [
+        [
+          1,
+          325
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Runtime心跳及状态写者跨线程与跨进程锁测试",
+      "checks": [
+        "单写、重入、超时、摘要错误和锁释放",
+        "依赖 bt_api_runtime.run_control，缺包整模块skip"
+      ],
+      "callers_or_tests": [
+        "bt_api_runtime.run_control.RunStatusWriter"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅Fake状态，未运行跨进程测试。"
+    },
+    {
+      "path": "tests/fixtures/iter27_mf_t1/frozen_oracle.py",
+      "sha256": "580326fb586e4ce8ebd5356a0406918a741a01c4252757531e77160cb7fa7cec",
+      "line_count": 301,
+      "read_ranges": [
+        [
+          1,
+          301
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "冻结期权中频策略合成时钟和负面合同oracle",
+      "checks": [
+        "期限边界、scope generation、事件身份、空闲时风控与配置负测",
+        "import时注册退出写入，调用读取归档示例config；按限制未执行"
+      ],
+      "callers_or_tests": [
+        "execution_timing.TimingProjector",
+        "CTPOptionsMidFrequencyStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "冻结证据，仅源审查。"
+    },
+    {
+      "path": "tests/fixtures/fake_btapi.py",
+      "sha256": "ef5d7a4b6970c9fa6277063609914258330b18689d6cfb9f10502ee923d3e0f4",
+      "line_count": 276,
+      "read_ranges": [
+        [
+          1,
+          276
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "统一Store/Feed/Broker测试用的合成API、报价、订单双",
+      "checks": [
+        "无socket，拉取返回深拷贝，fake仅记录下单和取消",
+        "检查make_started_stack 的实际工厂调用"
+      ],
+      "callers_or_tests": [
+        "tests/integration/conftest.py",
+        "tests.fixtures.fake_btapi.make_store"
+      ],
+      "finding_ids": [],
+      "conclusion": "假回报不能证明provider会话或交易事实。"
+    },
+    {
+      "path": "tests/unit/test_stock_minute_daily_aggregation.py",
+      "sha256": "7b6eb621d13a11446104ac96ff5729c79b4d62b809098b2b9467841ca2987523",
+      "line_count": 243,
+      "read_ranges": [
+        [
+          1,
+          243
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "分钟parquet到日CSV的排序、异常和元数据测试",
+      "checks": [
+        "跨row group重复、缺列、无效价格与成交量、输出不覆盖",
+        "通过独立构造的pyarrow数据校验具体OHLCV"
+      ],
+      "callers_or_tests": [
+        "scripts.aggregate_stock_minute_parquet.aggregate"
+      ],
+      "finding_ids": [],
+      "conclusion": "未执行数据密集型测试。"
+    },
+    {
+      "path": "tests/unit/scripts/test_compare_iteration_runtime.py",
+      "sha256": "16b17564db792b7e76459bac9d09ad152fac09a124a448d87eb61a94bd1627e7",
+      "line_count": 237,
+      "read_ranges": [
+        [
+          1,
+          237
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "运行时位置分层、快照身份和门禁回归",
+      "checks": [
+        "位置偏差构造、未覆盖或性能回退失败、哈希与pycache拒绝"
+      ],
+      "callers_or_tests": [
+        "scripts.ci.compare_iteration_runtime"
+      ],
+      "finding_ids": [],
+      "conclusion": "逻辑模拟，不证明实际基准执行环境。"
+    },
+    {
+      "path": "tests/unit/utils/test_tick_snapshot.py",
+      "sha256": "8f3fc85939935b8a2e133cb023dbf5747fcc96b411922afa59f2aa63e991f6fc",
+      "line_count": 206,
+      "read_ranges": [
+        [
+          1,
+          206
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "行情snapshot可变容器隔离与不可变合同共享",
+      "checks": [
+        "双向变异、mapping proxy、SDK事件、弱引用缓存释放"
+      ],
+      "callers_or_tests": [
+        "backtrader.utils.tick_snapshot.snapshot_tick"
+      ],
+      "finding_ids": [],
+      "conclusion": "SDK分支使用importorskip，环境缺包会跳过。"
+    },
+    {
+      "path": "tests/integration/live/test_legacy_retirement_and_migration.py",
+      "sha256": "917db352eae688d3d1ee24b5f8afb34c3265922962d7301d4d485732c057728d",
+      "line_count": 185,
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "旧执行路由只读导出和模式迁移测试",
+      "checks": [
+        "临时SQLite字节前后比较、审批与仓位阻断",
+        "子进程调用已迁移 btapi_state CLI"
+      ],
+      "callers_or_tests": [
+        "backtrader.brokers.btapi_state",
+        "verify_mode_migration_preconditions"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅审阅；未启动进程或访问状态。"
+    },
+    {
+      "path": "tests/integration/live/test_dual_mode_single_writer.py",
+      "sha256": "428582c9914f36aff3b6ddecd8bd3e6d7f7e720636f37f2482654159d47cb826",
+      "line_count": 182,
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "离线单写者、模式栅栏和代际组合测试",
+      "checks": [
+        "socket全部拦截；文件锁和gateway假proof",
+        "源码读取实际示例config路径，按本轮限制不运行"
+      ],
+      "callers_or_tests": [
+        "ProcessModeFence",
+        "GatewayPendingHost",
+        "create_gateway_store"
+      ],
+      "finding_ids": [],
+      "conclusion": "依赖示例配置；未执行，不能证明账户能力。"
+    },
+    {
+      "path": "tests/unit/execution/test_strategy_notification_journal.py",
+      "sha256": "6cff1279a7e381b627fc6f00c7123be3c1a0f8d300f1d9bf9d954e1c45a3821a",
+      "line_count": 178,
+      "read_ranges": [
+        [
+          1,
+          178
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "临时SQLite通知队列幂等、容量、重启及损坏测试",
+      "checks": [
+        "确认 pending/ack 顺序、作用域、异常和崩溃重投",
+        "最后一项耗时测试有宽阈值断言"
+      ],
+      "callers_or_tests": [
+        "StrategyNotificationJournal",
+        "StrategyNotificationOutbox"
+      ],
+      "finding_ids": [],
+      "conclusion": "源检查；未运行大量SQLite循环。"
+    },
+    {
+      "path": "tests/profile_core.py",
+      "sha256": "68c4d8e701330bf6f3a9beded726de54803b221a0e82a5fac1cb985b138d1f1c",
+      "line_count": 162,
+      "read_ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "随机合成 OHLC 回测 cProfile 热点",
+      "checks": [
+        "确定性seed、预加载和runonce，仅打印耗时"
+      ],
+      "callers_or_tests": [
+        "BenchFeed",
+        "BenchStrategy",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "手动性能诊断，非数值验收。"
+    },
+    {
+      "path": "tests/unit/utils/test_logging_config.py",
+      "sha256": "1ecd3f91a46c515548b77588db1b26e074d0e3c5baaa929c1117289334c43f8f",
+      "line_count": 133,
+      "read_ranges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "日志命名、安静默认、handler 生命周期及文件输出",
+      "checks": [
+        "autouse重置、宿主handler保留和级别切换断言"
+      ],
+      "callers_or_tests": [
+        "backtrader.utils.log_message"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成日志测试范围明确。"
+    },
+    {
+      "path": "tests/unit/utils/test_shared_frame_helpers.py",
+      "sha256": "935b756e4095097405afdddcc1c00c8c579c0b2a02779ae1207aa24fb59f71de",
+      "line_count": 118,
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "UTC时间、DataFrame校验与拷贝辅助测试",
+      "checks": [
+        "非法时间、UTC偏移、布尔/浮点帧、无穷值和CSV"
+      ],
+      "callers_or_tests": [
+        "backtrader.utils"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅覆盖有限样本，未涵盖损坏的 universe CSV（已知 F78-30）。"
+    },
+    {
+      "path": "tests/unit/test_iter77_account_book_ports.py",
+      "sha256": "76a76606754f97f1d290df97a0496f1c8d67b2547ae3bbd29d467a0384ff9998",
+      "line_count": 92,
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "隔离账户本、sizer、分析器和观察器端口测试",
+      "checks": [
+        "不可用时拒绝、现金回退和错误码以及 SDK 屏蔽探针"
+      ],
+      "callers_or_tests": [
+        "Sizer.getsizing",
+        "tests/iter77/tools/i77_import_probe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "验证所列假对象路径，不证明账户来源。"
+    },
+    {
+      "path": "tests/test_utils/__init__.py",
+      "sha256": "23b1a42464e9e6384eee94b9f2e2ae9c10c3debfd298ebeba82d8308e7b5446d",
+      "line_count": 86,
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "显式导出通用数据、策略和断言工厂",
+      "checks": [
+        "导入列表与 __all__ 一一核对"
+      ],
+      "callers_or_tests": [
+        "tests.test_utils.factories"
+      ],
+      "finding_ids": [],
+      "conclusion": "导出列表一致。"
+    },
+    {
+      "path": "tests/bench/bench_runonce_lineops.py",
+      "sha256": "76674d450b289b985b91006279c49a5e24c22827f850231881d4fe66c39fb17f",
+      "line_count": 68,
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "随机线运算批量回测耗时基准",
+      "checks": [
+        "固定随机种子、热身和30秒阈值；slow标记",
+        "非逐bar正确性测试"
+      ],
+      "callers_or_tests": [
+        "LineOwnOperation.once",
+        "Cerebro.run"
+      ],
+      "finding_ids": [],
+      "conclusion": "基准限量，不单独证明数值正确性。"
+    },
+    {
+      "path": "tests/bench/bench_tickbroker.py",
+      "sha256": "64a9aec5eee1930a8b9dc16aa95972ceccd08207c4f331a4b5039aba9d4090b0",
+      "line_count": 65,
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "TickBroker基础与增强路径吞吐基准",
+      "checks": [
+        "合成盘口、每100 tick下单；执行计时输出，非断言"
+      ],
+      "callers_or_tests": [
+        "TickBroker.process_orderbook/process_tick"
+      ],
+      "finding_ids": [],
+      "conclusion": "基准为手动入口，不构成成交正确性验收。"
+    },
+    {
+      "path": "tests/unit/test_live_validator.py",
+      "sha256": "4036c66b1b866be958b431fbdbae5b20a65e2db01181c1b20a225cf98243067b",
+      "line_count": 49,
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "行情校验器非法时间、价格及配置异常测试",
+      "checks": [
+        "检查拒绝和异常计数断言；不覆盖全部有效类型"
+      ],
+      "callers_or_tests": [
+        "LiveDataValidator.validate/get_anomaly_report"
+      ],
+      "finding_ids": [],
+      "conclusion": "现有断言覆盖所声明的输入切片。"
+    },
+    {
+      "path": "tests/unit/scripts/test_render_github_ruleset_payload.py",
+      "sha256": "203a42d4684e2ed384176e2411df0f25508143ba460d632793f8fb0de48fd3af",
+      "line_count": 43,
+      "read_ranges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "仓库治理 ruleset 请求体生成测试",
+      "checks": [
+        "核对去除本地元数据和 enforcement 参数覆盖"
+      ],
+      "callers_or_tests": [
+        "scripts.ci.render_github_ruleset_payload.render_payload"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅验证两个正向示例。"
+    },
+    {
+      "path": "tests/integration/__init__.py",
+      "sha256": "ee3c0783233286f467937cb3f83ffe96b94e5cb9da7053f22a22cc516c7e91a6",
+      "line_count": 30,
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "集成测试包声明文档",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "512e1e3b7f30908568916e60ff67f65142b85edf14a00d8b49a2a99d3e19a458",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试包声明",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    },
+    {
+      "path": "tests/factories/__init__.py",
+      "sha256": "0caf6b521c1b300d55daccc6ec81a1aef85ddae16abcbc311dfa5c4b27081926",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试工厂包声明",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    },
+    {
+      "path": "tests/fixtures/__init__.py",
+      "sha256": "f1687657ae2d923038a6d1b1930e0447d8f6f00eac72f6a53e71555b20eab254",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试夹具包声明",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    },
+    {
+      "path": "tests/functional/__init__.py",
+      "sha256": "c76d9e1bfdd88b4bb8e688666ef4e5caf3694f2726cee74da814d24f7ed07afd",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "功能测试包声明",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    },
+    {
+      "path": "tests/performance/__init__.py",
+      "sha256": "ef21cced276614204923f0e9744d84a0e4fef89030085a8258f81524b188f45c",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "性能测试包声明",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    },
+    {
+      "path": "tests/unit/utils/__init__.py",
+      "sha256": "b40dbc055bb774ec529a63289991619f99cdacb66f6557ceedb0d60bb2c733d4",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "工具单元测试包声明",
+      "checks": [
+        "无执行代码"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "无运行分支。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "scripts_research-01",
+      "title": "报告集成测试缺数据时仍被计为通过",
+      "path": "tests/integration/test_reports_module.py",
+      "start_line": 260,
+      "end_line": 262,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "五项报告集成测试运行时其 NVDA CSV 不存在，例如测试数据精简或缺失。",
+      "call_chain": "pytest tests 收集五个 test_*；各函数检查 TEST_DATA_PATH 不存在时只打印并 return。",
+      "evidence": "相同模式见 260–262、349–351、428–430、498–500、568–570 行。合成pytest通过 monkeypatch 将路径指向 tmp_path 下不存在的文件，结果 5 passed，未执行实际集成。该CSV目前由 Git 跟踪。",
+      "impact": "测试报告将缺乏输入时的无验证误报为五项通过；依赖通过数评估报告功能的门禁可能误绿。",
+      "fix": "若该夹具是门禁必需输入，缺失时明确失败；可选场景使用 pytest.skip 并在正式门禁显式禁止相关skip。",
+      "acceptance": "测试夹具缺失时正式门禁非通过且显示原因；具备夹具时执行报告生成并检验实际结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_research_report_missing_data_test.py"
+    },
+    {
+      "id": "scripts_research-02",
+      "title": "跨版本配对基准未绑定实际输入文件",
+      "path": "scripts/benchmark_factor_research_pair.py",
+      "start_line": 1950,
+      "end_line": 1957,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "普通跨版本基准运行期间一个选中资产CSV变化，或两侧实际读取数据随时间不同；manifest.json 不变。",
+      "call_chain": "main 记录 manifest SHA；仅 modes != None 的 mode-pair 分支调用 _selected_input_manifest 的前后对照，普通模式直接运行配对并按各自输出验证给出 formal scope。",
+      "evidence": "普通路径 2225–2261 行未计算或比较 selected-run 输入；每侧结果只验证内容非空/形状等。合成 probe 用 stub 隔离昂贵执行、保留真实 main，warmup 前后合成价格CSV从1改999、各侧哈希不同，但 status=OK、formal_eligible=True、exit=0；只测试driver输入栅栏。",
+      "impact": "配对时间和结果可能来自不同的数据，仍被标为满足正式样本范围；无法用其可靠判断候选和基线性能差异。",
+      "fix": "普通模式也对选中资产、日历及manifest建立共同内容身份，在每次运行前后和全程结束核对，并在身份变化时失败；必要时使用不可变复制。",
+      "acceptance": "在合成worker之间修改CSV、日历、manifest或选择清单时不返回 OK/formal；同一不可变输入的成对运行保留现有语义。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_research_pair_input_probe.py"
+    },
+    {
+      "id": "scripts_research-03",
+      "title": "策略 profiler 沿用已迁移前测试目录",
+      "path": "scripts/profile_performance.py",
+      "start_line": 73,
+      "end_line": 79,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "调用现行 profiler 默认发现或 --list，以调查策略回测性能。",
+      "call_chain": "main -> discover_strategies -> tests/strategies/test_*.py 非递归glob。",
+      "evidence": "当前 tracked 策略测试位于 tests/functional/strategies/<分类>/test_*.py（1154个），旧 tests/strategies 无tracked文件。实际 --list 输出 Found 0 strategy test files 并返回0；默认模式因无有效策略返回1。",
+      "impact": "现行多策略性能诊断入口无法分析当前策略集合；--list 易被误认已成功枚举完整集合。",
+      "fix": "使用当前按分类目录递归发现的测试清单，解决重复编号及pytest参数化/fixture调用问题；无候选时显式非零。",
+      "acceptance": "在合成分层目录覆盖重复编号、参数化、fixture，以及当前源码树的测试发现；无候选清晰失败且非零。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "hash all 47 files against manifest",
+      "result": "47/47 match"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -c /dev/null -p no:cacheprovider /tmp/backtrader-ocr-full-20261130/scripts_research_report_missing_data_test.py -q",
+      "result": "5 passed，证明测试函数缺少夹具时未执行集成却被pytest计为成功"
+    },
+    {
+      "command": "PYTHONPATH=<repo> PYTHONDONTWRITEBYTECODE=1 conda run -n base python /tmp/backtrader-ocr-full-20261130/scripts_research_pair_input_probe.py",
+      "result": "driver替身探针：跨侧CSV hash不同仍正式OK，未运行真实基准"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 conda run -n base python scripts/profile_performance.py --list",
+      "result": "找到0条且退出0；未启动worker"
+    }
+  ],
+  "gaps": [
+    "未执行全量测试、真实账户/行情、基准或联网；涉及config.yaml和真实状态的脚本仅审阅源码。",
+    "iteration51冻结脚本的活动环境和历史证据未重新消费；脚本能力不等于SimNow验收。",
+    "跨版本基准复现使用桩保留真实控制流，结论仅限输入漂移未被driver检出。",
+    "所审测试依赖可选SDK处未运行，skip不视为通过。"
+  ]
+}

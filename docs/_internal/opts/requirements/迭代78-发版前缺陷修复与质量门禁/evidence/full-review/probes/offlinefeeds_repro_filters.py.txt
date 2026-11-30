@@ -1,0 +1,15 @@
+import pandas as pd
+import backtrader as bt
+
+class Capture(bt.Strategy):
+    def __init__(self): self.rows=[]
+    def next(self): self.rows.append((self.data.datetime.date(0).isoformat(), self.data.close[0], len(self.data)))
+
+def run(dates, prices, filt, **kwargs):
+    df=pd.DataFrame({'open':prices,'high':prices,'low':prices,'close':prices,'volume':[1]*len(prices)}, index=pd.to_datetime(dates))
+    d=bt.feeds.PandasData(dataname=df)
+    d.addfilter(filt, **kwargs)
+    c=bt.Cerebro(stdstats=False); c.adddata(d); c.addstrategy(Capture)
+    print(filt.__name__, c.run(runonce=False)[0].rows)
+run(['2024-01-01','2024-01-04'],[100,104],bt.filters.CalendarDays)
+run(['2024-01-01','2024-01-02','2024-01-03'],[100,100,102],bt.filters.Renko,size=1)

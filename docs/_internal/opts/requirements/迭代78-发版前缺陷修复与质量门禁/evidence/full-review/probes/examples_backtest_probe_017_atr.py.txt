@@ -1,0 +1,14 @@
+import sys
+from types import SimpleNamespace
+sys.path.insert(0,'examples/backtest/017_fnn_embedding')
+from fnn_embedding_strategy import FnnEmbeddingStrategy
+class Line:
+ def __init__(self,values): self.values=values
+ def __getitem__(self,i):return self.values[-1+i]
+class Data:
+ def __init__(self):
+  vals=[100.0]*14+[110.0]
+  self.high=Line(vals);self.low=Line(vals);self.close=Line(vals)
+ def __len__(self):return 15
+s=SimpleNamespace(data=Data()); FnnEmbeddingStrategy._update_atr_fast(s)
+print('actual',s._atr_fast,'expected',10/14)

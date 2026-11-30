@@ -1,0 +1,9 @@
+import backtrader as bt
+import pandas as pd
+class S(bt.Strategy):
+ def __init__(self):
+  for n in ('data0_close','data1_close','data_close','data_0'):
+   try: print(n, 'OK', getattr(self,n) is (self.data1.close if n=='data1_close' else self.data0.close))
+   except Exception as e: print(n,type(e).__name__,str(e))
+df=pd.DataFrame({'open':[1.], 'high':[1.], 'low':[1.], 'close':[1.], 'volume':[1.]},index=pd.date_range('2020-01-01',periods=1))
+c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.run(runonce=False)

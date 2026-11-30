@@ -1,0 +1,8 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.bokeh.app import BacktraderBokeh
+class Buy(bt.Strategy):
+ def next(self):
+  if len(self)==1: self.buy(size=1)
+p=[100,110,120,130,140];idx=pd.date_range('2020-01-01',periods=5);frame=pd.DataFrame({'open':p,'high':p,'low':p,'close':p,'volume':[0]*5},index=idx)
+c=bt.Cerebro();c.adddata(bt.feeds.PandasData(dataname=frame));c.addstrategy(Buy);s=c.run()[0];obs=next(x for x in s.observers if x.__class__.__name__=='Broker');print('actual=',list(obs.lines.value.array));app=BacktraderBokeh();_,page=app.create_figurepage(s,start=2,end=5);print(page._data[['datetime','equity','drawdown_pct']].to_string(index=False))

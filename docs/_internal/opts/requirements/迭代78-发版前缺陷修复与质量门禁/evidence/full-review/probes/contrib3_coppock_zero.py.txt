@@ -1,0 +1,12 @@
+import backtrader as bt
+import pandas as pd
+v=[100.]*80;v[25]=0.
+f=pd.DataFrame({'open':v,'high':v,'low':v,'close':v,'volume':[1.]*80},index=pd.date_range('2020-01-01',periods=80))
+class S(bt.Strategy):
+ def __init__(self):self.i=bt.ind.ColorCoppockIndicator(roc1_period=3,roc2_period=4,xma_period=3);self.o=[]
+ def next(self):
+  if 24<=len(self)<=34:self.o.append((len(self),self.i.value[0]))
+for once in (False,True):
+ c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=f));c.addstrategy(S)
+ try:r=c.run(runonce=once)[0];print(once,r.o)
+ except Exception as e:print(once,type(e).__name__,str(e))

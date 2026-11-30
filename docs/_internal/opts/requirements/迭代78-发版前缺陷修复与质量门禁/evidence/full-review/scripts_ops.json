@@ -1,0 +1,1967 @@
+{
+  "batch": "scripts_ops",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": ".github/CODEOWNERS",
+      "sha256": "9dda2a53fcabfb96f4d7426eb0d539f283c6ae5029a58c05e94787d0fb4f2005",
+      "line_count": 38,
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "声明核心模块和供应链代码所有者",
+      "checks": [
+        "核对路径分组与仓库治理说明"
+      ],
+      "callers_or_tests": [
+        "scripts/ci/verify_github_governance.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "53e08831b75d43258db7413ea3649422482195c51b12531d1d9113007aac2ea0",
+      "line_count": 59,
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "要求环境、复现及预期的 issue 表单",
+      "checks": [
+        "核对 type、id、required 及私密安全报告链接"
+      ],
+      "callers_or_tests": [
+        ".github/ISSUE_TEMPLATE/config.yml"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "fcad2831117c0b3e96dc7769131f325954a27c3db8f3ffe9d57502ee8daad787",
+      "line_count": 8,
+      "read_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "禁止空白 issue 并引导讨论与安全报告",
+      "checks": [
+        "核对目标链接与 blank_issues_enabled"
+      ],
+      "callers_or_tests": [
+        ".github/ISSUE_TEMPLATE/bug_report.yml"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "sha256": "78b6d93377a265f2e750854eb4755196bf33ad9b7f59bae930bbfc78021a626e",
+      "line_count": 40,
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "收集特性动机、目标用户和分支影响",
+      "checks": [
+        "检查必填输入及可选描述"
+      ],
+      "callers_or_tests": [
+        ".github/CODEOWNERS"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": ".readthedocs.yaml",
+      "sha256": "38bfa1a665a4464e2e3d5333c01f1be2b1e5f572e31c676c23eef8f155dfcbf8",
+      "line_count": 40,
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "配置 RTD Python 3.11、双语、依赖与格式",
+      "checks": [
+        "核对安装清单与 setup extras"
+      ],
+      "callers_or_tests": [
+        "setup.py",
+        "docs/requirements.txt"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "sha256": "7bd5eba50989a3d91ad24c9528c8fdf71088d33fec0ca5b4dded49bffa57f43a",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "scripts 包标记",
+      "checks": [
+        "仅包含 docstring，无运行副作用"
+      ],
+      "callers_or_tests": [
+        "tests/unit/scripts/test_classify_pr_risk.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/aggregate_stock_minute_parquet.py",
+      "sha256": "2630a5422b1c14594b14bbec56edd53606e1e2d3b2123bbc2b27de17aa8eecdf",
+      "line_count": 898,
+      "read_ranges": [
+        [
+          1,
+          898
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "流式校验排序的分钟 Parquet 并投影日线 CSV 和 manifest",
+      "checks": [
+        "检查逐批有序唯一、日边界、无效值、hash 与临时输出隔离"
+      ],
+      "callers_or_tests": [
+        "scripts/clean_a_stock_daily_columns.py",
+        "tests/datas/a_stocks/README.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/analyze_code_lines.py",
+      "sha256": "25d304666d114bbb93d1f442b1d504cb3223bc7bc873d052a5f9bba2e251968d",
+      "line_count": 196,
+      "read_ranges": [
+        [
+          1,
+          196
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "统计各文件扩展名、目录及空白行",
+      "checks": [
+        "核对隐藏路径过滤、读取错误及汇总"
+      ],
+      "callers_or_tests": [
+        "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/analyze_docstrings.py",
+      "sha256": "34256472371a8be2fbfba074296c9cca401dcbb4b5be556ac0c7a7f5e16c08e5",
+      "line_count": 763,
+      "read_ranges": [
+        [
+          1,
+          763
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "静态扫描 docstring 和中文注释",
+      "checks": [
+        "核对 AST 分类、忽略路径、推荐排序和报告"
+      ],
+      "callers_or_tests": [
+        "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/analyze_test_durations.py",
+      "sha256": "24a77a11557cc61db4c0da64441f6c28c1073da6900dc3bfc646a13d5ab2d254",
+      "line_count": 75,
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "汇总 pytest duration 日志中的文件与用例时长",
+      "checks": [
+        "核对正则、聚合和零总时长边界"
+      ],
+      "callers_or_tests": [
+        "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/ci/__init__.py",
+      "sha256": "7c9008fa1b0ac3ede8b848c16b164ef71cb137487252d4d430ff772e1d0e4d07",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CI 辅助工具包标记",
+      "checks": [
+        "仅包含 docstring，无运行副作用"
+      ],
+      "callers_or_tests": [
+        "tests/unit/scripts/test_verify_github_governance.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/ci/check_tracked_build_artifacts.py",
+      "sha256": "20fb4424fd37b576ed3bf66869ed655b88f5894c907cc73db5c646705ba161a3",
+      "line_count": 71,
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "检测 git 索引中的构建目录并放行指定历史证据",
+      "checks": [
+        "-z 路径拆分、白名单精确匹配、git 错误非零"
+      ],
+      "callers_or_tests": [
+        ".github/workflows/test.yml",
+        "tests/unit/scripts/test_tracked_build_artifacts.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/ci/classify_pr_risk.py",
+      "sha256": "2201354c58a61c28cb82d4b0ae7fefcb62ba145dea463af013c8147f6ed80255",
+      "line_count": 157,
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "按路径输出最高风险与建议区域",
+      "checks": [
+        "风险优先级、路径规范化及默认值",
+        "核对 branch-specific-validation 使用分类结果"
+      ],
+      "callers_or_tests": [
+        ".github/workflows/test.yml",
+        "tests/unit/scripts/test_classify_pr_risk.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/ci/compare_iteration_runtime.py",
+      "sha256": "94ac57f0ae96836cf6de1f59d1403831ec6937b4bd6934e70e4abe61e91d01ab",
+      "line_count": 772,
+      "read_ranges": [
+        [
+          1,
+          772
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "基于隔离快照测量交叉顺序运行时及导入回归",
+      "checks": [
+        "核对源/夹具 hash、轮次和位置分层及失败门禁"
+      ],
+      "callers_or_tests": [
+        "scripts/ci 运行时证据调用"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/ci/render_github_ruleset_payload.py",
+      "sha256": "a4e2c2380e0abf93d9d06cf2a414abc519f93b6898c88726c39747c57bcba679",
+      "line_count": 57,
+      "read_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "清除本地治理元数据并生成 API payload",
+      "checks": [
+        "缺失字段拒绝、enforcement 覆盖及输出路径"
+      ],
+      "callers_or_tests": [
+        "tests/unit/scripts/test_render_github_ruleset_payload.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/ci/run_iteration41_ctp_private_windows_smoke.py",
+      "sha256": "74385b1d68e1ee8c935c6f46c30316f64b6fe101e0226ce0eaa5acf0d1ad579b",
+      "line_count": 258,
+      "read_ranges": [
+        [
+          1,
+          258
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "已退役运行时的 Windows 合成烟雾命令",
+      "checks": [
+        "核对平台保护、插件隔离、JUnit 名称及零活动证明；未运行"
+      ],
+      "callers_or_tests": [
+        "scripts/ci/run_minimum_python_core.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/ci/smoke_iteration41_registered_offline.py",
+      "sha256": "217935dc651647252e187bbd861c2b661401b1aadcbecae2a88a3a6825b2d464",
+      "line_count": 20,
+      "read_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "已退役运行时的失败关闭入口",
+      "checks": [
+        "明确返回 2，不启动外部进程"
+      ],
+      "callers_or_tests": [
+        "scripts/ci/run_minimum_python_core.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/ci/verify_github_governance.py",
+      "sha256": "1d4d7907191cca6dac0c0ddc95a934312721bc80499d6a116fe2cf47a250d959",
+      "line_count": 325,
+      "read_ranges": [
+        [
+          1,
+          325
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "离线对比治理清单与 API JSON",
+      "checks": [
+        "核对分支条件、规则类型、检查上下文、审阅参数与缺失证据"
+      ],
+      "callers_or_tests": [
+        "tests/unit/scripts/test_verify_github_governance.py",
+        "docs/source/developer-guide/branch-governance.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/clean_a_stock_daily_columns.py",
+      "sha256": "9d70c85c8c369dcf5937432fa28d63953a98d465fa694b72365f49f315593219",
+      "line_count": 204,
+      "read_ranges": [
+        [
+          1,
+          204
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "验证 manifest 后投影 A 股日线列",
+      "checks": [
+        "核对内容哈希、字段投影、临时目录清理及源/目标别名"
+      ],
+      "callers_or_tests": [
+        "tests/datas/a_stocks/README.md"
+      ],
+      "finding_ids": [
+        "scripts_ops-04"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/clean_markdown.py",
+      "sha256": "bb36b2b973b662a1da76f95cd6769ae57e9ab0db8c73f7bd4bd0d3e36e6016cd",
+      "line_count": 531,
+      "read_ranges": [
+        [
+          1,
+          531
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "批量正则清理 Markdown 格式",
+      "checks": [
+        "核对单文件/目录和 dry-run；在临时文件复现代码围栏和链接被修改"
+      ],
+      "callers_or_tests": [
+        "scripts/clean_markdown.sh"
+      ],
+      "finding_ids": [
+        "scripts_ops-07"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/clean_markdown.sh",
+      "sha256": "8cee7c03fab278d45de1588a7c83f27579d69b7df037dc4aa436d10ff1c61aed",
+      "line_count": 215,
+      "read_ranges": [
+        [
+          1,
+          215
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Markdown 检查和清理包装入口",
+      "checks": [
+        "核对 dry-run 与清理调用、缺失可选 markdownlint 辅助脚本处理"
+      ],
+      "callers_or_tests": [
+        "scripts/clean_markdown.py",
+        "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/compare_performance_logs.py",
+      "sha256": "833b531f6490a96a82499cbf17b69cbc64253a9dfb53128f72cee1859c50fbd2",
+      "line_count": 517,
+      "read_ranges": [
+        [
+          1,
+          517
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "对比性能剖析日志中的耗时和调用次数",
+      "checks": [
+        "检查解析、同名函数合并、零值与报告"
+      ],
+      "callers_or_tests": [
+        "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/extract_test_data_files.py",
+      "sha256": "0fce9ce564bcbff31a54d6c3f0831f90f948b8d12443b7d3967953b67aca7109",
+      "line_count": 35,
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "从输入测试文件提取数据文件名字",
+      "checks": [
+        "检查不存在文件、编码读取错误及仅匹配字面量边界"
+      ],
+      "callers_or_tests": [
+        "docs/SLOW_TESTS_TODO.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/inline_regression_tests.py",
+      "sha256": "5429ac31857e092876146f2a012fae39546216ecccade0b9ff3b47de632d4c9d",
+      "line_count": 900,
+      "read_ranges": [
+        [
+          1,
+          900
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "将旧策略回归合并为单文件并验证后删除旧文件",
+      "checks": [
+        "核对指标捕获、生成、失败回滚、文件删除与超时恢复"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies"
+      ],
+      "finding_ids": [
+        "scripts_ops-12"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/notify_smoke.py",
+      "sha256": "b6d6e97e5221bb2fdfe59cf577d592bc16ff4f5075ff183373ae09dd12c2a39b",
+      "line_count": 166,
+      "read_ranges": [
+        [
+          1,
+          166
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "可显式发送真实通知的本地 smoke",
+      "checks": [
+        "核对通道选择、缺失凭据、结果汇总；未读取凭据或发送"
+      ],
+      "callers_or_tests": [
+        "backtrader/notifications"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/notify_smtp_smoke.py",
+      "sha256": "f8d8e20d4b5c54853d05063c56d8229c59ec1be5af3ef290b785d6ab5e396015",
+      "line_count": 47,
+      "read_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "显式 SMTP 配置检查或发送通知",
+      "checks": [
+        "只审源码，未读 .env 或发送；核对发送返回值路径"
+      ],
+      "callers_or_tests": [
+        "backtrader.notifications"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/optimize_code.sh",
+      "sha256": "5139cc9a2efe2cb97d60fe6cef20b75502c0ce3fd63c6f877d7718150184a739",
+      "line_count": 76,
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "批量格式整理并重新安装",
+      "checks": [
+        "核对工具检测、写入与被注释的测试阶段"
+      ],
+      "callers_or_tests": [
+        ".pre-commit-config.yaml"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/refresh_strategy_durations.py",
+      "sha256": "80b0681c6b042bc14444ecb69b537405e7e6f9dcdb12aaf4bc665dfb2002e5a9",
+      "line_count": 274,
+      "read_ranges": [
+        [
+          1,
+          274
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "从完整 pytest 日志或重测刷新策略时间快照",
+      "checks": [
+        "核对 pytest 退出、完整性、原子写入和分位数",
+        "合成日志确认单文件成功结果可被当完整记录"
+      ],
+      "callers_or_tests": [
+        "conftest.py:162",
+        "docs/SLOW_TESTS_TODO.md:364"
+      ],
+      "finding_ids": [
+        "scripts_ops-05"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/release.sh",
+      "sha256": "3356735b2d4659b478af62c6d1e662501152416c6e9f2bc20cb888c186648b1e",
+      "line_count": 168,
+      "read_ranges": [
+        [
+          1,
+          168
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "修改版本、可选测试、构建、提交标签和推送/上传",
+      "checks": [
+        "检查测试目录、失败分支及真实外部动作，未执行原脚本"
+      ],
+      "callers_or_tests": [
+        "docs/source/reference/optimization-docs/requirements/迭代117-GitHub和Gitee打包与文档自动更新方案.md"
+      ],
+      "finding_ids": [
+        "scripts_ops-03"
+      ],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "scripts/reproduce_issue17_from_csv.py",
+      "sha256": "d48c879c062787304cb8ca7af8ed86c03adf4faff4d96d17948f2c60cf60c05e",
+      "line_count": 460,
+      "read_ranges": [
+        [
+          1,
+          460
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "用报告 CSV 复现 Cmp/If 类型表达式",
+      "checks": [
+        "核对 CSV 解析、类型映射、故障结果与两种运行模式"
+      ],
+      "callers_or_tests": [
+        "scripts/verify_cmp_type_optiontype.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/run_iteration41_ai_wheel_interop.py",
+      "sha256": "f7ec5a95e43f5a62efbd4eb3d07b92666161ca525ff6d6fba8967b28c29d3cdb",
+      "line_count": 276,
+      "read_ranges": [
+        [
+          1,
+          276
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "在临时隔离目标中验证三个 AI wheel 的只读兼容向量",
+      "checks": [
+        "检查 wheels 基本校验、隔离标志、子进程结果、hash 与输出"
+      ],
+      "callers_or_tests": [
+        "tests/unit/scripts/test_run_iteration41_ai_wheel_interop.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/run_official_backtrader_strategy_regression.py",
+      "sha256": "aa25beb7a0d867ca88ee49f0d1a55d369ce02c0ef53b0d4e245896fc558a0d1c",
+      "line_count": 768,
+      "read_ranges": [
+        [
+          1,
+          768
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "并发运行已保存基线的策略回归并汇总结果",
+      "checks": [
+        "核对 worker 测试文件选择、超时、失败报告与源码路径"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies_regression"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/run_strategy_branch_compare.py",
+      "sha256": "f2b7b30036230719dfad9ef76fc2d8086b28c66ae3ab097047a7865d77e8abdf",
+      "line_count": 1089,
+      "read_ranges": [
+        [
+          1,
+          1089
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "分别运行多分支策略并收集对比结果",
+      "checks": [
+        "核对 worktree 建立清理、结果快照与哈希、新鲜度和进程退出"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies"
+      ],
+      "finding_ids": [
+        "scripts_ops-08"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/run_test_with_log.py",
+      "sha256": "b5b182cbdf6e53f5af682ced5400903ca85f7d53678cf21486caabd4ca36da95",
+      "line_count": 417,
+      "read_ranges": [
+        [
+          1,
+          417
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "运行指定脚本并保存日志，可切换两个分支",
+      "checks": [
+        "核对 stash 状态、分支恢复、安装失败和测试退出码"
+      ],
+      "callers_or_tests": [
+        "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+      ],
+      "finding_ids": [
+        "scripts_ops-06"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/run_tests.bat",
+      "sha256": "33be3fad1f376d3fe7fafe695479a847593b31a25b35173d930308c3617758c9",
+      "line_count": 192,
+      "read_ranges": [
+        [
+          1,
+          192
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Windows 测试包装、日志及结果输出",
+      "checks": [
+        "核对管道退出码、共享临时目录清理、过滤表达式"
+      ],
+      "callers_or_tests": [
+        "README.md:784"
+      ],
+      "finding_ids": [
+        "scripts_ops-01",
+        "scripts_ops-02"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/scan_logging_baseline.py",
+      "sha256": "b24fc35c80d9c3fa8947c9eb35c8d7ed5966746d87c998f54151f7e4e22844c6",
+      "line_count": 223,
+      "read_ranges": [
+        [
+          1,
+          223
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "用 AST 统计 except、日志和 print",
+      "checks": [
+        "核对识别方式、异常和文件输出；只是静态启发式"
+      ],
+      "callers_or_tests": [
+        "docs/_internal/opts/requirements/迭代29-日志体系完善/"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/setup_mysql_db.py",
+      "sha256": "91f5023f919f56dfb3e735e00de87918fbbc22a98936df6baa777009d2336861",
+      "line_count": 214,
+      "read_ranges": [
+        [
+          1,
+          214
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "为 TradeLogger 初始化本地 MySQL 表",
+      "checks": [
+        "检查建表、错误处理和连接关闭；未连接数据库或读取密码"
+      ],
+      "callers_or_tests": [
+        "backtrader/observers"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/verify_cmp_type_optiontype.py",
+      "sha256": "fee951402434955d948b9927d58c2d9ce12e051aa8815efbbdfffbd9e76afac0",
+      "line_count": 411,
+      "read_ranges": [
+        [
+          1,
+          411
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "用合成数据诊断 Cmp/If 私有与公共表达式",
+      "checks": [
+        "核对策略采样、错误捕获、strict 退出"
+      ],
+      "callers_or_tests": [
+        "scripts/reproduce_issue17_from_csv.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "scripts/verify_iteration41_writer_dispositions.py",
+      "sha256": "d5a793784a0975e11683e686d68883463c20ab2c4f01b10de6f315a3621d3846",
+      "line_count": 537,
+      "read_ranges": [
+        [
+          1,
+          537
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "静态候选写路径处置清单验证",
+      "checks": [
+        "核对候选 ID、检查字段、历史记录哈希和不可用状态"
+      ],
+      "callers_or_tests": [
+        "tests/unit/scripts/test_verify_iteration41_writer_dispositions.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/analyze_current_performance.py",
+      "sha256": "823a7c21d7e6eb881669d47e03d6474d8e8f7279d5677ceb8323713fe48e27ea",
+      "line_count": 569,
+      "read_ranges": [
+        [
+          1,
+          569
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "解析性能日志并输出热点优化建议",
+      "checks": [
+        "检查采样解析、汇总与估算，历史工具无当前基准实测"
+      ],
+      "callers_or_tests": [
+        "性能分析日志"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/analyze_performance.py",
+      "sha256": "3baf6fa80bda41c75427052e454bc30bed8a67dd892ba77c997dad8b37d143e3",
+      "line_count": 337,
+      "read_ranges": [
+        [
+          1,
+          337
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史分支剖析日志对比",
+      "checks": [
+        "核对 cProfile 解析及累计时间比较，未读取任何私有日志"
+      ],
+      "callers_or_tests": [
+        "历史性能分析日志"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/analyze_performance_diff.py",
+      "sha256": "53acdea9c13b0e15e3df4e485c1f2736401ed9c857b4420bce3a4c97a2c65a5d",
+      "line_count": 494,
+      "read_ranges": [
+        [
+          1,
+          494
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "解析性能日志并比较基准与当前数据，生成差异报告",
+      "checks": [
+        "核对解析、排序、缺失与比率分母处理"
+      ],
+      "callers_or_tests": [
+        "main / compare_performance"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列关键分支；本次未确认可报告问题。"
+    },
+    {
+      "path": "tools/cache_optimization_tool.py",
+      "sha256": "ce74dc00beb79e2189f215fda617cbc0b78581568d28f71b36045a50d7d66240",
+      "line_count": 993,
+      "read_ranges": [
+        [
+          1,
+          993
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "缓存实现与多线程命中、过期和容量基准工具",
+      "checks": [
+        "核对缓存键、锁、淘汰、模拟依赖和清理路径"
+      ],
+      "callers_or_tests": [
+        "CacheOptimizationTool / main"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列关键分支；本次未确认可报告问题。"
+    },
+    {
+      "path": "tools/compare_binance_bbo_strategy.py",
+      "sha256": "eeecc5fcc1166c07c54ba51612f1e211a193649dae33c8a2a4e59adb4163e4f6",
+      "line_count": 64,
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "参数化调用 BBO 策略比较并输出 JSON",
+      "checks": [
+        "核对所有参数转发、策略选择与退出"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/matching/binance_bbo_compare.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/compare_performance.py",
+      "sha256": "ddd424d10ddcc94a4ec385c073a47db337393aec5b8046d7daa9050942e3f061",
+      "line_count": 406,
+      "read_ranges": [
+        [
+          1,
+          406
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "比较现有性能日志中的时间和调用变化",
+      "checks": [
+        "核对解析、基准缺失、排序和差值计算"
+      ],
+      "callers_or_tests": [
+        "main / compare_logs"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列关键分支；本次未确认可报告问题。"
+    },
+    {
+      "path": "tools/convert_binance_bbo.py",
+      "sha256": "2d6e2436253ff415e41c961d48c8ea2efb9aaf44e6a24cb6fe034f9b6c9b25c6",
+      "line_count": 85,
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "转换 Binance BBO/trades，并可选生成延迟文件",
+      "checks": [
+        "核对时间区间、行数上限、输出路径参数转发"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/matching"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/crypto_tests/test_base_funding_rate.py",
+      "sha256": "23a170b0a22f4319a43c45accd57311a1f4fa39b747c96d64d42544ad6ab26b9",
+      "line_count": 385,
+      "read_ranges": [
+        [
+          1,
+          385
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史资金费回测与手工预期比较",
+      "checks": [
+        "核对切片、shift 和 zip 比较；非当前实盘证据"
+      ],
+      "callers_or_tests": [
+        "tools/datas"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/crypto_tests/test_buy_sell_order_strategy.py",
+      "sha256": "0df0544afd2fe170067d4a919299b1a041bb2fa05d5be7121067734fe3544776",
+      "line_count": 334,
+      "read_ranges": [
+        [
+          1,
+          334
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史交易所实单及撤单测试",
+      "checks": [
+        "只读源码；检查 LIVE 下单路径和断言；未读取配置或连接"
+      ],
+      "callers_or_tests": [
+        "backtrader.brokers.cryptobroker（旧路径）"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/crypto_tests/test_crypto_store.py",
+      "sha256": "47eacf092d2f04b401a74329d902bde2fe21429cd9be3ce850860e3bb5d74f43",
+      "line_count": 118,
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史多交易所 Store 初始化测试",
+      "checks": [
+        "只读源码，核对账户配置使用与断言；未运行"
+      ],
+      "callers_or_tests": [
+        "backtrader.stores.cryptostore（旧路径）"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/crypto_tests/test_data_ma.py",
+      "sha256": "75a68673708027231c92267569156d0ec54314a4f4f9b23935f39c592c98916a",
+      "line_count": 389,
+      "read_ranges": [
+        [
+          1,
+          389
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史交易所行情 MA 连接测试",
+      "checks": [
+        "检查多数据状态及指标断言；未读取配置或联网"
+      ],
+      "callers_or_tests": [
+        "backtrader.feeds.cryptofeed（旧路径）"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/crypto_tests/test_data_strategy.py",
+      "sha256": "424002f28f666b6cf04a6000a81eb19648f87be90cf84e046a1dc74446bd1911",
+      "line_count": 491,
+      "read_ranges": [
+        [
+          1,
+          491
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史交易所历史与 live 数据加载测试",
+      "checks": [
+        "检查数据状态、全局标志与停止逻辑；未读取配置或联网"
+      ],
+      "callers_or_tests": [
+        "backtrader.stores.cryptostore（旧路径）"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tools/deep_reorganize_docs.py",
+      "sha256": "f0a0f5eaf1da38ee92bf0cc595519bf12017ae4aa7447a5b57547fc826cf44c6",
+      "line_count": 431,
+      "read_ranges": [
+        [
+          1,
+          431
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "分阶段合并旧文档目录和清理本地化",
+      "checks": [
+        "核对重名文件处理、目录清理，使用 /tmp 合成冲突验证"
+      ],
+      "callers_or_tests": [
+        "docs/source/locales"
+      ],
+      "finding_ids": [
+        "scripts_ops-11"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/dependency_analyzer.py",
+      "sha256": "0b2d8c8f6e8efb73e97139955ca548ff5e814284ff44aa4715a323f8f99aab43",
+      "line_count": 1146,
+      "read_ranges": [
+        [
+          1,
+          1146
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Python AST 类依赖、复杂度和风险评估",
+      "checks": [
+        "核对继承、元类、导入、依赖边与风险计分"
+      ],
+      "callers_or_tests": [
+        "ClassDependencyAnalyzer.visit_ClassDef / analyzer main"
+      ],
+      "finding_ids": [
+        "scripts_ops-13"
+      ],
+      "conclusion": "已全文核对；确认问题见关联 finding。"
+    },
+    {
+      "path": "tools/doc_consistency_checker.py",
+      "sha256": "208583c90e22addd548697ca11c92ab15c4625652412a47ff0bd85236b310c78",
+      "line_count": 350,
+      "read_ranges": [
+        [
+          1,
+          350
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "检查文档术语、标题、围栏和链接风格",
+      "checks": [
+        "核对正则扫描、问题分级与报告"
+      ],
+      "callers_or_tests": [
+        "tools/doc_link_validator.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/doc_coverage_scanner.py",
+      "sha256": "1fe252adffa46300266042c2f18dbdd40b1ce7d77bec38047f82f0355b3269c8",
+      "line_count": 389,
+      "read_ranges": [
+        [
+          1,
+          389
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "统计模块及成员 docstring 并生成覆盖率",
+      "checks": [
+        "核对 AST 计数、未文档化模块报告和 CI 调用"
+      ],
+      "callers_or_tests": [
+        ".github/workflows/docs-auto-build.yml"
+      ],
+      "finding_ids": [
+        "scripts_ops-09",
+        "scripts_ops-10"
+      ],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/doc_link_validator.py",
+      "sha256": "a66e219bfd86448f230125f9b56765fa07564085dcb8631138d5b14e1f24e9cb",
+      "line_count": 410,
+      "read_ranges": [
+        [
+          1,
+          410
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "扫描 Markdown/RST 内外链接",
+      "checks": [
+        "核对本地目标、锚点、HTTP 可选检查及错误退出；未联网"
+      ],
+      "callers_or_tests": [
+        "docs/source/developer-guide"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/docstring_enhancer.py",
+      "sha256": "1f09b001f317370dfb3e6773d207df357efd7d26388a7a785a0208b74245e6fb",
+      "line_count": 171,
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "扫描函数文档和类型标注并输出待办",
+      "checks": [
+        "核对 AST 识别和报告；不修改被扫描源码"
+      ],
+      "callers_or_tests": [
+        "tools/reorganize_docs.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/fix_doc_links.py",
+      "sha256": "e80688fb3738da3c9ab22eb48bf9519d80e5add7bebb17b82ac7802b69f24495",
+      "line_count": 119,
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "批量修正文档中的外部链接写法",
+      "checks": [
+        "核对正则、文件写回和失败处理；未运行"
+      ],
+      "callers_or_tests": [
+        "tools/reorganize_docs.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/generate_test_data.py",
+      "sha256": "1c3dee438ed189b67ad8723edb1f8c7684beea9bbddc764d17281ddd15e9c6f1",
+      "line_count": 331,
+      "read_ranges": [
+        [
+          1,
+          331
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "生成合成 tick、盘口、资金和 bar 数据",
+      "checks": [
+        "核对数据生成、随机种子及各格式导出"
+      ],
+      "callers_or_tests": [
+        "tests/datas/tick_data"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/memory_optimization_tool.py",
+      "sha256": "18b8421f95583b58919a8ce2a22e2ef7679e895a3abb5e5db72c9cd57505d536",
+      "line_count": 1009,
+      "read_ranges": [
+        [
+          1,
+          1009
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "内存监测及缓存与对象分配优化比较工具",
+      "checks": [
+        "核对 tracemalloc 采样、单例与缓存操作、环境复位"
+      ],
+      "callers_or_tests": [
+        "MemoryOptimizationTool / main"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列关键分支；本次未确认可报告问题。"
+    },
+    {
+      "path": "tools/performance_benchmark.py",
+      "sha256": "5a684b34c612f1c4a52da540d5a3bc7bfec1e583bc58f444ded8a5cddfd9bc16",
+      "line_count": 738,
+      "read_ranges": [
+        [
+          1,
+          738
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "运行回测性能基准并保存 JSON",
+      "checks": [
+        "核对策略创建、数据访问实例、异常处理和报告生成"
+      ],
+      "callers_or_tests": [
+        "PerformanceBenchmark.run_all_benchmarks / main"
+      ],
+      "finding_ids": [
+        "scripts_ops-14",
+        "scripts_ops-15"
+      ],
+      "conclusion": "已全文核对；确认问题见关联 finding。"
+    },
+    {
+      "path": "tools/performance_bottleneck_analyzer.py",
+      "sha256": "f28094e3f5c8474c69e3242905101e280119b1e6168752c1ded45a031692d873",
+      "line_count": 698,
+      "read_ranges": [
+        [
+          1,
+          698
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "分析 Store 单例、线程竞争、内存与方法调用瓶颈",
+      "checks": [
+        "核对并发基准对照、阈值、性能报告生成"
+      ],
+      "callers_or_tests": [
+        "analyze_thread_contention / run_full_analysis / main"
+      ],
+      "finding_ids": [
+        "scripts_ops-16"
+      ],
+      "conclusion": "已全文核对；确认问题见关联 finding。"
+    },
+    {
+      "path": "tools/reorganize_docs.py",
+      "sha256": "9478103c68a38dae75f727041f50f2f0df0cd99c10a08133665eef66a6698a19",
+      "line_count": 349,
+      "read_ranges": [
+        [
+          1,
+          349
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "迁移旧文档目录并覆盖生成主页",
+      "checks": [
+        "核对写入、重名目标与执行入口；未运行"
+      ],
+      "callers_or_tests": [
+        "docs/README.md"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tools/store_performance_benchmark.py",
+      "sha256": "36d566950e940a05200399ecd57f9a95c9e06bbb3b8722dc00835665096c89fc",
+      "line_count": 544,
+      "read_ranges": [
+        [
+          1,
+          544
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "对比 Store 创建、单例、内存、线程和速度",
+      "checks": [
+        "核对测试桩、采样、汇总与临时环境隔离"
+      ],
+      "callers_or_tests": [
+        "StorePerformanceBenchmark / main"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列关键分支；本次未确认可报告问题。"
+    },
+    {
+      "path": "tests/unit/scripts/test_verify_github_governance.py",
+      "sha256": "73388c3562c34f1f066bc62b398fe5d55bedcbfdf276b6f099d112d21116399f",
+      "line_count": 165,
+      "read_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "以内存字典测试 CODEOWNERS、规则集和命令行证据",
+      "checks": [
+        "检查错误、缺失和本地模式断言"
+      ],
+      "callers_or_tests": [
+        "scripts/ci/verify_github_governance.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/unit/test_sizer_comminfo_zero_price.py",
+      "sha256": "6cc59523601e8cf1ce4637a3b904f08eefd2a87a1025cbbf091bbee3b862c5a9",
+      "line_count": 144,
+      "read_ranges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试佣金和百分比 sizer 的零价与正常价格",
+      "checks": [
+        "检查真实 CommInfo 和 mock broker 正向断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/comminfo.py",
+        "backtrader/sizers/percents_sizer.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tests/unit/test_sizer_strategy_account_book.py",
+      "sha256": "4a357973e33b2a97e99a616a146f225332899b5b77f53b014c14f9b16a42b28d",
+      "line_count": 124,
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "验证策略账户簿 sizing 归属及失败关闭",
+      "checks": [
+        "核对假账户现金、持仓、身份不符和负仓分支"
+      ],
+      "callers_or_tests": [
+        "backtrader/sizers"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding。"
+    },
+    {
+      "path": "tests/unit/scripts/test_run_iteration41_ai_wheel_interop.py",
+      "sha256": "2f92d212ebffc9332181b5ffc5f7f64789f3100d42047d8b905a819a97b44a5e",
+      "line_count": 103,
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "用虚假 wheel 和 subprocess 校验只读隔离调用",
+      "checks": [
+        "检查去重、缺失和隔离标志断言；不证明真实 wheel"
+      ],
+      "callers_or_tests": [
+        "scripts/run_iteration41_ai_wheel_interop.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/unit/channels/test_channel_parsers_edge_cases.py",
+      "sha256": "192184a581115e83c18f57273ba2aca172441afec81e73e03cbdaa74be3e55b4",
+      "line_count": 97,
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "验证 tick/funding/orderbook 非有限数值处理",
+      "checks": [
+        "检查有效数、NaN、无穷及层级解析断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/data_sources.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/fixtures/alpha003_decision_tape_v1_writer.py",
+      "sha256": "1aeb55537324115d13304caf9327e896a536e876e118c0ef0d719a4413afeeab",
+      "line_count": 85,
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "固定 v1 写入器及绑定旧版序列化辅助函数",
+      "checks": [
+        "解码嵌入源码并核对节点与 helper 哈希和 binding"
+      ],
+      "callers_or_tests": [
+        "tests/fixtures Alpha003 回放测试"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题见 finding/uncertain。"
+    },
+    {
+      "path": "tests/unit/utils/test_load_data.py",
+      "sha256": "630bc415c550f53f85f4e0f3cd741136170a9ced09a5056aee92bad3ae98a4f3",
+      "line_count": 69,
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "验证 MT5 CSV 切片缓存和列对齐",
+      "checks": [
+        "检查返回副本、缓存命中与截取区间"
+      ],
+      "callers_or_tests": [
+        "backtrader/utils/load_data.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/unit/test_indicator_registration_identity.py",
+      "sha256": "6a75e0959fffa9cc77d19051be4db4a1eb44fa51a55b52ba20a2470ee73ec0e1",
+      "line_count": 62,
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "验证同值指标按对象身份登记和去重",
+      "checks": [
+        "检查两对象、重复对象与相等比较不触发"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/unit/test_light_import.py",
+      "sha256": "6a8087867835db7279e9054642f1c0fdc8468ecdb805a5a56d037d83b34c6076",
+      "line_count": 51,
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "在独立解释器检查轻量导入暴露 API",
+      "checks": [
+        "检查 sys.modules 和子进程退出码；仅轻量导入模式"
+      ],
+      "callers_or_tests": [
+        "backtrader/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/unit/utils/test_optional_sdk_guard.py",
+      "sha256": "c8760b7b7520acdbbc597b072cd2ed94ace0d0a987ac38072c672503843d15b6",
+      "line_count": 47,
+      "read_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试可选 SDK 缺失 skip 与已安装错误传播",
+      "checks": [
+        "检查 fake metadata 和 import 错误断言"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/optional_sdk.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/test_utils/optional_sdk.py",
+      "sha256": "603fdde3723d2080fd1c7666c89856c3b212a56d7838d2f1715699eef9afd2a1",
+      "line_count": 23,
+      "read_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "依据分发包是否存在有条件跳过 SDK 测试",
+      "checks": [
+        "仅捕获 PackageNotFoundError，不吞 import 错误"
+      ],
+      "callers_or_tests": [
+        "tests/unit/utils/test_optional_sdk_guard.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    },
+    {
+      "path": "tests/memory_sources.py",
+      "sha256": "3143ca1442baa162ce228706cd1bf5a35def92ece179036121e6017f7e12a614",
+      "line_count": 22,
+      "read_ranges": [
+        [
+          1,
+          22
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "构造内存事件可重复迭代 source",
+      "checks": [
+        "检查序号、事件种类映射；重播仍依赖 events 可重复迭代"
+      ],
+      "callers_or_tests": [
+        "tests 中 iteration-75 事件源夹具"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对所列分支；具体问题与待核对项见 finding/uncertain。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "scripts_ops-01",
+      "title": "Windows 测试包装器丢失 pytest 退出状态",
+      "path": "scripts/run_tests.bat",
+      "start_line": 119,
+      "end_line": 124,
+      "severity": "high",
+      "category": "test",
+      "trigger": "按 README 推荐运行 Windows 测试入口，pytest 失败、未收集、参数错误或中断。",
+      "call_chain": "README.md:784 -> run_tests.bat -> pytest | powershell Tee-Object -> rd -> %errorlevel%",
+      "evidence": "pytest 被放在 cmd 管道左侧，脚本从管道末端及随后清理命令完成后取 errorlevel，并未将 pytest 退出码传出；119 行 PowerShell 只打印输入，并未传播 pytest 状态，149 行根据丢失的值报告结果。源码确认；没有在 Windows 执行。",
+      "impact": "测试失败可被误报通过及返回 0，也可能被清理状态覆盖，自动化无法依退出码判断测试结果。",
+      "fix": "用可保留子进程退出码的包装记录日志，立即捕获并在清理完成后原样返回；确认错误处理中不被覆盖。",
+      "acceptance": "Windows 上以临时 pytest 桩分别返回 0、1、4、5，验证控制台汇总和进程退出码分别对应；覆盖清理失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "scripts_ops-02",
+      "title": "Windows 测试脚本删除共享 pytest 临时树",
+      "path": "scripts/run_tests.bat",
+      "start_line": 88,
+      "end_line": 88,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "执行 README 推荐 Windows 测试入口，同一 Windows 账户其他仓库或并发 pytest 仍使用默认临时根目录。",
+      "call_chain": "README.md -> scripts/run_tests.bat -> rd /s /q %TEMP%\\pytest-of-%USERNAME%",
+      "evidence": "第 88 行无条件递归删除 pytest 共享用户目录，而 91-92 行使用另外指定的唯一仓库内 basetemp；未限定由本进程创建的路径。源码确认，未执行 Windows 删除。",
+      "impact": "可删除同用户其他 pytest 会话的数据，干扰并发测试或破坏保留的诊断证据。",
+      "fix": "不删除系统共享 pytest 根目录，只清理当前进程在受控目录中创建的 basetemp。",
+      "acceptance": "用隔离 TEMP 构造其他运行哨兵并运行测试入口，成功/失败均保留哨兵；并行实例各自保留独立临时数据。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "scripts_ops-03",
+      "title": "发布脚本测试阶段使用不存在的测试目录",
+      "path": "scripts/release.sh",
+      "start_line": 72,
+      "end_line": 72,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "按 release.sh 用法选择在发布前执行测试。",
+      "call_chain": "release.sh 测试询问 -> pytest PROJECT_ROOT/backtrader/tests -> 测试失败后可选择继续",
+      "evidence": "当前 tests/ 存在而 backtrader/tests/ 不存在；在 /tmp 合成目录使用 git、pip、python、pytest 桩，选择测试后 pytest 收到错误目录并返回 4，选择继续后进入构建、提交、推送分支。无真实 Git 或远程动作。",
+      "impact": "即使用户选择执行测试，也不会运行项目测试；选择继续时可能以未验证候选发布。",
+      "fix": "使用项目根 tests 目录和受控 Python，失败时停止发布，并将实际测试和发行产物绑定。",
+      "acceptance": "在临时仓使用真实最小 pytest 或桩验证测试目录正确；未收集或失败均不能到达提交、推送和上传。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_release_sandbox/output.txt"
+    },
+    {
+      "id": "scripts_ops-04",
+      "title": "日线清理脚本会递归删除已存在的暂存目录，甚至源数据",
+      "path": "scripts/clean_a_stock_daily_columns.py",
+      "start_line": 115,
+      "end_line": 117,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "指定尚不存在的 --target，其同名 .tmp 已存在；特别是 --source 刚好等于目标 .tmp。",
+      "call_chain": "main 读取 source manifest -> staging=target+.tmp -> staging.exists -> shutil.rmtree(staging)",
+      "evidence": "在 /tmp 合成源、manifest、calendar 和 sentinel，以 --source target.tmp --target target 运行真实脚本；退出 1 且源目录 sentinel 消失。脚本只拒绝 source==target，未拒绝 source==staging 或保护既有 staging。",
+      "impact": "无确认删除已有目录；路径别名碰撞时永久删除输入数据并导致任务失败。",
+      "fix": "拒绝源/目标/暂存的路径重叠，使用安全创建的唯一临时目录且仅删除当前进程创建的目录；已存在路径不得覆盖。",
+      "acceptance": "临时目录覆盖 source==staging、包含关系、已有独立 staging 与异常回滚，原数据和哨兵均保留。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_data_demo/output.txt"
+    },
+    {
+      "id": "scripts_ops-05",
+      "title": "策略耗时快照接受不完整的成功日志",
+      "path": "scripts/refresh_strategy_durations.py",
+      "start_line": 100,
+      "end_line": 106,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "--from-log 传入只运行一个策略用例但 pytest 正常退出的日志，或运行时继承了筛选选项。",
+      "call_chain": "main -> parse_complete_log -> validate_successful_pytest_log -> parse_log -> write_durations_atomically；conftest.py 将不在快照的策略文件默认分为 fast。",
+      "evidence": "合成仅含一个 strategy duration 行和 1 passed in 0.25s 的日志调用 parse_complete_log，返回单文件字典；没有检查覆盖全集或禁止筛选，尽管文档要求完整策略日志。",
+      "impact": "快照可被部分数据覆盖，慢测试大量被错误分入 fast，slow 分层遗漏这些测试，开发循环时间和测试分层结论失真。",
+      "fix": "绑定完整收集清单和执行结果，拒绝遗漏、过滤、失败或无代表性的日志；主动隔离筛选环境，记录测试数及每文件覆盖。",
+      "acceptance": "单文件成功、-k 筛选、截断和完整报告分别验证；不完整时不替换现有快照，完整时各文件才写入。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "scripts_ops-06",
+      "title": "跨分支测试错误恢复并删除其他 stash",
+      "path": "scripts/run_test_with_log.py",
+      "start_line": 60,
+      "end_line": 103,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "--both 执行时只有未跟踪文件，历史 stash 列表中有旧同名自动 stash，且最新 stash 属于用户其他工作。",
+      "call_chain": "run_on_both_branches -> git_stash -> finally git_stash_pop；status 将未跟踪算脏，stash push 默认不保存未跟踪，零退出仍返回 True；恢复时检索任意匹配名称但固定 apply/drop stash@{0}。",
+      "evidence": "在 /tmp 合成 Git 仓，旧同名 stash 位于 stash@{1}、无关用户 stash 在 stash@{0}、仅有未跟踪文件；调用两个原函数后返回成功，无关 stash 从列表删除并应用到工作树，旧同名 stash 留在列表。",
+      "impact": "误操作用户 stash、改变工作树和暂存状态，误认为自动恢复已成功；冲突时可能阻碍回到初始状态。",
+      "fix": "优先拒绝脏工作树或使用隔离 worktree；如必须 stash，显式跟踪新建 stash 的唯一对象 ID，区分未创建和失败，恢复索引，绝不按当前顶部引用猜测或删除其他 stash。",
+      "acceptance": "临时仓覆盖仅未跟踪、已暂存、旧同名、多 stash、并发新 stash 及恢复失败，原索引与每个已有 stash 保持；仅清理自身创建的准确对象。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_stash_g7w_h3jo"
+    },
+    {
+      "id": "scripts_ops-07",
+      "title": "Markdown 清理器破坏代码块与链接",
+      "path": "scripts/clean_markdown.py",
+      "start_line": 196,
+      "end_line": 203,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "通过 clean_markdown.sh --fix 或直接运行清理器处理含 fenced 代码、中文相邻数字的文件。",
+      "call_chain": "clean_markdown.sh -> MarkdownCleaner.clean_file -> 全文正则替换 -> 覆盖原文件",
+      "evidence": "在 /tmp 合成文件实际运行：代码 print(\"中文abc\") 被改为 print(\"中文 abc\")；结束围栏 ``` 被变成 ```bash；链接 docs/迭代78-计划.md 被改为 docs/迭代 78-计划.md。正则不区分代码、链接和普通正文。",
+      "impact": "损坏代码示例、Markdown 渲染和本地链接，目录模式会批量覆盖原始文件。",
+      "fix": "基于 Markdown token 或状态机处理，保持 fenced/inline code、链接目标和语义敏感内容字节不变；先构造 diff 并安全写入。",
+      "acceptance": "合成代码块、结束围栏、行内代码、中文数字路径和 URL 批量测试；代码和链接目标完全保留且文本排版正常。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_fence.md"
+    },
+    {
+      "id": "scripts_ops-08",
+      "title": "分支比较将运行前旧结果当作新回测并报告一致",
+      "path": "scripts/run_strategy_branch_compare.py",
+      "start_line": 870,
+      "end_line": 875,
+      "severity": "high",
+      "category": "test",
+      "trigger": "待比较的一个或多个 run.py 成功退出但未生成 backtest_result.json，策略目录已有旧结果。",
+      "call_chain": "run_branch snapshot_result -> run_command -> 若文件存在即复制/哈希 -> compare_results 只按哈希判断一致",
+      "evidence": "在 /tmp 两组隔离目录分别放相同旧 JSON；替身 run_command 返回成功但不写输出；真实 run_branch + compare_results 报 comparison_ready=True、result_all_equal=True、success_count=2。",
+      "impact": "跨分支评估可能把历史数据当作新鲜运行结果，得出虚假一致，无法支持回归验收。",
+      "fix": "运行前将旧结果移出工作位置或使用每次唯一输出路径；必须核验本次运行创建的产物及身份，结束后安全恢复原文件。",
+      "acceptance": "覆盖不写结果、沿用旧文件、生成相同与不同内容和失败运行，只有本轮实际生成且关联成功运行的结果可参与比较。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_stale_6s1rfvzh"
+    },
+    {
+      "id": "scripts_ops-09",
+      "title": "文档覆盖工具对缺模块 docstring 的文件报错",
+      "path": "tools/doc_coverage_scanner.py",
+      "start_line": 295,
+      "end_line": 297,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "扫描任意缺少模块级 docstring 的 Python 源文件并生成报告。",
+      "call_chain": "docs-auto-build.yml -> scanner.scan_directory -> scan_file 记录 module -> generate_report 按类型计数",
+      "evidence": "file_missing_counts 字典只初始化 class/method/function，却对 module 加一；在 /tmp 合成缺模块 docstring 文件调用工具触发 KeyError: module，进程退出 1。",
+      "impact": "文档 CI 不能产出报告；缺失文档越多越会使扫描直接失败。",
+      "fix": "对 module 计数并在表中展示，或使用按类型自动初始化的映射。",
+      "acceptance": "模块、类、方法、函数分别缺失及混合缺失均能成功生成准确报告并输出覆盖率。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_docprobe/sample.py"
+    },
+    {
+      "id": "scripts_ops-10",
+      "title": "含类的 Python 模块其顶层函数被文档覆盖统计遗漏",
+      "path": "tools/doc_coverage_scanner.py",
+      "start_line": 179,
+      "end_line": 181,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "文件同时定义至少一个 class 和一个公开顶层函数。",
+      "call_chain": "docs-auto-build.yml -> scan_file 遍历 AST -> any(ClassDef for parent in ast.walk(tree)) 判断整个文件",
+      "evidence": "合成模块包含有 docstring 的类和无 docstring 顶层 public 函数，scan_file 返回 classes=1、functions=0、overall=100%。判断是否有父类实际扫描整棵树，无论函数所属作用域。",
+      "impact": "文档覆盖率和缺失清单低估问题；CI 90% 提示依据错误。",
+      "fix": "使用 AST 层级分别遍历 module.body、class.body，支持 async 等函数类型，避免将内嵌函数误判顶层。",
+      "acceptance": "分别覆盖混合模块、纯函数模块、嵌套函数和 async 函数，核对实际数量和比率。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_docprobe/mixed.py"
+    },
+    {
+      "id": "scripts_ops-11",
+      "title": "合并翻译目录时丢弃同名冲突的源文件",
+      "path": "tools/deep_reorganize_docs.py",
+      "start_line": 272,
+      "end_line": 277,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "执行文档深度整理，source/locales/zh 与 source/locales/zh_CN 都包含相同相对路径但不同内容。",
+      "call_chain": "run -> phase6_cleanup_source -> 已存在文件不移动 -> shutil.rmtree(zh_path)",
+      "evidence": "/tmp 合成两份同名 messages.po，内容不同；执行真实 phase6 后源文件消失，目标旧内容不变，报告 merged。",
+      "impact": "不同的源翻译内容永久丢失，且输出宣称合并完成。",
+      "fix": "将冲突视为错误并保留源文件；仅当所有源文件安全迁移或经逐字节验证相同时允许删除原目录。",
+      "acceptance": "临时目录覆盖相同、不同内容的同名文件和嵌套文件，所有冲突源均保留并明确报告，成功迁移后才移除空目录。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_locale_ocgew4f0"
+    },
+    {
+      "id": "scripts_ops-12",
+      "title": "单文件测试迁移的超时或启动异常不能恢复原文件",
+      "path": "scripts/inline_regression_tests.py",
+      "start_line": 810,
+      "end_line": 821,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "运行 inline_one 迁移已存在策略测试，生成新文件后 pytest 子进程超时或启动失败。",
+      "call_chain": "inline_one 保存 test 内容 -> 直接覆盖 test_path -> subprocess.run(timeout=300) 抛异常 -> 仅非零返回值分支恢复；main 捕获异常继续。",
+      "evidence": "/tmp 合成策略目录，用替身 capture_metrics、build_inlined_test 和抛 TimeoutExpired 的 subprocess.run，原 ORIGINAL 被 REPLACEMENT 覆盖且未恢复。未运行真实策略或删除真实文件。",
+      "impact": "原有测试内容被未经验证的生成内容覆盖，且脚本只报告异常，不恢复原文件。",
+      "fix": "在临时文件或隔离目录验证生成内容，通过后原子替换；所有异常和中断情况下均保留原测试与原文件。",
+      "acceptance": "临时目录模拟测试非零、超时、启动异常和中断，验证原内容字节不变；成功路径才提交并安全处理原始文件。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/scripts_ops_inline_kx2h4df7"
+    },
+    {
+      "id": "scripts_ops-13",
+      "title": "依赖分析遗漏 Python 类的 metaclass 关键字",
+      "path": "tools/dependency_analyzer.py",
+      "start_line": 315,
+      "end_line": 318,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "分析 class A(metaclass=MetaParams) 一类的 Python 3 类定义。",
+      "call_chain": "ClassDependencyAnalyzer.visit_ClassDef 检查 ast.ClassDef.metaclass；Python 3 将该信息放在 keywords 中，因此不进入依赖边和风险标记。",
+      "evidence": "纯内存 ast.parse 合成类执行 visitor：metaclass=None、edges=[]、has_metaprogramming=False。",
+      "impact": "依赖图和重构风险报告遗漏实际元类及关联风险；不代表产品运行时缺陷。",
+      "fix": "遍历 node.keywords 中 arg == metaclass 的 value，并沿用名称解析和风险评估。",
+      "acceptance": "用已知与自定义元类、别名和普通类的 AST 夹具验证依赖边及评分。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "scripts_ops-14",
+      "title": "性能基准使用不存在的 psutil.Platform 而提前崩溃",
+      "path": "tools/performance_benchmark.py",
+      "start_line": 586,
+      "end_line": 591,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "具备基准其他依赖后运行性能基准主入口。",
+      "call_chain": "main -> run_all_benchmarks -> 打印 psutil.Platform；异常发生在基准的 try 块之前。",
+      "evidence": "在当前 base Python 对缺失且此处未使用的 memory_profiler 注入空模块后，真实 run_all_benchmarks 在 591 行报 AttributeError；当前 psutil 无 Platform 属性。",
+      "impact": "无法执行任何基准或保存报告；当前环境本身还缺 memory_profiler，先注入以隔离此独立缺陷。",
+      "fix": "使用 platform.system 或 sys.platform 并验证报告初始化。",
+      "acceptance": "在干净隔离环境装齐依赖后以轻量替身运行入口，验证四个基准均执行且有输出。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "scripts_ops-15",
+      "title": "数据访问基准把策略索引当成策略结果，错误被总入口吞掉",
+      "path": "tools/performance_benchmark.py",
+      "start_line": 439,
+      "end_line": 453,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "调用 benchmark_data_access，或修复前置环境问题后执行整套基准。",
+      "call_chain": "addstrategy 返回整数索引；cerebro.run 的实例结果被丢弃；strategies[0] 抛 TypeError；run_all_benchmarks 统一捕获异常并跳过剩余项目后 main 仍保存已有结果。",
+      "evidence": "当前 base Python 对未安装且未用的 memory_profiler 注入空模块后调用真实 benchmark_data_access，1000 bar 结束后在 453 行报 int object is not subscriptable；registry.py:574-586 明确返回索引。",
+      "impact": "数据访问与后续参数基准缺失；整套调用捕获后仍可能输出并保存不完整的基准结果。",
+      "fix": "获取 cerebro.run 返回策略列表；单项失败明确标记并令总结果失败，不把部分结果当完整基准。",
+      "acceptance": "有界数据的成功运行得到 access_times 和四项结果；注入任一基准失败时主入口非零且不产出完整成功报告。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "scripts_ops-16",
+      "title": "线程竞争检测把当前耗时用作自身基线导致永远不触发",
+      "path": "tools/performance_bottleneck_analyzer.py",
+      "start_line": 250,
+      "end_line": 275,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "分析任意线程数大于 1 的线程竞争。",
+      "call_chain": "每轮重置 test_times，仅追加当前总耗时，avg_time 等于 test_times[0]，再比较 avg_time > test_times[0] * thread_count * 1.5。",
+      "evidence": "对正常非负 perf_counter 差值与 thread_count > 1，该不等式恒不成立；源代码直接可核实，未运行其多线程或过期 Store 依赖。",
+      "impact": "无论实际耗时如何增长，都不会生成 thread_contention 瓶颈，可能误导优化报告；本结论仅针对该历史独立工具。",
+      "fix": "保存单线程基准并与各线程数多次观测的统计量比较，明确扩展性判据。",
+      "acceptance": "注入可控单线程和多线程耗时，验证超过与低于阈值分别触发及不触发，无需真实并发。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "scripts/ci/verify_github_governance.py",
+      "line": 112,
+      "note": "合成 API 响应为 dev ruleset 添加 always bypass actor，check_ruleset_coverage 返回 []；项目允许紧急管理员 bypass，未确认是否要求精确限制 actor 清单，先不定为 confirmed。"
+    },
+    {
+      "path": "tools/crypto_tests/test_buy_sell_order_strategy.py",
+      "line": 242,
+      "note": "历史交易用例构造交换所凭据后直接 print(exchange_params)，但旧 CryptoStore 路径已退役，当前能否运行、是否仍有支持调用未证实；未读取真实配置或发送请求。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "SHA256 all 76 public files against batch manifest",
+      "result": "0 mismatches"
+    },
+    {
+      "command": "scripts_ops_release_sandbox: stubbed git/pip/python/pytest; printf ynn to copied release.sh",
+      "result": "pytest received nonexistent backtrader/tests, exited 4; script continued on explicit user choice; no actual network/git"
+    },
+    {
+      "command": "合成 1 passed strategy pytest 日志调用 parse_complete_log",
+      "result": "返回单文件时长字典，未运行 pytest 或覆盖快照"
+    },
+    {
+      "command": "仅在 /tmp 合成 Git 仓调用 git_stash 与 git_stash_pop",
+      "result": "可复现错误 stash@{0} 应用并删除；仓库工作区未改变"
+    },
+    {
+      "command": "clean_markdown.py on synthetic /tmp Markdown",
+      "result": "代码字符串、关闭围栏及中文数字链接均被篡改"
+    },
+    {
+      "command": "真实 run_branch 与 compare_results + /tmp 合成目录和替身 run_command",
+      "result": "未写结果时复制旧 JSON 并错误报告 result_all_equal=True"
+    },
+    {
+      "command": "纯内存 synthetic AST 调用 ClassDependencyAnalyzer",
+      "result": "显式 metaclass 未被识别，无边和元类风险标记"
+    },
+    {
+      "command": "base Python 注入空 memory_profiler 后调用性能基准",
+      "result": "run_all_benchmarks 的 psutil.Platform AttributeError；benchmark_data_access 在 1000 bar 后整数索引 TypeError"
+    }
+  ],
+  "gaps": [
+    "Windows 批处理未在 Windows 环境运行；相应结论为源码路径分析。",
+    "真实账户、凭据、网络、真实策略状态、真实删除和分支切换均未执行；复现仅 /tmp 合成替身。",
+    "历史独立 Store 多线程和外部交易工具未运行；未跑全套测试。"
+  ]
+}

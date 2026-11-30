@@ -1,0 +1,16 @@
+import pandas as pd
+import backtrader as bt
+class Drop(bt.Filter):
+ def next(self,data):
+  if data.close[0]==1:
+   data.backwards(); return True
+  return False
+class Follow:
+ def __init__(self,data): pass
+ def __call__(self,data):
+  print('follow len',len(data),'close',data.close[0]);return False
+class S(bt.Strategy):
+ def next(self): print('strategy',len(self.data),self.data.close[0])
+df=pd.DataFrame({'open':[1,2], 'high':[1,2], 'low':[1,2], 'close':[1,2], 'volume':[1,1]},index=pd.to_datetime(['2024-01-01','2024-01-02']))
+d=bt.feeds.PandasData(dataname=df);d.addfilter(bt.filters.Renko,size=10);d.addfilter(bt.filters.HeikinAshi)
+c=bt.Cerebro(stdstats=False);c.adddata(d);c.addstrategy(S);c.run(runonce=False)

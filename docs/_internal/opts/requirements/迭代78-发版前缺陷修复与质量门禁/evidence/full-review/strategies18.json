@@ -1,0 +1,822 @@
+{
+  "batch": "strategies18",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/machine_learning/test_0009_0238_exp_skyscraper_fix_coloraml_mmrec.py",
+      "line_count": 803,
+      "sha256": "998c943aac5b1c8f1b13f1b643c61b95150d80aac9aece07b7787fa7f1dbe609",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          803
+        ]
+      ],
+      "responsibility": "双指标 H4 信号、M15 交易、括号单和分方向亏损恢复的内联回归",
+      "checks": [
+        "核对 bar 对齐、目标/停止订单与反向成交回调、资金恢复、复合指标、回归指标提取",
+        "合成已完成 Cerebro 结果后抛错，测试吞掉异常且继续对备用指标断言"
+      ],
+      "callers_or_tests": [
+        "本文件 main → build_cerebro → ExpSkyscraperFixColorAMLMMRecStrategy",
+        "test_9_0009_0238_exp_skyscraper_fix_coloraml_mmrec"
+      ],
+      "finding_ids": [
+        "strategies18-03"
+      ],
+      "conclusion": "测试包装吞掉 run 完成后的 main/summarize 异常，见 strategies18-03。",
+      "observed_sha256": "998c943aac5b1c8f1b13f1b643c61b95150d80aac9aece07b7787fa7f1dbe609"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0263_1067_karpenko.py",
+      "line_count": 768,
+      "sha256": "e95c50048e4f6e6a2aa56d105600e884407064f1bb6fd3a4e3939e5178e14b9e",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          768
+        ]
+      ],
+      "responsibility": "M15 回测、H4 自适应 Karpenko 通道及交易/业绩回归",
+      "checks": [
+        "全文核对窗口、时间裁切、双周期、风险退出与回归指标",
+        "零区间距离和基准价不同导致通道扩张不终止，离线子进程复现"
+      ],
+      "callers_or_tests": [
+        "load_backtest_frames → compute_karpenko → _expand_distance",
+        "test_262_0263_1067_karpenko"
+      ],
+      "finding_ids": [
+        "strategies18-01"
+      ],
+      "conclusion": "存在合成零区间数据引起的无界循环，见 strategies18-01",
+      "observed_sha256": "e95c50048e4f6e6a2aa56d105600e884407064f1bb6fd3a4e3939e5178e14b9e"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0204_0528_js_chaos.py",
+      "line_count": 738,
+      "sha256": "7e653be1d80a4f233398c291266f98bd75bf377bf75b16958cfa98f4d30ebb61",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          738
+        ]
+      ],
+      "responsibility": "JS-Chaos 分形和动量信号的分批入场、追踪止损与历史指标回归",
+      "checks": [
+        "全文检查双向 pending、分批开平仓、止损管理、回调和绩效断言；按实际数据回测行为判断",
+        "仅使用 runonce=True、迁移期汇总值检查，未单独证明信号和订单逐项正确"
+      ],
+      "callers_or_tests": [
+        "test_203_0204_0528_js_chaos → run → build_cerebro",
+        "extract_metrics"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；回测的柱内触价后以市价下一柱成交，是现有实现假设，不将其说成真实止损价格。",
+      "observed_sha256": "7e653be1d80a4f233398c291266f98bd75bf377bf75b16958cfa98f4d30ebb61"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0266_1080_bnb.py",
+      "line_count": 723,
+      "sha256": "49b3090b227f282a1dd4106289709b1a98a24d105e438adc94c38967856d3f21",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          723
+        ]
+      ],
+      "responsibility": "BnB 多周期压力量、均线平滑、反向交易及性能回归",
+      "checks": [
+        "全文核对 pressure、均线/窗口、M15 与 H4 线位置、风险控制、成交计数和测试断言",
+        "T3 采用文档声明的加权均线近似；此回归只断言固定样本的汇总指标"
+      ],
+      "callers_or_tests": [
+        "test_265_0266_1080_bnb → run → compute_bnb/build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "无新增确认问题；未对真实数据或其他参数运行。",
+      "observed_sha256": "49b3090b227f282a1dd4106289709b1a98a24d105e438adc94c38967856d3f21"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0051_0171_rsi_rftl_ea.py",
+      "line_count": 695,
+      "sha256": "133b4f7416f1e302044441b15ec0ef42f9a270d34dc31f7708af2884e804c1d9",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          695
+        ]
+      ],
+      "responsibility": "RSI/RFTL 信号、逆转和成对保护单策略回归",
+      "checks": [
+        "全文核对 RSI 历史与条件、入场回调、止损止盈 OCO 和 trailing 替换",
+        "合成四根 bar 调用真实 Cerebro/Broker 重现撤旧 stop 自动撤原止盈"
+      ],
+      "callers_or_tests": [
+        "test_51_0051_0171_rsi_rftl_ea → run → RsiRftlEaStrategy",
+        "BackBroker.cancel → _ococheck"
+      ],
+      "finding_ids": [
+        "strategies18-02"
+      ],
+      "conclusion": "移动止损时会丢失止盈；见 strategies18-02。",
+      "observed_sha256": "133b4f7416f1e302044441b15ec0ef42f9a270d34dc31f7708af2884e804c1d9"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0077_0254_exp_iin_ma_signal_mmrec.py",
+      "line_count": 689,
+      "sha256": "3c448db9393319443da011fd1bdcd75fb9c6ee39cbd6d421ae79d1cc06020cde",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          689
+        ]
+      ],
+      "responsibility": "双周期均线信号、亏损序列资金管理和括号单回归",
+      "checks": [
+        "核对信号时间、历史回看、进出场、反向和买卖历史、回调与断言",
+        "回归仅对 runonce=True 的固定样本汇总值作判断，不能证明逐单等价"
+      ],
+      "callers_or_tests": [
+        "test_77_0077_0254_exp_iin_ma_signal_mmrec → main → build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；异常捕获包装另行归纳。",
+      "observed_sha256": "3c448db9393319443da011fd1bdcd75fb9c6ee39cbd6d421ae79d1cc06020cde"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0109_0346_exp_wami_cloud_x2.py",
+      "line_count": 663,
+      "sha256": "f966b5a62567033ea808cb56cb94aa07985c19ffc9bf0d72e7293c1cc5281e30",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          663
+        ]
+      ],
+      "responsibility": "WAMI 快慢周期共振、固定风险位和汇总回归",
+      "checks": [
+        "核对双周期预热与时间戳、线取值、信号交叉方向、仓位风险及订单回调",
+        "默认 signal_bar=1 读取当前已关闭周期，next 使用柱线触发后市价退出；测试只覆盖固定运行汇总"
+      ],
+      "callers_or_tests": [
+        "test_109_0109_0346_exp_wami_cloud_x2 → main → build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；未对其他参数或真实数据执行。",
+      "observed_sha256": "f966b5a62567033ea808cb56cb94aa07985c19ffc9bf0d72e7293c1cc5281e30"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0300_1238_coeffofline_true.py",
+      "line_count": 657,
+      "sha256": "93639faac71c7b3e34a45e669513a431f361e16113dc735dc42e0bc7da77d1a3",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          657
+        ]
+      ],
+      "responsibility": "CoeffOfLine 历史中位价/SMMA 系数、双周期信号及交易回归",
+      "checks": [
+        "检查反序索引是读取当期及过去、shift 3、滤波、零交叉和 close-based 风险判断；核对结果提取及测试断言",
+        "当前测试仅 runonce=True 和冻结汇总，未运行其他行情或数据源"
+      ],
+      "callers_or_tests": [
+        "test_299_0300_1238_coeffofline_true → run → build_coeffofline_true_frame"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题。",
+      "observed_sha256": "93639faac71c7b3e34a45e669513a431f361e16113dc735dc42e0bc7da77d1a3"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/test_0018_1086_cronex_chaikin.py",
+      "line_count": 639,
+      "sha256": "317dd7acfd450fbed25dcaab4d32f9412192335830f6ef9e54a7a3dcd16afb6a",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          639
+        ]
+      ],
+      "responsibility": "Chaikin 累积量和双层平滑、M15 风险/H4 信号交易的回归",
+      "checks": [
+        "核对零区间处理、累积/滚动平滑、双周期可用性、信号与风险次序、分析器提取及测试断言",
+        "xphase/volume_type 保留但 compute_chaikin 的签名不选择额外类型；当前仅验证固定 tick-volume 配置"
+      ],
+      "callers_or_tests": [
+        "test_18_0018_1086_cronex_chaikin → run → compute_chaikin/build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题；未运行真实输入或其他参数。",
+      "observed_sha256": "317dd7acfd450fbed25dcaab4d32f9412192335830f6ef9e54a7a3dcd16afb6a"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0287_1068_tsi_wpr.py",
+      "line_count": 632,
+      "sha256": "c1e58069c16ae77dfcbac2f4d3400b44cc085d7bb274b40628051c548df459c4",
+      "status": "reviewed",
+      "batch": "strategies18",
+      "read_ranges": [
+        [
+          1,
+          632
+        ]
+      ],
+      "responsibility": "威廉指标动量 TSI 的双周期交叉策略及冻结数值回归",
+      "checks": [
+        "核对 WPR 零范围、过去 shift、平滑和暖机、M15/H4 时间偏移、风险与订单状态",
+        "固定样本 runonce=True 核对数值和非零交易；不代表其他配置及数据"
+      ],
+      "callers_or_tests": [
+        "test_288_0287_1068_tsi_wpr → run → compute_tsi_wpr"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新增问题。",
+      "observed_sha256": "c1e58069c16ae77dfcbac2f4d3400b44cc085d7bb274b40628051c548df459c4"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0025_0248_ssb5_123.py",
+      "line_count": 624,
+      "sha256": "aa57edbbf432fcb9ca13cef0d8689e1cff46b8a3ad0bea79ba64df7889a9a17b",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0134_1220_colortrend_cf.py",
+      "line_count": 605,
+      "sha256": "574b3c2e20bd17708831fa81b635bae7ce6ae67ed1bda65b96a4c45f4694b7dc",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0196_0983_kalmanfilter.py",
+      "line_count": 603,
+      "sha256": "7b45f3204c4e7b50d6bfe8e2427aefa71597cdf175188d2c34d489562e7415c5",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0091_0280_exp_trading_channel_index.py",
+      "line_count": 590,
+      "sha256": "3d50a4aea3012fcb89cfd4800f9a0b25b039d8b49c82558c7e8a1d276ce73b9f",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0300_1105_rsioma_v2.py",
+      "line_count": 587,
+      "sha256": "83df67961530896e9b0f2cbaf7d752e260e28d35c018e29cb486451bb03105d8",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0046_0579_nevalyashka_breakdown_level.py",
+      "line_count": 578,
+      "sha256": "51cfa409eccb1299d4f74ffa3a3c9005025a6a80006bbf639eab97765056f6ea",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0024_0196_high_frequency_volatility_trader.py",
+      "line_count": 569,
+      "sha256": "7e8326f0abc6cf9a0b95220c07f8a0f02f0aa716f42fda188e775b90de6f2899",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0216_1191_promart.py",
+      "line_count": 560,
+      "sha256": "1f293f01914f9db1c10d209e03c141f2897938b65c00b90161f9c0cb33ded55f",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0026_0706_bolltrade.py",
+      "line_count": 556,
+      "sha256": "0c370de615b194d4e64fb49a11d1149890b1326e6ab266846fe8a73b17cb0f18",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0010_0588_bullish_bearish_engulfing.py",
+      "line_count": 540,
+      "sha256": "4f12db0304fea1c7b6c648c02c12db19c1a52406f50b9ee920654dda81a9f14c",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0225_0661_2ma_4level.py",
+      "line_count": 539,
+      "sha256": "6c5fcba2319aa2d1cf861f370eff74a83e58bf9a9af9f1a9dbcbde35aea77e07",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0003_0017_gold_seasonality.py",
+      "line_count": 527,
+      "sha256": "5c20ccb755b42f7a89bed23a097e224722e988004f35b8ac88b843db9d613baa",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0099_0295_exp_rj_slidingrangerj_digit_system_tm_plus.py",
+      "line_count": 526,
+      "sha256": "537769de0f404a1de2ca1f46ec338aa775846b5518da941c72d809be3bf973ad",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0230_0701_mare5_1.py",
+      "line_count": 515,
+      "sha256": "f49cdddab52dfc4f3018740913fbab79e6c5ddfcfcb527f6da7693488001a47e",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0283_1153_e_turbofx.py",
+      "line_count": 509,
+      "sha256": "507cd8a45c7fda0701192f8e0dacb85a9d2d06ceda37fb35fa537798053109f8",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/test_0006_sentiment_signal_strategy.py",
+      "line_count": 504,
+      "sha256": "d664be49af2a3afa060b3602e0f2099b2a252221f4f424a6e80d82649d753c32",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0023_1323_hammer_rsi.py",
+      "line_count": 496,
+      "sha256": "a7659ced542f7161842cafac2f17f5a67d4040923d45bbb025684824cf2831e4",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0068_first_day_month_strategy.py",
+      "line_count": 490,
+      "sha256": "1280a108e951d8df0d22ff64dba571b18147964fbe90fa8ff80c9a2c324c6a39",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0318_1279_xrvi.py",
+      "line_count": 487,
+      "sha256": "c77408eeda2e97db5bfd74af57d1f3ec71478a8f06b8b5fe19e254883246e7e6",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0033_distressed_stocks.py",
+      "line_count": 475,
+      "sha256": "07eaed4c97c5d5d9e300a7e7ab58cb833a5438dfdbaa428d5338dccbbf0bb233",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0254_0904_nrtr.py",
+      "line_count": 473,
+      "sha256": "ed0f6e1eb66b6799a07e8d18cebf0acbd83d45e9773ba5727a1b39c9c094e38a",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0031_simple_mean_reversion.py",
+      "line_count": 463,
+      "sha256": "03cff2e5bce74773effc3ca6f4770e452b86a081684d564d95a55ca0b65fe741",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0014_gold_intraday_reversal.py",
+      "line_count": 462,
+      "sha256": "9842dede9e319cb2212d35e669d59090d67675760f43a4499984f1f24024166c",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0270_0931_mfi_histogram.py",
+      "line_count": 451,
+      "sha256": "3c36a28c88cf30dd1d3b3f2a0ed21e306b5550fe076d340f160ba77a3987a8be",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0015_commodity_skewness_strategy.py",
+      "line_count": 447,
+      "sha256": "5d5a139e3feeaeafdc16b5bbdb25319b4f7499048e7444d8fa9f64234deab360",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0173_0777_candels_high_open.py",
+      "line_count": 441,
+      "sha256": "502e6be0ad7d35a830cb1dd95dd6224547de5f4a2354f56dcddc039b89b93899",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0050_0630_elli.py",
+      "line_count": 436,
+      "sha256": "868a1f54f2c7d4cd58c84cfbf730dd7fb25425bbc99385c78f5f7d9f51e791b4",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0002_double_7s_mean_reversion.py",
+      "line_count": 418,
+      "sha256": "d03cc3a3ae008b3a008293e06ed9b7514e312776edbebb3465808dc2ab5ad136",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0009_gold_ranking_system.py",
+      "line_count": 415,
+      "sha256": "926a81fc768c20c88fa39f2119963f85a755a3651e227cbf8c2e2b9a29ab7c99",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0323_1297_bulls_bears.py",
+      "line_count": 385,
+      "sha256": "bede5e76d7a0989885aefb451665b13e8bc1cad329770c8a40c3892702f7b83b",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_15_fenshi_ma_strategy.py",
+      "line_count": 352,
+      "sha256": "3020164917cabeb9f94f703b1b9f8fc035537a39934173bc8bb8bb704ccef253",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/advanced/test_48_strategy_selection.py",
+      "line_count": 306,
+      "sha256": "cc91fd90fc16bd448eec779a2ba0883b369f15b5db869296423cfc9f1c956040",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_32_stochastic_sr_strategy.py",
+      "line_count": 269,
+      "sha256": "a60de76d0acf1e98a95bb27556dc0efe5977fe2a3b2adc0db6e0c0868fb8c7e7",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/time_based/test_58_data_replay.py",
+      "line_count": 250,
+      "sha256": "f57bce0a3dfa98e06ce3be6ae8ba4512f83016ec7f65235176a0727fdce64d17",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_46_pinkfish_strategy.py",
+      "line_count": 222,
+      "sha256": "980532c1ba83d7aef278757c086c8c4eaf20385939630aa707758e32f14cc5e2",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/options/test_0005_gld_put_write_strategy.py",
+      "line_count": 216,
+      "sha256": "75fe3779e797be8dc54f12bb53cca886b57d4c779c8f4bfb1e88217e9e37b32d",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_76_heikin_ashi_strategy.py",
+      "line_count": 186,
+      "sha256": "62198d5e1246e862a2beae8d220d41807efa142f234107a4d1e73e83a51fbdb0",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_75_extended_cross_strategy.py",
+      "line_count": 171,
+      "sha256": "dea51b9eeb17481eb1262e28f62e413a1c5c79de54133421dc7dee72fe6c49df",
+      "status": "excluded_by_user",
+      "batch": "strategies18",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户调整范围后停止；未将本文件作为已审完成。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategies18-01",
+      "title": "Karpenko 零振幅跳价输入导致回归计算无限循环",
+      "path": "tests/functional/strategies/trend_following/test_0263_1067_karpenko.py",
+      "start_line": 150,
+      "end_line": 158,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "有效零波幅 bar 连续但价格有跳变，例如 close/high/low 分别为 10 和 20，basic_ma=history=2。",
+      "call_chain": "run → load_backtest_frames → compute_karpenko → _expand_distance；距离 rolling mean 为 0，当前高价大于移动均线。",
+      "evidence": "两个合成 bar 调用实际 compute_karpenko；独立子进程 1 秒后仍运行，终止后输出 zero_range_process_alive=True；乘法从 0 永远不变。",
+      "impact": "使用此测试内的策略及不同静态输入时，预处理无限循环而不会进入回测或给出测试失败；不能推断现有冻结样本会触发。",
+      "fix": "显式验证正且有限的范围；零范围时定义零尺度行为或立即报错，几何扩大增加有界终止保护。",
+      "acceptance": "用合成平价连续/跳价零范围、正常范围、非有限值覆盖上/下扩张，验证快速终止及正常结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies18-karpenko-zero.py"
+    },
+    {
+      "id": "strategies18-02",
+      "title": "RSI/RFTL 追踪止损撤销 OCO 组导致止盈订单消失",
+      "path": "tests/functional/strategies/mean_reversion/test_0051_0171_rsi_rftl_ea.py",
+      "start_line": 216,
+      "end_line": 222,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "持仓盈利达到 trailing 更新条件，初始 stop 与 limit 组成 OCO。",
+      "call_chain": "_place_exit_orders 将 limit 与 stop 成组；next → _apply_trailing → cancel(stop) → BackBroker._ococheck 自动撤销 limit；只创建新 stop，未重建 limit。空头分支同理。",
+      "evidence": "离线合成 4 日 bar、真实 Cerebro 和 Broker，触发追踪前 stop/limit Submitted(1)，调用后旧 limit Canceled(5)；下一 bar 高 100.7 跨越原止盈 100.5，仓位仍 1，新 stop Accepted，limit None。",
+      "impact": "这一内联回测策略的盈利退出与原设止盈不一致，影响测试生成的收益和交易行为；不代表实盘组件行为。",
+      "fix": "更换止损时同步重建 stop/limit 整对并维护 OCO 关联，处理取消/重建通知和失败状态。",
+      "acceptance": "合成双方向 trailing 更新后分别触碰止盈和止损，断言另一单被取消且无残单或反手；验证异常、重复更新与 runonce 两模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies18-rftl-oco.py"
+    },
+    {
+      "id": "strategies18-03",
+      "title": "内联策略回归在捕获回测结果后吞掉入口异常",
+      "path": "tests/functional/strategies/machine_learning/test_0009_0238_exp_skyscraper_fix_coloraml_mmrec.py",
+      "start_line": 728,
+      "end_line": 732,
+      "severity": "low",
+      "category": "test",
+      "trigger": "Cerebro.run 成功返回后，main 的 summarize 或其他后续步骤抛异常，备用 analyzers 值仍恰好匹配预期。",
+      "call_chain": "test_9_0009_0238_exp_skyscraper_fix_coloraml_mmrec → main → cerebro.run 捕获结果 → summarize 失败 → except Exception 只在 cerebro 未捕获时抛出 → 备用 metrics 比较。",
+      "evidence": "合成替身令 Cerebro 返回包含全部期望 analyzer 的结果，随后抛 RuntimeError；实际测试函数返回成功，输出 test returned successfully after summarize error。无真实行情。类似模式出现在另几份已审文件；其具体影响需逐入口区分。",
+      "impact": "该测试可能为本应失败的入口报告成功；数值比较仍会执行，并不声称回测或策略本身未运行。",
+      "fix": "仅捕获明确预期的 SystemExit，其他异常无条件传播；把摘要输出和绘图等测试职责拆明。",
+      "acceptance": "模拟回测成功后摘要抛错应使测试失败；正常 run 和指标校验仍生效。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies18-summarize-swallow.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "strategies18-karpenko-zero.py",
+      "result": "合成两根零振幅跳价 bar，独立进程未在 1 秒内终止，已停止该临时进程。"
+    },
+    {
+      "command": "strategies18-rftl-oco.py",
+      "result": "四根合成 bar、真实离线 Cerebro/Broker；追踪更新撤销原 limit，越过止盈后仍持仓。"
+    },
+    {
+      "command": "strategies18-summarize-swallow.py",
+      "result": "模拟回测返回后摘要异常，原测试函数仍成功。"
+    }
+  ],
+  "gaps": [
+    "用户最新要求不再审查 tests 文件；剩余文件按 excluded_by_user 标识。先前复现和发现均发生在该要求之前。"
+  ]
+}

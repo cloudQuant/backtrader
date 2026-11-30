@@ -1,0 +1,13 @@
+import pandas as pd
+import backtrader as bt
+from bokeh.document import Document
+from bokeh.models import Tabs
+from backtrader.bokeh.app import BacktraderBokeh
+from backtrader.bokeh.live.client import LiveClient
+p=[100,110,120];idx=pd.date_range('2020-01-01',periods=3);frame=pd.DataFrame({'open':p,'high':p,'low':p,'close':p,'volume':[0]*3},index=idx)
+c=bt.Cerebro();c.adddata(bt.feeds.PandasData(dataname=frame));c.addstrategy(bt.Strategy);s=c.run()[0]
+app=BacktraderBokeh(use_default_tabs=False);client=LiveClient(Document(),app,s,lookback=20)
+print('strategy_bars=',len(s),'figures=',len(client._figurepage.figures),'page_data=',client._figurepage._data,'model_tabs=',len(list(client.model.select({'type':Tabs}))[0].tabs),'handler_idx=',client._datahandler.get_last_idx())
+try: client.stop()
+except RuntimeError as e:
+ print("initial stop failed:",e);client._datahandler._thread.join(2);client.stop()

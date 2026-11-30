@@ -1,0 +1,202 @@
+{
+  "status": "complete",
+  "baseline": "cf429d5aa",
+  "reviews": [
+    {
+      "id": "scripts_ops-01",
+      "verdict": "confirmed",
+      "independent_evidence": "Windows 批处理把 pytest 放在管道左侧，随后执行 rd 再读取 errorlevel；不能传播左侧 pytest 退出码。",
+      "scope_or_counterevidence": "源码证据；当前主机未执行 cmd/PowerShell，需 Windows 验证具体退出码及清理失败分支。"
+    },
+    {
+      "id": "scripts_ops-02",
+      "verdict": "confirmed",
+      "independent_evidence": "第 88 行递归删除 %TEMP%/pytest-of-%USERNAME%，而本次 basetemp 为另一个路径；无会话所有权检查。",
+      "scope_or_counterevidence": "源码证据，未执行 Windows 删除；仅限共享路径实际存在且可删除时。"
+    },
+    {
+      "id": "scripts_ops-03",
+      "verdict": "confirmed",
+      "independent_evidence": "release.sh 指向不存在的 backtrader/tests，提供的合成 sandbox 输出显示测试失败后可由用户选择继续。",
+      "scope_or_counterevidence": "进入后续提交推送依赖用户选择继续；不能说静默自动发布；真实远端未访问。"
+    },
+    {
+      "id": "scripts_ops-04",
+      "verdict": "confirmed",
+      "independent_evidence": "脚本从源读 manifest 后无条件 rmtree(target.tmp)；合成运行记录 FileNotFoundError 指向被删除的 source。",
+      "scope_or_counterevidence": "条件是 staging 存在且可删除；源相同或目录重叠是特别严重实例。未运行真实数据。"
+    },
+    {
+      "id": "scripts_ops-05",
+      "verdict": "confirmed",
+      "independent_evidence": "parse_complete_log 仅检查最终成功摘要与至少一条 duration；conftest 对未记录文件默认 fast。",
+      "scope_or_counterevidence": "此结论限于部分日志被写入快照后的分层偏差，不表示测试被完全漏跑。"
+    },
+    {
+      "id": "scripts_ops-06",
+      "verdict": "confirmed",
+      "independent_evidence": "git_stash 将仅未跟踪视作脏但 stash push 不包含它；git_stash_pop 只检查列表中任意同名后固定 apply/drop stash@{0}；已有合成仓最终显示旧同名仍在、b 被修改。",
+      "scope_or_counterevidence": "错误 stash 条目被应用并 drop；不推断对象立即永久不可恢复。未操作实际工作树或用户 stash。"
+    },
+    {
+      "id": "scripts_ops-07",
+      "verdict": "confirmed",
+      "independent_evidence": "clean_file 无分段保护，全文中文数字/英文正则也作用于代码和链接；围栏规则同样不区分闭合。",
+      "scope_or_counterevidence": "合成文件已保存，影响仅对包含匹配文本且运行覆盖模式的文件。"
+    },
+    {
+      "id": "scripts_ops-08",
+      "verdict": "confirmed",
+      "independent_evidence": "run_branch 在执行前保存旧结果但未清空，成功退出后只要文件仍存在即复制和哈希；compare_results 只比现有 hash。",
+      "scope_or_counterevidence": "旧数据不一定相同，只有相同时会产生相等结论；需绑定本次产物身份。"
+    },
+    {
+      "id": "scripts_ops-09",
+      "verdict": "confirmed",
+      "independent_evidence": "扫描缺 module docstring 时将 module 写入 missing_docs；报告字典仅含 class/method/function，访问 module 必然 KeyError。",
+      "scope_or_counterevidence": "需扫描到未跳过的缺 docstring 文件才触发；不宣称本次完整 CI 已执行。"
+    },
+    {
+      "id": "scripts_ops-10",
+      "verdict": "confirmed",
+      "independent_evidence": "对每个 FunctionDef 用整棵 AST 是否有任意 ClassDef 判断，混合模块的顶层函数必然被忽略。",
+      "scope_or_counterevidence": "同时存在嵌套函数及 async 相关统计缺陷，单列覆盖时需独立验证。"
+    },
+    {
+      "id": "scripts_ops-11",
+      "verdict": "confirmed",
+      "independent_evidence": "碰撞文件因目标已存在而跳过移动，随后 rmtree 整个源目录；合成目录显示目标保留。",
+      "scope_or_counterevidence": "仅描述内容不同的碰撞丢失，真实翻译文件未操作。"
+    },
+    {
+      "id": "scripts_research-01",
+      "verdict": "confirmed",
+      "independent_evidence": "五个测试遇缺输入直接 return；复核合成 pytest 参数化已明示模拟路径。",
+      "scope_or_counterevidence": "当前夹具由仓库跟踪，只有输入缺失才触发误报；可选测试应显示 skipped。"
+    },
+    {
+      "id": "scripts_research-02",
+      "verdict": "confirmed",
+      "independent_evidence": "真实 main 的普通版本比较分支无 selected input 前后核验；用原 probe 加 PYTHONPATH 复现不同哈希仍 OK/formal。",
+      "scope_or_counterevidence": "worker 和输出验证替身仅验证 driver 未设输入栅栏，不证明任何真实基准发生数据变化；快照前后两次检查也无法捕获期间改回。"
+    },
+    {
+      "id": "scripts_research-03",
+      "verdict": "confirmed",
+      "independent_evidence": "discover_strategies 默认 tests/strategies 非递归 glob，当前 tracked 策略位于 tests/functional/strategies 的分层目录。",
+      "scope_or_counterevidence": "先验证发现接口及测试适配，不能仅改目录就宣称已支持所有 fixture/参数化。"
+    },
+    {
+      "id": "utils-01",
+      "verdict": "confirmed",
+      "independent_evidence": "运行作者离线 fake driver 和真实 Notifier：在途调用超过 join 时限后同一 synthetic 发送两次。",
+      "scope_or_counterevidence": "未发送真实消息；覆盖明确时序及超时条件，不外推全部关闭。"
+    },
+    {
+      "id": "utils-02",
+      "verdict": "confirmed",
+      "independent_evidence": "执行 fake transport，HTTP 200 HTML 被 parse_json 归为空映射，缺省 errcode=0，返回 Attempt(ok=True)。",
+      "scope_or_counterevidence": "HTTP 200 本身不证明远端成功或失败；此处是无效响应误报成功。"
+    },
+    {
+      "id": "utils-03",
+      "verdict": "confirmed",
+      "independent_evidence": "真实 PandasData/Cerebro + timezone.utc 离线复现 AttributeError；tzparse 文档明确接受 tzinfo。",
+      "scope_or_counterevidence": "标准不可写 tzinfo 是范围；DST 重叠/不存在时间的正确策略需另作合同。"
+    },
+    {
+      "id": "utils-04",
+      "verdict": "confirmed",
+      "independent_evidence": "模块示例接受字符串，parse_args 原样传递字符串至 argparse；无列表转换。",
+      "scope_or_counterevidence": "当字符串非空时复现；具体 shell 引号解析策略是修复选择。"
+    },
+    {
+      "id": "utils-05",
+      "verdict": "confirmed",
+      "independent_evidence": "真实 Cerebro 合成 Feed 名 A,B，WriterFile 输出将其作为未引用两列；标准 csv.reader 不保留名称。",
+      "scope_or_counterevidence": "单列和多列总数碰巧一致不代表正确：标题和行均把名称拆成两格。"
+    },
+    {
+      "id": "scripts_ops-12",
+      "verdict": "confirmed",
+      "independent_evidence": "真实 inline_one 在覆盖 test 后，替换 subprocess.run 为抛 TimeoutExpired 的本地替身；合成文件仍为 REPLACEMENT。",
+      "scope_or_counterevidence": "仅在写入后验证抛异常时不回滚；普通验证非零存在恢复分支；没有运行成功分支的删除动作。"
+    },
+    {
+      "id": "utils-06",
+      "verdict": "confirmed",
+      "independent_evidence": "真实 TestStrategy + 合成 40 bar：chkmin=999、chknext=999、chkvals=9999999，Cerebro 正常结束；实际 min=30、next=11、EMA=100。",
+      "scope_or_counterevidence": "只说明该共享策略未检查期望值；其调用文件可能有其他断言，81 个引用不能等于 81 个失效测试。"
+    },
+    {
+      "id": "scripts_ops-13",
+      "verdict": "confirmed",
+      "independent_evidence": "Python 3 ast.ClassDef 使用 keywords 表达 metaclass；真实 visitor 只读不存在的 node.metaclass。",
+      "scope_or_counterevidence": "仅依赖分析工具和其风险指标；不表示程序元类不工作。"
+    },
+    {
+      "id": "scripts_ops-14",
+      "verdict": "confirmed",
+      "independent_evidence": "run_all_benchmarks 在 try 外访问 psutil.Platform；当前 psutil 无该属性，必然早退。",
+      "scope_or_counterevidence": "环境还缺 memory_profiler；完整安装依赖后的端到端运行未执行。"
+    },
+    {
+      "id": "scripts_ops-15",
+      "verdict": "confirmed",
+      "independent_evidence": "benchmark_data_access 将 addstrategy 返回值当列表取 [0]，registry.addstrategy 明确返回 int；总入口捕获异常后跳过后续基准。",
+      "scope_or_counterevidence": "整套入口先被 psutil.Platform 问题阻挡；报告不完整是修复前置后/单项调用的行为。"
+    },
+    {
+      "id": "scripts_ops-16",
+      "verdict": "needs_scope",
+      "independent_evidence": "每个线程数组 test_times 仅有该轮一个非负耗时，比较 x > x * thread_count * 1.5 对 thread_count>1 不成立。",
+      "scope_or_counterevidence": "工具引用历史 IBStore 等依赖，当前入口是否仍可执行未验证；不应声称生产性能受影响。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "utils-repro-shutdown.py, utils-repro-tz.py, utils-repro-wecom.py, utils-repro-writer.py",
+      "result": "离线运行确认报告所述结果"
+    },
+    {
+      "command": "PYTHONPATH=<repo> conda run -n base python scripts_research_pair_input_probe.py",
+      "result": "已复现驱动先后观察不同合成 CSV 哈希但仍 OK/formal"
+    },
+    {
+      "command": "scripts_research_pair_input_probe.py（未设置 PYTHONPATH）",
+      "result": "首次 ImportError；不作为通过证据"
+    },
+    {
+      "command": "primary_peer_ops_stash.py",
+      "result": "合成 Git 仓证实错误恢复并 drop 非自身 stash"
+    },
+    {
+      "command": "primary_peer_ops_stale.py",
+      "result": "合成旧结果无新输出时仍可报告相等"
+    },
+    {
+      "command": "primary_peer_ops_probe.py",
+      "result": "复现扫描器 KeyError/漏数、部分 duration 日志被接受及 btrun 字符串失败"
+    },
+    {
+      "command": "primary_peer_ops_inline.py",
+      "result": "合成目标模拟 pytest 超时，测试文件仍被覆盖"
+    },
+    {
+      "command": "primary_peer_ops_testcommon.py",
+      "result": "合成行情下错误期望值、周期、next 次数均未触发断言"
+    },
+    {
+      "command": "复核 scripts_ops.json 完成版",
+      "result": "作者最终 16 项已全部登记；历史工具竞争检测标 needs_scope"
+    },
+    {
+      "command": "最终重读 scripts_ops.json、scripts_research.json、utils.json",
+      "result": "三份均 complete，25 项均有独立复核条目"
+    }
+  ],
+  "limitations": [
+    "Windows 批处理尚未在 Windows 执行。",
+    "禁止真实账户、消息、源码树删除或远程操作；本轮仅检查源码和 /tmp 合成数据。"
+  ]
+}

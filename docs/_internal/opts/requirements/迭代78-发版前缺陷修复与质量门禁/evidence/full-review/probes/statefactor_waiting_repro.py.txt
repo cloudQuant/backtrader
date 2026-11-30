@@ -1,0 +1,19 @@
+import json,tempfile
+from types import SimpleNamespace
+from backtrader.brokers.btapi_state import StrategyStateDir
+from backtrader.brokers.btapi_state.waiting import WaitingOrderStore
+from backtrader.brokers.btapibroker import _direct_waiting as w
+from runpy import run_path
+waiting_order = run_path("tests/unit/live_state/_helpers.py")["waiting_order"]
+class Stop(Exception): pass
+def buy(**kw): raise Stop('BUY')
+def sell(**kw): raise Stop('SELL')
+with tempfile.TemporaryDirectory(dir='/tmp/backtrader-ocr-full-20261130') as d:
+ state=StrategyStateDir.initialize(d); store=state.waiting; key=store.add(waiting_order())
+ with open(store.path,encoding='utf8') as f: obj=json.load(f)
+ obj['orders'][key]['side']='BUY'
+ with open(store.path,'w',encoding='utf8') as f: json.dump(obj,f)
+ record=store.active()[0]
+ w.BuyOrder=buy; w.SellOrder=sell
+ try: w._direct_build_waiting_order(SimpleNamespace(),record,[1])
+ except Stop as e: print('accepted side:',repr(record['side']),'restored constructor:',str(e))

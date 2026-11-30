@@ -1,0 +1,1848 @@
+{
+  "batch": "analyzers",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/analyzer.py",
+      "line_count": 629,
+      "sha256": "86930362ac501d215bda1e54948b7e97a41999e0bcaf43f08d2fa260792ab440",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          629
+        ]
+      ],
+      "responsibility": "分析器父子生命周期和周期时钟",
+      "checks": [
+        "通知 scope 锁、子分析器调用顺序、周期边界及 tick"
+      ],
+      "callers_or_tests": [
+        "合成 Cerebro 或直接公共函数调用"
+      ],
+      "finding_ids": [
+        "analyzers-05"
+      ],
+      "conclusion": "已全文检查，见关联问题"
+    },
+    {
+      "path": "backtrader/analyzers/__init__.py",
+      "line_count": 50,
+      "sha256": "edaccba98086b3e6d4d0c4ba7b825a95e92aecab0176c8d7c3431efcdc1fd447",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "responsibility": "分析器符号入口",
+      "checks": [
+        "各模块导出与外部名称"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/analyzers/_strategy_scope.py",
+      "line_count": 169,
+      "sha256": "f2b6d9c695924948d4a400e89b3d4f621e4306fc75629de1a59ca3e0f6e3326f",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          169
+        ]
+      ],
+      "responsibility": "策略财务范围与快照可用性投影",
+      "checks": [
+        "核对 book 绑定、通知来源、fund/cash/持仓缺口与结果缺口"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/annualreturn.py",
+      "line_count": 241,
+      "sha256": "cdea289d643611548c14cf89807079f4e42c0efd9aa571c3d9bfe349b7e5087a",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          241
+        ]
+      ],
+      "responsibility": "年度账户价值与年度收益",
+      "checks": [
+        "边界年分组与首值、非有限值及多数据时钟"
+      ],
+      "callers_or_tests": [
+        "Cerebro/Strategy 回调；合成引擎 /tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+      ],
+      "finding_ids": [
+        "analyzers-01"
+      ],
+      "conclusion": "已核对；问题见关联编号"
+    },
+    {
+      "path": "backtrader/analyzers/calmar.py",
+      "line_count": 171,
+      "sha256": "8bea7697acd8c05c1da9075c2cf9e4256887370aae8bbddabc9cf9ce969869e3",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "responsibility": "周期 Calmar 与 TimeDrawDown 子分析器",
+      "checks": [
+        "基金口径传递、周期窗口、数值与零回撤"
+      ],
+      "callers_or_tests": [
+        "Cerebro/Strategy 回调；合成引擎 /tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+      ],
+      "finding_ids": [
+        "analyzers-03",
+        "analyzers-04"
+      ],
+      "conclusion": "已核对；问题见关联编号"
+    },
+    {
+      "path": "backtrader/analyzers/drawdown.py",
+      "line_count": 304,
+      "sha256": "0383256a32590725ff5275c7058c44b8188ae299d7eb5cf66f997cfc63f73f70",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          304
+        ]
+      ],
+      "responsibility": "逐 bar 和周期回撤与持续期",
+      "checks": [
+        "峰值、基金模式、不可用值与回撤时间序列"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/leverage.py",
+      "line_count": 135,
+      "sha256": "67ddf39e496fbff4748ec809f5204972ad2809f0105c93914b0ac1949ffa943b",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "responsibility": "从价值及现金计算杠杆",
+      "checks": [
+        "多资产多空、空值及时间键"
+      ],
+      "callers_or_tests": [
+        "Cerebro/Strategy 回调；合成引擎 /tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+      ],
+      "finding_ids": [
+        "analyzers-01",
+        "analyzers-02"
+      ],
+      "conclusion": "已核对；问题见关联编号"
+    },
+    {
+      "path": "backtrader/analyzers/logreturnsrolling.py",
+      "line_count": 212,
+      "sha256": "15b30654352b9f70fd9b2e6f1f2d09164ef10598f9a08003635ccdad41e47e73",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          212
+        ]
+      ],
+      "responsibility": "周期滚动对数收益",
+      "checks": [
+        "首开盘、现金价值、压缩窗口及无效输入"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/periodstats.py",
+      "line_count": 160,
+      "sha256": "207cbef6be71e89745a2f19e67d6b511e86210fa2465cebfaf10ed61e2b115e8",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          160
+        ]
+      ],
+      "responsibility": "周期收益均值、波动与胜负计数",
+      "checks": [
+        "子 TimeReturn 生命周期、空数据与零收益分类"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/positions.py",
+      "line_count": 120,
+      "sha256": "1b7d8809f4cf1004c4e87895bb565dbf91a05ce1bd4862c20b314f8b8f0e3d6a",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "responsibility": "逐数据持仓市值与可选现金",
+      "checks": [
+        "多数据顺序、时间键与账户簿不可用"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/returns.py",
+      "line_count": 199,
+      "sha256": "2a75439e12d7d11775b14cf874abc7c5f077c2116a945752efdd7888d3ee29dc",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          199
+        ]
+      ],
+      "responsibility": "总对数收益、均值及年化收益",
+      "checks": [
+        "首尾口径、计数、无效值与年化因子"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/sharpe.py",
+      "line_count": 342,
+      "sha256": "2007d7ca47381492ecfbca53457294c6484a2bc37a49900f26486254430ccc3f",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          342
+        ]
+      ],
+      "responsibility": "按周期或年度收益计算 Sharpe",
+      "checks": [
+        "转换因子、年化、样本数、零方差与子分析器"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/sharpe_ratio_stats.py",
+      "line_count": 538,
+      "sha256": "cc926b4597c5711059e06f7109478cb6bc66e1227d3dad1099dac5384b472d92",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          538
+        ]
+      ],
+      "responsibility": "估计、概率、最短记录及多试验修正 Sharpe",
+      "checks": [
+        "数组/标量、基准方向、样本长度与相关性"
+      ],
+      "callers_or_tests": [
+        "合成 Cerebro 或直接公共函数调用"
+      ],
+      "finding_ids": [
+        "analyzers-06",
+        "analyzers-07"
+      ],
+      "conclusion": "已全文检查，见关联问题"
+    },
+    {
+      "path": "backtrader/analyzers/sqn.py",
+      "line_count": 129,
+      "sha256": "8d8e892e98f72a90e885b486c68e31ac3c1cc54d4726af613395629eebf78543",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "responsibility": "收集平仓净收益并计算 SQN",
+      "checks": [
+        "费用修正、零方差、交易数"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/timereturn.py",
+      "line_count": 207,
+      "sha256": "b13bc20e20ebc3f2d503183556e6c83c188441a074850141b58ee2828372b0ec",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          207
+        ]
+      ],
+      "responsibility": "周期组合或指定数据简单收益",
+      "checks": [
+        "首参考价、滚动起点、通知、零值"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/total_value.py",
+      "line_count": 97,
+      "sha256": "6ec8468f20ca138a27d0e72c44de7e4666407a5c513ff0f69c646792ecfe42f5",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "responsibility": "逐 bar 组合价值",
+      "checks": [
+        "多数据时钟、结果键覆盖、账户簿缺口"
+      ],
+      "callers_or_tests": [
+        "Cerebro/Strategy 回调；合成引擎 /tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+      ],
+      "finding_ids": [
+        "analyzers-01"
+      ],
+      "conclusion": "已核对；问题见关联编号"
+    },
+    {
+      "path": "backtrader/analyzers/tradeanalyzer.py",
+      "line_count": 324,
+      "sha256": "c8f557374cc2538051894e40a4d6b34d4268d2bb3d365e4cea66277922b60f7c",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          324
+        ]
+      ],
+      "responsibility": "平仓的盈亏、方向、连续与持仓期统计",
+      "checks": [
+        "净额、分类、费用补正与最长最短"
+      ],
+      "callers_or_tests": [
+        "Analyzer/TimeFrameAnalyzerBase 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按上述范围审查；尚未为所有输入运行实测"
+    },
+    {
+      "path": "backtrader/analyzers/vwr.py",
+      "line_count": 252,
+      "sha256": "a87c8d48a35001356973be85139ec11ed07ef3477dac9098d1ea9b674030286b",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          252
+        ]
+      ],
+      "responsibility": "组合波动加权收益与子 Returns",
+      "checks": [
+        "基金模式传递、周期累计、异常值"
+      ],
+      "callers_or_tests": [
+        "Cerebro/Strategy 回调；合成引擎 /tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+      ],
+      "finding_ids": [
+        "analyzers-03"
+      ],
+      "conclusion": "已核对；问题见关联编号"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/analyzer.py",
+      "line_count": 120,
+      "sha256": "ae9c55a7d1bd4650326b2554c38fd1f148bf5a9caf27d5de2c4b6d35c4c9f585",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "responsibility": "Bokeh 分析器表格",
+      "checks": [
+        "缺少 Bokeh、无结果、嵌套字典平铺"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/futures/__init__.py",
+      "line_count": 131,
+      "sha256": "2575ebe074b925c73fc1391ff12e9708a24d28821ddd6431af0c1f753013d748",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "responsibility": "期货日历、主力和换月 API 出口",
+      "checks": [
+        "BT 投影与 SDK 选择器归属"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/futures/bundle.py",
+      "line_count": 400,
+      "sha256": "d0ba7091e3eb14f93efb856c139f5fbd1dd30056d4d4db62381341b4be9f6ffe",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          400
+        ]
+      ],
+      "responsibility": "离线选择输入序列化及重新选择",
+      "checks": [
+        "schema、日期、数值与声明不可信"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/futures/calendar.py",
+      "line_count": 602,
+      "sha256": "1b61bc081157707cb679dcdb1ddcba2ae6c8579f5a7b2b82c89ec298c6e38669",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          602
+        ]
+      ],
+      "responsibility": "交易日、日夜盘时段和来源不可变 DTO",
+      "checks": [
+        "日期有序、重叠、数量界限、来源与可用时间、预期和来源证据区分"
+      ],
+      "callers_or_tests": [
+        "相邻 BT futures DTO 及 SDK 中立合同；未执行真实账户"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；未运行真实数据或执行路径"
+    },
+    {
+      "path": "backtrader/futures/expected_projection.py",
+      "line_count": 203,
+      "sha256": "55b3c51b569a3b2fff7112cd678f7ed06ff1884b3a494b987b3c070ce6b155c6",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "responsibility": "SDK 预期日历到 BT 通用日历投影",
+      "checks": [
+        "签发者验证、覆盖、来源绑定和时间区"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/futures/grid.py",
+      "line_count": 624,
+      "sha256": "7174f0d70b8100ca07f77686b6a9ca668b03227b1d62347947494bacf2e343c2",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          624
+        ]
+      ],
+      "responsibility": "公共分钟交集、流式窗口和查找",
+      "checks": [
+        "每个成员覆盖、来源时间、预算、交集和跨日 ActionDay"
+      ],
+      "callers_or_tests": [
+        "相邻 BT futures DTO 及 SDK 中立合同；未执行真实账户"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；未运行真实数据或执行路径"
+    },
+    {
+      "path": "backtrader/futures/ranking_projection.py",
+      "line_count": 582,
+      "sha256": "ef10c661b2e38b143a2f5bfd05afb17e8808584710c66d022a8f6b0fb6ecc0b8",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          582
+        ]
+      ],
+      "responsibility": "SDK 日终排名及候选目录的 BT 选择输入投影",
+      "checks": [
+        "来源完整性、合约重复与匹配、lease 前后验证、最终版本与单位"
+      ],
+      "callers_or_tests": [
+        "相邻 BT futures DTO 及 SDK 中立合同；未执行真实账户"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；未运行真实数据或执行路径"
+    },
+    {
+      "path": "backtrader/futures/rollover.py",
+      "line_count": 258,
+      "sha256": "5f87e09836189c42d0764f29e4b0e6e05856818add7ab02523ee19ecf2f35d62",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          258
+        ]
+      ],
+      "responsibility": "主力换月计划与旧代就绪评估",
+      "checks": [
+        "时间先后、交易日身份、订单/持仓及重热条件"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/observer.py",
+      "line_count": 106,
+      "sha256": "23f365a7db07bc4e4efca84aa5d55ed4dfd489e063598887df074a0659462487",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "观察器生命周期、策略所有者和子分析器注册",
+      "checks": [
+        "prenext、时钟归属与实例初始化"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/__init__.py",
+      "line_count": 96,
+      "sha256": "acbe346e82cb098be1e511fa5e9cd76e4012817cda99d47d665aa6a618fed4be",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "轻量与常规观察器符号导出",
+      "checks": [
+        "惰性查找、导出集合及导入路径"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/_strategy_scope.py",
+      "line_count": 60,
+      "sha256": "c754d47dc7530be220175182f7d46c19650558ccf678de857974c561cdc72323",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "responsibility": "观察器范围保护与缺失值投影",
+      "checks": [
+        "仅捕获绑定账户簿错误、原因码与清理"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/benchmark.py",
+      "line_count": 126,
+      "sha256": "b777bd4224c9f76bbd3bc9a32fd0d099cae07f1c3f89929669f06b82e4640f8c",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "responsibility": "组合收益和指定资产收益对比",
+      "checks": [
+        "父子数据与 fund 参数、观察器生命周期"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/buysell.py",
+      "line_count": 142,
+      "sha256": "3b9ea8352ad3d61f798ade8f653f0d40dffc39ad396fc196db35e32b31294fe3",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "responsibility": "按数据绘制逐 bar 买卖成交价",
+      "checks": [
+        "数据身份、同 bar 追加、多次更新均值"
+      ],
+      "callers_or_tests": [
+        "tests/unit/observers/test_observer_buysell.py"
+      ],
+      "finding_ids": [
+        "analyzers-08"
+      ],
+      "conclusion": "已全文审查，关联问题见编号"
+    },
+    {
+      "path": "backtrader/observers/drawdown.py",
+      "line_count": 166,
+      "sha256": "9fcfc40768fc1de7e16e7e16def1eb97c3c91fdbb44f90b7f7e7f2615ea2c1fa",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          166
+        ]
+      ],
+      "responsibility": "回撤分析器的画线适配及旧公式",
+      "checks": [
+        "fund 模式、不可用范围与最长回撤"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/logreturns.py",
+      "line_count": 113,
+      "sha256": "1891ad8fd0fb2f32d7f53d25f7367f4e3313352ea3f0a501a3afa0ed7acf5bd2",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "responsibility": "一个或两个数据收益分析器的画线适配",
+      "checks": [
+        "周期参数、数据顺序与缺失键"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/timereturn.py",
+      "line_count": 86,
+      "sha256": "2ea9493a29f25086679c4f0d8549215a9fd82e9d5988318a8193838d26c85364",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "组合时间收益分析器画线适配",
+      "checks": [
+        "参数传递与时间键"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "backtrader/observers/trade_logger.py",
+      "line_count": 3714,
+      "sha256": "69cb0533a6ade9b78b9ec5d9e7605c2b69b60d4dc275e1df4723a5523d2b179e",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          3714
+        ]
+      ],
+      "responsibility": "交易日志、监控、YAML 快照与内存报告",
+      "checks": [
+        "事件计数、来源标记、快照保护、MySQL 写入、关闭及重复请求阈值"
+      ],
+      "callers_or_tests": [
+        "Analyzer/Strategy 生命周期及相邻公开 DTO 合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围全文审查，未执行账户路径"
+    },
+    {
+      "path": "backtrader/observers/trades.py",
+      "line_count": 343,
+      "sha256": "de3a0288be6414d6d96c8a1268e4923cafa7dcc961a21715054e660c16cb518f",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          343
+        ]
+      ],
+      "responsibility": "平仓盈亏点及逐数据绘图",
+      "checks": [
+        "数据身份、动态容量、净额与同数据多平仓"
+      ],
+      "callers_or_tests": [
+        "Strategy/Analyzer 生命周期"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按列示范围审查"
+    },
+    {
+      "path": "tests/unit/observers/test_trade_logger_edge_cases.py",
+      "line_count": 767,
+      "sha256": "02c1005e7861cbf72f027051ca5ce0d09ec6406d06ba477ad706e3683e40024d",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          767
+        ]
+      ],
+      "responsibility": "日志异常、时间字段和报告去重替身测试",
+      "checks": [
+        "读取合成 cache，验证日志失败及多命名匹配"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_sharpe_ratio_stats.py",
+      "line_count": 594,
+      "sha256": "b0c30cff24b31b1f75048103f3b33dbb7139d9a5d109113a6e7f94649306c93d",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          594
+        ]
+      ],
+      "responsibility": "概率 Sharpe 及输入校验测试",
+      "checks": [
+        "精确校验输入负例；主测试的 len>=0 为恒真；无低于基准和多元素 NumPy 断言"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-06",
+        "analyzers-07"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/integration/test_trade_logger_report.py",
+      "line_count": 475,
+      "sha256": "c7b36818818be17ca9fe2ff5f9a22226ab4a55bc7afe03b688ddbdf6fab9c8ec",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          475
+        ]
+      ],
+      "responsibility": "Cerebro 下日志内存报告的生命周期和快照",
+      "checks": [
+        "验证 JSON、冻结、缓存、两侧持仓、无文件写及异常"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/integration/test_trade_logger.py",
+      "line_count": 470,
+      "sha256": "1b2d57e5f5a2b439f904c1655b5dc5383cd9115750e50569522799a3f596f871",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          470
+        ]
+      ],
+      "responsibility": "默认文件日志的集成样例",
+      "checks": [
+        "断言文件和结构；双数据只要求任一名称，缺数据则 skip"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_drawdown_timereturn_calmar_edge_cases.py",
+      "line_count": 354,
+      "sha256": "e9e9d88728c6784a71b07bd18d68ba8c2e212feb8a16eca8c6d3dea4b7344500",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          354
+        ]
+      ],
+      "responsibility": "收益、回撤和 Calmar 的数值异常测试",
+      "checks": [
+        "确认使用 MagicMock 和手工内部状态，Calmar 正常值沿用公式本身而非年化外部基准"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-04"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer-sqn.py",
+      "line_count": 341,
+      "sha256": "5a36735040cfbc1e5ddcd921294cb02c3c690cd35abb4a7e997cdf00f3fe2a26",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          341
+        ]
+      ],
+      "responsibility": "SMA 策略 SQN 回归及脏值输入",
+      "checks": [
+        "真实策略输出字符串和笔数，非有限值作替身"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer-timereturn.py",
+      "line_count": 282,
+      "sha256": "80622644176797f826cf1729bd7778468818be30cf3890acc9ee4cfd43c5472b",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          282
+        ]
+      ],
+      "responsibility": "SMA 策略年度收益回归",
+      "checks": [
+        "首年数值断言；单数据非 Tick"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-05"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_trades.py",
+      "line_count": 268,
+      "sha256": "ac6ac751358d04a7c98e11991e5083db0e6c8acfe091bb16f76078b9387ef6bf",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          268
+        ]
+      ],
+      "responsibility": "交易点与逐数据点观察器",
+      "checks": [
+        "多数据扩容、手工 feed 绑定、清理与符号；集成只检查执行"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_sharpe.py",
+      "line_count": 245,
+      "sha256": "7530d080f09368af02341ddbf180a0357d32c481c1cb3bdd1d02123c6d7d9e8b",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          245
+        ]
+      ],
+      "responsibility": "Sharpe 的 SMA 回测与数值边界",
+      "checks": [
+        "回测仅类型，替身覆盖参数与非有限值"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_annualreturn.py",
+      "line_count": 244,
+      "sha256": "6761a80c3165fbd3a90c3505bb954f6c457cda2eb3e11c897d4749608de8bf35",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          244
+        ]
+      ],
+      "responsibility": "年度收益的回测与无效值",
+      "checks": [
+        "单源年结果、首年和非数值；无异步多源"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [
+        "analyzers-01"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_trade_logger_lazy_text_format.py",
+      "line_count": 243,
+      "sha256": "a8f0324b3d179f362098a687941c4b5aea653da9b42e57c49c626371c15fc7bb",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          243
+        ]
+      ],
+      "responsibility": "日志惰性格式化",
+      "checks": [
+        "合成 Cerebro 逐 bar 切换文本和 JSON，检查生成次数"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_trade_logger_config_snapshot.py",
+      "line_count": 215,
+      "sha256": "3e9baf54b825ea07adcd1066f6b3434d1346baf26a0d13237a5aad311e22553c",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          215
+        ]
+      ],
+      "responsibility": "日志监控配置回执生命周期",
+      "checks": [
+        "合成引擎下身份、阈值变更、停止后的失效与未挂载拒绝"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_leverage_logreturns_edge_cases.py",
+      "line_count": 202,
+      "sha256": "dfa026037adf4ff531b7c3e4bef0f6000125d97b664e2d21258dec394ad9f8da",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          202
+        ]
+      ],
+      "responsibility": "杠杆、对数收益与日期失败边界",
+      "checks": [
+        "缺少首数据已停止但其他数据继续的时间序列；只覆盖正向持仓"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-01",
+        "analyzers-02"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_buysell.py",
+      "line_count": 171,
+      "sha256": "c221e9221e2132a1087ad96a186f6b50eba416a85a0b72b34e21a9c948bde741",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "responsibility": "BuySell 指标基本运行及同 bar 两次追加测试",
+      "checks": [
+        "检查实际断言只覆盖同 bar 两次、一价及空列表"
+      ],
+      "callers_or_tests": [
+        "tests/unit/observers/test_observer_buysell.py"
+      ],
+      "finding_ids": [
+        "analyzers-08"
+      ],
+      "conclusion": "已全文审查，关联问题见编号"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_periodstats.py",
+      "line_count": 170,
+      "sha256": "1a9b4763c33a7fa87c99d299b05abb73656bcef8b9491f09bf13bb3ad5dcda7b",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          170
+        ]
+      ],
+      "responsibility": "周期统计的回测与边界替身",
+      "checks": [
+        "集成断言在非空时仍恒真；检查空和无效值归零"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/integration/test_trade_logger_runtime.py",
+      "line_count": 162,
+      "sha256": "b76d2fcffb2546fee76f5cb9caa52fa3824c90979e6bfd46f98a78d19e80a023",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "responsibility": "旧 channel 入口拒绝及占位对象订单构造",
+      "checks": [
+        "明确不再运行 channel 路径，使用合成数据"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_pyfolio.py",
+      "line_count": 147,
+      "sha256": "a60d007cda47928ee6d12cedbe0dc51ba2d3c958b365a5de4b0ab6df5439a903",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "responsibility": "PyFolio 集成和 DataFrame 转换",
+      "checks": [
+        "主集成断言最后条件恒真；检查表格首行与空输入"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [
+        "analyzers-02"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_total_value.py",
+      "line_count": 144,
+      "sha256": "b9e247ba3104abd48eec4864ca4a178ee247f769043b38cfba30cd7558ae6838",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "responsibility": "组合价值输出和异常数值",
+      "checks": [
+        "仅单数据与 data0 无起始而非停更后的时间回退"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [
+        "analyzers-01"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_positions.py",
+      "line_count": 137,
+      "sha256": "ceb0762d13cf74b93b436bef660bb2e670b23068bf6b71e0549af09aa39fd0da",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "responsibility": "持仓价值测试",
+      "checks": [
+        "回测 len>=0 恒真；替身检查无效数值"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_drawdown.py",
+      "line_count": 131,
+      "sha256": "f993ad24892867e3a21e211fcf80e58af2614c0b645d8f6be1130e7ed2f691cb",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "responsibility": "回撤策略运行回归",
+      "checks": [
+        "固定数据和持续期断言；无异步基金模式组合"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_broker.py",
+      "line_count": 131,
+      "sha256": "8613668ae56dcf352fb3f4d20056f3ab27c81efe5d7f08a07e216660c6136a08",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "responsibility": "broker 观察器运行和基金模式",
+      "checks": [
+        "主测试只检查 strategy 与 broker，替身单独检查观察器两字段"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_trade_logger_monitoring.py",
+      "line_count": 126,
+      "sha256": "233b5521712ea4736a2dc74d8303e78e36cee8b1977af4f2ef6b9e880a5ca1c6",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "responsibility": "监控计数、阈值和重复请求",
+      "checks": [
+        "相同 details 才判断重复提交；撤单跨 ref"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_tradeanalyzer.py",
+      "line_count": 123,
+      "sha256": "910771af476acb2180cc67ac3892c97a6a8744a29f3491f2b00fe6dc7ee995b9",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "responsibility": "交易统计 SMA 回归",
+      "checks": [
+        "断言总/平仓/胜负数，无费用迟到修正"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_logreturns.py",
+      "line_count": 123,
+      "sha256": "0fb9372bf974c1dba37f474c89f422dee03a13121b8527842df3c541546ab12f",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "responsibility": "对数收益观察器",
+      "checks": [
+        "仅执行和缺 dtkey 返回 NaN；无数值基准"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_logreturnsrolling.py",
+      "line_count": 120,
+      "sha256": "cb48825f9177862f9570961ff8706e2b45eeef6cf8e2af342a617e2636fcd1b4",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "responsibility": "滚动收益输出范围",
+      "checks": [
+        "SMA 输出只验证范围，无逐期预期"
+      ],
+      "callers_or_tests": [
+        "测试目标与源码断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_base.py",
+      "line_count": 111,
+      "sha256": "b4a09519f8a1398beb3682ca113bba5ff3fa671d6dc6388cbf644f76a25d4b3f",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "responsibility": "观察器基本执行样例",
+      "checks": [
+        "只断言结果与策略长度，未读取观察器值"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_vwr.py",
+      "line_count": 108,
+      "sha256": "03c5d697a85a8c971473b8a29d45033583e4f3c719a5c6300d1cd5d04611a8b7",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "responsibility": "VWR 输出结构集成测试",
+      "checks": [
+        "len>=0 恒真；无反向基金模式/现金流"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-03"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_drawdown.py",
+      "line_count": 107,
+      "sha256": "464737f3587685ea2b2cd830362a56c9e8a43727268af9f59948899b018b1382",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "responsibility": "回撤观察器执行与画线配置",
+      "checks": [
+        "不核对数值，仅跑策略和绘图标记"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_calmar.py",
+      "line_count": 106,
+      "sha256": "0f7b6b442e9a643f5567effe47ba30bca227f27f1f26f725bc04a1bea5ec2218",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "Calmar 集成执行",
+      "checks": [
+        "只检查字典和属性，无参考结果"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-03",
+        "analyzers-04"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_returns.py",
+      "line_count": 106,
+      "sha256": "0cf74f06421034d973e7a9a047e99cbcad3b273e926d632e900e8e9bd08b9830",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "收益分析器的单源 SMA 回归",
+      "checks": [
+        "对总收益和年化百分数给定容差；无其他频率或资金流"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_transactions.py",
+      "line_count": 106,
+      "sha256": "49431fc287d3dc19fff0c518f8134645cf875dcc579d889ccf628c6f6d128b7d",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "Transactions 执行与结构",
+      "checks": [
+        "len>=0 恒真；逐周期净额设计已有 F78-29"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "F78-29"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_analyzer_leverage.py",
+      "line_count": 104,
+      "sha256": "de4fcf2c619c8cd6e126f73bd3de8b9a1d6672d371ee8150ff17b0e75e9030f3",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "杠杆长仓范围回归",
+      "checks": [
+        "单个多头范围，无多空对冲或异步时钟"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [
+        "analyzers-01",
+        "analyzers-02"
+      ],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_benchmark.py",
+      "line_count": 100,
+      "sha256": "1ad52b4ca0ab81da083c36a447b4544d9614179456742240113bbb33a3dc7704",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "responsibility": "基准观察器执行与时间键",
+      "checks": [
+        "真实引擎只检查策略长度；替身独立键检查"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_observer_timereturn.py",
+      "line_count": 96,
+      "sha256": "132ca048456f8fcd10d21d0c33b9f274ae79b8bd9135a8b14995ba34c2fdcde1",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "收益观察器执行示例",
+      "checks": [
+        "只验证策略处理数据，未断言观察器线"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/test_trade_logger_internal_errors.py",
+      "line_count": 66,
+      "sha256": "2398002d8b1ee69d7090dfdfed51ff37ef7a788c1fb2805049251a89bf0139b3",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "responsibility": "tick/bar 序列化错误通知测试",
+      "checks": [
+        "合成错误对象与 logger 替身，检查错误类别"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/test_recorder_logging.py",
+      "line_count": 38,
+      "sha256": "cafdf163e8b1ab0acdc992e116d6e9ef219f11216d36aaae249a584912e6d9bc",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "responsibility": "可选 Bokeh 记录器限频",
+      "checks": [
+        "未安装时 skip；250 次触发下检查累计与输出数"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/analyzers/__init__.py",
+      "line_count": 1,
+      "sha256": "e5906d04bfb0047cdf683bc13513224456cb1043e2ecfb402a6be71d9b0038d5",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "单元测试包标记",
+      "checks": [
+        "仅文档字符串，无执行行为"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    },
+    {
+      "path": "tests/unit/observers/__init__.py",
+      "line_count": 1,
+      "sha256": "ebf30ff98ca0a44cb9ef747a4aa145a2cb052a8b60a6d4beb20ea957e7b37ddb",
+      "status": "reviewed",
+      "batch": "analyzers",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "单元测试包标记",
+      "checks": [
+        "仅文档字符串，无执行行为"
+      ],
+      "callers_or_tests": [
+        "测试目标与断言源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文审查；本次未执行该文件全部用例"
+    }
+  ],
+  "findings": [
+    {
+      "id": "analyzers-01",
+      "title": "多个组合分析器使用滞后的首数据时间导致覆盖或跨年归属错误",
+      "path": "backtrader/analyzers/total_value.py",
+      "start_line": 69,
+      "end_line": 78,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "多数据源时间不同步，首数据无更新或提前结束，其他数据继续推进策略时钟与组合价值",
+      "call_chain": "Strategy next → TotalValue.next / GrossLeverage.next；AnnualReturn.next 在 annualreturn.py:67 同取 self.data.datetime",
+      "evidence": "本地合成 Cerebro：data0 结束于 2023-12-30；data1 后续有 2024-01-02 和 2025-01-02，最后组合净值 10200。TotalValue 仅保留 2023-12-29=10000 与 2023-12-30=10200，后续被覆盖；AnnualReturn 仅产生 2023=2%，无 2024/2025；GrossLeverage 同样覆盖。TimeFrameAnalyzerBase 使用 strategy.datetime。",
+      "impact": "价值和杠杆时序丢失/误标，年度收益和依赖它的 legacyannual Sharpe 归到错误年份。",
+      "fix": "以策略实际调度时钟记录组合数据，其他以首数据作为基准的分析单独保留明确口径。",
+      "acceptance": "多数据提前结束、缺 bar、跨年及同周期重入分别核对每个时间键和年收益，并覆盖 runonce 与逐 bar。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    },
+    {
+      "id": "analyzers-02",
+      "title": "GrossLeverage 使用净敞口，等额多空误报零杠杆",
+      "path": "backtrader/analyzers/leverage.py",
+      "start_line": 122,
+      "end_line": 124,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "持有同等市值的多头与空头股票，默认 shortcash 模式",
+      "call_chain": "Broker 的 cash/value 通知 → GrossLeverage.notify_fund → next 用 (value-cash)/value",
+      "evidence": "合成引擎分别持有 long +50 股和 short -50 股，两者价格均 100，NAV 10000、cash 10000；结果 GrossLeverage=0，绝对市值总和/NAV=1。",
+      "impact": "多空风险敞口被互相抵销，输出虽命名 gross 却可显示无杠杆。源码文档明确说明现有公式，属于历史口径设计与名称不一致，建议主审按能力改进而非回归归类。",
+      "fix": "明确区分净投资比例与总绝对敞口比率；若维持历史字段应显式文档化并添加真实 gross 指标，注意期货合约乘数、账户簿权限。",
+      "acceptance": "多头、空头、多空抵消、合约乘数及 NAV 0 覆盖；明确前后兼容和数据来源。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    },
+    {
+      "id": "analyzers-03",
+      "title": "VWR 和 Calmar 未把 fund 参数传递给各自子分析器",
+      "path": "backtrader/analyzers/vwr.py",
+      "start_line": 128,
+      "end_line": 131,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "显式 fund 与 broker.fundmode 相反，且期间发生现金流使 NAV 与基金份额净值变化不同",
+      "call_chain": "VWR 初始化 Returns 不传 fund；Calmar 初始化 TimeDrawDown 亦不传（calmar.py:104）；子分析器按 broker 模式读取，父按参数读取。",
+      "evidence": "合成 Cerebro broker.fundmode=True、明确 fund=False、期间追加 5000 现金，VWR 外部 _fundmode=False 而子 Returns=True；Calmar 的子 TimeDrawDown 也为 True。VWR 混合两种价值序列得到 5.8225。 临时派生 VWR 仅将子分析器 fund 参数同步后，结果从 5.8225 变为 75.9884；不能据此单独证明后者完整公式正确。",
+      "impact": "同一指标的收益和波动或回撤来自不同会计口径，结果不可解释。",
+      "fix": "将父 fund 传递给各子分析器，并统一显式与默认模式。",
+      "acceptance": "两种 broker 默认与反向显式 fund 组合，注入现金流，核对子分析器模式与独立计算一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    },
+    {
+      "id": "analyzers-04",
+      "title": "Calmar 使用平均对数月收益除百分数回撤，未给出年化 Calmar",
+      "path": "backtrader/analyzers/calmar.py",
+      "start_line": 146,
+      "end_line": 158,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "period 窗口填满且收益及最大回撤非零",
+      "call_chain": "Calmar.on_dt_over 从价值计算 ln(end/start)/len(values)，除以 TimeDrawDown.maxdd 的 0-100 百分数值。",
+      "evidence": "源码可直接验证：月时间框架既不乘 12 进行年化，也不将 maxdd 除以 100 换算为比例；以 36 个值与期数间隔数也不同。",
+      "impact": "Calmar 数量级和文档声明的年化收益/最大回撤不一致，跨周期比较会误导。",
+      "fix": "定义实际窗口的周期和年化系数，使用年化复合收益与同口径比例最大回撤；明确滚动还是全历史窗口。",
+      "acceptance": "手算已知月/年权益曲线、零回撤、窗口滑动，分别比较年化收益、窗口最大回撤和比率。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "analyzers-05",
+      "title": "Tick 周期分析器启动时局部变量未初始化",
+      "path": "backtrader/analyzer.py",
+      "start_line": 585,
+      "end_line": 604,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "策略数据为 TimeFrame.Ticks 且周期分析器采用默认数据周期，或显式 timeframe=Ticks",
+      "call_chain": "Cerebro.run → Strategy._start → TimeFrameAnalyzerBase._start → _get_dt_cmpkey → _get_subday_cmpkey",
+      "evidence": "合成两条 Tick PandasData，addanalyzer(TimeReturn)，c.run() 启动即抛 UnboundLocalError: ph；分支只实现 Minutes、Seconds、MicroSeconds。",
+      "impact": "TimeReturn、Returns、TimeDrawDown 等周期分析器导致整个 Tick 回测无法启动。",
+      "fix": "为 Tick 周期定义明确且稳定的边界语义，或明确拒绝不支持配置并指出可替代周期。",
+      "acceptance": "默认与显式 Ticks、重复时间戳与压缩行为以及其它周期回归，不能在启动时产生未初始化错误。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    },
+    {
+      "id": "analyzers-06",
+      "title": "最短跟踪记录在 Sharpe 低于基准时错误给出有限达标长度",
+      "path": "backtrader/analyzers/sharpe_ratio_stats.py",
+      "start_line": 340,
+      "end_line": 340,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "prob > 0.5 而估计 sr 小于 sr_benchmark",
+      "call_chain": "min_track_record_length 对 (sr-sr_benchmark) 的比值求平方，丢失差值符号",
+      "evidence": "直接调用 n=100,sr=0.1,sr_std=0.1,sr_benchmark=0.5 返回 17.74055；对应 probabilistic_sharpe_ratio 仅 0.00003167，在固定负差条件增加样本不能达到 95% 的单侧概率。",
+      "impact": "投资研究误以为增加少量样本即可证明策略 Sharpe 超越更高基准。",
+      "fix": "明确单侧置信度与不可达条件；在不可达到时返回无穷/显式不可达，并覆盖等于基准、低置信度与向量。",
+      "acceptance": "测试 sr 大于、等于、小于基准以及 prob 小于/等于/大于 0.5，并用 PSR 方程反验长度。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    },
+    {
+      "id": "analyzers-07",
+      "title": "Sharpe 标准误函数对声明支持的 NumPy 向量抛错",
+      "path": "backtrader/analyzers/sharpe_ratio_stats.py",
+      "start_line": 209,
+      "end_line": 214,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "不传 returns，向 n、skew、kurtosis、sr 提供合法且有限的 NumPy 向量参数",
+      "call_chain": "estimated_sharpe_ratio_stdev 计算 ndarray 后试图读取 pandas 专属 .values",
+      "evidence": "n=100、skew=np.array([0.,0.])、kurtosis=np.array([3.,3.])、sr=np.array([0.1,0.2]) 抛 AttributeError ndarray has no attribute values；参数文档明确允许 np.array。",
+      "impact": "批量策略统计无法计算；直接 PSR/minTRL 的向量处理还需核对是否丢失元素。",
+      "fix": "按输入维度和标签保留标量、NumPy 及 Pandas 向量输出，不无条件提取首项。",
+      "acceptance": "标量、NumPy 数组、Series、DataFrame 多列分别核对全部输出和缺失数据。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    },
+    {
+      "id": "analyzers-08",
+      "title": "BuySell 同一 bar 第三批成交后均价计算错误",
+      "path": "backtrader/observers/buysell.py",
+      "start_line": 109,
+      "end_line": 114,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "同一 bar 多次 next 更新，各批均出现新增买单；第三批及之后",
+      "call_chain": "BuySell.next 保留已有均价 curbuy 和已计数 curbuylen，却直接将已有均价当作总和与新价格相加；卖单使用相同算法",
+      "evidence": "模拟现有 tests/unit/observers/test_observer_buysell.py 同 bar 回放：三次各 1 笔、成交价均 100，输出 100、100、66.6667；现有测试仅覆盖两次，因首次数量为 1 未暴露问题。",
+      "impact": "图上显示错误交易均价，尤其多次更新后的买卖标记偏离真实成交。",
+      "fix": "用上一次均价乘以已有计数恢复总和后加入新增价格，或持有独立累积和；价格加权口径需符合文档。",
+      "acceptance": "同一 bar 三批以上、每批多笔、买卖两侧、无新增和跨 bar 重置；检查回放图线实际值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/analyzers-repro.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/observers/trade_logger.py",
+      "detail": "_snapshot_owned_by_live_state 缓存首次 false 后可能不再识别稍后创建的 live-state 文件；需先核对迭代77后当前 runtime 写入生命周期和文件身份，不能在未建立活动调用链时列 confirmed。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/analyzers-repro.py",
+      "result": "合成 Cerebro 复现多数据、对冲持仓、fund 模式；源码 checkout，无账户和网络"
+    },
+    {
+      "command": "合成 PandasData(TimeFrame.Ticks) + TimeReturn + Cerebro.run",
+      "result": "UnboundLocalError ph，退出非零；预期复现"
+    },
+    {
+      "command": "直接调用 sharpe_ratio_stats 的标量和 numpy 向量公共函数",
+      "result": "错误最短长度及 AttributeError 已复现"
+    },
+    {
+      "command": "BuySell.next 同一 bar 三次价格 100 的离线模拟",
+      "result": "最后值 66.6667，验证现有两次测试遗漏"
+    }
+  ],
+  "gaps": [
+    "未运行批次全部测试、安装包、Windows 或账户；期货 SDK 投影仅源码审查，未进行跨仓行为验收。",
+    "TradeLogger 旧 live_state 路径保护疑点尚缺迭代77 runtime 当前调用链证据，保留 uncertain。"
+  ]
+}

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/yunjinqi/Documents/new_projects/backtrader/scripts/clean_a_stock_daily_columns.py", line 204, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/yunjinqi/Documents/new_projects/backtrader/scripts/clean_a_stock_daily_columns.py", line 144, in main
+    calendar_payload = calendar_source.read_bytes()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/backtrader-ocr-full-20261130/scripts_ops_data_demo/target.tmp/_metadata/calendar.csv'
+ERROR conda.cli.main_run:execute(125): `conda run python scripts/clean_a_stock_daily_columns.py --source /tmp/backtrader-ocr-full-20261130/scripts_ops_data_demo/target.tmp --target /tmp/backtrader-ocr-full-20261130/scripts_ops_data_demo/target` failed. (See above for error)

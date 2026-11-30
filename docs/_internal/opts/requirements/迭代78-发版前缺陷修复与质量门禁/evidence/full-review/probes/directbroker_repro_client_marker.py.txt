@@ -1,0 +1,21 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from bt_api_base.direct_write_protocol import NativeOrderIdentity
+from tests.unit.brokers.direct._fakes import Env, EXCHANGE, quiet
+with TemporaryDirectory(prefix='ocr-direct-client-') as directory:
+    env = Env(Path(directory))
+    try:
+        env.init_flat()
+        identity=NativeOrderIdentity(exchange_name=EXCHANGE, client_order_id='client-unknown-1', fields={}, session_generation=1)
+        marker_id, _ = env.seed_marker('ignored', identity=identity, status='DISPATCHED')
+        env.state().pending.mark(marker_id, 'DISPATCHED', send_outcome='unknown')
+        broker=env.start(require_offset=False)
+        quiet(broker)
+        marker=env.state().pending.get(marker_id)
+        print('marker=', marker['status'], marker['facts'])
+        print('blocked=', broker.direct_writes_blocked())
+        print('not_found=', broker.get_direct_reconcile_report()['not_found_at_venue'])
+        assert marker['status']=='TERMINAL'
+        assert not broker.direct_writes_blocked()
+    finally:
+        env.close()

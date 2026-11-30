@@ -1,0 +1,15 @@
+import os,sqlite3,tempfile
+from pathlib import Path
+from backtrader.brokers.btapi_state import initialize_identity
+from backtrader.brokers.btapi_state.legacy_export import export_legacy_execution_routing
+with tempfile.TemporaryDirectory(dir='/tmp/backtrader-ocr-full-20261130') as d:
+ initialize_identity(d)
+ p=Path(d)/'state'/'execution_routing.sqlite'
+ with sqlite3.connect(p) as conn:
+  conn.execute('CREATE TABLE demo (status TEXT)'); conn.execute("INSERT INTO demo VALUES ('COMPLETED')")
+ print('before:',p.read_bytes()[:16])
+ result=export_legacy_execution_routing(d,output_path=p)
+ print('reported readonly:',result['readonly_verified'],'after:',p.read_bytes()[:16])
+ try:
+  with sqlite3.connect(p) as conn: conn.execute('SELECT * FROM demo').fetchall()
+ except sqlite3.DatabaseError as e: print('database:',type(e).__name__)

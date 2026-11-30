@@ -1,0 +1,10 @@
+from backtrader.errors import DatasetError
+from backtrader.research.alpha101 import Alpha028Native
+from backtrader.research.specs import FactorSpec
+bindings = {field: 'feed:target:' + field for field in ('low', 'high', 'close', 'adv20')}
+try:
+    FactorSpec(name='alpha28', indicator=Alpha028Native, panel_line='factor', field_bindings=bindings)
+except DatasetError as error:
+    print(type(error).__name__, error)
+else:
+    raise AssertionError('unexpected acceptance of direct ADV without dollar_volume')

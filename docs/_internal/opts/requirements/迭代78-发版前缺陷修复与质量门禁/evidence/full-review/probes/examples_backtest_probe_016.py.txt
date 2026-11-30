@@ -1,0 +1,13 @@
+import sys
+sys.path.insert(0,'examples/backtest/016_self_similarity')
+import run
+from self_similarity_strategy import SelfSimilarityStrategy,SignalResult,DECISION_LONG
+import backtrader as bt
+import pandas as pd
+class Engine:
+ def evaluate(self, dt):return SignalResult(decision=DECISION_LONG,expected_return=.01)
+idx=pd.date_range('2024-01-01',periods=4,freq='min')
+f=pd.DataFrame({'open':[100,100,101,102],'high':[101,101,102,103],'low':[99,99,100,101],'close':[100,100,101,102],'volume':[1]*4},index=idx)
+c=bt.Cerebro(stdstats=False);c.broker.setcash(1000);c.adddata(bt.feeds.PandasData(dataname=f));c.addstrategy(SelfSimilarityStrategy,engine=Engine(),horizon_bars=100,use_bracket=False,print_log=False)
+st=c.run()[0];r=run.build_result_payload(st,f,1000,{},'synthetic',None,None)
+print('position',st.position.size,'closed_trades',len(st.closed_trades),'forced_liquidation_count',r['forced_liquidation_count'])

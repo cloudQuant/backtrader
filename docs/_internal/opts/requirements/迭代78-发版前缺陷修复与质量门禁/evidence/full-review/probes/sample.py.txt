@@ -1,0 +1,3 @@
+def documented():
+    """hi"""
+    pass

@@ -1,0 +1,1073 @@
+{
+  "batch": "strategies15",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0118_0364_exp_sinewave2_x2.py",
+      "line_count": 813,
+      "sha256": "e36b38598275455395c483715f4178e3aa7d7bf88170b3e49480db220f564eaa",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          813
+        ]
+      ],
+      "responsibility": "双时间框架 Sinewave 策略、周期估计、OHLC 重采样、回测及固定指标回归",
+      "checks": [
+        "完整核对 ring 索引、周期与相位、重采样闭合时刻、开平仓/止盈止损状态、order 回调、基准提取和断言",
+        "对照开头策略说明和 next 交叉方向"
+      ],
+      "callers_or_tests": [
+        "test_118_0118_0364_exp_sinewave2_x2 → main → load_backtest_frame → build_cerebro → ExpSinewave2X2Strategy"
+      ],
+      "finding_ids": [
+        "strategies15-01"
+      ],
+      "conclusion": "多空交叉条件与文件给定策略合同相反，见 strategies15-01。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0045_0108_icho_trend_ccidualonma_filter.py",
+      "line_count": 763,
+      "sha256": "c027287dc78d2e53eaf6ba0900e2f61d36a5beadf8c80fbf3dbfc89c70c13900",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          763
+        ]
+      ],
+      "responsibility": "CHO 和双 CCI 信号策略、时段限制、保护单与回归指标",
+      "checks": [
+        "检查指标组合、买卖切换、时段跨夜、止损止盈 OCO、追踪与通知和指标断言",
+        "合成行情调用真实 BackBroker 复现 OCO 取消"
+      ],
+      "callers_or_tests": [
+        "test_45_0045_0108_icho_trend_ccidualonma_filter → run → build_cerebro → ICHOTrendCCIDualOnMAFilterStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-02"
+      ],
+      "conclusion": "追踪止损撤销所属 OCO 组时意外撤销止盈，见 strategies15-02。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0047_0592_two_ima_cross.py",
+      "line_count": 737,
+      "sha256": "3a8b73d6ee3cb78b6c8488a0f6d69bc5dcbfb6c02cf6dd882b0a5c767b96966f",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          737
+        ]
+      ],
+      "responsibility": "双移位均线交叉信号、挂单模拟、追踪和策略回归",
+      "checks": [
+        "核对移位和预热、价格目标、触发时钟、追踪及订单状态",
+        "使用合成开盘跳价核对成交价格与保护价关系"
+      ],
+      "callers_or_tests": [
+        "test_47_0047_0592_two_ima_cross → run → build_cerebro → TwoIMACrossStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-03"
+      ],
+      "conclusion": "成交价跳空时保护价未按执行价重设，见 strategies15-03。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0260_1053_ozymandias.py",
+      "line_count": 717,
+      "sha256": "78d810a4d5fedd5266f4de7d8c7cd81a7920adff99ce75a638d0e77d22439f8f",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          717
+        ]
+      ],
+      "responsibility": "H4 Ozymandias 预计算、M15 执行、趋势翻转与回归",
+      "checks": [
+        "核对右闭聚合、ATR 与递归状态、信号颜色、风控与通知、回测断言",
+        "以合成 line 调用信号函数检查趋势不变时的平仓标志"
+      ],
+      "callers_or_tests": [
+        "test_259_0260_1053_ozymandias → run → build_cerebro → OzymandiasStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-04"
+      ],
+      "conclusion": "趋势颜色不变也设置同方向持仓平仓，见 strategies15-04。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0113_0353_exp_blauergodicmdi_tm.py",
+      "line_count": 697,
+      "sha256": "2d55a84fd17857449026479cb4de0872d5306ec17162827b0c81a452eb2620ab",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          697
+        ]
+      ],
+      "responsibility": "多周期 Blau Ergodic EMA 信号、时段与持仓保护的策略回归",
+      "checks": [
+        "核对 EMA 嵌套、趋势/云/拐点分支、信号时钟、时段、保护价格和通知",
+        "核对实测指标提取、运行模式强制和数值基准断言"
+      ],
+      "callers_or_tests": [
+        "test_113_0113_0353_exp_blauergodicmdi_tm → main → build_cerebro → ExpBlauErgodicMDITmStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已完整检查；未执行真实数据回测。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0189_0244_gordago_ea.py",
+      "line_count": 692,
+      "sha256": "8666c699926f7cb0bf0733c7ce55fb02a54ac7b2402c35677a96afca2d96b456",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          692
+        ]
+      ],
+      "responsibility": "四周期 Gordago MACD、随机指标和 OCO 保护单策略回归",
+      "checks": [
+        "核对预热和四周期时钟、MACD/随机信号、订单回调及 OCO 更新",
+        "比对真实 BackBroker cancel 与 _ococheck 语义，识别相同止盈丢失"
+      ],
+      "callers_or_tests": [
+        "test_188_0189_0244_gordago_ea → main → build_cerebro → GordagoEAStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-02"
+      ],
+      "conclusion": "追踪止损撤销 OCO 同样撤掉止盈，关联 strategies15-02。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0059_0669_hercules_atc_2006.py",
+      "line_count": 661,
+      "sha256": "a387202db5c0183a43009fd7874ec3fb9d0c49b14efe2e7fdf812e1718dbd336",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          661
+        ]
+      ],
+      "responsibility": "Hercules 多周期 MA、RSI、包络、双持仓腿和回归",
+      "checks": [
+        "核对多时间框架、交叉倒计时、blackout 分支、两腿与出场通知",
+        "检查默认 relaxed_trend_entry 与禁交易窗口顺序和基准"
+      ],
+      "callers_or_tests": [
+        "test_59_0059_0669_hercules_atc_2006 → run → build_cerebro → HerculesAtc2006Strategy"
+      ],
+      "finding_ids": [
+        "strategies15-05"
+      ],
+      "conclusion": "默认宽松分支绕过 blackout 约束，见 strategies15-05。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0002_silvios_ea_best26.py",
+      "line_count": 655,
+      "sha256": "f54584c6c1f9a20fab7b0333e447e55d17ef1a1607d4bbcabd9ec6b19a22738a",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          655
+        ]
+      ],
+      "responsibility": "RSI/区间入场、仓位计算、移动保护单与回归",
+      "checks": [
+        "核对风险手数、区间、spread、入场和持仓管理",
+        "比对 broker 通知复制语义及订单身份、OCO 撤销行为；合成 Margin 拒单验证"
+      ],
+      "callers_or_tests": [
+        "test_2_0002_silvios_ea_best26 → run → build_cerebro → SilviosEABest26Strategy"
+      ],
+      "finding_ids": [
+        "strategies15-02",
+        "strategies15-06"
+      ],
+      "conclusion": "移动止损 OCO 同类问题；订单回报使用对象身份不能匹配克隆通知，见 strategies15-06。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0177_0127_macd_cleaner.py",
+      "line_count": 646,
+      "sha256": "3bdcf82d1b00e8b6aeebfb43a3b23ccc34a08dbd19ae19e1b371bd3d6affb5c8",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          646
+        ]
+      ],
+      "responsibility": "日线 MACD 三点斜率信号和 OCO 保护策略回归",
+      "checks": [
+        "核对降采样、MACD 偏移时序、开平仓、保护单和测试断言",
+        "比对 OCO 取消与允许启用的追踪分支"
+      ],
+      "callers_or_tests": [
+        "test_176_0177_0127_macd_cleaner → run → build_cerebro → MACDCleanerStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-02",
+        "strategies15-07"
+      ],
+      "conclusion": "MACD 入场方向与说明相反；启用追踪亦有 OCO 丢止盈问题。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0004_gold_cot.py",
+      "line_count": 626,
+      "sha256": "38df406c0aa56623724405360918d1f6852cac04587ea9bbe1d44554c9c71f93",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          626
+        ]
+      ],
+      "responsibility": "周频黄金 COT 极值信号、止损和亏损后暂停回归",
+      "checks": [
+        "核对 report/release 日期、周价聚合、滚动统计、仓位与冷却",
+        "对合成极值数据检查双方向退出信号 OR 和仓位消费关系；不访问缓存或网络"
+      ],
+      "callers_or_tests": [
+        "test_4_0004_gold_cot → load_inputs → prepare_gold_cot_features → GoldCotStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-08"
+      ],
+      "conclusion": "对立方向平仓条件被合并，入场极值同时发退出信号。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0285_1050_leading.py",
+      "line_count": 624,
+      "sha256": "f606361e118e00c38e7ea61bb244518039f318a5669200bbebdb4444b573ba0d",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          624
+        ]
+      ],
+      "responsibility": "H4 Leading 预计算、M15 信号交易及指标回归",
+      "checks": [
+        "核对平滑递归、重采样时点、交叉和平仓判断、持仓及订单回报",
+        "用合成 netlead/EMA 输入验证上下穿和不交叉时的布尔输出"
+      ],
+      "callers_or_tests": [
+        "test_286_0285_1050_leading → run → load_backtest_frames/build_cerebro → LeadingStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-09"
+      ],
+      "conclusion": "交叉交易方向倒置并在持续不交叉时触发平仓，见 strategies15-09。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0320_1290_rmacd.py",
+      "line_count": 606,
+      "sha256": "60614d288a5a1521b3850eacf9ff5c6fa91c4df6049de7bb583cca69996425eb",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          606
+        ]
+      ],
+      "responsibility": "RMACD 多模式信号、反向交易与回归",
+      "checks": [
+        "检查窗口 helper（当前策略不调用）、指标连接、四种信号分支、反向订单与统计",
+        "核对固定测试基准、运行模式与性能指标"
+      ],
+      "callers_or_tests": [
+        "test_319_0320_1290_rmacd → run → build_cerebro → RMACDStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；策略各模式买卖方向需与外部原始 EA 合同核对，本次未断定缺陷。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0292_1214_tma.py",
+      "line_count": 602,
+      "sha256": "a24e6a2c42d1b91bc1b222d5e9d10629544330af3a2921ee51732d2b71f079ce",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          602
+        ]
+      ],
+      "responsibility": "预计算 TMA 信号、高低阈值交易与固定回归",
+      "checks": [
+        "核对 TMA 加权窗口索引和时点、信号 feed 消费、订单与保护价",
+        "以仅改变未来行情的合成帧验证历史 TMA 不变性"
+      ],
+      "callers_or_tests": [
+        "test_291_0292_1214_tma → build_cerebro → build_tma_frame → TmaStrategy.next"
+      ],
+      "finding_ids": [
+        "strategies15-10"
+      ],
+      "conclusion": "预计算窗口读取未来且直接作为当前信号，见 strategies15-10。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0015_0374_correlation_regime_strategy.py",
+      "line_count": 591,
+      "sha256": "cef52a9eeeab3adb1e0db92bfce1dec93a9b5e2906416dc719960149f71e7bb0",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          591
+        ]
+      ],
+      "responsibility": "四资产收益率相关性、风险状态与目标仓位再平衡",
+      "checks": [
+        "核对公共索引、滚动相关、信号时点、状态阈值与买卖目标",
+        "合成 broker 检验零配置目标仓位"
+      ],
+      "callers_or_tests": [
+        "test_15_0015_0374_correlation_regime_strategy → load_inputs/build_cerebro → CorrelationRegimeStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-11"
+      ],
+      "conclusion": "零权重被转换为非零目标仓位，见 strategies15-11。"
+    },
+    {
+      "path": "tests/functional/strategies/time_session_system/test_0002_night_flat_trade.py",
+      "line_count": 586,
+      "sha256": "d23edbe0923dc2688385e1924285f5d215f1edfa3587a9f885592538768d1302",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          586
+        ]
+      ],
+      "responsibility": "夜间小时范围突破/回归交易、保护值与回归",
+      "checks": [
+        "核对时段、H1 区间、仓位与买卖条件、止盈止损、追踪和回调",
+        "检查 resample 输入、分析器与测试期望"
+      ],
+      "callers_or_tests": [
+        "test_2_0002_night_flat_trade → run → NightFlatTradeStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；bar 内高低顺序与追踪先后需要进一步建模，未定性成交错误。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0001_0033_simple_three_inside_pattern_ea.py",
+      "line_count": 578,
+      "sha256": "cb50e7bd7290cd7ed4a4c34bf306635c3598e7a73fbe59e00860d9dd370b2acf",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          578
+        ]
+      ],
+      "responsibility": "H1 三根蜡烛形态及 bracket 成交管理回归",
+      "checks": [
+        "核对三根形态和 bracket 定价、缩放、生命周期和测试指标",
+        "核对 BackBroker 的 clone 通知与句柄比较，分析拒单和没有成交路径"
+      ],
+      "callers_or_tests": [
+        "test_1_0001_0033_simple_three_inside_pattern_ea → run → build_cerebro → SimpleThreeInsidePatternStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-06"
+      ],
+      "conclusion": "入场/止损/止盈回调同样使用对象身份比较，入场拒绝会卡死新开仓，见 strategies15-06。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0031_1115_rock_trader_neuro.py",
+      "line_count": 570,
+      "sha256": "0d23424221e7a6a6f7207ef2728bf5eb290fdf778ab842b7ff2c13208a2997ae",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          570
+        ]
+      ],
+      "responsibility": "布林带神经元信号、目标仓位及风控回归",
+      "checks": [
+        "检查 band 特征、权重、目标仓位和止损管理",
+        "合成方向反转运行真实订单和交易通知，检验保护值生命周期"
+      ],
+      "callers_or_tests": [
+        "test_31_0031_1115_rock_trader_neuro → run → build_cerebro → RockTraderNeuroStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-12"
+      ],
+      "conclusion": "反向成交后旧 trade 关闭通知清除新仓保护价，见 strategies15-12。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0227_0665_forex_profit.py",
+      "line_count": 560,
+      "sha256": "e98773daaeb43dec54f4455ee64a7240bf9f33a3cc3279141a941a724f4b7cb4",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          560
+        ]
+      ],
+      "responsibility": "EMA 和 SAR 信号、持仓风险及回归",
+      "checks": [
+        "核对输入时间框架、数据 feed 压缩设置与指标周期",
+        "使用合成 15 分钟数据构造真实 Cerebro 验证声明 H1 的 feed 不聚合"
+      ],
+      "callers_or_tests": [
+        "test_226_0227_0665_forex_profit → run → build_cerebro → ForexProfitStrategy"
+      ],
+      "finding_ids": [
+        "strategies15-13"
+      ],
+      "conclusion": "H1 feed 直接使用 M15 输入且未聚合，见 strategies15-13。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0032_1269_ef_distance.py",
+      "line_count": 551,
+      "sha256": "8d33afbad8c1ff87cddfdc228c97cd6270ac55e019595a432ae8dcc12a7e0111",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0007_0581_n_candles_v4.py",
+      "line_count": 545,
+      "sha256": "4a9368067a3c0ba8972af836a6363c2a61be62eed4f4bdfca19a478f6cd06f9e",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/pivot_fibonacci_system/test_0002_simplepivot.py",
+      "line_count": 537,
+      "sha256": "2240ba27dc5965bd03fd2c1606423840dc57c85e33053701ec45a34be5815780",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0005_0053_gold_volatility_position.py",
+      "line_count": 529,
+      "sha256": "3ca30ffd8c267f189289ce7acaade1b73b0121452608f0a11bf4e7bff2464bb0",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/time_session_system/test_0004_21hour.py",
+      "line_count": 521,
+      "sha256": "91efea76cd55a04bec9b798112cdd449a3137a4cfcefd4c1efcd1b2b6b34111f",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0015_renko_kagi_pairs_strategy.py",
+      "line_count": 517,
+      "sha256": "85b0f7746bdd328bbd63903bd9bd4c03665d7a96d0ad073de35aa13508c16268",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0234_0710_up3x1.py",
+      "line_count": 514,
+      "sha256": "3b6f228aecf4b88b2ab8fb1d58156db59390c526b49a1eb219dbd231d3aee36d",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0175_golden_cross.py",
+      "line_count": 501,
+      "sha256": "1ae35462308db2b0f1cb5da0b759c0f4e1fc556a742841f2b83c798b5a3a456d",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0008_0584_n_candles_v3.py",
+      "line_count": 496,
+      "sha256": "3806b73ae4841118f34001d192affa24f72556a0e7458b7de4c02b263e5dda8c",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0255_0788_center_of_gravity_candle.py",
+      "line_count": 490,
+      "sha256": "84fd6adbee2413ad6909a2c77b1f896f9b50629bff96f3d940825279caa97940",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0121_1162_trendcapture.py",
+      "line_count": 488,
+      "sha256": "5df73fff6a7f9327a722ffdf05ff86e80bac87c02109fd62d0eb485635bd64cd",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0146_0662_altarius_rsi_stochastic.py",
+      "line_count": 474,
+      "sha256": "347519dba6179421b8ac931f4804505195c79846478be6203c72f65635c8eacc",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0147_1275_oshma.py",
+      "line_count": 473,
+      "sha256": "41e1d9e28f6fc03ff54d965102d460c74360b808d94cba285801026f3a272242",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0314_1256_blaucmi.py",
+      "line_count": 464,
+      "sha256": "8bb8d3410f952d0bd74d4d4470ee957d5221821a8f356bd8ea21aa214df7424a",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0153_1309_engulfing_stoch.py",
+      "line_count": 462,
+      "sha256": "a4f1946b670483638e851b90e2e4f4a1c0f65702459e8d48c1a8e1601a8cac71",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0007_gold_quantpedia_strategies.py",
+      "line_count": 450,
+      "sha256": "cdf63e95b533fe06004f79c92a591d7f2beaba3ae4b73c55e882fe9df7d7982d",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0219_0625_nup1down.py",
+      "line_count": 448,
+      "sha256": "6d4a6db759b3a848add3c9047718979b28be047bc773f7fd3f479c9ea0b0b9be",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0209_0542_vortex_indicator_system.py",
+      "line_count": 441,
+      "sha256": "dca9ed57a6880a8d687688f17e4a740ee9c620f62ad6fd913098e4d5690da981",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0002_gold_hmm_trend_following.py",
+      "line_count": 431,
+      "sha256": "b69f63ef3bcd8e040e7bd31bd44f3c974cec473ac474f9866e43a1a2049e07ec",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0016_0387_bitcoin_seasonality_strategy.py",
+      "line_count": 424,
+      "sha256": "b04126420fd23b62f8d9606925b452b267ab3a10ace44fc4063ce1288b58f18e",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0024_robotpower_m5_meta4v12.py",
+      "line_count": 409,
+      "sha256": "61e30f8509cfd1c1c441a25a4487e6e51087f86b33116fd9acd584cbbb0779af",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0137_1229_vortex.py",
+      "line_count": 395,
+      "sha256": "bb35d9423c64109008a44febb4b04dcffd606d825b0c17c8110b91c3a9566926",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/advanced/test_45_multitrades_strategy.py",
+      "line_count": 325,
+      "sha256": "52b6fe95140faa98c85173a5a21e5fc724736d89f34450eac654dc53b0c3cde2",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_97_bb_rsi_strategy.py",
+      "line_count": 316,
+      "sha256": "71ed9b50cfe5e963283ea6938b59ecf98d91d5f4a1e7d61bb4aec22f5cf4ef31",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/order_types/test_37_bracket_order_strategy.py",
+      "line_count": 285,
+      "sha256": "6cf30736e1b985607ed37bcb41aeb23bafd32e04df37d01b6e4f145dfc45a174",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/advanced/test_44_signals_strategy.py",
+      "line_count": 240,
+      "sha256": "f43be2c09c9edd01db64ea278d83af631cd2ab99927fb35310869408855889f0",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0258_0810_wpr_slowdown.py",
+      "line_count": 236,
+      "sha256": "fa335fb0afe674120012d53fc1f3b828af9f3995194483ced4828563944c2f0c",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/order_types/test_43_order_target_strategy.py",
+      "line_count": 203,
+      "sha256": "41a8eb547d9990d39d58b671f74db76fac493720cd4929f915d3cff95bd866d2",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0025_day_trading.py",
+      "line_count": 193,
+      "sha256": "b39bc745af57a48e10bca6cef83db7187866c9b68908761eb2e1f375d63bd671",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0161_1325_hammer_cci.py",
+      "line_count": 154,
+      "sha256": "a53646871a6a7d3668a132b0f8e2ec573bfbb1259d5d3bacaeeca640e210b045",
+      "status": "excluded_by_user",
+      "batch": "strategies15"
+    },
+    {
+      "path": "tests/functional/strategies/__init__.py",
+      "line_count": 1,
+      "sha256": "72913fae92c7605fbea1bca7dbb1fd46bcd8368184f761f6fbd62be26bf5ddda",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录包标记及说明",
+      "checks": [
+        "全文为单个模块文档字符串，无导入或可执行分支"
+      ],
+      "callers_or_tests": [
+        "Python 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无可执行逻辑。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/__init__.py",
+      "line_count": 1,
+      "sha256": "d288ae5369af6649ebb76cc956c1ce214c292b8c4752c37e91f031ff29504f04",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录包标记及说明",
+      "checks": [
+        "全文为单个模块文档字符串，无导入或可执行分支"
+      ],
+      "callers_or_tests": [
+        "Python 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无可执行逻辑。"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/__init__.py",
+      "line_count": 1,
+      "sha256": "764461a8ab502aeb36211ba1e0e921a11505e38bb1b39262b5c395e91e4da640",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录包标记及说明",
+      "checks": [
+        "全文为单个模块文档字符串，无导入或可执行分支"
+      ],
+      "callers_or_tests": [
+        "Python 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无可执行逻辑。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/__init__.py",
+      "line_count": 1,
+      "sha256": "443cae8eca07ac51b40a770d2617d6fa830bdb8b1a05180bae6536acb5d2a122",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录包标记及说明",
+      "checks": [
+        "全文为单个模块文档字符串，无导入或可执行分支"
+      ],
+      "callers_or_tests": [
+        "Python 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无可执行逻辑。"
+    },
+    {
+      "path": "tests/functional/strategies/pivot_fibonacci_system/__init__.py",
+      "line_count": 1,
+      "sha256": "a5622f42af643b1e6a8529c7ff757b1847720b67522bbf6c2d21d3b72722a5c1",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录包标记及说明",
+      "checks": [
+        "全文为单个模块文档字符串，无导入或可执行分支"
+      ],
+      "callers_or_tests": [
+        "Python 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无可执行逻辑。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/__init__.py",
+      "line_count": 1,
+      "sha256": "c85082e9c997fff787bed037a074efa72b98d6cc0f59087c99ad5af91fddea74",
+      "status": "reviewed",
+      "batch": "strategies15",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录包标记及说明",
+      "checks": [
+        "全文为单个模块文档字符串，无导入或可执行分支"
+      ],
+      "callers_or_tests": [
+        "Python 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无可执行逻辑。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategies15-01",
+      "title": "双周期 Sinewave 入场交叉方向与策略合同相反",
+      "path": "tests/functional/strategies/mean_reversion/test_0118_0364_exp_sinewave2_x2.py",
+      "start_line": 483,
+      "end_line": 495,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "慢线看涨且快信号线上穿主线，或慢线看跌且快信号线下穿主线",
+      "call_chain": "test_118_0118_0364_exp_sinewave2_x2 → build_cerebro → ExpSinewave2X2Strategy.next",
+      "evidence": "文档第 22–23 行规定看涨上穿做多、看跌下穿做空；483–484 行分别定义 cross_up/cross_down，489 行却用 cross_up 做空，494 行用 cross_down 做多。源码逻辑直接可核验。",
+      "impact": "策略回测在声明的入场时点错过交易，在相反交叉开仓；固定基准即使通过也不能证明所述策略被实现。",
+      "fix": "明确所要复现的策略来源，依据已声明合同修正多空交叉条件并重新审查回测基准。",
+      "acceptance": "合成慢线多/空与快线上/下穿四种情况，校验开仓方向及不符合条件时无开仓，验证前一根和当前根时序。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies15-02",
+      "title": "移动止损时取消 OCO 原止损会同时撤掉止盈",
+      "path": "tests/functional/strategies/mean_reversion/test_0045_0108_icho_trend_ccidualonma_filter.py",
+      "start_line": 239,
+      "end_line": 244,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "持仓同时有止损和止盈，价格走好达到 trailing_step 时移动止损",
+      "call_chain": "ICHOTrendCCIDualOnMAFilterStrategy.next → _update_trailing_stop → cancel(old stop) → BackBroker.cancel → _ococheck",
+      "evidence": "合成 Pandas 行情真实 Cerebro/BackBroker：入场成交后首次追踪使旧 stop 及 limit 同时 Canceled，新 stop Submitted；通知顺序印证。空头 249–254 行具有同样结构。 同模式亦出现在 test_0189_0244_gordago_ea.py:260–262、269–271；_place_exit_orders:218–233 创建原 OCO 组。 Silvios 同模式位于 test_0002_silvios_ea_best26.py:228–234，原 OCO 在 213–218 行建立。 MACDCleaner 可选追踪模式同样受影响，test_0177_0127_macd_cleaner.py:240–242、250–252。",
+      "impact": "后续止盈订单不再存在，策略实际收益和风险与声明的保护退出不同，固定回测基准会固化错误行为。",
+      "fix": "整体管理保护订单组，依据 broker 的 OCO 撤销语义重建仍需存在的止盈与止损；处理成交/撤销竞态。",
+      "acceptance": "构造多空追踪、止盈先触发、止损先触发，检查活跃保护单及成交；更新经独立核对的基准。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_oco.py"
+    },
+    {
+      "id": "strategies15-03",
+      "title": "双均线策略以信号价而非成交价计算保护价",
+      "path": "tests/functional/strategies/trend_following/test_0047_0592_two_ima_cross.py",
+      "start_line": 362,
+      "end_line": 369,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "市场单以信号 bar 收盘提交，下根 bar 开盘跳价成交",
+      "call_chain": "TwoIMACrossStrategy.next → _build_trade_setup(signal close) → buy/sell → notify_order",
+      "evidence": "文件第 28 行声明止损止盈相对实际成交价；362–369 行基于当前收盘计算，notify_order 392–405 行不调整。合成行情 signal close 100、下一根 open 成交 110，实际 stop=99.5、take=100.5，应为 109.5/110.5。",
+      "impact": "跳空会改变风险距离，甚至止盈在成交价不利一侧，回测退出结果失真。",
+      "fix": "成交确认后按实际成交价和方向计算止损止盈；挂单也依据实际成交价明确处理滑点及保护价。",
+      "acceptance": "合成多空向上/向下跳空与价格等级设置，核对实际成交后的止损止盈和退出行为。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_entry.py"
+    },
+    {
+      "id": "strategies15-04",
+      "title": "Ozymandias 未发生趋势翻转时仍发平仓信号",
+      "path": "tests/functional/strategies/trend_following/test_0260_1053_ozymandias.py",
+      "start_line": 380,
+      "end_line": 391,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "持有多单且两个连续信号颜色均为 0，或持有空单且两个颜色均为 1",
+      "call_chain": "OzymandiasStrategy.next → _evaluate_signals → buy_close/sell_close → self.close",
+      "evidence": "关闭标志只判断 prev_color；合成 line 均返回 0，_evaluate_signals 返回 (False, True, False, False, 0, 0)。文档 16–22 行要求颜色变化时平反向仓。",
+      "impact": "趋势持续时在下一个信号时间点错误平仓，改变交易次数与收益。",
+      "fix": "将平多/平空条件绑定到对应颜色翻转，并明确是否需要平仓后反向入场。",
+      "acceptance": "对 0→0、1→1、0→1、1→0 分别检查现有持仓平仓和开仓，并验证订单异步后续行为。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_ozy.py"
+    },
+    {
+      "id": "strategies15-05",
+      "title": "Hercules 默认宽松入场分支绕过 144 小时 blackout",
+      "path": "tests/functional/strategies/trend_following/test_0059_0669_hercules_atc_2006.py",
+      "start_line": 303,
+      "end_line": 316,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "默认 relaxed_trend_entry=True，前次入场后仓位平掉，但 blackout_until 尚未到期",
+      "call_chain": "HerculesAtc2006Strategy._open_two_legs 设置 blackout_until → next 的 relaxed_trend_entry 分支在 _can_trade 检查前再次下单",
+      "evidence": "236 行每次入场更新 blackout_until，305–313 行宽松分支无条件开仓并 return，_can_trade 检查仅在 315 行，因而默认模式永不可达。固定基准 375 个信号亦不检验间隔。",
+      "impact": "设置的 144 小时停手机制对默认运行无效，策略可能连续交易并产生错误回测。",
+      "fix": "在所有入场分支之前统一执行 blackout 检查，保护单管理保持不受限制。",
+      "acceptance": "合成关闭持仓后在 blackout 内外分别断言不能/可以再次开仓；覆盖严格和宽松两模式。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies15-06",
+      "title": "Silvios 按对象身份匹配回报，拒单后永久阻止新入场",
+      "path": "tests/functional/strategies/multi_indicator_system/test_0002_silvios_ea_best26.py",
+      "start_line": 339,
+      "end_line": 355,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "BackBroker 返回订单完成或拒绝等通知，尤其 entry 因资金不足进入 Margin",
+      "call_chain": "SilviosEABest26Strategy.next → self.buy/sell → BackBroker.notify(order.clone()) → notify_order 中 order is self.entry_order 不成立",
+      "evidence": "BackBroker.notify 的回调为 clone，而 Order.__eq__ 按 ref 比较；本文件 339、357、364、371 行使用 is。合成小数据提交超额买单，持仓为 0、entry_order 已 Margin 但始终非 None，next 的 313 行持续返回。 同类入口拒单卡住亦出现 test_0001_0033_simple_three_inside_pattern_ea.py:255–262，207 行只要 entry_order 非空即跳过，成交后的 trade closed 才清理。",
+      "impact": "订单被拒后策略不再接受后续信号；完成的回报也跳过入口分支，退化依赖下一个 bar 的持仓补同步。",
+      "fix": "按稳定 order.ref 或 Order 等值比较处理所有订单通知，并在终态清除匹配句柄。",
+      "acceptance": "真实 Cerebro 的完成、Margin、取消/拒绝和止损/止盈通知均匹配，终态清除句柄且拒单后可处理下一信号。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_silvios.py"
+    },
+    {
+      "id": "strategies15-07",
+      "title": "MACD Cleaner 将下降趋势判为买入、上升判为卖出",
+      "path": "tests/functional/strategies/trend_following/test_0177_0127_macd_cleaner.py",
+      "start_line": 257,
+      "end_line": 263,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "最近三根历史 MACD 从旧到新分别为 1、2、3 或 3、2、1",
+      "call_chain": "MACDCleanerStrategy.next → _signal → 开仓/平仓",
+      "evidence": "文档第 19–24 行规定三连升为看涨并做多；-3、-2、-1 按时间从旧到新，260–263 行却在旧≥中≥新时返回 buy、旧≤中≤新时返回 sell。",
+      "impact": "指标趋势方向与策略声称相反，策略买卖和平仓方向被反转；回归固化反向行为。",
+      "fix": "根据确认后的策略定义调整比较方向，并明确等值是否构成趋势。",
+      "acceptance": "合成上升、下降、平值和混合 MACD 序列分别验证信号与持仓退出方向。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies15-08",
+      "title": "COT 合并多空退出条件使极端持仓立即获得退出信号",
+      "path": "tests/functional/strategies/commodity_currency/test_0004_gold_cot.py",
+      "start_line": 264,
+      "end_line": 272,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "商业净持仓 z 高于做多阈值、投机者 z 低于负阈值，或相反的做空极值继续存在",
+      "call_chain": "prepare_gold_cot_features 合并 long_exit | short_exit → GoldCotStrategy.next 对任意仓位使用 exit_signal",
+      "evidence": "合成 3 周 z 分别 1.140647/-1.140647，阈值 1、退出阈值 0.5，得到 entry_signal=1、direction=1 且 exit_signal=1；因为多头极值满足 short_exit，反之亦然。",
+      "impact": "持仓在信号仍处于同向极值时就被平掉，违背回归中回归中性再退出的策略描述。",
+      "fix": "保留多头和空头各自退出线或根据持仓方向选择对应条件。",
+      "acceptance": "合成多空极值持续、各自回归、反向极值四种路径，核对持仓保持和退出。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_cot.py"
+    },
+    {
+      "id": "strategies15-09",
+      "title": "Leading 交叉方向倒置且未交叉时触发平仓",
+      "path": "tests/functional/strategies/mean_reversion/test_0285_1050_leading.py",
+      "start_line": 275,
+      "end_line": 287,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "netlead 上穿/下穿 EMA；或两者保持同侧并有相应持仓",
+      "call_chain": "LeadingStrategy.next → _evaluate_signals → 平仓或下单",
+      "evidence": "合成 prev=0,current=2，EMA=1 的上穿返回 sell_open=True、buy_close=True；下穿返回 buy_open=True；持续在上方时 sell_close=True。说明 23–26 行明确写上穿做多、下穿做空，并在相反交叉平仓。",
+      "impact": "实际进出方向与说明相反，且持仓可能因上个状态而非新交叉提前平仓，固定回测值固化错误。",
+      "fix": "由两根线前后关系分别定义上穿/下穿并绑定相应开平仓，明确等值行为。",
+      "acceptance": "合成上穿、下穿、同侧持续和等值边界，验证多空开平和反向订单通知。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_leading.py"
+    },
+    {
+      "id": "strategies15-10",
+      "title": "TMA 预计算将未来 H4 收盘写入当前信号",
+      "path": "tests/functional/strategies/trend_following/test_0292_1214_tma.py",
+      "start_line": 135,
+      "end_line": 143,
+      "severity": "high",
+      "category": "test",
+      "trigger": "默认 length=30，当前 idx 有完整居中窗口时",
+      "call_chain": "build_cerebro → build_tma_frame 预先使用整段行情计算 → TmaFeed 当前时间点 → TmaStrategy.next 读取 signal.tma 并交易",
+      "evidence": "min_rates_total=15，idx 的窗口为 idx-15 至 idx+13，包含未来 13 根信号 bar；合成仅把 20:00 收盘 100 改为 200，15:00 TMA 从 100 改为 104，其他历史相同。signal_bar=1 时读取当前信号，见 246–249。",
+      "impact": "回测信号及固定基准使用未知未来行情，回测表现和订单轨迹不能作为可执行策略证据。",
+      "fix": "采用仅历史数据的因果三角均线，或保留居中值但推迟到最后一个组成 bar 可用时并明确时间戳；重新生成基准。",
+      "acceptance": "前缀不变性：任意更改未来输入不改变过去输出/订单；覆盖 warmup、首尾、信号 bar 选项与完整交易回归。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_tma.py"
+    },
+    {
+      "id": "strategies15-11",
+      "title": "零配置权重仍生成 0.01 的目标仓位",
+      "path": "tests/functional/strategies/volatility_systems/test_0015_0374_correlation_regime_strategy.py",
+      "start_line": 181,
+      "end_line": 183,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "risk_on 或 risk_off 的 commodity 权重为 0，或配置任意资产目标权重 0",
+      "call_chain": "CorrelationRegimeStrategy.next 对每个 feed 调用 _target_size → order_target_size",
+      "evidence": "181 行零比例产生 size=0，182 行 max(0.01, ...) 将其提升；合成 broker、价格 100，目标比例 0 返回 0.01。配置 81、87 行 commodity 权重确为 0。",
+      "impact": "零权重资产仍被买入或无法完全卖空归零，回测持仓及资产配置与合同不符。",
+      "fix": "零权重显式返回零，仅对正的非零目标按真实最小交易量规则处理。",
+      "acceptance": "覆盖从空仓和已有仓转到 0 权重、正权重和最小交易单位边界，核对订单和最终仓位。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_regime.py"
+    },
+    {
+      "id": "strategies15-12",
+      "title": "RockTrader 反手后旧成交关闭通知清除新仓保护价",
+      "path": "tests/functional/strategies/volatility_systems/test_0031_1115_rock_trader_neuro.py",
+      "start_line": 287,
+      "end_line": 296,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "order_target_size 在持有多仓时直接反转到空仓，或反向",
+      "call_chain": "next 下目标反手单 → notify_order 为新方向设置保护价 → notify_trade 处理旧交易关闭时无条件清空",
+      "evidence": "合成序列真实 Cerebro：反手卖单以 100.01 成交，日志显示 short entry，旧 trade 随后关闭；此时 position=-1、stop=None、take=None。",
+      "impact": "新方向仓位失去固定止损止盈，直到再次发生换仓或平仓；回测风险控制无效。",
+      "fix": "按实际剩余持仓及订单/交易关联维护保护价，旧 trade 关闭时不得清除已打开新方向的保护。",
+      "acceptance": "双向反手、纯平仓、拒单及连续信号均检查保护价和后续命中行为。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_rock.py"
+    },
+    {
+      "id": "strategies15-13",
+      "title": "Forex Profit 将 M15 行情直接标成 H1 使用",
+      "path": "tests/functional/strategies/trend_following/test_0227_0665_forex_profit.py",
+      "start_line": 361,
+      "end_line": 366,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "使用默认 XAUUSD_M15 数据及 compression=60",
+      "call_chain": "load_backtest_frame 保留原始 M15 → build_cerebro 的 PandasData 仅设 compression=60 → ForexProfitStrategy 基于每个输入行计算指标",
+      "evidence": "没有 resampledata 或 dataframe 聚合；合成 100 根相隔 15 分钟行情实际运行后 feed compression=60 但仍有 100 根 bar。测试固定期望 bar_num=6080 和输入 bars=6129，未检查周期。",
+      "impact": "策略实际以 15 分钟线而非说明中的小时线计算 EMA/SAR，持仓和年化指标口径均受影响，回归结果无法代表 H1 策略。",
+      "fix": "按 bar 关闭时间严格聚合 M15 为 H1 后提供 feed，明确定义缺失 bar 与尾部不完整周期并重新生成基准。",
+      "acceptance": "合成 4 根 M15 验证 H1 的 OHLCV、时间戳及边界，检查策略收到的实际周期与回测分析器口径。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies15_repro_forex.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "tests/functional/strategies/time_session_system/test_0002_night_flat_trade.py",
+      "lines": [
+        180,
+        210
+      ],
+      "question": "使用同一 bar 的收盘价提高追踪价后立即与该 bar 高低比较，缺少 bar 内事件顺序约束；是否属于既定近似需要审定。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_oco.py",
+      "result": "合成行情复现移动止损导致关联止盈取消"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_entry.py",
+      "result": "合成开盘跳空复现 fill=110 stop=99.5 take=100.5"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_ozy.py",
+      "result": "合成 0→0 返回 buy_close=True"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_silvios.py",
+      "result": "合成 Margin 拒单后 entry_order 仍为非空"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_cot.py",
+      "result": "合成 COT 极值 bar 同时发出 entry=1 和 exit=1"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_leading.py",
+      "result": "三组交叉/持续关系复现"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_tma.py",
+      "result": "改变未来一根后历史 TMA 100→104"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_regime.py",
+      "result": "目标配置 0 返回 size 0.01"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_rock.py",
+      "result": "合成反手后 position=-1 但 stop/take=None"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies15_repro_forex.py",
+      "result": "合成 100 根 M15，声明 compression=60 仍输出 100 根"
+    }
+  ],
+  "gaps": [
+    "用户新指示不再审核 tests 文件，未审文件标 excluded_by_user；已审项及合成复现为范围变化前的历史结果，未新增运行。"
+  ]
+}

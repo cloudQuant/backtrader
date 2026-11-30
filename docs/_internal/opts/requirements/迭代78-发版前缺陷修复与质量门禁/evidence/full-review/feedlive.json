@@ -1,0 +1,1197 @@
+{
+  "batch": "feedlive",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/feeds/btapifeed/_barrier_quotes.py",
+      "sha256": "5a115ecad8a7c06aa3c922597bd13eeceb3f85ec62380a3e78003acc2600cc22",
+      "line_count": 228,
+      "read_ranges": [
+        [
+          1,
+          228
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "将报价与已封闭 bar 的来源、序号和时间截止证据核对",
+      "checks": [
+        "时间先后、别名冲突、来源/代际匹配、时钟映射及成交量声明"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/barrier.py",
+        "tests/unit/feeds/test_barrier.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "max_skew_ms 被显式忽略，继续核对上游合同与调用",
+      "manifest_sha256": "5a115ecad8a7c06aa3c922597bd13eeceb3f85ec62380a3e78003acc2600cc22"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_cohort.py",
+      "sha256": "4f569845ae2228537bd5b4f73ee68c44f0e65e63c630e5669069ca391a552aaf",
+      "line_count": 836,
+      "read_ranges": [
+        [
+          1,
+          836
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Feed cohort 激活、受界采集、批交付及回调",
+      "checks": [
+        "健康基线和代际、history/live 顺序、lookahead 容量、预检/提交/回滚、精确成员身份"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_btapifeed_cohort_runnext.py",
+        "tests/unit/feeds/test_btapifeed_cohort_quote_winddown.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新的 cohort 缺陷",
+      "manifest_sha256": "4f569845ae2228537bd5b4f73ee68c44f0e65e63c630e5669069ca391a552aaf"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_calendar.py",
+      "sha256": "9cf07899160dabaed855d12e1049699770b5bf31a29ec023ae09a57e7b022b88",
+      "line_count": 286,
+      "read_ranges": [
+        [
+          1,
+          286
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "交易日历绑定、窗口、原因和 Gateway 投影不可变数据结构",
+      "checks": [
+        "默认状态不授予交易权、窗口与版本字段、有限原因集"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新缺陷",
+      "manifest_sha256": "9cf07899160dabaed855d12e1049699770b5bf31a29ec023ae09a57e7b022b88"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py",
+      "sha256": "be16703503e37a7e40bb48530719cea011f474b9a0b281711bf560353d9cbfd6",
+      "line_count": 724,
+      "read_ranges": [
+        [
+          1,
+          724
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Feed 日历绑定、按交易日查询、区间窗口及 Gateway 投影",
+      "checks": [
+        "版本及作用域绑定、stale 与失败投影、UTC 半开边界、Direct 候选 owner 日"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_calendar.py",
+        "examples/live/007_ctp_direct/README.md"
+      ],
+      "finding_ids": [
+        "feedlive-01"
+      ],
+      "conclusion": "Direct 范围按自然日枚举导致夜盘的未来 owner 日缺失且误报 COMPLETE",
+      "manifest_sha256": "be16703503e37a7e40bb48530719cea011f474b9a0b281711bf560353d9cbfd6"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_flags.py",
+      "sha256": "e4c43fa334eb5243c2692be0c997ce0f0bf6424a5d03fd270d78b0f3baa62b7f",
+      "line_count": 238,
+      "read_ranges": [
+        [
+          1,
+          238
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "实盘行情数据、交易资格、成交量和报价质量标识",
+      "checks": [
+        "交易专属标志与数据质量分离、涨跌停单边盘口匹配及健康连续性分类"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+        "backtrader/feeds/btapifeed/_btapi_feed_health.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新缺陷",
+      "manifest_sha256": "e4c43fa334eb5243c2692be0c997ce0f0bf6424a5d03fd270d78b0f3baa62b7f"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_health.py",
+      "sha256": "cfcbafec7bdc6514c79da02d066446bcbbe5b84c2a5119d88e704260eca67275",
+      "line_count": 716,
+      "read_ranges": [
+        [
+          1,
+          716
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Feed 行情状态、bar 完整性、估值与交易资格",
+      "checks": [
+        "Store 和 bar 健康门禁、时间回退、成交量质量、实时资格有效期与 Gateway 身份二次检查"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+        "tests/unit/feeds/test_btapifeed_trade_qualification.py"
+      ],
+      "finding_ids": [
+        "F78-23"
+      ],
+      "conclusion": "本文件的 bar 健康检查无法补偿 Store 默认投影丢失 marker（既有 F78-23）",
+      "manifest_sha256": "cfcbafec7bdc6514c79da02d066446bcbbe5b84c2a5119d88e704260eca67275"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+      "sha256": "5ff4fb00fe93f8467a8071aaaba30b6c3df341c9f27def2fa7300bf4d569cd51",
+      "line_count": 1509,
+      "read_ranges": [
+        [
+          1,
+          1509
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Tick 消费、价格质量、聚合水位、bar 投影与盘口",
+      "checks": [
+        "tick 序列与 scope、基线与成交量标志、时间水位与事件顺序、cohort 有界读、EOF 关闭"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_btapifeed_late_tick_bars.py",
+        "tests/unit/feeds/test_btapifeed_strict_volume_continuity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "所检聚合路径未确认新缺陷",
+      "manifest_sha256": "5ff4fb00fe93f8467a8071aaaba30b6c3df341c9f27def2fa7300bf4d569cd51"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_calendar_query_port.py",
+      "sha256": "5d1ee625de67a429854f22e49812579ab09aa987402bdf75089aedd3f94301ca",
+      "line_count": 119,
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 与 Gateway 日历查询 scope 边界",
+      "checks": [
+        "字符串 scope 检验、Gateway 本地覆盖禁用与匹配例外"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/gateway_btapi_feed.py",
+        "tests/unit/feeds/test_btapi_feed_dual_mode_parity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "部分匹配边界待结合 Gateway 配置 DTO 继续核对",
+      "manifest_sha256": "5d1ee625de67a429854f22e49812579ab09aa987402bdf75089aedd3f94301ca"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/barrier.py",
+      "sha256": "73ceb58acacb45493c80654df37a3b674a192341f88a5a56ed537352ff552c67",
+      "line_count": 1582,
+      "read_ranges": [
+        [
+          1,
+          1582
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "多腿闭合 bar 和报价的不可变因果屏障",
+      "checks": [
+        "scope/代际和时钟栅栏、去重、迟到、截止时间、OHLCV 和 quote cutoff"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_barrier.py",
+        "backtrader/feeds/btapifeed/_barrier_quotes.py"
+      ],
+      "finding_ids": [
+        "feedlive-03"
+      ],
+      "conclusion": "bar 校验遗漏 open/close 的高低价约束",
+      "manifest_sha256": "73ceb58acacb45493c80654df37a3b674a192341f88a5a56ed537352ff552c67"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/base_btapi_feed.py",
+      "sha256": "8ff0c038755fd5e226571fcf0f42946f42822010d9162fc982ecf7b7cb0d2fa3",
+      "line_count": 1500,
+      "read_ranges": [
+        [
+          1,
+          1500
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "BtApiFeed 参数、数据源绑定与生命周期和各工作流委托",
+      "checks": [
+        "启动/异常清理、历史及实时源顺序、Feed 状态转换和 dispatch 绑定"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+        "backtrader/feeds/btapifeed/gateway_market_adapter.py"
+      ],
+      "finding_ids": [
+        "F78-23"
+      ],
+      "conclusion": "既有 Store 健康字段丢失问题见 F78-23；其余未确认新问题",
+      "manifest_sha256": "8ff0c038755fd5e226571fcf0f42946f42822010d9162fc982ecf7b7cb0d2fa3"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/direct_btapi_feed.py",
+      "sha256": "67e9b76bcaf8207191b915949365b8a5ce917ac22b93e412c3676260a0ddb851",
+      "line_count": 5,
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "重导出 DirectBtApiFeed 类",
+      "checks": [
+        "导入对象及 __all__ 身份"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_iter77_class_identity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "薄导出，本次未确认缺陷",
+      "manifest_sha256": "67e9b76bcaf8207191b915949365b8a5ce917ac22b93e412c3676260a0ddb851"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/gateway_btapi_feed.py",
+      "sha256": "eba7d54909da94273d639bb2c88e959091cda24ee82d751875cb530077fd7b79",
+      "line_count": 5,
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "重导出 GatewayBtApiFeed 类",
+      "checks": [
+        "导入对象及 __all__ 身份"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_iter77_class_identity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "薄导出，本次未确认缺陷",
+      "manifest_sha256": "eba7d54909da94273d639bb2c88e959091cda24ee82d751875cb530077fd7b79"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/gateway_market_adapter.py",
+      "sha256": "0ae89a9168d5943123dcba4929ddb8f87e1699ac182493784beeb0407d86f443",
+      "line_count": 1259,
+      "read_ranges": [
+        [
+          1,
+          1259
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "绑定和维护 Gateway tick 订阅、租约、恢复与本地资格",
+      "checks": [
+        "订阅唯一 claim 和 tombstone、lease 获取/清理失败、重连状态、clock qualifier、快照与实时收据身份"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py",
+        "backtrader/feeds/btapifeed/_btapi_feed_health.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新缺陷，实际 SDK/网络接线未验",
+      "manifest_sha256": "0ae89a9168d5943123dcba4929ddb8f87e1699ac182493784beeb0407d86f443"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_factor_source.py",
+      "sha256": "68c1dd00aaa198854bdf8ef574ace1f29312a94d798e0daf7addd2b4fff730e4",
+      "line_count": 612,
+      "read_ranges": [
+        [
+          1,
+          612
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "SDK 时段解析结果与因子共同分钟计划绑定",
+      "checks": [
+        "calendar hash/目标集合/分钟身份、resolver 合同、时区、序号及 generation、非连续时段"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新缺陷；只读合成边界",
+      "manifest_sha256": "68c1dd00aaa198854bdf8ef574ace1f29312a94d798e0daf7addd2b4fff730e4"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_tick_adapter.py",
+      "sha256": "32b678c75e4aed8ad56ee157b5ae93b3be46bbf26990c9813ebf73b153616c04",
+      "line_count": 441,
+      "read_ranges": [
+        [
+          1,
+          441
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "SDK typed tick 到 Feed 投影及时钟、交易资格分离",
+      "checks": [
+        "精确类型、UTC 解析、接收单调时钟、资格原因及显式允许过期分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_market_tick_adapter_allow_stale.py",
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "对 upstream ineligible 的过期豁免仍需依 Gateway qualifier 端到端合同判断；未单独确认为问题",
+      "manifest_sha256": "32b678c75e4aed8ad56ee157b5ae93b3be46bbf26990c9813ebf73b153616c04"
+    },
+    {
+      "path": "backtrader/feeds/direct_btapi_feed.py",
+      "sha256": "39d028d53022e905456a4d8172860a920ae7bfea67c9da3344bf20add2418964",
+      "line_count": 56,
+      "read_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct Feed 组合、模式绑定与端口安装",
+      "checks": [
+        "禁止 replay/Gateway 混用、绑定模式与身份、能力及日历校验"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_btapi_feed_dual_mode_parity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "所检模式边界未发现可确认的新缺陷",
+      "manifest_sha256": "39d028d53022e905456a4d8172860a920ae7bfea67c9da3344bf20add2418964"
+    },
+    {
+      "path": "backtrader/feeds/gateway_btapi_feed.py",
+      "sha256": "fccf0fbdcff694de51724670de25393df0271d8955e4ec1a7dfb2a2224e18680",
+      "line_count": 69,
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway Feed 组合、模式绑定及启动能力检查",
+      "checks": [
+        "禁止 replay/Direct 混用、绑定身份及 Gateway calendar scope 验证",
+        "启动前重验能力"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_btapi_feed_dual_mode_parity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "所检模式边界未发现可确认的新缺陷",
+      "manifest_sha256": "fccf0fbdcff694de51724670de25393df0271d8955e4ec1a7dfb2a2224e18680"
+    },
+    {
+      "path": "backtrader/feeds/livefeed.py",
+      "sha256": "5f58d35384ac7be935bfdbf7820e3573bef4e8aa179343577356c2caa46bcd0a",
+      "line_count": 75,
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "框架 DataBase 的实盘抽象 Feed 生命周期合同",
+      "checks": [
+        "ABC 强制实现与 start/stop super 委托"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认问题",
+      "manifest_sha256": "5f58d35384ac7be935bfdbf7820e3573bef4e8aa179343577356c2caa46bcd0a"
+    },
+    {
+      "path": "tests/unit/test_factor_pair_semantics.py",
+      "sha256": "16424b1703e7c604873a38b8f3a156cdfec0808c4418689bc2274a737c26dc56",
+      "line_count": 1039,
+      "read_ranges": [
+        [
+          1,
+          1039
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子成对输出比较器的键、数值和报告严格语义测试",
+      "checks": [
+        "数据顺序、相同多集错位、NaN、重复键、表缺失、指标和输出身份；可选 fincore 测试 importorskip"
+      ],
+      "callers_or_tests": [
+        "scripts/verify_factor_research_pair_semantics.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试合成对比器合同，不是生产回测或已安装包验收",
+      "manifest_sha256": "16424b1703e7c604873a38b8f3a156cdfec0808c4418689bc2274a737c26dc56"
+    },
+    {
+      "path": "tests/factories/factories.py",
+      "sha256": "3b53750547d6ff9fbd7cce8c0b8e9e5c934a7e08448732b3ee608ef21ebd9fe4",
+      "line_count": 641,
+      "read_ranges": [
+        [
+          1,
+          641
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试数据、引擎、策略和验证工厂",
+      "checks": [
+        "默认路径、可选参数、策略执行和结果断言；存在 weekly 工厂未指定周频，但未找到活动调用"
+      ],
+      "callers_or_tests": [
+        "tests/unit/core/test_strategy_v2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未以无活动调用的 weekly 工厂风险作为确认问题",
+      "manifest_sha256": "3b53750547d6ff9fbd7cce8c0b8e9e5c934a7e08448732b3ee608ef21ebd9fe4"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_cohort_runnext.py",
+      "sha256": "7b3c3c2ee1b7b249d1362dfa83e7fb1d849852d043fdab61c4e124d6e5233348",
+      "line_count": 502,
+      "read_ranges": [
+        [
+          1,
+          502
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Cerebro cohort 批交付与因子快照集成测试",
+      "checks": [
+        "批内原子先行投影、history/可用时间、失败回滚、run 参数拒绝、模拟时钟与 wake"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/live_cohort.py",
+        "backtrader/_cerebro/runnext.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言了实际批次、线值与失败回滚；存在 100030 slot 测试本次未运行",
+      "manifest_sha256": "7b3c3c2ee1b7b249d1362dfa83e7fb1d849852d043fdab61c4e124d6e5233348"
+    },
+    {
+      "path": "tests/unit/test_factor_pipeline_diagnostics.py",
+      "sha256": "bdb849170a9ec3be156ab3de07eaea6c9919ae3dc13af9a575d40598eccccfd9",
+      "line_count": 464,
+      "read_ranges": [
+        [
+          1,
+          464
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子诊断脚本输入、工作量、观测器和性能归类合同测试",
+      "checks": [
+        "临时合成文件、参数传递、标识与缺失证据、观察函数恢复、性能统计类别"
+      ],
+      "callers_or_tests": [
+        "scripts/diagnose_factor_research_pipeline.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认缺陷；仅测试诊断合约",
+      "manifest_sha256": "bdb849170a9ec3be156ab3de07eaea6c9919ae3dc13af9a575d40598eccccfd9"
+    },
+    {
+      "path": "tests/integration/test_factor_research_installed_representatives.py",
+      "sha256": "2f8594dd4399adaf7f254c754c07099ff715316f24dd0681d725cad4528b68a1",
+      "line_count": 437,
+      "read_ranges": [
+        [
+          1,
+          437
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "安装 wheel 的 20 个 Alpha101 因子及独立 IC 标签验收",
+      "checks": [
+        "默认环境开关跳过、安装来源约束、公式 AST 独立参考、未来开盘标签、NaN 与退化处理"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_factor_research_representatives.py",
+        "tests/test_utils/alpha101_trace_validation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行安装包测试；环境变量未启用时明确跳过，不计通过",
+      "manifest_sha256": "2f8594dd4399adaf7f254c754c07099ff715316f24dd0681d725cad4528b68a1"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_cohort_quote_winddown.py",
+      "sha256": "a5e06452ec2a7a57802f8125e6930b2e1437390fe9d5d40ebb97e9afd0ecc410",
+      "line_count": 379,
+      "read_ranges": [
+        [
+          1,
+          379
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "quote-only cohort winddown 夹具与策略",
+      "checks": [
+        "逐行核验无任何 test_ 函数；collect-only 收集 0；fixture 无外部引用"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_live_bar_cohort_winddown.py",
+        "tests/unit/test_live_cohort_invalid_source_winddown.py"
+      ],
+      "finding_ids": [
+        "feedlive-04"
+      ],
+      "conclusion": "该文件并未实际执行任何测试，其他 winddown 测试另有文件",
+      "manifest_sha256": "a5e06452ec2a7a57802f8125e6930b2e1437390fe9d5d40ebb97e9afd0ecc410"
+    },
+    {
+      "path": "tests/unit/test_factor_fincore_integration.py",
+      "sha256": "a591d0e6ec1f2668b125b92e0d3e7f36c1ce49ee90587ccc23459f4354724630",
+      "line_count": 323,
+      "read_ranges": [
+        [
+          1,
+          323
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "FactorPanel 与可选 fincore 研究评价集成测试",
+      "checks": [
+        "实际评价表、fingerprint 变化、CSV 往返、原数据不变及方向；缺依赖会 skip"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/fincore_adapter.py"
+      ],
+      "finding_ids": [
+        "F78-30"
+      ],
+      "conclusion": "现有 CSV 往返仅完整数据，无法识别 universe 缺行问题 F78-30",
+      "manifest_sha256": "a591d0e6ec1f2668b125b92e0d3e7f36c1ce49ee90587ccc23459f4354724630"
+    },
+    {
+      "path": "tests/unit/test_factor_research_isolation.py",
+      "sha256": "7ef14f163cd8e33a0855eca1743e6f872505bf4aea9fe11ee10dce9d3c847e8f",
+      "line_count": 244,
+      "read_ranges": [
+        [
+          1,
+          244
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子对象、context、线及重复 Feed 身份隔离",
+      "checks": [
+        "native 两次 run 与 runonce 参数化、独立手算滑动均值、context 身份和配置负例"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategies/factor_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认测试缺陷",
+      "manifest_sha256": "7ef14f163cd8e33a0855eca1743e6f872505bf4aea9fe11ee10dce9d3c847e8f"
+    },
+    {
+      "path": "tests/unit/test_factor_research_inputs.py",
+      "sha256": "23697d2b8e031437d8ec356ccfd677c4a7bd3b5b385e077afe6dbada22c0ded3",
+      "line_count": 232,
+      "read_ranges": [
+        [
+          1,
+          232
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "ResearchSpec 网格、时区、DST 与配置负例",
+      "checks": [
+        "网格 UTC、独立哈希、深复制、无效范围及 DST 非法时间"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/specs.py",
+        "backtrader/research/align.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "末尾仅定义 FactorSpec helper，未声称该测试文件覆盖全部 FactorSpec",
+      "manifest_sha256": "23697d2b8e031437d8ec356ccfd677c4a7bd3b5b385e077afe6dbada22c0ded3"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapi_feed_event_profile.py",
+      "sha256": "31a90291fc8877c81b6f828150391cb818fdb03e66d0ed19951184c68f9fc0cc",
+      "line_count": 198,
+      "read_ranges": [
+        [
+          1,
+          198
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct/Gateway 事件 profile 的配置及声称的策略一致性测试",
+      "checks": [
+        "profile 负例；发现同策略观察测试不构造或运行任何 Feed"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/direct_btapi_feed.py",
+        "backtrader/feeds/gateway_btapi_feed.py"
+      ],
+      "finding_ids": [
+        "feedlive-05"
+      ],
+      "conclusion": "双模式 tick 一致性断言自比较同一对象，未验证实际行为",
+      "manifest_sha256": "31a90291fc8877c81b6f828150391cb818fdb03e66d0ed19951184c68f9fc0cc"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_edge_cases.py",
+      "sha256": "4b59b65b434f3ff6fdf238cd26f64b8ddc047d89652fe20e9f3c4e1908b0f85f",
+      "line_count": 182,
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CalendarDays 缺省 fill_price 与 Renko autosize 边界回归",
+      "checks": [
+        "实际对象身份、边界零值与调用；CalendarDays 测试只断言计数未核值"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/calendardays.py",
+        "backtrader/filters/renko.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "CalendarDays 测试未验证补点价格；其余未确认单独阻断问题",
+      "manifest_sha256": "4b59b65b434f3ff6fdf238cd26f64b8ddc047d89652fe20e9f3c4e1908b0f85f"
+    },
+    {
+      "path": "tests/unit/feeds/test_feeds_csv.py",
+      "sha256": "1fd3afbe117163090851a04af21751d9cc6325275cc61c570f942df8d41c1125",
+      "line_count": 175,
+      "read_ranges": [
+        [
+          1,
+          175
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "BacktraderCSV 和 GenericCSV 基础读取烟测",
+      "checks": [
+        "两类真实 Feed 加载、非空和 close 正值；不独立校验完整字段"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btcsv.py",
+        "backtrader/feeds/csvgeneric.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "属于基础烟测，不证明 CSV 列逐项准确",
+      "manifest_sha256": "1fd3afbe117163090851a04af21751d9cc6325275cc61c570f942df8d41c1125"
+    },
+    {
+      "path": "tests/unit/feeds/test_iter77_public_exports.py",
+      "sha256": "4468f631a11dfc750c5d92f797dc0d171e9440fa4f22a282681f580234be23ac",
+      "line_count": 152,
+      "read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开 market factor Feed 延迟导出和隔离子进程回测",
+      "checks": [
+        "模块身份、star export、拒绝缺 SDK、Pandas 三 bar 值和 observer 身份"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言明确；不以轻导入变量移除作为兼容性缺陷",
+      "manifest_sha256": "4468f631a11dfc750c5d92f797dc0d171e9440fa4f22a282681f580234be23ac"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_heikinashi.py",
+      "sha256": "1d98731986c39a492421bdd6e56ba41d42bb2db3fed317a39cbf5933bc92623b",
+      "line_count": 143,
+      "read_ranges": [
+        [
+          1,
+          143
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "HeikinAshi CSV 集成烟测",
+      "checks": [
+        "实际添加 filter；验证策略计数和 is-not-None；未校验 HA 数学输出或 NaN"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/heikinashi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "覆盖为烟测，不能证明 HA 公式",
+      "manifest_sha256": "1d98731986c39a492421bdd6e56ba41d42bb2db3fed317a39cbf5933bc92623b"
+    },
+    {
+      "path": "tests/unit/feeds/test_futures_rollover_plan.py",
+      "sha256": "6ff594331cfc94d9be908a042fe4b78fe0dad906c4f6db5252a2a2f8d177abef",
+      "line_count": 134,
+      "read_ranges": [
+        [
+          1,
+          134
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "期货主力变化与不变时的换月计划测试",
+      "checks": [
+        "变化映射、停止、旧路由、状态重置和重预热清单；未测真实换月/订单"
+      ],
+      "callers_or_tests": [
+        "backtrader/futures/rollover.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成计划测试，不证明实际下单和换月",
+      "manifest_sha256": "6ff594331cfc94d9be908a042fe4b78fe0dad906c4f6db5252a2a2f8d177abef"
+    },
+    {
+      "path": "tests/unit/feeds/test_market_tick_hot_path_r2a.py",
+      "sha256": "0f847ac33c1a4512308dfa6c6d25136fe08bd8a09d9304687e5a215f6c9f6c64",
+      "line_count": 120,
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "SDK V2 tick 类型门禁和热路径值读取一致性",
+      "checks": [
+        "当前 schema、上游 eligibility、price grid、decision 字段清除及 seeded 随机 SimpleNamespace"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/market_tick_adapter.py",
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅本地 typed tick 和合成门禁，不证明性能或接入真实行情",
+      "manifest_sha256": "0f847ac33c1a4512308dfa6c6d25136fe08bd8a09d9304687e5a215f6c9f6c64"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_renko.py",
+      "sha256": "ebff6f83d866d7e16af74d4ecdcef1738fab66b756191d418058784574c3aac6",
+      "line_count": 120,
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Renko CSV 集成烟测",
+      "checks": [
+        "filter 已添加；长度 >=0 为恒真，OHLC 的 is-not-None 不拒绝 NaN"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/renko.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "不能证明砖块序列及非空输出",
+      "manifest_sha256": "ebff6f83d866d7e16af74d4ecdcef1738fab66b756191d418058784574c3aac6"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_daysteps.py",
+      "sha256": "8e035d5b550b7e39686dd3ac339e9386ab58c166a21c327b3be91339c6204be8",
+      "line_count": 117,
+      "read_ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "DayStepsFilter CSV 集成烟测",
+      "checks": [
+        "添加实际 filter；只验证执行和非空策略，不验证拆分事件"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/daysteps.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "执行烟测，不证明每根 bar 回放次序",
+      "manifest_sha256": "8e035d5b550b7e39686dd3ac339e9386ab58c166a21c327b3be91339c6204be8"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_datafiller.py",
+      "sha256": "1d947aa96be2640cae2d3adf9f63be12172682d56b34d9fa385b714d2d94bca9",
+      "line_count": 116,
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "声称检查 DataFiller 的测试",
+      "checks": [
+        "实际未实例化 DataFiller；通过构造器必抛反例验证假阳性"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/datafiller.py",
+        "/tmp/backtrader-ocr-full-20261130/feedlive_repro_datafiller_test.py"
+      ],
+      "finding_ids": [
+        "feedlive-02"
+      ],
+      "conclusion": "测试未触及被测对象",
+      "manifest_sha256": "1d947aa96be2640cae2d3adf9f63be12172682d56b34d9fa385b714d2d94bca9"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_delayed_reason_log.py",
+      "sha256": "10740e4ecd8862bec6453bcaafc598d8e7e72ed6dcdf51a5e9dc978905236ad8",
+      "line_count": 105,
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Feed 延迟状态原因和日志限频",
+      "checks": [
+        "错误 price_tick、正确网格及状态抖动的 fake Store/时钟日志"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_health.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认新缺陷",
+      "manifest_sha256": "10740e4ecd8862bec6453bcaafc598d8e7e72ed6dcdf51a5e9dc978905236ad8"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_bsplitter.py",
+      "sha256": "ff07e8fb62861312fe95f6254bfd0866a5a0041d8237a5d7469d54c283004fcf",
+      "line_count": 103,
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "DaySplitter_Close CSV 集成烟测",
+      "checks": [
+        "filter 已添加；只验证执行和非空策略，不验证拆分行为"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/bsplitter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "只证明运行，不证明切分 OHLC 或次序",
+      "manifest_sha256": "ff07e8fb62861312fe95f6254bfd0866a5a0041d8237a5d7469d54c283004fcf"
+    },
+    {
+      "path": "tests/unit/filters/test_resamplerfilter.py",
+      "sha256": "c9215ae7ab3b43cc7b3e293e2547a11ad86e17feee67d2524f14570b9f989573",
+      "line_count": 96,
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "日线到周线重采样 CSV 烟测",
+      "checks": [
+        "调用 resampledata；仅结果对象非空，未检周线内容"
+      ],
+      "callers_or_tests": [
+        "backtrader/resamplerfilter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "只证明运行，不证明周线日期和 OHLCV",
+      "manifest_sha256": "c9215ae7ab3b43cc7b3e293e2547a11ad86e17feee67d2524f14570b9f989573"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_strict_volume_continuity.py",
+      "sha256": "0916814c560342f9e974f5f024811ce00a368018aa8767cc801c0a0137ff9e6e",
+      "line_count": 88,
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "严格与默认成交量连续性处理",
+      "checks": [
+        "baseline 零量/非零、重置、默认与严格模式及 bool 配置拒绝"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/_btapi_feed_ticks.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "覆盖分支为 fake 行情，非 provider 验收",
+      "manifest_sha256": "0916814c560342f9e974f5f024811ce00a368018aa8767cc801c0a0137ff9e6e"
+    },
+    {
+      "path": "tests/unit/feeds/test_data_multiframe.py",
+      "sha256": "3c52559a98efd007d00a1cfc2c95bb881dac4375bb6419b7d7a287f9ddab685c",
+      "line_count": 82,
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "多数据序列的 testcommon SMA 运行回归",
+      "checks": [
+        "两源调用、最低周期检查；chkvals 为空，不独立比较指标数值"
+      ],
+      "callers_or_tests": [
+        "testcommon.runtest"
+      ],
+      "finding_ids": [],
+      "conclusion": "框架运行覆盖，不能单独证明多周期数值精度",
+      "manifest_sha256": "3c52559a98efd007d00a1cfc2c95bb881dac4375bb6419b7d7a287f9ddab685c"
+    },
+    {
+      "path": "tests/unit/feeds/test_iter77_class_identity.py",
+      "sha256": "217f89d0ac5c86af68d8faeaf15531d1f0c81dfa683c858d870857aa6223115e",
+      "line_count": 76,
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Feed/Store 类导出身份与 pickle 当前路径",
+      "checks": [
+        "实现类及公开路径 is 身份、继承关系与 pickle"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "只核对当前公开类，不要求旧路径兼容",
+      "manifest_sha256": "217f89d0ac5c86af68d8faeaf15531d1f0c81dfa683c858d870857aa6223115e"
+    },
+    {
+      "path": "tests/unit/feeds/test_futures_main_contract.py",
+      "sha256": "3705f1645e42995eff4017bbd53db9d606ffaa1c6f3e02bddaa913b914d0123c",
+      "line_count": 55,
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "期货主力选择的合成交易日日历基础",
+      "checks": [
+        "周末/假日交易日筛选及非法 datetime 拒绝；构造日期为显式 fixture"
+      ],
+      "callers_or_tests": [
+        "backtrader/futures"
+      ],
+      "finding_ids": [],
+      "conclusion": "属于模拟日历，不是交易所真值",
+      "manifest_sha256": "3705f1645e42995eff4017bbd53db9d606ffaa1c6f3e02bddaa913b914d0123c"
+    },
+    {
+      "path": "tests/unit/feeds/test_btcsv_fallback_logging.py",
+      "sha256": "87d147bb58b99b794907744a82f45554d78e9033cba1bc209d3601a8b2abf35e",
+      "line_count": 43,
+      "read_ranges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CSV 直接数组写入失败时回退和日志",
+      "checks": [
+        "伪 line 数组注入 IndexError、7 个字段赋值和日志"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btcsv.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "实际回退数值受到断言",
+      "manifest_sha256": "87d147bb58b99b794907744a82f45554d78e9033cba1bc209d3601a8b2abf35e"
+    },
+    {
+      "path": "tests/unit/feeds/__init__.py",
+      "sha256": "0602b9d2cca1a56ebe81e4d13a241396ed91b2af97c267e4a04b0af3e79058f1",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Feed 测试包标识",
+      "checks": [
+        "全文仅包文档"
+      ],
+      "callers_or_tests": [
+        "pytest 测试发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行分支",
+      "manifest_sha256": "0602b9d2cca1a56ebe81e4d13a241396ed91b2af97c267e4a04b0af3e79058f1"
+    },
+    {
+      "path": "tests/unit/filters/__init__.py",
+      "sha256": "292c56f8f3eba29668ebc9428c09d052d25ca3a62bf49d9ef3054476efb7cb05",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "filter 单元测试包标识",
+      "checks": [
+        "全文仅包文档"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无执行分支",
+      "manifest_sha256": "292c56f8f3eba29668ebc9428c09d052d25ca3a62bf49d9ef3054476efb7cb05"
+    }
+  ],
+  "findings": [
+    {
+      "id": "feedlive-01",
+      "title": "Direct 时间窗口查询遗漏跨自然日归属的夜盘",
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py",
+      "start_line": 531,
+      "end_line": 539,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "Direct 日历窗口发生在请求范围对应自然日，但该窗口的发布交易日是稍后的另一自然日，例如合成周五夜盘归属周一。",
+      "call_chain": "BtApiFeed.trading_windows → trading_windows 仅对区间自然日期调用 Store.trading_calendar_query（按 trading_day 查询）→ 合并该日期返回窗口并在无 gaps 时返回 COMPLETE。",
+      "evidence": "UNIT/FAKE 脚本 feedlive_repro_calendar_night.py：2026-11-27 21:10–22:00 上海时间，合成周一交易日窗口实际覆盖该范围；只查询 11 月 27 日并返回 COMPLETE/EXPLICIT_DATA 与空窗口，查询 11 月 30 日可得该窗口。Store 的 TradingCalendarQueryWindow 校验允许 start_utc 在所属 trading_day 之前；迭代67明确不能按自然日或统一周末公式猜测夜盘归属。",
+      "impact": "会漏掉有效的跨日交易窗口并把候选日完整查询误报 COMPLETE；示例 README 还把该结果的空窗口解释为明确全休市，可能让策略错误过滤时段。该样本是合成日历，不证明某实际交易所周五必有夜盘。",
+      "fix": "依据已声明并经过验证的日历归属闭包查询所有可能 owner 日；无法证明候选集合完整时返回 UNKNOWN/PARTIAL，不能仅按请求自然日声称 COMPLETE。",
+      "acceptance": "覆盖跨午夜、周五到周一、长假与范围边界；核验窗口全部返回，归属或闭包缺失时返回 UNKNOWN，完整且确无窗口时才证明空范围；保持既有 Gateway 固定视图合同。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/feedlive_repro_calendar_night.py"
+    },
+    {
+      "id": "feedlive-02",
+      "title": "DataFiller 测试未构造被测对象",
+      "path": "tests/unit/filters/test_filter_datafiller.py",
+      "start_line": 96,
+      "end_line": 103,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "执行名为 DataFiller 的回归测试时，DataFiller 本身存在缺陷或构造失败。",
+      "call_chain": "test_run 仅创建 BacktraderCSVData，直接 cerebro.adddata 并运行策略；没有构造 DataFiller 或将其包装到数据源。",
+      "evidence": "UNIT/FAKE：脚本将实际 DataFiller.__init__ 补丁为无条件抛 AssertionError，原 test_run 仍成功。测试没有注入任何缺口、也未核对补出时间和值。",
+      "impact": "该测试可以在 DataFiller 完全不可构造时通过，不能支持有关缺失数据填充的质量结论；不证明产品代码本身存在错误。",
+      "fix": "使用带明确时间间隔和缺口的合成 feed 包装实际 DataFiller，对输出时间、填充价格/成交量及两侧真实 bar 给出独立期望。",
+      "acceptance": "正常路径输出正确补点；构造、填充逻辑被破坏时测试失败；覆盖无缺口、单个和多个缺口及不同填充值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/feedlive_repro_datafiller_test.py"
+    },
+    {
+      "id": "feedlive-03",
+      "title": "多腿 bar 屏障接受 OHLC 自相矛盾的证据",
+      "path": "backtrader/feeds/btapifeed/barrier.py",
+      "start_line": 1021,
+      "end_line": 1022,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "调用公共 MultiLegBarBarrier.ingest，输入均具完整时间及来源字段、标记 GOOD，但任意一腿的 open 或 close 超出 [low, high] 的 BarEvidence。",
+      "call_chain": "MultiLegBarBarrier.ingest → _bar_reason 只检查 high>=low 和四价格为正 → _finalize_pending 冻结决策并返回 READY。",
+      "evidence": "UNIT/FAKE 使用现有 test_barrier._bar 合成证据，三个腿均为 open=100、high=11、low=9、close=200；屏障依次 WAITING_FOR_LEGS、WAITING_FOR_LEGS、READY，最终 decision_input 保留 close=200。",
+      "impact": "具有矛盾价格的公共输入仍获得完整多腿决策，消费者可能基于错误收盘价或范围计算；未证明现有本地 tick 聚合会生成此形状。",
+      "fix": "对每腿校验 low <= open <= high、low <= close <= high 以及现有正值/有限性，失败时 INVALID_BAR 并按屏障策略封存该时段。",
+      "acceptance": "对 open/close 各自高于 high、低于 low 的情况逐腿拒绝；等于边界有效；测试直接 BarEvidence 与 mapping 入口以及不会发布 READY。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/feedlive_repro_invalid_ohlc.py"
+    },
+    {
+      "id": "feedlive-04",
+      "title": "Cohort quote winddown 测试模块没有任何测试用例",
+      "path": "tests/unit/feeds/test_btapifeed_cohort_quote_winddown.py",
+      "start_line": 271,
+      "end_line": 279,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行 pytest 测试发现或依靠本模块验证 cohort 最终 bar 后的 quote-only winddown、预算、失序与重连分支。",
+      "call_chain": "pytest 收集 test_btapifeed_cohort_quote_winddown.py → 模块只定义对象、策略、输入及 _build_run helper → 没有以 test_ 开头的测试函数。",
+      "evidence": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest --collect-only -q 该文件返回 no tests collected、pytest 状态 5；全文搜索未见该 helper 被其他测试引用。仓库另有 winddown 测试，但不等于本模块待测场景已覆盖。",
+      "impact": "此模块中的专用场景没有执行或断言，单靠它无法保证 quote-only 后续事件、生成代际变更和预算行为。",
+      "fix": "编写实际 pytest 用例调用该合成夹具并验证 bar 不再推进、quote 回调、tick 预算、失序/代际变化和停止；先将夹具改成当前支持的 typed SDK 输入与一致的时钟。",
+      "acceptance": "pytest --collect-only 该文件收集正数测试；每个场景实际运行并断言行为，破坏 quote-only 与 generation fence 时相应用例失败；不依赖实盘服务。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "feedlive-05",
+      "title": "Direct/Gateway tick 同策略一致性测试没有运行任一 Feed",
+      "path": "tests/unit/feeds/test_btapi_feed_event_profile.py",
+      "start_line": 187,
+      "end_line": 198,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "Direct 或 Gateway 的 tick 字段映射、回调投递或策略实例化发生回归，但执行 same_strategy_class_sees_same_tick_fields_from_both_modes 测试。",
+      "call_chain": "该测试手工构建一次 observations 列表；循环只创建 Cerebro、addstrategy 并将完全相同的 observations 和 Probe 类加入 results，两侧从未使用 mode、Feed 或 cerebro.run。",
+      "evidence": "可直接从源码核实：results[0][0] 与 results[1][0] 是同一个列表，results[0][1] 与 results[1][1] 是同一类对象。整个测试未派发任何事件到 notify_tick，也未连接任一种 Feed。",
+      "impact": "该测试恒比较同一对象，不能支持 Direct/Gateway 字段、时钟或策略行为等价的验收结论。",
+      "fix": "分别建立 Direct 和 Gateway 的真实本地 Feed/Store 适配对象及合成 SDK 数据源，运行同一策略，分别采集回调，再比较字段和事件顺序。",
+      "acceptance": "实际运行两条隔离路径并验证各自回调及非空输入；故意改变任一路字段映射或停用回调时测试必须失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/feedlive_repro_calendar_night.py",
+      "result": "仅查询 2026-11-27，返回 COMPLETE 和空 windows；同合成 Store 的 2026-11-30 窗口覆盖请求区间。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/feedlive_repro_datafiller_test.py",
+      "result": "将 DataFiller 构造器替换为必抛异常后，原 test_run 仍正常通过。首次脚本动态导入未注册 sys.modules 引起 KeyError，修正后复现成功。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/feedlive_repro_invalid_ohlc.py",
+      "result": "F WAITING_FOR_LEGS、C WAITING_FOR_LEGS、P READY，结果 close=200。"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest --collect-only -q tests/unit/feeds/test_btapifeed_cohort_quote_winddown.py",
+      "result": "no tests collected；pytest 退出 5（conda run 对失败报告 125）；一条禁用插件带来的未知 asyncio 配置警告。"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q tests/unit/feeds/test_barrier.py tests/unit/feeds/test_btapifeed_strict_volume_continuity.py tests/unit/filters/test_filter_datafiller.py",
+      "result": "44 passed, 1 warning in 1.27s；禁用插件后 pytest 提示未知 asyncio 配置；通过结果不覆盖本审查的反例。"
+    },
+    {
+      "command": "SHA256 对照 batches/feedlive.json",
+      "result": "47/47 SHA256 相同，全部记录 read_ranges [1,line_count]。"
+    }
+  ],
+  "gaps": [
+    "未运行真实 Gateway/provider/SimNow、网络或账户；Gateway 租约、并发与协议接线只依据公开源码审查。",
+    "未运行需固定已安装 wheel 且默认跳过的集成验收，也未运行含 100030 slots 的大容量测试。",
+    "若测试读取实际策略 config.yaml、真实策略状态或私密资源则未运行；不将源码阅读等同于行为验收。"
+  ]
+}

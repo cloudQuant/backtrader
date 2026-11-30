@@ -1,0 +1,8 @@
+import backtrader as bt
+import pandas as pd
+class S(bt.Strategy):
+ def next(self):
+  for f in (self.buy_bracket,self.sell_bracket):
+   try: print(f.__name__,f(size=0,price=1,stopprice=.9,limitprice=1.1))
+   except Exception as e: print(f.__name__,type(e).__name__,str(e))
+c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=pd.DataFrame({'open':[1.], 'high':[1.], 'low':[1.], 'close':[1.], 'volume':[1.]}, index=pd.DatetimeIndex(['2024-01-01']))));c.addstrategy(S);c.run()

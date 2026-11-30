@@ -1,0 +1,13 @@
+from types import SimpleNamespace
+from backtrader.stores.btapistore.base_btapi_store import BaseBtApiStore
+s = SimpleNamespace(_managed_execution_adapter=None, _service_execution_group_adapter=None)
+for name, call in (
+    ('managed_execution_active', lambda: BaseBtApiStore.managed_execution_active.fget(s)),
+    ('service_execution_group_active', lambda: BaseBtApiStore.service_execution_group_active.fget(s)),
+    ('attach_managed_execution_adapter', lambda: BaseBtApiStore.attach_managed_execution_adapter(s, object())),
+    ('bind_strategy_execution_group', lambda: BaseBtApiStore.bind_strategy_execution_group(s, object(), object())),
+):
+    try:
+        print(name, call())
+    except Exception as e:
+        print(name, type(e).__name__, str(e))

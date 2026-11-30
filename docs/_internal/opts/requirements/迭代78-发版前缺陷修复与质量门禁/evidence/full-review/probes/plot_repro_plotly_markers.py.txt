@@ -1,0 +1,9 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.plot.plot_plotly import PlotlyPlot
+class BuyOne(bt.Strategy):
+ def next(self):
+  if len(self)==1:self.buy(data=self.datas[0],size=1)
+def feed(prices):return bt.feeds.PandasData(dataname=pd.DataFrame({'open':prices,'high':prices,'low':prices,'close':prices,'volume':[0]*3},index=pd.date_range('2020-01-01',periods=3)))
+c=bt.Cerebro(stdstats=False);c.addstrategy(BuyOne);c.adddata(feed([100,110,120]),name='one');c.adddata(feed([10,11,12]),name='two');s=c.run()[0];f=PlotlyPlot(volume=False).plot(s)[0]
+for t in f.data:print(t.name,'axis=',t.yaxis,'x=',[str(x)[:10] for x in t.x],'y=',list(t.y))

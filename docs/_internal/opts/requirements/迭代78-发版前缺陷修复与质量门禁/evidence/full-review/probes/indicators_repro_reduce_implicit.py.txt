@@ -1,0 +1,12 @@
+import backtrader as bt
+import pandas as pd
+import operator
+class S(bt.Strategy):
+ def __init__(self): self.r=bt.ind.ReduceN(operator.add, period=2, initializer=10)
+ def stop(self): print(list(self.r.array))
+df=pd.DataFrame({'open':[1,2,3], 'high':[1,2,3], 'low':[1,2,3], 'close':[1,2,3], 'volume':[1]*3},index=pd.date_range('2020-01-01',periods=3))
+for runonce in (False,True):
+ print('runonce',runonce)
+ try:
+  c=bt.Cerebro(runonce=runonce,stdstats=False); c.adddata(bt.feeds.PandasData(dataname=df)); c.addstrategy(S); c.run()
+ except Exception as e: print(type(e).__name__,str(e))

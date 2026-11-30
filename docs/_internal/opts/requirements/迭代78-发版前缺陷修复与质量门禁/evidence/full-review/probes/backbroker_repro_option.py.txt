@@ -1,0 +1,13 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.commissions.option_premium import OptionPremiumCommInfo
+from backtrader.comminfo import CommInfoBase
+class LocalOption(OptionPremiumCommInfo):
+ def __init__(self): CommInfoBase.__init__(self,mult=10,stocklike=True,commtype=CommInfoBase.COMM_FIXED)
+ def _fee_pair(self,role): return 0.,0.
+class S(bt.Strategy):
+ def next(self):
+  if len(self)==1:self.o=self.sell(size=1)
+ def stop(self): print('option sell',self.o.getstatusname(),'position',self.position.size,'cash',self.broker.getcash())
+df=pd.DataFrame({'open':[5,5,5], 'high':[5,5,5], 'low':[5,5,5], 'close':[5,5,5], 'volume':[100]*3},index=pd.date_range('2020-01-01',periods=3))
+c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.broker.setcash(1000);c.broker.addcommissioninfo(LocalOption());c.run()

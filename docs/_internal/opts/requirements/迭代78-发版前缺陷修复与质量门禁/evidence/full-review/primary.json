@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "baseline": "cf429d5aa",
+  "findings": [
+    {
+      "id": "primary-01",
+      "batch": "primary",
+      "title": "显式 require_readiness_proof 未接入 Gateway 下单检查",
+      "path": "backtrader/brokers/gateway_btapi_broker.py",
+      "start_line": 122,
+      "end_line": 193,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "调用方显式 require_readiness_proof=True，或需要在实际派发前重新检查已提供 proof 的有效期和 STOP_NEW。",
+      "call_chain": "_broker_commands.submit -> _gateway_submit_order -> route_execution_order；_gateway_stream_check 只核对绑定、进程、线程和连接，未调用 check_gateway_dispatch_preconditions。",
+      "evidence": "主审 SOURCE：全 backtrader 引用检查及真实函数体核对，_require_readiness_proof 仅在独立检查方法中读取，该方法没有产品调用者。Store 初始化验证不是派发时验证。",
+      "impact": "公开启用参数不能保证其声明的 BT 派发前合同执行。SDK/Risk 仍可能独立拒绝，本结论不证明真实订单已发送或全栈风控被绕过。",
+      "fix": "确定现行 Gateway 合同；对显式启用的 proof 校验在真实提交/撤单入口正确接线，或正式退役无效参数及旧合同。保留 open/close/cancel 区别，不强制引入未选择的可选组件。",
+      "acceptance": "通过真实 Broker 提交入口和假 SDK 验证 proof 缺失、过期、绑定错误、STOP_NEW、有效及 cancel 例外；不是只直接调用检查方法。记录 SDK 独立保护的边界。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ]
+}

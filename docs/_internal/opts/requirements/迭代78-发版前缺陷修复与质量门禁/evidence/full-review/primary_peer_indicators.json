@@ -1,0 +1,211 @@
+{
+  "status": "complete_for_snapshot",
+  "reviews": [
+    {
+      "id": "indicators-01",
+      "assessment": "confirmed",
+      "evidence": "代码在 oncestart 仅 start==period-1 初始化；原脚本真实合成输入 SMA 3 → smoothing 3 双模式复现首有效值 3 与全 NaN；同时 once 从第一个 period 求种子，需兼顾上游预热与分段。"
+    },
+    {
+      "id": "indicators-02",
+      "assessment": "confirmed",
+      "evidence": "ReduceN 文档和 __init__ 声明 initializer，实际公开调用双模式均在 PeriodN.__init__ 报未识别关键字；修复需要同时验证 functools.reduce 在 Python 3.11 的 initializer 传参。"
+    },
+    {
+      "id": "indicators-03",
+      "assessment": "confirmed",
+      "evidence": "文档 CrossUp/Down 为方向交叉；合成有下穿和上穿，独立跑原脚本双模式方向线全零、CrossOver 为 -1/+1。nzd(-1) 产生延迟对象后比较并转换布尔，不能替代当前回调读取数值。"
+    },
+    {
+      "id": "indicators-04",
+      "assessment": "confirmed",
+      "evidence": "参数 movav 显式对外且 _movav_kind 对非 EMA/SMMA 一律选择 simple；WMA 3 窗 [1,2,3] 算得 0.81649658 而权重方差期望 0.74535599，双模式复现。文档公式写 SMA，但公开参数与显示的 movav 语义冲突。"
+    },
+    {
+      "id": "indicators-05",
+      "assessment": "confirmed",
+      "evidence": "类明确标准差公式；样本 1000000001..3 双模式为 0，真实中心化参考 sqrt(2/3)，重复原脚本复现；算法 E[x²]-E[x]² 数值消减。默认 simple 结论成立，外部均值/非简单均线的修复需另定。"
+    },
+    {
+      "id": "indicators-06",
+      "assessment": "confirmed",
+      "evidence": "类公式明确 shifted period/2+1，代码 lookback=period//2-1；period 4 时偏移 1 而非 3，合成第7根分别 2.5 和 4.5；双模式复现。奇数取整和历史迁移仍需明确。"
+    },
+    {
+      "id": "indicators-07",
+      "assessment": "confirmed",
+      "evidence": "类公式 smoothed=movav(haDelta,period)，实际 next/once 均固定 SMA；独立脚本 EMA 配置下第7根 9.3333 对比 EMA 9，双模式复现。"
+    },
+    {
+      "id": "indicators-08",
+      "assessment": "confirmed",
+      "evidence": "类说明 signal 均线可配置；重跑原探针 _smovav=EMA 时两模式 signal 尾值 306.8559，按同一 KST 序列递推 EMA 得 310.9131。"
+    },
+    {
+      "id": "contrib1-01",
+      "assessment": "confirmed",
+      "evidence": "源码声明 KAMA，默认 minperiod=32，首次 next 前值为 NaN 转为零，if len(data)<=period 分支此时不可达；恒价100无合理价格种子情况下首值远低于价格。须明确初值选择但缺陷不依赖其具体形式。"
+    },
+    {
+      "id": "contrib2-01",
+      "assessment": "confirmed",
+      "evidence": "类说明 MA 交叉是信号，RSI 为可选过滤；next 的 not use_rsi OR 条件绕过交叉，单调上涨合成行情两模式 31–42 bar 买卖箭头同时非零。"
+    },
+    {
+      "id": "contrib2-02",
+      "assessment": "confirmed",
+      "evidence": "minperiod=max(...)+x_length+5；仅 next 逐条填充 ADL，缓冲未足时输出 kwan=0/direction=1；真实逐 bar 模式在 31–42 全部原始合成值尚未产生，非真实零。修复需区分暖机数据可用与递归初始化。"
+    },
+    {
+      "id": "contrib2-03",
+      "assessment": "confirmed",
+      "evidence": "_lsma 窗口序列为当前到过去，回归以 period-1 计算到窗口旧端。线性上涨 close=130 且 period=5 实测 _lsma(0)=126；通常 LSMA 的当前端是 130。角度在完全线性行情可相等，因此时点影响需非线性测试。"
+    },
+    {
+      "id": "contrib2-04",
+      "assessment": "confirmed",
+      "evidence": "tests/testcommon.py stop 两分支 pass；独立执行原测试工具，chkmin=9999、chkvals=-999999 仍完成。contrib4-07 是同一缺陷不要重复计数；个别指标另有独立断言不能一概而论。"
+    },
+    {
+      "id": "contrib2-05",
+      "assessment": "confirmed",
+      "evidence": "BrainTrend2 与 AbsolutelyNoLag 均只在 next 填状态，不在 prenext 采样；独立真实执行 minperiod=14 时前者 NaN，后者到 bar26 才有值。两种指标是否拆分任务可按相同根因处理；修复的完整预热算法仍需独立基准。"
+    },
+    {
+      "id": "contrib3-01",
+      "assessment": "confirmed",
+      "evidence": "_calc_momentum 说明所选价格，当前价格来自 _select_price，旧值始终 _close_buf；合成 HIGH 第13根 110.909 对正确 101.667，真实 next 运行可重复。仅验证 HIGH，不推断所有下游数值差异。"
+    },
+    {
+      "id": "contrib3-02",
+      "assessment": "confirmed",
+      "evidence": "_get_wpr_val 直接用累计 len(data) 为下标读取受限 deque，原合成80行在 exactbars=1 出 IndexError；需要考虑其向历史无界扫描，修复不能只保证初始 period 的长度。"
+    },
+    {
+      "id": "contrib3-03",
+      "assessment": "confirmed",
+      "evidence": "EFDistance.next 运行时 resolve_price_line 复合线运算为 float，随即 [0] 导致 TypeError；median 的真实 Cerebro 回测复现。其他组合由同路径推断，修复须逐一验证。"
+    },
+    {
+      "id": "contrib3-04",
+      "assessment": "confirmed",
+      "evidence": "TimeLine 文档为当日收盘累计均值；缺 15:00 时 100→次日200 得 150；15:00 replay 第二次更新得300而非以本日早一 bar 100 和更新后300计的200；原探针双例复现。日界与跨午夜交易时段应明确，不能假定自然日覆盖所有场所。"
+    },
+    {
+      "id": "contrib4-01",
+      "assessment": "confirmed",
+      "evidence": "RollingWeightedAverage 文档明确 recency-biased，deque 旧到新却用递减权重；重跑 [1,2,9] 结果 2.6667，预期线性新权重大为 5.3333。当前为 helper 定点证据，下游放大程度未测。"
+    },
+    {
+      "id": "contrib4-02",
+      "assessment": "confirmed",
+      "evidence": "real 模式 _volume 取 openinterest[0]，历史三根硬编码 volume；重跑探针当前 10、过去量 1、过去 real 10，源码直接证明跨源。实际数据提供商 openinterest 含义另需核验。"
+    },
+    {
+      "id": "contrib4-03",
+      "assessment": "confirmed",
+      "evidence": "_raw_buf 只在 next 填充，SMA 窗不足返回原值；minperiod 首根实测 28.5，而按最近三个中点完整窗口应 27.5。仅检查 SMA、合成逐 bar；其它方法及所有模式未验证。"
+    },
+    {
+      "id": "contrib4-04",
+      "assessment": "confirmed",
+      "evidence": "取 _compression 作为价格阈值，非零时跳过 point*ma_round；标准 Feed compression=1，ma_round=1/10000 所有有效 base 一样；时间与价格维度不一致。需定义显式 point 来源。"
+    },
+    {
+      "id": "contrib4-05",
+      "assessment": "confirmed",
+      "evidence": "文档要求趋势 latch 交替；once 每次 trend=0，onсestart 与 once 后段独立调用；随机种子2实际重复同向箭头：第31根 runonce 106、next 0。需再做人为固定信号及分段边界验收。"
+    },
+    {
+      "id": "contrib4-06",
+      "assessment": "confirmed",
+      "evidence": "注意这是 tests/unit/indicators/test_line_operations.py 自定义 TimeLine，而非 contrib TimeLine；自定义类 next 未声明 day_end_time 就解包，明确 runonce=False 报 TypeError；说明该测试辅助未覆盖逐 bar，不能推断产品 TimeLine 此处同样报错。"
+    },
+    {
+      "id": "contrib4-07",
+      "assessment": "confirmed",
+      "evidence": "与 contrib2-04 同一 tests/testcommon.py 缺失断言；将 test_ind_sma 期望值和 minperiod 同时设成不可能值仍通过原 test_run 多配置，实验已重跑；不可重复统计。"
+    },
+    {
+      "id": "indicators-09",
+      "assessment": "confirmed",
+      "evidence": "MACD 自有 EMA 信号的次级 minperiod 只按裸参数计算，seed 跳过 NaN。真实 SMA(3) 嵌套输入，首根有效 MACD 即同时 signal=2.09259，第三个有效点 signal=1.95897，完整3值均值 1.93396433；两模式独立复现。与 smoothing 的实现路径不同，不能合并为同一单点。"
+    },
+    {
+      "id": "indicators-10",
+      "assessment": "confirmed",
+      "evidence": "OLS_TransformationN.__init__ 未向 slint 传 period，period=3 时 slint.p.period=10，实测 slint 末值1.21818，独立3期回归斜率5；两模式均复现。需要说明统计学 OLS 窗口合同并单独验证预热。"
+    },
+    {
+      "id": "contrib1-02",
+      "assessment": "confirmed",
+      "evidence": "源码 _is_long 从 True 转 False 时 down 线激活并向 buy 输出，反向转多时向 sell 输出。真实合成第9根向下 buy、第11根向上 sell，BrakeExp 同样；test_0310_1258_brakeparb.py:_signals 直接将 buy/sell 用作开多/空，方向会冲突。需单独查策略订单回测影响，勿假称真实交易。"
+    },
+    {
+      "id": "contrib1-03",
+      "assessment": "confirmed",
+      "evidence": "与 contrib2-04、contrib3-05、contrib4-07 同一 tests/testcommon.py 数值及 minperiod 断言缺失；多个不同合成反例确认，不重复计数。"
+    },
+    {
+      "id": "contrib1-04",
+      "assessment": "needs_scope",
+      "evidence": "test_ind_ols.py 实际只实例化 SMA 且仅 assert is not None，因此不覆盖 OLS；但模块顶部与函数注释明确说明有意用 SMA 替代，不能认定作者误称已执行 OLS。记为 OLS 测试覆盖缺口，补独立 OLS fixture；是否改名/更换测试归维护决策。"
+    },
+    {
+      "id": "contrib1-05",
+      "assessment": "confirmed",
+      "evidence": "test_talib.py 捕获所有异常并替代 native SMA，两个测试只检查结果非空；即使安装 TA-Lib 包后 wrapper 出错也可通过。源码直接证明此测试不能证明 TA-Lib 集成，缺依赖时是否 skip 为建议。"
+    },
+    {
+      "id": "contrib3-05",
+      "assessment": "confirmed",
+      "evidence": "与 contrib2-04 相同 tests/testcommon.py 缺断言问题；重复项，不重复计数。"
+    },
+    {
+      "id": "contrib3-06",
+      "assessment": "confirmed",
+      "evidence": "测试模块文档称 KAMA Envelope 且 chkind=btind.SMAEnvelope；目标 btind.KAMAEnvelope 实际存在，确认该测试对象错误；testcommon 缺断言是独立且会叠加的缺口。"
+    },
+    {
+      "id": "contrib3-07",
+      "assessment": "confirmed",
+      "evidence": "test_ind_heikinashi.py:test_run 全部实际测试代码嵌于 if False，pytest 通过但主体未运行；源码文档明示禁用，因此结论是覆盖缺口/未标 skip，不应称运行时算法已坏。"
+    },
+    {
+      "id": "contrib3-08",
+      "assessment": "confirmed",
+      "evidence": "PivotPoint 测试各输出只检查 is not None；浮点 NaN 和任意数值均可通过。该用例不能检出错误值是直接可核实的测试能力缺口；是否别处另有覆盖需全仓核实。"
+    },
+    {
+      "id": "contrib3-09",
+      "assessment": "confirmed",
+      "evidence": "构造 _smooth 依据 ma_method2 选均线，但 next/once 从未消费 _smooth，均固定 EMA alpha；公开参数 sma/ema 的合成 next 模式86个结果完全一致，独立重跑复现；源码 next 文档自身写 EMA，与参数选型合同存在差异，明确作为配置不生效问题。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "独立重跑原合成探针",
+      "result": "indicators 8 项、contrib1 1 项、contrib2 5 项、contrib3 4 项、contrib4 7 项复现；分组脚本输出说明见各 review，均本地合成/源码测试；contrib4-07 与 contrib2-04 同一缺陷。"
+    },
+    {
+      "kind": "新增报告独立复核",
+      "result": "真实 Cerebro 独立重复 MACD、OLS 和 Brake 合成探针；tests/testcommon、OLS、TA-Lib、KAMA Envelope、HeikinAshi、PivotPoint 的当前测试主体和说明直接源码核对。"
+    }
+  ],
+  "gaps": [
+    "indicators、contrib3 原报告本次快照仍 in_progress，需由主线程补读完成后的新增项；其余三批 complete。",
+    "数值评估为 SOURCE + 合成探针，不证明账户或真实资金行为。 "
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/indicators/cci.py",
+      "assessment": "needs_scope",
+      "evidence": "源码明确沿用历史 MeanDev 中每期均值随时间变化，与常见 CCI 单个窗口均值定义不同；需要维护者决定兼容或公开命名，不能作为未申明的实现错误直接统计。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+      "assessment": "needs_scope",
+      "evidence": "文档 1=看涨，内部 swing True 上行却输出0；现有策略同样将1→0作为买入。确认合同/文档冲突，须选择修文档或代码及消费者同步迁移，不能直接判算法输出方向缺陷。"
+    }
+  ]
+}

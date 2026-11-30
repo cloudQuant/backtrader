@@ -1,0 +1,12 @@
+from backtrader.feeds.data_sources import SourceCursor,TickBarCursor,MergeCursor
+from backtrader.events import TickEvent
+
+def entries():
+ for i,t in enumerate([10.,61.,121.]):
+  yield (t,'tick',TickEvent(timestamp=t,symbol='X',price=100+i,volume=1,direction='buy'),i+1)
+s=SourceCursor('a','tick',entries,'X',0);m=MergeCursor([TickBarCursor(s,60)]);m.open()
+while True:
+ x=m.pop()
+ if x is None: break
+ print(x[0],x[1],getattr(x[2],'price',getattr(x[2],'close',None)))
+m.close()

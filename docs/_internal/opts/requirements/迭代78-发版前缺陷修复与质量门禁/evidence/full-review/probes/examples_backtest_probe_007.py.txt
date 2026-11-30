@@ -1,0 +1,10 @@
+import importlib.util,sys
+from types import SimpleNamespace
+p='examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/pair_spread_strategy.py'
+spec=importlib.util.spec_from_file_location('pair_demo',p);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
+s=SimpleNamespace(p=SimpleNamespace(symbol_a='A',symbol_b='B',stop_after_open_position=False),_forced_entry_terminal_refs=set(),_forced_exit_terminal_refs=set(),pending_refs={2},_forced_phase='entry_submitted',_observed_open_pair=False,_pair_open_bar_at=None,pair_bar_progress=lambda a,b:4)
+def order(ref,status,tag): return SimpleNamespace(ref=ref,status=status,Canceled=5,Margin=7,Rejected=8,info={'signal_tag':tag})
+m.PairSpreadStrategy.after_terminal_order(s,order(1,8,'forced_pair_bar_open_short_a'))
+s.pending_refs.clear()
+m.PairSpreadStrategy.after_terminal_order(s,order(2,4,'forced_pair_bar_open_long_b'))
+print('FIRST_REJECTED SECOND_COMPLETED',s._forced_phase,'OPEN_OBSERVED',s._observed_open_pair)

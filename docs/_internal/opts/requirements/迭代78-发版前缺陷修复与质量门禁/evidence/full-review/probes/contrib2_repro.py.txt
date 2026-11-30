@@ -1,0 +1,17 @@
+import backtrader as bt
+import pandas as pd
+
+n=70
+cl=[100+i for i in range(n)]
+df=pd.DataFrame({'open':[x-0.2 for x in cl], 'high':[x+1 for x in cl], 'low':[x-1 for x in cl], 'close':cl, 'volume':[100+i for i in range(n)]}, index=pd.date_range('2020-01-01', periods=n))
+class S(bt.Strategy):
+ def __init__(self):
+  self.st=bt.ind.StalinIndicator(self.data,fast=3,slow=5,rsi_period=0)
+  self.k=bt.ind.KwanCccIndicator(self.data)
+  self.ls=bt.ind.LsmaAngleIndicator(self.data,lsma_period=5,start_shift=4,end_shift=0)
+ def next(self):
+  if len(self) in [31,32,33,34,35,36,37,38,39,40,41,42]:
+   print(len(self), 'stalin',self.st.buy_arrow[0],self.st.sell_arrow[0], 'kwan',self.k.kwan[0], 'rawcount',len(self.k._raw_buf), 'lsma',self.ls._lsma(0),'close',self.data.close[0])
+for runonce in [False,True]:
+ print('runonce',runonce)
+ c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.run(runonce=runonce)

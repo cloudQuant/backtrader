@@ -1,0 +1,1328 @@
+{
+  "batch": "plot",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/bokeh/__init__.py",
+      "line_count": 180,
+      "sha256": "4b83f07a4beab23061dfde1d15846e464b019377c730c9aff298d8b36ea94bba",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          180
+        ]
+      ],
+      "responsibility": "第三方 Bokeh 导入隔离、公共导出和 tab 注册",
+      "checks": [
+        "模块解析、懒加载与注册表"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh",
+        "BokehPlot"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/__init__.py",
+      "line_count": 13,
+      "sha256": "6ddb8f99e08256e9babdac3f0d57a9a0f113c5a775ee31a279177eccc85dff69",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "responsibility": "导出实时绘图及记录 analyzer",
+      "checks": [
+        "公共导出"
+      ],
+      "callers_or_tests": [
+        "backtrader/bokeh/analyzers/plot.py",
+        "recorder.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/plot.py",
+      "line_count": 494,
+      "sha256": "7d1295a2d17b9330161a711ab50e72e4d392f2f52ba54caa6a98cf35248e1fbc",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          494
+        ]
+      ],
+      "responsibility": "实时绘图 analyzer，管理服务器、会话和关闭",
+      "checks": [
+        "线程/循环启动停止、会话和异常上报"
+      ],
+      "callers_or_tests": [
+        "LiveClient",
+        "Webapp"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/recorder.py",
+      "line_count": 247,
+      "sha256": "7e4ac80335796ad0ccc6a189e9f89cf155ec88f88c44cf9ef9ccd5ac965d9c83",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          247
+        ]
+      ],
+      "responsibility": "记录 Feed 和指标观察器线的 Analyzer",
+      "checks": [
+        "记录路径、异常与导出 DataFrame、同名和多 Feed"
+      ],
+      "callers_or_tests": [
+        "RecorderAnalyzer.get_analysis"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/app.py",
+      "line_count": 1084,
+      "sha256": "fac0127dbc981601d58b5253ecb0341b55e5edbc0e33d8eb2c00fbba0819977d",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          1084
+        ]
+      ],
+      "responsibility": "将策略数据转成 Bokeh 图、表和标签",
+      "checks": [
+        "数据切片、观察器索引、指标与交易标记、Bokeh 图形数据源"
+      ],
+      "callers_or_tests": [
+        "BokehPlot",
+        "plot_repro_bokeh_slice.py"
+      ],
+      "finding_ids": [
+        "plot-03"
+      ],
+      "conclusion": "已核对，具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/bokeh/live/__init__.py",
+      "line_count": 11,
+      "sha256": "df9fb1c7040d87cf1cafd98175c7ce891617ab4b72b9734fdeb90a055a4dd7b2",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "responsibility": "导出 LiveClient 和 LiveDataHandler",
+      "checks": [
+        "导出关系"
+      ],
+      "callers_or_tests": [
+        "backtrader/bokeh/live/client.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/live/client.py",
+      "line_count": 360,
+      "sha256": "766fdd301b1ddf647a0903177b23ba0b4c8d439165ef9e7f6c33c46f3f5f5d9c",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          360
+        ]
+      ],
+      "responsibility": "Bokeh 实时客户端文档、导航、筛选和更新",
+      "checks": [
+        "初始化图页、模型与过滤、数据处理器生命周期"
+      ],
+      "callers_or_tests": [
+        "LivePlotAnalyzer._app_cb_build_root_model",
+        "plot_repro_liveclient.py"
+      ],
+      "finding_ids": [
+        "plot-04"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/bokeh/live/datahandler.py",
+      "line_count": 576,
+      "sha256": "00285de9e20db26147d32964f9a6710c8d4148c2c8b274e69c947d970720bba6",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          576
+        ]
+      ],
+      "responsibility": "实时数据暂存、线程、CDS 追加及 patch 调度",
+      "checks": [
+        "锁与索引、初始数据、批处理、回调与停止"
+      ],
+      "callers_or_tests": [
+        "LiveClient.updatemodel",
+        "plot_repro_liveclient.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/plot_adapter.py",
+      "line_count": 209,
+      "sha256": "b2465a57766cded80bc298240355483543221fe3b23c06a9ff1dd46b00d68e7c",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "responsibility": "Cerebro 兼容 Bokeh 图表适配器",
+      "checks": [
+        "切片与日期边界、保存及展示、附加 tabs"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh.create_figurepage"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/__init__.py",
+      "line_count": 14,
+      "sha256": "fc4494d20fdc48d477cdfa87732e1d53fdb435eb43d82512b49cb2dc943eb153",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "responsibility": "导出 Bokeh 主题",
+      "checks": [
+        "主题公共导出"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/blackly.py",
+      "line_count": 76,
+      "sha256": "92698025559f0f528b71fcf1a2cbe953ab8d34f1423cc75b031442faa7e46199",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "暗色主题参数覆盖",
+      "checks": [
+        "主题继承和颜色参数"
+      ],
+      "callers_or_tests": [
+        "Scheme",
+        "Tradimo"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/scheme.py",
+      "line_count": 150,
+      "sha256": "447ce1181a2cae7549366ac8d740275cb108ff389cb17c769259a85c4b6104e0",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          150
+        ]
+      ],
+      "responsibility": "Bokeh 基础样式默认值及复制",
+      "checks": [
+        "默认值、覆盖、复制"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/tradimo.py",
+      "line_count": 82,
+      "sha256": "65b54a63d74a6426a368312777da1c71033bc1603a48c12f754bc6d198f99616",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "亮色主题参数覆盖",
+      "checks": [
+        "继承和样式覆盖"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tab.py",
+      "line_count": 125,
+      "sha256": "5141ca7a5b54a43ea0d6183abd62b654c8c785bac55ee50de32492dc11c43c38",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "responsibility": "Bokeh 标签页基类及版本适配",
+      "checks": [
+        "可用状态、Panel 版本选择和策略来源"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh.build_full_model"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/__init__.py",
+      "line_count": 30,
+      "sha256": "ef388b4b46af36322d94034fdda15bfe99ccd940c11ae0ca93986bbf2bb6dc7f",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "responsibility": "导出内建标签页",
+      "checks": [
+        "导入导出关系"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/config.py",
+      "line_count": 154,
+      "sha256": "4fc9ced009ad36b79dceb6a707f80ea1196fecd3a0106fbe3d128eb5a2206a1e",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          154
+        ]
+      ],
+      "responsibility": "显示策略参数和数据源配置",
+      "checks": [
+        "数据、参数收集与表格生成"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh.build_full_model"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/live.py",
+      "line_count": 109,
+      "sha256": "0517ffd12f98798b09f2e2e3c93cb7b627b2a696a8ded7e928662e556c303769",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "responsibility": "实时控制设置和刷新标签页",
+      "checks": [
+        "参数回调、空客户端和控件初始化"
+      ],
+      "callers_or_tests": [
+        "LiveClient"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/log.py",
+      "line_count": 185,
+      "sha256": "ee86ade6adb79d6864db07920c43ee088c3496b37fe4477e90913031865b2da2",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "responsibility": "收集日志并以标签页表格呈现",
+      "checks": [
+        "全局缓存、日志 handler 与排序"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh.build_full_model"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/metadata.py",
+      "line_count": 182,
+      "sha256": "a1be4142064227ba8998838da8dd2c01c11ed44947c2568a6cf0e32d5d1ee8b1",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "responsibility": "策略、Feed、指标和 Broker 元数据展示",
+      "checks": [
+        "首末日期、单 bar 与表格生成"
+      ],
+      "callers_or_tests": [
+        "plot_repro_metadata.py"
+      ],
+      "finding_ids": [
+        "plot-08"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/performance.py",
+      "line_count": 359,
+      "sha256": "130506b79c2df9020dc8b2b777068d0ba167e7ada3648f9a4064c54a84d7711f",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          359
+        ]
+      ],
+      "responsibility": "分析器和 Broker 的绩效指标标签页",
+      "checks": [
+        "数值、缺分析器、交易计数、表格格式"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh.build_full_model"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/source.py",
+      "line_count": 70,
+      "sha256": "0ca8201a7882afd0c29e0983c50d5f4a763718e3544c3dd65b743b63b44d608f",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "读取策略源码文本并展示",
+      "checks": [
+        "源码不可读取的降级与 PreText"
+      ],
+      "callers_or_tests": [
+        "BacktraderBokeh.build_full_model"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/utils/__init__.py",
+      "line_count": 8,
+      "sha256": "de99ed9fe813f594c01f715dbc91ff7d8c6da6a1d387aad1a26eeae6d49ecb46",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "responsibility": "导出 Bokeh 辅助函数",
+      "checks": [
+        "公共导出"
+      ],
+      "callers_or_tests": [
+        "LiveClient"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/utils/helpers.py",
+      "line_count": 167,
+      "sha256": "f26487c6cb501db9fe0cfbd28fab678edafa4eb04dfb6f6467498536567b92ef",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          167
+        ]
+      ],
+      "responsibility": "Feed/策略名称、数值和时间格式化",
+      "checks": [
+        "空值、标识符字符和数值转换"
+      ],
+      "callers_or_tests": [
+        "LiveClient"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/bokeh/webapp.py",
+      "line_count": 164,
+      "sha256": "e212bab9e507ee0d649038fea74270088d058fd512dbb880c23aa8752a0fa0ed",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "responsibility": "Bokeh 服务器文档、主题、启动与关闭",
+      "checks": [
+        "文档构建、服务资源与打开浏览器时机"
+      ],
+      "callers_or_tests": [
+        "LivePlotAnalyzer"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/plot/__init__.py",
+      "line_count": 54,
+      "sha256": "2810c46ddcb78c411770a53998a96abba4cd71ff87ee6bbb092e04d63398bb97",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "responsibility": "绘图后端入口及 Matplotlib 惰性加载",
+      "checks": [
+        "可选依赖隔离、默认后端导入"
+      ],
+      "callers_or_tests": [
+        "plot_repro_missing_plotly.py"
+      ],
+      "finding_ids": [
+        "plot-09"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/plot/finance.py",
+      "line_count": 1022,
+      "sha256": "5ea679af54e4d79f7dc1a08f370cb94c05939d16a202c0ca1260dd82ec4015e4",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          1022
+        ]
+      ],
+      "responsibility": "Matplotlib OHLC、K线、量、收盘线及图例处理器",
+      "checks": [
+        "坐标、颜色、全局 handler 资源生命周期"
+      ],
+      "callers_or_tests": [
+        "plot_repro_legend_leak.py"
+      ],
+      "finding_ids": [
+        "plot-11"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/plot/formatters.py",
+      "line_count": 200,
+      "sha256": "a7c2b6a2c5116dde1a6b35eee5d5663880c52e86eb1cd401326599f0229bdab6",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "responsibility": "索引日期和成交量标签格式化",
+      "checks": [
+        "日期上下界、量级、matplotlib API"
+      ],
+      "callers_or_tests": [
+        "Plot_OldSync.setlocators"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/plot/locator.py",
+      "line_count": 362,
+      "sha256": "4d264c498dd9d7c5ad21582217480fde8244bd428a9e1eb12fd1b7f845f65f37",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          362
+        ]
+      ],
+      "responsibility": "Matplotlib 索引到日期 locator 和 formatter",
+      "checks": [
+        "日期转换、时区、范围、旧版 API 回退"
+      ],
+      "callers_or_tests": [
+        "Plot_OldSync.setlocators"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/plot/multicursor.py",
+      "line_count": 495,
+      "sha256": "d2e6c0759c933963bebd2099141cc8a55c0705136d215c4310c688edfdc0b640",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          495
+        ]
+      ],
+      "responsibility": "Matplotlib 多子图鼠标光标及事件",
+      "checks": [
+        "事件订阅、轴、blit、销毁"
+      ],
+      "callers_or_tests": [
+        "Plot_OldSync.plot"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/plot/plot.py",
+      "line_count": 2527,
+      "sha256": "99779146118f0dcfa053c319d6861c32b7b46e34417e32dfa1ba3ee059619fe1",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          2527
+        ]
+      ],
+      "responsibility": "Matplotlib 策略图及遗留统计/图表工具",
+      "checks": [
+        "时钟对齐、空窗口、指标与数据、输出路径和可选依赖"
+      ],
+      "callers_or_tests": [
+        "plot_repro_mpl_empty.py",
+        "plot_repro_missing_plotly.py"
+      ],
+      "finding_ids": [
+        "plot-10"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/plot/plot_plotly.py",
+      "line_count": 1363,
+      "sha256": "9494e3fa1e8eb9fb58d1323c2d12098aec20c1e7d6fc0c08d7651bb9b9081c4c",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          1363
+        ]
+      ],
+      "responsibility": "Plotly 多 Feed、指标、交易和权益绘图与导出",
+      "checks": [
+        "多 Feed 时间/切片、叠加指标、交易归属、空 volume 与权益采样"
+      ],
+      "callers_or_tests": [
+        "plot_repro_plotly_range.py",
+        "plot_repro_plotly_indicator.py",
+        "plot_repro_plotly_markers.py"
+      ],
+      "finding_ids": [
+        "plot-05",
+        "plot-06",
+        "plot-07"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/plot/scheme.py",
+      "line_count": 253,
+      "sha256": "f9695848b9bbf5946efa9fcc269f52818f4ea60dddd7afce725bfee7547c3b3f",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          253
+        ]
+      ],
+      "responsibility": "Matplotlib/Plotly 共用绘图配置",
+      "checks": [
+        "默认主题、颜色索引、volume"
+      ],
+      "callers_or_tests": [
+        "Plot_OldSync",
+        "PlotlyPlot"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/plot/utils.py",
+      "line_count": 104,
+      "sha256": "ae9b630421c0e9afd42fda6a8b8827106b042b8cc57a11d6698d3bc8dbb2b914",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "Matplotlib box path 与颜色明暗辅助",
+      "checks": [
+        "几何和颜色范围"
+      ],
+      "callers_or_tests": [
+        "backtrader/plot/finance.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/reports/__init__.py",
+      "line_count": 39,
+      "sha256": "cf6824270527b5cd98d03452704832b279a803ca288c2fa88c326be6a69173b7",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          39
+        ]
+      ],
+      "responsibility": "公开导出报告计算器、图表和生成器",
+      "checks": [
+        "导出对象与实际模块对应"
+      ],
+      "callers_or_tests": [
+        "backtrader/reports/reporter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/reports/charts.py",
+      "line_count": 405,
+      "sha256": "9d7631f637add329b8e3d97670fee31dd6c5513914ae0858388b63e8b01acf8e",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          405
+        ]
+      ],
+      "responsibility": "以 Matplotlib Agg 生成权益、回撤和周期收益图",
+      "checks": [
+        "归一化、空值、重采样和绘图资源释放"
+      ],
+      "callers_or_tests": [
+        "ReportGenerator._build_context"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "backtrader/reports/performance.py",
+      "line_count": 621,
+      "sha256": "aa57c4111fd4b4f593b3bdfc85c82a5e0da819841e3ca88fd08bf4c33d01c02f",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          621
+        ]
+      ],
+      "responsibility": "从 Broker、分析器与观察器计算指标和曲线",
+      "checks": [
+        "权益数据来源、缺失回退、多 Feed 时间索引、净利润和年化计算"
+      ],
+      "callers_or_tests": [
+        "ReportGenerator._build_context",
+        "plot_repro_equity.py",
+        "plot_repro_multidata.py"
+      ],
+      "finding_ids": [
+        "plot-01",
+        "plot-02"
+      ],
+      "conclusion": "已核对，具体问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/reports/reporter.py",
+      "line_count": 670,
+      "sha256": "c72fccca54a0623ac7b49d7dc6036f8a966a65a0ad6ce56210f15e562b82e193",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          670
+        ]
+      ],
+      "responsibility": "生成 HTML/PDF/JSON 报告并收集上下文",
+      "checks": [
+        "Jinja 自动转义、图表失败清理、指标和序列化"
+      ],
+      "callers_or_tests": [
+        "backtrader/reports/performance.py",
+        "backtrader/reports/charts.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次核对范围内未确认缺陷。"
+    },
+    {
+      "path": "tests/integration/test_plot_plotly.py",
+      "line_count": 719,
+      "sha256": "f839e7eb64282430d23032fca7879e7f9c34e526aabc9988d839b7c7a2424ed4",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          719
+        ]
+      ],
+      "responsibility": "Plotly 基础绘图和导出测试",
+      "checks": [
+        "单 Feed 合成数据、图对象和 HTML 存在性断言；未核对指标 trace 日期值、多 Feed"
+      ],
+      "callers_or_tests": [
+        "PlotlyPlot.plot",
+        "PlotlyPlot.savefig"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    },
+    {
+      "path": "tests/unit/reports/test_performance_calculator_edge_cases.py",
+      "line_count": 662,
+      "sha256": "98e1e89b2bc081b3c36a8b8ddd60fc71413e66f8e5e5e1a4fa79b722f505f28a",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          662
+        ]
+      ],
+      "responsibility": "绩效计算边界测试",
+      "checks": [
+        "零值、无效输入、分析器名称和真实策略 Calmar；mock 行索引与真实行为的差异"
+      ],
+      "callers_or_tests": [
+        "PerformanceCalculator",
+        "ReportGenerator.generate_json"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    },
+    {
+      "path": "tests/unit/reports/test_performance_edge_cases.py",
+      "line_count": 552,
+      "sha256": "f7d30841f2524a0a26e82984c4e76e8d0350c576aa959d701e2f345c73648f6f",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          552
+        ]
+      ],
+      "responsibility": "报告计算器、图和序列化边界测试",
+      "checks": [
+        "伪分析器、零值、图中 NaN 处理与 JSON 序列化断言"
+      ],
+      "callers_or_tests": [
+        "PerformanceCalculator",
+        "ReportChart",
+        "ReportGenerator"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    },
+    {
+      "path": "tests/integration/test_bokeh_module.py",
+      "line_count": 416,
+      "sha256": "982c17fc98f29a4bad83fb33a3a624d6056c0211e12e90ab445f1366ddbcdda0",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          416
+        ]
+      ],
+      "responsibility": "Bokeh 组件及记录器导入测试",
+      "checks": [
+        "真实测试断言、异常吞掉和缺失数据路径"
+      ],
+      "callers_or_tests": [
+        "test_basic_integration 定向 pytest",
+        "RecorderAnalyzer"
+      ],
+      "finding_ids": [
+        "plot-12"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "tests/integration/test_plotly_enhancements.py",
+      "line_count": 402,
+      "sha256": "9c1b2b1d132c6cb8be1baf8d4e2f72b640a7adbe9713d35df0a6171e4cd175a5",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          402
+        ]
+      ],
+      "responsibility": "Plotly 配色、格式及集成测试",
+      "checks": [
+        "常量和文本 helper 断言、集成测试缺 fixture 的虚假通过"
+      ],
+      "callers_or_tests": [
+        "test_integration_with_strategy 定向 pytest",
+        "PlotlyScheme"
+      ],
+      "finding_ids": [
+        "plot-12"
+      ],
+      "conclusion": "已核对；具体问题见关联 finding。"
+    },
+    {
+      "path": "tests/integration/test_plot_bokeh.py",
+      "line_count": 290,
+      "sha256": "2dcf8f3184d8a9ea4ef65402c6835b1ac4cad33b5c12126781aba831cafd34af",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          290
+        ]
+      ],
+      "responsibility": "Cerebro 和 Bokeh 适配器集成测试",
+      "checks": [
+        "OHLC 绘图、图页截取长度、导出和 dispatch；未断言切片权益内容"
+      ],
+      "callers_or_tests": [
+        "BokehPlot",
+        "BacktraderBokeh"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    },
+    {
+      "path": "tests/unit/plot/test_locator_logging.py",
+      "line_count": 146,
+      "sha256": "7958f8a5ee244c955b825321b444dc31b02f6cbd7c802efb8ea8919adfe41cfd",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "responsibility": "日期定位器回退日志和限流测试",
+      "checks": [
+        "真实 Agg 轴、返回 locator 和日志上限、合成异常"
+      ],
+      "callers_or_tests": [
+        "AutoDateLocator.get_locator"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    },
+    {
+      "path": "tests/integration/test_plot_matplotlib.py",
+      "line_count": 51,
+      "sha256": "27677aa1b2d38c266407f4167e654c7bd229b7d06ef30d293a044cc915a936c5",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "responsibility": "Matplotlib 后端绘图 smoke",
+      "checks": [
+        "真实 Cerebro 及指标标签，断言存在图；不核对多 Feed 对齐"
+      ],
+      "callers_or_tests": [
+        "Cerebro.plot"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    },
+    {
+      "path": "tests/unit/reports/__init__.py",
+      "line_count": 1,
+      "sha256": "c5dc1bf5ce61c4c7234720f7638e9ea2ae84763ab96c262510b861a83a28ef55",
+      "status": "reviewed",
+      "batch": "plot",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "报告测试包标识，无运行实现",
+      "checks": [
+        "包路径与注释"
+      ],
+      "callers_or_tests": [
+        "tests/unit/reports"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对测试断言及证据边界。"
+    }
+  ],
+  "count": 46,
+  "lines": 16403,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/plot-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "plot-01",
+      "title": "未启用权益观察器时将买入持有伪装为策略权益",
+      "path": "backtrader/reports/performance.py",
+      "start_line": 362,
+      "end_line": 369,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "Cerebro(stdstats=False) 未添加 Broker observer 或 TimeReturn analyzer，生成 HTML/PDF 图表或调用 get_equity_curve。",
+      "call_chain": "ReportGenerator.generate_html / generate_pdf -> _build_context -> get_equity_curve -> get_buynhold_curve；画图将其标为 Strategy 并据此画收益、回撤。",
+      "evidence": "本地真实 Cerebro、三日合成价格 100/120/150、空仓策略，broker 期末价值 10000；get_equity_curve 返回 10000/12000/15000，HTML context 中策略权益图存在且 end_value=10000。",
+      "impact": "生成的策略权益、收益柱和回撤图呈现基准行为而非真实策略，可能误导回测解读，与报告期末数值矛盾。",
+      "fix": "无法获取权益记录时明确标记不可用，不能以基准替代；或要求/采集真实策略权益记录。",
+      "acceptance": "使用 stdstats=False 的无交易策略、上涨和下跌行情验证不输出虚构策略曲线；分别覆盖真实 Broker observer 与 TimeReturn 的正常路径。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_equity.py"
+    },
+    {
+      "id": "plot-02",
+      "title": "多数据源不同时间轴导致权益曲线错位",
+      "path": "backtrader/reports/performance.py",
+      "start_line": 323,
+      "end_line": 335,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "多 Feed 联合调度时第一路 Feed 比其他 Feed 稀疏，Broker observer 按策略时钟产生更多数值。",
+      "call_chain": "ReportGenerator._build_context -> PerformanceCalculator.get_equity_curve，按 observer 长度迭代却使用 data0 的相同相对索引取时间，异常时跳过整对值。",
+      "evidence": "真实 Cerebro 合成 sparse Jan1/3/5，dense Jan1/2/3/4/5；买入 dense 后 Broker observer 数值为 10000/10000/10001/10002/10003，而返回 Jan1/3/5 的数值是 10001/10002/10003。",
+      "impact": "遗漏较早策略权益点并将后续权益错误标记为更早日期，报告收益及回撤图失真。",
+      "fix": "采集策略/observer 实际时钟对应的每一条权益记录，按其时间序列构图；不能以单路 data0 索引推导联合时钟。",
+      "acceptance": "覆盖多数据源不同首末时点、缺 bar、runonce 两路径，验证每个日期和权益与真实 observer 匹配。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_multidata.py"
+    },
+    {
+      "id": "plot-03",
+      "title": "Bokeh 切片图表把完整历史的前段权益贴到切片时间",
+      "path": "backtrader/bokeh/app.py",
+      "start_line": 464,
+      "end_line": 473,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "BacktraderBokeh.create_figurepage 以非零 start 或负数 start 选取局部行情窗口，且 Broker observer 有历史权益。",
+      "call_chain": "create_figurepage -> _fill_figurepage -> _create_dataframe 切片 -> _add_trade_signals -> _add_equity_data -> _equity_from_broker_observer，总是从观察器第一点取长度个数值，没有 slice offset。",
+      "evidence": "真实 Cerebro 合成 5 日买一股上涨，完整权益 10000/10000/10010/10020/10030；start=2,end=5 的图表 Jan3/4/5 权益返回 10000/10000/10010 而非 10010/10020/10030。",
+      "impact": "Bokeh 局部图表上的策略权益与回撤与价格日期错位，误导报告解读。",
+      "fix": "将源区间和策略时钟贯穿各行情与权益投影并按时刻对齐，不以切片长度截取观察器头部。",
+      "acceptance": "真实策略覆盖 start/end 和负数切片、数据不同步、保留索引，核对每一日期与权益及回撤。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_bokeh_slice.py"
+    },
+    {
+      "id": "plot-04",
+      "title": "Bokeh 实时客户端创建空图页且后续从未填充",
+      "path": "backtrader/bokeh/live/client.py",
+      "start_line": 83,
+      "end_line": 89,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "使用 LivePlotAnalyzer 为已有行情的策略创建 LiveClient 会话。",
+      "call_chain": "LivePlotAnalyzer._app_cb_build_root_model -> LiveClient.__init__ 创建 filldata=False 图页 -> updatemodel 调用 app.update_figurepage，该方法只写过滤条件，不创建数据或图；LiveDataHandler._fill 和后续 update 均从空 _data 的 generate_data 读取空帧。",
+      "evidence": "本地真实 Cerebro 3 根合成行情配合 bokeh.document.Document 初始化 LiveClient（不启动服务）：figures=0、page._data=None、Tabs=0、handler 索引=-1。",
+      "impact": "实时绘图会话没有行情图，新 bar 更新也找不到源数据，实时绘图核心功能不可用。",
+      "fix": "实现增量或定期由策略快照填充图页和 glyph 数据源；确保建立图形后新行情能触发可视数据源更新。",
+      "acceptance": "离线真实 Bokeh Document 建会话，验证已有 bar 图页；推进合成策略 bar 并触发 next/回调后验证 glyph 数据变化，覆盖过滤和 lookback。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_liveclient.py"
+    },
+    {
+      "id": "plot-05",
+      "title": "Plotly 子区间按策略索引截取稀疏 Feed 导致漏数据",
+      "path": "backtrader/plot/plot_plotly.py",
+      "start_line": 572,
+      "end_line": 583,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "多个 Feed 时间不同步且用 start/end 或 numfigs 对策略时钟选择非起点区间。",
+      "call_chain": "PlotlyPlot.plot 按策略联合时钟得到 pstart/pend，_create_figure 直接按相同整数截取每个 Feed 自己的 OHLC 和 datetime。",
+      "evidence": "真实 Cerebro 稀疏 Feed Jan1/3/5，密集 Feed Jan1–5，绘图 start=2,end=5（对应 Jan3–5）；密集线显示 Jan3/4/5，但稀疏线仅 Jan5，漏掉 Jan3。 另用 volume=True,start=4,end=5，稀疏 Feed 切片为空导致 max(volumes) 抛 ValueError，整个绘图失败（plot_repro_plotly_empty.py）。",
+      "impact": "局部图和拆分图静默遗漏不同频率或缺 bar 的行情，指标/买卖标记亦可能随错误区间对齐。",
+      "fix": "以策略区间的时间边界为每个 Feed 独立求切片，再将对应 OHLC 与自己的时间对齐。",
+      "acceptance": "真实多 Feed 覆盖缺 bar、不同开始时间、时间范围及 numfigs 拆分，逐 trace 核对时间和价格。 覆盖区间内空数据源且默认 volume 开启时不崩溃。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_plotly_range.py"
+    },
+    {
+      "id": "plot-06",
+      "title": "Plotly 局部图叠加指标固定从历史开头取值",
+      "path": "backtrader/plot/plot_plotly.py",
+      "start_line": 898,
+      "end_line": 899,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "策略含叠加型指标，Plotly 绘制非起点子区间或多图拆分。",
+      "call_chain": "_create_figure 按 pstart/pend 提取价格并调用 _plot_data；_plot_data 调用 _plot_indicator_on_ax，后者重新设定 pstart=0，pend=len(xdata)，并把早期值标到当前窗口。",
+      "evidence": "真实 SMA(2) 价格 10/20/30/40/50，指标 nan/15/25/35/45；start=2,end=5 时价格正确为 Jan3/4/5，指标画为 Jan4=15、Jan5=25，应是 Jan3=25、Jan4=35、Jan5=45。",
+      "impact": "指标数值与图中价格日期不对应，误导分析。",
+      "fix": "传递真实区间并依据指标所属数据时钟对齐；保留有意义的零值。",
+      "acceptance": "非起点 start/end、多图拆分及多数据不同时钟，对每个叠加指标 trace 检验所有日期和数值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_plotly_indicator.py"
+    },
+    {
+      "id": "plot-07",
+      "title": "Plotly 在每个数据源图上重复标出其他品种的成交",
+      "path": "backtrader/plot/plot_plotly.py",
+      "start_line": 1120,
+      "end_line": 1136,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "多 Feed 策略仅在其中一个 Feed 成交，其余 Feed 在同一日期有行情。",
+      "call_chain": "_collect_buysell_signals -> _buysell_from_broker_orders（或 Transactions）记录时间、价格、方向但不保留 data 身份；_create_figure 对每个 Feed 调用 _plot_buysell_markers，按日期匹配所有标记。",
+      "evidence": "真实 Cerebro 两个 Feed 价格 100/110/120 和 10/11/12，策略只买第一路；Plotly 在两路各有 Buy trace，第二路绘出价格 10.94 的买入符号，customdata 仍是第一路的执行价格。",
+      "impact": "图表伪造其他品种的买卖行为，误导交易和策略分析。",
+      "fix": "全链保存并匹配成交对应的 Feed 或明确定义的交易品种，无法关联时不将其投给其他图。",
+      "acceptance": "多品种独立与同时间成交、部分成交、多策略 broker、缺失映射分支，核对每个 trace 的成交归属与价格。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_plotly_markers.py"
+    },
+    {
+      "id": "plot-08",
+      "title": "Bokeh 元数据倒置并截短回测时间范围",
+      "path": "backtrader/bokeh/tabs/metadata.py",
+      "start_line": 61,
+      "end_line": 63,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "对至少两根 bar 的已运行策略生成 Bokeh Metadata 标签页。",
+      "call_chain": "BacktraderBokeh.build_full_model -> MetadataTab._get_panel -> _collect_metadata 把 datetime.date(0) 视为起点，把 date(-1) 视为终点。",
+      "evidence": "真实三日 Cerebro 2020-01-01 至 2020-01-03，MetadataTab 输出 Start Date=2020-01-03，End Date=2020-01-02；0 在运行结束后指最后一根而 -1 指上一根。",
+      "impact": "显示错误甚至倒置的回测起止日期，影响结果审阅。",
+      "fix": "用 data.datetime.date(1-len(data)) 和 date(0)，并处理单 bar。",
+      "acceptance": "真实 1、2、多 bar 策略核对首末日期与条数；覆盖 Bokeh 静态模型面板。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_metadata.py"
+    },
+    {
+      "id": "plot-09",
+      "title": "Matplotlib 绘图错误依赖可选 Plotly、Dash 和 Pyecharts",
+      "path": "backtrader/plot/__init__.py",
+      "start_line": 12,
+      "end_line": 12,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "按照 setup.py 必选依赖安装，不安装 plotting 或 dev extras，调用默认 Matplotlib cerebro.plot 或导入 backtrader.plot.Plot。",
+      "call_chain": "_cerebro.presentation 导入 backtrader.plot -> __init__ 无条件导入 plot_plotly -> 导入 plotly.graph_objects 失败，尚未到惰性 Matplotlib 加载。；即使 Plotly 安装，plot.py 顶层还强制导入 dash 与 pyecharts。",
+      "evidence": "setup.py install_requires 含 matplotlib 而 plotly 仅在 plotting/dev extras。合成 import guard 禁用 plotly 后导入 backtrader 成功，from backtrader.plot import Plot 抛 ModuleNotFoundError: plotly。 同一 guard 单独阻止 dash 时也复现默认 Plot 导入失败；其与 pyecharts 也仅属于 extras。",
+      "impact": "用户只使用默认 Matplotlib 仍需安装未声明为必选的 Plotly；基本绘图不可用。",
+      "fix": "各可选图表依赖按功能惰性加载，Matplotlib 绘图仅加载自身所需依赖。",
+      "acceptance": "在缺 Plotly 但有 Matplotlib 的隔离环境执行导入与默认 Agg 回测绘图；选择 Plotly 时给出准确依赖提示；完整依赖时两后端均可用。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_missing_plotly.py"
+    },
+    {
+      "id": "plot-10",
+      "title": "Matplotlib 绘制多 Feed 窗口时空数据源导致崩溃",
+      "path": "backtrader/plot/plot.py",
+      "start_line": 1027,
+      "end_line": 1028,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "多个 Feed 的起止时间不同，按 start/end 选定只包含部分 Feed 的时间窗口。",
+      "call_chain": "Cerebro.plot -> Plot_OldSync.plot 对短 Feed 过滤选中窗口时间，未经空值判断直接索引 xtemp[0]/[-1]。",
+      "evidence": "真实 Cerebro early Feed Jan1/2、late Feed Jan1–4，Agg 后端 plot(start=2,end=4) 在 line 1027 抛 IndexError: list index out of range。",
+      "impact": "用户无法绘制包含其他 Feed 有效行情的选定窗口，整个图中断。",
+      "fix": "处理该窗口无数据的 Feed，仅忽略其价格/指标并保留剩余图；每个 Feed 的时间切片独立计算。",
+      "acceptance": "覆盖 Feed 提前结束/延迟开始、多个数据均无重叠、拆分窗口和有效部分，验证绘图不异常且各 trace 日期正确。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_mpl_empty.py"
+    },
+    {
+      "id": "plot-11",
+      "title": "Matplotlib 全局图例注册表持有每张已关闭图",
+      "path": "backtrader/plot/finance.py",
+      "start_line": 945,
+      "end_line": 945,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "进程反复调用 Matplotlib 绘图并按常规 plt.close(fig) 释放图；line、K 线、OHLC、volume 各 handler 都将实例 artist 注册到全局默认 handler map。",
+      "call_chain": "Plot.plotdata -> plot_lineonclose -> LineOnClosePlotHandler.__init__ -> Legend.update_default_handler_map({self.loc:self})，全局字典强引用 artist，artist 关联 axes/figure。",
+      "evidence": "合成 Agg 图调用 plot_lineonclose 后全局默认 map 项目由 12 增至 13，plt.close(fig)、删除本地引用和 gc.collect 后 figure 的 weakref 仍存活。",
+      "impact": "关闭图表不能回收对应对象，长期进程连续生成图时注册项和图资源持续保留；未测量实际内存增长幅度。",
+      "fix": "按单次 legend 使用局部 handler_map，或其他不持有已关闭实例的方式，避免进程级强引用。",
+      "acceptance": "循环构造/关闭不同图类型并 gc，检查图和 axes 可回收、全局 handler map 不增长且图例正常。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/plot_repro_legend_leak.py"
+    },
+    {
+      "id": "plot-12",
+      "title": "Bokeh 与 Plotly 集成测试未执行仍显示通过",
+      "path": "tests/integration/test_bokeh_module.py",
+      "start_line": 326,
+      "end_line": 336,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行 test_basic_integration；引用相对于 tests/integration 的 datas/nvda 文件不存在，或者 RecorderAnalyzer 构造、运行或断言失败。",
+      "call_chain": "test_basic_integration 在 try 中运行并断言，except Exception 捕获 FileNotFoundError 和 AssertionError，仅 print 后正常返回；pytest 以成功记数。",
+      "evidence": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 定向执行该测试，输出 RecorderAnalyzer integration test failed: No such file or directory: tests/integration/datas/nvda-1999-2014.txt，随后 pytest 仍报告 1 passed；没有读取该文件。 tests/integration/test_plotly_enhancements.py:299-339 同样查找不存在的 tests/integration/datas/nvda 文件，missing 时只 print；定向 pytest 输出 skipping 却显示 1 passed；绘图异常也被吞掉。",
+      "impact": "RecorderAnalyzer 集成完全未执行也被当作通过，现有门禁无法发现该集成问题。",
+      "fix": "使用确定存在的合成 fixture，缺少可选依赖时明确 pytest.skip，其他异常和断言传播。",
+      "acceptance": "刻意破坏目标调用或断言必须测试失败；正常情况下验证数据、时间和 OHLCV，而不是仅检查字典 key。 两个测试均要正确表明 skip 或失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_equity.py",
+      "result": "真实离线 Cerebro 复现策略权益错误"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_multidata.py",
+      "result": "真实离线多 Feed Cerebro 复现错位"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_bokeh_slice.py",
+      "result": "真实离线 Cerebro 和 Bokeh 数据投影复现错位"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_liveclient.py",
+      "result": "真实 Document 初始化证实实时图页为空，不启动网络；第一次停止还触发工作线程停止超时"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_plotly_range.py",
+      "result": "真实离线多 Feed Plotly trace 复现子区间漏 Jan3 数据"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_plotly_indicator.py",
+      "result": "真实 Cerebro SMA 合成价格复现指标时间错位"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_plotly_markers.py",
+      "result": "真实 Cerebro 双 Feed 验证一个订单被两张图各显示一次"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_metadata.py",
+      "result": "真实三日 Cerebro 复现元数据起止错误"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_missing_plotly.py",
+      "result": "合成 import guard 模拟缺失可选 Plotly，验证 Matplotlib Plot 导入失败"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_mpl_empty.py",
+      "result": "真实多 Feed + Agg 合成回测复现 IndexError"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/plot_repro_legend_leak.py",
+      "result": "Agg 合成图关闭后图例 map 增长且 figure 无法 GC"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest tests/integration/test_bokeh_module.py::test_basic_integration -q -s",
+      "result": "输出 fixture 缺失异常但 pytest 显示 1 passed；另有 pytest 配置插件警告"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest tests/integration/test_plotly_enhancements.py::test_integration_with_strategy -q -s",
+      "result": "fixture 缺失仅打印 skipping，pytest 报 1 passed；未读历史行情文件"
+    }
+  ],
+  "gaps": []
+}

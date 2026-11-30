@@ -1,0 +1,624 @@
+{
+  "batch": "strategies14",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0106_0327_cloud_trade_2.py",
+      "line_count": 814,
+      "sha256": "7d58a3779a33d909c0fb78de581f383bac28afb1ce772eafca5e868fcba32479",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          420
+        ],
+        [
+          421,
+          814
+        ]
+      ],
+      "responsibility": "CloudTrade2 随机振荡及分形信号、仓位风控和固定回测回归",
+      "checks": [
+        "核对分形历史索引、随机指标预热与 finite、订单填充重置、日内入场限制、止损/止盈执行时序、指标提取和回归断言"
+      ],
+      "callers_or_tests": [
+        "同文件 test_106_0106_0327_cloud_trade_2 → loader/build_cerebro → runonce=True → extract_metrics"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文静态检查；行情盘内顺序与目标 MT5 行为尚无独立基准，未认定为确定缺陷"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0168_0768_exp_jbraintrend1stop_reopen.py",
+      "line_count": 763,
+      "sha256": "9da8e54ac194e6a666b9d77848de307de9bd024caee3bf3f78aa5bccaabf2004",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          400
+        ],
+        [
+          401,
+          763
+        ]
+      ],
+      "responsibility": "JBrainTrend H4 信号计算、分层仓位、信号反转与回归检查",
+      "checks": [
+        "逐行核对右闭合重采样和滚动信号、跨 feed 时钟、订单/分层状态、加仓和退出条件、回归数据与断言"
+      ],
+      "callers_or_tests": [
+        "同文件 test_168_0168_0768_exp_jbraintrend1stop_reopen → run → load_backtest_frames/build_cerebro → extract_metrics"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文静态检查；部成交回报和日历缺口未进行行为验证"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0265_1079_bvsb.py",
+      "line_count": 737,
+      "sha256": "e933c129ddac882f3a601b7b004c7ee40c065d3c9f0315b9335679643b38c4c1",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          400
+        ],
+        [
+          401,
+          737
+        ]
+      ],
+      "responsibility": "BvsB 多周期振荡信号、保护退出与交易回归",
+      "checks": [
+        "核对聚合边界、计算 warmup、确认信号去重与反手订单顺序、止盈止损和拒单、结果指标与断言"
+      ],
+      "callers_or_tests": [
+        "本文件 test_264_0265_1079_bvsb → run → build_cerebro → BvsBStrategy.next"
+      ],
+      "finding_ids": [
+        "strategies14-01"
+      ],
+      "conclusion": "反向信号平仓后被信号日期去重阻止反手；其他分支尚无合成运行"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0042_0046_the_rsi_engine.py",
+      "line_count": 714,
+      "sha256": "c2836c726b1b8a44979df05953a4a8f4dbc042068b75543d90021ae2b061e356",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          400
+        ],
+        [
+          401,
+          714
+        ]
+      ],
+      "responsibility": "RSI 背离、反转和 bracket 风控的单周期策略与指标回归",
+      "checks": [
+        "检查 RSI 回看窗口与预热、时段/新闻/日损过滤、bracket 及 trailing 订单生命周期、数据装载、回归度量"
+      ],
+      "callers_or_tests": [
+        "同文件 test_42_0042_0046_the_rsi_engine → build_cerebro → TheRSIEngineStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐行检查；追踪止损取消 bracket 子单后的兄弟单生命周期需进一步复现"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0270_1091_highs_lows_signal.py",
+      "line_count": 702,
+      "sha256": "2a9c9c714e792fd9fc3744c02bc37aa670a585513d3b17befe0594fe8d20d043",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          360
+        ],
+        [
+          361,
+          702
+        ]
+      ],
+      "responsibility": "高低点连续趋势信号及多周期回归",
+      "checks": [
+        "审阅 pandas 重采样与 ATR 平滑、历史信号索引、订单去重及风控、回归度量和断言"
+      ],
+      "callers_or_tests": [
+        "本文件 test_269_0270_1091_highs_lows_signal 调用 run/build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查完整；先平仓与下一信号是否应反手需独立契约佐证"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0112_0352_exp_blautvi_tm.py",
+      "line_count": 684,
+      "sha256": "d88375844cd12e29f90dc250d54e3a7b77621e15cf7b3c360d32475016353dd3",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          350
+        ],
+        [
+          351,
+          684
+        ]
+      ],
+      "responsibility": "双周期 BlauTVI 拐点信号及风险管理回归",
+      "checks": [
+        "核查右闭合 resampling、指标预热、已完成信号偏移、订单状态、止损止盈、指标汇总和断言"
+      ],
+      "callers_or_tests": [
+        "test_112_0112_0352_exp_blautvi_tm → main → build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐函数静态审阅；未运行真实数据，结果回归基准不能作为独立策略真值"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0269_1088_cronexao.py",
+      "line_count": 673,
+      "sha256": "3d336133437b6dc47c2c96658e049527066b742f22c37fa66e748eea3e58908e",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          350
+        ],
+        [
+          351,
+          673
+        ]
+      ],
+      "responsibility": "Cronex AO 跨周期交叉、保护退出与回归",
+      "checks": [
+        "核查右闭合重采样和两级平滑、预热、历史索引、信号去重、订单完成与回归指标"
+      ],
+      "callers_or_tests": [
+        "test_268_0269_1088_cronexao → run → CronexAoStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐行检查；信号去重和先平仓的策略语义缺少独立反手合同，未单独报告"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0205_1149_terminator_v2_0.py",
+      "line_count": 649,
+      "sha256": "06c2293ca3e2c8a1cdf4a4d1a356dbc2080fa340da430af9ec04bd71c9ce7039",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          330
+        ],
+        [
+          331,
+          649
+        ]
+      ],
+      "responsibility": "MACD 信号马丁加仓和止盈退出策略回归",
+      "checks": [
+        "核查历史信号偏移、加仓倍数和上限、成交后订单状态及风控、结果提取和测试断言"
+      ],
+      "callers_or_tests": [
+        "test_206_0205_1149_terminator_v2_0 → build_cerebro → TerminatorV20Strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐行静态检查；最大加仓前停损未设置是否为原策略意图待外部合同确认"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0068_0234_exp_x2macandle_mmrec.py",
+      "line_count": 642,
+      "sha256": "7c71b0d0576e9131baa3e39f0727aaf8aec95e4e824d559df96a6db021bdcb19",
+      "status": "reviewed",
+      "batch": "strategies14",
+      "read_ranges": [
+        [
+          1,
+          330
+        ],
+        [
+          331,
+          642
+        ]
+      ],
+      "responsibility": "X2MA 近似颜色信号、损失恢复仓位和 bracket 反手回归",
+      "checks": [
+        "核对近似指标调用、慢 feed 同步、pending_reverse 与 bracket 生命周期、损失统计及结果断言"
+      ],
+      "callers_or_tests": [
+        "test_68_0068_0234_exp_x2macandle_mmrec → main → ExpX2MACandleMMRecStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐函数检查；非 LOT 模式的风险单位需与来源合同核对，未作为确定缺陷"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0075_0784_dvd_level.py",
+      "line_count": 632,
+      "sha256": "0e12504ce5ebe1b8d993061de2f46e289917be4d0ecdc67b707257b343c02d73",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0230_simple_connorsrsi_sp500.py",
+      "line_count": 617,
+      "sha256": "b22808399359f8a19836872f52e221725da8ff24d1d524ee03745ebac4220620",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0248_0722_angry_bird_scalping.py",
+      "line_count": 612,
+      "sha256": "3df6cff08dcea21450bc2c0ea422ab0db2731e7167dbe92b0fe06b83c834c837",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0103_0301_cci_and_martin.py",
+      "line_count": 598,
+      "sha256": "0998d228d1de2471361b65a41a63d2f2b0e2d37a6a76bd8d761f974eb0218f84",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0073_0245_exp_iin_ma_signal.py",
+      "line_count": 594,
+      "sha256": "26368aedfab9cd28c9a59e7f40b453856ade2b468698a66ba0a08aa462e06f99",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/test_0008_0187_rnn.py",
+      "line_count": 585,
+      "sha256": "c1712c5411cc736e48c7e651308debb8beae2e5e112d5e70f4ebbb86c3fa3846",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0023_lowvol_momentum_value_momentum.py",
+      "line_count": 578,
+      "sha256": "ab6977dad280fdeb68a608fd90dfc472a0eaf0dd6b295df106e3bd4d72e2412e",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0293_1216_beginner.py",
+      "line_count": 570,
+      "sha256": "abbbc5ab25e26d12b82a8d3f7f7c2d9da5826cc511a843b073c249ec8d782291",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0026_momentum_combination_strategy.py",
+      "line_count": 560,
+      "sha256": "68b2988f64c874e3d3f167385f94e6317fbb1ca5c899a6216c9c7ee7066ddb7b",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0170_1348_alligator.py",
+      "line_count": 551,
+      "sha256": "f083cb2e0bd7470ccf21618d7cfa381dc43f58b29bdbd98e9eb87b8715534f0a",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0012_gold_momentum_rotation.py",
+      "line_count": 545,
+      "sha256": "6172d1085ffed6db5719145a7803f9c54a8e7e9aa3cfc5ba54c7f136224aadb9",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0211_1164_gpftcpivotstop.py",
+      "line_count": 537,
+      "sha256": "0ff77cb983549cfd6442b10c567376074a0f1bc0ece1074e1024ba4dac59e4b1",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0318_1287_linear_reg_slope_v2.py",
+      "line_count": 529,
+      "sha256": "8a54ae2f48cf1723b61d03f24ee182a111ac56b8da0af6effdf694a91b683745",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0020_0765_simplest_hedging_ea.py",
+      "line_count": 521,
+      "sha256": "bc7e1baf0c76edf2bdf44ddb38c3ff3351c9f12deb2a0e8fa6efadc6e2683d1a",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_21_the_strategy.py",
+      "line_count": 517,
+      "sha256": "81582eba6e1ad701330e6733b9c29385d770dcd436019f712583b22393b8823d",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0131_1210_candle_trend.py",
+      "line_count": 514,
+      "sha256": "90a76d52f74a63a9322ed461505dfcc0e3c1b668ff4de0ed0c5fc541adde0ff3",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0143_1267_color_schaff_trend_cycle.py",
+      "line_count": 501,
+      "sha256": "af6f1cfb02774059d3f55c6d8184d2c50467478059f653d482aaae1aa509c5a8",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0005_gold_time_series_momentum.py",
+      "line_count": 497,
+      "sha256": "0a780e3bdee640c2e3543d3ed28b8adaf63198abbc406fdd7dddcf81ca554545",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0174_death_cross_reverse.py",
+      "line_count": 490,
+      "sha256": "6d78dff7ca82dec64a9fef23217100bc32cf966daded19ee35fc92a443e7bca6",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0017_metal_inventory_strategy.py",
+      "line_count": 484,
+      "sha256": "a9c08fa497d3319d53ec35062d5765570fee7b9e1dcf5534ea46960249c4cfe7",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/grid_trading/test_0002_very_blonde_system.py",
+      "line_count": 477,
+      "sha256": "4af5cd067d6df013b3cc6cd6fe595d2ff38cb32b2af710ce545c289440655149",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0003_52_week_high_effect.py",
+      "line_count": 473,
+      "sha256": "3b326548197f06d460cdb18fb4acce9ba80b7018614709f6cfc7cf132a16f028",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0024_mean_reversion_guide.py",
+      "line_count": 464,
+      "sha256": "823e27c54cb86d7dde666bf17118e439aa1a68af4720551b5ff9c44aad136eec",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0087_0911_sidus.py",
+      "line_count": 462,
+      "sha256": "a581e69773341154cdf5f0fc9f50332defec2ffe32a207971eddae7322cd129a",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0025_0490_breakthrough_bb.py",
+      "line_count": 451,
+      "sha256": "275b57c5718b14324ae35670d60daf390b6cc01d08a235fe1ecb892df1f2edad",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0028_rsi_oversold_reversal.py",
+      "line_count": 444,
+      "sha256": "221bcf787b2a1a791d60ec2a43fe0b4089b40a14905eba1cc563f7f8b5fd1451",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0043_dead_cat_bounce.py",
+      "line_count": 444,
+      "sha256": "ac2ddced1769bf6f026c8710d9684e8839bb34852bb90399429e1203cac349d6",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/sentiment/test_22_fear_greed_strategy.py",
+      "line_count": 431,
+      "sha256": "0b91bef1c6f3b6191896c4b84047a5aa41d42c36b7f2aa4f14d5c0631f4d558b",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0140_1257_atr_trailing.py",
+      "line_count": 425,
+      "sha256": "a7e506ec8f97db88fff41afbdbfbe597ac2b68797ea1c276d90952909e1d65e3",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0128_1193_dual_trix.py",
+      "line_count": 407,
+      "sha256": "be3cc155add945f83a63826749bf0cd4ffeb04223267b6d2ad63a265556c7c13",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_27_boll_reverser_strategy.py",
+      "line_count": 395,
+      "sha256": "33b6917c20ac1295ca85640625e923ef6e736c9bac327ab32eb949556c8cf773",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0013_arima_garch_gold_strategy.py",
+      "line_count": 335,
+      "sha256": "ae54098ae00bae392e1091e0b75d0c069b8cb963a0b23bed8d02d991fbca50db",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_06_macd_ema_fase_strategy.py",
+      "line_count": 308,
+      "sha256": "0967d97792985d8d464926659ea4c353b93cf993a1531d218359115d689d0f02",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_71_double_sevens_strategy.py",
+      "line_count": 282,
+      "sha256": "3f1eff9fcff9c452bb110eaad110fb97802378dc826269bde98d6d3de5120592",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/breakout/test_115_volume_breakout_strategy.py",
+      "line_count": 245,
+      "sha256": "7d9ea48be92f3a2beff7157ae789465a3fadd59df0b8854a3bebc98a3a4d6eb4",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/test_114_supertrend_rsi_strategy.py",
+      "line_count": 228,
+      "sha256": "bf4ddafec106d3f71e2523966b25af1e19d00e9cffb7b790723bb636d08298c0",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0058_factor_market_cycles_strategy.py",
+      "line_count": 212,
+      "sha256": "4b8b09e91721adb43cfdf64bcd2f36d33dc1ee7a57c82d9e93ce31aa9d05c03c",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/order_types/test_61_order_close.py",
+      "line_count": 187,
+      "sha256": "6fd56b15c439e164d02b2d5af81206801332b5d6b024eb075dee6e5acbdd062e",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0249_0852_adxdmi.py",
+      "line_count": 168,
+      "sha256": "69d2f5066fa0e89e0a72f05d07b08ccfa311493ed7cdfbb367ce4014a82a5c3f",
+      "status": "excluded_by_user",
+      "batch": "strategies14",
+      "read_ranges": [],
+      "conclusion": "用户要求为节省时间不审查 tests 文件；本文件未审查"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategies14-01",
+      "title": "BvsB 反向信号只平仓不会反手",
+      "path": "tests/functional/strategies/trend_following/test_0265_1079_bvsb.py",
+      "start_line": 406,
+      "end_line": 425,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "持有空仓时出现 buy_open 且 sell_close 开启；多仓出现 sell_open 同理",
+      "call_chain": "next 将 last_signal_dt 更新为当前信号时点，先匹配平仓并 return；订单完成后同一信号时间通过 406-408 行直接返回，没有缓存反向入场意图。",
+      "evidence": "源码 403-425 和 notify_order:432-456；策略文档明确对反向信号 reversing on opposite signals。",
+      "impact": "回测策略把本应平仓并反向开仓的信号只执行平仓，错过整段反向持仓，导致收益与持仓回归基准失真。",
+      "fix": "将反手意图挂在待完成平仓之上，确认成交后再触发反向订单；处理拒单和部分成交。",
+      "acceptance": "合成两根 H4 交叉、M15 买卖分别验证平仓后反向开仓，拒单不误开；检查信号去重不会吞掉反手。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0042_0046_the_rsi_engine.py",
+      "line": 321,
+      "detail": "追踪止损直接 cancel bracket stop 并单独下新 Stop；需合成验证兄弟止盈子单是否被取消及仓位提前平仓后新 stop 是否仍有效，暂不认定。"
+    }
+  ],
+  "checks": [],
+  "gaps": [
+    "用户调整范围后停止，39 个未审 tests 文件排除；不代表通过。"
+  ]
+}

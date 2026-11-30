@@ -1,0 +1,8 @@
+import asyncio
+from types import SimpleNamespace
+from backtrader.stores.btapistore._store_reconciliation import _invoke_sdk_reconciliation, _project_reconciliation_result_async
+async def main():
+    for name, action in [('invoke', _invoke_sdk_reconciliation(SimpleNamespace(), {})), ('project', _project_reconciliation_result_async(SimpleNamespace(),None,None,None,None,None,command={}))]:
+        try: await action
+        except Exception as e: print(name, type(e).__name__, str(e))
+asyncio.run(main())

@@ -1,0 +1,12 @@
+import backtrader as bt
+import pandas as pd,math
+class S(bt.Strategy):
+ def __init__(self): self.x=bt.ind.TrixSignal(self.data.close,period=3,sigperiod=3)
+ def stop(self):
+  t=list(self.x.trix.array);s=list(self.x.signal.array); print('trix',t,'signal',s)
+  valid=[v for v in t if math.isfinite(v)];ref=sum(valid[:3])/3
+  for v in valid[3:]:ref=0.5*ref+0.5*v
+  print('expected EMA last',ref)
+v=[10,12,11,17,15,20,18,25,21,30,26,35,30,42,36];df=pd.DataFrame({'open':v,'high':v,'low':v,'close':v,'volume':[1]*len(v)},index=pd.date_range('2020-01-01',periods=len(v)))
+for once in (False,True):
+ print('runonce',once);c=bt.Cerebro(runonce=once,stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.run()

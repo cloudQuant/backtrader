@@ -1,0 +1,760 @@
+{
+  "batch": "strategies20",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0220_1224_color_non_lag_dot_macd.py",
+      "line_count": 798,
+      "sha256": "2f18293a62257efc9f5a1665d255a556e71445481c43bd43a40fe044d9a9e76c",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "2f18293a62257efc9f5a1665d255a556e71445481c43bd43a40fe044d9a9e76c",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0022_0173_rsi_expert_v2_0.py",
+      "line_count": 772,
+      "sha256": "9fb5e94d4f147987eb00270530252691188b3d6932c580882432d49f44bfa9a1",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "9fb5e94d4f147987eb00270530252691188b3d6932c580882432d49f44bfa9a1",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0108_1023_color_schaff_momentum_trend_cycle.py",
+      "line_count": 741,
+      "sha256": "f2e5473839aaebbad8feb3857a9ccbbd4247ad0256865dfc922cc48c06abc2bf",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "f2e5473839aaebbad8feb3857a9ccbbd4247ad0256865dfc922cc48c06abc2bf",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0016_0036_breakout_strategy_with_prop_firm_helper_functions.py",
+      "line_count": 718,
+      "sha256": "9453ec870a6d56984cfd253b56e0f95381c1e614f1aa962f56d3283a881611af",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "9453ec870a6d56984cfd253b56e0f95381c1e614f1aa962f56d3283a881611af",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0285_1171_jolly_roger.py",
+      "line_count": 698,
+      "sha256": "3aa848aa25127f8502afe01bbb0ef17036897c566cdea198e6641f7c6ad50352",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "3aa848aa25127f8502afe01bbb0ef17036897c566cdea198e6641f7c6ad50352",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0032_1054_range_expansion_index.py",
+      "line_count": 688,
+      "sha256": "9723f0cbe8d2ffb5327db77446d850b4f827813703d005499e7b8b23e3e07221",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "9723f0cbe8d2ffb5327db77446d850b4f827813703d005499e7b8b23e3e07221",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0194_0417_fx_chaos_scalp.py",
+      "line_count": 667,
+      "sha256": "e0712a5bd3680ec5f19b5d55b9eb2c64efe7fb306e96a9c9eaa80fb94ec7a8e8",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "e0712a5bd3680ec5f19b5d55b9eb2c64efe7fb306e96a9c9eaa80fb94ec7a8e8",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0012_arttrader_v1_5.py",
+      "line_count": 653,
+      "sha256": "955018afdc590f1ac6b059784078e3ba9d127f3a59953d58f3b127c6b56f060b",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "955018afdc590f1ac6b059784078e3ba9d127f3a59953d58f3b127c6b56f060b",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0120_0387_exp_average_change_candle.py",
+      "line_count": 644,
+      "sha256": "0fd123966cd0a56ebda4087bea91e2069e47f0920d874aa8917f275e1edf246a",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "0fd123966cd0a56ebda4087bea91e2069e47f0920d874aa8917f275e1edf246a",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0066_0695_5_8_macross.py",
+      "line_count": 631,
+      "sha256": "c2e1a7b175e4d6aa11198a96e0e7ff40971756e2fc766ac55e0606ee85940f0e",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "c2e1a7b175e4d6aa11198a96e0e7ff40971756e2fc766ac55e0606ee85940f0e",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0301_1108_blau_ergodic.py",
+      "line_count": 617,
+      "sha256": "3e50750186745f06fccc83c177699701350d11db2144650f5a4c66d4724badd6",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "3e50750186745f06fccc83c177699701350d11db2144650f5a4c66d4724badd6",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0180_0137_bulls_bears_eyes_ea.py",
+      "line_count": 612,
+      "sha256": "1350897ce752f2b4517a8bba2e7669a5e716248328b0513a8cdc3bcf746c104f",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "1350897ce752f2b4517a8bba2e7669a5e716248328b0513a8cdc3bcf746c104f",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0175_0779_exp_rsi.py",
+      "line_count": 597,
+      "sha256": "ddaab7a388c11ef440cab6ad52a3460316864da24bcf922fa33a867e506591cf",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "ddaab7a388c11ef440cab6ad52a3460316864da24bcf922fa33a867e506591cf",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0093_0928_rvi_histogram.py",
+      "line_count": 596,
+      "sha256": "a3cd6f7df8717505c5559d157c107c56e3299036077607ab8b2d9c93a8f01e89",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "a3cd6f7df8717505c5559d157c107c56e3299036077607ab8b2d9c93a8f01e89",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0122_0389_exp_2xma_ichimoku_oscillator.py",
+      "line_count": 583,
+      "sha256": "e823dff9438c740edaf2344bfc62833bc3979d41bb0d973af62c8dd767bf332b",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "e823dff9438c740edaf2344bfc62833bc3979d41bb0d973af62c8dd767bf332b",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0286_1186_20_200_pips.py",
+      "line_count": 581,
+      "sha256": "373ece469c440c5eaf17b85c723a42981ab8584306b75be64b6dde1fe62eb646",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "373ece469c440c5eaf17b85c723a42981ab8584306b75be64b6dde1fe62eb646",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0319_1286_ultra_wpr.py",
+      "line_count": 565,
+      "sha256": "1f954a467708caeae65cc43ae0820a222c352baded8ec4c46f8331c6e0328822",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "1f954a467708caeae65cc43ae0820a222c352baded8ec4c46f8331c6e0328822",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0012_cbi_bullish_signal.py",
+      "line_count": 563,
+      "sha256": "bf45e1d896c2af1a645d04eeed205cb74ba89ad9f0496bee486d0521f6ed270f",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "bf45e1d896c2af1a645d04eeed205cb74ba89ad9f0496bee486d0521f6ed270f",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0014_0375_modified_moving_averages.py",
+      "line_count": 550,
+      "sha256": "0c91f348df87b35c065b0e409e52fea5b19260ec3b9e0f4919c399b202305aa4",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "0c91f348df87b35c065b0e409e52fea5b19260ec3b9e0f4919c399b202305aa4",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0177_0795_exp_3sto.py",
+      "line_count": 549,
+      "sha256": "58d6af9a3f314257b652123dc2571125e95429f4668477c3b22e3a60d08df142",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "58d6af9a3f314257b652123dc2571125e95429f4668477c3b22e3a60d08df142",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0010_composite_asset_allocation.py",
+      "line_count": 532,
+      "sha256": "885b5b901b399f15bb3efa26208c58a648d450d73d4113b8e11f42b8a6021a71",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "885b5b901b399f15bb3efa26208c58a648d450d73d4113b8e11f42b8a6021a71",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0018_0402_seasonal_trading_strategy.py",
+      "line_count": 531,
+      "sha256": "b69ed740c26b4d1a4b9bca17ae344a1dd92ff31c91dbf8475863d35a57e78ef9",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "b69ed740c26b4d1a4b9bca17ae344a1dd92ff31c91dbf8475863d35a57e78ef9",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0033_0787_open_ticks.py",
+      "line_count": 520,
+      "sha256": "53efd04146410e6b53a6f8b539cc05a8a010b2897f97494ffa51c5fddddcc055",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "53efd04146410e6b53a6f8b539cc05a8a010b2897f97494ffa51c5fddddcc055",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0306_1123_renko_line_break_vs_rsi_ea.py",
+      "line_count": 519,
+      "sha256": "ce22c1d35c566769bceadaba36eef236b76147ec53239fb91405d03421cb05d4",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "ce22c1d35c566769bceadaba36eef236b76147ec53239fb91405d03421cb05d4",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0274_1102_bw_wiseman_1.py",
+      "line_count": 511,
+      "sha256": "b352f5fe3428cc4fdd69218b16e39bc7ac8055399f1ed6b5231b3d3c5702a4ee",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "b352f5fe3428cc4fdd69218b16e39bc7ac8055399f1ed6b5231b3d3c5702a4ee",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0012_0275_seasonal_flip.py",
+      "line_count": 502,
+      "sha256": "857aa0d173cb2b85abded20ca282021263321fe3235ecb63e838f8cbb4b6391b",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "857aa0d173cb2b85abded20ca282021263321fe3235ecb63e838f8cbb4b6391b",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0034_weekly_reversal.py",
+      "line_count": 499,
+      "sha256": "49f1bc285e3b664e143c3e01aa1d75e6fccf9540951f43f60e85e790141f7b9f",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "49f1bc285e3b664e143c3e01aa1d75e6fccf9540951f43f60e85e790141f7b9f",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0011_fast_trend_following.py",
+      "line_count": 489,
+      "sha256": "249f44164bfc19994c076fa302b4ad75d9060b4e3d9c1baef156682c474838fe",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "249f44164bfc19994c076fa302b4ad75d9060b4e3d9c1baef156682c474838fe",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0037_min_profit_mean_reversion.py",
+      "line_count": 483,
+      "sha256": "65bea287d52025dd80fa80b9b9e21a3b1c8a03a95a5466d2ab83359f8d3b1048",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "65bea287d52025dd80fa80b9b9e21a3b1c8a03a95a5466d2ab83359f8d3b1048",
+      "read_ranges": [],
+      "conclusion": "用户要求不再审核 tests 文件；不声称完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0054_lrema_strategy.py",
+      "line_count": 479,
+      "sha256": "5a63b23c1d03680be1c633cdc04d194ec9dd048ba831590026b081a041683701",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "5a63b23c1d03680be1c633cdc04d194ec9dd048ba831590026b081a041683701",
+      "read_ranges": [
+        [
+          1,
+          479
+        ]
+      ],
+      "conclusion": "范围变更前全文已读，语义审查与证据核实未完成；按用户要求停止，未纳入完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0020_0698_silvertrend_v3.py",
+      "line_count": 471,
+      "sha256": "80246d8a4eb9635a1f0065ae70de5593e2461a27b6332635c87009583ce7ef9c",
+      "status": "excluded_by_user",
+      "batch": "strategies20",
+      "actual_sha256": "80246d8a4eb9635a1f0065ae70de5593e2461a27b6332635c87009583ce7ef9c",
+      "read_ranges": [
+        [
+          1,
+          471
+        ]
+      ],
+      "conclusion": "范围变更前全文已读，语义审查与证据核实未完成；按用户要求停止，未纳入完成审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0243_0565_icci_ima.py",
+      "line_count": 468,
+      "sha256": "f2f5b9ab3fe7fb3b67519c12ef819d227d2e09c13271c275d0601f1de4f1e37e",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "f2f5b9ab3fe7fb3b67519c12ef819d227d2e09c13271c275d0601f1de4f1e37e",
+      "read_ranges": [
+        [
+          1,
+          468
+        ]
+      ],
+      "responsibility": "CCI 平滑与均线策略",
+      "checks": [
+        "检查历史信号、止损、资金管理及回归断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0245_0622_trade_on_qualified_rsi.py",
+      "line_count": 456,
+      "sha256": "3c2f82db20581d43b64695b38199c021dc602e218c0c7d6f7230faebfd519e00",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "3c2f82db20581d43b64695b38199c021dc602e218c0c7d6f7230faebfd519e00",
+      "read_ranges": [
+        [
+          1,
+          456
+        ]
+      ],
+      "responsibility": "RSI 确认与动态止损策略",
+      "checks": [
+        "检查信号历史、止损状态及断言；包装吞异常"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [
+        "strategies20-01"
+      ],
+      "conclusion": "完整阅读；未运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0015_1204_heiken_ashi.py",
+      "line_count": 453,
+      "sha256": "5925151115ecaf97f6102b30fb549b637c4781174c399278a92ecbe60cd67524",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "5925151115ecaf97f6102b30fb549b637c4781174c399278a92ecbe60cd67524",
+      "read_ranges": [
+        [
+          1,
+          453
+        ]
+      ],
+      "responsibility": "Heiken Ashi 收盘色变策略",
+      "checks": [
+        "检查平滑数值、颜色、订单及结果；包装吞异常"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [
+        "strategies20-01"
+      ],
+      "conclusion": "完整阅读；未运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0253_0903_nrtr_extr.py",
+      "line_count": 447,
+      "sha256": "7eba07d4ec9b3e938a79c01081a94d2e668c5ceabd6d69fc60be750cbb7cf239",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "7eba07d4ec9b3e938a79c01081a94d2e668c5ceabd6d69fc60be750cbb7cf239",
+      "read_ranges": [
+        [
+          1,
+          447
+        ]
+      ],
+      "responsibility": "NRTR 高周期信号策略",
+      "checks": [
+        "检查多周期、指标与例外吞并；run 的 print_report 未定义"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [
+        "strategies20-01"
+      ],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/sentiment/test_23_put_call_strategy.py",
+      "line_count": 441,
+      "sha256": "cee6a34e6550c0918d171c47c3327eee6158ca9bb662cc73dc514a3b3b3cfe9f",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "cee6a34e6550c0918d171c47c3327eee6158ca9bb662cc73dc514a3b3b3cfe9f",
+      "read_ranges": [
+        [
+          1,
+          441
+        ]
+      ],
+      "responsibility": "Put/Call 情绪策略",
+      "checks": [
+        "检查多行输入、买卖计数及两种 runonce 断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_03_two_ma.py",
+      "line_count": 435,
+      "sha256": "6364bc9b1defe2c89ef8bfeaa492da95ba3485e6e1f8c376e5cd53fe4ee3a7a4",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "6364bc9b1defe2c89ef8bfeaa492da95ba3485e6e1f8c376e5cd53fe4ee3a7a4",
+      "read_ranges": [
+        [
+          1,
+          435
+        ]
+      ],
+      "responsibility": "可转债双均线策略",
+      "checks": [
+        "检查两种 runonce 模式、成交和回归指标"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0026_index_mean_reversion.py",
+      "line_count": 419,
+      "sha256": "10e2efb57c5e6310400f83456ffd660345c9fea3d5a81a3c0bcd792d63824850",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "10e2efb57c5e6310400f83456ffd660345c9fea3d5a81a3c0bcd792d63824850",
+      "read_ranges": [
+        [
+          1,
+          419
+        ]
+      ],
+      "responsibility": "周度均值回归策略",
+      "checks": [
+        "检查周末信号、延迟、指标及历史结果"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0240_0516_greentrade.py",
+      "line_count": 415,
+      "sha256": "606dfd601331e45e03f3608d2c575b092887e0d4a6b76ed586e3d1b30e512b3e",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "606dfd601331e45e03f3608d2c575b092887e0d4a6b76ed586e3d1b30e512b3e",
+      "read_ranges": [
+        [
+          1,
+          415
+        ]
+      ],
+      "responsibility": "GreenTrade 分批持仓策略",
+      "checks": [
+        "检查跟踪分批退出、仓位和指标断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0017_0044_wpr_bb_atr.py",
+      "line_count": 382,
+      "sha256": "07a6412ed1e7994e332631eac2f31e8d49645a3830f220726cc9af55dc2094e6",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "07a6412ed1e7994e332631eac2f31e8d49645a3830f220726cc9af55dc2094e6",
+      "read_ranges": [
+        [
+          1,
+          382
+        ]
+      ],
+      "responsibility": "WPR/BB/ATR 内联策略",
+      "checks": [
+        "检查指标与回归包装；run 调用未定义 print_report 且测试吞异常"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [
+        "strategies20-01"
+      ],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0027_sar_adx_sma.py",
+      "line_count": 361,
+      "sha256": "c3813d08cad3f06557dde25de31147aeffe0e6027e8e6dc4663d6753fbc5a055",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "c3813d08cad3f06557dde25de31147aeffe0e6027e8e6dc4663d6753fbc5a055",
+      "read_ranges": [
+        [
+          1,
+          361
+        ]
+      ],
+      "responsibility": "SAR/ADX/SMA 内联指标策略",
+      "checks": [
+        "检查行情、交易及硬编码结果，发现捕获指标后吞异常"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [
+        "strategies20-01"
+      ],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0096_0976_laguerre_adx.py",
+      "line_count": 300,
+      "sha256": "a9286f168aa13097364d5f7051b26242318f2c0ec859d6fee8d38198c61edc89",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "a9286f168aa13097364d5f7051b26242318f2c0ec859d6fee8d38198c61edc89",
+      "read_ranges": [
+        [
+          1,
+          300
+        ]
+      ],
+      "responsibility": "Laguerre ADX 慢周期信号策略",
+      "checks": [
+        "检查新慢周期、止盈止损、反向订单和历史结果"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，仅合成验证，不运行历史数据。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_50_vwr_analyzer.py",
+      "line_count": 269,
+      "sha256": "c27dd48d14831382879b376fa62e037c4e6ccc25358b1dbe3c95d00b90ecfca4",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "c27dd48d14831382879b376fa62e037c4e6ccc25358b1dbe3c95d00b90ecfca4",
+      "read_ranges": [
+        [
+          1,
+          269
+        ]
+      ],
+      "responsibility": "VWR 策略及分析器参数化回归",
+      "checks": [
+        "runonce 双路径、指标与净值断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，未进行真实数据回放。"
+    },
+    {
+      "path": "tests/functional/strategies/forecasting/test_0001_arima_time_series_forecast.py",
+      "line_count": 248,
+      "sha256": "d1d836350490e4762a2bb75fd1e5f4e0b025ec4bb198a2c930dfac08e6ef0941",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "d1d836350490e4762a2bb75fd1e5f4e0b025ec4bb198a2c930dfac08e6ef0941",
+      "read_ranges": [
+        [
+          1,
+          248
+        ]
+      ],
+      "responsibility": "滚动 ARIMA 因子回归",
+      "checks": [
+        "训练区间截止、重训时序、仓位和硬编码指标断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，未进行真实数据回放。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0014_steve_cartwright_trader_camel_cci_macd.py",
+      "line_count": 224,
+      "sha256": "e1671dcf29b843375058966ef0c546fe1d197683f03ddf1b44302715ddbbdf94",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "e1671dcf29b843375058966ef0c546fe1d197683f03ddf1b44302715ddbbdf94",
+      "read_ranges": [
+        [
+          1,
+          224
+        ]
+      ],
+      "responsibility": "CCI/MACD/EMA 多指标策略回归",
+      "checks": [
+        "上一周期信号、止盈、下单与结果断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，未进行真实数据回放。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0053_high_inflation_factor_strategy.py",
+      "line_count": 216,
+      "sha256": "84193495e973e605f401471dedc3b5c40a5ba07bcb54a499b1ced55ca028647b",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "84193495e973e605f401471dedc3b5c40a5ba07bcb54a499b1ced55ca028647b",
+      "read_ranges": [
+        [
+          1,
+          216
+        ]
+      ],
+      "responsibility": "通胀代理因子轮动回归",
+      "checks": [
+        "输入交集、滚动收益因果、仓位与计数"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，未进行真实数据回放。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0077_0854_pchannel_system.py",
+      "line_count": 185,
+      "sha256": "d69f22e23e7e0c5eb25e609bac528d9411e8b10ff5dc354de724b073310c54d6",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "d69f22e23e7e0c5eb25e609bac528d9411e8b10ff5dc354de724b073310c54d6",
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "responsibility": "高周期通道回归",
+      "checks": [
+        "重采样完成时间、慢时钟处理及交易计数"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，未进行真实数据回放。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0027_1337_harami_cci.py",
+      "line_count": 171,
+      "sha256": "0ef1ae8bc45face29d216cee61333e122a336497dd5c9e4c518a03ff74e26214",
+      "status": "reviewed",
+      "batch": "strategies20",
+      "actual_sha256": "0ef1ae8bc45face29d216cee61333e122a336497dd5c9e4c518a03ff74e26214",
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "responsibility": "Harami、CCI 信号与 M15 策略回归",
+      "checks": [
+        "历史两根柱、阈值、订单与计数断言"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 入口及断言"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读，未进行真实数据回放。"
+    }
+  ],
+  "count": 48,
+  "lines": 24249,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/strategies20-rules.json",
+  "status": "stopped_by_user_scope_change",
+  "findings": [
+    {
+      "id": "strategies20-01",
+      "title": "回归包装在捕获指标后吞掉运行异常，掩盖缺失的报告函数",
+      "path": "tests/functional/strategies/trend_following/test_0017_0044_wpr_bb_atr.py",
+      "start_line": 339,
+      "end_line": 346,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "执行的 run 在 extract_metrics 返回后抛异常；本例 run() 第 276 行调用未定义 print_report。",
+      "call_chain": "test_17_0017_0044_wpr_bb_atr -> hook extract_metrics 记录指标 -> _invoke_strategy_main -> run -> print_report NameError -> except Exception 在已有 metrics 时吞并 -> 固定指标断言。SAR/ADX/SMA 文件相同包装亦吞指标生成之后异常。；NRTR 文件同样调用不存在的 print_report 且捕获后吞异常。",
+      "evidence": "离线 probe 保留实际测试包装和全部断言、替身 run 调用被 hook 的 extract_metrics 后抛 RuntimeError，测试返回成功；源文件 print_report 无定义。",
+      "impact": "测试可报告通过，即便 run 在结果提取后异常退出；策略指标先前已计算，因此不宣称所有策略计算均未执行。",
+      "fix": "测试强制被调用入口正常返回并传播异常；补全或移除未定义 report 调用，对共享生成器同步修改。",
+      "acceptance": "模拟指标提取后异常时测试必须失败，入口正常完成且指标正确时通过；验证 monkeypatch 在异常后恢复。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies20_repro_swallow.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "strategies20_repro_swallow.py",
+      "result": "模拟指标后抛异常，真实回归包装仍通过所有断言"
+    }
+  ],
+  "gaps": [
+    "用户最新指示不再审核 tests 文件；剩余 31 项标记 excluded_by_user，未完成审查，不能据此声称全批覆盖。"
+  ]
+}

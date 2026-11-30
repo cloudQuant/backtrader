@@ -1,0 +1,4 @@
+managed_execution_active TypeError 'property' object is not callable
+service_execution_group_active TypeError 'property' object is not callable
+attach_managed_execution_adapter TypeError attach_managed_execution_adapter() missing 1 required positional argument: 'adapter'
+bind_strategy_execution_group TypeError bind_strategy_execution_group() missing 1 required positional argument: 'broker'

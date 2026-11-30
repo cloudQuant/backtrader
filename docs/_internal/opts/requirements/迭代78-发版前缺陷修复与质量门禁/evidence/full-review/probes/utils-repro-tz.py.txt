@@ -1,0 +1,7 @@
+from datetime import timezone,datetime
+import pandas as pd
+import backtrader as bt
+f=bt.feeds.PandasData(dataname=pd.DataFrame({'open':[1],'high':[1],'low':[1],'close':[1],'volume':[1]},index=[datetime(2024,1,1)]),tz=timezone.utc)
+c=bt.Cerebro();c.adddata(f);c.addstrategy(bt.Strategy)
+try: c.run()
+except Exception as exc: print(type(exc).__name__,str(exc))

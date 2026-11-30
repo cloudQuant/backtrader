@@ -1,0 +1,20 @@
+from datetime import date, datetime, timezone
+from types import SimpleNamespace
+from backtrader.feeds.btapifeed.base_btapi_feed import BtApiFeed
+UTC=timezone.utc
+class Store:
+    _gateway_mode=False
+    def __init__(self): self.asked=[]
+    def trading_calendar_query(self, route, **kw):
+        day=kw['trading_day']; self.asked.append(day)
+        if day == date(2026,11,30):
+            windows=(SimpleNamespace(start_utc=datetime(2026,11,27,13,tzinfo=UTC),end_utc=datetime(2026,11,27,15,tzinfo=UTC),window_id='monday-night',phase='trading'),)
+        else:
+            windows=(SimpleNamespace(start_utc=datetime(2026,11,27,1,tzinfo=UTC),end_utc=datetime(2026,11,27,7,tzinfo=UTC),window_id='friday-day',phase='trading'),)
+        return SimpleNamespace(status='COMPLETE',reason='EXPLICIT_DATA',windows=windows,source_ids=('fixture',),calendar_ref='cal',publication_id='v1',content_sha256='x',coverage_status='COMPLETE',source_classification='fixture',environment='SIMULATION_ONLY',bound='NOT_BOUND',account_use='NOT_AUTHORIZED',trading_day_transition='NOT_PROVEN',version_sha256='x')
+f=BtApiFeed(dataname='SA',backfill_start=False,calendar_route='route',calendar_venue='CZCE',calendar_kind='future',calendar_product='SA',calendar_contract='SA701')
+s=Store(); f.store=s
+start=datetime(2026,11,27,13,10,tzinfo=UTC); end=datetime(2026,11,27,14,0,tzinfo=UTC)
+r=f.trading_windows(start,end)
+print('calendar days queried:',s.asked,'status:',r.status,'reason:',r.reason,'windows:',r.windows)
+print('known Monday window:',s.trading_calendar_query('route', trading_day=date(2026,11,30)).windows)

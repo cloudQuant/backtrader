@@ -1,0 +1,15 @@
+import ast
+from types import SimpleNamespace
+from pathlib import Path
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+path='examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_test.py'
+tree=ast.parse(Path(path).read_text()); f=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='plot_equity_curve')
+ns={'pd':pd,'go':go,'make_subplots':make_subplots};exec(compile(ast.Module(body=[f],type_ignores=[]),path,'exec'),ns)
+t=pd.Timestamp('2025-01-01'); s=SimpleNamespace(dates=[t],equity_curve=[1000000],position_history=[0]);p=pd.DataFrame({'open':[1],'high':[1],'low':[1],'close':[1],'volume':[1]},index=pd.DatetimeIndex([t],name='Date'))
+go.Figure.show=lambda self: None
+try:
+ fig=ns['plot_equity_curve'](s,p)
+ print([(x.name,x.yaxis) for x in fig.data]);print([(k,getattr(fig.layout,k).title.text) for k in ['yaxis','yaxis2','yaxis3']])
+except Exception as e: print(type(e).__name__,str(e))

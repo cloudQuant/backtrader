@@ -1,0 +1,12 @@
+import pandas as pd
+import backtrader as bt
+
+def feed(dates,prices):
+ df=pd.DataFrame({'open':prices,'high':prices,'low':prices,'close':prices,'volume':[1]*len(prices)},index=pd.to_datetime(dates))
+ return bt.feeds.PandasData(dataname=df)
+class S(bt.Strategy):
+ def next(self): print('delivered',self.data.datetime.date(),self.data.close[0])
+def cond(a,b):
+ print('checkcondition old',a.datetime.date(),'new',b.datetime.date(),'new close',b.close[0]);return True
+old=feed(['2024-01-01','2024-01-02'],[10,11]);new=feed(['2024-01-03','2024-01-04'],[20,21]);d=bt.feeds.RollOver(old,new,checkdate=lambda dt,d:True,checkcondition=cond)
+c=bt.Cerebro(stdstats=False);c.adddata(d);c.addstrategy(S);c.run(runonce=False)

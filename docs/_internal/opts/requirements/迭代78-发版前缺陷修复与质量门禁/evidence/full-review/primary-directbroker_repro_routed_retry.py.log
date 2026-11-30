@@ -1,0 +1,2 @@
+after_failed_callback 1.0 0
+after_retry 2.0 1.0 Partial

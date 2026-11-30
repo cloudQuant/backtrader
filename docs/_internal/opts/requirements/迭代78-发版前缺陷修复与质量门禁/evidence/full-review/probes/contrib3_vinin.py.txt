@@ -1,0 +1,13 @@
+import backtrader as bt
+import pandas as pd, math
+n=100
+v=[100+math.sin(i*.3)*8+i*.03 for i in range(n)]
+f=pd.DataFrame({'open':v,'high':[x+1 for x in v],'low':[x-1 for x in v],'close':v,'volume':[10]*n},index=pd.date_range('2020-01-01',periods=n))
+class S(bt.Strategy):
+ def __init__(self):
+  self.a=bt.ind.VininITrendIndicator(ma_method2='sma',length1=2,ma_step=2,ma_count=3,length2=4)
+  self.b=bt.ind.VininITrendIndicator(ma_method2='ema',length1=2,ma_step=2,ma_count=3,length2=4)
+  self.out=[]
+ def next(self): self.out.append((float(self.a[0]),float(self.b[0])))
+c=bt.Cerebro();c.adddata(bt.feeds.PandasData(dataname=f));c.addstrategy(S)
+r=c.run(runonce=False)[0]; print('count',len(r.out),'different',sum(abs(a-b)>1e-9 for a,b in r.out),'sample',r.out[-8:])

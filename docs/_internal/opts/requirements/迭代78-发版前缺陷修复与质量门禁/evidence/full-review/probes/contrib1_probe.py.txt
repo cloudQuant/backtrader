@@ -1,0 +1,13 @@
+import backtrader as bt
+import pandas as pd
+idx=pd.date_range('2020-01-01',periods=100)
+df=pd.DataFrame(dict(open=[100.]*100,high=[100.]*100,low=[100.]*100,close=[100.]*100,volume=[1.]*100,openinterest=[0.]*100),index=idx)
+for name in ['KAMAIndicator','SmoothedRelativeVigorIndex']:
+ for once in (False,True):
+  class S(bt.Strategy):
+   def __init__(self): self.ind=getattr(bt.indicators,name)(self.data)
+   def next(self):
+    if len(self)==self.ind._minperiod: print(name,once,'first',len(self),self.ind[0])
+  c=bt.Cerebro(runonce=once);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S)
+  try: c.run()
+  except Exception as e: print(name,once,type(e).__name__,str(e))

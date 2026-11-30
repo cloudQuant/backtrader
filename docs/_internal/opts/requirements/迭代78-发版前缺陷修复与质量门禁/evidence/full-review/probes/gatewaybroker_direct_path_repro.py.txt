@@ -1,0 +1,22 @@
+from types import SimpleNamespace
+from backtrader.brokers.btapibroker import _btapi_gateway_notifications as n
+
+class Host:
+    def local_order_notifications(self):
+        return {'k': {'status': 'pending', 'notification_id': 'submitted-id'}}
+class Order:
+    Submitted=1; Rejected=8; Canceled=5
+    status=Rejected
+    executed=SimpleNamespace(size=0)
+    info={}
+    notification_id='submitted-id'
+class B:
+    def _gateway_binding(self, strategy): return self.binding
+    def _gateway_request(self,binding,order): return 'k'
+b=B(); b.binding=SimpleNamespace(active=None,replaying=False,fault=None,receipt=None,armed=None,host=Host())
+try:
+    n._gateway_validate_notification_entry(b, object(), Order())
+except ValueError as e:
+    print(type(e).__name__, str(e))
+else:
+    print('accepted unexpectedly')

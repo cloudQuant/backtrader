@@ -1,0 +1,966 @@
+{
+  "batch": "broker_common",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/brokers/__init__.py",
+      "sha256": "7987fce51ab9b0813f8aef4d3e96c5f8315b166ce0bc32b100606d41ff88e997",
+      "line_count": 34,
+      "actual_sha256": "7987fce51ab9b0813f8aef4d3e96c5f8315b166ce0bc32b100606d41ff88e997",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "延迟加载 Broker 公共导出",
+      "checks": [
+        "导出名和惰性解析"
+      ],
+      "callers_or_tests": [
+        "btapibroker 包与具体 Broker 模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/__init__.py",
+      "sha256": "50276b02f0a9ccab2d8aacb85ee60e538bf7adff4de1132cbcb466fba2236c95",
+      "line_count": 42,
+      "actual_sha256": "50276b02f0a9ccab2d8aacb85ee60e538bf7adff4de1132cbcb466fba2236c95",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "实盘 Broker 基类和模式入口",
+      "checks": [
+        "惰性具体类型避免循环导入"
+      ],
+      "callers_or_tests": [
+        "base_btapi_broker.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_account_positions.py",
+      "sha256": "20768a18fde5e24552e62e3e39e96fce26756da5bc686e7ea236236dc19fdf7d",
+      "line_count": 417,
+      "actual_sha256": "20768a18fde5e24552e62e3e39e96fce26756da5bc686e7ea236236dc19fdf7d",
+      "read_ranges": [
+        [
+          1,
+          417
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "持仓快照和余额投影",
+      "checks": [
+        "单位、方向、价格、instrument 身份及启动快照策略"
+      ],
+      "callers_or_tests": [
+        "_sync_positions / _sync_one_position"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_account_reads.py",
+      "sha256": "96d05946c57e99ce3a58bd2bd70d23ea2774a701ecf5f70d20ff084492f0403d",
+      "line_count": 616,
+      "actual_sha256": "96d05946c57e99ce3a58bd2bd70d23ea2774a701ecf5f70d20ff084492f0403d",
+      "read_ranges": [
+        [
+          1,
+          616
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Broker 账户与策略账本只读投影",
+      "checks": [
+        "校验策略身份、快照状态及 Gateway 未知财务数值"
+      ],
+      "callers_or_tests": [
+        "get_account_risk_snapshot / get_strategy_position"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_commands.py",
+      "sha256": "1b87b8f0c22e1ef4fa5576409d09eb184b6c2d2f3c4a6aba8381d39252a9c52f",
+      "line_count": 1399,
+      "actual_sha256": "1b87b8f0c22e1ef4fa5576409d09eb184b6c2d2f3c4a6aba8381d39252a9c52f",
+      "read_ranges": [
+        [
+          1,
+          1399
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "普通 Broker 订单提交、取消、定时重试和批量取消",
+      "checks": [
+        "准入、租约、确认、风险和批量候选的调用"
+      ],
+      "callers_or_tests": [
+        "BaseBtApiBroker.batch_cancel -> _batch_cancel_candidates"
+      ],
+      "finding_ids": [
+        "broker_common-03"
+      ],
+      "conclusion": "远端订单识别函数调用缺少参数，详见 broker_common-03。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_fills.py",
+      "sha256": "87e269429ea030092ba9a4aacf85f00bbe2c717b60ffd0b7d3dca827d7ba271c",
+      "line_count": 672,
+      "actual_sha256": "87e269429ea030092ba9a4aacf85f00bbe2c717b60ffd0b7d3dca827d7ba271c",
+      "read_ranges": [
+        [
+          1,
+          672
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "成交、费用修正、订单关联和双向持仓投影",
+      "checks": [
+        "成交终态证明、重复成交费用和买卖方向调用"
+      ],
+      "callers_or_tests": [
+        "_apply_dual_side_trade_update / _broker_updates._apply_trade_update_impl"
+      ],
+      "finding_ids": [
+        "broker_common-02"
+      ],
+      "conclusion": "双向持仓成交方向调用缺少参数，详见 broker_common-02。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_lifecycle.py",
+      "sha256": "6f082ffcc54f67cd9845f9924af13590b51cc1b6f7d671062dd9dec7ca847b17",
+      "line_count": 545,
+      "actual_sha256": "6f082ffcc54f67cd9845f9924af13590b51cc1b6f7d671062dd9dec7ca847b17",
+      "read_ranges": [
+        [
+          1,
+          545
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Broker 会话附加和有界停止",
+      "checks": [
+        "运行中订单、恢复、观察模式及 Store 状态投影"
+      ],
+      "callers_or_tests": [
+        "stop / _stop_live_resources"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_logging.py",
+      "sha256": "b8b21c59aeb78b8ce8b7c1540e3b0922979421364d062d7eafc707eeb3766ed3",
+      "line_count": 17,
+      "actual_sha256": "b8b21c59aeb78b8ce8b7c1540e3b0922979421364d062d7eafc707eeb3766ed3",
+      "read_ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "敏感信息脱敏及日志失败隔离",
+      "checks": [
+        "日志异常不会影响交易控制"
+      ],
+      "callers_or_tests": [
+        "各 Broker 辅助模块"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_managed.py",
+      "sha256": "e1b144c56bc5da0ace43d531e9967911ac84aaaff56a2b49f7f906b6270dbd60",
+      "line_count": 436,
+      "actual_sha256": "e1b144c56bc5da0ace43d531e9967911ac84aaaff56a2b49f7f906b6270dbd60",
+      "read_ranges": [
+        [
+          1,
+          436
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "托管订单提交、撤单、刷新和终态事实投影",
+      "checks": [
+        "预算公平轮询、未知状态和已应用 revision 防重"
+      ],
+      "callers_or_tests": [
+        "refresh_managed_orders / apply_confirmed_terminal_observation"
+      ],
+      "finding_ids": [
+        "broker_common-07"
+      ],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_projection.py",
+      "sha256": "11faa1979575d059308bd07a9028b9b9d7ec7af226a107c5f73a3563b8a12660",
+      "line_count": 915,
+      "actual_sha256": "11faa1979575d059308bd07a9028b9b9d7ec7af226a107c5f73a3563b8a12660",
+      "read_ranges": [
+        [
+          1,
+          915
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Broker 初始化、启动流程与拆分投影函数接线",
+      "checks": [
+        "启动身份、可选模式、状态冻结、异常失败关闭和模块别名"
+      ],
+      "callers_or_tests": [
+        "BaseBtApiBroker 委托 _broker_projection"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_recovery_control.py",
+      "sha256": "2d5e71ba4991ff5c3c69f81949cf37128e5952794b9de649ac9fea511fed2843",
+      "line_count": 253,
+      "actual_sha256": "2d5e71ba4991ff5c3c69f81949cf37128e5952794b9de649ac9fea511fed2843",
+      "read_ranges": [
+        [
+          1,
+          253
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "执行恢复计划验证与完成委托",
+      "checks": [
+        "校验订单清空、持仓与计划、恢复令牌及失败关闭"
+      ],
+      "callers_or_tests": [
+        "request_execution_recovery_completion；锁为 RLock"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_rules.py",
+      "sha256": "26c164b99af8af95a805adb9d01bc267dd158f82fa1e8c71d922b505336f085f",
+      "line_count": 459,
+      "actual_sha256": "26c164b99af8af95a805adb9d01bc267dd158f82fa1e8c71d922b505336f085f",
+      "read_ranges": [
+        [
+          1,
+          459
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "参数安全冻结与 SDK 规则/经济性决策投影",
+      "checks": [
+        "校验 position_mode 冻结、规则和经济性验证、失败关闭"
+      ],
+      "callers_or_tests": [
+        "_execution_rules_error / _validate_order"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_updates.py",
+      "sha256": "7ca277293a546edecd818bf91928bb4870d07d3045eec3f7e5ea86b5d716b8a1",
+      "line_count": 1473,
+      "actual_sha256": "7ca277293a546edecd818bf91928bb4870d07d3045eec3f7e5ea86b5d716b8a1",
+      "read_ranges": [
+        [
+          1,
+          1473
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Store 事件、订单成交和对账结果的 Broker 投影",
+      "checks": [
+        "回执认证、状态和成交身份、对账结果及重复去重"
+      ],
+      "callers_or_tests": [
+        "_apply_broker_update_row / _apply_order_reconciliation_completion"
+      ],
+      "finding_ids": [
+        "broker_common-02",
+        "broker_common-04"
+      ],
+      "conclusion": "关联双向成交及对账投影缺参；详见关联问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_owner_fence.py",
+      "sha256": "610e011b0b8a621b573ee565cbeb8a2815b0ced516e3e876689647100971445f",
+      "line_count": 259,
+      "actual_sha256": "610e011b0b8a621b573ee565cbeb8a2815b0ced516e3e876689647100971445f",
+      "read_ranges": [
+        [
+          1,
+          259
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "账户所有者分代租约控制",
+      "checks": [
+        "发送期间持有租约、未确认回执为 UNKNOWN"
+      ],
+      "callers_or_tests": [
+        "AccountOwnerDispatchFence / bind_account_owner"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+      "sha256": "4be5976a0135da26ab0a3e1e4fa905ffd7e3bb926c7a2c9f5379514081a17b7a",
+      "line_count": 516,
+      "actual_sha256": "4be5976a0135da26ab0a3e1e4fa905ffd7e3bb926c7a2c9f5379514081a17b7a",
+      "read_ranges": [
+        [
+          1,
+          516
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "SDK 对账快照到本地订单、成交、持仓及恢复栅栏投影",
+      "checks": [
+        "双轮快照一致性、订单关联、成交覆盖、持仓比较",
+        "中立字段函数调用及读取回调签名"
+      ],
+      "callers_or_tests": [
+        "record_reconciliation -> _apply_neutral_reconciliation_records"
+      ],
+      "finding_ids": [
+        "broker_common-04"
+      ],
+      "conclusion": "非空订单快照的订单投影缺参，详见 broker_common-04。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_recovery.py",
+      "sha256": "9f5b5921a70a227a39770590d75bad70dae4f115a76e62e6d98c77bd65c53af6",
+      "line_count": 1405,
+      "actual_sha256": "9f5b5921a70a227a39770590d75bad70dae4f115a76e62e6d98c77bd65c53af6",
+      "read_ranges": [
+        [
+          1,
+          1405
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "服务执行恢复的订单、成交、通知及策略上下文投影",
+      "checks": [
+        "journal receipt、归属与 event/quote 绑定、费用修正与恢复栅栏"
+      ],
+      "callers_or_tests": [
+        "_process_service_execution_recovery / service_execution_adapter"
+      ],
+      "finding_ids": [],
+      "conclusion": "V2 binding 新旧格式疑似不匹配，待核对 SDK journal 合同。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+      "sha256": "bd51dca26b29ba257a20f5f0a09ba1896e48ecdcdc7ec3993ef5b613fe9a6832",
+      "line_count": 1481,
+      "actual_sha256": "bd51dca26b29ba257a20f5f0a09ba1896e48ecdcdc7ec3993ef5b613fe9a6832",
+      "read_ranges": [
+        [
+          1,
+          1481
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "策略账本事件及订单、成交、费用通知恢复日志",
+      "checks": [
+        "回调成功后 ACK、费用更正 WAL、重放与不同 generation 隔离"
+      ],
+      "callers_or_tests": [
+        "Broker.notify / Strategy._addnotification / bind_strategy_notification_recovery"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_strategy_ledger.py",
+      "sha256": "25ac5d06d0b894b2f726e3c8f77210c8316d6bc4fd5facd1ddc9f509d9d66696",
+      "line_count": 308,
+      "actual_sha256": "25ac5d06d0b894b2f726e3c8f77210c8316d6bc4fd5facd1ddc9f509d9d66696",
+      "read_ranges": [
+        [
+          1,
+          308
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "策略账本与订单准入绑定",
+      "checks": [
+        "身份绑定、ledger 和 owner 栅栏、成交费用及未确认状态"
+      ],
+      "callers_or_tests": [
+        "bind_direct_strategy_ledger / _apply_ledger_status"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_execution_parent_projection.py",
+      "sha256": "fcb20ea4646d13efd9cdfb2b213df0e516ffe99226219fb14f707181822e8dc8",
+      "line_count": 1957,
+      "actual_sha256": "fcb20ea4646d13efd9cdfb2b213df0e516ffe99226219fb14f707181822e8dc8",
+      "read_ranges": [
+        [
+          1,
+          1957
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Execution 父子单状态、成交、撤单及完成事实的不可变投影",
+      "checks": [
+        "输入字段验证、父子身份、累计成交、终态与持久幂等"
+      ],
+      "callers_or_tests": [
+        "ExecutionRoutingApplication.poll；tests/unit/brokers/execution_parent"
+      ],
+      "finding_ids": [
+        "broker_common-05"
+      ],
+      "conclusion": "必填字段检测问题见 broker_common-05；completion 先于 fills 的语义待合同裁定。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+      "sha256": "ac37df867224d470140b57aa998ce2b795478bff5e9a302c2076fbee5867f5a9",
+      "line_count": 829,
+      "actual_sha256": "ac37df867224d470140b57aa998ce2b795478bff5e9a302c2076fbee5867f5a9",
+      "read_ranges": [
+        [
+          1,
+          829
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Execution 父单事实轮询及 Backtrader 订单、通知和持仓投影应用",
+      "checks": [
+        "注册绑定、轮询预算、投影幂等及恢复字段校验"
+      ],
+      "callers_or_tests": [
+        "_direct_execution_projection.py:226,564 调用 register"
+      ],
+      "finding_ids": [
+        "broker_common-05"
+      ],
+      "conclusion": "必填字段检测不完整，详见 broker_common-05。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+      "sha256": "b1a0f740f6d3fc2887091f6e43175e73ec5ba646b772f130d787c3fe684b8afa",
+      "line_count": 737,
+      "actual_sha256": "b1a0f740f6d3fc2887091f6e43175e73ec5ba646b772f130d787c3fe684b8afa",
+      "read_ranges": [
+        [
+          1,
+          737
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "服务执行恢复 SDK 与框架策略、订单和交易归属绑定",
+      "checks": [
+        "lease、journal 回调、position 归属和 owner projection 验证"
+      ],
+      "callers_or_tests": [
+        "ServiceExecutionRecoveryMixin / service_execution_adapter"
+      ],
+      "finding_ids": [],
+      "conclusion": "发现新 schema binding 的缺参异常，但未找到活动调用方，暂列 uncertain。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/base_btapi_broker.py",
+      "sha256": "d3816d1ccbe94b5e3af5faa81afa59c2abadc80bc745dbf6b1bf174851618301",
+      "line_count": 1122,
+      "actual_sha256": "d3816d1ccbe94b5e3af5faa81afa59c2abadc80bc745dbf6b1bf174851618301",
+      "read_ranges": [
+        [
+          1,
+          1122
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "共享 Broker 参数、运行模式与函数模块委托",
+      "checks": [
+        "各静态、类及实例委托参数和终止状态归一"
+      ],
+      "callers_or_tests": [
+        "_broker_projection / _btapi_reconciliation / Direct/Gateway Broker"
+      ],
+      "finding_ids": [
+        "broker_common-02",
+        "broker_common-03",
+        "broker_common-04"
+      ],
+      "conclusion": "关联问题发生在委托后的模块函数，详见关联条目。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/direct_btapi_broker.py",
+      "sha256": "15c0e1f2aaf6565cdc025b9ee0650abf59c5785bb86caf788f0dbc1d0c4534c5",
+      "line_count": 5,
+      "actual_sha256": "15c0e1f2aaf6565cdc025b9ee0650abf59c5785bb86caf788f0dbc1d0c4534c5",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct Broker 路径重导出",
+      "checks": [
+        "直接引用实际类型"
+      ],
+      "callers_or_tests": [
+        "brokers/direct_btapi_broker.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/journal_ports.py",
+      "sha256": "459104fe1a8626cfa5223362f3fe16648c1e3381ab1569eae29015d1c688b09b",
+      "line_count": 144,
+      "actual_sha256": "459104fe1a8626cfa5223362f3fe16648c1e3381ab1569eae29015d1c688b09b",
+      "read_ranges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "注入 SDK journal 框架端口",
+      "checks": [
+        "authority 对象身份校验、显式绑定"
+      ],
+      "callers_or_tests": [
+        "bt_api_py.execution 接口声明"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/run_status.py",
+      "sha256": "d2bf4941965384b7b14f2ba18e2ba5565302707829f57d32207707765c87245d",
+      "line_count": 312,
+      "actual_sha256": "d2bf4941965384b7b14f2ba18e2ba5565302707829f57d32207707765c87245d",
+      "read_ranges": [
+        [
+          1,
+          312
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "运行状态和数据状态内存投影",
+      "checks": [
+        "锁竞争返回未知、Gateway 健康和订单状态"
+      ],
+      "callers_or_tests": [
+        "direct_run_facts / gateway_run_facts"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_execution_adapter.py",
+      "sha256": "42e35daa77de20dadbc97f45ee079138888aada4be9a97e12599a4bd27d15304",
+      "line_count": 1174,
+      "actual_sha256": "42e35daa77de20dadbc97f45ee079138888aada4be9a97e12599a4bd27d15304",
+      "read_ranges": [
+        [
+          1,
+          1174
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "服务执行订单提交、查询、取消及可选恢复投影",
+      "checks": [
+        "状态映射、令牌容量、幂等、累计成交和未知结果"
+      ],
+      "callers_or_tests": [
+        "_broker_managed.refresh_managed_orders / _apply_managed_record"
+      ],
+      "finding_ids": [
+        "broker_common-07"
+      ],
+      "conclusion": "取消终态丢失服务累计成交，详见 broker_common-07。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_recovery_attestation.py",
+      "sha256": "064dc047db2e0a7917a1b53fb05ce81ef6d1478e66381b6fb17bea84682862b5",
+      "line_count": 309,
+      "actual_sha256": "064dc047db2e0a7917a1b53fb05ce81ef6d1478e66381b6fb17bea84682862b5",
+      "read_ranges": [
+        [
+          1,
+          309
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "恢复执行及事件上下文的框架证明",
+      "checks": [
+        "字段精确集合、feed/订单/quote 绑定及时间次序"
+      ],
+      "callers_or_tests": [
+        "BacktraderServiceRecoveryAttestor"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_refresh_loop.py",
+      "sha256": "09dbf0da1f022a7312a9746e259b9e383bcc90848dfa8b692e06f4d9de30e08b",
+      "line_count": 38,
+      "actual_sha256": "09dbf0da1f022a7312a9746e259b9e383bcc90848dfa8b692e06f4d9de30e08b",
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "SDK 刷新调度包装",
+      "checks": [
+        "部分应用引用透传与错误码"
+      ],
+      "callers_or_tests": [
+        "service_execution_adapter.ServiceExecutionReadError"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_strategy_account_book.py",
+      "sha256": "1af6df3abc44c8036e0d449257232fae4003e66352e0a9b24cfe776b3abe8fa3",
+      "line_count": 382,
+      "actual_sha256": "1af6df3abc44c8036e0d449257232fae4003e66352e0a9b24cfe776b3abe8fa3",
+      "read_ranges": [
+        [
+          1,
+          382
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "策略账户簿读取和估值投影",
+      "checks": [
+        "身份、线程、同切点与价格及产品模型验证"
+      ],
+      "callers_or_tests": [
+        "DirectStrategyAccountBookView / value_strategy_book"
+      ],
+      "finding_ids": [],
+      "conclusion": "本次未确认其他问题。"
+    },
+    {
+      "path": "backtrader/brokers/direct_btapi_broker.py",
+      "sha256": "9c5322adbbec5c1d5accc29ea91f24f1999daa2bac79e56c70d8cf188ad0b19a",
+      "line_count": 648,
+      "actual_sha256": "9c5322adbbec5c1d5accc29ea91f24f1999daa2bac79e56c70d8cf188ad0b19a",
+      "read_ranges": [
+        [
+          1,
+          648
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 模式绑定及各直接执行模块委托",
+      "checks": [
+        "run binding 模式和 Store 一致性、方法参数与对应委托"
+      ],
+      "callers_or_tests": [
+        "_btapi_direct_mode 接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "本文件未确认其他问题；Direct 模式内部实现属于其他审查批次。"
+    },
+    {
+      "path": "backtrader/brokers/gateway_btapi_broker.py",
+      "sha256": "c2e2982859a6565b7c41ef8fa98301efc8d6983f4d29c83094fcb1f13b31a6cf",
+      "line_count": 549,
+      "actual_sha256": "c2e2982859a6565b7c41ef8fa98301efc8d6983f4d29c83094fcb1f13b31a6cf",
+      "read_ranges": [
+        [
+          1,
+          549
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 模式绑定、readiness 检查与流模块委托",
+      "checks": [
+        "Direct 参数拒绝、run binding、readiness 分支和委托"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/gateway/test_five_component_fault_matrix.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "readiness 检查与实际写入口接线需结合 Gateway 流另行核对。"
+    },
+    {
+      "path": "tests/unit/brokers/test_btapibroker_terminal_confirmation_writeback.py",
+      "sha256": "39434991d7adea9ec0a1420d70fb0fa8658c89b8ab21ce05b5fa951142271ee6",
+      "line_count": 208,
+      "actual_sha256": "39434991d7adea9ec0a1420d70fb0fa8658c89b8ab21ce05b5fa951142271ee6",
+      "read_ranges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "终态写回测试夹具",
+      "checks": [
+        "全文核对可收集测试和断言，当前文件未定义 test 函数"
+      ],
+      "callers_or_tests": [
+        "pytest --collect-only 对三文件零收集"
+      ],
+      "finding_ids": [
+        "broker_common-01"
+      ],
+      "conclusion": "无可收集用例；详见 broker_common-01。"
+    },
+    {
+      "path": "tests/unit/brokers/test_managed_refresh_budget.py",
+      "sha256": "68a59973dba4c95555f37c304f0e2a67398df102b7cd46a61239528ca4c150a5",
+      "line_count": 97,
+      "actual_sha256": "68a59973dba4c95555f37c304f0e2a67398df102b7cd46a61239528ca4c150a5",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "托管订单刷新预算测试夹具",
+      "checks": [
+        "全文核对可收集测试和断言，当前文件未定义 test 函数"
+      ],
+      "callers_or_tests": [
+        "pytest --collect-only 对三文件零收集"
+      ],
+      "finding_ids": [
+        "broker_common-01"
+      ],
+      "conclusion": "无可收集用例；详见 broker_common-01。"
+    },
+    {
+      "path": "tests/unit/brokers/test_btapibroker_normalized_validation.py",
+      "sha256": "cda382e9c53798b99582984f4587773006abfcf007c1fc42dafc2f6996f5382d",
+      "line_count": 6,
+      "actual_sha256": "cda382e9c53798b99582984f4587773006abfcf007c1fc42dafc2f6996f5382d",
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "本地校验测试空壳",
+      "checks": [
+        "全文核对可收集测试和断言，当前文件未定义 test 函数"
+      ],
+      "callers_or_tests": [
+        "pytest --collect-only 对三文件零收集"
+      ],
+      "finding_ids": [
+        "broker_common-01"
+      ],
+      "conclusion": "无可收集用例；详见 broker_common-01。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "broker_common-01",
+      "title": "三个 Broker 回归测试文件没有可收集的测试",
+      "path": "tests/unit/brokers/test_btapibroker_terminal_confirmation_writeback.py",
+      "start_line": 1,
+      "end_line": 7,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行终态确认写回、托管刷新预算和规范化校验的相关测试文件或依赖其文件名认定这些合同已回归。",
+      "call_chain": "pytest 收集三文件；文件仅含夹具和辅助函数或导入，没有 test 函数。",
+      "evidence": "对三文件执行 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest --collect-only -q，输出 no tests collected，退出码 5；rg 核对辅助函数未被其他文件引用。其他路径不排除存在同类合同覆盖。",
+      "impact": "这些文件无法验证声明的终态未知标记收敛、刷新预算公平性或数量价格校验，误把文件存在或收集失败视作回归通过会留下质量缺口。",
+      "fix": "恢复或新增有实际断言的测试，并核对其他测试的重叠覆盖。",
+      "acceptance": "分别收集非零测试并执行，覆盖晚到终态写回、预算上限与公平轮询、合法和非法数量价格边界；校验失败变异可被断言捕获。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "broker_common-02",
+      "title": "双向持仓成交投影因方向函数缺少参数而抛异常",
+      "path": "backtrader/brokers/btapibroker/_broker_fills.py",
+      "start_line": 655,
+      "end_line": 655,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "通过普通 Broker 成交更新处理已关联、方向和单位有效的双向持仓订单成交。",
+      "call_chain": "_broker_updates._apply_trade_update_impl 判断 dual_side 后调用 _apply_dual_side_trade_update -> broker._trade_update_is_buy -> _broker_fills._trade_update_is_buy，后者调用模块函数 _explicit_trade_side(update) 缺少 broker 参数。",
+      "evidence": "_explicit_trade_side 定义为 (broker, update)（661 行）；调用 BaseBtApiBroker._trade_update_is_buy({\"side\":\"buy\"}) 抛 TypeError: _explicit_trade_side() missing 1 required positional argument: update。上游正常验证不阻止这条调用。",
+      "impact": "每次进入该路径的成交投影都会在更新持仓、执行数量和通知前抛异常；框架不能正确反映已收到的成交。直接模式是否经过此通用路径需具体模式另行判断，不推断全部实盘交易均受影响。",
+      "fix": "调用正确绑定的 broker._explicit_trade_side(update) 或显式传入 broker，覆盖完整双向成交链。",
+      "acceptance": "用合成 long/short 开平成交经真实 _apply_trade_update_impl，断言仓位、订单成交、状态及通知；补充重复成交和方向不匹配边界。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "broker_common-03",
+      "title": "批量撤单遇到远端订单时因参数缺失在候选收集阶段失败",
+      "path": "backtrader/brokers/btapibroker/_broker_commands.py",
+      "start_line": 1320,
+      "end_line": 1320,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "普通 Broker 调用 batch_cancel() 且远端活动订单列表含 dict 行。",
+      "call_chain": "batch_cancel -> _batch_cancel_candidates -> broker._remote_order_id -> _remote_order_id 调用 _remote_external_order_id(item)，后者要求 broker 和 update 两个参数。",
+      "evidence": "直接以合成字典调用 _remote_order_id(None, {\"order_id\":\"synthetic-1\"}) 抛 TypeError: _remote_external_order_id() missing 1 required positional argument: update；后备 _remote_client_order_id 同样有缺参。",
+      "impact": "异常发生在任何候选进入撤单循环之前，批量取消整体终止，本地候选也未发起取消。未执行真实账户操作。",
+      "fix": "通过 broker 绑定的两个访问器调用，或显式传入 broker；核验订单键和去重范围。",
+      "acceptance": "合成远端、本地混合订单调用实际 batch_cancel，验证候选收集、去重和取消行为，覆盖仅 client id、无 id 及无远端订单。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "broker_common-04",
+      "title": "非空对账订单快照投影因缺少参数抛异常",
+      "path": "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+      "start_line": 80,
+      "end_line": 82,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "第二轮 SDK 对账快照已经满足完整且一致等前置条件，orders 列表非空。 单订单已验证快照通过前置验证时亦触发。",
+      "call_chain": "record_reconciliation -> _apply_neutral_reconciliation_records -> broker._neutral_order_update -> _order_observation_parts(observation)。 单订单路径：_apply_order_reconciliation_completion -> broker._neutral_order_update。",
+      "evidence": "_order_observation_parts 定义为 (broker, observation)，直接以合成空字典调用 _neutral_order_update(None,{}) 得 TypeError missing 1 required positional argument: observation。非空订单列表首行必达此处。",
+      "impact": "该次对账无法投影任何订单、无法完成恢复栅栏检查；调用者收到异常，空订单列表不受此错误影响。 单订单对账也无法继续。",
+      "fix": "使用 broker._order_observation_parts(observation) 或显式传递 broker，并核对同模块传入 SDK 的字段读取回调签名。",
+      "acceptance": "通过实际 record_reconciliation 输入两次一致的合成非空订单快照，检查订单、成交投影、持仓比较和恢复栅栏；覆盖空订单及身份不一致拒绝。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "broker_common-05",
+      "title": "父单绑定缺少必填字段时错误地抛 KeyError",
+      "path": "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+      "start_line": 168,
+      "end_line": 173,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "register 或恢复快照输入合法可选字段同时缺少某个必填 binding 字段。",
+      "call_chain": "Direct 的 _direct_execution_projection 调用 app.register；register 或 _load_restore -> _normalized_binding -> 误判 keys < required -> raw[\"bt_ref\"]。",
+      "evidence": "ExecutionRoutingApplication(facts=None).register(request_id=\"r1\", binding={\"side\":\"buy\",\"offset\":\"open\",\"quantity\":\"1\",\"price\":\"2\",\"strategy_ref\":\"s\"}) 抛 KeyError: bt_ref。集合包含可选字段使严格真子集判断为 False。 同一严格子集判断存在于 _execution_parent_projection.py 的 binding、status、child、fill、cancel、completion 解析；ExecutionParentProjection.project 的合成缺字段 binding 亦抛 KeyError。",
+      "impact": "按函数文档应给出 EXECUTION_RECORD_INVALID，而该输入引发未转换异常；损坏或不完整的持久 binding 可中断恢复/应用，未证明因此执行了订单。",
+      "fix": "用 not required.issubset(keys) 检查必填集合，再检查额外字段。 两个模块所有必填集合检查应同步核对。",
+      "acceptance": "对每个缺失必填字段分别测试含/不含可选字段的 register 和 restore，返回有限错误或指定 ExecutionRoutingApplyError；完整 binding 正常。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "broker_common-07",
+      "title": "托管订单取消终态丢失尚未投影的部分成交",
+      "path": "backtrader/brokers/btapibroker/service_execution_adapter.py",
+      "start_line": 875,
+      "end_line": 882,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "普通非恢复托管订单被部分成交后取消，下一次查询直接读到 CANCELLED，服务记录的累计成交大于本地已经投影数量。",
+      "call_chain": "refresh_managed_orders -> ServiceExecutionAdapter.refresh_projection -> _submission_projection(CANCELLED) 不携带 filled；_apply_managed_record 使用本地 executed.size 伪造 filled_quantity 并标记 terminal_confirmed，再 _apply_order_update。",
+      "evidence": "合成 durable view state=CANCELLED、filled_quantity=2、average_price=100、commission=0.1，本地 executed.size=0；真实 _submission_projection 输出仅 status=canceled，真实 _apply_managed_record 发出的终态 filled_quantity=0.000000、terminal_confirmed=True。无真实账户调用。",
+      "impact": "本地订单取消且漏记尚未投影的成交和持仓，策略可能据错误仓位决策。假设服务记录确实包含截至取消时的成交事实，不宣称已观察到真实服务案例。",
+      "fix": "取消记录保留其累计成交与经济性；在成交投影覆盖有证明的终态累计量之前保持待成交/未知，不用本地数量代替远端事实。",
+      "acceptance": "部分成交后取消且中间未轮询、已部分投影、零成交、缺失价格/费用和终态后延迟成交；核对订单执行量、仓位、通知及重复读取不重复记账。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+      "lines": [
+        90,
+        132
+      ],
+      "question": "_neutral_side_value 声明 (broker, record)，作为 read_side 回调传给 SDK；须核对 SDK 实际调用签名，若只传 record，修复上述缺参后仍会报错。"
+    },
+    {
+      "path": "backtrader/brokers/gateway_btapi_broker.py",
+      "lines": [
+        122,
+        193
+      ],
+      "question": "check_gateway_dispatch_preconditions 的直接引用仅找到测试，实际 Gateway 写入口是否通过其他机制等效校验，需由 Gateway 流审查判断。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+      "lines": [
+        367,
+        372
+      ],
+      "question": "recovery_binding_owner 对新 schema 调 _local_strategy_position_key_ref 缺 tradeid，合成直接调用 TypeError；当前仓库未发现实际调用，待确认 Runtime 或 SDK 是否调用此公开 adapter 方法。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_recovery.py",
+      "lines": [
+        99,
+        469,
+        578,
+        1317
+      ],
+      "question": "V2 adapter 构造 schema/local_position_key_ref binding；这些 Broker 恢复路径仍要求 data_name/tradeid 格式，合成新格式 manifest 触发 recovery_order_manifest_mismatch；需核对 SDK 持久 manifest 和 receipt 是否投影回旧格式。"
+    },
+    {
+      "id": "broker_common-06",
+      "path": "backtrader/brokers/btapibroker/_execution_parent_projection.py",
+      "lines": [
+        1751,
+        1762
+      ],
+      "question": "合成 ACCEPTED + 空 fills + completion=3 投影为 Completed/filled=0/remaining=3；tests/unit/brokers/direct/test_direct_execution_routing_apply.py:441 明确测试完成可先到而不伪造成交。需由主审核对 completion 事实的权威、迟到成交处理并决定合同，不当作确认缺陷。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest --collect-only -q tests/unit/brokers/test_btapibroker_terminal_confirmation_writeback.py tests/unit/brokers/test_managed_refresh_budget.py tests/unit/brokers/test_btapibroker_normalized_validation.py",
+      "result": "no tests collected，退出码 5；插件自动加载禁用，出现 asyncio 配置警告；不是 PASS。"
+    },
+    {
+      "command": "BaseBtApiBroker._trade_update_is_buy({\"side\":\"buy\"})（conda base Python，合成数据）",
+      "result": "TypeError: _explicit_trade_side() missing 1 required positional argument: update"
+    },
+    {
+      "command": "_remote_order_id(None, {\"order_id\":\"synthetic-1\"})（conda base Python）",
+      "result": "TypeError: _remote_external_order_id() missing 1 required positional argument: update"
+    },
+    {
+      "command": "_neutral_order_update(None, {})（conda base Python）",
+      "result": "TypeError: _order_observation_parts() missing 1 required positional argument: observation"
+    },
+    {
+      "command": "ExecutionRoutingApplication.register 合成缺少 bt_ref 但包含 strategy_ref 的 binding",
+      "result": "KeyError: bt_ref"
+    },
+    {
+      "command": "ExecutionParentProjection 合成 ACCEPTED + fills=() + completed_quantity=3",
+      "result": "Completed / filled=0 / remaining=3 / terminal=True"
+    },
+    {
+      "command": "合成 CANCELLED durable view 调 _submission_projection / _apply_managed_record",
+      "result": "记录 filled=2，投影的已确认终态 filled_quantity=0"
+    }
+  ],
+  "gaps": [
+    "跨仓 SDK journal 实际 V2 binding 表示及 reconciliation read_side 回调签名未核对；相关疑点未列确认。",
+    "仅合成离线调用；未执行真实账户或网络，未完整运行现有测试套件。"
+  ]
+}

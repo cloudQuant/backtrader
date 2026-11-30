@@ -1,0 +1,16 @@
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from runpy import run_path
+from backtrader.brokers.btapi_state import StrategyStateDir,PendingCommandStore
+from backtrader.brokers.btapibroker._direct_waiting import _direct_adopt_waiting
+h=run_path('tests/unit/live_state/_helpers.py')
+with TemporaryDirectory(dir='/tmp/backtrader-ocr-full-20261130') as d:
+ state=StrategyStateDir.initialize(d); pending=PendingCommandStore(d,state.strategy_uuid,history_limit=1); waiting=state.waiting
+ wid=waiting.add(h['waiting_order']()); waiting.transition(wid,'WAITING','DISPATCHING')
+ m=pending.commit(h['place_record'](state.strategy_uuid),local_seq=1,bt_ref=11); assert m
+ assert pending.mark(m,'UNKNOWN');assert pending.resolve_order_query(m,exchange_name='CTP___FUTURE',trading_day='20261105',status='TERMINAL',evidence='synthetic',final_status='not_found_at_venue')
+ n=pending.commit(h['place_record'](state.strategy_uuid,client_order_id='2'),local_seq=2,bt_ref=12);assert n;assert pending.mark(n,'TERMINAL',final_status='filled')
+ b=SimpleNamespace(_direct_state=SimpleNamespace(waiting=waiting,pending=pending),_direct_waiting_calendar_block=lambda record:None,_direct_build_waiting_order=lambda record,data:None)
+ print('prior marker after history truncation:',pending.get(m))
+ _direct_adopt_waiting(b,waiting.get(wid),object())
+ print('waiting status after recovery:',waiting.get(wid)['status'])

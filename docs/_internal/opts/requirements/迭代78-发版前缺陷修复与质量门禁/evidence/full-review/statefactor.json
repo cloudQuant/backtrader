@@ -1,0 +1,1130 @@
+{
+  "batch": "statefactor",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/brokers/btapi_factor/__init__.py",
+      "line_count": 40,
+      "sha256": "365feec7eb288e553ef7f24d6e619d2cd2bd65c1f9738ed3fa2b59c322e0524c",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "惰性导出因子执行事实和协调接口",
+      "checks": [
+        "导出名称与实现模块对应",
+        "未知名称异常"
+      ],
+      "callers_or_tests": [
+        "coordination.py",
+        "facts.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界；未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_factor/coordination.py",
+      "line_count": 361,
+      "sha256": "558a666693f1a6d97562ed4de333713da90c8754c5d77bb1e70a4e3b3a1c3da8",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          361
+        ]
+      ],
+      "responsibility": "策略事实、快照和 SDK 执行协调及上下文绑定",
+      "checks": [
+        "所有者和 broker 身份、订单数量、上下文嵌套、SDK 授权委托"
+      ],
+      "callers_or_tests": [
+        "facts.py",
+        "FactorExecutionDecisionScope"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界；未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_factor/facts.py",
+      "line_count": 432,
+      "sha256": "c4fb0e2945a3a87935029a31b0aae53e34a583e26681f0440d7e083145ecf466",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          432
+        ]
+      ],
+      "responsibility": "SDK 账户快照和 BT 本地订单、持仓的分离投影",
+      "checks": [
+        "目标身份去重、策略订单归属、SDK lease 重验和 blocker"
+      ],
+      "callers_or_tests": [
+        "coordination.py:collect_facts"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界；未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "line_count": 247,
+      "sha256": "55d541ac329f349d0ab7e665b81e8a5fc2e761183ba901f1818201aaadc8fcee",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          247
+        ]
+      ],
+      "responsibility": "Runtime 版本合同校验及状态组件导出",
+      "checks": [
+        "强制 Runtime API 版本和序列、异常符号一致",
+        "公开导出"
+      ],
+      "callers_or_tests": [
+        "identity.py",
+        "pending.py",
+        "waiting.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界，未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__main__.py",
+      "line_count": 5,
+      "sha256": "41fbaf83396a3b056c44528ba8747dbeeb5c32a43aa0ca9bb627ae484960cac3",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "responsibility": "状态管理 CLI 模块入口",
+      "checks": [
+        "转发退出码"
+      ],
+      "callers_or_tests": [
+        "cli.py:main"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界，未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "line_count": 401,
+      "sha256": "bb6428df73d8eb6b2ec4c7c5045c2b827e88a9d80a9f0526a276d533c427a0a0",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          401
+        ]
+      ],
+      "responsibility": "管理命令解析、摘要与错误投影",
+      "checks": [
+        "子命令参数、人工恢复、路径选择和输出"
+      ],
+      "callers_or_tests": [
+        "legacy_export.py",
+        "waiting.py"
+      ],
+      "finding_ids": [
+        "statefactor-02"
+      ],
+      "conclusion": "输出路径可覆盖待保护的 SQLite，见 statefactor-02。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_route.py",
+      "line_count": 362,
+      "sha256": "f95928b008cc506e4a79b819dca96211e578ef7697a67aa3261a2d5ddbcc3820",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          362
+        ]
+      ],
+      "responsibility": "Gateway 与可选执行服务路由的持久决策和一次性绑定",
+      "checks": [
+        "路由身份、持久字段与执行决策绑定",
+        "线程/进程决策消费及冲突"
+      ],
+      "callers_or_tests": [
+        "gateway_pending.py",
+        "gateway_order_state.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界，未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_state.py",
+      "line_count": 1058,
+      "sha256": "0c500764ac1e3f8b09d006ddbcb5ad50b2d999953b92fb8541c853af281cc670",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          1058
+        ]
+      ],
+      "responsibility": "Gateway 事件和执行投影的持久检查点",
+      "checks": [
+        "事件归属、序号水位、批次确认与 ack",
+        "版本升级、重试和容量"
+      ],
+      "callers_or_tests": [
+        "gateway_pending.py",
+        "gateway_order_state.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核查所列源码边界，未确认其他缺陷；真实账户和跨服务时序未验证。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "line_count": 620,
+      "sha256": "0f65b9226d744857cdb6e80bc0b56405d687b9062e27d194c0d067297cf86b48",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          620
+        ]
+      ],
+      "responsibility": "Gateway 首次状态目录初始化、预留、标记和校验",
+      "checks": [
+        "POSIX 锁定目录及标记",
+        "Windows ACL/路径检查与失败后保留预约"
+      ],
+      "callers_or_tests": [
+        "cli.py gateway-init"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查源码分支；Windows 未运行。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_order_state.py",
+      "line_count": 1052,
+      "sha256": "48a1339ba0530ada828baaa5534b7ff516991da195ae01c053135466c83b1ee3",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          1052
+        ]
+      ],
+      "responsibility": "Gateway 订单快照、本地通知和风险委托状态",
+      "checks": [
+        "订单/请求身份、通知一致性、委托状态单调、容量及撤单计划"
+      ],
+      "callers_or_tests": [
+        "gateway_pending.py",
+        "gateway_execution_route.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核查所列源码边界，未确认其他缺陷；真实账户和跨服务时序未验证。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_pending.py",
+      "line_count": 1303,
+      "sha256": "f4156b7a3892d46d1eb7e7135e49f9a19da6813cb7cee38fc441ea66c1af6e28",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          1303
+        ]
+      ],
+      "responsibility": "Gateway 在本地 pending journal 中持久化意图、reservation、撤单与执行状态",
+      "checks": [
+        "跨表身份、native key 去重、单调状态、版本升级",
+        "一次性 risk ticket 及状态锁"
+      ],
+      "callers_or_tests": [
+        "gateway_execution_state.py",
+        "gateway_order_state.py",
+        "gateway_execution_route.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核查上述源码边界，真实多服务行为未验证。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line_count": 274,
+      "sha256": "7fedc5d08b01052ec7b794ac6dfa23f594b20e757b8482877fb6b6b348020ff7",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          274
+        ]
+      ],
+      "responsibility": "交易目录身份绑定、升级及再绑定",
+      "checks": [
+        "目录协调锁、run/identity 锁、活动持久状态、审计"
+      ],
+      "callers_or_tests": [
+        "pending.py",
+        "waiting.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界；未确认其他缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "line_count": 217,
+      "sha256": "1ec4c89041ea8b62379f99d26dd3ba2b3269b74ba643f67844fb422c61f2264e",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          217
+        ]
+      ],
+      "responsibility": "旧路由库只读导出和迁移先决条件",
+      "checks": [
+        "只读 SQLite、摘要、结果分类、审计和输出目标"
+      ],
+      "callers_or_tests": [
+        "cli.py:_run",
+        "statefactor_export_repro.py"
+      ],
+      "finding_ids": [
+        "statefactor-02"
+      ],
+      "conclusion": "输出路径可覆盖待保护的 SQLite，见 statefactor-02。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "line_count": 1183,
+      "sha256": "35fc457eb79fca8e6386df5242865e5d299bdee5585536f8367c9a2ab99bd098",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          1183
+        ]
+      ],
+      "responsibility": "SDK 下单前 durable marker 的持久存取、状态更新和人工/查询解决",
+      "checks": [
+        "身份约束和冲突",
+        "未知状态粘滞",
+        "历史截断及恢复关联"
+      ],
+      "callers_or_tests": [
+        "_direct_recovery.py:_direct_reconcile",
+        "_direct_waiting.py:_direct_adopt_waiting"
+      ],
+      "finding_ids": [
+        "statefactor-05"
+      ],
+      "conclusion": "历史截断可能抹除 DISPATCHING 等待单的发送证据，见 statefactor-05。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/snapshot.py",
+      "line_count": 374,
+      "sha256": "3918a5ac0d943fc9b93abb621ffe48a7342c59d75ef420bd8773ac3d585c4195",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          374
+        ]
+      ],
+      "responsibility": "持仓快照校验、live 身份绑定、原子保存及旧格式识别",
+      "checks": [
+        "mode/账户/策略/品种和数量、非有限数、持仓价格及恢复消费"
+      ],
+      "callers_or_tests": [
+        "_direct_recovery.py:_direct_reconcile",
+        "tests/unit/live_state/test_snapshot.py"
+      ],
+      "finding_ids": [
+        "statefactor-01"
+      ],
+      "conclusion": "发现非有限快照字段会通过校验；见 statefactor-01。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "line_count": 1287,
+      "sha256": "a1646afac044c0fd2ae27d70ca255b4d3be35a8c4facfa40274435a894d4fcb8",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          1287
+        ]
+      ],
+      "responsibility": "等待订单持久存储、状态迁移与日历暂停",
+      "checks": [
+        "录入和读取校验",
+        "持久状态迁移/中断恢复与回滚摘要",
+        "通知及状态转移"
+      ],
+      "callers_or_tests": [
+        "_direct_waiting.py:_direct_restore_waiting",
+        "tests/unit/live_state/test_waiting.py"
+      ],
+      "finding_ids": [
+        "statefactor-03",
+        "statefactor-04"
+      ],
+      "conclusion": "读取校验及未接管拒单保留存在缺陷，见 statefactor-03/04。"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting_notify.py",
+      "line_count": 185,
+      "sha256": "42522e2ae007672c625edffac31dbb6fa1aa78171b02f15ea4d83a0803e5aeef",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "responsibility": "等待订单日历暂停通知构造及有限结果映射",
+      "checks": [
+        "去重键、限定消息和状态映射",
+        "调用端在锁外发送"
+      ],
+      "callers_or_tests": [
+        "waiting.py:_record_pause_notification"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所列边界，未确认其他缺陷。"
+    },
+    {
+      "path": "tests/unit/live_state/test_pending.py",
+      "line_count": 619,
+      "sha256": "17e29a79af9bd2782e7f1064367182a5fdbdf2e891ee70c5179f9b4ce991f043",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          619
+        ]
+      ],
+      "responsibility": "验证 pending 的身份、状态转换、UNKNOWN 人工/查询解决、接管和截断",
+      "checks": [
+        "断言同时覆盖成功和拒绝路径；历史截断和待接管分别测试而非组合"
+      ],
+      "callers_or_tests": [
+        "pending.py"
+      ],
+      "finding_ids": [
+        "statefactor-05"
+      ],
+      "conclusion": "覆盖缺口见关联问题。"
+    },
+    {
+      "path": "tests/unit/live_state/test_waiting_pause_recovery.py",
+      "line_count": 512,
+      "sha256": "5f26fc0eda00d62d0b6fb2c067aa23ffcd72d45c453aac8d05d723dbe7ddc783",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          512
+        ]
+      ],
+      "responsibility": "合成等待订单日历暂停通知和人工解除测试",
+      "checks": [
+        "通知替身、持久去重、目标时间匹配和 CLI、失败态"
+      ],
+      "callers_or_tests": [
+        "waiting.py",
+        "waiting_notify.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查所列测试；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/test_waiting_migration.py",
+      "line_count": 441,
+      "sha256": "f76f878c86d5fed2489bcd3bf245f02b85d0d30093e83fe83c00641608fe488a",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          441
+        ]
+      ],
+      "responsibility": "合成 v1 文件迁移、备份校验、故障注入恢复和安全回滚测试",
+      "checks": [
+        "旧 reader 是模拟并有声明；前后写失败和摘要冲突",
+        "历史裁剪未区分待交接状态"
+      ],
+      "callers_or_tests": [
+        "waiting.py:migrate/recover_migration/rollback_migration"
+      ],
+      "finding_ids": [
+        "statefactor-04"
+      ],
+      "conclusion": "历史裁剪缺口见 statefactor-04。"
+    },
+    {
+      "path": "tests/unit/live_trading/test_stop_request_file.py",
+      "line_count": 297,
+      "sha256": "330e0f5fb391f70beddc3e936b8fc9972a04da340fe9b34df9a112a5e3fbe4a1",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          297
+        ]
+      ],
+      "responsibility": "停止文件读取、身份和 Runtime 停止信号测试",
+      "checks": [
+        "使用 tmp_path、伪 Cerebro、无真实消息；Runtime 缺失时整文件 skip"
+      ],
+      "callers_or_tests": [
+        "bt_api_runtime.run_control",
+        "Cerebro/Broker 测试替身"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查测试和断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/test_waiting.py",
+      "line_count": 274,
+      "sha256": "b6effb898f833fdd6202da96d5b4f0ac43e6fbbf1084deff7b04f3c3b7822ba4",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          274
+        ]
+      ],
+      "responsibility": "等待订单录入、CAS、历史、日历以及接管测试",
+      "checks": [
+        "非法新订单、version1 迁移与暂停；缺少非法落盘字段和接管与裁剪组合"
+      ],
+      "callers_or_tests": [
+        "waiting.py"
+      ],
+      "finding_ids": [
+        "statefactor-03",
+        "statefactor-04"
+      ],
+      "conclusion": "覆盖缺口见关联问题。"
+    },
+    {
+      "path": "tests/unit/test_live_trading_graceful_stop.py",
+      "line_count": 257,
+      "sha256": "f3fcfac3ceb9cea54dd924ccfee7f9f56c42664365b8deeb74d154d226b71f06",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          257
+        ]
+      ],
+      "responsibility": "信号停止、处理器恢复与伪实盘 Feed 子进程测试",
+      "checks": [
+        "子进程合成 Feed 与 Broker；Windows skip、未运行"
+      ],
+      "callers_or_tests": [
+        "bt_api_runtime.run_control",
+        "Cerebro/Broker 测试替身"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查测试和断言；本轮未运行。"
+    },
+    {
+      "path": "tests/iter77/tools/i77_08_golden_crosscheck.py",
+      "line_count": 252,
+      "sha256": "8962cd3e4cfbba3fcc973288c833d37ee11909bc33f91f8608c0d153f82645cf",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          252
+        ]
+      ],
+      "responsibility": "旧 writer 源码与当前 reader 的有界交叉检查工具",
+      "checks": [
+        "外部历史文件参数与 optional runtime；无输入时不证明覆盖；非本轮执行"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_trading/test_run_contract_process.py",
+      "line_count": 243,
+      "sha256": "3889e4c7c1d5ad7eef3645295dbb4577a2328349eb0a6c93712e214387e8d089",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          243
+        ]
+      ],
+      "responsibility": "模拟 Direct Broker 子进程 SIGTERM 与进程合同文件测试",
+      "checks": [
+        "使用 fake provider、合成目录与可选依赖 skip；不证明真实账户"
+      ],
+      "callers_or_tests": [
+        "bt_api_runtime.run_control",
+        "Cerebro/Broker 测试替身"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查测试和断言；本轮未运行。"
+    },
+    {
+      "path": "tests/iter77/test_i77_deployment_lifecycle.py",
+      "line_count": 242,
+      "sha256": "c7de3c0e15f0136631cf79d3272fda28f6b91651d8ff8e425661423e544454a6",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          242
+        ]
+      ],
+      "responsibility": "临时子进程验证离线回测与显式 Runtime 生命周期",
+      "checks": [
+        "禁止 Runtime 导入、伪 Direct、run lock，平台/依赖 skip"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/test_identity.py",
+      "line_count": 241,
+      "sha256": "0c2f85ec6fa99087acc83a155baaba45b268b15471fb39eb7a280d2c5b092cf9",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          241
+        ]
+      ],
+      "responsibility": "状态身份初始化、复制/rebind、锁和账户绑定测试",
+      "checks": [
+        "身份冲突、活动状态、锁和脱敏输入"
+      ],
+      "callers_or_tests": [
+        "identity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查所列测试内容；未运行该测试文件。"
+    },
+    {
+      "path": "tests/iter77/test_i77_08_file_interop.py",
+      "line_count": 227,
+      "sha256": "23382d37640a6e24b203c8838aecb8f89f10c2abd32dc9b9d31bc3eebef1b303",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          227
+        ]
+      ],
+      "responsibility": "当前 Runtime 文件 writer/reader 交互测试",
+      "checks": [
+        "静态身份和日期、文件篡改、仅当前实现，旧版兼容未宣称"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/iter77/tools/i77_import_probe.py",
+      "line_count": 214,
+      "sha256": "64f6cb1eff2c2e9e50068cb1079b93af6c768923d6dae8c8b5f8ac95b1d8de48",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          214
+        ]
+      ],
+      "responsibility": "隔离进程分类普通回测导入与禁止 SDK 测试工具",
+      "checks": [
+        "场景与退出码、负控制；每次仅测单个场景"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/test_snapshot.py",
+      "line_count": 194,
+      "sha256": "b67f1ed4d84e1c5873bb6434ad1c9c961a513f900a6d5b1186663a5941f09dd0",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          194
+        ]
+      ],
+      "responsibility": "快照写读、身份校验、旧格式及数量测试",
+      "checks": [
+        "断言异常与读取身份",
+        "负测覆盖有限性缺口"
+      ],
+      "callers_or_tests": [
+        "snapshot.py",
+        "_helpers.py"
+      ],
+      "finding_ids": [
+        "statefactor-01"
+      ],
+      "conclusion": "发现非有限快照字段会通过校验；见 statefactor-01。"
+    },
+    {
+      "path": "tests/unit/live_state/test_sequence.py",
+      "line_count": 171,
+      "sha256": "a88dc705f1d4279ce4069bbcaed82634c616df78c1b0af9597b78a61f43fc614",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "responsibility": "Runtime 持久序号和 Backtrader ref 恢复测试",
+      "checks": [
+        "测试递增、损坏、进程并发和 ref basis"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    },
+    {
+      "path": "tests/unit/live_state/test_state_dir_and_cli.py",
+      "line_count": 159,
+      "sha256": "4385dd235892b5b1238b4057f13510cc1247f0d767fb409df5e53eb5bfb73b5a",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          159
+        ]
+      ],
+      "responsibility": "状态目录组合、run 锁、审计及 CLI 测试",
+      "checks": [
+        "检查临时目录和脱敏展示；未覆盖导出路径冲突"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [
+        "statefactor-02"
+      ],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    },
+    {
+      "path": "tests/iter77/test_i77_08_old_writer_goldens.py",
+      "line_count": 153,
+      "sha256": "8b8ef4886952b19753f397176a134648b74723f9af27cc33edf7da9d88079cd3",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "responsibility": "历史 writer 静态文件对当前 Runtime reader 的验证",
+      "checks": [
+        "核对固定身份、时间与摘要；stop 仅比较 schema 不证明读写"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/iter77/test_i77_04_snapshot_goldens.py",
+      "line_count": 147,
+      "sha256": "fc605fd4489bb8552213f041f8ece822dbf3229916b0f32d4facd60f6348dc18",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "responsibility": "Direct/Gateway fake 快照与当前重放比较",
+      "checks": [
+        "检查易变字段归一化、独立 ref 进程、依赖 skip；旧 UNKNOWN 名称有明确限制"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/test_atomic.py",
+      "line_count": 138,
+      "sha256": "d942b9abc97077a0cbb06544eb20a0348cfaa15862438439148a28f1e08b1938",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          138
+        ]
+      ],
+      "responsibility": "Runtime 原子写、严格 JSON 和锁测试",
+      "checks": [
+        "检查失败回滚、fsync 顺序和异常分类"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    },
+    {
+      "path": "tests/unit/live_trading/test_stop_request_source.py",
+      "line_count": 127,
+      "sha256": "8893404e137b577d7c89fbc6bf4e4ab6c3e0d8b49facb2e9e888d9adae4f995b",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "responsibility": "信号/停止源与首次请求时间测试",
+      "checks": [
+        "伪 Cerebro、线程与 Runtime 状态投影；缺包时 skip"
+      ],
+      "callers_or_tests": [
+        "bt_api_runtime.run_control",
+        "Cerebro/Broker 测试替身"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查测试和断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/_helpers.py",
+      "line_count": 70,
+      "sha256": "863773c7af3c3d6915779f7dfa310e4419784ce20c9ad08707f01a53ae328cba",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "公开合成持仓/等待/marker 构造器",
+      "checks": [
+        "合成数据身份和日历"
+      ],
+      "callers_or_tests": [
+        "test_waiting.py",
+        "test_pending.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查所列测试内容；未运行该测试文件。"
+    },
+    {
+      "path": "tests/iter77/test_i77_04_unknown_regression.py",
+      "line_count": 65,
+      "sha256": "f9d6be9f83292aa2797fd33eb522d6e4060f9fb2b5b6dce1ef9049c546946498",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "合成 UNKNOWN 下单重启阻塞回归",
+      "checks": [
+        "断言持久状态、没有再次 place、停止状态及 fake 证据"
+      ],
+      "callers_or_tests": [
+        "迭代77关联测试、Runtime 文件消费者"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查文件与断言；本轮未运行。"
+    },
+    {
+      "path": "tests/unit/live_state/_mp_worker.py",
+      "line_count": 24,
+      "sha256": "af770eefc324e4064f1ce4dccaabed91162d3364a361c661d62fa0b821b96ec5",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "responsibility": "序号分配及锁竞争的 spawn 子进程助手",
+      "checks": [
+        "使用传入临时目录与进程屏障"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    },
+    {
+      "path": "tests/unit/test_iter77_strategy_state_port.py",
+      "line_count": 20,
+      "sha256": "2e206d0711819127aa6e9b3e004fcf625d50faa136422713a10982f264ccbdf4",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "responsibility": "普通回测 Broker 不再持有持久状态的迁移测试",
+      "checks": [
+        "验证拒绝旧参数与独立生命周期"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    },
+    {
+      "path": "tests/unit/live_state/conftest.py",
+      "line_count": 15,
+      "sha256": "5a13c15ad3621b1902fc7d7b0190c0706a0ac4543a6154a6232cf38f9eb7700a",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "responsibility": "仅 tmp_path 初始化合成策略状态的 pytest fixtures",
+      "checks": [
+        "fixture 不碰真实目录"
+      ],
+      "callers_or_tests": [
+        "StrategyStateDir.initialize"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查所列测试内容；未运行该测试文件。"
+    },
+    {
+      "path": "tests/unit/live_trading/__init__.py",
+      "line_count": 1,
+      "sha256": "ad964f48d7d4df8c61c4febd337dc9cf6c8a4fe83c7154af34ae3d995ca31f7d",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试包说明",
+      "checks": [
+        "无运行逻辑"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    },
+    {
+      "path": "tests/unit/live_state/__init__.py",
+      "line_count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "reviewed",
+      "batch": "statefactor",
+      "read_ranges": [],
+      "responsibility": "空测试包",
+      "checks": [
+        "空文件"
+      ],
+      "callers_or_tests": [
+        "对应 pytest 测试或依赖源码"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读取测试源码；本轮未运行该文件。"
+    }
+  ],
+  "count": 43,
+  "lines": 14504,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/statefactor-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "statefactor-01",
+      "title": "快照允许非有限持仓价格，恢复时静默替换为零",
+      "path": "backtrader/brokers/btapi_state/snapshot.py",
+      "start_line": 161,
+      "end_line": 166,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "live 持仓快照中的 position_prices 值是 YAML .nan 或 .inf，或调用方写入相应 float。",
+      "call_chain": "PositionSnapshotStore.write/read_for_live → _normalize → _direct_reconcile → _direct_load_local → _num",
+      "evidence": "合成临时目录写入 long=NaN/short=Inf 的持仓价格和 net=NaN；write 及 read_for_live 均成功，恢复 long size=1 的 price=0。snapshot.py:200-203 因 NaN 比较为 false 也接受无效 net。_num 将非有限值替换 0，非报错。现有测试只对 long.total 测 NaN。",
+      "impact": "恢复过程将损坏的成本价作为零价投入本地持仓与后续财务计算，未按快照损坏失败关闭；net 字段也可以无效通过校验。",
+      "fix": "快照写入及读取同时严格检查 position_prices 所有条目的品种键和有限数，以及 net 有限；根据合同验证正负价格与持仓对应性，并拒绝损坏数据。",
+      "acceptance": "合成 YAML 和直接写入分别覆盖价格 NaN/±Inf 与 net NaN/±Inf，read_for_live 明确抛 LiveStateCorrupt，不调用恢复；正常有限值和小数持仓通过。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/statefactor_snapshot_repro.py"
+    },
+    {
+      "id": "statefactor-02",
+      "title": "只读导出允许输出路径覆盖旧路由或活动 Gateway 数据库",
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "start_line": 138,
+      "end_line": 140,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "调用 export-legacy-execution-routing 时 --output 指向待导出的 state/execution_routing.sqlite，或指向活动的 state/gateway_execution_routing.sqlite。",
+      "call_chain": "CLI --output → export_legacy_execution_routing → atomic_write_json → os.replace",
+      "evidence": "/tmp 合成 SQLite 经 output_path=原 SQLite 路径导出；函数返回 readonly_verified=True，原 SQLite 魔数被 JSON 替换，再次查询报 DatabaseError。哈希校验在写输出前完成，未检查路径别名。CLI 原样传入 --output。",
+      "impact": "误选输出路径可永久破坏旧路由历史或活动 Gateway 状态，同时产生只读成功报告。",
+      "fix": "在写任何输出之前拒绝状态目录内的受保护路径及其解析后别名；应使用明确安全输出位置，并拒绝覆盖现有文件或需明确的覆盖合同。",
+      "acceptance": "对原库、活动库、解析路径别名的 --output 均在写入前失败且字节不变；安全目录成功导出并验证源库未变。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/statefactor_export_repro.py"
+    },
+    {
+      "id": "statefactor-03",
+      "title": "等待订单读取未校验交易字段，异常方向会恢复为卖单",
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "start_line": 217,
+      "end_line": 225,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "等待订单 JSON 的方向字段发生格式损坏，例如原 buy 被改变为 BUY，而其 JSON 结构、UUID 和状态仍有效。",
+      "call_chain": "WaitingOrderStore.active → _load → validate_waiting_state → _check_stored → _direct_restore_waiting → _direct_build_waiting_order；后者对非 buy 一律使用 SellOrder。",
+      "evidence": "合成状态目录先录入合法 buy，再仅将保存的 side 改成 BUY；active 正常返回并使用替身构造器观察到 SELL。读取仅校验键集合、waiting_id、target 键和状态，未重用录入的 side/size/price/valid_intent 校验。",
+      "impact": "损坏的等待订单可能被恢复为相反方向并在后续时段满足现有授权和行情等条件后进入派发，期间不会被标记为损坏；本复现没有发单。",
+      "fix": "为各受支持版本提供严格的持久记录校验，对方向、数量、价格、时间、目标与 facts 类型执行受约束检查，保留合法 legacy 未绑定日历语义；恢复构造器也明确拒绝未知方向。",
+      "acceptance": "合成 JSON 对 side 异常、非有限/非正 size、非法 exectype/时间及其他必须字段变异逐项报 LiveStateCorrupt，绝不创建订单；合法新旧记录与恢复行为保持。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/statefactor_waiting_repro.py"
+    },
+    {
+      "id": "statefactor-04",
+      "title": "等待订单历史上限会丢弃尚未接管的恢复拒单通知",
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "start_line": 543,
+      "end_line": 546,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "重启恢复时产生 restart_not_found_at_venue 拒单但策略尚未接管，随后终态历史超出默认 500 条（例如大量等待订单在同一轮恢复转终态），进程再中断。",
+      "call_chain": "WaitingOrderStore.transition → _store 无条件截断 history → 下次 _direct_restore_waiting → _direct_waiting_notices 只扫描 history。",
+      "evidence": "合成 history_limit=2，先生成未接管 REJECTED，_direct_waiting_notices 返回 1；再把另外两个记录转 CANCELLED，原记录被截断，通知变 0 且 get 返回 None。默认同逻辑阈值为 500。",
+      "impact": "重启后策略不再收到该笔恢复拒单，失去本地订单结果和重新决策机会，违反源码承诺的接管前反复通知。",
+      "fix": "不得按普通历史界限驱逐未接管的恢复通知；单独持久待交接集合或超限失败关闭，并在接管后才允许清理。",
+      "acceptance": "在低阈值和默认规模覆盖多条未接管拒单加大量后续终态，重启仍能逐笔通知；接管后允许安全回收，保留明确容量行为。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/statefactor_waiting_history_repro.py"
+    },
+    {
+      "id": "statefactor-05",
+      "title": "截断已终结 marker 使恢复中的等待单被误判为未发送并重新排队",
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "start_line": 649,
+      "end_line": 657,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "等待订单处于 DISPATCHING 且已有同 local_seq 的已终结 marker，恢复处理等待单之前该 marker 被有界历史后续记录挤出（默认 500 条）；例如同轮大量订单恢复或进程中断。",
+      "call_chain": "PendingCommandStore._store 裁剪普通 marker 历史 → _direct_adopt_waiting 仅在 active + history 查 marker → 空结果被当作 restart_not_committed → DISPATCHING 转 WAITING。",
+      "evidence": "合成目录用 history_limit=1：构造已提交并经 same-day 查询标记 not_found 的 marker，随后另一个终态 marker 将其挤出；直接调用真实 _direct_adopt_waiting，原 DISPATCHING 持久订单变 WAITING。无任何实际下单。版本 2–8 的 _trim_v2_history 对非 gateway marker 也无条件裁剪。",
+      "impact": "已发生提交的等待单丧失发送或结果证据，恢复路径可能在满足其他条件后自动重新派发，违反不能根据缺失历史推断未发送的约束；同时待接管拒单通知也丢失。",
+      "fix": "对未接管通知及仍被等待订单引用的 marker 保留 durable 关联；标记历史不完整时不能推断未提交，恢复须保持未知/失败关闭。",
+      "acceptance": "在低容量及超过默认容量的多订单恢复场景，已提交 marker 不可被解释为无提交；验证崩溃恢复、查询未找到与正常未提交分别有可验证证据，不自动重发。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/statefactor_pending_history_repro.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/statefactor_snapshot_repro.py",
+      "result": "合成临时目录复现快照接受 NaN/Inf，持仓成本价恢复成 0；未连接账户。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/statefactor_export_repro.py",
+      "result": "纯合成 SQLite 被同路径 JSON 输出覆盖，同时函数返回 readonly_verified=True；未使用真实状态。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/statefactor_waiting_repro.py",
+      "result": "合成状态变异后，BUY 字符串被读取并选择 SELL 构造器；未发送订单。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/statefactor_waiting_history_repro.py",
+      "result": "合成状态、小型历史上限：待接管通知从 1 降至 0。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/statefactor_pending_history_repro.py",
+      "result": "合成目录截断 terminal marker 后，DISPATCHING 错误变回 WAITING，未发单。"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/unit/live_state/test_snapshot.py tests/unit/live_state/test_waiting.py tests/unit/live_state/test_pending.py",
+      "result": "107 passed, 1 warning (禁用自动插件导致未知 asyncio_default_fixture_loop_scope 配置)；仅合成临时目录。"
+    },
+    {
+      "command": "SHA-256 与批次清单逐文件比较",
+      "result": "43/43 一致；每文件含完整行段、职责、检查与结论。"
+    }
+  ],
+  "gaps": [
+    "本轮未执行 Windows、SimNow、真实账户、跨服务或安装包验证。",
+    "测试中对可选 Runtime/SDK 有条件 skip；未逐一运行所有审阅过的测试。"
+  ]
+}

@@ -1,0 +1,11 @@
+import importlib.util
+import sys
+from pathlib import Path
+import backtrader as bt
+from backtrader.stores.mixstore import MixStore
+s=importlib.util.spec_from_file_location('mixed_demo','examples/backtest/023_mixed_mode_backtest/run.py');m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+sym='BTC/USDT'; tick,bar=m.generate_demo_data(Path('/tmp/backtrader-ocr-full-20261130/examples_backtest_mixed_zero'),sym)
+store=MixStore(sources={sym:{'tick':str(tick),'bar':str(bar)}},bar_mode='external')
+c=bt.Cerebro(); b=store.getbroker(cash=0.0);c.setbroker(b);c.adddata(store.getdata(dataname=sym),name=sym);c.addstrategy(m.MixedStrategy,symbol=sym)
+st=c.run()[0]
+print('reported',st.trades,'strategy_pos',st.pos,'broker_history',b.order_history,'actual_position',b.getposition(st.get_hft_data(sym)).size)

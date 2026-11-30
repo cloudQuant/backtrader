@@ -1,0 +1,9 @@
+import backtrader as bt
+import pandas as pd
+class O(bt.Observer):
+    lines=('probe',)
+    calls=[]
+    def notify_fee_correction(self,order,trade,delta,currency): self.calls.append(delta)
+class S(bt.Strategy):
+    def next(self): self._notify_fee_correction_inner(None,None,1.0,'USD')
+c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=pd.DataFrame({'open':[1.], 'high':[1.], 'low':[1.], 'close':[1.], 'volume':[1.]}, index=pd.DatetimeIndex(['2024-01-01'])))); c.addstrategy(S); c.addobserver(O); s=c.run()[0]; print('stats', len(s.stats.items), 'registered_obs',len(s._lineiterators[s.ObsType]),'calls',O.calls)

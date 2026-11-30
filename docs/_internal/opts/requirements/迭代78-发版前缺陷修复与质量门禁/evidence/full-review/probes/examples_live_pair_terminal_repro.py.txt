@@ -1,0 +1,15 @@
+import importlib.util,sys
+from types import SimpleNamespace
+p='examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py'
+s=importlib.util.spec_from_file_location('pair_terminal_offline',p);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+class Fake:
+ def __init__(self):
+  self.p=SimpleNamespace(stop_after_open_position=True,symbol_a='A',symbol_b='B');self.pending_refs={2};self._forced_entry_terminal_refs=set();self._forced_phase='entry_submitted';self._forced_legs=2;self._observed_open_pair=False;self._pair_open_bar_at=None;self.stopped=False;self.cerebro=SimpleNamespace(runstop=self.stop)
+ def pair_bar_progress(self,*args): return 3
+ def log(self,*args): pass
+ def stop(self): self.stopped=True
+f=Fake()
+rejected=SimpleNamespace(ref=1,info={'signal_tag':'forced_pair_bar_open_short_a'},status=8,Canceled=5,Margin=7,Rejected=8)
+completed=SimpleNamespace(ref=2,info={'signal_tag':'forced_pair_bar_open_long_b'},status=4,Canceled=5,Margin=7,Rejected=8)
+m.PairSpreadStrategy.after_terminal_order(f,rejected);f.pending_refs.clear();m.PairSpreadStrategy.after_terminal_order(f,completed)
+print('phase',f._forced_phase,'observed_open_pair',f._observed_open_pair,'stopped',f.stopped)

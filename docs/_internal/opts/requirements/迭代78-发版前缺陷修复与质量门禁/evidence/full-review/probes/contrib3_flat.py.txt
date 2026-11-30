@@ -1,0 +1,10 @@
+import pandas as pd, backtrader as bt, math
+v=[100.]*80
+f=pd.DataFrame({'open':v,'high':v,'low':v,'close':v,'volume':[10.]*80},index=pd.date_range('2020-01-01',periods=80))
+class S(bt.Strategy):
+ def __init__(self): self.ind=bt.ind.LaguerreAdxIndicator();self.values=[]
+ def next(self): self.values.append(tuple(x[0] for x in self.ind.lines))
+for once in (False,True):
+ c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=f));c.addstrategy(S)
+ try:r=c.run(runonce=once)[0];print('runonce',once,'values',r.values[-1])
+ except Exception as e: import traceback; traceback.print_exc()

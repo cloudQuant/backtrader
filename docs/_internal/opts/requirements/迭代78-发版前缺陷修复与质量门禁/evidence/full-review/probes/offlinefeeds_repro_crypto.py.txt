@@ -1,0 +1,13 @@
+from datetime import datetime,timezone
+import backtrader as bt
+import pandas as pd
+class Client:
+ def get_trades(self,**kw):
+  return pd.DataFrame([dict(trade_time=int(datetime(2024,1,1,0,0,s,tzinfo=timezone.utc).timestamp()*1000),trade_id=i,price=p,quantity=1) for i,(s,p) in enumerate([(0,10),(40,20)])])
+class S(bt.Strategy):
+ def next(self):
+  if len(self.data1): print('clock',self.data1.datetime.datetime(),'minute timestamp',self.data0.datetime.datetime(),'minute close',self.data0.close[0])
+d=bt.feeds.CryptoHFTData(dataname='X',exchange='stub',client=Client(),fromdate=datetime(2024,1,1),todate=datetime(2024,1,1,0,1),timeframe=bt.TimeFrame.Minutes)
+df=pd.DataFrame({'open':[1], 'high':[1], 'low':[1], 'close':[1], 'volume':[1]},index=pd.to_datetime(['2024-01-01 00:00:10']))
+t=bt.feeds.PandasData(dataname=df,timeframe=bt.TimeFrame.Seconds)
+c=bt.Cerebro(stdstats=False); c.adddata(d); c.adddata(t); c.addstrategy(S); c.run(runonce=False)

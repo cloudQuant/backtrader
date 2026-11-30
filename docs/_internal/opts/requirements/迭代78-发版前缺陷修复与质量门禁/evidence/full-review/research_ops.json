@@ -1,0 +1,576 @@
+{
+  "batch": "research_ops",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/research/__init__.py",
+      "sha256": "920a0c78929579d1c8a6b6f006bcd7efdd5614fb78b63974778bafc6c00f7d1c",
+      "line_count": 73,
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开研究 API 导出与延迟依赖边界",
+      "checks": [
+        "核对导出名称和 pandas/fincore 惰性导入"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/specs.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "backtrader/research/_expression.py",
+      "sha256": "b0e01c4d8bb97454bfc5c0402c443a5c3b1a55e1d35f47b61db13c6064b571b9",
+      "line_count": 674,
+      "read_ranges": [
+        [
+          1,
+          674
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "表达式构建域、逐资产节点、滚动及截面运算",
+      "checks": [
+        "逐段检查上下文和目标身份、构建关闭、标量、lookback 与 ROC 零分母路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/operators.py; backtrader/indicators/momentum.py; examples/backtest/026_factor_multi/multi_factor_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "backtrader/research/_helpers.py",
+      "sha256": "dbc1cb4a9a7dd9a1f5cc11b6eb983030a2434b2db5b84a64b1a56653b596a22d",
+      "line_count": 97,
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "逐资产及截面节点组装、目标关系与收益图",
+      "checks": [
+        "核对输入长度、节点保存和 returns 的 lag/分母"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/_expression.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "backtrader/research/factor_indicator.py",
+      "sha256": "f31122051e6122ed286ec4e80bdb4cb048136d249a7c6fde9804e87d26b65cc6",
+      "line_count": 1311,
+      "read_ranges": [
+        [
+          1,
+          1311
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "绑定因子图和 Feed 字段，管理时钟及诊断",
+      "checks": [
+        "核对命名源与目标源、派生循环、严格上下文、minperiod 和 once 优化条件"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/_expression.py; backtrader/research/strict.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "backtrader/research/operators.py",
+      "sha256": "e481453d07f4ac2b5f30067b6fbbe4aadce13debe15495b802c86610ed0fa854",
+      "line_count": 3093,
+      "read_ranges": [
+        [
+          1,
+          3093
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子标量和截面算子、数值窗口及 once 快路径",
+      "checks": [
+        "检查窗口顺序、源与目标关系、缺失与无穷、数值域、协方差与相关系数计算、面板分类"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/factor_indicator.py; backtrader/research/_expression.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "backtrader/research/specs.py",
+      "sha256": "9be704e56b419296a7a0123fb47b2cf5c50728694ce51339d632031cacbda87d",
+      "line_count": 839,
+      "read_ranges": [
+        [
+          1,
+          839
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子字段和研究网格不可变规范",
+      "checks": [
+        "检查字段声明、依赖派生、时间顺序、股票池覆盖、参数冻结和延迟依赖"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/factor_indicator.py; tests/unit/test_factor_research_contracts.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "backtrader/research/strict.py",
+      "sha256": "65dce8a3606adc251aecebe8d710509fe45ff07dbefaf7b7d49afdf933b35505",
+      "line_count": 331,
+      "read_ranges": [
+        [
+          1,
+          331
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "因子错误上下文及数据源范围检查",
+      "checks": [
+        "检查 live 凭据作用域生命周期、无穷输入检查与错误包装"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/factor_indicator.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；未确认独立问题，后续结合测试及合成边界验证。"
+    },
+    {
+      "path": "tests/unit/test_factor_research_representatives.py",
+      "sha256": "b5c9695a336de70afb57dae30f255e36c6c4eef6f74051eaf23c71a6d821b917",
+      "line_count": 1624,
+      "read_ranges": [
+        [
+          1,
+          1624
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "20 个 Alpha 的独立矩阵参考与指定代表性真实回测",
+      "checks": [
+        "逐行核对因果 rolling/shift、生产实例比对、缺失与分类边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/alpha101; backtrader/research/operators.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_research_operators.py",
+      "sha256": "01829594c72cff3d98813ca114f7d1b00308bb036a0c230da23625c7c96710c3",
+      "line_count": 1303,
+      "read_ranges": [
+        [
+          1,
+          1303
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "标量和截面算子真实 Cerebro 已知答案",
+      "checks": [
+        "核对 floor、缺失传播、极值、跨模式、负数和零分母断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/operators.py; 定向 pytest 四项通过"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_benchmark.py",
+      "sha256": "59bdae610eb678fa77edebd9fb20ec5955e27f9c5684239176724d5cbc733f73",
+      "line_count": 1114,
+      "read_ranges": [
+        [
+          1,
+          1114
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "研究性能基准脚本的输入与结果契约",
+      "checks": [
+        "核对来源摘要、模式、实验配置、样本数、产物及 no-order 样例，多数使用 fake"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_research.py; scripts/benchmark_factor_research_pair.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/research/test_live_factor_binding.py",
+      "sha256": "b937ca4859b85aaee5ab09016e03e2e2b150de90eecf60b9a881e82e8954e041",
+      "line_count": 911,
+      "read_ranges": [
+        [
+          1,
+          911
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "cohort 实时因子绑定与快照合同",
+      "checks": [
+        "检查模拟时钟、新鲜度、上下文、坏来源、snapshots 及跨模式；SDK 不可用时显式 skip"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/live.py; backtrader/research/strict.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/test_utils/factories.py",
+      "sha256": "3b53750547d6ff9fbd7cce8c0b8e9e5c934a7e08448732b3ee608ef21ebd9fe4",
+      "line_count": 641,
+      "read_ranges": [
+        [
+          1,
+          641
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "测试公共 Feed、策略、引擎和分析器工厂",
+      "checks": [
+        "核对默认路径、参数、策略行为和结果断言；此类助手没有独立交易语义证明"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_panel.py",
+      "sha256": "b5a01e71a7c0002b0385ff4a05d92ff295eca034f833774cd84eab8f6dd884a1",
+      "line_count": 477,
+      "read_ranges": [
+        [
+          1,
+          477
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "研究面板构造、形状、值和内存所有权合同",
+      "checks": [
+        "检查对齐顺序、未知、dtype、借用内存与元数据测试"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/panel.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_live_cohort_invalid_source_winddown.py",
+      "sha256": "28675febcc3f85ae35fe104f9f4dd93ec59e82ea30aea8d7ececac56fba4b4f6",
+      "line_count": 458,
+      "read_ranges": [
+        [
+          1,
+          458
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "无效来源时的模拟订单关闭与错误传播测试",
+      "checks": [
+        "检查有界合成时钟、撤单通知、未决超时和原错误保留；依赖 SDK 的用例可能 skip"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/live_cohort.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_research_g7_memory.py",
+      "sha256": "dbe86cc8231edbd52928c02b58aa83e620c60557710229d50219f511e251656e",
+      "line_count": 412,
+      "read_ranges": [
+        [
+          1,
+          412
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "研究默认 dense sink 与常规采集等价合同",
+      "checks": [
+        "检查缺行、Feed 顺序、价格尾、逐模式及释放缓冲断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/sink.py; backtrader/strategies/factor_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_presence_relation_plan.py",
+      "sha256": "a0f0d7f93aef3f5fa0292eb6d427323c3ad143cb80ac109ae0fe14df8f501c39",
+      "line_count": 363,
+      "read_ranges": [
+        [
+          1,
+          363
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "截面存在标识关系快速证明与回退合同",
+      "checks": [
+        "检查实时拓扑变更、目标身份、失效回退、结果和 reason 对比"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/operators.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_strict_error_propagation.py",
+      "sha256": "1daaf662f5b9f6af82eb2bee1df6b20713913f6ec3e65a0dff80840007cff121",
+      "line_count": 326,
+      "read_ranges": [
+        [
+          1,
+          326
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "严格计算异常传播与无穷来源测试",
+      "checks": [
+        "核对真实构造运行、原始因果与上下文隔离；未调用的 renamed/CSV helper 含旧 v1 标记，仅靠现有测试不能证明映射分支"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/strict.py; 定向 pytest 17 项通过"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_research_contracts.py",
+      "sha256": "d2e842cad7d8e3f494b3b78d41a861bbe682eb186173a435602e6b767b923a39",
+      "line_count": 237,
+      "read_ranges": [
+        [
+          1,
+          237
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "对齐后数据尾、原始字段、日历与缓存一致性测试",
+      "checks": [
+        "检查未来标签尾扰动不影响研究因子、时区与缓存签名失效"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/align.py; backtrader/research/specs.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_panel_csv.py",
+      "sha256": "d773ee29886aaca1071847d0f006755833b134264040683cfaf4da9dd4b9fefd",
+      "line_count": 232,
+      "read_ranges": [
+        [
+          1,
+          232
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "研究面板 CSV 往返、排序与错误场景测试",
+      "checks": [
+        "核对 NaN、唯一性、重复与截断 factor；未测试缺失 universe 单元格，关联既有 F78-30"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/panel.py"
+      ],
+      "finding_ids": [
+        "F78-30"
+      ],
+      "conclusion": "全文已审；缺失 universe 值未覆盖，与 F78-30 已有缺陷关联。"
+    },
+    {
+      "path": "tests/unit/test_factor_report.py",
+      "sha256": "ba223ac7b48f61aec8d18fcef628770add0ae81344b03231fb2b02a9db483368",
+      "line_count": 188,
+      "read_ranges": [
+        [
+          1,
+          188
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "fincore 报告适配和依赖测试",
+      "checks": [
+        "检查方向、原数据不被写入、未来开盘选项与缺依赖分支；部分测试按可选依赖 skip"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/factor_report.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_operator_window_read.py",
+      "sha256": "3085280009af48ca293244cc09df72e2db800ddb53a04e2559414a95ff722ca4",
+      "line_count": 183,
+      "read_ranges": [
+        [
+          1,
+          183
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "窗口读取器快路径和通用回退测试",
+      "checks": [
+        "检查 deque/unbounded、NaN、无穷、顺序、上下文及运行时方法替换"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/operators.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_input_lifecycle.py",
+      "sha256": "491147170344c7d5cfc563ad8fa27b87fe64225f2a4b026dba5c930c9b20b8a2",
+      "line_count": 178,
+      "read_ranges": [
+        [
+          1,
+          178
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "示例 Feed 原始帧所有权和释放行为测试",
+      "checks": [
+        "检查显式 consume 与 adddata 故障后保留；fake Cerebro 不证明真实回测"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/025_factor_single/run.py; examples/backtest/026_factor_multi/run.py; examples/backtest/027_alpha003_panel_acceptance/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_zero_lookback.py",
+      "sha256": "f4d8a7282ea8fc6ff57629e93245b6908ae522e72288e718d596e651205e7e45",
+      "line_count": 173,
+      "read_ranges": [
+        [
+          1,
+          173
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "零和正 lookback 的缺失源遮罩测试",
+      "checks": [
+        "检查真实原始值与发布因子区分、NaN 后恢复和 runonce/runnext"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategies/factor_strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_identity_binding.py",
+      "sha256": "d512b8e6f7605c08520fbebf35980a70b5a434774420a9e9f2816697474185ee",
+      "line_count": 87,
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "目标 Feed 绑定严格按对象身份测试",
+      "checks": [
+        "检查自定义 __eq__ 不影响 Feed 目标绑定与 foreign 拒绝"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/factor_indicator.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_benchmark_sources.py",
+      "sha256": "45d2660d952e010904f15397e2d0e19095053cc9b66f0bf9144869b1f69f745b",
+      "line_count": 65,
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "基准源码清单与隔离测试",
+      "checks": [
+        "fake git 输入验证忽略文件与公共源资产摘要、缺项失败"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_examples.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    },
+    {
+      "path": "tests/unit/test_factor_benchmark_engine.py",
+      "sha256": "5806f76dacc47cde3c3f2b7a35baa9828b7fd808e9d7ee7eec885f7b16af4a84",
+      "line_count": 54,
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "基准引擎运行模式检测和计时器包装测试",
+      "checks": [
+        "检查真实调用计数、继承和重写及可选目标不存在分支"
+      ],
+      "callers_or_tests": [
+        "scripts/benchmark_factor_examples.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文已审；未确认独立新缺陷。"
+    }
+  ],
+  "findings": [],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "git --no-pager rev-parse HEAD",
+      "result": "cf429d5aa22bec23a59d86784346c24b90e23ee8；与产品基线仅文档提交差异以主线程基线为准"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/unit/test_factor_research_operators.py -k rolling_correlation_preserves_exact_binary64_ties_or_rolling_covariance_rounds_exact_binary64_inputs",
+      "result": "4 passed, 34 deselected；关闭插件产生 asyncio 配置警告"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/unit/test_factor_strict_error_propagation.py",
+      "result": "17 passed；关闭插件产生 asyncio 配置警告"
+    }
+  ],
+  "gaps": [
+    "源文本与测试全读不等于对所有数值与并发组合动态穷尽；本批未运行大型代表性基准或完整测试套件。",
+    "strict_error_propagation 未引用的 renamed/CSV helper 使用旧 v1 对齐标记，当前通过的 17 个用例不覆盖这些 helper。",
+    "离线研究与 fake/live 测试只说明源码和模拟行为，不证明真实来源或账户能力。"
+  ]
+}

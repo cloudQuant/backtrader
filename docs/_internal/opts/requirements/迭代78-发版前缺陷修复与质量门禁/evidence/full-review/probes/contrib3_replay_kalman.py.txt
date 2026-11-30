@@ -1,0 +1,15 @@
+import pandas as pd
+import backtrader as bt
+
+def run(revise):
+ t=['2020-01-01 09:00:01','2020-01-01 09:01:01','2020-01-01 09:02:01']
+ v=[100.,101.,102.]
+ if revise:t+=['2020-01-01 09:03:01'];v+=[130.]
+ t+=['2020-01-01 09:03:02'];v+=[103.]
+ df=pd.DataFrame({'open':v,'high':v,'low':v,'close':v,'volume':[1]*len(v)},index=pd.to_datetime(t))
+ class S(bt.Strategy):
+  def __init__(self):self.i=bt.ind.KalmanFilterLine(self.data.close);self.o=[]
+  def next(self):self.o.append((len(self.data),self.data.datetime.datetime(),self.data.close[0],self.i.value[0],self.i.color[0]))
+ c=bt.Cerebro(stdstats=False);c.replaydata(bt.feeds.PandasData(dataname=df,timeframe=bt.TimeFrame.Seconds),timeframe=bt.TimeFrame.Minutes);c.addstrategy(S)
+ return c.run(runonce=False)[0].o
+print('final only',run(False));print('intermediate then final',run(True))

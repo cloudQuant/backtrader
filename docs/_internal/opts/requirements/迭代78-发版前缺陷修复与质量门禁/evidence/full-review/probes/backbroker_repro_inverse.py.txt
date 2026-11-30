@@ -1,0 +1,12 @@
+import backtrader as bt
+import pandas as pd
+from backtrader.comminfo import ComminfoFuturesInverse
+class S(bt.Strategy):
+ def next(self):
+  if len(self)==1: self.buy(size=1)
+  if len(self)==3: self.sell(size=1)
+ def notify_trade(self,t):
+  if t.isclosed: print('closed trade pnl',t.pnl)
+ def stop(self): print('final cash',self.broker.getcash(),'profit',self.broker.getcash()-10000)
+df=pd.DataFrame({'open':[100,100,110,120,120], 'high':[100,110,120,120,120],'low':[100,100,110,120,120], 'close':[100,110,120,120,120], 'volume':[100]*5},index=pd.date_range('2020-01-01',periods=5))
+c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=df)); c.broker.setcash(10000); c.broker.addcommissioninfo(ComminfoFuturesInverse(mult=100,margin=0.1)); c.addstrategy(S); c.run()

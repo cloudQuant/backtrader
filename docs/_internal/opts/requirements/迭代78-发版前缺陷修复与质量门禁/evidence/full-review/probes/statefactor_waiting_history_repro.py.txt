@@ -1,0 +1,14 @@
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from runpy import run_path
+from backtrader.brokers.btapi_state import StrategyStateDir,WaitingOrderStore
+from backtrader.brokers.btapibroker._direct_waiting import _direct_waiting_notices
+waiting_order=run_path('tests/unit/live_state/_helpers.py')['waiting_order']
+with TemporaryDirectory(dir='/tmp/backtrader-ocr-full-20261130') as d:
+ state=StrategyStateDir.initialize(d); store=WaitingOrderStore(d,state.strategy_uuid,history_limit=2)
+ ids=[store.add(waiting_order(local_seq=i,bt_ref=i)) for i in range(1,4)]
+ store.transition(ids[0],'WAITING','DISPATCHING');store.transition(ids[0],'DISPATCHING','REJECTED',reason='restart_not_found_at_venue')
+ b=SimpleNamespace(_direct_state=SimpleNamespace(waiting=store,pending=SimpleNamespace(get=lambda _:None)),_direct_trading_day='20261106')
+ print('before:',len(_direct_waiting_notices(b)))
+ for key in ids[1:]: store.transition(key,'WAITING','CANCELLED')
+ print('after:',len(_direct_waiting_notices(b)),'original:',store.get(ids[0]))

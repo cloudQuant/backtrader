@@ -1,0 +1,1822 @@
+{
+  "batch": "offlinefeeds",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/feed.py",
+      "line_count": 1534,
+      "sha256": "c5335a6514484daba2b141f642eda110fbbafe723685da8a5bcf12c6181f2f01",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          1534
+        ]
+      ],
+      "responsibility": "Feed 参数、时钟、过滤栈、预加载、CSV 和克隆生命周期。",
+      "checks": [
+        "从头核对日期过滤、过滤器入栈/收尾、逐步及预加载与 clone 行为",
+        "使用实例重放验证 EOF 收尾"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/daysteps.py",
+        "offlinefeeds_repro_last.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-02"
+      ],
+      "conclusion": "过滤器实例缺少 EOF 登记。"
+    },
+    {
+      "path": "backtrader/feeds/__init__.py",
+      "line_count": 141,
+      "sha256": "306976e7b2c550a2fef10cbee47ff3107ec5a105913c1a910c5dde1c36863278",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "responsibility": "导出离线 feed，延迟加载可选 SDK feed 与行情合同。",
+      "checks": [
+        "检查惰性映射、公开 __all__、过时 Blaze 显式访问"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/*.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "导出路径已读。"
+    },
+    {
+      "path": "backtrader/feeds/blaze.py",
+      "line_count": 215,
+      "sha256": "077b084359120b2a2373e2d4a8cd2194a82e3c94edb2488705119f0f268d5891",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          215
+        ]
+      ],
+      "responsibility": "遗留 Blaze 数据源，按列号读取时间及价格线并缓存访问方案。",
+      "checks": [
+        "检查迭代器重置、字段缓存失效条件及回退解析"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题；无 Blaze 实际运行。"
+    },
+    {
+      "path": "backtrader/feeds/btcsv.py",
+      "line_count": 206,
+      "sha256": "3a86c89463046523e68e2a36445aa7c2b471f8fa0c051eb21cb6c34de8f2cb4f",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          206
+        ]
+      ],
+      "responsibility": "解析 backtrader CSV 的日期、可选时间及七条价格/量数据线。",
+      "checks": [
+        "检查 7/8 列偏移、会话结束时间与线路缓存直写/绑定回退"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:CSVDataBase",
+        "tests/unit/feeds/test_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/feeds/chainer.py",
+      "line_count": 117,
+      "sha256": "a221707d86b47a6c72e8d00f5e99e44972b2251f7b4823ccead4a055d37f7259",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "responsibility": "按顺序拼接多个 feed，过滤非严格递增时间并转发通知。",
+      "checks": [
+        "检查各子 feed 启停、None 暂不可用与 False 终结以及时间顺序"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:857-976"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/feeds/cryptohftdata.py",
+      "line_count": 164,
+      "sha256": "eb6ede2c9c3fec53fedf02a9f602f36e71466e77dae17ce9acb0956283df18ca",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "responsibility": "请求受限时间窗成交并输出 tick 或 UTC 对齐 OHLCV。",
+      "checks": [
+        "检查成交时间/数值归一化、时间窗、排序和聚合标签",
+        "与独立高频 feed 验证多时钟因果性"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_cryptohftdata.py",
+        "offlinefeeds_repro_crypto.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-03"
+      ],
+      "conclusion": "左边界标签使完成 bar 的未来 OHLCV 提前可见。"
+    },
+    {
+      "path": "backtrader/feeds/csvgeneric.py",
+      "line_count": 1205,
+      "sha256": "56f76e5ca9edfd207d76a434f40b0d8e22153cb9710a1fc38a9d2c9265fc17a8",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          1205
+        ]
+      ],
+      "responsibility": "配置式 CSV 列、日期转换及单 feed 快速数据线写入。",
+      "checks": [
+        "检查日期数值解析、from/to、缺失字段、tick 和直写缓存",
+        "用两种执行路径比较缺失 openinterest 与时间验证"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:CSVDataBase",
+        "tests/unit/feeds/test_feed_csvgeneric.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-10",
+        "offlinefeeds-11"
+      ],
+      "conclusion": "快速路径对缺失字段值及非法时间处理与预期不一致。"
+    },
+    {
+      "path": "backtrader/feeds/data_sources.py",
+      "line_count": 389,
+      "sha256": "9f662f04654e7734ba593aaf65497cf1943564916be972d65519192a80696d9e",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          389
+        ]
+      ],
+      "responsibility": "读取历史 CSV/JSONL 行并按源头合并事件，可从 tick 产生 bar。",
+      "checks": [
+        "检查源游标的 peek/pop 一致性、堆叠 bar 生成和 EOF 水位",
+        "构造跨桶 tick 验证保留性"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/mixstore.py:93",
+        "offlinefeeds_repro_mixcursor.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-12"
+      ],
+      "conclusion": "跨桶时 tick 被消费但未向合并游标输出。"
+    },
+    {
+      "path": "backtrader/feeds/data_validator.py",
+      "line_count": 294,
+      "sha256": "8001ca5818aa379fa280706fa87dd6b84e009f007fe0221037163c00f5e0c14b",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          294
+        ]
+      ],
+      "responsibility": "检查实时封装事件顺序、价格与盘口质量并统计异常。",
+      "checks": [
+        "检查有效性、per-channel 顺序、告警与拒绝的差别"
+      ],
+      "callers_or_tests": [
+        "backtrader/channel.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/feeds/influxfeed.py",
+      "line_count": 159,
+      "sha256": "05b6ae21d088a469f06385952c1e2c847a3854acca4a3388644528b07746e8e9",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          159
+        ]
+      ],
+      "responsibility": "生成 InfluxQL 并将结果投影到数据线。",
+      "checks": [
+        "检查分组聚合选择、异常及字段投影",
+        "使用客户端替身捕获查询"
+      ],
+      "callers_or_tests": [
+        "offlinefeeds_repro_influx.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-08"
+      ],
+      "conclusion": "每个 OHLCV 字段错误地求平均。"
+    },
+    {
+      "path": "backtrader/feeds/mixed_channel.py",
+      "line_count": 108,
+      "sha256": "7f6b5637f9550fc2beedcbc5af9e8051a25c8130c88bd52c190ad72bcf6daf2c",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "responsibility": "将多个事件源分组扁平化后交给 StreamingEventQueue 合并。",
+      "checks": [
+        "检查 group 顺序、参数转发及 bars 输入"
+      ],
+      "callers_or_tests": [
+        "tests/test_mixed_channel.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/feeds/mt4csv.py",
+      "line_count": 42,
+      "sha256": "8db8103457ce816661bbe5de93b46d5d21f1f5dd918b4e2226c0ff7fbc4119c5",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "用 GenericCSVData 参数声明 MT4 字段和日期。",
+      "checks": [
+        "检查日期、时间及 OHLCV 索引"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/csvgeneric.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "声明式配置待与 GenericCSVData 一并验证。"
+    },
+    {
+      "path": "backtrader/feeds/pandafeed.py",
+      "line_count": 408,
+      "sha256": "961c924e6ea90e0149dc2ad7bd60db95f162e653998d71e59b90e03cfdfe5d11",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          408
+        ]
+      ],
+      "responsibility": "将 DataFrame 的字段映射到 OHLCV 和 datetime 数据线。",
+      "checks": [
+        "检查大小写/数值列映射、行索引及时间预计算与后备路径",
+        "验证数字标签默认启动"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_feed_pandasdata.py",
+        "tests/unit/feeds/test_pandafeed_edge_cases.py",
+        "offlinefeeds_repro_pandasnumeric.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-07"
+      ],
+      "conclusion": "数字标签默认报 AttributeError。"
+    },
+    {
+      "path": "backtrader/feeds/quandl.py",
+      "line_count": 257,
+      "sha256": "f05fac6f77037bef69d33eadb7436bd9a0aede98d4672956d764f3b034b96900",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          257
+        ]
+      ],
+      "responsibility": "解析历史 Quandl CSV；在线类下载后复用解析。",
+      "checks": [
+        "检查本地反序、调整列选择、失败返回和资源路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:CSVDataBase"
+      ],
+      "finding_ids": [],
+      "conclusion": "未执行在线下载。"
+    },
+    {
+      "path": "backtrader/feeds/rollover.py",
+      "line_count": 244,
+      "sha256": "f63d56ed72a2ef0e37e1e66d00f96be00448d9caf94ba69820e4762f23e1d218",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          244
+        ]
+      ],
+      "responsibility": "串接期货合约并按日期与条件函数换约。",
+      "checks": [
+        "检查候选合约时间追赶、旧合约的回退及换约时钟",
+        "构造不重叠合约验证条件读取"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_feed_rollover.py",
+        "offlinefeeds_repro_rollover.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-06"
+      ],
+      "conclusion": "以未来新合约行情判定换约并丢失当前合约。"
+    },
+    {
+      "path": "backtrader/feeds/sierrachart.py",
+      "line_count": 30,
+      "sha256": "1f32151755647e1039c15fca9098936eab732a186d909a25286e8663f5474e31",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "responsibility": "为 GenericCSVData 提供 Sierra Chart 日期格式。",
+      "checks": [
+        "检查日期参数及导入"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/csvgeneric.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "声明式配置待与 GenericCSVData 一并验证。"
+    },
+    {
+      "path": "backtrader/feeds/tickfeed.py",
+      "line_count": 14,
+      "sha256": "5d58dc1ccced0c89da97c30f502ab8b8db06e0e13e6e4576859946e57a155003",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "responsibility": "导出继承 EventFeed 的 TickFeed。",
+      "checks": [
+        "检查基类及公共路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/event_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "薄类仅继承实现，事件路径需要结合 EventFeed 单独审查。"
+    },
+    {
+      "path": "backtrader/feeds/vchart.py",
+      "line_count": 163,
+      "sha256": "99f2860d6a51a83df62e9e8f296ffd773f5e210217a56ab14085eff586969c5d",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          163
+        ]
+      ],
+      "responsibility": "读取 VisualChart 二进制数据并提供容器工厂。",
+      "checks": [
+        "检查扩展名、二进制行解码与容器参数构造",
+        "合成路径调用工厂，无磁盘读取"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:FeedBase.getdata"
+      ],
+      "finding_ids": [
+        "offlinefeeds-09"
+      ],
+      "conclusion": "容器调用不存在的参数方法导致创建失败。"
+    },
+    {
+      "path": "backtrader/feeds/vchartcsv.py",
+      "line_count": 84,
+      "sha256": "99bf8a3a89dba98c9f837233cd0d06c5c685dd5beff808014d8b7f3363c4b500",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "responsibility": "按周期字段解析 VisualChart CSV 行。",
+      "checks": [
+        "检查周期映射、日期时间和 OHLCV 字段顺序"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:CSVDataBase"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/feeds/vchartfile.py",
+      "line_count": 153,
+      "sha256": "07bb08728862401f3c813560ba61faa5d266188a9bc0d8c6362d6d156eb7692e",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "responsibility": "通过 VisualChart Store 路径读取二进制行。",
+      "checks": [
+        "检查秒/分/日格式、读取失败及资源生命周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/vchartfile.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未运行外部 VisualChart，资源关闭与 tick 格式路径待进一步验证。"
+    },
+    {
+      "path": "backtrader/feeds/yahoo.py",
+      "line_count": 400,
+      "sha256": "df0c50439356af50ca8f28c5fd40d4d60a842b5cd7d02d716d5ce11fb3c398a6",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          400
+        ]
+      ],
+      "responsibility": "读取 Yahoo 格式历史 CSV，在线下载入口生成查询并复用 CSV。",
+      "checks": [
+        "检查分割因子、null 行、下载日期参数与出错路径",
+        "替身验证单边日期，不访问网络"
+      ],
+      "callers_or_tests": [
+        "tests/unit/feeds/test_yahoo_edge_cases.py",
+        "offlinefeeds_repro_yahoo.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-14"
+      ],
+      "conclusion": "在线日期参数的 period1 使用了错误的条件。"
+    },
+    {
+      "path": "backtrader/filters/__init__.py",
+      "line_count": 33,
+      "sha256": "aa497bc7700f3c289448d6f63f340868fcee744c58840c29c2eaad79074356fa",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "responsibility": "导出过滤器类与基类。",
+      "checks": [
+        "核对导入路径和星号导出的实现"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/*.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "包入口导出已读。"
+    },
+    {
+      "path": "backtrader/filters/bsplitter.py",
+      "line_count": 132,
+      "sha256": "48ce21196ac6c0b4afc7552865c481b79fa9cf56729aa82ffea64476baee680a",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "responsibility": "将日 bar 拆成开盘 OHLX 和收盘 CCCC 两段供 replay 使用。",
+      "checks": [
+        "检查复制 OHLC、成交量拆分及开盘/收盘时间"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:986-1005"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/filters/calendardays.py",
+      "line_count": 128,
+      "sha256": "f61b3a041a340a0aa75748699ed4f894c2abdb0b76f91c85b6eb03877bb2049c",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "responsibility": "填充连续交易日期之间缺失的日历日，价格默认取前一日收盘。",
+      "checks": [
+        "检查缺口端点、价格来源和合成 bar 过滤栈顺序",
+        "复现当前日期既生成合成 bar 又保留原 bar"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:857-976",
+        "tests/unit/filters/test_filter_calendardays.py",
+        "offlinefeeds_repro_filters.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-01"
+      ],
+      "conclusion": "缺口含当前 bar 的日期造成重复时间戳。"
+    },
+    {
+      "path": "backtrader/filters/datafiller.py",
+      "line_count": 192,
+      "sha256": "6182efe5923a61cb3c70631e7b50aa8e4db558e1091b2296c4ee86d77d7c6c6e",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          192
+        ]
+      ],
+      "responsibility": "包装底层 feed 并按指定会话及周期补缺失 bar。",
+      "checks": [
+        "检查源 feed preload、复制原 bar、会话边界及补价"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:857-976"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/filters/datafilter.py",
+      "line_count": 74,
+      "sha256": "caffeb9c93d0fc4f9bf4cecd2fd65f09af3231380def9a41cbe3d64575af384e",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          74
+        ]
+      ],
+      "responsibility": "包装底层 feed，通过自定义谓词筛选 bar。",
+      "checks": [
+        "检查 preload、遍历和保留原始各条数据线"
+      ],
+      "callers_or_tests": [
+        "tests/unit/filters/test_filter_datafilter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/filters/daysteps.py",
+      "line_count": 96,
+      "sha256": "02733c516ae0aa7ffbcefcae912334ff7a1ea87bfa953b4a730f7b4efb2b45ac",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "将原始 bar 分成开盘及延迟的完整 bar 以模拟 replay。",
+      "checks": [
+        "检查首 bar、待处理 bar、最后一次 flush 和过滤栈"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:857-976"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/filters/heikinashi.py",
+      "line_count": 63,
+      "sha256": "cf5c7f6cc59473452f257fb1e97bf611506dd4df31140235d0150f68b38ec0e4",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "responsibility": "将 OHLC 改写为 Heikin Ashi 线。",
+      "checks": [
+        "检查首根初始化、后续开收最高最低的前一根状态使用"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:957-976"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/filters/renko.py",
+      "line_count": 164,
+      "sha256": "a91b738a75b33e7af9a7e630f3d353dbd843f8e76d320079e425a37489ad0991",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "responsibility": "从源 bar 生成固定或动态大小的 Renko 合成砖。",
+      "checks": [
+        "检查初始化、上下阈值、删除和生成路径",
+        "核对 Filter 的返回值传播"
+      ],
+      "callers_or_tests": [
+        "backtrader/flt.py:49-60",
+        "tests/functional/strategies/misc/test_92_renko_ema_strategy.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-05"
+      ],
+      "conclusion": "过滤器删除信号未传递，串联后续过滤器可崩溃。"
+    },
+    {
+      "path": "backtrader/filters/session.py",
+      "line_count": 289,
+      "sha256": "b19b2fcf989011fa9c65e9073cb5e0fa6e61b59284f987a75d65c607125287e1",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          289
+        ]
+      ],
+      "responsibility": "会话内补 bar 与过滤会话外 bar。",
+      "checks": [
+        "检查会话跨日、首个 bar 处理、补充时间间隔与价格来源"
+      ],
+      "callers_or_tests": [
+        "tests/unit/filters/test_filter_session.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态检查未确认问题。"
+    },
+    {
+      "path": "backtrader/flt.py",
+      "line_count": 80,
+      "sha256": "283a78dcc9d27701e8449bac65c2723e9e53275e86f88fc60cb7b6ab97103961",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "Filter 基类负责首次调用初始化与随后调用 next。",
+      "checks": [
+        "核对 firsttime 实例状态与 next 的返回值传播"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/renko.py",
+        "backtrader/feed.py:957-976",
+        "tests/unit/filters/test_flt.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-05"
+      ],
+      "conclusion": "过滤器删除信号未传递，串联后续过滤器可崩溃。"
+    },
+    {
+      "path": "backtrader/resamplerfilter.py",
+      "line_count": 1001,
+      "sha256": "c56d624aeafa20932b0cc2e79bba0bca81a8b636df59995a7452c9daba0a9ed2",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          1001
+        ]
+      ],
+      "responsibility": "按会话、边界和压缩参数生成重采样 bar 或增量 replay。",
+      "checks": [
+        "核对会话结束、边缘判定、延迟数据、最后一根完整性与重放栈"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:resample",
+        "tests/unit/feeds/test_data_resample.py",
+        "tests/unit/feeds/test_data_replay.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码完成阅读；尚未对全部组合行为做验证。"
+    },
+    {
+      "path": "backtrader/tradingcal.py",
+      "line_count": 361,
+      "sha256": "cc2d4cd37516fee25051ed374833156d1b39efd66c2fccaa0230467c79d7e869",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          361
+        ]
+      ],
+      "responsibility": "提供交易日与日程表以及 pandas 市场日历适配。",
+      "checks": [
+        "核对交易日跳过规则、跨会话 schedule 循环及缓存查找",
+        "验证收盘后日程推进"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py:_getnexteos"
+      ],
+      "finding_ids": [
+        "offlinefeeds-13"
+      ],
+      "conclusion": "收盘后 schedule 保留时间而永远越过每日收盘。"
+    },
+    {
+      "path": "tests/unit/feeds/test_barrier.py",
+      "line_count": 1074,
+      "sha256": "c3d7f2c2647a4a9c133ee6c1153b14ec2eef90d0e25fcf8fd2a89bfc57dcd28f",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          1074
+        ]
+      ],
+      "responsibility": "合成多腿 bar、报价和时钟映射验证决策屏障。",
+      "checks": [
+        "核对截止、封存、水位、scope 退役及 mapping 断言",
+        "区分 synthetic clock 与真实来源证明"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/barrier.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试覆盖多项 fail-closed 反例，仅属合成时钟证据。"
+    },
+    {
+      "path": "tests/unit/feeds/test_futures_sessions.py",
+      "line_count": 843,
+      "sha256": "6b10ee9de84e0baed5deba3338452bfcdb469637afd2c81220d90f727caf5024",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          843
+        ]
+      ],
+      "responsibility": "合成六交易所交易日历验证共同分钟网格与流式分片。",
+      "checks": [
+        "核对时间证据先于决策、覆盖不全拒绝、夜盘日期和分片边界",
+        "识别 optional SDK skip 与大规模合成资料"
+      ],
+      "callers_or_tests": [
+        "backtrader/futures/grid.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试为合成日历与覆盖反例，SDK 缺失时整体跳过，不证明真实日历。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_trade_qualification.py",
+      "line_count": 645,
+      "sha256": "a0551279465d7702e68875217364a1bb987077d777a5b084a3ab1c373be00583",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          645
+        ]
+      ],
+      "responsibility": "合成 SDK tick 与假 Store、时钟验证 feed 健康与订单行情资格分离。",
+      "checks": [
+        "核对 stale/无时钟仍可入线但资格拒绝、monotonic 过期和 stop",
+        "识别 allow_stale opt-in 的刻意政策"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅 fake 证据；SDK 缺失时跳过。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapi_feed_dual_mode_parity.py",
+      "line_count": 520,
+      "sha256": "0f779b7d371744f9ff9602c6029fbb5f1b7d4ca847d93f8c74db2c0c77910d68",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          520
+        ]
+      ],
+      "responsibility": "验证 direct/gateway feed 投影、接线隔离与状态目录模式。",
+      "checks": [
+        "核对 parity 手工历史与内部队列注入、临时目录和 socket 禁止",
+        "区分 replay 单 tick 与周期聚合"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/replay_btapi_feed.py"
+      ],
+      "finding_ids": [
+        "F78-24"
+      ],
+      "conclusion": "单 tick replay 无法发现已知周期错误；无真实交易连接证据。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_d62_38_feed_health.py",
+      "line_count": 465,
+      "sha256": "50f48bb78766cdc6c594b2f4f03124a83a475223761e7b8ecd6081f94e5f8e0b",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          465
+        ]
+      ],
+      "responsibility": "验证成交量缺口、连接代际、盘口形状与行情健康策略。",
+      "checks": [
+        "检查延迟、不连续及 crossed book 的状态和质量断言",
+        "注意旧代际与 cohort 路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅 fake clock 和事件，未验证 provider 实际来源。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_continuous_volume_incomplete.py",
+      "line_count": 310,
+      "sha256": "9a68fd1e606e9a639b6736b51f2a432953f1fff0d05d67e5ecf138d14125a1f3",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          310
+        ]
+      ],
+      "responsibility": "验证连续行情缺量对交易资格与 bar 完整性的区别。",
+      "checks": [
+        "检查完整及 gap 的质量、bar 数量与数值断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "覆盖合成输入；不证明真实 OKX 或 CTP 行情。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_incomplete_volume_bars.py",
+      "line_count": 301,
+      "sha256": "9d75112c31ba40b6e941ad85462aec3fa3ac44780be9d6dd2b4c52b08281d26f",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          301
+        ]
+      ],
+      "responsibility": "验证缺量 bar 是否允许入线及通知策略。",
+      "checks": [
+        "检查 lines/notify_only、标记、估值拒绝、其他异常和 baseline"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "合同测试使用 fake 输入及 cohort 模拟；不证明真实来源。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_d62_38_provider_shapes.py",
+      "line_count": 270,
+      "sha256": "52c78113e480b36383187045a880baa1a5d34288ec66b1a2d140217a18308e64",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          270
+        ]
+      ],
+      "responsibility": "模拟 provider 中立字段形状经过 BtApiFeed 的健康判定。",
+      "checks": [
+        "检查 baseline、代际切换、队列丢失和盘口断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "使用手构 provider 形状而未运行 provider，SDK 缺失跳过。"
+    },
+    {
+      "path": "tests/unit/feeds/test_feed_csvgeneric.py",
+      "line_count": 250,
+      "sha256": "54ca4d988a2533487c2113f28fcdd94387500f719489f185d95381ee9b0799fc",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          250
+        ]
+      ],
+      "responsibility": "以临时 CSV 验证列映射、日期解析、空值和 OHLCV。",
+      "checks": [
+        "核对自定义 nullvalue 覆盖是否包含未映射字段与无 preload 的优化路径",
+        "检查非法时钟数据"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/csvgeneric.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-10",
+        "offlinefeeds-11"
+      ],
+      "conclusion": "仅以空列测试 nullvalue，未覆盖缺失字段和非法时间。"
+    },
+    {
+      "path": "tests/unit/feeds/test_feed_pandasdata.py",
+      "line_count": 231,
+      "sha256": "f046283e54cddc4ccfc39dc548cd358efae79bdb2d39b1fe54ff140391cdae2e",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          231
+        ]
+      ],
+      "responsibility": "验证 PandasData 和 PandasDirectData 常规索引及列名映射。",
+      "checks": [
+        "检查列标签类型、各测试值断言和缺失列处理"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/pandafeed.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-07"
+      ],
+      "conclusion": "只测试字符串列标签，未覆盖数值标签。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_bar_integrity.py",
+      "line_count": 222,
+      "sha256": "f9b374084a3f66357b62b86a9b3fdcec4b119bcf6f63c6422fadc790085dcb53",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          222
+        ]
+      ],
+      "responsibility": "验证 provider bar 重复、修订、终态和历史/实时边界。",
+      "checks": [
+        "检查拒绝重复与未知终态的断言、代理方法替身",
+        "核对 restore 状态覆盖"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [
+        "F78-23"
+      ],
+      "conclusion": "未覆盖 stale bar 后同批恢复覆盖健康状态的 F78-23。"
+    },
+    {
+      "path": "tests/unit/feeds/test_futures_selection_io.py",
+      "line_count": 222,
+      "sha256": "9d7f81f1490275ee76f768fcd77d790956b13224169c2148823962dcade9115d",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          222
+        ]
+      ],
+      "responsibility": "序列化合成的 point-in-time 合约选择并重新计算。",
+      "checks": [
+        "核对输入时间、决策前发布与检索、篡改 claim 后重算"
+      ],
+      "callers_or_tests": [
+        "backtrader/futures"
+      ],
+      "finding_ids": [],
+      "conclusion": "样本为合成来源且 SDK 缺失跳过。"
+    },
+    {
+      "path": "tests/unit/feeds/test_market_tick_adapter_baseline.py",
+      "line_count": 211,
+      "sha256": "a3978eb08ae7740e89a17dda4323579a3b24ea11e37eeca595b89a953a2e70b3",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          211
+        ]
+      ],
+      "responsibility": "冻结 typed SDK 行情映射的基准行为。",
+      "checks": [
+        "检查资格标记、字段与身份、unknown 成交量、源对象不变"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/market_tick_adapter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试构造 SDK DTO，不证明 provider 与连接事实。"
+    },
+    {
+      "path": "tests/unit/feeds/test_pandafeed_edge_cases.py",
+      "line_count": 210,
+      "sha256": "c47f32613d9c5701b6a7c41d89835fecbbf2dbbf76a8006009c1e896c1b98115",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "responsibility": "验证 Pandas 路径回退、列名大小写及零值。",
+      "checks": [
+        "核对断言与测试名称是否相符、对象身份及数字标签覆盖"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/pandafeed.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-07"
+      ],
+      "conclusion": "部分用例仅断言策略数量；未核实零值或列映射值，数值标签未覆盖。"
+    },
+    {
+      "path": "tests/unit/feeds/test_market_tick_adapter_allow_stale.py",
+      "line_count": 192,
+      "sha256": "32ea2b0b265f073fad321a1b4d6fb97b606cceb1c449f73d3a019153c77dad37",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          192
+        ]
+      ],
+      "responsibility": "测试行情允许 stale 事件时间的显式选项。",
+      "checks": [
+        "核对 stale opt-in 与时钟、未知 freshness 和未来时间仍拒绝"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/market_tick_adapter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成 DTO，按显式配置区分，不视为生产证明。"
+    },
+    {
+      "path": "tests/unit/feeds/test_feed_rollover.py",
+      "line_count": 158,
+      "sha256": "72094dbd5806476a9036aa37279a779fbaf1a62ed3b0d05e66f345355eaa41b9",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "responsibility": "测试单合约、按日期或成交量换约与不重叠合约。",
+      "checks": [
+        "核对每例是否断言具体日期与价格",
+        "运行不重叠情形并检查条件可见时间"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/rollover.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-06"
+      ],
+      "conclusion": "不重叠用例仅检查数量，未发现未来行情与旧合约丢失。"
+    },
+    {
+      "path": "tests/unit/feeds/test_data_resample.py",
+      "line_count": 152,
+      "sha256": "16f3ed6bdf892e95371d5bbd8c5c90ee280479a0e54b1505df8ef52ca024dfb1",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "responsibility": "原本用于测试周线 SMA 与日线尾部收盘条件。",
+      "checks": [
+        "追踪 testcommon.runtest 重建 feed 及 TestStrategy.stop 断言",
+        "检查另两个日线尾部独立断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py",
+        "backtrader/resamplerfilter.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-15"
+      ],
+      "conclusion": "周线测试未保留重采样也无数值断言；两个独立尾部测试有明确断言。"
+    },
+    {
+      "path": "tests/unit/feeds/test_cryptohftdata.py",
+      "line_count": 151,
+      "sha256": "ec10848d9dc567740e391826f66a7ca1a563a25aebb0203d32cee7711deb9f99",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          151
+        ]
+      ],
+      "responsibility": "用成交 stub 测试 CryptoHFTData tick 与聚合及配置错误。",
+      "checks": [
+        "检查时间标签与聚合期内未来成交的可见时间",
+        "核对预期时间断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/cryptohftdata.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-03"
+      ],
+      "conclusion": "断言聚合 bar 标记起点，未验证多源事件的因果性。"
+    },
+    {
+      "path": "tests/unit/feeds/test_dataseries.py",
+      "line_count": 135,
+      "sha256": "f47a7757a46df2a6f61bbb0d6038e42bb786012d5777be3e2d3e73e8ff6e9148",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "responsibility": "使用 CSV 策略检查 OHLCV 可访问性及基本值域。",
+      "checks": [
+        "核对策略 next 的正价、高低与非负量断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/dataseries.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "依赖实际样本提供有效数据，非全数据线行为测试。"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_session.py",
+      "line_count": 127,
+      "sha256": "60e3666922322148dcb8a826956f897dbfa50f2ba6744f3ce24297aa84cd25b3",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "responsibility": "名为 session 测试的普通日线策略运行。",
+      "checks": [
+        "核对是否构造或附加 SessionFilter 或 SessionFiller"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/session.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-04"
+      ],
+      "conclusion": "未使用被测过滤器，不验证会话行为。"
+    },
+    {
+      "path": "tests/unit/feeds/test_data_replay.py",
+      "line_count": 117,
+      "sha256": "31d07995137500615b21f8c2c6e271e3711ab1538e5779ac77101503ebbc9b7f",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "responsibility": "原本用周线 replay 与 SMA 验证周期行为。",
+      "checks": [
+        "追踪 runtest 的 feed 重建和 TestStrategy.stop 是否检查"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py",
+        "backtrader/resamplerfilter.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-15"
+      ],
+      "conclusion": "重建后 replay 被移除且结果断言缺失。"
+    },
+    {
+      "path": "tests/test_mixed_channel.py",
+      "line_count": 116,
+      "sha256": "de929707277c3cc8b5038b241ffc1802b898e081ca112a1ab12f0e3ed82abbc5",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "responsibility": "构造内存 tick/orderbook/bar 事件验证合并顺序。",
+      "checks": [
+        "检查同时间事件顺序及跨源单调断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/mixed_channel.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "验证同时间优先级及已排序输入下整体顺序。"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_calendardays.py",
+      "line_count": 112,
+      "sha256": "42f15355643b7d5cc5c096f8f5fdc38644b3aa8155167ce11f0ba549db17981b",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "以 CSV 和策略 smoke 检查 CalendarDays。",
+      "checks": [
+        "核对断言是否检查每个日期或价格；close is not None 不能拒绝 NaN"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/calendardays.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-01"
+      ],
+      "conclusion": "未检查日期唯一性、数量和期望行情，不能发现缺口终点重复。"
+    },
+    {
+      "path": "tests/unit/filters/test_flt.py",
+      "line_count": 112,
+      "sha256": "451204afd4ad0db592c786271bee1f2150e9a449984d93e167d9f311e61ac23e",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "创建策略和 CSV 的 smoke 测试，名为 flt。",
+      "checks": [
+        "核对是否添加 Filter 及验证 next 返回值"
+      ],
+      "callers_or_tests": [
+        "backtrader/flt.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-04"
+      ],
+      "conclusion": "只断言 Cerebro 返回策略，未调用被测 Filter。"
+    },
+    {
+      "path": "tests/unit/filters/test_filter_datafilter.py",
+      "line_count": 99,
+      "sha256": "f76f038419a182aad56aa4b6988ed26dc45c16f2ab1da8d992a1aa6c789746df",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "responsibility": "名为 DataFilter 测试的普通日线策略运行。",
+      "checks": [
+        "核对是否构造过滤器或提供谓词"
+      ],
+      "callers_or_tests": [
+        "backtrader/filters/datafilter.py"
+      ],
+      "finding_ids": [
+        "offlinefeeds-04"
+      ],
+      "conclusion": "未使用 DataFilter，不验证过滤。"
+    },
+    {
+      "path": "tests/unit/feeds/test_feed.py",
+      "line_count": 98,
+      "sha256": "4a04463a0a1d5e1ff6192a6dc9c6e50524e82a5780f64f00a0257f290755680b",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "responsibility": "普通日线 feed 冒烟测试。",
+      "checks": [
+        "检查是否断言 fromdate/todate 边界和 OHLC"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "只检查首日价格正值和运行成功，不验证日期边界。"
+    },
+    {
+      "path": "tests/unit/feeds/test_futures_calendar_evidence_roundtrip.py",
+      "line_count": 86,
+      "sha256": "5c70249cefec3af44261aefe23b0672159831d240748eab8a8947ffbc614878c",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "验证两种日历证据区分字段序列化往返。",
+      "checks": [
+        "检查 evidence_kind 类型与往返一致断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/futures"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅合成文档；SDK 不可用时跳过。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_late_tick_bars.py",
+      "line_count": 84,
+      "sha256": "6d91353e2636e973f76223f6253defbb19b8d80675a5c6dd0153e9c90fa411e5",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "responsibility": "验证已封存 bar 不被迟到 tick 改写。",
+      "checks": [
+        "检查 watermark 后拒绝标志与前序结果保持不变"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "直接调内部步骤并以合成 SDK tick 验证，非真实源证据。"
+    },
+    {
+      "path": "tests/unit/feeds/test_futures_expected_calendar.py",
+      "line_count": 65,
+      "sha256": "48cc219aa3f89a7bad4c2a6ef01c30ea8dc973a4a80d1cbf831a9f04cf3ab888",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "验证默认 source_backed 日历序列化形状。",
+      "checks": [
+        "检查来源类型、evidence_mode 默认及不额外添加标记"
+      ],
+      "callers_or_tests": [
+        "backtrader/futures"
+      ],
+      "finding_ids": [],
+      "conclusion": "来源为合成，无真实日历证明；SDK 不可用时跳过。"
+    },
+    {
+      "path": "tests/unit/feeds/test_yahoo_edge_cases.py",
+      "line_count": 58,
+      "sha256": "f9b26adf020230d87be673eae2de6c610448a99ddd557361a31f12bd21834045",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "responsibility": "使用 MagicMock 测 Yahoo 调整因子零值及正常分支。",
+      "checks": [
+        "核对 mock、0 分母和调整收盘断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/yahoo.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "只覆盖两个字段投影分支。"
+    },
+    {
+      "path": "tests/unit/feeds/test_btapifeed_unknown_eligibility.py",
+      "line_count": 51,
+      "sha256": "8992c0819d98866e0d74a9f50ee62d49c89c8275b022775fbaa0b6d7c9a2de84",
+      "status": "reviewed",
+      "batch": "offlinefeeds",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "responsibility": "验证 tick 没有明确 bar_eligible 时不生成 bar。",
+      "checks": [
+        "检查未知/False/True 三个分支与事件"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/btapifeed/base_btapi_feed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "以 SimpleNamespace 直接调用内部摄取，非完整 SDK 入口。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "offlinefeeds-01",
+      "title": "CalendarDays 在缺口末端复制当前交易日",
+      "path": "backtrader/filters/calendardays.py",
+      "start_line": 104,
+      "end_line": 105,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "日线出现至少一日缺口并启用 CalendarDays。",
+      "call_chain": "DataBase.load → CalendarDays.__call__ → _fillbars 逐日入栈 → 当前原 bar 再入栈 → 策略 next。",
+      "evidence": "离线合成 PandasData 输入 2024-01-01 close=100 和 2024-01-04 close=104；实际策略收到 01-01、01-02、01-03、01-04 close=100、01-04 close=104。while 条件在递增前比较，包含 dt；127-128 行又入栈原 bar。现有 test_filter_calendardays.py 未核对日期或数值。",
+      "impact": "同一交易日生成额外伪 bar，污染指标、回测交易次数及收益计算。",
+      "fix": "只生成 lastdt 与 dt 之间严格缺失的日期，随后仅交付一次原始 bar。",
+      "acceptance": "分别验证连续日期、单日和多日缺口；输出日期唯一且按序，原始日期保留原 OHLCV，runonce/preload 两条路径一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_filters.py"
+    },
+    {
+      "id": "offlinefeeds-02",
+      "title": "传入过滤器实例时缺失 EOF last 收尾",
+      "path": "backtrader/feed.py",
+      "start_line": 563,
+      "end_line": 567,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "通过 addfilter(filter_instance) 注册有 last 方法的过滤器，或通过 filters 参数传入该实例。",
+      "call_chain": "addfilter 实例分支只加入 _filters → _last 只遍历 _ffilters → 过滤器 last 从不执行。",
+      "evidence": "合成 PandasData 三日数据，BarReplayerOpen 类注册末日收到开盘 3.0 和完整 3.2；实例注册仅收到开盘 3.0。_init_postinit 中 filters 参数的实例分支也未登记 last。",
+      "impact": "最终待输出的 bar 被静默丢弃，影响策略、收盘价及指标；取决于过滤器所持待输出状态。",
+      "fix": "类和实例统一登记可调用 last，处理参数和避免重复调用。",
+      "acceptance": "验证 addfilter 的类及实例、filters 构造参数实例、EOF 及多次 last 收尾；输出一致且末条完整。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_last.py"
+    },
+    {
+      "id": "offlinefeeds-03",
+      "title": "历史成交聚合以区间起点交付完整 bar，导致多时钟前视",
+      "path": "backtrader/feeds/cryptohftdata.py",
+      "start_line": 127,
+      "end_line": 134,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "Seconds/Minutes/Days 聚合成交并与更高频数据源或以事件时间为基准的策略一起运行。",
+      "call_chain": "CryptoHFTData.start → _prepare_rows 对完整时间窗聚合 → _load 写入左端时间及完整 OHLCV → Cerebro 多数据按时间推进。",
+      "evidence": "内存 stub 在 00:00:00 price 10 和 00:00:40 price 20；00:00:10 的独立 PandasData 推进策略时，读取到该分钟 close=20、时间戳 00:00:00。现有测试断言左标签而无多时钟因果断言。",
+      "impact": "策略可以在成交发生前访问后续成交，污染多频回测信号及收益。",
+      "fix": "以区间结束时刻或经过证明的可用时间发布完成 bar，并明确边界和不完整首末窗口语义；若保留源起点应单独存为字段。",
+      "acceptance": "覆盖更高频源位于周期内部、边界恰好成交、压缩及首末不完整窗口；策略在最后成交前不可读取完整 bar。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_crypto.py"
+    },
+    {
+      "id": "offlinefeeds-04",
+      "title": "多个过滤器单元测试未添加被测过滤器",
+      "path": "tests/unit/filters/test_filter_session.py",
+      "start_line": 110,
+      "end_line": 118,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "依赖 tests/unit/filters 的 session、datafilter、flt 测试作为相应过滤器行为门禁。",
+      "call_chain": "pytest 收集 test_filter_session.py、test_filter_datafilter.py 与 test_flt.py → 运行不含过滤器的日线策略 → 仅断言回测返回。",
+      "evidence": "三个文件均创建 CSV feed 后直接 adddata，未构造或添加相应过滤器；全部断言策略结果/数据长度。",
+      "impact": "过滤器失效、谓词未过滤或会话边界错误仍能通过这些名义上的组件测试。",
+      "fix": "构造对应过滤器与输入，断言具体保留/舍弃时间及填充值；基类测试核验 next/返回值行为。",
+      "acceptance": "使用合成盘内盘外、保留/舍弃谓词及测试子类；被测过滤器刻意失效时相应测试失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "offlinefeeds-05",
+      "title": "Filter 基类丢弃删除信号使后续过滤器访问已回退的 bar",
+      "path": "backtrader/flt.py",
+      "start_line": 59,
+      "end_line": 60,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "Filter 子类 next 删除当前 bar 并返回 True，后面还有过滤器；内置 Renko 后串 HeikinAshi 即可触发。",
+      "call_chain": "DataBase.load → Filter.__call__ → Renko.next 执行 backwards 并返回 True → Filter.__call__ 隐式返回 None → DataBase.load 继续调用 HeikinAshi。",
+      "evidence": "合成两日 PandasData，加 Renko(size=10) 后加 HeikinAshi，第一根无砖而被 backwards；后续 HeikinAshi 读取 data.open[0] 抛 IndexError，回测终止。",
+      "impact": "合法的过滤器组合崩溃，其他情况也可能访问旧 bar。",
+      "fix": "将 next(data) 的返回值原样返回给 DataBase.load，并确认各子类调用合同。",
+      "acceptance": "组合 Renko 和后续过滤器，空砖首 bar 不传给后续且不异常；有砖 bar 仍传递；自定义基类子类覆盖 True/False。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_renko.py"
+    },
+    {
+      "id": "offlinefeeds-06",
+      "title": "RollOver 使用未来候选合约行情决定当日切换",
+      "path": "backtrader/feeds/rollover.py",
+      "start_line": 186,
+      "end_line": 220,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "checkdate 允许换约而下个合约在当前旧合约时刻尚无 bar，例如数据不重叠或缺失。",
+      "call_chain": "RollOver._load 推进候选合约直至候选日期 >= 当前日期 → checkcondition 读取候选的当前值 → 立即切换并输出候选 bar。",
+      "evidence": "合成 old Jan 1/2 和 new Jan 3/4，checkdate 总为 True；checkcondition 在 old Jan 1 时看到 new Jan 3 close=20，最终只输出 Jan 3/4，Jan 1/2 消失。现有不重叠测试仅断言长度 >=2。",
+      "impact": "用未来价格或成交量选择换约，且过早跳过可用旧合约 bar，污染历史连续序列。",
+      "fix": "保留未来候选但不得在其时间超过当前时刻时用于条件或切换；继续交付旧合约直到新合约可用，并明确源耗尽时的衔接合同。",
+      "acceptance": "覆盖不重叠、候选缺 bar、同步日期及源结束；记录条件每次可见的两个时间并验证无未来、输出完整且单调。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_rollover.py"
+    },
+    {
+      "id": "offlinefeeds-07",
+      "title": "PandasData 默认大小写处理无法接受数值列标签",
+      "path": "backtrader/feeds/pandafeed.py",
+      "start_line": 259,
+      "end_line": 260,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "DataFrame 含数字或混合类型列标签，按文档通过整数位置指定 OHLCV；nocase 保持默认 True。",
+      "call_chain": "Cerebro.run → PandasData.start → _resolve_colmapping 对全部列标签调用 lower。",
+      "evidence": "一行 DataFrame columns=[0,1,2,3,4]，open=0/high=1/low=2/close=3/volume=4，启动抛 AttributeError: numpy.int64 无 lower；PandasData 文档允许数字列。",
+      "impact": "合法的数值列 DataFrame 无法作为 feed 启动；nocase=False 可作为临时绕过。",
+      "fix": "仅对字符串标签执行大小写归一化，同时保留其他标签及位置索引。",
+      "acceptance": "数字、混合及字符串列分别测试 nocase=True/False 和显式位置、名称映射，核对 OHLCV。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_pandasnumeric.py"
+    },
+    {
+      "id": "offlinefeeds-08",
+      "title": "InfluxDB 聚合对 OHLCV 全部求均值",
+      "path": "backtrader/feeds/influxfeed.py",
+      "start_line": 111,
+      "end_line": 116,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "目标 InfluxDB group by 周期包含多条源 OHLCV 记录，例如用 5 分钟聚合 1 分钟 bar。",
+      "call_chain": "InfluxDB.start → 拼接 mean(open/high/low/close/volume) 与 group by time → 返回 bar 投影。",
+      "evidence": "使用 stub 客户端 capture 查询，时间周期 5m 时 SELECT 显示所有五个字段均为 mean。常规 OHLCV 分组需要首开、最高、最低、末收、成交量合计。",
+      "impact": "周期 bar 价格范围、开收及量均可能错误，影响指标和交易结果；未连接真实 InfluxDB。",
+      "fix": "使用数据库支持的时间有序 first/open、max/high、min/low、last/close、sum/volume，明确 open interest 的语义。",
+      "acceptance": "以模拟或临时测试数据库中的两条不等 OHLCV 验证输出精确等于首开最高最低末收总量，覆盖空桶和有序边界。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_influx.py"
+    },
+    {
+      "id": "offlinefeeds-09",
+      "title": "VChartFeed 工厂调用不存在的参数访问方法",
+      "path": "backtrader/feeds/vchart.py",
+      "start_line": 160,
+      "end_line": 160,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "实例化 VChartFeed 后调用 getdata 创建数据源。",
+      "call_chain": "FeedBase.getdata → VChartFeed._getdata → self.p._getkwargs()；FeedBase._create_params 的 Params 仅有 _getitems。",
+      "evidence": "VChartFeed(basepath=\"/tmp\").getdata(\"010001\") 直接抛 AttributeError: Params 无 _getkwargs，发生在任何文件读取之前。",
+      "impact": "VChartFeed 的公开工厂入口无法创建 feed；直接使用 VChartData 是不同入口。",
+      "fix": "使用 FeedBase 提供的 _getitems 或已合并的 kwargs，并确保 basepath 参与路径生成且参数传播。",
+      "acceptance": "使用临时路径构造 VChartFeed.getdata，不触碰实际 VisualChart，验证 dataname、basepath 与用户参数；再用合成二进制数据验证基本加载。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "offlinefeeds-10",
+      "title": "GenericCSVData 快路径忽略缺失持仓量的 nullvalue",
+      "path": "backtrader/feeds/csvgeneric.py",
+      "start_line": 596,
+      "end_line": 596,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "分离 YYYYMMDD 与 HH:MM:SS 的分钟 OHLCV，openinterest=-1、非默认 nullvalue 且无过滤器的单数据源逐 bar 执行。",
+      "call_chain": "Cerebro 优选 _load_direct_ymdhms_ohlcv → 快路径使用缓存的 line 默认值而非用户配置的 nullvalue；带过滤器走 _loadline 的 _missing_field_cache。",
+      "evidence": "合成 CSV openinterest 缺席、nullvalue=123；无过滤器输出 0.0，加不改变数据的过滤器输出 123.0。快路径 596 行缓存 line._default_value、733 行使用；另一直接 load 分支也有相同取默认值。",
+      "impact": "同一输入和参数会随执行路径或过滤器改变持仓量，污染依赖 openinterest 的策略；默认 NaN 值也可能变为 0。",
+      "fix": "所有快速路径用与普通路径相同的 nullvalue、类型及非有限值转换合同。",
+      "acceptance": "比较 preload 和逐 bar、有无恒等过滤器、可指定/缺失 openinterest，nullvalue 包括 NaN、0 和非零，逐字段一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_csvnull.py"
+    },
+    {
+      "id": "offlinefeeds-11",
+      "title": "CSV 快速时间解析将非法 25 点静默转换为次日",
+      "path": "backtrader/feeds/csvgeneric.py",
+      "start_line": 688,
+      "end_line": 692,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "分钟 CSV 的 YYYYMMDD 与 HH:MM:SS 输入包含超范围小时、分钟或秒。",
+      "call_chain": "GenericCSVData 无时区快速数值解析直接把时分秒计算为秒数并加到日期；未调用 datetime/strptime 时间范围校验。",
+      "evidence": "合成输入 20240101,25:00:00；无过滤器与恒等过滤器两路径均输出 2024-01-02 01:00:00，不报异常。原日期格式 tmformat=%H:%M:%S 不接受 25 点。",
+      "impact": "坏数据悄然变成另一交易日的有效 bar，影响排序、会话及回测。",
+      "fix": "所有数值快速分支严格校验小时 0..23、分秒 0..59，与 datetime/strptime 后备路径一致。",
+      "acceptance": "分别覆盖 24/25 小时、60 分、60 秒及有效 23:59:59；有无过滤器、预加载及含时区路径结果一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_csvtime.py"
+    },
+    {
+      "id": "offlinefeeds-12",
+      "title": "TickBarCursor 发布 bar 时丢弃跨桶原始 tick",
+      "path": "backtrader/feeds/data_sources.py",
+      "start_line": 350,
+      "end_line": 360,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "MixStore 对 tick 启用 bar 聚合，成交时间跨越一个或多个 bar 周期。",
+      "call_chain": "TickBarCursor.peek 向 MergeCursor 返回已完成 bar → MergeCursor.pop 调用 TickBarCursor.pop → 后者却推进底层跨桶 tick 并返回 tick → MergeCursor 返回先前 peek 的 bar，实际 tick 未传递。",
+      "evidence": "用三个合成 tick 10、61、121 秒与 60 秒周期，合并输出仅 tick10、bar60、bar120；tick61/121 被消费而未交付。MixStore 构造此游标后交给 MergeCursor。",
+      "impact": "高频混合回测漏掉每个跨桶触发 tick，策略和 Broker 事件序列及成交结果错误。",
+      "fix": "保证 pop 交付与前一次 peek 一致：先只取出完成 bar，保留底层跨桶 tick，下次再按合并顺序输出并纳入新桶。",
+      "acceptance": "覆盖相邻/跨多桶 tick、多源相同时间排序和 EOF 水位；每条 tick 恰好一次且完成 bar OHLCV 准确，peek 与 pop 相等。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_mixcursor.py"
+    },
+    {
+      "id": "offlinefeeds-13",
+      "title": "交易日历收盘后查询反复跨日直至日期溢出",
+      "path": "backtrader/tradingcal.py",
+      "start_line": 242,
+      "end_line": 246,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "TradingCalendar 的 schedule 收到本交易日收盘后的时间，例如 17:00 晚于每日 16:00 close。",
+      "call_chain": "Feed._getnexteos → calendar.schedule(dtime, tz) → 当前已过收盘时 day += ONEDAY 仍保留 17:00 → 每日循环重复。",
+      "evidence": "合成 TradingCalendar(open=09:00,close=16:00).schedule(datetime(2024,1,5,17))，实际抛 OverflowError: date value out of range；加一日从不重置时间，固定日程每次均过收盘。PandasMarketCalendar.schedule 也按相同方式保留输入时分推进，需分别测试。",
+      "impact": "使用交易日历的 resample/replay 遇到收盘后时刻会长时间运行后失败，不能正确取得下个交易时段。",
+      "fix": "以交易日历定位下个有效交易日，查找该日开收盘时重置比较基准，并正确跳过周末和假期；分别修正 pandas 适配器。",
+      "acceptance": "周五收盘后返回周一或节后下一交易日的开收；盘前/盘中、提前收盘、时区及 pandas 适配器分别验证，保证有界返回。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "offlinefeeds-14",
+      "title": "Yahoo 在线下载开始日期判断写成结束日期",
+      "path": "backtrader/feeds/yahoo.py",
+      "start_line": 342,
+      "end_line": 344,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "仅配置 fromdate 或仅配置 todate 使用 YahooFinanceData 下载。",
+      "call_chain": "YahooFinanceData.start → start_v7 构造 period1 时错误地检查 todate → 读取 fromdate.date 或省略 period1。",
+      "evidence": "替换 requests.Session 为内存 stub：仅 fromdate 下载 URL 没有 period1；仅 todate 抛 AttributeError: NoneType 无 date。",
+      "impact": "单边开始范围未下推远端；只设结束日期的正常调用失败。底层 Feed 日期过滤不能解决后者。",
+      "fix": "period1 分支检查 fromdate，独立设置开始和结束参数，并核对服务对结束边界的语义。",
+      "acceptance": "stub 覆盖两者均空、仅 from、仅 to、两者均有，验证请求参数与无异常。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_yahoo.py"
+    },
+    {
+      "id": "offlinefeeds-15",
+      "title": "周线重采样及 replay 回归没有运行目标或结果断言",
+      "path": "tests/unit/feeds/test_data_resample.py",
+      "start_line": 69,
+      "end_line": 83,
+      "severity": "high",
+      "category": "test",
+      "trigger": "执行 test_data_resample.test_run 或 test_data_replay.test_run 作为周线聚合和指标精度的验证。",
+      "call_chain": "测试对 feed 设置 resample/replay → tests/testcommon.py:runtest 重建新 feed，仅保留 dataname/fromdate/todate → TestStrategy.stop 测试分支直接 pass。",
+      "evidence": "tests/testcommon.py:127–154 的 create_data 丢失数据对象上的 filters、resampling、replaying；stop 322–327 不比较 chkvals、chknext、chkmin。test_data_resample 的另外两个日线尾部测试另有实际断言。",
+      "impact": "周线重采样、replay 和其预期 SMA 错误仍可能被这些回归标记通过；不能将其通过当作精度或模式证据。",
+      "fix": "使用可复现完整数据构造/过滤器的工厂或按测试独立装配数据，并恢复明确的数值、周期、调用次数及容差断言。",
+      "acceptance": "在新实例中断言目标 filter 真正注册和逐 bar 预期 OHLC/指标；有意破坏聚合或期望值时两个测试都失败；覆盖 runonce 和非预加载路径。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_filters.py",
+      "result": "CalendarDays 目标日重复；Renko 基本场景返回一条砖，串联路径待核对。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_last.py",
+      "result": "类末日收到完整 3.2；实例仅收到开盘 3.0。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_crypto.py",
+      "result": "00:00:10 的策略已读到来自 00:00:40 的 close=20。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_renko.py",
+      "result": "按预期重现 IndexError，未运行外部连接。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_rollover.py",
+      "result": "Jan 1 条件读取 Jan 3 且丢掉 Jan 1/2。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_pandasnumeric.py",
+      "result": "重现 numpy.int64 没有 lower 的 AttributeError。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_influx.py",
+      "result": "纯替身捕获 OHLCV 均为 mean 的 InfluxQL。"
+    },
+    {
+      "command": "VChartFeed(basepath=\"/tmp\").getdata(\"010001\")",
+      "result": "AttributeError: Params 无 _getkwargs；未读取文件。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_csvnull.py",
+      "result": "快/常规路径分别输出持仓量 0/123。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_csvtime.py",
+      "result": "25:00 被静默映射为次日 01:00。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_mixcursor.py",
+      "result": "输出 tick10、bar60、bar120，跨桶 tick61/121 消失。"
+    },
+    {
+      "command": "TradingCalendar(open=time(9), close=time(16)).schedule(datetime(2024,1,5,17))",
+      "result": "OverflowError: date value out of range；纯内存日历。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/offlinefeeds_repro_yahoo.py",
+      "result": "仅 from 缺失 period1，仅 to 抛 AttributeError；requests 被替身替换。"
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,326 @@
+{
+  "status": "OPEN_NOT_CONFIRMED",
+  "items": [
+    {
+      "batch": "alpha2",
+      "detail": {
+        "topic": "直接 ADV 的静态 lookback_h 含派生窗口",
+        "detail": "Alpha028 固定 H=23，直接 ADV 加五格相关的理论依赖 H=4。是否允许直接 ADV 从更短历史产生结果需要结合项目历史和显式生命周期合同进一步判定，未独立报告。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "analyzers",
+      "detail": {
+        "path": "backtrader/observers/trade_logger.py",
+        "detail": "_snapshot_owned_by_live_state 缓存首次 false 后可能不再识别稍后创建的 live-state 文件；需先核对迭代77后当前 runtime 写入生命周期和文件身份，不能在未建立活动调用链时列 confirmed。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "broker_common",
+      "detail": {
+        "path": "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+        "lines": [
+          90,
+          132
+        ],
+        "question": "_neutral_side_value 声明 (broker, record)，作为 read_side 回调传给 SDK；须核对 SDK 实际调用签名，若只传 record，修复上述缺参后仍会报错。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "broker_common",
+      "detail": {
+        "path": "backtrader/brokers/gateway_btapi_broker.py",
+        "lines": [
+          122,
+          193
+        ],
+        "question": "check_gateway_dispatch_preconditions 的直接引用仅找到测试，实际 Gateway 写入口是否通过其他机制等效校验，需由 Gateway 流审查判断。"
+      },
+      "status": "RESOLVED_TO_FINDING",
+      "resolution": "主审已核对实际入口；见 F78-187。只确认本地公开参数未接线，不证明全栈保护被绕过。"
+    },
+    {
+      "batch": "broker_common",
+      "detail": {
+        "path": "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+        "lines": [
+          367,
+          372
+        ],
+        "question": "recovery_binding_owner 对新 schema 调 _local_strategy_position_key_ref 缺 tradeid，合成直接调用 TypeError；当前仓库未发现实际调用，待确认 Runtime 或 SDK 是否调用此公开 adapter 方法。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "broker_common",
+      "detail": {
+        "path": "backtrader/brokers/btapibroker/_btapi_recovery.py",
+        "lines": [
+          99,
+          469,
+          578,
+          1317
+        ],
+        "question": "V2 adapter 构造 schema/local_position_key_ref binding；这些 Broker 恢复路径仍要求 data_name/tradeid 格式，合成新格式 manifest 触发 recovery_order_manifest_mismatch；需核对 SDK 持久 manifest 和 receipt 是否投影回旧格式。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "broker_common",
+      "detail": {
+        "id": "broker_common-06",
+        "path": "backtrader/brokers/btapibroker/_execution_parent_projection.py",
+        "lines": [
+          1751,
+          1762
+        ],
+        "question": "合成 ACCEPTED + 空 fills + completion=3 投影为 Completed/filled=0/remaining=3；tests/unit/brokers/direct/test_direct_execution_routing_apply.py:441 明确测试完成可先到而不伪造成交。需由主审核对 completion 事实的权威、迟到成交处理并决定合同，不当作确认缺陷。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "contrib2",
+      "detail": {
+        "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+        "lines": [
+          24,
+          27,
+          123,
+          138
+        ],
+        "question": "trend 文档称 1 看涨、0 看跌，实际 swing=True 表示上行却写 0；现有策略 test_0014_0923_3linebreak.py:222-248 也按 0 看涨消费。应由维护者决定修正文档还是切换接口并迁移调用方，不能直接定性输出实现错误。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "directbroker",
+      "detail": {
+        "path": "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+        "description": "tests/unit/brokers/direct/test_direct_execution_routing_apply.py 明确断言仅 completion 可将 executed=0 的订单标记 Completed；需要完整的 Execution completion 合同判断是否是有意终态而非 filled 证明，未作为确认问题。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "directbroker",
+      "detail": {
+        "path": "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "line": 695,
+        "description": "_direct_dispatch 捕获所有 make_order 异常并当作派发前拒绝；若 SDK 在 marker 已提交并可能发送之后仍能抛异常，将发生错误拒绝。实际 SDK 对提交后异常的保证未跨仓核实，不列确认问题。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "examples_backtest",
+      "detail": {
+        "path": "examples/backtest/017_fnn_embedding/run.py",
+        "line": 170,
+        "question": "缓存键仅包括数据路径、日期、窗口及训练参数；不同 horizon 或同路径数据变更可能复用旧权重。尚未以端到端真实训练确认交易影响。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "examples_live",
+      "detail": {
+        "path": "examples/live/007_ctp_gateway/market_only_runner.py",
+        "line": 545,
+        "detail": "对于非 5 秒的 mix 策略，强制 bar_source=datafeed 导致其 _use_tick_bars() 为 false，但该观察器仅分发 tick 事件且不为这两种策略重采样；是否应为观察模式产生策略所需 bar、形成信号仍需核对目标合同与合成验证。 本地四个不同秒的合成 tick 运行 _create_cerebro，确认 ticks=4 但 bar_closes 为空；观察器未承诺生成这些 bar，是否构成缺陷待主审确定。",
+        "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_live_market_only_mix_repro.py"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "gatewaybroker",
+      "detail": {
+        "path": "backtrader/brokers/gateway_btapi_broker.py",
+        "line": 122,
+        "issue": "冻结的 check_gateway_dispatch_preconditions 未接入真实 submit，提供过期 proof 时无 BT 派发前复核；已转交 storelife/主审核对 SDK 额外保护与历史口径。"
+      },
+      "status": "RESOLVED_TO_FINDING",
+      "resolution": "主审已核对实际入口；见 F78-187。只确认本地公开参数未接线，不证明全栈保护被绕过。"
+    },
+    {
+      "batch": "indicators",
+      "detail": {
+        "path": "backtrader/indicators/cci.py",
+        "lines": "74-84",
+        "reason": "历史 MeanDeviation 的计算对每根历史典型价使用其当时移动均线，合成 period 3 的递增数据首个有效输出延迟到第5根，之后为66.6667；常见 CCI 当前窗口单一均值参考在第3根为100。源码明确记录沿用历史 MeanDev，需主审裁定兼容合同。",
+        "repro": "/tmp/backtrader-ocr-full-20261130/indicators_repro_cci.py"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "indicators",
+      "detail": {
+        "path": "backtrader/indicators/zlema.py",
+        "lines": "48-58",
+        "reason": "私有 _movav 参数不影响实现，WMA 选项仍按 EMA 输出；类文档仅声明 EMA，是否允许自定义尚不明确。",
+        "repro": "/tmp/backtrader-ocr-full-20261130/indicators_repro_zlema.py"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "id": "lines-01",
+      "title": "数值函数 NaN 转零与缺失值合同冲突",
+      "path": "backtrader/functions.py",
+      "start_line": 42,
+      "end_line": 49,
+      "severity": "high",
+      "category": "other",
+      "trigger": "输入行情或派生线在某根 bar 为 NaN，参与 DivByZero、If、Max、Min、Sum 或 Cmp 等函数",
+      "call_chain": "Cerebro.run -> 策略条件/指标线 -> functions.Logic 的 next/once -> _sanitize_div_value/_sanitize_cmp_value -> 写入输出线",
+      "evidence": "以真实 PandasData 和两行合成输入运行 lines_nan_probe.py；第一行 close=NaN，DivByZero(close,1,zero=42)、Max(close,-5)、If(open>0,close,-5) 均为 0.0；runonce True/False 一致。除数为 1，不属于零除保护场景。 现有 tests/unit/core/test_core_line_coverage.py:358-412、414 起有意要求非有限值输出有限值；linebuffer.py:801-804 反向说明 NaN 是缺失哨兵、零会变成有效值，合同冲突需主审裁定。",
+      "impact": "缺失输入被变成有效价格或信号零值，可能触发策略误判并污染指标；未断言真实账户行为。",
+      "fix": "明确定义非有限值传播或拒绝合同，零除保护仅作用于有效数值的真实零分母；各逻辑函数保留一致行为。",
+      "acceptance": "使用逐步和 runonce 验证 NaN、正负无穷、有效零及零除分支；覆盖条件、Max/Min/Sum、上层实际指标并检验结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/lines_nan_probe.py",
+      "batch": "lines",
+      "disposition": "合同冲突；既有测试明确接受 sanitize，不按无争议新缺陷计数"
+    },
+    {
+      "batch": "lines",
+      "detail": {
+        "title": "K78-01 历史递归未重现",
+        "evidence": "隔离进程直接调用原 skip 用例输出 ORIGINAL ASSERTION PASS；独立50 bar 合成数据两模式各41次回调且首两值相同。",
+        "remaining": "原断言只验证 count>0，未检测数据正确性；未证明所有条件无递归，源码 LineOwnOperation.once 仍经 _parent_a._once 向依赖回溯，尚未确认循环是否由当前图形成。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "lines",
+      "detail": {
+        "title": "lines-01 的数值合同需确认",
+        "evidence": "现有测试明确预期 sanitize；基础线缓存注释要求 NaN 保留。真实策略示例复现影响，但不视为无争议的实现偏差。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "scripts_ops",
+      "detail": {
+        "path": "scripts/ci/verify_github_governance.py",
+        "line": 112,
+        "note": "合成 API 响应为 dev ruleset 添加 always bypass actor，check_ruleset_coverage 返回 []；项目允许紧急管理员 bypass，未确认是否要求精确限制 actor 清单，先不定为 confirmed。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "scripts_ops",
+      "detail": {
+        "path": "tools/crypto_tests/test_buy_sell_order_strategy.py",
+        "line": 242,
+        "note": "历史交易用例构造交换所凭据后直接 print(exchange_params)，但旧 CryptoStore 路径已退役，当前能否运行、是否仍有支持调用未证实；未读取真实配置或发送请求。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "storelife",
+      "detail": {
+        "path": "backtrader/stores/btapistore/_store_execution_bridge.py",
+        "line": 181,
+        "detail": "validate_managed_framework_projection 的异常分支从 btapistore.py 导入未导出的 _safe_log；当前 Store 外包装先因 storelife-01 的漏参失败，修复包装后应覆盖该异常分支并修复导入，尚未证明独立可达调用链。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies09",
+      "detail": {
+        "path": "tests/functional/strategies/mean_reversion/test_0261_0813_delta_mfi.py",
+        "lines": [
+          130,
+          144
+        ],
+        "question": "resample 末尾不完整 240min 桶带未来标签，应核对合成 feed 结束边界是否构成策略可见未完成 bar；当前未运行真实输入。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies09",
+      "detail": {
+        "path": "tests/functional/strategies/risk_management/test_0002_gold_multi_market_hedge.py",
+        "lines": [
+          353,
+          360
+        ],
+        "question": "extract_metrics 在无已平仓交易时将 total_trades 改为 signal_change_count，需确认报告合同是否允许以信号数代替成交数；未继续复现。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies10",
+      "detail": {
+        "path": "tests/functional/strategies/mean_reversion/test_0027_mean_reversion_across_markets.py",
+        "line": 325,
+        "detail": "无平仓时将 rebalance_count 作为 total_trades，缺乏回测消费者合同证据，暂列疑点。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies14",
+      "detail": {
+        "path": "tests/functional/strategies/mean_reversion/test_0042_0046_the_rsi_engine.py",
+        "line": 321,
+        "detail": "追踪止损直接 cancel bracket stop 并单独下新 Stop；需合成验证兄弟止盈子单是否被取消及仓位提前平仓后新 stop 是否仍有效，暂不认定。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies15",
+      "detail": {
+        "path": "tests/functional/strategies/time_session_system/test_0002_night_flat_trade.py",
+        "lines": [
+          180,
+          210
+        ],
+        "question": "使用同一 bar 的收盘价提高追踪价后立即与该 bar 高低比较，缺少 bar 内事件顺序约束；是否属于既定近似需要审定。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies17",
+      "detail": {
+        "path": "tests/functional/strategies/price_patterns/test_0036_1234_adaptive_renko.py",
+        "line": 429,
+        "question": "sell_pos_close=False 时 buy 信号仍可能提交买单以净额减少空仓，是否违反策略配置约定尚需合成验证。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies17",
+      "detail": {
+        "path": "tests/functional/strategies/trend_following/test_0276_1106_t3_trix.py",
+        "line": 304,
+        "question": "反向时平仓单与反向开仓单同向，pending_entry_direction 可能先被平仓通知消费；不同成交价格或拒单情况下需单独复现其影响。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies21",
+      "detail": {
+        "path": "tests/functional/strategies/trend_following/test_0248_0851_aroon_oscillator_sign_alert.py",
+        "line": 98,
+        "note": "历史买卖信号扫描守卫分别检查 buy_close / sell_close，却设置另一变量，并可命中很久以前信号；需原策略合同才能判定交易语义。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "strategies24",
+      "detail": {
+        "path": "tests/functional/strategies/mean_reversion/test_0158_0733_exp_bykovtrend_reopen.py",
+        "line": 256,
+        "reason": "pos_total 用于 add_count 上限且初始仓不计入，是否定义为总笔数还是加仓次数待策略合同明确。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    },
+    {
+      "batch": "tickmatching",
+      "detail": {
+        "path": "backtrader/brokers/matching/binance_bbo.py",
+        "detail": "首样本前使用未来 latency_lookup_ms 也可能产生时序偏差；具体数据及预期策略未核实，未独立确认为缺陷。"
+      },
+      "status": "OPEN_NOT_CONFIRMED"
+    }
+  ]
+}

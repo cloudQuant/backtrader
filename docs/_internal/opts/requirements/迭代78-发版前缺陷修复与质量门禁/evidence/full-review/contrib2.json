@@ -1,0 +1,1895 @@
+{
+  "batch": "contrib2",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/indicators/contrib/digital_macd.py",
+      "line_count": 646,
+      "sha256": "58466279c1a209c65eace3358b7b299376564bc9dc41d11ea8f03331e060e52d",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          646
+        ]
+      ],
+      "responsibility": "固定 FIR 双滤波 MACD 与有限信号窗口，含逐 bar、runonce、replay 事务",
+      "checks": [
+        "核对系数窗口、首次就绪、非有限值、覆盖保护与向量/标量顺序"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0275_1104_digital_macd.py",
+        "定位调用：tests/functional/strategies/trend_following/test_0275_1104_digital_macd.py:129:        self.indicator = bt.indicators.DigitalMacd("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+      "line_count": 259,
+      "sha256": "041ca45054d195d78767a98c575e3aa75d6f91cc850329e01644eb73ca914a3e",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          259
+        ]
+      ],
+      "responsibility": "DeMarker 与成交量加权直方图及颜色，replay 状态快照",
+      "checks": [
+        "检查首 bar、零分母、SMA 暖机、同 bar 替换和写入回滚"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0064_0229_exp_xdemarker_histogram_vol_direct.py",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0064_0229_exp_xdemarker_histogram_vol_direct.py:156:        self.indicator = bt.indicators.XDeMarkerHistogramVolDirectIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/__init__.py",
+      "line_count": 228,
+      "sha256": "3a4af9419db0d6dcd5c3cc8f3bf798ab2445badf085a018b4f55078e581afa60",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          228
+        ]
+      ],
+      "responsibility": "集中导入并重导出 contrib 指标",
+      "checks": [
+        "逐项检查模块表与 __all__ 导出流程"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已完成源码检查；具体发现待复核。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+      "line_count": 195,
+      "sha256": "b323326213b751eb326f96e7d687fadbd625d1495afdc45ae2807248c7c70d5c",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "responsibility": "Chaikin、CCI、动量与平滑组合",
+      "checks": [
+        "检查价格选择、滚动窗口、零分母及暖机"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0125_0399_exp_kwan_ccc.py",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0125_0399_exp_kwan_ccc.py:150:        self.kwan = bt.indicators.KwanCccIndicator("
+      ],
+      "finding_ids": [
+        "contrib2-02"
+      ],
+      "conclusion": "contrib2-02"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bezier_st_dev_indicator.py",
+      "line_count": 186,
+      "sha256": "8a5452a5d27f1cad3212a0a321ebbe05a99b067a7b526a1ce141d7d766912bd3",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          186
+        ]
+      ],
+      "responsibility": "Bezier 价格、导数标准差与买卖信号",
+      "checks": [
+        "检查二项式窗口、历史偏移、标准差和非有限值"
+      ],
+      "callers_or_tests": [
+        "contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/volatility_systems/test_0028_0899_bezier_stdev.py:126:        self.indicator = bt.indicators.BezierStDevIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/safe_adx.py",
+      "line_count": 179,
+      "sha256": "15f7d9c94ae476f3ab386c03c45c65ca5609d4a41cd75b4e7210a46b141c2765",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          179
+        ]
+      ],
+      "responsibility": "零分母保护的方向强度和递归自适应均线",
+      "checks": [
+        "检查历史范围、缺值、效率比及递归种子"
+      ],
+      "callers_or_tests": [
+        "contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0082_0262_breadandbutter2.py:118:        self.adx = bt.indicators.SafeADX(self.data0_feed, period=self.p.adx_period)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+      "line_count": 162,
+      "sha256": "2ae36bb8295e8ed84785244af4ab83c604d9f21be734e3a48ab10c29908f5f52",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "responsibility": "回看高低突破维护趋势和高低线",
+      "checks": [
+        "检查突破方向、暖机、replay 重算及输出含义"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/price_patterns/test_0014_0923_3linebreak.py",
+        "定位调用：tests/functional/strategies/price_patterns/test_0014_0923_3linebreak.py:145:        self.indicator = bt.indicators.ThreeLineBreakIndicator(self.signal_data, lines_break=self.p.lines_break)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/stalin_indicator.py",
+      "line_count": 152,
+      "sha256": "0a22edb6233ef65d87ed12bcc4bc5a81270542e7ea9546fb4f8525e7e627bf70",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "responsibility": "均线交叉及可选 RSI 的买卖箭头",
+      "checks": [
+        "检查 RSI 禁用、均线交叉、确认和平坦距离"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0086_0909_stalin.py",
+        "定位调用：tests/functional/strategies/trend_following/test_0086_0909_stalin.py:132:        self.indicator = bt.indicators.StalinIndicator("
+      ],
+      "finding_ids": [
+        "contrib2-01"
+      ],
+      "conclusion": "contrib2-01"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_continuation_indicator.py",
+      "line_count": 145,
+      "sha256": "f1d500f9f4b54fa57ed68fd5c0ea2ca7ec143a5faf242bcfcdf00def98ac7ab5",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          145
+        ]
+      ],
+      "responsibility": "正负方向累计分量及递归平滑",
+      "checks": [
+        "检查输入选择、历史窗口、平滑种子和缺失传播"
+      ],
+      "callers_or_tests": [
+        "contrib/__init__.py 导出",
+        "检索测试策略中的类名：未找到直接实例化（可能通过其他导出使用）"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_cmi_indicator.py",
+      "line_count": 141,
+      "sha256": "63cfcb44450d3b0a6dc0ca29e0bd65999dbd2b2a2d88ab5e595e7ac0fba11397",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "responsibility": "三层平滑动量除绝对动量振荡器",
+      "checks": [
+        "检查延迟、嵌套暖机、零分母与 once 计算"
+      ],
+      "callers_or_tests": [
+        "contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0314_1256_blaucmi.py:142:        self.indicator = bt.indicators.BlauCMIIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+      "line_count": 138,
+      "sha256": "dd2e1c55d6b5c83422cd385a22379e86d5f4d0c50ebb77f8fa495b64e51fce18",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          138
+        ]
+      ],
+      "responsibility": "四点加权及滚动均值 RVI 和信号",
+      "checks": [
+        "检查暖机、零范围、same-bar 快照及输出写入"
+      ],
+      "callers_or_tests": [
+        "contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0093_0928_rvi_histogram.py:186:        self.indicator = bt.indicators.RVIHistogramIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrvi_indicator.py",
+      "line_count": 136,
+      "sha256": "ab3e60be5f774ce9b6dcda7b754b6e135dc3e83e3aa10a211db8782bd5e21322",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "responsibility": "K 线实体与范围比平滑并生成信号",
+      "checks": [
+        "检查零范围、窗口顺序、递归和平滑方法及 once"
+      ],
+      "callers_or_tests": [
+        "contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0318_1279_xrvi.py:131:        self.indicator = bt.indicators.XRVIIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/anchored_momentum_line.py",
+      "line_count": 130,
+      "sha256": "809e4748ad0f1778fbce1d1814beb37e580346803663063ec19eebd00fe73fee",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          130
+        ]
+      ],
+      "responsibility": "EMA/SMA 百分比区间与合成动量蜡烛",
+      "checks": [
+        "核对零分母、OHLC 合成及非有限值"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0185_0950_anchoredmomentumcandle.py:31:    default analyzers. The bt.indicators.AnchoredMomentumCandleIndicator(built from four"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+      "line_count": 128,
+      "sha256": "bcf2f81d1c172941527c62550c30754816d483f4832be7f416333fec58d39897",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "responsibility": "ATR 趋势颜色和双 LWMA 颜色",
+      "checks": [
+        "核对 TR、权重、滚动窗及首次就绪"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0070_0241_exp_braintrend2_absolutelynolaglwma_x2macandle_mmrec.py:200:        self.a_indicator = bt.indicators.BrainTrend2Indicator(self.signal_data, atr_period=self.p.a_atr_period, point_size=self.p.point_size)"
+      ],
+      "finding_ids": [
+        "contrib2-05"
+      ],
+      "conclusion": "contrib2-05"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color3rd_gen_xma_indicator.py",
+      "line_count": 122,
+      "sha256": "c9e426b5ae75e237267b96b61691e2fbf5dc31b46ca46633a7cb771b07781c79",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "responsibility": "双重均线减滞及斜率颜色",
+      "checks": [
+        "核对价格映射、均线映射及线延迟"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0312_1260_color3rdgenxma.py:31:    strategy and the default analyzers, building the bt.indicators.Color3rdGenXMAIndicator(helpers resolve_ma_class and resolve_price_line select the MA type and"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/breakout_bars_trend_v2.py",
+      "line_count": 121,
+      "sha256": "bbd844183e96a05bb4d7093bd53a3894fd5b262657b230cc3de43a8b0f985649",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          121
+        ]
+      ],
+      "responsibility": "百分比或点数反转趋势与计数",
+      "checks": [
+        "核对种子、极值、翻转及阈值"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0118_1129_breakout_bars_trend_ea.py:106:        self.bbt = bt.indicators.BreakoutBarsTrendV2("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/zpf_indicator.py",
+      "line_count": 116,
+      "sha256": "1568dc732c5b56ff00ec9a6cbd6593cc09c4e2dd3bf3060de432b9e7ad9426e6",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "responsibility": "成交量均线乘价格均线差",
+      "checks": [
+        "核对输入映射、线组合和周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0319_1289_zpf.py:186:        self.zpf = bt.indicators.ZPFIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_nrp_indicator.py",
+      "line_count": 113,
+      "sha256": "5cae3953142a3fe0cda98772eae9b0b2ff014df19eacfc9aff5af9f3259c68b7",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "responsibility": "随机、RSI、动量组合与平滑方向",
+      "checks": [
+        "核对子指标、零值处理、平滑及暖机"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0126_0401_exp_kwan_nrp.py:131:        self.kwan = bt.indicators.KwanNrpIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/volume_weighted_ma_st_dev_indicator.py",
+      "line_count": 111,
+      "sha256": "a7b508ea7ccef077f2a6bcd91d145ade95173e9757c8dffe1847eae2aafa9a6e",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "responsibility": "VWMA 变动标准差级别信号",
+      "checks": [
+        "核对权重、零量、历史窗口及分级边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/volume_system/test_0003_volume_weighted_ma_stdev.py:157:        self.indicator = bt.indicators.VolumeWeightedMAStDevIndicator(self.signal_data, length=self.p.length, ipc=self.p.ipc, use_tick_volume=self.p.use_tick_volume, dk1=self.p.dk1, dk2=self.p.dk2, std_period=self.p."
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_range_bands_indicator.py",
+      "line_count": 107,
+      "sha256": "e5fbda96e5c9834e0d43c60b9a6849262f542e13a2894253e6368bbbeb236523",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "responsibility": "价格均线与均线范围上下轨",
+      "checks": [
+        "核对价格和方法映射、带宽和周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0223_1282_xma_range_bands.py:173:        self.bands = bt.indicators.XMARangeBandsIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/lsma_angle_indicator.py",
+      "line_count": 106,
+      "sha256": "0f96c7252d73b3558c8b189af2e9c58fac3143d86382beb67d7b8a9ab84f385a",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "不同偏移的线性回归均线角度与颜色",
+      "checks": [
+        "核对回归端点、偏移和阈值"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0195_0974_lsma_angle.py:178:        self.indicator = bt.indicators.LsmaAngleIndicator("
+      ],
+      "finding_ids": [
+        "contrib2-03"
+      ],
+      "conclusion": "contrib2-03"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bw_wise_man1_signal.py",
+      "line_count": 102,
+      "sha256": "8d73c1da81b18b1a6937484fa9ad690a64bcefc27a080579c855a5bee166fda5",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "Alligator 与 ATR 转向信号",
+      "checks": [
+        "核对移位、极值、回看和正反模式"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0274_1102_bw_wiseman_1.py:122:        self.indicator = bt.indicators.BWWiseMan1Signal("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fine_tuning_ma.py",
+      "line_count": 100,
+      "sha256": "65a2892aabb346e1dc95430fea92975152f154b7355234c72cc999690ac947d6",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "responsibility": "权重形状参数的价格均线",
+      "checks": [
+        "核对权重归一、价格选择与回看"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0200_1005_finetuningma.py:171:        self.indicator = bt.indicators.FineTuningMA("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/nrtr_extr_indicator.py",
+      "line_count": 95,
+      "sha256": "a349312d485cddf2e6cb92003354f35a7699f7446698c530e431d2cf5a863ed5",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "极值追踪的反转线及信号",
+      "checks": [
+        "核对种子、范围尺度与翻转状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0253_0903_nrtr_extr.py:117:        self.indicator = bt.indicators.NRTRExtrIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_metro_stochastic_indicator.py",
+      "line_count": 93,
+      "sha256": "4d84883497e909ef8b67dc072c00d248780603289ed94bd0d55c3e4e389ed027",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "随机指标的快慢自适应通道",
+      "checks": [
+        "核对底层周期、方向状态与边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0182_0946_colormetro_stochastic.py:155:        self.indicator = bt.indicators.ColorMetroStochasticIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/x_fisher_indicator.py",
+      "line_count": 93,
+      "sha256": "d1dd37930222659cf99840737ed89b5d0230a17d995ab30228c2cfafd7662d5e",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "范围归一 Fisher 及平滑信号",
+      "checks": [
+        "核对零范围、递归种子及同 bar 修订"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0023_0200_xfisher_org_v1.py:113:        self.xfisher = bt.indicators.XFisherIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/loco_indicator.py",
+      "line_count": 88,
+      "sha256": "32f122f4114cc7f2d1dde3799c7cb77aac7fe800d485c690719ead45577db83f",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "价格延续跟踪线及颜色",
+      "checks": [
+        "核对价格偏移、方向条件和递归状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/grid_trading/test_0005_loco.py:175:        self.indicator = bt.indicators.LocoIndicator(self.signal_feed, length=self.p.length, ipc=self.p.ipc, price_shift_points=0.0)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/smoothed_adx_indicator.py",
+      "line_count": 86,
+      "sha256": "89fe5c66d309cd27293deb759d674819fc6be0ef9ff511b65151aae209a0acf8",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "底层 ADX/DI 平滑输出",
+      "checks": [
+        "核对平滑方法映射、线绑定和周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0315_1270_colorxadx.py:30:    strategy and the default analyzers, building the bt.indicators.SmoothedADXIndicator(helper resolve_ma_class selects the smoothing MA). Each bar the strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bykov_trend_indicator.py",
+      "line_count": 85,
+      "sha256": "0d4845014443d4e64422261937e473594165d356c13584bdfe5bf3d4907ecac9",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "WPR 和 ATR 转向箭头",
+      "checks": [
+        "核对窗口、零区间与翻转"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0090_0921_bykovtrend.py:149:        self.indicator = bt.indicators.BykovTrendIndicator(self.signal_data, risk=self.p.risk, ssp=self.p.ssp)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/renko_level.py",
+      "line_count": 85,
+      "sha256": "fea4eef4911b673cb8c8e3abe9908a1bdeefdf54b488eabf94baf9f17ea5c7df",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "固定砖格上下沿和趋势颜色",
+      "checks": [
+        "核对价格取整、前值和跳变"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0115_0355_renko_level_ea.py:138:        self.renko = bt.indicators.RenkoLevel(self.data_feed, size_of_block=self.p.size_of_block, point_size=self.p.point_size)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/center_of_gravity_candle_indicator.py",
+      "line_count": 83,
+      "sha256": "7b088a9edc46f02871782f77ce7b3ac7dafe99852424e278d694aa95b894e5ee",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "responsibility": "价格均线乘积中心、信号和状态",
+      "checks": [
+        "检查线绑定、价格及均线选择与中心比较"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0255_0788_center_of_gravity_candle.py:126:        self.cog = bt.indicators.CenterOfGravityCandleIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/cci_woodies_indicator.py",
+      "line_count": 80,
+      "sha256": "22cac06d94e6db627da677bc00316c6f9b7bad1a195ba02df80ee5e77e44ac27",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "双 CCI 窗口输出",
+      "checks": [
+        "检查价格选择、窗口均值与零平均偏差"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0082_0887_cci_woodies.py:139:        self.indicator = bt.indicators.CCIWoodiesIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/silver_trend_indicator.py",
+      "line_count": 79,
+      "sha256": "fe8beff90782ee5dc3771e88965da78812deaeb0e42fa549b90e39256c2db0a6",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "价格范围阈值与趋势翻转箭头",
+      "checks": [
+        "检查阈值构造、趋势切换及信号输出"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/commodity_currency/test_0021_0910_silvertrend.py:130:        self.indicator = bt.indicators.SilverTrendIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/raw_close_close_stochastic.py",
+      "line_count": 77,
+      "sha256": "23f87ad52ad25ef1a14dee6682cec2fa041a474e7df0c23b88b9e1f519bf2b76",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "responsibility": "收盘窗口随机指标与 EMA 平滑",
+      "checks": [
+        "检查零区间、历史窗口及 once 对齐"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "检索测试策略中的类名：未找到直接实例化（可能通过其他导出使用）"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/up_down_candle_strength.py",
+      "line_count": 76,
+      "sha256": "6866a21fee49b23b2f0092cff72adead9b1653c024cb548f4695e05f34b423ea",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "上涨蜡烛占有效蜡烛比例",
+      "checks": [
+        "检查平盘、非有限值及窗口"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/misc/test_85_up_down_candles_strategy.py:81:        self.strength = bt.indicators.UpDownCandleStrength("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/jma_slope_indicator.py",
+      "line_count": 73,
+      "sha256": "a4adbafff87138f6874cf999965aad1a82dac0ac56fedc997ba983870bd540b4",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "responsibility": "EMA 近似 JMA 的斜率与颜色",
+      "checks": [
+        "检查近似声明、价格选择、延迟及暖机"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0314_1264_jmaslope.py:30:    strategy and the default analyzers, building the bt.indicators.JMASlopeIndicator(helper"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_intensity_index_proxy.py",
+      "line_count": 71,
+      "sha256": "d80b44196502f0da8a27bf61bbcd6fee71b4da75b3d9e5bfb90c762af89a6134",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "responsibility": "均线偏离标准差的趋势代理",
+      "checks": [
+        "检查代理合同、零波动、颜色和缺失处理"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0092_0281_exp_trend_intensity_index.py:132:        self.tii = bt.indicators.TrendIntensityIndexProxy("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/donchian_channels_system.py",
+      "line_count": 70,
+      "sha256": "e4e8e00871fbf741d503222375f7393b783a7ce0ca1e33c8369869c851582210",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "历史唐奇安上下界突破颜色",
+      "checks": [
+        "检查 shift、窗口、边距和非有限值"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0078_0855_donchian_channels_system.py:62:        self.ind = bt.indicators.DonchianChannelsSystem("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/candles_x_smoothed_indicator.py",
+      "line_count": 69,
+      "sha256": "c46498b73a5ff2688fc69f1fd55b4030f9764bb08c157c308f1d7cf7951a3cfc",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "responsibility": "四价平滑及方向颜色",
+      "checks": [
+        "检查平滑选择、输出绑定和方向"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0151_1292_candles_xsmoothed.py:124:        self.signal = bt.indicators.CandlesXSmoothedIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/mt5_stochastic_close_close.py",
+      "line_count": 66,
+      "sha256": "234997ad7232afdc9e010f4a6cf2d276cd3eca2549e126ae9d8c89d31980f714",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "responsibility": "收盘价随机振荡及递归平滑",
+      "checks": [
+        "检查零区间、种子及同 bar 状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0217_1200_night_ea.py:121:        self.stoch = bt.indicators.Mt5StochasticCloseClose("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_de_marker_sign_indicator.py",
+      "line_count": 64,
+      "sha256": "8ce7c3046b448d31a198a09c767813e6f9327044bb2a04165702e63c3ba2693f",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "responsibility": "DeMarker 越级信号及 ATR 定位",
+      "checks": [
+        "检查零分母、历史窗口及交叉方向"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0264_0873_idemarkersign.py:126:        self.indicator = bt.indicators.IDeMarkerSignIndicator(self.signal_data, atr_period=self.p.atr_period, demarker_period=self.p.demarker_period, up_level=self.p.up_level, dn_level=self.p.dn_level)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/percentage_crossover_channel.py",
+      "line_count": 60,
+      "sha256": "bc56dcd2ff723e7db47851f7aa0264b9fc2e7012c1895b75e1e7b9b894d720e7",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "responsibility": "百分比动态中心及上下轨",
+      "checks": [
+        "检查初始值、百分比缩放及非有限状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0040_0467_percentage_crossover_channel.py:93:        self.channel = bt.indicators.PercentageCrossoverChannel(self.data, percent=self.p.percent)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_tvi.py",
+      "line_count": 55,
+      "sha256": "5199726ea326668797cf99f8faf49807db0da479490c986c1790bba9d20c5efb",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "responsibility": "成交量与价差合成买卖 tick，经三级 EMA 平滑",
+      "checks": [
+        "检查分母保护、颜色和暖机"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0112_0352_exp_blautvi_tm.py:20:    This is a port of the MT5 expert advisor ``Exp_BlauTVI_Tm``. The bt.indicators.BlauTVI(Blau Tick Volume Indicator) is a triple-EMA-smoothed oscillator built from"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_j_variation_indicator.py",
+      "line_count": 53,
+      "sha256": "264411187a8a6366b049662247dcbec2150f8ee75975da16015dde49022ecd48",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "responsibility": "递归均线残差及 EMA 输出",
+      "checks": [
+        "检查残差线和子指标暖机"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0316_1277_colorjvariation.py:103:        self.indicator = bt.indicators.ColorJVariationIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/candlesticks_bw.py",
+      "line_count": 50,
+      "sha256": "4c89cbd7e26796a4db5f7348f26a013f229bbbd57cf6d80ec11a3d5ae8e9b37b",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "responsibility": "AO/AC 与蜡烛方向颜色",
+      "checks": [
+        "检查有限值、比较和阈值"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/price_patterns/test_0013_0843_candlesticksbw.py:53:        self.ind = bt.indicators.CandlesticksBW(self.signal_data)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/close_price_fractals.py",
+      "line_count": 47,
+      "sha256": "7343767a4139304b0c0e33844fbb49ab8ea6468ded09256371186950262efa55",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "responsibility": "五根收盘确认的峰谷分形",
+      "checks": [
+        "检查对称两侧确认、相等边界及输出时点"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/price_patterns/test_0041_0469_close_price_fractals.py:108:        self.fractals = bt.indicators.ClosePriceFractals(self.data)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i4_drfv3.py",
+      "line_count": 44,
+      "sha256": "29f0e02e887d33fedec3a8ee727d957c0652ac20db2071861386f84fae2aba5b",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "responsibility": "高低方向变动频率",
+      "checks": [
+        "检查相邻差、非有限值和周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0246_0816_i4_drf_v3.py:46:        self.ind = bt.indicators.I4DRFV3(self.signal_data, period=self.p.period)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/dema_range_channel_color.py",
+      "line_count": 42,
+      "sha256": "d130198a24dad294f1e80d52cd316087115197e6c2832ee71fc76aa9968bafc0",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "高低 DEMA 区间及突破颜色",
+      "checks": [
+        "检查上下线、价格位置和蜡烛方向"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0098_0294_exp_dema_range_channel_tm_plus.py:115:        self.channel = bt.indicators.DemaRangeChannelColor(self.signal_feed, period=self.p.ma_period)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/inverse_reaction_indicator.py",
+      "line_count": 41,
+      "sha256": "7a3172e2c9419959fe9ed311d059db26981a50d805798267a55e1c7e33764d15",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "responsibility": "实体振幅均值上下水平",
+      "checks": [
+        "检查窗口、绝对值及对称上下界"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0278_1122_irea.py:98:        self.ir = bt.indicators.InverseReactionIndicator("
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ravi_indicator.py",
+      "line_count": 40,
+      "sha256": "d2e9f2cb960908106c8569344a75f926a5bb91f746d904afdadf122446a00937",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "快慢 EMA 差百分比",
+      "checks": [
+        "检查零均线、比例与暖机"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0026_0252_ravi_ao.py:137:        self.ravi = bt.indicators.RaviIndicator(self.signal_data, fast_length=self.p.fast_length, slow_length=self.p.slow_length)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/zero_lag_macd.py",
+      "line_count": 37,
+      "sha256": "61adc792ff71ffd4bda94be2f1bf4ab9b6fac7267ebca584ab9158a0f93a9b4d",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "responsibility": "双重 EMA 差 MACD 和信号",
+      "checks": [
+        "检查级联线、符号和信号周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/machine_learning/test_0016_0726_zerolagea_aip_v0_0_4.py:79:        self.zlmacd = bt.indicators.ZeroLagMacd(self.data.close, fast=self.p.fast_ema, slow=self.p.slow_ema)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/indexed_moving_average.py",
+      "line_count": 33,
+      "sha256": "a14bcd2d129578e62d368e570e34373a892a61f4eabf978b5b3237096865326c",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "responsibility": "价格相对均线偏离",
+      "checks": [
+        "检查小分母、周期及输出"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/trend_following/test_0288_1199_index_ma.py:111:        self.ima = bt.indicators.IndexedMovingAverage(self.data, period=self.p.ma_period)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/smoothed_rsi.py",
+      "line_count": 31,
+      "sha256": "54c08c1edb65f9d73493534acefbd72c511bae9bab5a9550b94c375c9a9c9ec6",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "responsibility": "RSI 外层简单移动平均",
+      "checks": [
+        "检查子指标依赖与线绑定"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/contrib/__init__.py 导出",
+        "定位调用：tests/functional/strategies/mean_reversion/test_0235_0143_jmaster_rsi.py:137:        self.long_rsi = bt.indicators.SmoothedRsi(self.data_m15.close, period=self.p.long_timeframe_period)"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查；本次无确认问题，未覆盖所有参数及运行模式。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_accdecosc.py",
+      "line_count": 395,
+      "sha256": "87c72b314a6bb4c281df4e334458ccd0f03c969c16b315cf7bd7729eb93902e1",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          395
+        ]
+      ],
+      "responsibility": "加减速振荡器传统夹具和独立 AO/移动均线数值及双时间框架序列回归",
+      "checks": [
+        "检查独立 SMA/EMA/WMA 参考、历史窗口、逐线与 runonce/next、次级时间框架日期对齐和断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest；本文件独立 _reference_ao/_reference_movav 和 pytest 断言"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "独立数值断言有效；传统 test_run 子用例受 contrib2-04 影响。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_envelope.py",
+      "line_count": 121,
+      "sha256": "04d95dc39962c13370903c11576607d58cae3ba203953343c8c101dd184c4dd5",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          121
+        ]
+      ],
+      "responsibility": "配置 envelope 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_rsi.py",
+      "line_count": 115,
+      "sha256": "a8c7588f1156857f7fa5ede6a8ad58bd48b2a9dc761766d0101c4f91e7a022eb",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "responsibility": "配置 rsi 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_macdhisto.py",
+      "line_count": 113,
+      "sha256": "43c94544e12daf94a48f4e1e6c59b8c170939a65a74c1cf164e88da4c1cc77fd",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "responsibility": "配置 macdhisto 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_spread_zscore.py",
+      "line_count": 111,
+      "sha256": "0f1ef5ed5bb399aee53928188c4bfffec43fcd272292dd1d6a65ae5a17a25332",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "responsibility": "双数据价差滚动 z-score 的暖机、跳变和注册验证",
+      "checks": [
+        "核对合成序列、零波动分母、窗口均值与参数；jump 仅断言阈值且只运行默认模式"
+      ],
+      "callers_or_tests": [
+        "backtrader.indicators.SpreadZScore；Cerebro 和 PandasData"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成数据和显式断言有效；没有覆盖逐 bar 或不同步数据。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_crossover.py",
+      "line_count": 109,
+      "sha256": "23ffa0046df568471075062537e6c20bd4c763508dbbd42f12453887138f3f7c",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "responsibility": "双 SMA 的 CrossOver 取值集合检查",
+      "checks": [
+        "核对实际对象、回测有结果和范围断言；未断言真实交叉的时点及方向"
+      ],
+      "callers_or_tests": [
+        "backtrader.indicators.CrossOver；Cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅验证值域，恒为 0 可通过；未作为完整交叉精度证据。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_momentum.py",
+      "line_count": 107,
+      "sha256": "a1340246bd970e95a25eeb6a5f2d61f6a3a9e3dc07064ad433bf6fe110715571",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "responsibility": "配置 momentum 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_cci.py",
+      "line_count": 105,
+      "sha256": "29b7ad39d86a30f78d09951dc72057922c6b7d9e5a1cc1bce5ef9f71cce8e3ec",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "responsibility": "配置 cci 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_smaenvelope.py",
+      "line_count": 104,
+      "sha256": "3b8dee42f47fdc0de5b147e6687a48a679d7b3d2162af4a0c9404acdf90f532c",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "配置 smaenvelope 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_roc.py",
+      "line_count": 102,
+      "sha256": "8d7c7106d678699310b888773a07caffa56bd1d67cca748993bb93d167a15c41",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "配置 roc 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_pctrank.py",
+      "line_count": 101,
+      "sha256": "009c4e73afbfdc905966b80840315721c48f7023d7eb31c7098c440eb23896e1",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "配置 pctrank 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_temaosc.py",
+      "line_count": 99,
+      "sha256": "2a31c1c3aad1a0df02fda93147f4c44610f4fc10b70fb299770031cb0f8c951f",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "responsibility": "配置 temaosc 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_dpo.py",
+      "line_count": 95,
+      "sha256": "98298553ad7c1f6e48dd3eb7d3071e50dee7e092da95c58bec72c7891c95e796",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "配置 dpo 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_ultosc.py",
+      "line_count": 94,
+      "sha256": "9810c1639f6ada692a1cb4c5d862ca1b4c9592a7cb69c9cc641e9aa8c08a92cb",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "配置 ultosc 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_wmaosc.py",
+      "line_count": 93,
+      "sha256": "efbebf041b591d9d2c28c2532bf890fa14b36df548fc1ae6006b00fc5060e666",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "配置 wmaosc 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_momentumoscillator.py",
+      "line_count": 91,
+      "sha256": "42a82da5a077dc00c48a2c2d96bea46fca7d8bea616e55f9c1eb8f5c3f23904c",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "responsibility": "配置 momentumoscillator 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_smmaosc.py",
+      "line_count": 89,
+      "sha256": "a6012b66f92fa2320aa92f3a5830b073918591f16e9b5d947b717138413ddc11",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "responsibility": "配置 smmaosc 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_wmaenvelope.py",
+      "line_count": 88,
+      "sha256": "8d15b8ef472b6a0d70c60c01dd7a91197301bb1d4ae73bf76f5563beaa2cc455",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "配置 wmaenvelope 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_upmove.py",
+      "line_count": 87,
+      "sha256": "65ba09bbd0400de0666af3064ce52f06d3a93e026566438e6a575535d0f85b88",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "responsibility": "配置 upmove 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_i71_strict_new.py",
+      "line_count": 83,
+      "sha256": "bb2134972c7f6034ac412d9cc0ae3d8742fc6e9acc31cf2f7de85406ec8caa4b",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "responsibility": "严格因子模式注入无穷值后子指标的窗口异常测试",
+      "checks": [
+        "核对真实 child、合成对齐时间网格、注入 bar 位置、异常类型及逐 bar/runonce 参数"
+      ],
+      "callers_or_tests": [
+        "FactorStrategy；StochasticHistogramIndicator；pytest.raises"
+      ],
+      "finding_ids": [],
+      "conclusion": "参数化正反用例与异常原因断言存在；未运行。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_ema.py",
+      "line_count": 79,
+      "sha256": "5b3c0e35bb6b7c80d154a5643f6068cb3e51c9bee115b670d86c99c998fe8f90",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "配置 ema 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_deviation.py",
+      "line_count": 78,
+      "sha256": "da86140646f1f74da7771b904c4993b76463ccb3cd07fc848fee01f6ae3b0f2d",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "responsibility": "配置 deviation 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_psar.py",
+      "line_count": 67,
+      "sha256": "a2ec51f1fe9ce943ebe9c4aa2a77f56f102aa3af8ee384fadb3e02c6afa13725",
+      "status": "reviewed",
+      "batch": "contrib2",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "配置 psar 指标的历史值与最小周期测试",
+      "checks": [
+        "逐行核对指标类、测试数据、chkvals/chkmin 和 runtest 调用；公共 stop 没有比较预期值"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py::runtest 与 TestStrategy.stop"
+      ],
+      "finding_ids": [
+        "contrib2-04"
+      ],
+      "conclusion": "预期值与最小周期未被断言，见 contrib2-04。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "contrib2-01",
+      "title": "禁用 RSI 时每根 bar 同时触发买卖箭头",
+      "path": "backtrader/indicators/contrib/stalin_indicator.py",
+      "start_line": 116,
+      "end_line": 128,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "rsi_period=0；当前价格持续上涨且快慢均线无交叉",
+      "call_chain": "tests/functional/strategies/trend_following/test_0086_0909_stalin.py 消费两箭头进行入场与平仓",
+      "evidence": "StalinIndicator.next 的两个条件用 not use_rsi OR 交叉，使禁用过滤器同时跳过交叉检查；实测 31–42 bar 均 buy=low、sell=high",
+      "impact": "每 bar 产生相互矛盾的虚假信号",
+      "fix": "均线交叉为必要条件，RSI 禁用仅放宽 RSI 判断",
+      "acceptance": "覆盖 rsi_period=0 的单调序列与上下真实交叉，核对零/非零箭头",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib2_repro.py"
+    },
+    {
+      "id": "contrib2-02",
+      "title": "Kwan CCC 在宣告暖机后仍以 0 代替未就绪值",
+      "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+      "start_line": 141,
+      "end_line": 173,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "使用默认周期，策略接收指标首次 next 后",
+      "call_chain": "tests/functional/strategies/mean_reversion/test_0125_0399_exp_kwan_ccc.py 实例化并读取指标",
+      "evidence": "next 才从空列表采样，先等待 slow MA，再开始累积 CCI 与 Momentum；合成上涨数据 31–42 bar kwan=0、rawcount=0",
+      "impact": "有效历史已足够但输出错误的数值和方向，策略可据此判断",
+      "fix": "在 prenext 安全采样或用数据线计算并精确声明依赖暖机，不足时输出 NaN",
+      "acceptance": "对照独立历史窗口计算首个有效 bar，比较 runonce 和逐 bar，并覆盖零价格",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib2_repro.py"
+    },
+    {
+      "id": "contrib2-03",
+      "title": "LSMA 取回归窗口的最旧端而非当前端",
+      "path": "backtrader/indicators/contrib/lsma_angle_indicator.py",
+      "start_line": 47,
+      "end_line": 57,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "lsma_period=5，单调线性收盘序列",
+      "call_chain": "tests/functional/strategies/mean_reversion/test_0195_0974_lsma_angle.py 根据 color_index 生成信号",
+      "evidence": "values 按当前到过去排列，x=0 对应当前，但函数外推 x=period-1；合成线性序列 close=130 时 _lsma(0)=126，而回归当前端应为 130",
+      "impact": "角度使用滞后 period-1 bar 的回归端点，弯曲或转向时信号时点错误",
+      "fix": "将样本按时间正序排列或返回 x=0 的截距",
+      "acceptance": "线性和非线性序列对照回归当前端，覆盖两个 shift 和 runonce",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib2_repro.py"
+    },
+    {
+      "id": "contrib2-04",
+      "title": "指标测试公共检查器忽略期望值与最低周期",
+      "path": "tests/testcommon.py",
+      "start_line": 290,
+      "end_line": 328,
+      "severity": "high",
+      "category": "test",
+      "trigger": "调用 TestStrategy 的 test_ind_* 传入错误 chkvals 或 chkmin，指标仍可运行",
+      "call_chain": "多个 tests/unit/indicators/test_ind_*.py → testcommon.runtest → TestStrategy.stop",
+      "evidence": "stop 的 main 和 else 均为 pass；合成调用 EMA 并设置 chkmin=9999、chkvals=-999999，仍正常返回。accdecosc 文件另外拥有独立断言，不受此结论整体覆盖。",
+      "impact": "大量声称比较数值和周期的单元测试无法发现静默数值或暖机回归；运行不崩溃并不证明指标正确。",
+      "fix": "恢复并校准每种受支持执行模式的实际 checkpoint 和 minperiod 断言；有限缓冲模式使用运行时捕获，明确单独覆盖。",
+      "acceptance": "错误预期值、错误 minperiod 和变异指标均应使测试失败；正确基准在各配置下通过，明确运行过的模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib2_repro_testcommon.py"
+    },
+    {
+      "id": "contrib2-05",
+      "title": "BrainTrend2 与双 LWMA 在最低周期后仍未积累内部窗口",
+      "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+      "start_line": 28,
+      "end_line": 56,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "默认 atr_period=7、length=7，指标在普通 Cerebro 中运行",
+      "call_chain": "BrainTrend2Indicator.next 与 AbsolutelyNoLagLwmaIndicator.next 首次被调用前没有 prenext 填充；functional 策略 test_0070_0241 同时实例化并使用两者",
+      "evidence": "合成连续上涨行情，策略最低周期为 14；14 bar 两者均 NaN，BrainTrend2 直到 15 才有效；双 LWMA 直到 26 才有效。双窗预期所需历史早已存在。",
+      "impact": "策略被告知 warmup 已结束，但随后多根 bar 获得不可用输出，推迟信号；前段趋势状态也未按输入历史初始化。",
+      "fix": "逐 bar 暖机填充状态或按实际就绪时刻准确声明 minperiod，兼容多数据及重放修订。",
+      "acceptance": "对照独立加权历史，核实首个有效时点及值，覆盖两种 Cerebro 运行模式和重复 bar。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib2_repro_brain.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+      "lines": [
+        24,
+        27,
+        123,
+        138
+      ],
+      "question": "trend 文档称 1 看涨、0 看跌，实际 swing=True 表示上行却写 0；现有策略 test_0014_0923_3linebreak.py:222-248 也按 0 看涨消费。应由维护者决定修正文档还是切换接口并迁移调用方，不能直接定性输出实现错误。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib2_repro.py",
+      "result": "合成 pandas feed；runonce=True/False 均观察指标输出，三项发现如上；初次脚本变量名与 Strategy.l 冲突，修正后运行成功"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib2_repro_testcommon.py",
+      "result": "错误期望值和最低周期仍通过"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib2_repro_brain.py",
+      "result": "逐 bar 观察默认双指标最早输出；runonce 未验证"
+    }
+  ],
+  "gaps": [
+    "逐文件以源码审查为主，除列出的合成复现外未运行全部参数、replay 与全部既有测试；跨指标的真实交易效果未验证。"
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "batch": "strategy",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/channel.py",
+      "line_count": 688,
+      "sha256": "6a58151f5cc056e70c7a17d3677671acf3f020d61883b38ccdeefcd0cfad2291",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          688
+        ]
+      ],
+      "responsibility": "独立通道缓冲、验证、合并队列与事件优先级",
+      "checks": [
+        "核对序号、惰性迭代、批量边界和按时间/优先级合并",
+        "验证 push 和校正时间状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/mixed_channel.py:14-72",
+        "StreamingEventQueue 合成两源复现"
+      ],
+      "conclusion": "有限批次合并不保证时间顺序",
+      "finding_ids": [
+        "strategy-01"
+      ]
+    },
+    {
+      "path": "backtrader/events.py",
+      "line_count": 1224,
+      "sha256": "49df7909efc75c8f57a4542770e37b70eec80a8d2dd12a77ad9bd3668571b513",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          1224
+        ]
+      ],
+      "responsibility": "行情事件公共字段、事件特定校验、SDK 盘口封装和旧接口适配",
+      "checks": [
+        "核对时钟、来源、盘口身份及 OHLC/方向/资金费率校验",
+        "检查数值非有限边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/channel.py DataChannel.push",
+        "backtrader/feeds/data_sources.py"
+      ],
+      "conclusion": "NaN 被数值比较漏过",
+      "finding_ids": [
+        "strategy-02"
+      ]
+    },
+    {
+      "path": "backtrader/signal.py",
+      "line_count": 118,
+      "sha256": "fb777cffe677e0418f71adfc146c4adb4eac9055fe801224113902dac7e7bd7f",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "responsibility": "信号类型枚举和数据线包装指标",
+      "checks": [
+        "逐项核对常量及数据线绑定"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py SignalStrategy",
+        "tests/unit/core/test_signal.py"
+      ],
+      "conclusion": "未确认独立问题",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/signals/__init__.py",
+      "line_count": 17,
+      "sha256": "fb81fa0c707d08e86e542fc809c94a146313ad898c607c62e08b6f9eee76c146",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "responsibility": "信号包说明，未导出实现",
+      "checks": [
+        "核对文件实际仅说明"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py SignalStrategy"
+      ],
+      "conclusion": "无执行逻辑",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/strategies/__init__.py",
+      "line_count": 5,
+      "sha256": "09de18b86733c83b96cbe01d326764e42bc9e702d5be53d90182cbc38d07c6e1",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "responsibility": "导出 CtpFutureStrategy",
+      "checks": [
+        "核对导入与 __all__"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategies/ctp_future.py"
+      ],
+      "conclusion": "未确认问题",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/strategies/ctp_future.py",
+      "line_count": 42,
+      "sha256": "5ffa3cb1df40a5b6b876beaf5717a15a65e2493dcda7bd9a7aa4909900fee6b0",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "通过 broker 委托主次合约查询",
+      "checks": [
+        "验证不可调用时拒绝及共同快照方法"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py Strategy"
+      ],
+      "conclusion": "未确认问题",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/strategies/factor_strategy.py",
+      "line_count": 1126,
+      "sha256": "aed0b24cf3e5d0a0ee4bb0fe7f630bdc0664943441d0761071e9a09bebbbf384",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          1126
+        ]
+      ],
+      "responsibility": "离线因子研究的原生指标构建、网格采集、所有权检查和面板发布",
+      "checks": [
+        "核对绑定、网格同步、窗口完整、异常清理与研究图唯一所有权",
+        "区分原始 feed 元数据缺失的历史回退"
+      ],
+      "callers_or_tests": [
+        "backtrader/research/factor_indicator.py",
+        "backtrader/research/sink.py"
+      ],
+      "conclusion": "未确认独立缺陷",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/strategy.py",
+      "line_count": 5422,
+      "sha256": "1ca63b2c6438957f9f027795fd132aaa1d2ca7f2557cbecec6fe78f85cf5a0fa",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          5422
+        ]
+      ],
+      "finding_ids": [
+        "strategy-03",
+        "strategy-04",
+        "strategy-05"
+      ],
+      "responsibility": "策略生命周期、时钟、订单、成交/费用通知、信号和持仓投影",
+      "checks": [
+        "完整核对初始化、minperiod 和 runonce/next 调度、observer/analyzer 生命周期",
+        "核对 Trade checkpoint 与通知身份、零数量 bracket、账户作用域、SignalStrategy 路由",
+        "以合成 Cerebro 验证通知与零数量边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/notifications.py:137",
+        "tests/unit/core/test_signal.py",
+        "合成 strategy_fee_observer.py、strategy_bracket_zero.py、strategy_btapi_base.py"
+      ],
+      "conclusion": "已确认三项独立问题，见 finding_ids"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_v2.py",
+      "line_count": 420,
+      "sha256": "aca9535cec57ca519a5670abb263685c53ad6178572061eb644becb65b9808bb",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          420
+        ]
+      ],
+      "responsibility": "策略基础、优化、参数、生命周期与分析器装配",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "多数断言结果存在、账户正值或属性存在；日志测试没有断言，不能证明日志或交易行为"
+    },
+    {
+      "path": "tests/unit/core/test_qbuffer_minbuffer_retention.py",
+      "line_count": 375,
+      "sha256": "79d2390f37c5d2cd4d78d7e193eb7a0fbbbc5e5ee3d4b7c33be338d02be5635d",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          375
+        ]
+      ],
+      "responsibility": "QBuffer 自引用指标历史保留、语义 minperiod 和各执行模式对比",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "比较逐行数值并使用 legacy 恢复路径反证；合成数据含确定性种子"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro_runstop_thread_safety.py",
+      "line_count": 350,
+      "sha256": "6af4236ee88fb18c7e66a574e5d13d10577f9c8220ab94dee0ea60536c5f3627",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          350
+        ]
+      ],
+      "responsibility": "事件同步门控制并发停止、重入、启动失败和重用",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查线程完成、错误列表、bar 计数及 scope 保留；线程等待均有上界"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_unoptimized.py",
+      "line_count": 339,
+      "sha256": "1ec5a0d7aa98e72be7783aaa72525bbfb6c6d03b24f540096e5fdccf42a196a1",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          339
+        ]
+      ],
+      "responsibility": "股票和期货式 SMA 策略订单价格与最终现金基准",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试模式断言完整价格列表和最终值，引用共享 testcommon 历史数据"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_optimized.py",
+      "line_count": 312,
+      "sha256": "24763f6b8ac754f9431bbddd319acfb7cb025c4abf2fb1b2d9c247a423cad084",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          312
+        ]
+      ],
+      "responsibility": "参数扫描的 preload/runonce/exactbars 与资金结果",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言每一参数的完整固定资金列表；串行依赖全局收集列表"
+    },
+    {
+      "path": "tests/unit/core/test_errors.py",
+      "line_count": 265,
+      "sha256": "d7fbe3c6ae40cbc68fa42ea67ce234f9b8eaf0bcacfe44cb3e69c3ee4bcbd7d6",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          265
+        ]
+      ],
+      "responsibility": "异常类别、因子错误不可变性和轻量导入",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "类型层级、消息、原因及子进程导入状态有断言"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro.py",
+      "line_count": 255,
+      "sha256": "66b1d3ac719a6ebd866b29161eefd3bf5b0dac4d8334d5b651b8e4c72690f668",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          255
+        ]
+      ],
+      "responsibility": "基础引擎、分析器观察器装配和外部 Store 生命周期",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "基础仅正值，分析器和观察器只检查存在；Store 检查 start/stop 次数"
+    },
+    {
+      "path": "tests/unit/core/test_trade.py",
+      "line_count": 236,
+      "sha256": "29cd5eb6b05e710aa5e331a25472a4fdd7f8e5a7a02d34955cf6c9e8b0b9d844",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          236
+        ]
+      ],
+      "responsibility": "模拟 Trade 开仓、加减仓、手续费和平仓",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言数量、均价和手续费；FakeCommInfo 恒零且 value 断言被注释，未检查真实盈亏"
+    },
+    {
+      "path": "tests/unit/core/test_code_quality_fixes.py",
+      "line_count": 207,
+      "sha256": "4197c447beed2f772902c9ad5f31d3ddfd88dad6d764d1cad52fc6d40a8f5a06",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          207
+        ]
+      ],
+      "responsibility": "有限数、异常参数、通知默认参数和 CSV 保护",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "部分为行为断言，部分仅检查源码文本/签名，不证明运行行为"
+    },
+    {
+      "path": "tests/unit/core/test_sizer_fixedsize.py",
+      "line_count": 158,
+      "sha256": "f55d1117a2f43ad7cb8bd5b6b5cb8b2fc1abe1608c6299b841ae0ca054f632d0",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "responsibility": "FixedSize、FixedReverser、FixedSizeTarget 的策略烟雾测试",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅断言策略长度正，不检查数量或反转；不能检测 F78-20"
+    },
+    {
+      "path": "tests/unit/core/test_n72_17_b004_callable_boundaries.py",
+      "line_count": 147,
+      "sha256": "dadb0ffa9d8ed4d3938a640dc1d8d9332e82fb031cdba293c3e21bfe7c9430da",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "responsibility": "类调用描述符、类行赋值和异常次序兼容",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查对象身份、调用轨迹和异常身份，篡改类属性使用 finally 恢复"
+    },
+    {
+      "path": "tests/unit/core/test_tradingcal.py",
+      "line_count": 138,
+      "sha256": "f5ee8b219c56b6e2bd2220aee6d37a8a6a9ec3966ed45eaf783091fb7900e1b7",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          138
+        ]
+      ],
+      "responsibility": "交易日历接入烟雾及 nextday_week 回归",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [
+        "strategy-06"
+      ],
+      "conclusion": "烟雾测试只创建未注入的日历且只断言回测有返回；nextday_week 两个具体日期有断言"
+    },
+    {
+      "path": "tests/unit/core/test_writer.py",
+      "line_count": 124,
+      "sha256": "43443bf3a8547607c09bccd95d8073ff105f874d2a9be6eaba62c49496932a5f",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "responsibility": "WriterStringIO 的输出头与固定行数",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查分隔符和行数，未检查字段内容；依赖固定历史数据"
+    },
+    {
+      "path": "tests/unit/core/test_signal.py",
+      "line_count": 112,
+      "sha256": "06db02aee4d42914667505070ec8cce11ef25b46d3591410703c9d603da5211d",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "信号策略 SMA 交叉示例",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "被测核心模块源码或公开策略接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "只断言结果非空和最终价值正，不能证明产生信号或交易"
+    },
+    {
+      "path": "tests/unit/core/test_store.py",
+      "line_count": 75,
+      "sha256": "3aae0ae52bad5692b957181fb6780d87345660523e20ebb95f40ccb8e1a73638",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "responsibility": "Store 顶层导出存在性",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "明确只测名称存在，未测连接和交易能力"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_dual_side.py",
+      "line_count": 67,
+      "sha256": "f9415622f99374f86e95297dd06bca35e7a43c10ee72b58c3ec7399a5676da8d",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "双边持仓与平仓的离线回测",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "检查双边持仓、二义平仓拒绝、清仓和 Trade key；未覆盖显式超量"
+    },
+    {
+      "path": "tests/unit/core/test_version.py",
+      "line_count": 28,
+      "sha256": "f7f2200fd9bd6755f596472b1b938a99621b16d036192a2eb421cf82625306e6",
+      "status": "reviewed",
+      "batch": "strategy",
+      "read_ranges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "responsibility": "版本字符串、整数元组和顶层导出",
+      "checks": [
+        "全文核对构造、断言、替身与数据条件"
+      ],
+      "callers_or_tests": [
+        "对应被测核心模块公开接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "验证完整值的一致性"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategy-01",
+      "title": "批量预加载的多源事件出现时间倒序",
+      "path": "backtrader/channel.py",
+      "start_line": 439,
+      "end_line": 459,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "两个独立升序来源时间范围不同，任一来源事件超过 batch_size；默认 batch_size=10000 同样触发。",
+      "call_chain": "MixedChannel -> StreamingEventQueue.__init__ -> _ensure_preload -> pop/empty；首批 target_ts=inf，_preload_up_to 被记为 inf，pop 时不会触发补源，直到所有来源首批均消耗。",
+      "evidence": "本地合成 bars A=[1,2,3,4]、B=[10,11,12,13]，batch_size=2，真实类迭代输出 [1,2,10,11,3,4,12,13]；各源自身严格升序。",
+      "impact": "合并流违反时间顺序，较早事件在未来事件后消费，回测回调顺序和状态可出错。",
+      "fix": "按每源安全水位保留下一项并在来源批次耗尽前补足，再选择全局最小事件；不能用无限时间表示各源已加载完。",
+      "acceptance": "多个来源密度和起止不同、批次边界、同时间优先级、空源和多次补载，完整输出与全量排序一致。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategy-02",
+      "title": "事件验证接受 NaN 行情数值",
+      "path": "backtrader/events.py",
+      "start_line": 287,
+      "end_line": 292,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "Tick 价格/量、Bar 价格或量、OrderBook 价量、Funding 费率或时间等含 float NaN。",
+      "call_chain": "DataChannel.push -> _validate_event -> event.validate；NaN 的 <=、<、>= 等比较均为 False，因而通过。",
+      "evidence": "离线构造 Tick(price=NaN)、Bar(open=NaN)、OrderBook(bid price=NaN)、Funding(rate=NaN)；每个 event.validate() 和 DataChannel.push() 均为 True。无真实行情操作。",
+      "impact": "调用者依赖公开校验合同过滤无效事件时会接收非有限行情；后续数值计算或排序被污染。仅证明通道合同，未证明真实 SDK 输入。",
+      "fix": "对所有应为有效数值的字段先检查类型及 math.isfinite，再执行范围、排序与价差校验。",
+      "acceptance": "覆盖 NaN、正负无穷、非数值及有效边界，测试每类事件与 DataChannel.push 的结果。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategy-03",
+      "title": "费用修正通知遗漏正常注册的 Observer",
+      "path": "backtrader/strategy.py",
+      "start_line": 3249,
+      "end_line": 3253,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "Cerebro.addobserver 注册实现 notify_fee_correction 的 Observer，发生费用补正。",
+      "call_chain": "Broker 费用修正 -> Strategy._addnotification -> _apply_fee_corrections -> _notify_fee_correction_inner；正常 Observer 保存在 stats，_register_observer 明确不注册 _lineiterators，但此处只遍历 _lineiterators[ObsType]。",
+      "evidence": "合成 Cerebro、一个 Pandas bar 和实现回调的真实 Observer，strategy.next 调用 _notify_fee_correction_inner；stats=1、_lineiterators[ObsType]=0、observer calls=[]。",
+      "impact": "正常注册的观察器漏收费用修正，观察器维护的费用/交易统计可能落后于 Trade；策略和用户 analyzers 仍收到回调。",
+      "fix": "使用与其他通知一致的 _iter_observers_for_notification，并与显式注册观察器按身份去重。",
+      "acceptance": "单/多数据 Observer 和显式注册 Observer 对一次修正各收到一次；重放不重复；策略与 analyzer 正常接收。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategy_fee_observer.py"
+    },
+    {
+      "id": "strategy-04",
+      "title": "零数量的 bracket 父单不存在时仍读取其 size",
+      "path": "backtrader/strategy.py",
+      "start_line": 4229,
+      "end_line": 4245,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "调用 buy_bracket 或 sell_bracket，显式 size=0，或 sizer 返回零；保留任一默认止损/止盈子单。",
+      "call_chain": "Strategy.buy_bracket -> buy(size=0) 返回 None -> o.size；sell_bracket 相同。",
+      "evidence": "真实离线 Cerebro 单 bar 执行两种 bracket(size=0) 均抛 AttributeError: NoneType has no attribute size。buy/sell 公开合同对零数量返回 None。",
+      "impact": "零仓位信号或 sizer 拒绝入场导致整次回测异常结束。",
+      "fix": "父单创建失败时直接返回明确的空订单组且不创建子单；双向 bracket 对称处理。",
+      "acceptance": "显式零、零 sizer、双侧、仅一条子单与全部子单抑制；断言不抛异常且无孤立子单，正数保持原语义。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategy_bracket_zero.py"
+    },
+    {
+      "id": "strategy-05",
+      "title": "BtApiStrategy 收到普通订单通知即异常",
+      "path": "backtrader/strategy.py",
+      "start_line": 5335,
+      "end_line": 5348,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "公开 BtApiStrategy 子类经 Cerebro 提交常规订单并收到 broker 的订单通知。",
+      "call_chain": "Cerebro broker 通知 -> owner._addnotification(order, quicknotify=...) -> BtApiStrategy 覆盖方法访问 order.data_type；常规 BuyOrder 没有该属性，也没有执行基类的 Trade/Analyzer 通知。",
+      "evidence": "两条合成 Pandas bar、BtApiStrategy 子类第一根 buy(size=1)，真实 Cerebro 抛 AttributeError: BuyOrder object has no attribute data_type。子类 __init__ 为空以避免创建日志文件。",
+      "impact": "公开策略类处理正常订单时中断运行，无法处理订单成交与 Trade；不是实盘验证。",
+      "fix": "遵循 Strategy._addnotification 的订单协议，委托父类完成持仓、交易与通知；日志由正常回调完成。",
+      "acceptance": "离线 Buy/Sell 订单覆盖 submitted/accepted/completed、Trade 与 analyzer 通知；quicknotify 两种模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategy_btapi_base.py"
+    },
+    {
+      "id": "strategy-06",
+      "title": "交易日历集成测试未把日历接入引擎",
+      "path": "tests/unit/core/test_tradingcal.py",
+      "start_line": 97,
+      "end_line": 112,
+      "severity": "low",
+      "category": "test",
+      "trigger": "依赖 test_tradingcal 声称验证节假日过滤或日历接入。",
+      "call_chain": "test_tradingcal 创建 USFederalHolidayCalendar 后既未调用 addcalendar 也未传给数据 feed；异常被吞，随后只断言 Cerebro 返回非空。",
+      "evidence": "测试源码中 cal 赋值后从未读取；不论日历不可用、节假日过滤失效均可返回通过；下方 nextday_week 测试是独立场景。",
+      "impact": "此测试对文档所声称的日历接入和过滤不提供回归保护。",
+      "fix": "构造确定性交易日历，将其明确绑定引擎或 feed，并断言假日及跨周实际结果；缺依赖显式 skip。",
+      "acceptance": "坏日历接线或忽略假日时新测试失败；断言具体日期而非只判断运行完成。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "合成 StreamingEventQueue 两源 batch_size=2 迭代",
+      "result": "复现时间输出 1,2,10,11,3,4,12,13"
+    },
+    {
+      "command": "合成 4 种含 NaN 的事件调用 validate 与 DataChannel.push",
+      "result": "四种均通过校验与 push"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategy_fee_observer.py",
+      "result": "stats 1 registered_obs 0 calls []"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategy_bracket_zero.py",
+      "result": "buy_bracket 与 sell_bracket 均抛 NoneType.size AttributeError"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategy_btapi_base.py",
+      "result": "普通 BuyOrder 回调抛 AttributeError data_type"
+    }
+  ],
+  "gaps": []
+}

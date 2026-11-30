@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "mode": "range",
+  "repository": "/Users/yunjinqi/Documents/new_projects/backtrader",
+  "from": "a1863c238",
+  "to": "cf429d5aa",
+  "merge_base": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "total_files": 4,
+  "reviewable_count": 0,
+  "excluded_count": 4,
+  "total_insertions": 996,
+  "total_deletions": 0,
+  "reviewable_files": [],
+  "excluded_files": [
+    {
+      "path": "docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/发版前审查报告.md",
+      "status": "added",
+      "insertions": 493,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md",
+      "status": "added",
+      "insertions": 392,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/迭代计划.md",
+      "status": "added",
+      "insertions": 69,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md",
+      "status": "added",
+      "insertions": 42,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    }
+  ]
+}

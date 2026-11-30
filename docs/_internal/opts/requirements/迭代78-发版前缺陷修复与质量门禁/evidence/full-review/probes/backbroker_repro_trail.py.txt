@@ -1,0 +1,10 @@
+import pandas as pd
+import backtrader as bt
+class S(bt.Strategy):
+ def next(self):
+  if len(self)==1:
+   for side, price, lim in [(self.buy,100,102),(self.sell,100,98)]:
+    o=side(size=1, exectype=bt.Order.StopTrailLimit,price=price,plimit=lim,trailamount=5)
+    print('buy' if o.isbuy() else 'sell','requested offset',lim-price,'initial stop',o.created.price,'limit',o.created.pricelimit,'actual offset',o.created.pricelimit-o.created.price)
+df=pd.DataFrame({'open':[100,100],'high':[100,100],'low':[100,100],'close':[100,100],'volume':[100,100]},index=pd.date_range('2020-01-01',periods=2))
+c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.run()

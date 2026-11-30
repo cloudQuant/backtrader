@@ -1,0 +1,5 @@
+import io,csv
+import backtrader as bt
+from datetime import datetime
+import pandas as pd
+out=io.StringIO(); c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=pd.DataFrame({'open':[1],'high':[1],'low':[1],'close':[1],'volume':[1]}, index=[datetime(2024,1,1)])),name='A,B'); c.addwriter(bt.WriterFile,csv=True,out=out,close_out=False); c.run(); lines=out.getvalue().splitlines(); print(lines[1]); print(lines[2]); print('column counts:',len(next(csv.reader([lines[1]]))),len(next(csv.reader([lines[2]]))))

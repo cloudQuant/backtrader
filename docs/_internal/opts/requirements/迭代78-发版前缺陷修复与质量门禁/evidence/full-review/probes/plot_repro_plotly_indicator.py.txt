@@ -1,0 +1,9 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.plot.plot_plotly import PlotlyPlot
+class Strat(bt.Strategy):
+ def __init__(self): self.sma=bt.ind.SMA(self.data,period=2)
+p=[10,20,30,40,50]; frame=pd.DataFrame({'open':p,'high':p,'low':p,'close':p,'volume':[1]*5},index=pd.date_range('2020-01-01',periods=5))
+c=bt.Cerebro(stdstats=False);c.addstrategy(Strat);c.adddata(bt.feeds.PandasData(dataname=frame));s=c.run()[0];f=PlotlyPlot(volume=False).plot(s,start=2,end=5)[0]
+for t in f.data: print(t.name,[str(x)[:10] for x in t.x],list(t.y))
+print('indicator_values=',list(s.sma.array))

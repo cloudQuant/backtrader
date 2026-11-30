@@ -1,0 +1,8 @@
+import backtrader as bt
+import pandas as pd
+class S(bt.Strategy):
+ def __init__(self): self.ma=bt.ind.SMA(self.data.close,period=3);self.macd=bt.ind.MACD(self.ma,period_me1=2,period_me2=4,period_signal=3)
+ def stop(self): print('period',self.macd._minperiod,'macd',list(self.macd.macd.array),'signal',list(self.macd.signal.array))
+v=[10,12,11,17,15,20,18,25,21,30,26,35,30,42,36];df=pd.DataFrame({'open':v,'high':v,'low':v,'close':v,'volume':[1]*len(v)},index=pd.date_range('2020-01-01',periods=len(v)))
+for once in (False,True):
+ print('runonce',once);c=bt.Cerebro(runonce=once,stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.run()

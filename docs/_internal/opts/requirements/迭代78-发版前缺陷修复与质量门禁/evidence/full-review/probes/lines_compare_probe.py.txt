@@ -1,0 +1,9 @@
+import backtrader as bt
+import pandas as pd
+class S(bt.Strategy):
+ def next(self):
+  print('VALUES',self.data.close[0],self.data.open[0], 'GT', self.data.close > self.data.open, 'LT', self.data.open < self.data.close, 'EQ', self.data.close == self.data.open, 'EXPECTED', self.data.close[0] > self.data.open[0])
+for mode in (False, True):
+ print('RUNONCE',mode)
+ df=pd.DataFrame({'open':[1.,1.], 'high':[3.,3.], 'low':[1.,1.], 'close':[2.,2.], 'volume':[1.,1.]},index=pd.date_range('2020-01-01',periods=2))
+ c=bt.Cerebro(stdstats=False);c.adddata(bt.feeds.PandasData(dataname=df));c.addstrategy(S);c.run(runonce=mode)

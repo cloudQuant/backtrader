@@ -1,0 +1,8 @@
+exec(open('/tmp/backtrader-ocr-full-20261130/contrib3_probe.py').read().split('class Check')[0])
+from backtrader.indicators.contrib.ef_distance_indicator import EFDistanceIndicator
+class Check(bt.Strategy):
+ def __init__(self): self.ind=EFDistanceIndicator(length=3,ipc='price_median')
+ def next(self): print('bar',len(self),self.ind[0])
+c=bt.Cerebro();c.adddata(bt.feeds.PandasData(dataname=frame));c.addstrategy(Check)
+try: c.run(runonce=False)
+except Exception: import traceback; traceback.print_exc()

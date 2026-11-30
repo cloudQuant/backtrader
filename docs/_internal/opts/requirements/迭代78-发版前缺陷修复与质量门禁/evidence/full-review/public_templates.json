@@ -1,0 +1,1138 @@
+{
+  "batch": "public_templates",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "examples/_support/sample/runtime/config.yaml",
+      "sha256": "92c08671c5575773867c0c5a2d73b0f210df538932e09a4708354ef26e586c35",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/_support/sample/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "旧 runtime 的公开样例配置",
+      "checks": [
+        "逐行检查公开配置字段与模式；身份/凭据输出遮蔽"
+      ],
+      "callers_or_tests": [
+        "未发现 examples/_support 中直接 Python 调用；样例用途待确认"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态核对；未发现直接调用方"
+    },
+    {
+      "path": "examples/backtest/001_multi_extend_data/config.yaml",
+      "sha256": "a6a48609a6d959d804d5ec3fefbe64aa77ec66331bb7fc6d45d2cd6bf6b8eb0c",
+      "line_count": 29,
+      "content_source": "git:cf429d5aa:examples/backtest/001_multi_extend_data/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查公开配置字段与模式；身份/凭据输出遮蔽"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/001_multi_extend_data/run.py"
+      ],
+      "finding_ids": [
+        "public_templates-01"
+      ],
+      "conclusion": "佣金配置项未接入，见 public_templates-01"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/config.yaml",
+      "sha256": "e4702c84f3fe5cf583acc1c1fe3fcac37bb4c031a238b50bf6510bf54116595b",
+      "line_count": 111,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_single_symbol/config.yaml",
+      "sha256": "4f5a598d6dbd7674c1f89bb2cd1123715128a4ba0e7c587da6999e593c7a6a28",
+      "line_count": 67,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/bbroker_5s_single_symbol/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/bbroker_5s_single_symbol/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/config.yaml",
+      "sha256": "df28a3f95cbee8f6fd1eba62fab1c025fa63e0e1ddcbb916cfb0e1eb9df4bbbc",
+      "line_count": 111,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_single_symbol/config.yaml",
+      "sha256": "6e743964f444cf97742c78732c6926d32c0c108ef604384ec693b35e57587398",
+      "line_count": 67,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/mixbroker_5s_single_symbol/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/mixbroker_5s_single_symbol/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_pair_arbitrage/config.yaml",
+      "sha256": "279a6e357f09c6a736bc0411841831b4f7be40b612c9776bb0ff15bc8046ff45",
+      "line_count": 155,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/mixbroker_pair_arbitrage/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          155
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/mixbroker_pair_arbitrage/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_single_symbol/config.yaml",
+      "sha256": "890ca3e4d7080d8ca68636ed21f1ad09f0168044d37fa19383ca92f0973f8781",
+      "line_count": 50,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/mixbroker_single_symbol/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/mixbroker_single_symbol/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/config.yaml",
+      "sha256": "9631ac8df91c53e005733709e4790c1c6afa048e484957314333b99b13a16941",
+      "line_count": 111,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_single_symbol/config.yaml",
+      "sha256": "36295d84b9b5bbce9e259a6ea4a277f1c7d0db19ce163b830f91e4f9322f0bc2",
+      "line_count": 67,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/tickbroker_5s_single_symbol/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/tickbroker_5s_single_symbol/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_pair_arbitrage/config.yaml",
+      "sha256": "5aaff894336f0aeb318c6a783055e135872684e7699f6cb4eb95bb9fefc4506a",
+      "line_count": 68,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/tickbroker_pair_arbitrage/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/tickbroker_pair_arbitrage/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_single_symbol/config.yaml",
+      "sha256": "cf828207bf53030a4db572076936a44489f78286a7db74db14c81c1d7d6ff5ee",
+      "line_count": 28,
+      "content_source": "git:cf429d5aa:examples/backtest/007_ctp/tickbroker_single_symbol/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开回测场景与策略参数模板",
+      "checks": [
+        "逐行检查字段及模式；仅从指定 Git blob 读取，身份/凭据输出遮蔽",
+        "核对运行器对场景与策略参数的消费"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/007_ctp/tickbroker_single_symbol/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "配置结构与关联 runner 已静态核对"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/config.yaml",
+      "sha256": "2fe40b83062e3de4c69ebc5724fccee86945aca1633dd7b0264d03bcdbf15bc9",
+      "line_count": 51,
+      "content_source": "git:cf429d5aa:examples/backtest/016_self_similarity/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开离线研究或回测模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/016_self_similarity/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/config.yaml",
+      "sha256": "516305d22e041e4cb91e8c4c843255229810c9431a869192bfa313ff3dbe18c1",
+      "line_count": 73,
+      "content_source": "git:cf429d5aa:examples/backtest/017_fnn_embedding/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开离线研究或回测模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/017_fnn_embedding/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/backtest/018_sma_crossover/config.yaml",
+      "sha256": "fa80d4ddec8b391bdc2f17a1025a46c89b88bcc740b3dfba67d14303f56b1df2",
+      "line_count": 4,
+      "content_source": "git:cf429d5aa:examples/backtest/018_sma_crossover/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开离线研究或回测模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/018_sma_crossover/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/config.yaml",
+      "sha256": "47f623434de4081ab4f58a55642ec53ae923ecaf3220e1bfcf05eaba3b771daa",
+      "line_count": 31,
+      "content_source": "git:cf429d5aa:examples/backtest/025_factor_single/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开离线研究或回测模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/025_factor_single/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/backtest/026_factor_multi/config.yaml",
+      "sha256": "5dde6bf787a41d0ee19abcafed91fcccc2cc6e3a9a182d449d00368d5f478cc6",
+      "line_count": 52,
+      "content_source": "git:cf429d5aa:examples/backtest/026_factor_multi/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开离线研究或回测模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/026_factor_multi/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/backtest/027_alpha003_panel_acceptance/config.yaml",
+      "sha256": "89f22d32f0fd50deda21c4a97d6b3ad708bce650fa3303ff72ad9e218d57f71a",
+      "line_count": 15,
+      "content_source": "git:cf429d5aa:examples/backtest/027_alpha003_panel_acceptance/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开离线研究或回测模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/backtest/027_alpha003_panel_acceptance/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/config.yaml",
+      "sha256": "26ed226a6318547bd572cbb5cc921d52b5f31c000a8312be947c2b5db8486afe",
+      "line_count": 122,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/config.yaml",
+      "sha256": "5574aaab6128be8096e1bac9c30de8062e07c1202d8b44196826c33b8161c605",
+      "line_count": 111,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/config.yaml",
+      "sha256": "bf4daa978fedf76ebb845aa6bca4869439cc2fc59c844b767b4ab4abbed2ad87",
+      "line_count": 122,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/config.yaml",
+      "sha256": "fc5c2bcb2f6aab1c4dd19d7e758412dd6aeb907a6d6570da975882d28c713e5f",
+      "line_count": 111,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文按行检查，输出遮蔽身份与凭据；仅使用指定 Git blob",
+        "核对模板字段与对应入口消费、策略参数以及时钟和运行模式"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成；未执行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/config.yaml",
+      "sha256": "7ebf71158b62b3dd1f9cdc05d8b2790f80bf2d1bb8d3727af33dbf628ba242a0",
+      "line_count": 118,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/config.yaml",
+      "sha256": "d9d5d8097fe9e262109a0e637f84a65bdf7641b86882dd2c3f6a70d4ecf51154",
+      "line_count": 106,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/mixbroker_single_symbol_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/sa_dual_ma_direct/config.yaml",
+      "sha256": "a184a4c9360429782183aa8fd13463fa9fdd92359ee8dae5190e97bc805203ad",
+      "line_count": 90,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/sa_dual_ma_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/sa_dual_ma_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/config.yaml",
+      "sha256": "1d881ea91fcfc24acfd57d967a429af48036b7e30a5caedeefb1fbcb243f9990",
+      "line_count": 122,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/config.yaml",
+      "sha256": "bfc31a437cafcea24a93c226223f9e927e5b1b0ecbad072f4263d26e9fb78526",
+      "line_count": 111,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/config.yaml",
+      "sha256": "919a6bd9db88f4e4507c9d65f6572b75e1923e6baf873841a19cdc81ca8b10eb",
+      "line_count": 116,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_single_symbol_direct/config.yaml",
+      "sha256": "193e3bf4b2ce567f8b555e2c115c3bd3f853721a644a18ce862481268133323a",
+      "line_count": 104,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_direct/tickbroker_single_symbol_direct/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 公开配置模板",
+      "checks": [
+        "全文逐行核对模式、Feed 周期、合成策略参数；读取 Git blob，敏感值遮蔽",
+        "仅输出布尔值校验品种与合约/日历范围一致及市场时钟开关"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/tickbroker_single_symbol_direct/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/config.yaml",
+      "sha256": "cde9e9cd353251a05095d87d832709c41eca662720fb16dea6a18a43a71d6c98",
+      "line_count": 624,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          624
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/config.yaml",
+      "sha256": "f30aa2a1ef4de633b3b8cd7d5dd2cc268eccc69cde4747b2cc05a8b760fd8e00",
+      "line_count": 474,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          474
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/config.yaml",
+      "sha256": "d171846ee75e1ee8f3c6315cd39e108ad41fb58233a251f3f45f4c96ed13bf96",
+      "line_count": 624,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          624
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/config.yaml",
+      "sha256": "9810ea3eaf0da9ffc60b3c792986ccef4dfe05ee23908bba6cb40f04cce5d72c",
+      "line_count": 474,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          474
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/config.yaml",
+      "sha256": "542d755be4ed25c93234baa4e7786affe28a3e498e227e74b7ab4703de4d8df0",
+      "line_count": 620,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          620
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/config.yaml",
+      "sha256": "b682966460b37d1a3de3231b69d60ebcdc6b461e292d0641581e56a7c015d71a",
+      "line_count": 469,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          469
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/sa_dual_ma_gateway/config.yaml",
+      "sha256": "2a00b76094a5c8209daece89fee64c118510b9a8bd01c96e07d588871f6269e1",
+      "line_count": 454,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/sa_dual_ma_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          454
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/sa_dual_ma_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/config.yaml",
+      "sha256": "c996a7dd192515ea5b8c8189be05149b36141adf6d835873655249aafe2a057e",
+      "line_count": 624,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          624
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/config.yaml",
+      "sha256": "c5f35cd49db8f2c0f78541fe6238f30f5f580224b40b73dd0656736e9b15c6f8",
+      "line_count": 474,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          474
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/config.yaml",
+      "sha256": "17ae9cd01d278220abb8443c671c335622669f8fdaac5d328f723a20ac5bf4a8",
+      "line_count": 618,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          618
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/config.yaml",
+      "sha256": "c6240b1a875c799c10b02aec8296e92b6a1ef0c7b4ca58902efd0996b31444be",
+      "line_count": 467,
+      "content_source": "git:cf429d5aa:examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          467
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略、风险、执行与行情公开模板",
+      "checks": [
+        "逐行审阅并遮蔽身份和凭据值",
+        "核对 feed 周期、策略模式、组合层和本地资源字段"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py",
+        "examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对；未运行配置或服务"
+    },
+    {
+      "path": "examples/service_execution/config.yaml",
+      "sha256": "66dbb0f2acf5e194aa426307f750ee96b9e7931bacefde1a9eac323e5e39b1b6",
+      "line_count": 211,
+      "content_source": "git:cf429d5aa:examples/service_execution/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          211
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Execution 离线校验与客户端路由公开模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "examples/service_execution/run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "静态核对完成，未启动服务"
+    },
+    {
+      "path": "examples/unified/007_ctp/runtime/config.yaml",
+      "sha256": "60064398e22a2ca3240b65477ca30a0cf41f0adaa93157d62e7b684783ebd0c5",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/unified/007_ctp/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史 runtime 公开配置模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "已搜索对应示例目录 Python 文件，未发现 runtime/config.yaml 的直接引用；旧 runtime 入口退役状态见职责规范"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态审阅，不将旧 runtime 样例存在视为可执行或已验收"
+    },
+    {
+      "path": "examples/unified/012_1_midfreq_cross_exchange/runtime/config.yaml",
+      "sha256": "af6e11cac60d9456b54b8ef3c595b593d77b24de57fa3d423442d48035a72ba6",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/unified/012_1_midfreq_cross_exchange/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史 runtime 公开配置模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "已搜索对应示例目录 Python 文件，未发现 runtime/config.yaml 的直接引用；旧 runtime 入口退役状态见职责规范"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态审阅，不将旧 runtime 样例存在视为可执行或已验收"
+    },
+    {
+      "path": "examples/unified/012_2_event_driven_cross_exchange/runtime/config.yaml",
+      "sha256": "36681fc9efa2529753f4780d3f83c59bffb63ba38ad7fbbda836e0a480e38367",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/unified/012_2_event_driven_cross_exchange/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史 runtime 公开配置模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "已搜索对应示例目录 Python 文件，未发现 runtime/config.yaml 的直接引用；旧 runtime 入口退役状态见职责规范"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态审阅，不将旧 runtime 样例存在视为可执行或已验收"
+    },
+    {
+      "path": "examples/unified/013_1_midfreq_cross_arbitrage/runtime/config.yaml",
+      "sha256": "0005ccee514f769c83d66699f8b46755b3d7fc4dcb5d67735318500414331634",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/unified/013_1_midfreq_cross_arbitrage/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史 runtime 公开配置模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "已搜索对应示例目录 Python 文件，未发现 runtime/config.yaml 的直接引用；旧 runtime 入口退役状态见职责规范"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态审阅，不将旧 runtime 样例存在视为可执行或已验收"
+    },
+    {
+      "path": "examples/unified/013_2_highfreq_calendar_arbitrage/runtime/config.yaml",
+      "sha256": "50d8b4d7c7db2bf1de40b3fb383e5f90cba9b58f45d84b2518608681d7742bff",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/unified/013_2_highfreq_calendar_arbitrage/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史 runtime 公开配置模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "已搜索对应示例目录 Python 文件，未发现 runtime/config.yaml 的直接引用；旧 runtime 入口退役状态见职责规范"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态审阅，不将旧 runtime 样例存在视为可执行或已验收"
+    },
+    {
+      "path": "examples/unified/015_ctp_options_highfreq/runtime/config.yaml",
+      "sha256": "10be206d8b8458e5817817d9cea991ef129462669d983daa033ba57356727224",
+      "line_count": 11,
+      "content_source": "git:cf429d5aa:examples/unified/015_ctp_options_highfreq/runtime/config.yaml",
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "历史 runtime 公开配置模板",
+      "checks": [
+        "逐行审阅 Git blob 并遮蔽身份/凭据值",
+        "核对运行模式、配置字段及入口合同；未执行服务"
+      ],
+      "callers_or_tests": [
+        "已搜索对应示例目录 Python 文件，未发现 runtime/config.yaml 的直接引用；旧 runtime 入口退役状态见职责规范"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅静态审阅，不将旧 runtime 样例存在视为可执行或已验收"
+    }
+  ],
+  "findings": [
+    {
+      "id": "public_templates-01",
+      "title": "多数据回测模板中的 commission 参数不影响运行器手续费",
+      "path": "examples/backtest/001_multi_extend_data/config.yaml",
+      "start_line": 29,
+      "end_line": 29,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "用户调整示例回测配置 backtest.commission 并运行该示例。",
+      "call_chain": "run.py 加载配置，读取 backtest.initial_cash；逐品种 ComminfoFuturesPercent 使用固定 commission 而非读取配置。",
+      "evidence": "SOURCE：模板声明 backtest.commission；examples/backtest/001_multi_extend_data/run.py:125-127 固定常量创建手续费，135-136 行仅消费 initial_cash。未运行配置。",
+      "impact": "用户改动配置佣金后回测仍按原固定费用计算，可能错误评估收益。",
+      "fix": "从 backtest.commission 读取并校验，给所有 feed 一致绑定；或移除无效参数并明确固定费用。",
+      "acceptance": "用合成 feed 和两种佣金设置验证实际费用变化；结合已有 examples_backtest-04 覆盖所有已添加 feed。",
+      "known_duplicate": "examples_backtest-04 部分相关但独立",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "逐个读取 direct Git blob 并比较品种、合约、日历声明；仅输出布尔值",
+      "result": "11 份声明交叉关系通过，时钟校验配置启用；不证明账户或时钟来源"
+    },
+    {
+      "command": "读取 11 份 Gateway Git blob 后仅输出布尔一致性结果",
+      "result": "策略、行情订阅、合约与品种集合一致；均选择 risk 与 execution；gateway_clock_verification 均为 false，不证明时钟或交易资格"
+    },
+    {
+      "command": "git --no-pager show cf429d5aa:<每个模板>；逐文件校验 blob SHA-256 与行数",
+      "result": "47 份全部匹配；不读取本机同路径配置"
+    },
+    {
+      "command": "读取 7 份 runtime Git blob，仅输出布尔结果",
+      "result": "均声明 v4 schema 和 replay preset；未调用已退役入口或使用 secret reference"
+    }
+  ],
+  "gaps": []
+}

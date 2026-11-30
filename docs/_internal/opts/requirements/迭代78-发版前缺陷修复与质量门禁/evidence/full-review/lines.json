@@ -1,0 +1,426 @@
+{
+  "batch": "lines",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/dataseries.py",
+      "line_count": 375,
+      "sha256": "ed22c0762a0a4b719a0e1cd4d689459708d6b9bb2e101abf51a577293e74f748",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          375
+        ]
+      ],
+      "responsibility": "数据线 OHLCV、周期枚举、过滤包装和 bar 聚合",
+      "checks": [
+        "核对周期名称、写出顺序和空序列、过滤器反向回退、bar 初始/首笔/重开及成交量累加"
+      ],
+      "callers_or_tests": [
+        "backtrader/feed.py: DataBase",
+        "backtrader/resamplerfilter.py: _Bar"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已证实问题"
+    },
+    {
+      "path": "backtrader/functions.py",
+      "line_count": 960,
+      "sha256": "08910eb3c1b56fd972d76066a23f12d819005f7b605c742624d96670f8c4562a",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          960
+        ]
+      ],
+      "responsibility": "逐 bar 和批量逻辑、条件、归约和安全除法",
+      "checks": [
+        "核对条件和归约的逐步/批量求值、常量数组、缺失与非有限值处理、绑定及自引用路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/cci.py: DivByZero",
+        "tests/unit/core/test_core_line_coverage.py: TestFunctions"
+      ],
+      "finding_ids": [
+        "lines-01"
+      ],
+      "conclusion": "非有限数值转换为零存在已复现风险，见 lines-01"
+    },
+    {
+      "path": "backtrader/indicator.py",
+      "line_count": 556,
+      "sha256": "b1f7fb92ee675767f7706587d1d716de6690a311aded9aa20c8a16dd3fabd47d",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          556
+        ]
+      ],
+      "responsibility": "指标注册、所有者上下文、最小周期传播与 next/once 适配",
+      "checks": [
+        "检查子类初始化、时钟引用、所有者重绑定、递归推进和 next 到 once 的指针移动"
+      ],
+      "callers_or_tests": [
+        "backtrader/lineiterator.py: IndicatorBase",
+        "backtrader/indicators/"
+      ],
+      "finding_ids": [],
+      "conclusion": "无独立确认问题；K78-01 调度路径待追踪"
+    },
+    {
+      "path": "backtrader/linebuffer.py",
+      "line_count": 3734,
+      "sha256": "2fecb1c39e133a9eb84be4fdfa0e94d2524597f21d31017b1e47cd394520f55c",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          3734
+        ]
+      ],
+      "responsibility": "线缓存、延迟/前移、逻辑线动作和一元/二元运算及逐步/批量执行",
+      "checks": [
+        "检查索引、队列缓存、绑定与缓冲推进，普通与因子严格数值处理、父依赖递归、delay/forward 和操作异常恢复",
+        "K78-01 原跳过方法直接执行成功，合成指标链在两种模式结果前两项一致；历史递归根因尚未复现"
+      ],
+      "callers_or_tests": [
+        "tests/unit/core/test_core_unit_coverage.py:905-933",
+        "backtrader/lineiterator.py 调度 LineActions",
+        "/tmp/backtrader-ocr-full-20261130/lines_known_skip_probe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整阅读；K78-01 原跳过方法通过弱断言，不能证明全部结果或历史问题关闭。"
+    },
+    {
+      "path": "backtrader/lineiterator.py",
+      "line_count": 3043,
+      "sha256": "c8b1d65d424537a5648704cc70d0a54908b207d5de5b48fa81ee36cab81a0bd6",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          3043
+        ]
+      ],
+      "responsibility": "解析输入时钟，管理指标/观察者/策略的生命周期、最小周期、调度及耦合",
+      "checks": [
+        "检查 owner、时钟、阶段转换、逐 bar/批量调度、observer 初始化、alias、coupler 边界",
+        "通过双 Feed 实际策略检验文档中数据别名"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py、backtrader/cerebro.py",
+        "tests/unit/core/test_core_deep_coverage.py:215-238",
+        "docs/source/user-guide/lineiterator_zh.md:480"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文阅读；数据别名失效记录于 lines-03。"
+    },
+    {
+      "path": "backtrader/lineroot.py",
+      "line_count": 1107,
+      "sha256": "51e990f4af982f87764766532a1394c990fac0439b0f6b2d2d9f7ec5faf1cd40",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          1107
+        ]
+      ],
+      "responsibility": "线对象的阶段切换、最小周期、操作与比较、时钟兼容补丁",
+      "checks": [
+        "逐项核对 stage1 构造表达式及 stage2 即时比较、LineSingle/Multiple minperiod 与布尔协议",
+        "对同一 bar 的两条线直接比较进行双模式合成执行"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py:_stage2",
+        "tests/integration/test_plot_plotly.py:194-196",
+        "/tmp/backtrader-ocr-full-20261130/lines_compare_probe.py"
+      ],
+      "finding_ids": [
+        "lines-02"
+      ],
+      "conclusion": "阶段 2 数值比较的右线没有解引用，见 lines-02。"
+    },
+    {
+      "path": "backtrader/lineseries.py",
+      "line_count": 2759,
+      "sha256": "cd0ee300c042261573bbc699b7ca1dbe1d6a855acd4eff686aefedc499eb6af7",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          2759
+        ]
+      ],
+      "responsibility": "多线容器、名称描述符、绑定/调度依赖、自动数据别名及单线包装",
+      "checks": [
+        "检查多继承输出线及别名、绑定与数据生命周期、属性缓存、越界数据源与缺失值回退",
+        "通过真实单/双 Feed 策略检查名称解析与无效数据源"
+      ],
+      "callers_or_tests": [
+        "docs/source/user-guide/lineiterator_zh.md:480-494",
+        "backtrader/lineiterator.py: LineIterator/LineSeriesMaker",
+        "tests/unit/core/test_core_deep_coverage.py:215-238"
+      ],
+      "finding_ids": [
+        "lines-03",
+        "lines-04"
+      ],
+      "conclusion": "全文阅读；别名和越界数据伪造分别见 lines-03、lines-04。"
+    },
+    {
+      "path": "tests/unit/core/test_core_line_coverage.py",
+      "line_count": 1761,
+      "sha256": "61bf19702421e76cc67d64d87dbc70497ca1cb9162a83690bff435da9bf49899",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          1761
+        ]
+      ],
+      "responsibility": "核心线操作、比较、缓存、生命周期和集成覆盖",
+      "checks": [
+        "比较测试 204–231 只断言 bool 类型，不能检测错误值；真实策略 1379–1382 使用两线大小比较但只检查 analyzer 存在，对应 lines-02",
+        "数值 sanitize 测试明确要求 NaN/None 被替换为有限值，与缓存层缺失语义有冲突，见 lines-01；多处仅验证 count>0 或数据结构存在",
+        "合成 OHLC 使用固定随机种子，high/low 根据当条 close 修正但无信号基准未来行；阶段、缓冲与整合断言覆盖深度不一"
+      ],
+      "callers_or_tests": [
+        "backtrader/lineroot.py",
+        "backtrader/linebuffer.py、lineseries.py、lineiterator.py、functions.py"
+      ],
+      "finding_ids": [
+        "lines-01",
+        "lines-02"
+      ],
+      "conclusion": "全文审阅；比较分支漏断言和缺失值兼容语义分别见问题索引。"
+    },
+    {
+      "path": "tests/unit/core/test_linesystem_logging_recovery.py",
+      "line_count": 815,
+      "sha256": "b432019f9f806754dbdfc02ec3f4e15dc9c009db5820ab7e56a82b7c345d3b34",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          815
+        ]
+      ],
+      "responsibility": "线系统兼容性恢复日志与异常传播测试",
+      "checks": [
+        "检查独立 logger、限频状态和信息脱敏；检测依赖失败传播的替身覆盖",
+        "259–264 明确将 MinimalData 当旧约定，未验证策略缺失 Feed 产生固定行情的影响，见 lines-04"
+      ],
+      "callers_or_tests": [
+        "backtrader/lineiterator.py、lineroot.py、lineseries.py 恢复路径",
+        "/tmp/backtrader-ocr-full-20261130/lines_missing_feed_probe.py"
+      ],
+      "finding_ids": [
+        "lines-04"
+      ],
+      "conclusion": "多为隔离假对象日志测试；与 lines-04 相冲突的恢复合同应同步修订。"
+    },
+    {
+      "path": "tests/unit/core/test_linebuffer_logging_recovery.py",
+      "line_count": 798,
+      "sha256": "bb4ff68df39b5a8e48c39cc05d6bada0a17ab7547f60d7c9218dfeb180b7fe9c",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          798
+        ]
+      ],
+      "responsibility": "线缓存异常恢复日志的限频与脱敏回归，以及前移模式对照",
+      "checks": [
+        "检查 250 次异常限频、输出脱敏、错误传播和显式历史恢复值；猴补丁和日志清理；未来前移语义为明确测试，不以其为无前视策略基准",
+        "批量父依赖失败测试预填数组且期望继续计算，并未验证一般失败后的数据可靠性"
+      ],
+      "callers_or_tests": [
+        "backtrader/linebuffer.py LineActions/LinesOperation/LineOwnOperation/_LineForward"
+      ],
+      "finding_ids": [],
+      "conclusion": "日志断言覆盖明确但多为替身，不能证明真实依赖故障后结果可靠。"
+    },
+    {
+      "path": "tests/unit/core/test_lineroot_bool_numpy.py",
+      "line_count": 504,
+      "sha256": "d6aa85fd7db4a603001e236f62523c9ccae3c3068e71d7d71e8854f5d8e28d3b",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          504
+        ]
+      ],
+      "responsibility": "NumPy QBuffer 真值协议回归及 ADX 两模式比较",
+      "checks": [
+        "检查猴补丁复现、finally 恢复、numpy 标量来源、真假值和 NaN/inf；同源输入按值和长度比较 QBuffer 与普通模式",
+        "部分指标样本只检查非空而不校验数值"
+      ],
+      "callers_or_tests": [
+        "backtrader/lineroot.py:__nonzero__ 和 _makeoperationown",
+        "PandasData exactbars=1/2"
+      ],
+      "finding_ids": [],
+      "conclusion": "真值契约有正反对照及数值比较；其他七指标的非空断言不证明数值正确。"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_private_lineactions.py",
+      "line_count": 195,
+      "sha256": "6ef4185c9445d1c5407fd67f48c5bccc6d7728372925cd2f3aac4f359a495d94",
+      "status": "reviewed",
+      "batch": "lines",
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "responsibility": "测试策略私有数字条件线、字符串不支持和多数据时钟",
+      "checks": [
+        "真实 OptionData、多 Feed、runonce 双模式；数值测试仅检查首批四条；字符串明确要求报错"
+      ],
+      "callers_or_tests": [
+        "backtrader/functions.py If/Cmp/And",
+        "backtrader/strategy.py 私有 LineActions 调度"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言可检测首批数值错误，但不覆盖之后两批数值变化及异步多数据。未单列缺陷。"
+    }
+  ],
+  "count": 12,
+  "lines": 16607,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/lines-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "lines-01",
+      "title": "数值函数 NaN 转零与缺失值合同冲突",
+      "path": "backtrader/functions.py",
+      "start_line": 42,
+      "end_line": 49,
+      "severity": "high",
+      "category": "other",
+      "trigger": "输入行情或派生线在某根 bar 为 NaN，参与 DivByZero、If、Max、Min、Sum 或 Cmp 等函数",
+      "call_chain": "Cerebro.run -> 策略条件/指标线 -> functions.Logic 的 next/once -> _sanitize_div_value/_sanitize_cmp_value -> 写入输出线",
+      "evidence": "以真实 PandasData 和两行合成输入运行 lines_nan_probe.py；第一行 close=NaN，DivByZero(close,1,zero=42)、Max(close,-5)、If(open>0,close,-5) 均为 0.0；runonce True/False 一致。除数为 1，不属于零除保护场景。 现有 tests/unit/core/test_core_line_coverage.py:358-412、414 起有意要求非有限值输出有限值；linebuffer.py:801-804 反向说明 NaN 是缺失哨兵、零会变成有效值，合同冲突需主审裁定。",
+      "impact": "缺失输入被变成有效价格或信号零值，可能触发策略误判并污染指标；未断言真实账户行为。",
+      "fix": "明确定义非有限值传播或拒绝合同，零除保护仅作用于有效数值的真实零分母；各逻辑函数保留一致行为。",
+      "acceptance": "使用逐步和 runonce 验证 NaN、正负无穷、有效零及零除分支；覆盖条件、Max/Min/Sum、上层实际指标并检验结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/lines_nan_probe.py"
+    },
+    {
+      "id": "lines-02",
+      "title": "策略运行时两条线的大小比较总为 False",
+      "path": "backtrader/lineroot.py",
+      "start_line": 526,
+      "end_line": 538,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "Strategy.next 中直接比较两个 LineRoot，例如 self.data.close > self.data.open，且左值大于右值。",
+      "call_chain": "Strategy._stage2 → LineRoot.__gt__/__lt__/__ge__/__le__ → float(other) → TypeError 被吞并并返回 False",
+      "evidence": "真实 PandasData、Cerebro 的 lines_compare_probe.py 两种模式及两根 bar：close[0]=2、open[0]=1，close > open 和 open < close 都是 False；两侧显式 [0] 比较为 True。 tests/integration/test_plot_plotly.py:194/196 有指标直接比较。",
+      "impact": "策略按直接指标比较分支无法触发或错误触发，回测及运行时信号错误。",
+      "fix": "stage2 对右侧 LineRoot 获取其当前值，统一比较方法与已有 _operation_stage2 的线路语义；数值缺失另按合同处理。",
+      "acceptance": "两种执行模式覆盖两线大小/等值、全部四个比较符与数值类型、指标与数据线、正确及相反分支；同时保留 stage1 指标表达式行为。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/lines_compare_probe.py"
+    },
+    {
+      "id": "lines-03",
+      "title": "文档承诺的数据线别名无法用于策略",
+      "path": "backtrader/lineseries.py",
+      "start_line": 1986,
+      "end_line": 1989,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "策略按文档使用 self.data0_close、self.data1_close 等自动别名。",
+      "call_chain": "Strategy.__init__ 读取属性 → LineSeries.__getattr__ 误把 data0_close 的整个后缀转换为整数 → ValueError。 data_close 与 data_0 则没有属性。",
+      "evidence": "lines_alias2_probe.py 使用真实 Cerebro 两个合成 PandasData，输出 data0_close/data1_close 均为 ValueError，data_close/data_0 均为 AttributeError；docs/source/user-guide/lineiterator_zh.md:480-494 声明这些别名。test_core_deep_coverage.py 的 test_data_aliases_setup 虽声称测试 data_close，实际上只断言 data 和 data0。",
+      "impact": "按文档编写的数据线别名策略在初始化失败，无法运行。",
+      "fix": "确保构造期为每个输入创建完整 dataN_<name/index> 和首源 data_<name/index> 映射；属性动态查找仅对完整数字后缀解析，并允许预期 AttributeError。",
+      "acceptance": "单和双 Feed 策略与指标覆盖每种别名的对象身份与实时值，错误名称产生 AttributeError，两个执行模式通过。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/lines_alias2_probe.py"
+    },
+    {
+      "id": "lines-04",
+      "title": "不存在的数据源被替换为固定价格 1 的假数据",
+      "path": "backtrader/lineseries.py",
+      "start_line": 2019,
+      "end_line": 2022,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "策略引用 self.data1[0] 但 Cerebro 只注册一个 Feed，例如回测配置遗漏对照品种。",
+      "call_chain": "Strategy.next → LineSeries.__getattr__(data1) → 本对象及 owner datas 均越界 → 缓存 MinimalData → MinimalData.__getitem__ 返回预填 1.0",
+      "evidence": "lines_missing_feed_probe.py 用真实 Cerebro 与一个合成 PandasData，runonce False/True 均正常结束，每根 bar 的 len(datas)=1、data1[0]=1.0；没有异常。",
+      "impact": "本应报告缺少行情的数据依赖被固定常数伪装，策略条件和交易决策可能静默失真。",
+      "fix": "不存在的数据索引明确抛 AttributeError 或适当的配置错误；禁止创建合成行情。",
+      "acceptance": "无 Feed 或单 Feed 获取未配置 dataN 必须明确失败；有效 Feed 和多 Feed 保持对象身份与值一致，覆盖两种运行模式及初始化/运行期。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/lines_missing_feed_probe.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "title": "K78-01 历史递归未重现",
+      "evidence": "隔离进程直接调用原 skip 用例输出 ORIGINAL ASSERTION PASS；独立50 bar 合成数据两模式各41次回调且首两值相同。",
+      "remaining": "原断言只验证 count>0，未检测数据正确性；未证明所有条件无递归，源码 LineOwnOperation.once 仍经 _parent_a._once 向依赖回溯，尚未确认循环是否由当前图形成。"
+    },
+    {
+      "title": "lines-01 的数值合同需确认",
+      "evidence": "现有测试明确预期 sanitize；基础线缓存注释要求 NaN 保留。真实策略示例复现影响，但不视为无争议的实现偏差。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/lines_nan_probe.py",
+      "result": "合成行情真实 Cerebro 两种执行模式均将 NaN 输出为 0.0"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/lines_known_skip_probe.py",
+      "result": "原跳过用例直接执行原断言通过（非 pytest 解除 skip）"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/lines_abs_probe.py",
+      "result": "50 条合成输入各模式执行 41 次，首两项相同；未验证全部数据"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/lines_compare_probe.py",
+      "result": "双模式真实策略直接 line > line 与 line < line 均错误为 False"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/lines_alias2_probe.py",
+      "result": "双 Feed 四个文档别名触发 ValueError 或 AttributeError"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/lines_missing_feed_probe.py",
+      "result": "两种模式缺失第二 Feed 均静默返回 1.0"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/unit/core/test_core_line_coverage.py::TestLineRootOperators::test_stage2_comparison_operators tests/unit/core/test_core_deep_coverage.py::TestLineIteratorDonew::test_data_aliases_setup",
+      "result": "2 passed, 1 warning (禁用自动加载后 asyncio 配置未知)；二者分别仅检查 bool 类型和 data/data0 存在，不能排除已复现缺陷。首次命令类名选错 exit 4，未收集，不计通过。"
+    },
+    {
+      "command": "sha256 + splitlines manifest verification",
+      "result": "12 文件全部与批次清单哈希及行数一致"
+    }
+  ],
+  "gaps": []
+}

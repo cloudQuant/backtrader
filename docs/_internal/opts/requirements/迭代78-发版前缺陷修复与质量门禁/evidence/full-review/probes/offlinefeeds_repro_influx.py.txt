@@ -1,0 +1,9 @@
+import backtrader as bt
+import backtrader.feeds.influxfeed as m
+class Result:
+ def get_points(self): return iter([])
+class Stub:
+ def __init__(self,*a):pass
+ def query(self,q):print(q);return Result()
+m.idbclient=Stub
+d=m.InfluxDB(dataname='X',compression=5,timeframe=bt.TimeFrame.Minutes);d._start()

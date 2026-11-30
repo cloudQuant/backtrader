@@ -1,0 +1,7 @@
+import sys
+sys.path.insert(0,'examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage')
+import run
+bars=[{'offset':0,'open':100,'high':200,'low':100,'close':200,'volume':1}]
+e=run._build_bar_events('A',bars,1000)[0]
+t=run._build_ticks_from_bars('A',bars,1000,5,extra_tick=False)[0]
+print('bar timestamp',e.timestamp,'close',e.close,'generated matching tick timestamp',t.timestamp,'price',t.price)

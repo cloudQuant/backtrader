@@ -1,0 +1,1779 @@
+{
+  "batch": "contrib1",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/indicators/contrib/shared_strategy_indicators.py",
+      "line_count": 1924,
+      "sha256": "0d37b925f31162753e3b2433218aed0893efab12f4df5b7cf33599a9df1972ed",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          1924
+        ]
+      ],
+      "responsibility": "SkyscraperFixIndicator: Channel-like adaptive indicator emitting buy/sell buffers and color state.；SkyscraperFixDuplexIndicator: Indicator for directional buffer-based skyline reversals.；SkyscraperFixColorAMLIndicator: Skyscraper fix channel indicator producing buy/sell buffers and color state.；AppliedPriceCCI: Commodity Channel Index computed on an arbitrary applied-price line.；ColorAMLIndicator: Fractal-driven adaptive moving line with trend color transitions.；ColorAMLMeanReversionIndicator: Adaptive moving-lowpass indicator for color-state trend capture.；X2MACandleApprox: Two-stage moving approximation of candle structure and color.；XPeriodCandleColor: Smoothing-based period-candle indicator producing color index.；XPeriodCandleSystemColor: SMA-smoothed candle color indicator with Bollinger Band breakout detection.；AcceleratorOscillator: Compute accelerator oscillator using short and long SMA of median price.；AIAcceleratorOscillator: Accelerator Oscillator indicator computed from Awesome Oscillator.；AdaptiveMarketLevel: Adaptive Market Level indicator using fractal dimension and adaptive smoothing.；AmlIndicator: Adaptive Market Level indicator for backtrader (on-chart version).；FunctionalAwesomeOscillator: Awesome Oscillator: fast minus slow SMA of the median price.；AIAwesomeOscillator: Awesome Oscillator indicator using two SMAs on the price midpoint.；BlauErgodicMDI: Calculate layered EMA histograms used as the Blau Ergodic MDI signal.；BlauErgodicMDIClassic: Ergodic MDI indicator with up/down/histogram smoothing channels.；BrakeExpIndicator: Exponential trailing-stop indicator with trend and flip lines.；FlatTrendIndicator: Flat-trend regime indicator combining ADX/DI and Parabolic SAR.；FlatTrendDistanceIndicator: Volatility-regime classifier from smoothed ATR and standard-deviation slopes.；IinMASignalIndicator: Cross-period MA signal indicator producing buy/sell trigger levels.；KDJ: KDJ (Stochastic) Technical Indicator.；LaguerreIndicator: Laguerre RSI-style oscillator over a four-stage Laguerre filter.；LaguerreColorIndicator: Ehlers Laguerre RSI oscillator with high/low colour-state transitions.；RelativeVigorIndex: Relative Vigor Index (RVI) with its 4-point symmetric signal line.；SmoothedRelativeVigorIndex: Relative Vigor Index indicator with smoothed signal line.；SafeCCI: Safe Commodity Channel Index indicator with guarded zero-variance handling.；SafeCCIWithFactor: CCI indicator with mean deviation, returning 0.0 when denominator is zero.；SilverTrendSignalProxy: SilverTrend buy/sell signal proxy based on a moving-average crossover.；SilverTrendDirectionSignalProxy: Proxy indicator emitting +1/-1 on SMA crossover direction flips.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "SkyscraperFixIndicator: tests/functional/strategies/machine_learning/test_0009_0238_exp_skyscraper_fix_coloraml_mmrec.py, tests/functional/strategies/machine_learning/test_0010_0240_exp_skyscraper_fix_coloraml_x2macandle_mmrec.py",
+        "SkyscraperFixDuplexIndicator: tests/functional/strategies/mean_reversion/test_0066_0232_exp_skyscraper_fix_duplex.py",
+        "SkyscraperFixColorAMLIndicator: tests/functional/strategies/mean_reversion/test_0069_0236_exp_skyscraper_fix_coloraml.py",
+        "AppliedPriceCCI: tests/functional/strategies/mean_reversion/test_0206_1156_starter.py, tests/functional/strategies/mean_reversion/test_0307_1148_combo_right.py, tests/functional/strategies/mean_reversion/test_0203_1143_kloss.py",
+        "ColorAMLIndicator: tests/functional/strategies/machine_learning/test_0009_0238_exp_skyscraper_fix_coloraml_mmrec.py, tests/functional/strategies/machine_learning/test_0010_0240_exp_skyscraper_fix_coloraml_x2macandle_mmrec.py, tests/functional/strategies/mean_reversion/test_0069_0236_exp_skyscraper_fix_coloraml.py",
+        "ColorAMLMeanReversionIndicator: tests/functional/strategies/mean_reversion/test_0069_0236_exp_skyscraper_fix_coloraml.py",
+        "X2MACandleApprox: tests/functional/strategies/mean_reversion/test_0070_0241_exp_braintrend2_absolutelynolaglwma_x2macandle_mmrec.py, tests/functional/strategies/machine_learning/test_0010_0240_exp_skyscraper_fix_coloraml_x2macandle_mmrec.py, tests/functional/strategies/mean_reversion/test_0068_0234_exp_x2macandle_mmrec.py",
+        "XPeriodCandleColor: tests/functional/strategies/price_patterns/test_0002_0343_exp_xperiodcandle_x2.py, tests/functional/strategies/mean_reversion/test_0108_0345_exp_caudatexperiodcandle_tm_plus.py, tests/functional/strategies/price_patterns/test_0003_0344_exp_xperiodcandle.py",
+        "XPeriodCandleSystemColor: tests/functional/strategies/mean_reversion/test_0102_0298_exp_xperiodcandlesystem_tm_plus.py",
+        "AcceleratorOscillator: tests/functional/strategies/machine_learning/test_0019_1154_artificial_intelligence.py, tests/functional/strategies/trend_following/test_0280_1142_smatf.py",
+        "AIAcceleratorOscillator: tests/functional/strategies/machine_learning/test_0019_1154_artificial_intelligence.py",
+        "AdaptiveMarketLevel: tests/functional/strategies/mean_reversion/test_0213_1168_ea_aml.py, tests/functional/strategies/mean_reversion/test_0212_1168_ea_aml.py",
+        "AmlIndicator: tests/functional/strategies/mean_reversion/test_0212_1168_ea_aml.py",
+        "BlauErgodicMDI: tests/functional/strategies/mean_reversion/test_0113_0353_exp_blauergodicmdi_tm.py, tests/functional/strategies/mean_reversion/test_0304_1113_blau_ergodic_mdi.py",
+        "BlauErgodicMDIClassic: tests/functional/strategies/mean_reversion/test_0304_1113_blau_ergodic_mdi.py",
+        "BrakeExpIndicator: tests/functional/strategies/trend_following/test_0309_1254_brake_ma.py, tests/functional/strategies/trend_following/test_0308_1253_brake_exp.py",
+        "FlatTrendIndicator: tests/functional/strategies/trend_following/test_0024_0247_flat_trend_ea.py",
+        "FlatTrendDistanceIndicator: tests/functional/strategies/volatility_systems/test_0032_1269_ef_distance.py",
+        "IinMASignalIndicator: tests/functional/strategies/mean_reversion/test_0077_0254_exp_iin_ma_signal_mmrec.py, tests/functional/strategies/mean_reversion/test_0073_0245_exp_iin_ma_signal.py",
+        "KDJ: tests/unit/test_factor_pair_semantics.py, tests/functional/strategies/mean_reversion/test_0239_0515_kdj_trading_system.py, tests/functional/strategies/mean_reversion/test_29_boll_kdj_strategy.py, tests/functional/strategies/trend_following/test_30_macd_kdj_strategy.py",
+        "LaguerreIndicator: tests/functional/strategies/pairs_trading/test_0021_0924_laguerre.py",
+        "LaguerreColorIndicator: tests/functional/strategies/pairs_trading/test_0021_0924_laguerre.py",
+        "RelativeVigorIndex: tests/functional/strategies/mean_reversion/test_0133_0481_js_sistem_2.py, tests/functional/strategies/mean_reversion/test_0176_0794_exp_3rvi.py",
+        "SmoothedRelativeVigorIndex: tests/functional/strategies/mean_reversion/test_0176_0794_exp_3rvi.py",
+        "SafeCCI: tests/functional/strategies/mean_reversion/test_0103_0301_cci_and_martin.py, tests/functional/strategies/mean_reversion/test_0085_0267_ft_cci.py",
+        "SafeCCIWithFactor: tests/functional/strategies/mean_reversion/test_0103_0301_cci_and_martin.py",
+        "SilverTrendSignalProxy: tests/functional/strategies/trend_following/test_0190_0263_neuronirvamanea_2.py",
+        "SilverTrendDirectionSignalProxy: tests/functional/strategies/commodity_currency/test_0020_0698_silvertrend_v3.py"
+      ],
+      "finding_ids": [
+        "contrib1-02"
+      ],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kama_indicator.py",
+      "line_count": 150,
+      "sha256": "62861efc5ce01dc0e677c4366ad5077892b530f060e10b4413f64592d0315261",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          150
+        ]
+      ],
+      "responsibility": "KAMAIndicator: Kaufman Adaptive Moving Average with both event and vectorized modes.；ColorMomentumAMAIndicator: EMA-smoothed momentum line used by the ColorMomentum_AMA strategy.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "KAMAIndicator: tests/functional/strategies/momentum/test_0035_1274_colormomentum_ama.py",
+        "ColorMomentumAMAIndicator: tests/functional/strategies/momentum/test_0035_1274_colormomentum_ama.py"
+      ],
+      "finding_ids": [
+        "contrib1-01"
+      ],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/linear_reg_slope_v2_indicator.py",
+      "line_count": 143,
+      "sha256": "598b57440507caf84d453b2b96687b560dd415429707246ead456e365b6af16f",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          143
+        ]
+      ],
+      "responsibility": "LinearRegSlopeV2Indicator: Indicator that computes a linear-regression slope proxy and trigger line.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "LinearRegSlopeV2Indicator: tests/functional/strategies/trend_following/test_0318_1287_linear_reg_slope_v2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kalman_filter_indicator.py",
+      "line_count": 141,
+      "sha256": "6f260e1ddd40799707065f273dfb3d76e7b14dc96c11793571139012aa84e6a8",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "responsibility": "KalmanFilterIndicator: Kalman-style adaptive price filter producing value and direction lines.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "KalmanFilterIndicator: tests/functional/strategies/mean_reversion/test_0196_0983_kalmanfilter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/corrected_average_indicator.py",
+      "line_count": 137,
+      "sha256": "3332be0f5407496468d1b78a283add0f207c6442444064b46ac97f049b48463e",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "responsibility": "CorrectedAverageIndicator: Ehlers-style adaptive Corrected Average with event and vectorized modes.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "CorrectedAverageIndicator: tests/functional/strategies/risk_management/test_0018_1273_corrected_average.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/qqe_cloud_indicator.py",
+      "line_count": 134,
+      "sha256": "5d3d1c8025ace4afb65406d00bc41746bb24894ad51190434448a8b34282d5d2",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          134
+        ]
+      ],
+      "responsibility": "QQECloudIndicator: Indicator computing smoothed QQE-like trend values from RSI.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "QQECloudIndicator: tests/functional/strategies/mean_reversion/test_0315_1261_qqecloud.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/renko_line_break.py",
+      "line_count": 130,
+      "sha256": "78c8b077c85e005f8d6c98afa61ce2c4555a796bd3d035a3fff047583c347dc8",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          130
+        ]
+      ],
+      "responsibility": "RenkoLineBreak: Indicator that models renko-like box transitions.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "RenkoLineBreak: tests/functional/strategies/mean_reversion/test_0306_1123_renko_line_break_vs_rsi_ea.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_trend_indicator.py",
+      "line_count": 125,
+      "sha256": "46dc4e9350d21a83e200a85b8b2dd0c995b86927eb14613a19f6e354dab19461",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "responsibility": "ITrendIndicator: i_Trend indicator producing primary and signal crossover lines.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "ITrendIndicator: tests/functional/strategies/trend_following/test_0101_0995_i_trend.py, tests/functional/strategies/trend_following/test_0146_1272_vinini_trend.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/wprsi_signal_indicator.py",
+      "line_count": 122,
+      "sha256": "7b319ed0808468da7a568a431713a6add9183fda6e603b0c8fe68d47516ce3d7",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "responsibility": "WPRSISignalIndicator: Reconstructs WPRSIsignal indicator from its MQ5 source.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "WPRSISignalIndicator: tests/functional/strategies/trend_following/test_0084_0905_wprsisignal.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/atr_normalize_histogram.py",
+      "line_count": 118,
+      "sha256": "8a1e2a7841360daac798891c9961e72f1b7d552522ae8194a597b141d493e874",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "responsibility": "AtrNormalizeHistogram: ATR-normalized histogram indicator for multi-timeframe signal generation.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "AtrNormalizeHistogram: tests/functional/strategies/mean_reversion/test_0119_0378_exp_atr_normalize_histogram.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_csi.py",
+      "line_count": 115,
+      "sha256": "29054cf40d229a7dce2a979c0ff64f80379e5f23ccee421c794cd2ba59fb937c",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "responsibility": "BlauCSI: Blau CSI indicator built from smoothed momentum vs. range.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "BlauCSI: tests/functional/strategies/mean_reversion/test_0305_1114_blau_csi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/digital_ft01_indicator.py",
+      "line_count": 112,
+      "sha256": "be788e7da18c8a5e62068012b9d825ee89222a00e8681a3931d303cbbe35066d",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "DigitalFT01Indicator: Fixed-weight digital filter with a channel trigger for crossover signals.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "DigitalFT01Indicator: tests/functional/strategies/trend_following/test_0094_0966_digitalf_t01.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_arrows_indicator.py",
+      "line_count": 109,
+      "sha256": "1a33fcb793902811cc7eca1e75c69ac462de9d13760a55adeafc799de9cabbf1",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "responsibility": "TrendArrowsIndicator: Reconstructs trend_arrows indicator.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "TrendArrowsIndicator: tests/functional/strategies/trend_following/test_0083_0890_trend_arrows.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/accumulation_distribution_line.py",
+      "line_count": 106,
+      "sha256": "57c36a0965c47247b0c681e0914f5724b8ccf762dbbd7ccd0e06a5366b1b7a83",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "AccumulationDistributionLine: Accumulate the ADL indicator from price and volume progression.；ChaikinOscillator: Chaikin oscillator as EMA(short) minus EMA(long) of ADL.；LineCCI: Custom CCI computation on the selected input data.；CCIDualOnMA: Provide fast/slow CCI values computed on a smoothing moving average.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "AccumulationDistributionLine: tests/unit/core/test_qbuffer_minbuffer_retention.py",
+        "ChaikinOscillator: tests/functional/strategies/mean_reversion/test_0045_0108_icho_trend_ccidualonma_filter.py",
+        "LineCCI: tests/functional/strategies/mean_reversion/test_0248_0722_angry_bird_scalping.py",
+        "CCIDualOnMA: tests/functional/strategies/mean_reversion/test_0045_0108_icho_trend_ccidualonma_filter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fibo_candles_indicator.py",
+      "line_count": 104,
+      "sha256": "e04ee585c497e7b4733593762e48516e2053488aeadb0c42420aaacb9e53fe3c",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "FiboCandlesIndicator: Reconstructs the FiboCandles indicator from MQ5 source.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "FiboCandlesIndicator: tests/functional/strategies/pivot_fibonacci_system/test_0005_fibocandles.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fisher_org_v1.py",
+      "line_count": 102,
+      "sha256": "d376ea4020147d7976ae98a1d5ba09795a10dd4e2a12a8b1c148642626cc730a",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "FisherOrgV1: Fisher Transform indicator producing a Gaussian-like signal line and its lagged trigger.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "FisherOrgV1: tests/functional/strategies/mean_reversion/test_0262_0860_fisher_org_v1_sign.py, tests/functional/strategies/mean_reversion/test_0263_0861_fisher_org_v1.py, tests/functional/strategies/trend_following/test_0023_0200_xfisher_org_v1.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/derivative_indicator.py",
+      "line_count": 97,
+      "sha256": "f5b1d2bad868fd78d027ac8bab633b90096342b33d35474671dc8d5834487655",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "responsibility": "DerivativeIndicator: Derivative indicator derived from a selected applied price.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "DerivativeIndicator: tests/functional/strategies/trend_following/test_0098_0982_derivative.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/nrtr_indicator.py",
+      "line_count": 95,
+      "sha256": "d874205c48f39dfd15c9146137fc5e29e822440ad29d828ca2e1cfe16b1e94fe",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "NRTRIndicator: Reconstructs NRTR indicator from its MQ5 source.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "NRTRIndicator: tests/functional/strategies/mean_reversion/test_0180_0907_stepma_nrtr.py, tests/functional/strategies/trend_following/test_0254_0904_nrtr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/the20s_v020_signal.py",
+      "line_count": 93,
+      "sha256": "cba9363139cc03d9e055ede6db6228eec38424ca3aef7c130e37e54e524409bf",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "The20sV020Signal: Reversal signal from prior-bar 20% zones with an ATR-offset entry.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "The20sV020Signal: tests/functional/strategies/volatility_systems/test_0030_1100_the_20s_v020.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vwma_candle.py",
+      "line_count": 92,
+      "sha256": "5f41cea65f9424f8e1305107f6da2c76a33d9df47de3886f44dedbebde46813f",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "VWMACandle: Volume-weighted candle color indicator.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "VWMACandle: tests/functional/strategies/volume_system/test_0001_volume_weighted_macandle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bb_squeeze_indicator.py",
+      "line_count": 86,
+      "sha256": "e7901b1b81879322eb2a5a498af06044dde85837b5d70f9d935b89eee2dc00e3",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "BBSqueezeIndicator: Bollinger Band Squeeze: measures BB width relative to Keltner Channel.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "BBSqueezeIndicator: tests/functional/strategies/mean_reversion/test_0224_1300_bb_squeeze.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brake_parb_indicator.py",
+      "line_count": 85,
+      "sha256": "1da76a1006392aeb522f11cca6a8549c6b73d68a8612bbd18447a8b2ab87bb70",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "BrakeParbIndicator: Parabolic-style trailing-stop indicator with flip arrows.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "BrakeParbIndicator: tests/functional/strategies/trend_following/test_0310_1258_brakeparb.py"
+      ],
+      "finding_ids": [
+        "contrib1-02"
+      ],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_plus_di_proxy.py",
+      "line_count": 85,
+      "sha256": "5ef74e4398b670ad9679868500e5174ffc4a979f18a0dbeb5fe21d6f8044706b",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "LaguerrePlusDiProxy: Laguerre-style +DI proxy normalized to the 0..1 range.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "LaguerrePlusDiProxy: tests/functional/strategies/trend_following/test_0190_0263_neuronirvamanea_2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/macd_candle_indicator.py",
+      "line_count": 84,
+      "sha256": "86e9823a8b5305b97e49bcc17e3de1dbab2946e3117842d5c19cda630d75ef2a",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "responsibility": "MacdCandleIndicator: MACD-based candle indicator returning open/high/low/close values.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "MacdCandleIndicator: tests/functional/strategies/mean_reversion/test_0187_0952_macdcandle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/le_man_signal_indicator.py",
+      "line_count": 82,
+      "sha256": "6bdbbe8b120486e25e5a0dd0dd60e69efe069b3055f8bbf6504377c0390bbcb7",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "LeManSignalIndicator: Reconstructs LeManSignal from its MQ5 source.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "LeManSignalIndicator: tests/functional/strategies/trend_following/test_0089_0915_lemansignal.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/spearman_rank_correlation_histogram.py",
+      "line_count": 80,
+      "sha256": "1ca6b589f6c1decbff58559ba156cfb89717141676d0fda6460a773ce4c2f632",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "SpearmanRankCorrelationHistogram: Compute a Spearman-rank-style correlation histogram and regime color.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "SpearmanRankCorrelationHistogram: tests/functional/strategies/mean_reversion/test_0047_0132_exp_spearmanrankcorrelation_histogram.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xmacd_indicator.py",
+      "line_count": 78,
+      "sha256": "7726c84ae4a92115c346e1f88e19559a46507f55036309b12619184894c1856c",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "responsibility": "XMACDIndicator: Configurable MACD indicator with selectable MA methods and price.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "XMACDIndicator: tests/functional/strategies/trend_following/test_0324_1298_xmacd.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/t3_average.py",
+      "line_count": 76,
+      "sha256": "a55660de2f85501072bd654daa64cb34333aff465956c7422d981a7639dcc7a6",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "T3Average: Tillson T3 moving average built from a six-stage EMA cascade.；T3Trix: TRIX-style oscillator built from fast and slow T3 rate-of-change lines.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "T3Average: tests/functional/strategies/trend_following/test_0276_1106_t3_trix.py",
+        "T3Trix: tests/functional/strategies/trend_following/test_0276_1106_t3_trix.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/center_of_gravity_indicator.py",
+      "line_count": 75,
+      "sha256": "17a1eafa0c9715e9840d5360901cd75a264bb3b1c58ae9575ebc3f816b4a43ea",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "responsibility": "CenterOfGravityIndicator: Center of Gravity indicator composed of price selection and smoothed center line.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "CenterOfGravityIndicator: tests/functional/strategies/mean_reversion/test_0320_1296_center_of_gravity.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_t_stoch_i.py",
+      "line_count": 72,
+      "sha256": "361147d4a59754aef4f718970b9da556e740348ca2c27e76eb3df37d4cd9a5d9",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "responsibility": "BlauTStochI: Indicator generating a smoothed Blau T-Stoch histogram.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "BlauTStochI: tests/functional/strategies/mean_reversion/test_0303_1112_blau_tstochi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/caudate_x_period_candle_color.py",
+      "line_count": 70,
+      "sha256": "5736a1fa0e1981cec209b53a9f63d4f4a67bbb6b1e3e043ee312dbd5deb81b9d",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "CaudateXPeriodCandleColor: Synthetic period-candle indicator emitting a color index and smoothed OHLC.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "CaudateXPeriodCandleColor: tests/functional/strategies/mean_reversion/test_0108_0345_exp_caudatexperiodcandle_tm_plus.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vwma_digit_system.py",
+      "line_count": 70,
+      "sha256": "dd397a827455828947b4eeda664f1b802aa481adcc3ef2da866f5c240edf2e88",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "VWMADigitSystem: Digit-rounded volume-weighted band color indicator.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "VWMADigitSystem: tests/functional/strategies/volume_system/test_0002_volume_weighted_ma_digit_system.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bulls_bears_eyes.py",
+      "line_count": 67,
+      "sha256": "25667864cd67f10505f2fd9f356533ece94a1cc72d9602aa2d855dbc116c9c8d",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "BullsBearsEyes: Rebuild a signal oscillator from recursive smoothed directional momentum.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "BullsBearsEyes: tests/functional/strategies/mean_reversion/test_0060_0190_xbullsbearseyes_vol.py, tests/functional/strategies/mean_reversion/test_0061_0191_xbullsbearseyes_vol_direct.py, tests/functional/strategies/trend_following/test_0180_0137_bulls_bears_eyes_ea.py, tests/functional/strategies/trend_following/test_0302_1242_bulls_bears_eyes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/iwpr_sign_indicator.py",
+      "line_count": 65,
+      "sha256": "5a5f101563d9a9a964dab3678fe1677161c7ff3187364d600c8dca4cce0b2ebb",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "IWPRSignIndicator: WPR buy/sell levels with ATR; incomplete WPR price windows yield NaN.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "IWPRSignIndicator: tests/functional/strategies/mean_reversion/test_0266_0878_iwprsign.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/starter_laguerre_filter.py",
+      "line_count": 62,
+      "sha256": "7a56a77715aa52992167bb307bb1563ba1998f8f8f7260604f06c2cd3f80d28e",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "responsibility": "StarterLaguerreFilter: Laguerre filter oscillator bounded in the [0, 1] range.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "StarterLaguerreFilter: tests/functional/strategies/mean_reversion/test_0206_1156_starter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rsi_slowdown.py",
+      "line_count": 57,
+      "sha256": "d3165c137c5f05bc98197cee881bc92d0df5aa10ea4f4b736d6caa5d1b00be6d",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "responsibility": "RSISlowdown: RSI Slowdown — detects RSI extreme flattening as reversal signal.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "RSISlowdown: tests/functional/strategies/mean_reversion/test_0259_0811_rsi_slowdown.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_gap_indicator.py",
+      "line_count": 55,
+      "sha256": "f3935fce9b73173c4b6f95bcf04c18ff8fce7048a89a74ee225ef483bca8e122",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "responsibility": "IGapIndicator: Detect opening gaps and emit ATR-offset buy/sell arrow levels.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "IGapIndicator: tests/functional/strategies/mean_reversion/test_0189_0955_i_gap.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/momentum_candle_sign_indicator.py",
+      "line_count": 51,
+      "sha256": "7f4382a883d7b1748d452374f94ecd8da29ed76215ed386f9c849d399db25ac6",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "responsibility": "MomentumCandleSignIndicator: Emit ATR-offset buy/sell dots on open/close momentum crossovers.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "MomentumCandleSignIndicator: tests/functional/strategies/mean_reversion/test_0192_0962_momentumcandlesign.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rsi_histogram_indicator.py",
+      "line_count": 48,
+      "sha256": "9510ba785112ea42d5df90a85b1bafb1c78cbca158c5d0326876ba1dfebe08d1",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "responsibility": "RSIHistogramIndicator: Compute RSI values and convert to a three-state color histogram.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "RSIHistogramIndicator: tests/functional/strategies/mean_reversion/test_0271_0932_rsi_histogram.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/pivot_zig_zag_proxy.py",
+      "line_count": 47,
+      "sha256": "a640d06379f3774823740f5ffe417138913e003c5312275b70f59e6829a3632b",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "responsibility": "PivotZigZagProxy: Compact pivot and zigzag proxy indicator used by the strategy.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "PivotZigZagProxy: tests/functional/strategies/mean_reversion/test_0084_0266_js_ma_sar_trades.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_manager_indicator.py",
+      "line_count": 44,
+      "sha256": "57a22d5d3c0f82f701270134f93275f3775a5eef0623386bce27e0b5d22a87b9",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "responsibility": "TrendManagerIndicator: Simple MA-based trend indicator generating color state.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "TrendManagerIndicator: tests/functional/strategies/mean_reversion/test_0081_0260_exp_trendmanager_tm_plus.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/slow_stoch.py",
+      "line_count": 42,
+      "sha256": "42070a2827446a1a57bd757253392301c9c48e922f7c9b973e1f31418f59d6b8",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "SlowStoch: EMA-smoothed slow stochastic exposing an oscillator and a signal line.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "SlowStoch: tests/functional/strategies/mean_reversion/test_0299_1101_slow_stoch.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/iamma_indicator.py",
+      "line_count": 40,
+      "sha256": "b3b2a8c444ea9e40a8f37ecac17d2d4a41c9fd035b42cb99145e81336b08bff0",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "IAMMAIndicator: Indicator implementation of i-AMMA value progression.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "公开 contrib 导出；未找到 tests/functional/strategies 或 tests/unit 中的具名调用"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/close_line_cci.py",
+      "line_count": 39,
+      "sha256": "0551afc46df0baa0c33ca912346ef52847e8397e3d6e630f6b53fa270878eae1",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          39
+        ]
+      ],
+      "responsibility": "CloseLineCCI: Custom CCI indicator designed to evaluate simple single close lines instead of HLC.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "CloseLineCCI: tests/functional/strategies/mean_reversion/test_0248_0722_angry_bird_scalping.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/adxdmi.py",
+      "line_count": 34,
+      "sha256": "d300929e9331e410ffd18347a0b64a114cf85dd53c4f12f4a60bf7eeed5fb639",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "responsibility": "ADXDMI: DMI direction indicator exposing plus/minus directional values.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "ADXDMI: tests/functional/strategies/trend_following/test_0249_0852_adxdmi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/envelopes_jp_alonso.py",
+      "line_count": 32,
+      "sha256": "679b27c48c993753a820ee71dee060fc4352181e7886d9574760777d568d00c8",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "responsibility": "EnvelopesJpAlonso: Compute static upper/lower envelope bands around a simple moving average.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "EnvelopesJpAlonso: tests/functional/strategies/trend_following/test_0279_1137_jpalonso_modoki.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "backtrader/indicators/contrib/force_index_ema_2.py",
+      "line_count": 27,
+      "sha256": "63914580da7d7814e7071bf63360a36e15aa2e73df7f6c8384a993d9cb212696",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "responsibility": "ForceIndexEma: Force Index (price change times volume) smoothed by an EMA.",
+      "checks": [
+        "逐函数检查构造、预热、历史索引、状态和零值/缺失分支，区分明确声明的 proxy/approximation；审阅 next/once 实现"
+      ],
+      "callers_or_tests": [
+        "ForceIndexEma: tests/functional/strategies/trend_following/test_0178_0134_tdsglobal.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完成源码静态检查；确认问题和待核验项见 findings/uncertain"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_basicops.py",
+      "line_count": 177,
+      "sha256": "7f02a6c9a8c01222fd4e4ed2eb33994ae53974a1dedd9f0a90041edbc61ade89",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          177
+        ]
+      ],
+      "responsibility": "单元测试：test_highest, test_lowest, test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_minperiod.py",
+      "line_count": 162,
+      "sha256": "e0258b9cfb8f546503ba57ade066e97f826d8f0cd14af367644f630d7d4a5085",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "responsibility": "单元测试：test_run, test_manual_next_child_indicator_addminperiod_is_not_stacked",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_talib.py",
+      "line_count": 137,
+      "sha256": "6b9d561744746ba571480d07f8e08d822f31fc2ab57d4d23a3996059ce74c2aa",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "responsibility": "单元测试：test_talib, test_talib_runnext_filters_backtrader_compatibility_params",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "当前测试模块直接创建 Cerebro 并运行"
+      ],
+      "conclusion": "核查直接断言与覆盖范围；未运行此文件的完整测试",
+      "finding_ids": [
+        "contrib1-05"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_ols.py",
+      "line_count": 118,
+      "sha256": "683b50dd6511ce9038e2f90a903167268387fdd60b56441f063163ea3bb4ac23",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "核查直接断言与覆盖范围；未运行此文件的完整测试",
+      "finding_ids": [
+        "contrib1-04"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_indicator_base.py",
+      "line_count": 114,
+      "sha256": "6549009bf6f2d1aa7f5221c408871845e82e881fbc5eae30ead216d53567d6f1",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "responsibility": "单元测试：test_indicator",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "当前测试模块直接创建 Cerebro 并运行"
+      ],
+      "conclusion": "核查直接断言与覆盖范围；未运行此文件的完整测试",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_oscillator.py",
+      "line_count": 111,
+      "sha256": "e21bdeab9ea3f21813e81a514598f306a1e05cfd44a0fb5fcfbdb080d1ccca45",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_ichimoku.py",
+      "line_count": 110,
+      "sha256": "8f8d2565b1cab083a5457549f0eb448b7095bfa5cc8337e127d8f43d5f4bf7e4",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_kamaosc.py",
+      "line_count": 108,
+      "sha256": "89fd9aef0a9c86b40cc7672eed6e91d854edde6d29aa8ff1a7654346b06422fe",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_demaosc.py",
+      "line_count": 106,
+      "sha256": "f962a9d6d076ca5948cbe236e256aabf4dbc59ba1b9c06acdcf9583cc880d694",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_priceosc.py",
+      "line_count": 104,
+      "sha256": "2a1f68b2fa9213fe7fd8a54e0e8cc37107392ddcced46a7645dddbe519c92d9c",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_pctchange.py",
+      "line_count": 103,
+      "sha256": "8d7f2cce8ca2126951ea2b885c71bbc910c843fd8b55e613a0f6451930c12485",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_lowest.py",
+      "line_count": 101,
+      "sha256": "ee045c30c7ae6de0a61759d467ff3145b7373e06de9c7d244a963b1aa4031a56",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_atr.py",
+      "line_count": 99,
+      "sha256": "2e92f127cf2b9dfa77c569bdc72d418648658ed0e03b94f12a0279070030f228",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_ppo.py",
+      "line_count": 96,
+      "sha256": "99fb6292ffcbb66516889a39e18b314c4bcb410c6272202577ec0a6ea94f05e8",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_smmaenvelope.py",
+      "line_count": 94,
+      "sha256": "f1dabedccd5b08e0e13c543cda58ba99b5f20982b6ff5b1b181f1baf7802827f",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_obv.py",
+      "line_count": 93,
+      "sha256": "3bd597c8e08fd446ee2828afad1a393ba94f48c9ebcdcbf4d6290c98fe18934b",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "单元测试：test_obv_public_names_and_lifecycle_methods, test_obv_calculation, test_obv_flat_prices_and_zero_volume, test_obv_runonce_runnext_parity",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "当前测试模块直接创建 Cerebro 并运行"
+      ],
+      "conclusion": "核查直接断言与覆盖范围；未运行此文件的完整测试",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_dm.py",
+      "line_count": 91,
+      "sha256": "6e2b9353926414face5a5665507636aa22938b5f0f43f9c1b264351276dffde4",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_pposhort.py",
+      "line_count": 90,
+      "sha256": "00ba9420fc8eaba1aa590288fc12ff707e61c997300058ba9cd516318a64e20e",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_vortex.py",
+      "line_count": 88,
+      "sha256": "6bd0766ed914fb601b7a8c911b61e2069bea9abd850d292aaa2f57e85ef61993",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_trix.py",
+      "line_count": 87,
+      "sha256": "bc2e6a0b8b6c9821b31202015f93364eb49f876dd1ff484651b947d3ebcbae64",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_williamsr.py",
+      "line_count": 86,
+      "sha256": "705972a67186d9a29425c67be18fbbb9dffc73e8a4ced5bbab9a0a9f322a9a45",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_hurst.py",
+      "line_count": 80,
+      "sha256": "0c63a7c7a0697a4f5906fb2bfce5adcdd70be00cd78c03d8939e3140b50c4c78",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_myind.py",
+      "line_count": 79,
+      "sha256": "2bedf5ea431091f6815202faab277e792ff1b85d768f6f7e68cfe0fafca67d4b",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_smma.py",
+      "line_count": 71,
+      "sha256": "9b22c87eb7e0bec086385e91246ad9758e104fcbdf6af124d93ddead22ba56a4",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "responsibility": "单元测试：test_run",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py:88 runtest；:208 TestStrategy；:287 stop"
+      ],
+      "conclusion": "测试使用 testcommon 的预期值，但 stop 不做值与周期断言（见 contrib1-03）",
+      "finding_ids": [
+        "contrib1-03"
+      ]
+    },
+    {
+      "path": "tests/unit/indicators/__init__.py",
+      "line_count": 1,
+      "sha256": "affe3443645d8229efe74ce127a4a7c871da3e0c9907a973179d3ee1316c3448",
+      "status": "reviewed",
+      "batch": "contrib1",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "单元测试：指标测试包标识",
+      "checks": [
+        "全文核对被测类、输入、断言和跳过逻辑；检查是否依赖 testcommon.stop 验证预期"
+      ],
+      "callers_or_tests": [
+        "当前测试模块直接创建 Cerebro 并运行"
+      ],
+      "conclusion": "核查直接断言与覆盖范围；未运行此文件的完整测试",
+      "finding_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "contrib1-01",
+      "title": "KAMA 首次有效值从零而不是价格初始化",
+      "path": "backtrader/indicators/contrib/kama_indicator.py",
+      "start_line": 71,
+      "end_line": 73,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "默认设置，足够长且价格恒为 100 的数据",
+      "call_chain": "公开 KAMAIndicator → minperiod 32 首次 next → 前一输出为 NaN 被设成 0 → 计算递归；once 同样处理",
+      "evidence": "contrib1_probe.py 真实 Cerebro、恒价 100，runonce=False/True 首值均为 0.4162330905306971；第 77 行初始化分支在默认参数下不可达，因为第一次 next 已有 32 根数据。",
+      "impact": "恒价输入错误输出远低于市场价的指标值，后续缓慢收敛，污染策略信号。",
+      "fix": "明确首个有效递归种子（例如当前价或约定的历史窗口均值），统一 next/once 与预热。",
+      "acceptance": "恒价、递增和缺失窗口分别验证种子、递推及 next/once 一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib1_probe.py"
+    },
+    {
+      "id": "contrib1-02",
+      "title": "Brake 跟踪止损的买卖箭头与趋势翻转方向相反",
+      "path": "backtrader/indicators/contrib/brake_parb_indicator.py",
+      "start_line": 80,
+      "end_line": 84,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "价格触发多头趋势翻空或空头趋势翻多",
+      "call_chain": "BrakeParbIndicator.next 趋势由 long→short 输出 buy、short→long 输出 sell；BrakeExpIndicator 在 shared_strategy_indicators.py:1367 附近有相同映射；功能策略 test_0310_1258_brakeparb.py:_signals 按 buy 开多、sell 开空。",
+      "evidence": "合成序列 100、101、102、90、91、105：第 9 根跌破止损后 up=0、down=103.0001、buy=103.0001；第 11 根反转上行时 sell=89.9999；BrakeExp 同方向。见 contrib1_brake_probe.py。",
+      "impact": "消费箭头作为交易信号的策略在趋势转空时开多、转多时开空。",
+      "fix": "根据目标合同核对原始箭头语义，将多翻空映射 sell、空翻多映射 buy，并核查所有消费方。",
+      "acceptance": "逐方向覆盖 next 与 runonce、首个趋势和重放修订，验证箭头及策略下单方向。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib1_brake_probe.py"
+    },
+    {
+      "id": "contrib1-03",
+      "title": "通用指标测试框架不检查声明的预期结果",
+      "path": "tests/testcommon.py",
+      "start_line": 322,
+      "end_line": 328,
+      "severity": "high",
+      "category": "test",
+      "trigger": "依赖 testcommon.TestStrategy 的指标测试执行完毕",
+      "call_chain": "多份 test_ind_*.py 把 chkvals、chkmin 传入 runtest → TestStrategy.stop 仅 pass，未检查这些参数。",
+      "evidence": "contrib1_testcommon_probe.py 用合成恒价、SMA(period=5)，传 chkmin=9999 和 IMPOSSIBLE 预期值，正常返回。已阅读 stop 全部逻辑，main 分支也只有注释及 pass。",
+      "impact": "大量指标数值与预热回归错误不能使相应测试失败，测试成功仅证明运行未抛异常。",
+      "fix": "恢复基于独立预期的逐线检查、周期及调用次数断言，并在受限缓冲模式按运行时采集快照。",
+      "acceptance": "故意修改期望值或 minperiod 必须失败，正确值在适用运行模式中通过；明确空预期不做值比较。",
+      "known_duplicate": "其他批次可能重复",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib1_testcommon_probe.py"
+    },
+    {
+      "id": "contrib1-04",
+      "title": "OLS 单元测试实际执行 SMA 而不验证 OLS",
+      "path": "tests/unit/indicators/test_ind_ols.py",
+      "start_line": 80,
+      "end_line": 81,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行 test_ind_ols.py，期望覆盖 OLS_Slope_InterceptN",
+      "call_chain": "模块 chkind 指定 OLS，但 test_run 内嵌 TestInd 显式创建 SMA，chkind 从不使用；next 仅断言 SMA 值非 None。",
+      "evidence": "源码直接可核实；OLS 指标即使删除计算而保留导出，测试主体不触及其构造或计算。",
+      "impact": "该测试通过不能验证 OLS 指标或回归正确性。",
+      "fix": "提供两条独立数据并使用 OLS_Slope_InterceptN，验证确定的斜率、截距及预热。",
+      "acceptance": "线性合成序列有已知系数，并在被测 OLS 输出故意错误时失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "contrib1-05",
+      "title": "TA-Lib 测试吞掉任意构造错误并回退原生 SMA",
+      "path": "tests/unit/indicators/test_talib.py",
+      "start_line": 59,
+      "end_line": 64,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "TA-Lib 已安装但 wrapper 构造发生异常，或未安装",
+      "call_chain": "TalibTestStrategy 构造 bt.talib.SMA 的任意异常被 bare except 捕获并替换为原生 SMA；两条测试只断言策略列表非空。",
+      "evidence": "源码显示调用对象和断言条件；回退使 test_talib_runnext_filters_backtrader_compatibility_params 不能证明实际 TA-Lib 路径。",
+      "impact": "TA-Lib 集成损坏时测试仍可通过，且不验证值或所走实现。",
+      "fix": "缺依赖时显式 skip；安装后必须实例化 TA-Lib，构造错误直接失败，验证数值与事件/批量模式。",
+      "acceptance": "模拟 wrapper 构造失败应失败；缺包报告 skip；安装包时断言类型与已知输出。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib1_probe.py",
+      "result": "KAMA 恒价首值 0.4162330905306971；RVI 恒价零除未复现；runonce 两种模式一致。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib1_brake_probe.py",
+      "result": "两个 Brake 指标均在转空时输出 buy，转多时输出 sell。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib1_testcommon_probe.py",
+      "result": "错误的 minperiod 和不可能的预期值均未使合成测试失败。"
+    }
+  ],
+  "gaps": [
+    "未运行完整测试矩阵；执行证据限于合成恒价和价格序列。",
+    "对全部文件实施静态检查；除列明复现外未对所有参数组合或 replay 状态进行行为验证。"
+  ]
+}

@@ -1,0 +1,21 @@
+import threading
+from types import SimpleNamespace
+from backtrader.notifications.core import Notifier
+from backtrader.notifications.channels import Attempt, Notification
+from backtrader.notifications.config import DEFAULT_OPTIONS
+
+class Driver:
+    def __init__(self):
+        self.started=threading.Event(); self.release=threading.Event(); self.calls=[]
+    def deliver(self, message, timeout):
+        self.calls.append(message.text); self.started.set(); self.release.wait(3)
+        return Attempt(True)
+d=Driver(); opt={**DEFAULT_OPTIONS,'log_events':False,'max_retries':0}
+n=Notifier([{'name':'fake','spec':SimpleNamespace(rate_limit=None),'driver':d}],opt,None,None)
+n.enqueue(Notification(text='synthetic'))
+assert d.started.wait(1)
+t=threading.Thread(target=lambda:n.drain_and_deliver(timeout=1.2)); t.start()
+threading.Event().wait(1.1)
+d.release.set(); t.join(2)
+print('fake delivery calls:',d.calls)
+n.stop(1)

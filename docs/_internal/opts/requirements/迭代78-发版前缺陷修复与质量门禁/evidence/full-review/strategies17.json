@@ -1,0 +1,1123 @@
+{
+  "batch": "strategies17",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/trend_following/test_0261_1064_ma_by_ma.py",
+      "line_count": 806,
+      "sha256": "40cf5fd43972454e4683a9f672b03934b2330a628542e3bdc00f0863224daa1e",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          806
+        ]
+      ],
+      "responsibility": "M15/H12 双周期移动平均指标信号、风险价格和订单执行的冻结指标回归",
+      "checks": [
+        "核对右侧标签 OHLC 重采样、平滑及信号滞后、风险/订单状态、指标提取及每个数值断言",
+        "检查自动生成测试包装的 hook、异常和全局状态恢复"
+      ],
+      "callers_or_tests": [
+        "test_260_0261_1064_ma_by_ma -> run -> load_backtest_frames/build_cerebro -> MaByMaStrategy -> extract_metrics",
+        "strategies17-repro-swallow.py"
+      ],
+      "finding_ids": [
+        "strategies17-01"
+      ],
+      "conclusion": "捕获 metrics 后异常被吞并可导致错误通过；余下仅源码审查。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0030_1029_color_zerolag_momentum_osma.py",
+      "line_count": 767,
+      "sha256": "5711a9c92451d3b9414aff5cd6a0627e1e6b8d8f366577224a83fbaf8efca931",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          767
+        ]
+      ],
+      "responsibility": "H4 零滞后动量组合及 M15 订单执行的冻结指标回归",
+      "checks": [
+        "核对动量参数权重、历史 shift、平滑递推、延迟信号、风险/订单生命周期、指标提取与断言",
+        "核对捕获异常的共享包装"
+      ],
+      "callers_or_tests": [
+        "test_30_0030_1029_color_zerolag_momentum_osma -> run -> load_backtest_frames -> compute_color_zerolag_momentum_osma -> ColorZerolagMomentumOSMAStrategy",
+        "strategies17-repro-factor.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-02"
+      ],
+      "conclusion": "共享异常吞没；第三动量权重参数未生效。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0036_1234_adaptive_renko.py",
+      "line_count": 737,
+      "sha256": "c1d1f5e4fead9fc4007f56e94c3db24569f26f8c37ee51ac026c764d96e3880e",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          737
+        ]
+      ],
+      "responsibility": "重采样的自适应 Renko 状态与 M15 订单回测回归",
+      "checks": [
+        "核对 ATR/标准差、砖更新与信号时点、风险和平反仓路径、结果断言及异常包装"
+      ],
+      "callers_or_tests": [
+        "test_36_0036_1234_adaptive_renko -> run/build_cerebro -> build_adaptive_renko_frame/AdaptiveRenkoStrategy"
+      ],
+      "finding_ids": [
+        "strategies17-01"
+      ],
+      "conclusion": "使用同一异常吞没模式；反向开仓与 close 标志交互需进一步验证。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0161_0747_exp_fractal_wpr.py",
+      "line_count": 719,
+      "sha256": "e2f21daafdafeb6a02de931c9c63d183e8955cdbb4e1bb8c068d37f29121b7fa",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          719
+        ]
+      ],
+      "responsibility": "分形自适应 WPR 与 M15/H1 回测交易及收益回归",
+      "checks": [
+        "核对重采样、滚动窗口、阈值触发、订单/风险状态、收益指标与断言",
+        "核对已捕获指标后异常处理"
+      ],
+      "callers_or_tests": [
+        "test_161_0161_0747_exp_fractal_wpr -> run -> build_cerebro -> ExpFractalWPRStrategy/compute_fractal_wpr -> extract_metrics",
+        "strategies17-repro-return.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-03"
+      ],
+      "conclusion": "共享异常吞没；总收益百分比误将对数收益直接相乘。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0170_0771_exp_bezier_reopen.py",
+      "line_count": 698,
+      "sha256": "617cbece853d422d279cf9c6f5641cc389057c49473f74b152181008a33e4a01",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          698
+        ]
+      ],
+      "responsibility": "Bezier 信号与分层加仓、逐层风控和反向重开的功能回归",
+      "checks": [
+        "核对重采样、二项式权重、平移参数、分层/订单状态与回报统计",
+        "核对固定基准断言和异常签名兼容函数"
+      ],
+      "callers_or_tests": [
+        "test_170_0170_0771_exp_bezier_reopen -> build_cerebro -> build_bezier_frame/ExpBezierReopenStrategy",
+        "strategies17-repro-bezier.py"
+      ],
+      "finding_ids": [
+        "strategies17-03",
+        "strategies17-04"
+      ],
+      "conclusion": "总收益百分比问题同 strategies17-03；价格平移被重复加算。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0061_0191_xbullsbearseyes_vol_direct.py",
+      "line_count": 689,
+      "sha256": "7fa824875924437cc9b64b3a9e4a7677fdc9e860e88f6bd03e0cb224f1e2c7de",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          689
+        ]
+      ],
+      "responsibility": "成交量加权多空 Laguerre 线和开盘执行的功能回归",
+      "checks": [
+        "核对两个成交量来源、重采样、递归、色阶方向、信号时间偏移、开盘退出与固定指标断言"
+      ],
+      "callers_or_tests": [
+        "test_61_0061_0191_xbullsbearseyes_vol_direct -> load_backtest_frame/build_signal_frame -> recursive_bulls_bears_direct -> XBullsBearsEyesVolDirectStrategy",
+        "strategies17-repro-direction.py",
+        "strategies17-repro-volume.py"
+      ],
+      "finding_ids": [
+        "strategies17-05",
+        "strategies17-06"
+      ],
+      "conclusion": "买卖转向与声明相反；real 成交量选择仍读取 tick 成交量。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0297_1233_mama.py",
+      "line_count": 666,
+      "sha256": "d848cbaf65d9868ecb95e0e8f6fcb2035ccabbef675c76a027589d0a8845d37c",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          666
+        ]
+      ],
+      "responsibility": "H4 MAMA/FAMA 平滑与 M15 双周期策略回归",
+      "checks": [
+        "检查滤波递推、期数和相位边界、交叉信号、订单风险和指标断言",
+        "确认已捕获 Cerebro 后存在异常吞没的相同模式"
+      ],
+      "callers_or_tests": [
+        "test_296_0297_1233_mama -> run -> build_mama_frame/i_mama_series -> MamaStrategy/extract_metrics"
+      ],
+      "finding_ids": [
+        "strategies17-01"
+      ],
+      "conclusion": "使用同类异常吞没包装；尚未确认其他缺陷。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0276_1106_t3_trix.py",
+      "line_count": 655,
+      "sha256": "3606db69034315cad505bb281bfa782bf815ff3204d3eaab5f154a22153477f9",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          655
+        ]
+      ],
+      "responsibility": "T3 TRIX 三种模式、保护出场与回测回归",
+      "checks": [
+        "核对信号历史、不同模式、订单方向、保护阈值、收益指标和测试包装",
+        "识别关闭与开仓通知复用 pending_entry_direction 的待验证风险"
+      ],
+      "callers_or_tests": [
+        "test_275_0276_1106_t3_trix -> main -> build_cerebro/T3TrixStrategy -> extract_metrics"
+      ],
+      "finding_ids": [
+        "strategies17-01"
+      ],
+      "conclusion": "测试包装捕获引擎后吞异常；订单状态细节需进一步验证。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0132_1213_mbkasctrend3.py",
+      "line_count": 637,
+      "sha256": "ac48e399b258e5e323db9825be7134eb4a4cbbe65cd7bc0d4d911681ce9a348e",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          637
+        ]
+      ],
+      "responsibility": "H4 复合 Williams %R 箭头预处理与双周期交易回归",
+      "checks": [
+        "核对 WPR 滚动、反向趋势状态、信号端点与风险订单",
+        "校验延长输入后历史信号是否保持一致",
+        "检查冻结基准断言与异常包装"
+      ],
+      "callers_or_tests": [
+        "test_132_0132_1213_mbkasctrend3 -> run -> build_cerebro/build_mbkasctrend3_frame -> MbkAsctrend3Strategy",
+        "strategies17-repro-future.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-07"
+      ],
+      "conclusion": "历史箭头依赖未来输入，运行后异常可被吞。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0095_0972_colorzerolagdemarker.py",
+      "line_count": 634,
+      "sha256": "182f61912e6c8dac80ff887ef774fbf5ae2140b5f681236c8bf708c73431eacd",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          634
+        ]
+      ],
+      "responsibility": "零滞后 DeMarker 双周期交叉和固定风险止盈止损回归",
+      "checks": [
+        "核对多均线参数、signal 索引、信号去重、订单状态、风险检查调用时点与回归断言"
+      ],
+      "callers_or_tests": [
+        "test_95_0095_0972_colorzerolagdemarker -> run -> build_cerebro -> ColorZerolagDeMarkerStrategy.next",
+        "strategies17-repro-risk.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-08"
+      ],
+      "conclusion": "不同周期下信号去重屏蔽基础周期风控；存在共用异常吞没。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0071_0242_autotrader_momentum.py",
+      "line_count": 620,
+      "sha256": "25fe46a13d44656aad67578d8fe25de320f9f067d34c921b116be5021ccf51f3",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          620
+        ]
+      ],
+      "responsibility": "动量策略与 OCO 保护、追踪止损和回测指标回归",
+      "checks": [
+        "核对订单生命周期、止盈止损 OCO 与追踪修改、信号回看、回归断言和异常包装"
+      ],
+      "callers_or_tests": [
+        "test_71_0071_0242_autotrader_momentum -> main -> build_cerebro -> AutotraderMomentumStrategy",
+        "strategies17-repro-oco.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-09",
+        "strategies17-13"
+      ],
+      "conclusion": "追踪替换止损会连带撤销止盈；包装捕获引擎后吞异常。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0100_0991_colorzerolaghlr.py",
+      "line_count": 611,
+      "sha256": "f014c83f2afa71caf9ef3af0faaef30e5b5762a54087f6d5d3b88d9fd4b07a6f",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          611
+        ]
+      ],
+      "responsibility": "H4 HLR 指标信号、风控和订单事件固定基准回归",
+      "checks": [
+        "核对声明与实际 Feed 周期、指标权重兼容、交叉/风控、年化计算和事件断言"
+      ],
+      "callers_or_tests": [
+        "test_100_0100_0991_colorzerolaghlr -> run -> build_cerebro -> ColorZeroLagHLRStrategy/extract_metrics",
+        "strategies17-repro-annual.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-10"
+      ],
+      "conclusion": "H4 单 feed 却使用分钟年化因子，收益年化严重膨胀；同类异常吞没。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0029_0304_breakdown.py",
+      "line_count": 598,
+      "sha256": "7dcb55aa46e9c047972a666a11a18993962c8c5cacec99fa663166f4347a8072",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          598
+        ]
+      ],
+      "responsibility": "前日高低位突破双向挂单及会话风控回测回归",
+      "checks": [
+        "核对前日窗口、日切、双 Stop OCO、订单通知时序、止盈/追踪及测试包装"
+      ],
+      "callers_or_tests": [
+        "test_29_0029_0304_breakdown -> main -> BreakdownStrategy._ensure_daily_pending_orders/notify_order",
+        "strategies17-repro-breakdown.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-11",
+        "strategies17-13"
+      ],
+      "conclusion": "声明的 OCO 双向入场实际未设置关联；存在共有异常吞没。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0086_0268_ascv.py",
+      "line_count": 594,
+      "sha256": "ea8977a21f3398ef1912c08a919c5d9d34bd3cb8728005b5b6e9c234e231846d",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          594
+        ]
+      ],
+      "responsibility": "BrainTrend 代理信号、括号订单及追踪止损的 ASCV 回测回归",
+      "checks": [
+        "核对代理指标暖机和信号 NaN 判定、括号/追踪订单状态、指标提取与测试包装"
+      ],
+      "callers_or_tests": [
+        "test_86_0086_0268_ascv -> main -> ASCVStrategy.next -> BrainTrendSignalProxy",
+        "strategies17-repro-nan.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-12",
+        "strategies17-13"
+      ],
+      "conclusion": "启动时 NaN 被当作买入信号；捕获 Cerebro 后异常被吞。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0089_0277_ohlc_check.py",
+      "line_count": 585,
+      "sha256": "516ab6af46716174d0f59ed23fe88714eee54d6dce00956acbf0bb87f4d784d3",
+      "status": "reviewed",
+      "batch": "strategies17",
+      "read_ranges": [
+        [
+          1,
+          585
+        ]
+      ],
+      "responsibility": "OHLC 阴阳线方向、点差筛选、括号订单和风险回归",
+      "checks": [
+        "核对信号历史、spread 过滤、订单反转/取消和风险点、收益基准及测试包装"
+      ],
+      "callers_or_tests": [
+        "test_89_0089_0277_ohlc_check -> main -> OhlcCheckStrategy -> summarize",
+        "strategies17-repro-hourlyannual.py"
+      ],
+      "finding_ids": [
+        "strategies17-01",
+        "strategies17-13"
+      ],
+      "conclusion": "小时回报使用逐分钟年化因子；测试包装吞异常。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0031_0359_price_rollback.py",
+      "line_count": 578,
+      "sha256": "872fcce285877f5d1cce8c3c81babb2952bc37c2ae7f5712ec8014ebe6548b90",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0021_0924_laguerre.py",
+      "line_count": 569,
+      "sha256": "9004d313f337fdeac874cd025dff0661b20a7fd866e3e91acf830dd93ac5ebcc",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/options/test_0002_options_expiration_week.py",
+      "line_count": 561,
+      "sha256": "460135266be124821e21ce7ea9a48e0c56f012fb38f901231a553a921210c3bc",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/options/test_0003_low_volatility_options.py",
+      "line_count": 550,
+      "sha256": "177d737a49802b45c3750e5c4f00534989064f41d480fb4782944e5f6fe04e81",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0083_0265_daydream.py",
+      "line_count": 549,
+      "sha256": "d87cd9168c72a0bc46bb23c6f885cf9d5770c0121412a37e9da1f07b0c404368",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0035_0445_ichimoku.py",
+      "line_count": 533,
+      "sha256": "e49ec64c9b62cbdb853ec4cbcf01b77662faed85b7a199193ff85904dc91580b",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0010_mean_reversion_trend_following_strategy.py",
+      "line_count": 530,
+      "sha256": "39906c6d9714003d17747f8c195fedf5e5f4c38a48829a059466f46ea733d7f0",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0071_0743_ma_cross.py",
+      "line_count": 521,
+      "sha256": "65b4568401e8236b7596d157c57de123342ddf70affb0e91b1d9aa5c14537aec",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0150_1288_ma_rounding_channel.py",
+      "line_count": 517,
+      "sha256": "e9cc5e23bbdd5d74791d2befb6cb02430f75f2e8a5c6f9a58ca09a9b8f8845ee",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0095_0288_above_below_ma.py",
+      "line_count": 513,
+      "sha256": "5165d03d15f7936375faa47b6df658328a0a1aff80e6e1bbc9da302bac6d06d8",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0011_0266_quad_witching_seasonal_strategy.py",
+      "line_count": 501,
+      "sha256": "0aaaccaf798985bb1b41ef23af5be77a3862c5a908140f8b1bbff8fc0c032540",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0182_0151_precipice.py",
+      "line_count": 500,
+      "sha256": "edcb1f9369a95913fa1794af298ed834cbe0a145502429d70f1d1076c8647687",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/time_session_system/test_0007_open_close_on_time.py",
+      "line_count": 488,
+      "sha256": "c543be712790a05a8280033ab8e98014a360cff7da872ea726f5f4fd38e3abcb",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0024_online_momentum.py",
+      "line_count": 484,
+      "sha256": "4b07ffff45143ac5e5dcb58e8b9cc25b3650809a25e57e2228a79a1740d6b36d",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0036_gap_down_in_uptrend.py",
+      "line_count": 476,
+      "sha256": "c28abda07d684e38eba5e2a3c0fd6d540a238b0dcd2ad458ee28d283fa39b90d",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0237_0724_ride_alligator.py",
+      "line_count": 474,
+      "sha256": "4a9b7818406b9cd47c9c5503f374d22c8ca29e123d15159070f6ef1192160f0b",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0039_exit_rules_testing.py",
+      "line_count": 464,
+      "sha256": "f3bd30304d05b5e63b0f824d4c6aabb029496715587ca36bd2370cf1e00afd64",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0014_anti_fragile_portfolio.py",
+      "line_count": 461,
+      "sha256": "43db94c513271ff4b5b5e113565a2e4b0bcd3f80c92eec5d5a69297b1ececfca",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0014_0364_bitcoin_seasonal_anomalies_strategy.py",
+      "line_count": 451,
+      "sha256": "3dcff39031282c033bfa927e8243dd1286a40c01fd09137923a339a08b2c23c7",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0273_1099_simple_ea.py",
+      "line_count": 448,
+      "sha256": "f6b62287e02e16ae50af24f2dc78ba8b454acaac3006b13c3a26b0dea64caf48",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0009_cointegration_mean_reversion_gold.py",
+      "line_count": 440,
+      "sha256": "ae8ad4093405f0f18dc49db66a5d8b068ce26cc6bdbea2ef12a27fb0e89e1180",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0017_1311_darkcloud_rsi.py",
+      "line_count": 437,
+      "sha256": "61a4f607e6c524a51b64c1fdb1212f7dc32869ef0e7cb9ea32cf1edae6071b3e",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0321_1291_ma_parabolic.py",
+      "line_count": 418,
+      "sha256": "3e8d1faec4cca3d7ed82e2b956a4a08c5ef694fd1accbf78cb85c693722822a6",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/advanced/test_51_optimization.py",
+      "line_count": 410,
+      "sha256": "2579b610b5ca80c4f956324bdd446bd49ed99c7995f7485d83952ad429815e3c",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/test_0007_0007_heads_or_tails.py",
+      "line_count": 394,
+      "sha256": "7a474c251bc8ab4f609204a8b70735d6aa14ce69f1acdcdca016794463efadd4",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_11_sky_garden_strategy.py",
+      "line_count": 332,
+      "sha256": "42a224c1e522936db751958f8c2cab8a4069239fc581295583019e669acabedf",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_64_atr_momentum_strategy.py",
+      "line_count": 310,
+      "sha256": "3368e1f305ed4cedb1fadea353cd636f2f26578d32e58a90cd91c57a34d9a028",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0003_gold_cointegration_spread.py",
+      "line_count": 284,
+      "sha256": "ddbdfef51a44046f6dddc15e958ed732edf732586364ae4755f72de76f2a0af5",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/test_95_udvd_strategy.py",
+      "line_count": 244,
+      "sha256": "5adf5a38b67f5fe202d2f6ec938a5bf2d940e932aac3eca6fcbfb309649abc63",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0263_0861_fisher_org_v1.py",
+      "line_count": 224,
+      "sha256": "2840b97ac4212ba21ccaf33e9cd6e98de40eb118d68edbb439ddafd534e3c176",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_39_btfd_strategy.py",
+      "line_count": 216,
+      "sha256": "1ecda4e343cfced7aeabe0ed988dac309bb1d1baf596e572848c1050ee7fd99a",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0059_avoid_bear_markets_strategy.py",
+      "line_count": 187,
+      "sha256": "5bd9fab223690bd158b0cf819f613b9cf34b15d2adebeb4b120825f03857b260",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    },
+    {
+      "path": "tests/functional/strategies/breakout/test_105_donchian_channel_strategy.py",
+      "line_count": 163,
+      "sha256": "3b3227fb2a64149e0d37533522d0b22fdab8ee88218945e7e0a1a13347b99455",
+      "status": "excluded_by_user",
+      "batch": "strategies17",
+      "read_ranges": [],
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩减范围，不再审查 tests 文件。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategies17-01",
+      "title": "策略回归测试捕获指标后吞掉后续异常",
+      "path": "tests/functional/strategies/trend_following/test_0261_1064_ma_by_ma.py",
+      "start_line": 762,
+      "end_line": 766,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "metrics hook 已收到 dict，后续执行或收尾抛出任意 Exception 或 SystemExit",
+      "call_chain": "test_260_0261_1064_ma_by_ma -> run/main -> extract_metrics wrapper；相同生成包装在多份内联测试中使用",
+      "evidence": "except Exception 在已有 metrics 时不重新抛出；脚本仅在内存替换 run/extract_metrics 返回匹配的合成指标并立即抛 RuntimeError，测试仍成功。rg 找到相同 guard 的 535 个策略测试文件，具体影响须按文件核实。",
+      "impact": "策略运行和退出错误可被结果字典掩盖，持续集成误报成功，回归只证明此前捕获的一份指标。",
+      "fix": "异常无条件向上传播，仅对明确预期且有断言的退出码单独处理；保留 finally 状态恢复。",
+      "acceptance": "用合成替身分别在 metrics 前后抛错、抛 SystemExit 验证均失败；成功路径继续验证指标及恢复全局状态。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-swallow.py"
+    },
+    {
+      "id": "strategies17-02",
+      "title": "动量 OsMA 的第三项错误使用 factor2",
+      "path": "tests/functional/strategies/momentum/test_0030_1029_color_zerolag_momentum_osma.py",
+      "start_line": 206,
+      "end_line": 206,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "factor3 配置与 factor2 不一致且第三动量值非零",
+      "call_chain": "run -> load_backtest_frames -> compute_color_zerolag_momentum_osma -> H4 feed -> 策略信号",
+      "evidence": "函数声明 factor3 是第三动量权重，计算却用 factor2 * momentum3；合成 120 条递增价格将 factor3 从 0 改为 100，fast/hist 在 31 个有效条目完全一致。",
+      "impact": "第三项配置失效，默认权重 0.16 被 0.26 取代，指标及交易信号可能错误，冻结结果会固化错误。",
+      "fix": "第三项使用 factor3；如果历史源行为明确要求该结果，应显式命名兼容选项并单独验证。",
+      "acceptance": "改变 factor3 应按第三动量线产生预期变化，比较手工数值、衍生信号与经审阅的回归基准。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-factor.py"
+    },
+    {
+      "id": "strategies17-03",
+      "title": "Fractal WPR 回归把对数收益误标为总收益百分比",
+      "path": "tests/functional/strategies/mean_reversion/test_0161_0747_exp_fractal_wpr.py",
+      "start_line": 587,
+      "end_line": 587,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "回测的 final_value 与 initial_cash 不相等",
+      "call_chain": "run -> extract_metrics -> Returns.get_analysis()[rtot] -> total_return_pct；冻结测试验证此数",
+      "evidence": "backtrader/analyzers/returns.py:166 将 rtot 定义为 ln(final/start)，此处乘 100 便称 total_return_pct；合成账户由 100 增至 200 输出 69.3147%，简单总回报为 100%。",
+      "impact": "报告和固定基准低估正收益、歪曲亏损，与账户净值和净 PnL 不一致。",
+      "fix": "按 final_value / initial_cash - 1 计算总收益，或显式命名为对数收益并保留单独简单收益。",
+      "acceptance": "以 100 到 200、100 到 50 等合成净值检查与净 PnL 一致；更新冻结基准。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-return.py"
+    },
+    {
+      "id": "strategies17-04",
+      "title": "Bezier 平移按控制点数重复累加",
+      "path": "tests/functional/strategies/mean_reversion/test_0170_0771_exp_bezier_reopen.py",
+      "start_line": 203,
+      "end_line": 204,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "price_shift_points 非零且 bperiod>0",
+      "call_chain": "test_170 -> build_cerebro -> build_bezier_frame -> BezierFeed -> ExpBezierReopenStrategy",
+      "evidence": "循环每个控制点执行 value += src * weight + price_shift，共加 period+1 次；合成常数价格 10、period=2、shift=1 输出 13 而非 11。",
+      "impact": "配置的价格平移放大为 bperiod+1 倍，实际绝对信号线及其他使用该线的消费者输出错误；默认 shift=0 不触发。",
+      "fix": "将 shift 放在加权总和外添加一次，或权重作用于每个平移后的源值。",
+      "acceptance": "常数及非对称价格的不同 bperiod、t、平移配置与手工公式一致，shift=0 保持原值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-bezier.py"
+    },
+    {
+      "id": "strategies17-05",
+      "title": "多空指标转向交易信号与声明方向相反",
+      "path": "tests/functional/strategies/mean_reversion/test_0061_0191_xbullsbearseyes_vol_direct.py",
+      "start_line": 244,
+      "end_line": 247,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "direct 平滑线由升转降或降转升",
+      "call_chain": "build_signal_frame -> XBullsBearsEyesVolDirectFeed -> next_open 下单",
+      "evidence": "上升映射 color=0、下降=1，但买入条件 prev 0 current 1；模块第 24 行声明下降转上升买入。合成数据实际 buy signal 前两色 0->1。",
+      "impact": "既定做多/做空转折方向颠倒，回归锁定另一套交易结果。",
+      "fix": "按明确策略合同映射色阶翻转，重新审阅现有回归值。",
+      "acceptance": "构造上下转折，验证买卖、反向平仓及 signal_bar 无未来值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-direction.py"
+    },
+    {
+      "id": "strategies17-06",
+      "title": "多空指标 real 成交量模式仍取 tick volume",
+      "path": "tests/functional/strategies/mean_reversion/test_0061_0191_xbullsbearseyes_vol_direct.py",
+      "start_line": 123,
+      "end_line": 125,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "volume_type=real，MT5 tick_volume 与 real_volume 不同",
+      "call_chain": "build_signal_frame -> resample_to_h2 -> recursive_bulls_bears_direct",
+      "evidence": "通用 load_mt5_csv 默认将 volume 设置为 tick_volume（backtrader/utils/load_data.py:264-266）；重采样丢弃 real_volume，real 模式读取 frame.volume；合成两列分别为 1 和 100，两个模式输出完全一致。",
+      "impact": "real 模式实际仍用 tick 成交量，无法按真实成交量回测。",
+      "fix": "显式聚合并选择 real_volume，缺失时声明并处理回退。",
+      "acceptance": "两列不同的合成输入验证二种模式按所选数据分别加权，并覆盖缺值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-volume.py"
+    },
+    {
+      "id": "strategies17-07",
+      "title": "MBK 趋势箭头以未来状态回写历史并截断尾部",
+      "path": "tests/functional/strategies/trend_following/test_0132_1213_mbkasctrend3.py",
+      "start_line": 186,
+      "end_line": 210,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "预计算整段 K 线后用历史箭头回测",
+      "call_chain": "test_132 -> build_cerebro -> build_mbkasctrend3_frame -> signal feed -> MbkAsctrend3Strategy.next",
+      "evidence": "数组按时间升序，但 loop 从 len-min_rates_total-1 向 0 倒序更新 oldtrend，箭头价从 idx 到 idx+10 的未来高低价计算；最后 min_rates_total 根固定为零。相同前 70 根合成输入，增加到 100 根后历史 buy/sell 各有 3 处变化，如第 54 根 buy 0 -> 92.4。",
+      "impact": "策略在历史时点消费由未来价格及未来趋势决定的信号，且尾部信号被抑制，回测交易及冻结基准不可信。",
+      "fix": "以时间正序推进趋势，箭头范围使用截至当前已完成行情；若需未来确认，延迟信号至确认时点并明确标注。",
+      "acceptance": "多种行情用前缀扩展和未来值扰动验证历史输出不变，检验尾部不会因测试窗口末尾而静默归零，并比对实时逐 bar。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-future.py"
+    },
+    {
+      "id": "strategies17-08",
+      "title": "慢周期信号去重使执行周期保护退出不检查",
+      "path": "tests/functional/strategies/trend_following/test_0095_0972_colorzerolagdemarker.py",
+      "start_line": 291,
+      "end_line": 299,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "indicator_timeframe 大于执行 M15，持仓期间 signal datetime 不变的 M15 bar 碰到止盈或止损",
+      "call_chain": "build_cerebro 设置 resampledata -> Cerebro 每基础 bar -> ColorZerolagDeMarkerStrategy.next -> _check_exit_levels",
+      "evidence": "next 先按 signal_dt 重复返回，然后才做 _check_exit_levels；用合成重复信号时间调用 next，持仓时风险函数调用次数为 0。默认配置 M15/M15 不触发，显式 H1/H4 支持路径触发。",
+      "impact": "慢指标期间执行 bar 的止盈止损被忽略，只有下一根指标 bar 才重新检查，可能错过高低价穿越。",
+      "fix": "执行周期每根 bar 先检查持仓保护，再只对信号计算去重。",
+      "acceptance": "合成 M15/H1 持仓、非信号更新 bar 穿越止损/止盈并回撤，均在对应 bar 后提出退出；保留信号只处理一次。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-risk.py"
+    },
+    {
+      "id": "strategies17-09",
+      "title": "追踪止损替换撤销 OCO 止盈且未重建",
+      "path": "tests/functional/strategies/mean_reversion/test_0071_0242_autotrader_momentum.py",
+      "start_line": 223,
+      "end_line": 227,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "已有止损与止盈 OCO 配对，持仓价格触发 trailing stop 更新",
+      "call_chain": "AutotraderMomentumStrategy.next -> _apply_trailing -> cancel(stop_order) -> OCO 同时撤销 limit_order",
+      "evidence": "先撤销已与止盈 OCO 绑定的止损，再把已撤销的止盈作为新止损 oco；纯合成 Cerebro 多头交易显示第 3 根仅剩新 Stop Accepted、limitref None，之后止盈未恢复。空头对称。",
+      "impact": "第一次追踪更新后原有止盈单消失，持仓不能按配置止盈，模拟回测结果及风险退出语义失真。",
+      "fix": "原 OCO 成组撤单确认后重新提交新的止损和止盈配对，或采用可修改的独立保护订单管理。",
+      "acceptance": "多空含追踪更新后均检查两张有效订单，之后分别触发止损/止盈且只关闭一次；覆盖撤单失败/部分成交。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-oco.py"
+    },
+    {
+      "id": "strategies17-10",
+      "title": "H4 回测用逐分钟年化因子导致收益虚增",
+      "path": "tests/functional/strategies/trend_following/test_0100_0991_colorzerolaghlr.py",
+      "start_line": 398,
+      "end_line": 407,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "默认 indicator_timeframe=H4，输入 M15 行情重采样后只添加 H4 feed",
+      "call_chain": "build_cerebro -> cerebro.resampledata(H4) -> Returns(timeframe=Minutes, compression=15,tann=362880) -> extract_metrics annual_return_pct",
+      "evidence": "策略实际仅按 H4 喂数，Returns 每实际 bar 计数，但 tann 按每交易日 1440 分钟而非 6 根 H4 条设置；合成 H4 1000 初值、21 根价格得到现配置年化 1.78e141，同数据以 H4 每年 1512 根计算为 2.8774（均为小数率）。现有断言将 annual_return_pct=402536.8 固化。",
+      "impact": "年化收益和按分钟因子缩放的 Sharpe 远高于正确的时间尺度，无法用作策略比较。",
+      "fix": "按实际 H4 feed 间隔设置 analyzer 周期与每年的预期 bar 数；如希望 M15 执行，保留两个 feed 并按对应节奏分别统计。",
+      "acceptance": "用固定 H4 合成收益序列按手工年化比较 Returns 与 Sharpe，检查 M15 和 H4 切换及交易日历假设。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-annual.py"
+    },
+    {
+      "id": "strategies17-11",
+      "title": "Breakdown 两张突破单未设置 OCO 可同 bar 双成交",
+      "path": "tests/functional/strategies/trend_following/test_0029_0304_breakdown.py",
+      "start_line": 257,
+      "end_line": 258,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "价格 bar 同时越过前日高、低加偏移构造的两个突破价",
+      "call_chain": "BreakdownStrategy._ensure_daily_pending_orders -> buy/sell Stop -> 模拟 broker 逐单成交 -> notify_order 才尝试撤另一单",
+      "evidence": "两次下单均未传 oco；同一 bar 的高低同时触发时，broker 已在通知策略前处理两单。纯合成 101.25 买、98.75 卖均 Completed，先开仓再立即反向成交、最终 flat。",
+      "impact": "本应仅执行一个方向的日内突破产生额外平仓或反向，造成非预期成交和亏损；事后通知撤单无法撤已成交订单。",
+      "fix": "两张 stop 提交时按框架 OCO 合同绑定，并对同 bar 两价命中给出一致执行规则。",
+      "acceptance": "合成单边及双向触及 bar，确保至多一张成交、另一张撤销；覆盖 gap、拒单和日切。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-breakdown.py"
+    },
+    {
+      "id": "strategies17-12",
+      "title": "ASCV 把指标预热 NaN 当成买入信号",
+      "path": "tests/functional/strategies/mean_reversion/test_0086_0268_ascv.py",
+      "start_line": 219,
+      "end_line": 220,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "首次达到指标有效周期，读取前一根 buy/sell 信号尚为 NaN，或者后续信号缺失",
+      "call_chain": "ASCVStrategy.prenext/next -> BrainTrendSignalProxy.buy_signal[-1] -> _submit_entry",
+      "evidence": "float(NaN) != 0.0 为 True；纯合成 40 根递增价格运行，首个可用 bar 17 的前一根 buy_signal 是 NaN，策略仍提交并成交 long，随后止损。",
+      "impact": "尚无有效交易信号时开仓，缺失值也可能被误判为信号，固定回测包含虚构交易。",
+      "fix": "要求信号有限且按明确非零/方向合同判断，并确保前一根有效。",
+      "acceptance": "覆盖首次有效周期、NaN/inf 和正常双向信号，验证无效时无订单，两种运行模式一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-nan.py"
+    },
+    {
+      "id": "strategies17-13",
+      "title": "多个 M15 回测的小时收益按分钟数量年化",
+      "path": "tests/functional/strategies/mean_reversion/test_0089_0277_ohlc_check.py",
+      "start_line": 345,
+      "end_line": 346,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "Returns analyzer 以 60 分钟 compression 统计各小时收益",
+      "call_chain": "test_89 -> build_cerebro -> add_default_analyzers -> Returns -> regression annual_return 断言",
+      "evidence": "Returns compression=60 但 tann=24*60*252（每分钟数量），应与所统计的小时数匹配；合成 M15 输入上原值年化为 2.294e122，小时时间尺度 24*252 计算为 108.48。相同配置见 test_0071_0242_autotrader_momentum.py:386、test_0029_0304_breakdown.py:371、test_0086_0268_ascv.py:355。",
+      "impact": "年化收益被错误复利放大约 60 倍周期比例，多个固定回归值本身不准确。",
+      "fix": "按 analyzer compression、交易日和实际市场时间确定每年收益采样数；更新受影响基准。",
+      "acceptance": "合成稳定收益的小时采样按解析年化结果验证；覆盖不同 feed 周期及交易日历。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies17-repro-hourlyannual.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0036_1234_adaptive_renko.py",
+      "line": 429,
+      "question": "sell_pos_close=False 时 buy 信号仍可能提交买单以净额减少空仓，是否违反策略配置约定尚需合成验证。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0276_1106_t3_trix.py",
+      "line": 304,
+      "question": "反向时平仓单与反向开仓单同向，pending_entry_direction 可能先被平仓通知消费；不同成交价格或拒单情况下需单独复现其影响。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-swallow.py",
+      "result": "合成 RuntimeError 被吞，测试仍成功"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-factor.py",
+      "result": "factor3 0/100 输出不变，31 个有效样本"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-return.py",
+      "result": "100 -> 200 时 total_return_pct=69.3147%，实际 100%"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-bezier.py",
+      "result": "期望平移 1 实际平移 3"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-direction.py",
+      "result": "buy 信号对应颜色 0 -> 1 即上升转下降"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-volume.py",
+      "result": "real_volume 在重采样后丢失，两种模式输出相同"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-future.py",
+      "result": "仅增加未来 30 根后，前 70 根 buy/sell 各出现 3 处变化"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-risk.py",
+      "result": "重复信号时间的持仓 bar 风险检查数为 0"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-oco.py",
+      "result": "追踪后只有新止损，原止盈被 OCO 撤销"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-annual.py",
+      "result": "同一 H4 输入，原配置 1.78e141，对应 H4 因子 2.8774"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-breakdown.py",
+      "result": "同一 bar 两张突破 stop 全部成交"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-nan.py",
+      "result": "第 17 根前一买信号为 NaN 仍提交多单"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies17-repro-hourlyannual.py",
+      "result": "小时收益按分钟或小时 tann 的结果分别为 2.294e122、108.48"
+    }
+  ],
+  "gaps": [
+    "用户要求停止审核 tests 文件；未审 33 个文件已排除，已完成记录保留供主审决定如何处理。"
+  ]
+}

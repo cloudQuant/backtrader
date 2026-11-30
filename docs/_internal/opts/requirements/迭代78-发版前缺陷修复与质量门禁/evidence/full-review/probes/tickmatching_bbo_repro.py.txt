@@ -1,0 +1,14 @@
+import csv, io, zipfile, tempfile
+from pathlib import Path
+from backtrader.brokers.matching.binance_bbo import convert_binance_bbo_zip_pair
+
+def zwrite(path, text):
+ with zipfile.ZipFile(path,'w') as z: z.writestr('data.csv',text)
+with tempfile.TemporaryDirectory(dir='/tmp/backtrader-ocr-full-20261130') as tmp:
+ p=Path(tmp)
+ b=p/'BTCUSDT-bookTicker-2024-01-01.zip'; t=p/'BTCUSDT-trades-2024-01-01.zip'
+ zwrite(b,'transaction_time,event_time,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty\n2000,2000,200,3,201,4\n')
+ zwrite(t,'id,price,qty,time,is_buyer_maker\n1,100,1,1000,false\n')
+ result=convert_binance_bbo_zip_pair(b,t,p/'out')
+ with result.backtrader_ticks_path.open() as f: print(list(csv.DictReader(f)))
+ print('book:',result.backtrader_orderbook_path.read_text())

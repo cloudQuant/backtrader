@@ -1,0 +1,19 @@
+import importlib.util
+import sys
+from types import SimpleNamespace
+p='examples/live/007_ctp_gateway/sa_dual_ma_gateway/sa_dual_ma_strategy.py'
+s=importlib.util.spec_from_file_location('sa_strategy_offline',p)
+m=importlib.util.module_from_spec(s)
+sys.modules[s.name]=m
+s.loader.exec_module(m)
+class Broker:
+ def get_closable(self, data, side): raise RuntimeError('ledger unavailable')
+class Fake:
+ _own_sizes=m.DualMAStrategy._own_sizes
+ _close_plan=m.DualMAStrategy._close_plan
+ def __init__(self):
+  self.data=SimpleNamespace(close=[100]); self.fast_ma=[101]; self.slow_ma=[100]; self.crossover=[1]; self.broker=Broker(); self.live_data=True; self.close_orders={}; self.open_order=None; self.bar_count=0; self.p=SimpleNamespace(order_size=1); self.calls=[]
+ def get_strategy_position(self,data,side): return SimpleNamespace(size=1 if side=='short' else 0)
+ def _submit(self,*args): self.calls.append(args); return SimpleNamespace(ref=1)
+ def log(self,msg): print(msg)
+f=Fake(); m.DualMAStrategy.next(f); print('SUBMISSIONS',f.calls)

@@ -1,0 +1,77 @@
+import datetime as dt
+import pandas as pd
+import backtrader as bt
+
+def feed(dates,prices,name):
+    f=pd.DataFrame({'open':prices,'high':prices,'low':prices,'close':prices,'volume': [100]*len(prices)}, index=pd.to_datetime(dates))
+    return bt.feeds.PandasData(dataname=f, name=name)
+
+class Neutral(bt.Strategy):
+    def next(self):
+        if len(self)==1:
+            self.buy(data=self.datas[0],size=50)
+            self.sell(data=self.datas[1],size=50)
+
+c=bt.Cerebro(stdstats=False)
+c.adddata(feed(['2024-01-01','2024-01-02','2024-01-03'],[100]*3,'long'))
+c.adddata(feed(['2024-01-01','2024-01-02','2024-01-03'],[100]*3,'short'))
+c.addstrategy(Neutral)
+c.addanalyzer(bt.analyzers.GrossLeverage,_name='lev')
+s=c.run()[0]
+print('long short positions',[(d._name,s.getposition(d).size) for d in s.datas], 'value',s.broker.getvalue(),'cash',s.broker.getcash(),'leverage',s.analyzers.lev.get_analysis())
+
+class MoreDates(bt.Strategy):
+    def next(self):
+        if len(self)==1: self.buy(data=self.datas[1],size=10)
+
+c=bt.Cerebro(stdstats=False)
+c.adddata(feed(['2023-12-29','2023-12-30'],[100,100],'early'))
+c.adddata(feed(['2023-12-29','2023-12-30','2024-01-02','2025-01-02'],[100,100,110,120],'late'))
+c.addstrategy(MoreDates)
+c.addanalyzer(bt.analyzers.TotalValue,_name='total')
+c.addanalyzer(bt.analyzers.GrossLeverage,_name='lev')
+c.addanalyzer(bt.analyzers.AnnualReturn,_name='annual')
+s=c.run()[0]
+print('value',s.analyzers.total.get_analysis(),'leverage',s.analyzers.lev.get_analysis(),'annual',s.analyzers.annual.get_analysis())
+
+class Flow(bt.Strategy):
+    def next(self):
+        if len(self)==1: self.buy(size=50)
+        if len(self)==2: self.broker.add_cash(5000)
+
+for analyzer in (bt.analyzers.VWR,bt.analyzers.Calmar):
+ for fund in (False, True):
+    c=bt.Cerebro(stdstats=False)
+    c.broker.set_fundmode(True)
+    c.adddata(feed(['2024-01-01','2024-02-01','2024-03-01','2024-04-01','2024-05-01'],[100,100,110,95,120],'a'))
+    c.addstrategy(Flow)
+    c.addanalyzer(analyzer,_name='a',timeframe=bt.TimeFrame.Months, fund=fund)
+    try:
+        s=c.run()[0]; a=s.analyzers.a
+        child= a._returns if analyzer is bt.analyzers.VWR else a._maxdd
+        print(analyzer.__name__,fund,'outer',a._fundmode,'child',child._fundmode,'results',a.get_analysis())
+    except Exception as e: print(analyzer.__name__,fund,'ERROR',repr(e))
+
+class FixedVWR(bt.analyzers.VWR):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._returns.p.fund = self.p.fund
+for analyzer in (bt.analyzers.VWR, FixedVWR):
+    c=bt.Cerebro(stdstats=False); c.broker.set_fundmode(True)
+    c.adddata(feed(['2024-01-01','2024-02-01','2024-03-01','2024-04-01','2024-05-01'],[100,100,110,95,120],'a'))
+    c.addstrategy(Flow); c.addanalyzer(analyzer,_name='a',timeframe=bt.TimeFrame.Months, fund=False)
+    a=c.run()[0].analyzers.a
+    print('fund proof',analyzer.__name__,a.get_analysis(), 'child fund',a._returns._fundmode)
+
+from types import SimpleNamespace as N
+from backtrader.analyzers.sharpe_ratio_stats import min_track_record_length, probabilistic_sharpe_ratio, estimated_sharpe_ratio_stdev
+import numpy as np
+print('mintrl',min_track_record_length(n=100,sr=0.1,sr_std=0.1,sr_benchmark=0.5), 'psr',probabilistic_sharpe_ratio(sr=0.1,sr_std=0.1,sr_benchmark=0.5))
+try: estimated_sharpe_ratio_stdev(n=100,skew=np.array([0.,0.]),kurtosis=np.array([3.,3.]),sr=np.array([0.1,0.2]))
+except Exception as e: print('numpy error',type(e).__name__,str(e))
+c=bt.Cerebro(stdstats=False); d=feed(['2024-01-01 12:00:01','2024-01-01 12:00:02'],[1,2],'tick'); d._timeframe=bt.TimeFrame.Ticks; c.adddata(d); c.addanalyzer(bt.analyzers.TimeReturn)
+try: c.run()
+except Exception as e: print('ticks error',type(e).__name__,str(e))
+d=N(datetime=[1],low=[100],high=[100]); o=object.__new__(bt.observers.BuySell); o.data=d; o.lines=N(buy=[float('nan')],sell=[float('nan')]); o.p=N(barplot=False,bardist=.015); o.curbuylen=o.curselllen=0
+for i in range(3):
+    order=N(data=d,executed=N(size=1,price=100.),isbuy=lambda:True); o._owner=N(_orderspending=[order]); o.next(); print('same bar buy mean',i+1,o.lines.buy[0])

@@ -1,0 +1,10 @@
+from backtrader.notifications.adapters import WecomAppDriver, WECOM_APP_SPEC
+from backtrader.notifications.channels import Notification
+from backtrader.notifications.transport import HttpResponse
+class FakeTransport:
+ def __init__(self): self.calls=0
+ def send(self, request):
+  self.calls+=1
+  return HttpResponse(200, body=b'{"errcode":0,"access_token":"synthetic"}' if self.calls==1 else b'<html>bad gateway</html>')
+t=FakeTransport(); d=WecomAppDriver(WECOM_APP_SPEC,dict(corpid='fake',corpsecret='fake',agentid=1,touser='fake'),t)
+print(d.deliver(Notification(text='synthetic')), 'calls=',t.calls)

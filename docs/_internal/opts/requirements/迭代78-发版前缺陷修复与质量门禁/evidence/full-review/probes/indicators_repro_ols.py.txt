@@ -1,0 +1,11 @@
+import backtrader as bt
+import pandas as pd
+class S(bt.Strategy):
+ def __init__(self): self.t=bt.ind.OLS_TransformationN(self.data0.close,self.data1.close,period=3);self.ref=bt.ind.OLS_Slope_InterceptN(self.data0.close,self.data1.close,period=3)
+ def stop(self): print('transform slint period=',self.t.slint.p.period, 'requested=',self.t.p.period,'slope last=',self.t.slint.slope[0], 'expected 3-bar slope=',self.ref.slope[0])
+def feed(v): return bt.feeds.PandasData(dataname=pd.DataFrame({'open':v,'high':v,'low':v,'close':v,'volume':[1]*len(v)},index=pd.date_range('2020-01-01',periods=len(v))))
+for once in (False,True):
+ print('runonce',once)
+ try:
+  c=bt.Cerebro(runonce=once,stdstats=False);c.adddata(feed([10,12,9,14,13,20,18,21,19,25,22,26,21,30,31]));c.adddata(feed([5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]));c.addstrategy(S);c.run()
+ except Exception as e: print(type(e).__name__,e)

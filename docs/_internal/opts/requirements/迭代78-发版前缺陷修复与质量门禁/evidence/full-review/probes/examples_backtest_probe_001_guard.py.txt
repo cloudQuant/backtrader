@@ -1,0 +1,30 @@
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+import pandas as pd
+import backtrader as bt
+sys.path.insert(0, str(Path('examples/backtest/001_multi_extend_data').resolve()))
+from strategy_multi_extend_data import BondConvertTwoFactor, ExtendPandasFeed
+class Probe(BondConvertTwoFactor):
+    def next(self):
+        if len(self) < 2:
+            return
+        super().next()
+    def get_target_symbol(self):
+        out = super().get_target_symbol()
+        print('REBALANCE', self.datas[0].datetime.date(), 'RANK', out)
+        return out
+    def expire_order_close(self):
+        pass
+    def log(self,*a,**kw):
+        pass
+idx = pd.to_datetime(['2024-01-30','2024-01-31','2024-02-01','2024-02-02'])
+def frame(price,rate):
+    return pd.DataFrame([[price,price,price,price,100,100,100,rate,rate]] * len(idx), index=idx, columns=['open','high','low','close','volume','pure_bond_value','convert_value','pure_bond_premium_rate','convert_premium_rate'])
+c=bt.Cerebro(stdstats=False)
+c.adddata(ExtendPandasFeed(dataname=frame(100,1)),name='index')
+c.adddata(ExtendPandasFeed(dataname=frame(90,1)),name='low')
+c.adddata(ExtendPandasFeed(dataname=frame(150,30)),name='high')
+c.addstrategy(Probe, hold_percent=1)
+c.broker.setcash(10000)
+c.run()

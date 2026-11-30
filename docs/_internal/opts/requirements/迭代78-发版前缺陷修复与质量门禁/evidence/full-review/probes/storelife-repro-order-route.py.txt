@@ -1,0 +1,11 @@
+import asyncio
+from types import SimpleNamespace
+from backtrader.stores.btapistore._store_execution import _invoke_sdk_command
+class Adapter:
+    async def dispatch_command(self, operation, command, **kwargs):
+        print('correlated_dispatch_operation=',operation)
+        raise ValueError('unsupported SDK command operation')
+async def reconcile(command): print('reconciliation invoked')
+s=SimpleNamespace(_invoke_sdk_reconciliation=reconcile,_sdk_correlated_order_adapter=Adapter(),_api=object(),_execution_authorization=object(),_assert_write_route_identity=lambda **kw:None,_validate_approval_lease_command=lambda c:None,sanitize_exception=lambda e:None,_account_owner_fence=None)
+try: asyncio.run(_invoke_sdk_command(s,'order_reconciliation',{}))
+except Exception as e: print(type(e).__name__,str(e))

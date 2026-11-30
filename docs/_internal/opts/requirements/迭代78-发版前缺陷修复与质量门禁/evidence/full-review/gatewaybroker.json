@@ -1,0 +1,1316 @@
+{
+  "batch": "gatewaybroker",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_events.py",
+      "line_count": 851,
+      "sha256": "a88cc60ca91b7865317b067ed4ff792f426b39cc67909e5b0c429f483dfe07d6",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          851
+        ]
+      ],
+      "responsibility": "Gateway 旧事件消费绑定、订单与成交投影和 SQLite 恢复、事实去重与 ACK",
+      "checks": [
+        "逐页处理与本地事实写入顺序、重复及延迟成交、订单恢复、终态、异常失败关闭和填充身份"
+      ],
+      "callers_or_tests": [
+        "_broker_updates._apply_broker_update_row",
+        "_broker_updates._apply_trade_update_impl",
+        "_broker_fills._lookup_order",
+        "_btapi_gateway_stream.bind_gateway_execution_events"
+      ],
+      "finding_ids": [
+        "gatewaybroker-04"
+      ],
+      "conclusion": "旧账户事件路径允许跨品种成交归入已关联订单，见 gatewaybroker-04",
+      "actual_sha256": "a88cc60ca91b7865317b067ed4ff792f426b39cc67909e5b0c429f483dfe07d6"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+      "line_count": 1427,
+      "sha256": "61797482a594f47034e3d7c76ffe9e45199aa72021d6b38112935d6387f29fd5",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          1427
+        ]
+      ],
+      "responsibility": "Gateway 本地执行事件通知事务、快照、投递确认与重放",
+      "checks": [
+        "策略及线程身份约束、事件顺序、通知事务、费用与 metadata 分支、投递失败恢复及 ACK 前检查"
+      ],
+      "callers_or_tests": [
+        "_btapi_gateway_projection.capture_framework_state",
+        "gateway_pending host 持久化合同"
+      ],
+      "finding_ids": [],
+      "conclusion": "通读后暂未确认独立问题；下游 host 与关联测试仍待核验",
+      "actual_sha256": "61797482a594f47034e3d7c76ffe9e45199aa72021d6b38112935d6387f29fd5"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+      "line_count": 1445,
+      "sha256": "e8d473752df82683fab3c7ee89018d4ce827d13eb7cd0fd18353dc6fdb3f98b8",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          1445
+        ]
+      ],
+      "responsibility": "BT 订单、持仓、成交与引用图的有界编码、验证和恢复",
+      "checks": [
+        "别名与循环、图引用、费用配置、时区、数值和结构完整性、重建引用"
+      ],
+      "callers_or_tests": [
+        "_btapi_gateway_notifications._gateway_graph",
+        "_btapi_gateway_notifications.restore_gateway_notification_state"
+      ],
+      "finding_ids": [],
+      "conclusion": "通读暂未确认独立问题；行为与故障恢复测试待检查",
+      "actual_sha256": "e8d473752df82683fab3c7ee89018d4ce827d13eb7cd0fd18353dc6fdb3f98b8"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+      "line_count": 1808,
+      "sha256": "ea5912a8c4715f91b1dfa688fbf012899292c0058eaf3bbf95c1a4487ee176c9",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          1808
+        ]
+      ],
+      "responsibility": "Gateway 下单、撤单、恢复、执行事件流消费、投影与 ACK 调度",
+      "checks": [
+        "下单先持久化、Risk/Execution 路由、未决恢复和撤销、事件身份与时钟、通知先于 ACK"
+      ],
+      "callers_or_tests": [
+        "_gateway_observations._gateway_notify_local",
+        "_btapi_gateway_notifications._gateway_validate_notification_entry",
+        "tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py::test 拒绝分支的手写模拟"
+      ],
+      "finding_ids": [
+        "gatewaybroker-01"
+      ],
+      "conclusion": "DIRECT_PATH 拒单未写入通知事务；见 gatewaybroker-01",
+      "actual_sha256": "ea5912a8c4715f91b1dfa688fbf012899292c0058eaf3bbf95c1a4487ee176c9"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_observations.py",
+      "line_count": 427,
+      "sha256": "193bbe28abe0f50fd97696189556d07c0230c2b65f2133e4120d12e42ea675b1",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          427
+        ]
+      ],
+      "responsibility": "Gateway 行情资格、持仓查询和状态摘要",
+      "checks": [
+        "检查 Feed 来源及订阅身份、资格有效期、策略仓位快照和容量、只读状态"
+      ],
+      "callers_or_tests": [
+        "_btapi_gateway_stream._gateway_submit_order",
+        "GatewayBtApiBroker.get_closable"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整通读，暂未确认独立问题；关联测试待核对",
+      "actual_sha256": "193bbe28abe0f50fd97696189556d07c0230c2b65f2133e4120d12e42ea675b1"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_workflows.py",
+      "line_count": 644,
+      "sha256": "ebc90671d92c44116e7a5395f83f2ae013b83b0d028b60459f34f4736fdfe258",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          644
+        ]
+      ],
+      "responsibility": "Gateway Risk 恢复、会话重绑定、成交事实索引、订单与事件身份核对",
+      "checks": [
+        "委派身份和代际状态、撤销与停止、会话栅栏、成交去重和事件品种及方向"
+      ],
+      "callers_or_tests": [
+        "_btapi_gateway_stream._gateway_stream_next",
+        "_gateway_stop_working_orders"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整通读，暂未确认独立问题；关联测试待核对",
+      "actual_sha256": "ebc90671d92c44116e7a5395f83f2ae013b83b0d028b60459f34f4736fdfe258"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/gateway_btapi_broker.py",
+      "line_count": 5,
+      "sha256": "aa79e278b84bc90bac7d3ba5dec2175eba6713f8a871fd2c008607caf4e73916",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "responsibility": "GatewayBtApiBroker 兼容模块导出",
+      "checks": [
+        "导出目标与符号"
+      ],
+      "callers_or_tests": [
+        "backtrader.brokers.gateway_btapi_broker.GatewayBtApiBroker"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整通读，暂未确认独立问题；关联测试待核对",
+      "actual_sha256": "aa79e278b84bc90bac7d3ba5dec2175eba6713f8a871fd2c008607caf4e73916"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "line_count": 1312,
+      "sha256": "89b87187039d2cec75296e12f3197fa2212b244420667c2cf568a0a6af385948",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          1312
+        ]
+      ],
+      "responsibility": "策略通知 SQLite journal/outbox、回调确认与成交费用索引",
+      "checks": [
+        "事务回滚、作用域、按序投递、ACK、保留容量、同序号索引压缩及重启"
+      ],
+      "callers_or_tests": [
+        "_btapi_strategy_events.py 的 update_index 和 append_many",
+        "gatewaybroker_index_ties_repro.py"
+      ],
+      "finding_ids": [
+        "gatewaybroker-02"
+      ],
+      "conclusion": "同序号索引压缩多删最新订单和成交，见 gatewaybroker-02",
+      "actual_sha256": "89b87187039d2cec75296e12f3197fa2212b244420667c2cf568a0a6af385948"
+    },
+    {
+      "path": "tests/integration/test_iter72_gateway_market_feed_curve.py",
+      "line_count": 1362,
+      "sha256": "af7dc716155f30ffec5d798d44efcf054b68f9310022e1ed7a909690bbac00c7",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          1362
+        ]
+      ],
+      "responsibility": "固定跨仓源码边界的合成 CURVE 行情恢复集成与 Windows spawn 诊断",
+      "checks": [
+        "工作树及载入模块锁定、故障恢复和各 Feed ACK、状态与成交资格、进程清理和跳过条件"
+      ],
+      "callers_or_tests": [
+        "_verify_source_boundary",
+        "test_gateway_feed_stays_delayed_until_resync_and_fresh_tick"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试为特定历史源码边界，源码迁移后不能作为当前集成验收；未运行真实服务",
+      "actual_sha256": "af7dc716155f30ffec5d798d44efcf054b68f9310022e1ed7a909690bbac00c7"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_execution_checkpoint.py",
+      "line_count": 796,
+      "sha256": "29e3263cbe4caa2707704ecf8972eacb98a0c423511c0ae03ba27ecf060dff6a",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          796
+        ]
+      ],
+      "responsibility": "Gateway 执行 checkpoint 合成持久化合同测试",
+      "checks": [
+        "稀疏序列与 ACK、迁移、写入前后故障重试、CAS 冲突、绑定和成交事实冲突、容量上限"
+      ],
+      "callers_or_tests": [
+        "GatewayPendingHost.ingest_execution_page",
+        "commit_execution_projection",
+        "record_execution_ack"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整检查断言与合成输入；尚未运行测试",
+      "actual_sha256": "29e3263cbe4caa2707704ecf8972eacb98a0c423511c0ae03ba27ecf060dff6a"
+    },
+    {
+      "path": "tests/unit/test_007_ctp_gateway_market_only_probe.py",
+      "line_count": 777,
+      "sha256": "acc15636eae7dd21a56cd5dbfae9632c9bde44593edf1ba3fdb756663ec9c8a9",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          777
+        ]
+      ],
+      "responsibility": "行情只读探针合成帧、时间、隔离与清理单元测试",
+      "checks": [
+        "DTO 与订阅身份、序号与时钟、受控输出、启动顺序、线程和不确定会话保留"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/market_only_probe.py",
+        "_sdk importorskip"
+      ],
+      "finding_ids": [],
+      "conclusion": "通读断言；SDK 缺失时局部跳过，未执行任何实际探针",
+      "actual_sha256": "acc15636eae7dd21a56cd5dbfae9632c9bde44593edf1ba3fdb756663ec9c8a9"
+    },
+    {
+      "path": "tests/unit/test_007_ctp_gateway_market_only_cli.py",
+      "line_count": 709,
+      "sha256": "c73427a1facef40459f2744574156fdd0efced70c6349aa6224f6fca5d3416b3",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          709
+        ]
+      ],
+      "responsibility": "行情只读 CLI、资源身份租约、只读运行与回执的合成测试",
+      "checks": [
+        "参数与文件作用域、模拟密钥、只读限制、脱敏回执、清理不确定与 Windows 平台条件"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/market_only_cli.py",
+        "market_only_resources.py",
+        "market_only_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "通读断言；Windows 租约分支在非 Windows 显式跳过，未运行账户或示例",
+      "actual_sha256": "c73427a1facef40459f2744574156fdd0efced70c6349aa6224f6fca5d3416b3"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_pending.py",
+      "line_count": 611,
+      "sha256": "86b1868e5c85e8adcfdc267f8ae944c803f7531edeb05f245ba31e4fea49c87a",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          611
+        ]
+      ],
+      "responsibility": "Gateway pending 状态的迁移、幂等、身份冲突和持久化测试",
+      "checks": [
+        "旧 marker 迁移、并发 commit、reservation 版本、原生强身份冲突、失败原子性和 rebind"
+      ],
+      "callers_or_tests": [
+        "GatewayPendingHost",
+        "PendingCommandStore"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐项阅读；多处宽泛异常断言仅证拒绝不证明具体原因，未执行",
+      "actual_sha256": "86b1868e5c85e8adcfdc267f8ae944c803f7531edeb05f245ba31e4fea49c87a"
+    },
+    {
+      "path": "tests/integration/test_iter72_05_gateway_feed_convergence.py",
+      "line_count": 499,
+      "sha256": "97b37769565d7899a72ea6c40e4909e7c60dae23f07a71bf446c5945b96ed4f3",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          499
+        ]
+      ],
+      "responsibility": "固定历史 SDK 测试夹具下模拟 Gateway 行情断连后 Feed 收敛",
+      "checks": [
+        "断连重连事件、各 Feed resync、LIVE 时点、资格和 30 秒口径、子进程清理"
+      ],
+      "callers_or_tests": [
+        "test_iter72_05_gateway_md_disconnect_feed_converges_within_30s",
+        "test_iter72_gateway_market_feed_curve.py"
+      ],
+      "finding_ids": [
+        "gatewaybroker-03"
+      ],
+      "conclusion": "鲜 tick 前 LIVE 不被禁止，见 gatewaybroker-03；未运行网络替身",
+      "actual_sha256": "97b37769565d7899a72ea6c40e4909e7c60dae23f07a71bf446c5945b96ed4f3"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_pending_client.py",
+      "line_count": 465,
+      "sha256": "2eca92cc2c6225c3557edf7bf64c223ca127e09353befef211b230bc75d31016",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          465
+        ]
+      ],
+      "responsibility": "合成 CURVE Gateway 与本地 pending host 客户端集成测试",
+      "checks": [
+        "丢失 reserve/dispatch/release 响应、本地写失败、重启、禁止重复发送与撤销重试"
+      ],
+      "callers_or_tests": [
+        "GatewayDirectClient",
+        "GatewayPendingHost",
+        "合成 NativeDispatchOutcome"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读过；该测试使用回环和合成网关，本次未运行",
+      "actual_sha256": "2eca92cc2c6225c3557edf7bf64c223ca127e09353befef211b230bc75d31016"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_pending_cancel.py",
+      "line_count": 460,
+      "sha256": "6fe770619431527977d877b2b228b17385a221b3b8311df9e70a6b973275db88",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          460
+        ]
+      ],
+      "responsibility": "Gateway 撤单计划和回执持久化合成测试",
+      "checks": [
+        "版本迁移、幂等与并发、撤单状态单调、写后故障恢复、rebind 与坏记录拒绝"
+      ],
+      "callers_or_tests": [
+        "GatewayPendingHost.upgrade_for_cancellation",
+        "GatewayDirectClient.cancel"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整通读断言，本次未运行",
+      "actual_sha256": "6fe770619431527977d877b2b228b17385a221b3b8311df9e70a6b973275db88"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_framework_checkpoint.py",
+      "line_count": 457,
+      "sha256": "5e718b2929c9c656cd63a3ac35a2275ea8f73addcf3f0da9949a270fe2ed2aeb",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          457
+        ]
+      ],
+      "responsibility": "框架订单/成交/持仓快照及跨进程恢复测试",
+      "checks": [
+        "替换前后崩溃、对象图与克隆共享、引用编号、迟到成交和二次持久恢复"
+      ],
+      "callers_or_tests": [
+        "capture_framework_state",
+        "restore_framework_state",
+        "GatewayPendingHost"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言覆盖人工投影与恢复，不覆盖 Broker 自动通知或 provider 来源；本次未运行",
+      "actual_sha256": "5e718b2929c9c656cd63a3ac35a2275ea8f73addcf3f0da9949a270fe2ed2aeb"
+    },
+    {
+      "path": "tests/unit/service/test_p03_gateway_market_epoch_rotation_recovery.py",
+      "line_count": 436,
+      "sha256": "ea391dd57383c17c6048554e6237ef4e6f6ee310f36f7840f7ce8e6e59136aef",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          436
+        ]
+      ],
+      "responsibility": "Gateway 行情 epoch 恢复、状态轮询节流和重连失败测试",
+      "checks": [
+        "合成状态机切换、节流、死亡会话租约释放、连接可用性竞态"
+      ],
+      "callers_or_tests": [
+        "GatewayMarketAdapter._poll_open",
+        "_gateway_stream_next",
+        "_gateway_rpc_endpoint_listening"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言基于替身和 loopback 测试；本次未运行",
+      "actual_sha256": "ea391dd57383c17c6048554e6237ef4e6f6ee310f36f7840f7ce8e6e59136aef"
+    },
+    {
+      "path": "tests/unit/notifications/test_session_channels.py",
+      "line_count": 435,
+      "sha256": "54570da5db43dbfbe98f0c6cd1b6fafd76e565012fefb5654a7d19f7e7d99835",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          435
+        ]
+      ],
+      "responsibility": "微信 ClawBot 和 QQ 通知会话绑定、凭据保存及替身传输测试",
+      "checks": [
+        "未绑定拒绝、刷新令牌、错误分类、文件权限、Windows handle 以及 FakeTransport 请求"
+      ],
+      "callers_or_tests": [
+        "backtrader.notifications.session",
+        "tests/unit/notifications/conftest.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "声明仅框架替身不证明真实送达；Windows 分支在其他平台跳过，本次未执行消息发送",
+      "actual_sha256": "54570da5db43dbfbe98f0c6cd1b6fafd76e565012fefb5654a7d19f7e7d99835"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_execution_checkpoint_client.py",
+      "line_count": 399,
+      "sha256": "e23e902195caa359bd19572cac40c8dc49bbe9a8e653442cca772d0e81f16830",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          399
+        ]
+      ],
+      "responsibility": "跨进程合成 Gateway checkpoint 和回环 CURVE 客户端测试",
+      "checks": [
+        "每策略稀疏事件隔离、真实请求上下文、先保存再 ACK、丢失 ACK 和原生身份等待"
+      ],
+      "callers_or_tests": [
+        "GatewayExecutionStreamClient",
+        "GatewayPendingHost"
+      ],
+      "finding_ids": [],
+      "conclusion": "样本不调用 BT 订单投影与真实账户，本次未运行",
+      "actual_sha256": "e23e902195caa359bd19572cac40c8dc49bbe9a8e653442cca772d0e81f16830"
+    },
+    {
+      "path": "tests/unit/stores/test_gateway_instrument_status_observation.py",
+      "line_count": 389,
+      "sha256": "a141452caf475eb3a120ddef78c7d120a8240c37f553a66edf106c12885effb1",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          389
+        ]
+      ],
+      "responsibility": "Gateway 合约状态只读查询与 Store/Feed 生命周期隔离测试",
+      "checks": [
+        "品种所有维度与路由、状态伪造、超时、会话代际竞态、交易端口禁止"
+      ],
+      "callers_or_tests": [
+        "BtApiStore.gateway_instrument_status",
+        "BtApiFeed.instrument_status_observation"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成 SDK DTO 与替身；加载示例 YAML，未运行账户查询",
+      "actual_sha256": "a141452caf475eb3a120ddef78c7d120a8240c37f553a66edf106c12885effb1"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_initialization.py",
+      "line_count": 384,
+      "sha256": "2eb58688daf82cdb2ad68d1c0e583cd5c07721d477d364332f73bdb98a0cc7ca",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          384
+        ]
+      ],
+      "responsibility": "Gateway 本地状态初始化及身份保护离线测试",
+      "checks": [
+        "首次初始化、并发、保护文件不读取、失败后不可重建、路径及保留文件替换、Windows 条件"
+      ],
+      "callers_or_tests": [
+        "prepare_gateway_state",
+        "verify_gateway_preparation",
+        "gateway-init CLI"
+      ],
+      "finding_ids": [],
+      "conclusion": "在临时目录的测试；Windows 专项条件跳过，本次未运行",
+      "actual_sha256": "2eb58688daf82cdb2ad68d1c0e583cd5c07721d477d364332f73bdb98a0cc7ca"
+    },
+    {
+      "path": "tests/iter77/test_i77_gateway_behavior_matrix.py",
+      "line_count": 383,
+      "sha256": "96e058613077c160f3915f90186c30b0fca89b3acb6ea0ce34af26833bae807f",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          383
+        ]
+      ],
+      "responsibility": "迭代77 Gateway Broker 合成模式故障与事件投影矩阵",
+      "checks": [
+        "未绑定失败关闭、真实 Store/Broker 与假 runtime、请求持久化、旧事件重复和延迟成交"
+      ],
+      "callers_or_tests": [
+        "_setup_gateway",
+        "_poll_gateway_binding",
+        "_gateway_stream_next"
+      ],
+      "finding_ids": [],
+      "conclusion": "主动标明无账户/比较基线；未覆盖严格 DIRECT_PATH 拒单持久化或 readiness 方法实际接线",
+      "actual_sha256": "96e058613077c160f3915f90186c30b0fca89b3acb6ea0ce34af26833bae807f"
+    },
+    {
+      "path": "tests/unit/brokers/test_p02_gateway_execution_parent_rejected_unblocks.py",
+      "line_count": 382,
+      "sha256": "5eaac3350e7715f3bff45f7bb057c2f7b8c39db914b1b14eb29bf8c265782e35",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          382
+        ]
+      ],
+      "responsibility": "Execution 母单拒绝和未知状态隔离回归测试",
+      "checks": [
+        "假状态匹配、拒绝持久化和恢复、PENDING 路由拒绝、拒绝码格式"
+      ],
+      "callers_or_tests": [
+        "_gateway_stream_next",
+        "GatewayPendingHost.save_rejected_order_notification"
+      ],
+      "finding_ids": [],
+      "conclusion": "前 3 测试替身替换实际 finalize，末例以真实 host 验证持久化；未运行",
+      "actual_sha256": "5eaac3350e7715f3bff45f7bb057c2f7b8c39db914b1b14eb29bf8c265782e35"
+    },
+    {
+      "path": "tests/unit/notifications/test_channels_payload.py",
+      "line_count": 316,
+      "sha256": "2170ac019f8b45e94f8d0c828c4f3f45794f2afb79e0a5e39324c7d91794b39e",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          316
+        ]
+      ],
+      "responsibility": "多渠道通知 HTTP 替身报文和文本适配单元测试",
+      "checks": [
+        "请求参数、签名与长度、模板、转义、上下文、无效输入"
+      ],
+      "callers_or_tests": [
+        "FakeTransport",
+        "backtrader.send_message"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅替身断言不证明真实消息服务",
+      "actual_sha256": "2170ac019f8b45e94f8d0c828c4f3f45794f2afb79e0a5e39324c7d91794b39e"
+    },
+    {
+      "path": "tests/unit/test_007_ctp_gateway_market_only.py",
+      "line_count": 275,
+      "sha256": "593702244071f9e326ca9cb76b74a4ac9865c6619ce21552c8a1c9bc5ed78d5d",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          275
+        ]
+      ],
+      "responsibility": "007 Gateway 市场只读策略与禁止写入合成测试",
+      "checks": [
+        "所有策略禁交易、未知持仓、tick、并发运行与不确定关闭",
+        "禁止读取先前 marker"
+      ],
+      "callers_or_tests": [
+        "_create_cerebro",
+        "MarketOnlyBroker"
+      ],
+      "finding_ids": [],
+      "conclusion": "使用有限假行情，本次未启动策略或账户",
+      "actual_sha256": "593702244071f9e326ca9cb76b74a4ac9865c6619ce21552c8a1c9bc5ed78d5d"
+    },
+    {
+      "path": "tests/unit/notifications/test_rate_limit_retry.py",
+      "line_count": 272,
+      "sha256": "63410495d286c27535c64b9aee8cad2b4ea2e397ec7087f1aea2c30be061efa8",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          272
+        ]
+      ],
+      "responsibility": "限速、网络重试、去重与 flush 通知替身测试",
+      "checks": [
+        "滑动窗口、超时、重试次数、去重键与 per-channel 范围"
+      ],
+      "callers_or_tests": [
+        "_ChannelRuntime.deliver",
+        "FakeTransport"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整通读，传输替身不证明真实送达；本次未执行",
+      "actual_sha256": "63410495d286c27535c64b9aee8cad2b4ea2e397ec7087f1aea2c30be061efa8"
+    },
+    {
+      "path": "tests/unit/notifications/test_adapters.py",
+      "line_count": 242,
+      "sha256": "9a67411508635f5a92dc8589b5e66506d98c3d62f1caf77a41e06527a91ab980",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          242
+        ]
+      ],
+      "responsibility": "邮件、企业微信和 Telegram 通知适配替身测试",
+      "checks": [
+        "SMTP TLS 类型、认证与超时、令牌刷新、429 与错误分类"
+      ],
+      "callers_or_tests": [
+        "FakeSmtp",
+        "FakeTransport"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整通读，传输替身不证明真实送达；本次未执行",
+      "actual_sha256": "9a67411508635f5a92dc8589b5e66506d98c3d62f1caf77a41e06527a91ab980"
+    },
+    {
+      "path": "tests/unit/notifications/test_transport.py",
+      "line_count": 217,
+      "sha256": "e18f269ffbc6c945b5f70d3ecac2cf823156701e6804ba460855b1f017c16473",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          217
+        ]
+      ],
+      "responsibility": "通知 HTTP/SMTP 传输及脱敏离线测试",
+      "checks": [
+        "URL mask、异常分类、显式超时和 SMTP 错误"
+      ],
+      "callers_or_tests": [
+        "UrllibTransport",
+        "SmtplibSender"
+      ],
+      "finding_ids": [],
+      "conclusion": "Mock I/O 并非真实送达，本次未运行",
+      "actual_sha256": "e18f269ffbc6c945b5f70d3ecac2cf823156701e6804ba460855b1f017c16473"
+    },
+    {
+      "path": "tests/unit/brokers/gateway/test_five_component_fault_matrix.py",
+      "line_count": 215,
+      "sha256": "cf8881347f3273612fe57a687d98d23308fbc963e98a2dfae0e346da546d65b4",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          215
+        ]
+      ],
+      "responsibility": "五组件 Gateway readiness 检查矩阵与脱敏测试",
+      "checks": [
+        "过期、Risk/Execution 不可用、STOP_NEW、Runtime 连接、错误脱敏"
+      ],
+      "callers_or_tests": [
+        "check_gateway_dispatch_preconditions"
+      ],
+      "finding_ids": [],
+      "conclusion": "只直接测试核对函数；不验证实际下单链执行该函数，已通知主审",
+      "actual_sha256": "cf8881347f3273612fe57a687d98d23308fbc963e98a2dfae0e346da546d65b4"
+    },
+    {
+      "path": "tests/iter77/tools/i77_04_capture_gateway_golden.py",
+      "line_count": 210,
+      "sha256": "8e85a41590059384cde936ddf132fe56fe5ccbd3de81f5fec406c580b39815f3",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "responsibility": "迭代77 Gateway readiness 合成黄金样本捕获脚本",
+      "checks": [
+        "临时状态、proof 下健康/过期/Risk/Monitor 判断、停止摘要输出"
+      ],
+      "callers_or_tests": [
+        "check_gateway_dispatch_preconditions",
+        "create_gateway_store"
+      ],
+      "finding_ids": [],
+      "conclusion": "该工具直接调用 gate，不能证明实际下单链触发；不执行脚本",
+      "actual_sha256": "8e85a41590059384cde936ddf132fe56fe5ccbd3de81f5fec406c580b39815f3"
+    },
+    {
+      "path": "tests/unit/notifications/conftest.py",
+      "line_count": 209,
+      "sha256": "0956ce81b8e1932c50be1414db14a99e2b09ed067b4d1aeed38c12bc5f6493d3",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "responsibility": "通知测试共享替身与隔离夹具",
+      "checks": [
+        "Fake HTTP/SMTP 请求记录与锁、每例重置单例"
+      ],
+      "callers_or_tests": [
+        "FakeTransport",
+        "FakeSmtp"
+      ],
+      "finding_ids": [],
+      "conclusion": "全部内存替身",
+      "actual_sha256": "0956ce81b8e1932c50be1414db14a99e2b09ed067b4d1aeed38c12bc5f6493d3"
+    },
+    {
+      "path": "tests/unit/notifications/test_async_queue.py",
+      "line_count": 209,
+      "sha256": "ab2dc19d0cdfd3004c6cec8ed459bcfd26a22512836467aee082f448e8dbab53",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "responsibility": "异步通知队列、溢出与跨通道隔离测试",
+      "checks": [
+        "非阻塞、两个溢出策略、并发隔离、flush 和同步结果"
+      ],
+      "callers_or_tests": [
+        "_ChannelRuntime.enqueue",
+        "Notifier.__init__"
+      ],
+      "finding_ids": [
+        "gatewaybroker-05"
+      ],
+      "conclusion": "断言包含线程调度竞争，见 gatewaybroker-05",
+      "actual_sha256": "ab2dc19d0cdfd3004c6cec8ed459bcfd26a22512836467aee082f448e8dbab53"
+    },
+    {
+      "path": "tests/unit/notifications/test_transport_live.py",
+      "line_count": 197,
+      "sha256": "5d9d0eaf29146e6c27d18d57761dcda9f631c5415ef0110fe2152ede1265af30",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          197
+        ]
+      ],
+      "responsibility": "回环 HTTP 生产传输验证",
+      "checks": [
+        "独立线程 server、真实 URLopen 请求、状态错误、proxy 隔离"
+      ],
+      "callers_or_tests": [
+        "loopback_server",
+        "UrllibTransport"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅本地网络场景，本次未执行",
+      "actual_sha256": "5d9d0eaf29146e6c27d18d57761dcda9f631c5415ef0110fe2152ede1265af30"
+    },
+    {
+      "path": "tests/unit/notifications/test_config.py",
+      "line_count": 193,
+      "sha256": "7a8049483768b3d3ffd48b7d1c7fd01755108d54716c95364f07e43aabc94b71",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          193
+        ]
+      ],
+      "responsibility": "通知配置事务、静默默认及重置测试",
+      "checks": [
+        "配置失败保留旧对象、资源线程、空通道、超时 reset"
+      ],
+      "callers_or_tests": [
+        "configure_notifications",
+        "reset_notifications"
+      ],
+      "finding_ids": [],
+      "conclusion": "替身环境测试；未执行外部消息",
+      "actual_sha256": "7a8049483768b3d3ffd48b7d1c7fd01755108d54716c95364f07e43aabc94b71"
+    },
+    {
+      "path": "tests/unit/notifications/test_shutdown_and_env.py",
+      "line_count": 186,
+      "sha256": "ce40d49420d24a98ef155c41d944e7313cdfdad0c9193aaf9ecb686bcca30e78",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          186
+        ]
+      ],
+      "responsibility": "通知退出 drain 与环境变量配置测试",
+      "checks": [
+        "spawn 假传输持久观察、退出 hook、配置类型转换"
+      ],
+      "callers_or_tests": [
+        "_atexit_flush",
+        "configure_notifications_from_env"
+      ],
+      "finding_ids": [],
+      "conclusion": "替身环境测试；未执行外部消息",
+      "actual_sha256": "ce40d49420d24a98ef155c41d944e7313cdfdad0c9193aaf9ecb686bcca30e78"
+    },
+    {
+      "path": "tests/unit/notifications/test_failure_isolation.py",
+      "line_count": 180,
+      "sha256": "f3ee490fb0c7aff3ee9df9011a19d1f72a3dfb66e74a3582684d3a345c568d70",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          180
+        ]
+      ],
+      "responsibility": "通知通道故障隔离及策略入口测试",
+      "checks": [
+        "逐通道失败、顺序、异步计数和策略上下文"
+      ],
+      "callers_or_tests": [
+        "Strategy.send_message",
+        "FakeTransport"
+      ],
+      "finding_ids": [],
+      "conclusion": "替身环境测试；未执行外部消息",
+      "actual_sha256": "f3ee490fb0c7aff3ee9df9011a19d1f72a3dfb66e74a3582684d3a345c568d70"
+    },
+    {
+      "path": "tests/unit/brokers/gateway/test_gateway_run_status_facts.py",
+      "line_count": 171,
+      "sha256": "d7745b6a4a4de7ca71da2962afb1068fe14f4816b3cb7576ed978e9c22b37f1f",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "responsibility": "Gateway 状态文件事实投影单元测试",
+      "checks": [
+        "活动订单、UNKNOWN、未启动与多种阻断原因"
+      ],
+      "callers_or_tests": [
+        "gateway_run_facts"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成或回测断言，本次未执行；不代表账户或真实通知证据",
+      "actual_sha256": "d7745b6a4a4de7ca71da2962afb1068fe14f4816b3cb7576ed978e9c22b37f1f"
+    },
+    {
+      "path": "tests/unit/live_state/test_gateway_pending_enumeration.py",
+      "line_count": 160,
+      "sha256": "a11a7ebedb215ad9d60024e430686964767b6ca87f165786482d8aec183ebd7d",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          160
+        ]
+      ],
+      "responsibility": "Gateway 撤单计划只读枚举和并发快照测试",
+      "checks": [
+        "空版本只读、排序、损坏拒绝和并发锁"
+      ],
+      "callers_or_tests": [
+        "GatewayPendingHost.list_cancel_plans"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成或回测断言，本次未执行；不代表账户或真实通知证据",
+      "actual_sha256": "a11a7ebedb215ad9d60024e430686964767b6ca87f165786482d8aec183ebd7d"
+    },
+    {
+      "path": "tests/unit/test_iter73_007_gateway_position_backoff.py",
+      "line_count": 157,
+      "sha256": "5ca23d9a96f8f6a5f114ae7613ab3a2ba583ee29c2019a37b0734cac8b5e716f",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "responsibility": "007 策略持仓读取失败退避回归",
+      "checks": [
+        "10 个策略参数声明、4 个单/双品种替身行为及恢复"
+      ],
+      "callers_or_tests": [
+        "_position_size",
+        "_submit_market"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成或回测断言，本次未执行；不代表账户或真实通知证据",
+      "actual_sha256": "5ca23d9a96f8f6a5f114ae7613ab3a2ba583ee29c2019a37b0734cac8b5e716f"
+    },
+    {
+      "path": "tests/integration/test_notifications_lifecycle.py",
+      "line_count": 146,
+      "sha256": "6b418cb7fe0f26475962a6ae123e237fce5d00d89b274d6641cc27639a39fe5c",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "responsibility": "通知与回测生命周期集成",
+      "checks": [
+        "启用与关闭通知比较交易指标、回测时间和假通道失败隔离"
+      ],
+      "callers_or_tests": [
+        "Cerebro.run",
+        "FakeTransport"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成或回测断言，本次未执行；不代表账户或真实通知证据",
+      "actual_sha256": "6b418cb7fe0f26475962a6ae123e237fce5d00d89b274d6641cc27639a39fe5c"
+    },
+    {
+      "path": "tests/unit/notifications/test_multiprocess_silent.py",
+      "line_count": 104,
+      "sha256": "58144fb19e2c767716399304a542242caf16459cd9535d2c656fff84fad6d136",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "子进程通知默认静默测试",
+      "checks": [
+        "spawn、显式 silent/send 和假传输计数"
+      ],
+      "callers_or_tests": [
+        "_in_child_process"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "58144fb19e2c767716399304a542242caf16459cd9535d2c656fff84fad6d136"
+    },
+    {
+      "path": "tests/unit/notifications/test_signatures.py",
+      "line_count": 101,
+      "sha256": "5f45be6ce3381970fb07653244e1feabbb51442d3c666ad01674c7737f47ec11",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "钉钉飞书签名计算测试",
+      "checks": [
+        "固定参考向量、重算、空 secret 和编码"
+      ],
+      "callers_or_tests": [
+        "dingtalk_sign",
+        "feishu_sign"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "5f45be6ce3381970fb07653244e1feabbb51442d3c666ad01674c7737f47ec11"
+    },
+    {
+      "path": "tests/unit/observers/test_trade_logger_gateway_position.py",
+      "line_count": 85,
+      "sha256": "72375765b4ab6ff734aba07fb7343def8d7c850568ac7c56ee207f02e09296a8",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "交易日志 Gateway 策略净持仓投影测试",
+      "checks": [
+        "双侧净量、未知跳过、同 bar 缓存及退出 Gateway"
+      ],
+      "callers_or_tests": [
+        "TradeLogger._position_to_log"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "72375765b4ab6ff734aba07fb7343def8d7c850568ac7c56ee207f02e09296a8"
+    },
+    {
+      "path": "tests/unit/test_cerebro_idle_notifications.py",
+      "line_count": 74,
+      "sha256": "7212ba52d2340b75c808a5df3d7cf7e6f1d127e280a3e6bd42e6bbeef6d4cb09",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          74
+        ]
+      ],
+      "responsibility": "Cerebro live 无 bar idle 通知测试",
+      "checks": [
+        "空行情下 idle 次数及 TickBroker 撤单通知"
+      ],
+      "callers_or_tests": [
+        "notify_idle",
+        "TickBroker"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "7212ba52d2340b75c808a5df3d7cf7e6f1d127e280a3e6bd42e6bbeef6d4cb09"
+    },
+    {
+      "path": "tests/unit/stores/test_iter77_gateway_config_imports.py",
+      "line_count": 73,
+      "sha256": "30019be6bc89568a756253af94ab12fcd2c04b0d8349533851420c1e2c123b88",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "responsibility": "Gateway Store 导入及 Feed 种类检查",
+      "checks": [
+        "本地状态、假 API 启动、拒绝 Direct Feed"
+      ],
+      "callers_or_tests": [
+        "GatewayBtApiStore.start"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "30019be6bc89568a756253af94ab12fcd2c04b0d8349533851420c1e2c123b88"
+    },
+    {
+      "path": "tests/unit/live_state/_gateway_claim_support.py",
+      "line_count": 57,
+      "sha256": "0b02b9c9f729105dfd2b7d91d6cf02647d8876ffacbefd278bffbe4dd60296f0",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "responsibility": "合成 Gateway claim 端口辅助",
+      "checks": [
+        "调用验证并在 commit 后接原生 fence"
+      ],
+      "callers_or_tests": [
+        "SyntheticClaimPort",
+        "claiming"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "0b02b9c9f729105dfd2b7d91d6cf02647d8876ffacbefd278bffbe4dd60296f0"
+    },
+    {
+      "path": "tests/unit/stores/test_btapistore_notifications.py",
+      "line_count": 15,
+      "sha256": "e6a354c909fe506032eb04145c8a76f384896e448ce56fc6b07b09f9441312de",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "responsibility": "Store 通知测试的辅助函数",
+      "checks": [
+        "文件仅定义两种 drain helper，无 test_ 函数"
+      ],
+      "callers_or_tests": [
+        "_event_types",
+        "_events"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "e6a354c909fe506032eb04145c8a76f384896e448ce56fc6b07b09f9441312de"
+    },
+    {
+      "path": "tests/unit/notifications/__init__.py",
+      "line_count": 1,
+      "sha256": "44ea3f7aad53d96bc92be76b0ef32eee601307c441fe41d7015e79bbad2c3165",
+      "status": "reviewed",
+      "batch": "gatewaybroker",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "通知测试包标记",
+      "checks": [
+        "仅文档字符串，无运行逻辑"
+      ],
+      "callers_or_tests": [
+        "tests.unit.notifications"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；本次未执行",
+      "actual_sha256": "44ea3f7aad53d96bc92be76b0ef32eee601307c441fe41d7015e79bbad2c3165"
+    }
+  ],
+  "findings": [
+    {
+      "id": "gatewaybroker-01",
+      "title": "严格 Gateway 的 DIRECT_PATH 拒单没有持久化拒单通知",
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+      "start_line": 579,
+      "end_line": 587,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "GatewayBtApiBroker 已启用 Execution，route_execution_order 返回 DIRECT_PATH。",
+      "call_chain": "_gateway_submit_order 已保存 submitted intent 与通知，DIRECT_PATH 分支直接 reject 并 _gateway_notify_local；Cerebro 投递时 Strategy 调 _gateway_validate_notification_entry 查找 reject:<key>。",
+      "evidence": "该分支没有调用 save_rejected_order_notification 或 reject_execution_before_submit；仍携带此前 Submitted notification_id。离线合成通过真实通知验证器复现 ValueError GATEWAY_NOTIFICATION_NOT_ARMED。tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py 只手写分支，不调用持久化或通知链。",
+      "impact": "策略无法正常收到拒单，通知处理报错；重启恢复仅有 Submitted 快照/未决路由，无法得到这次拒单。未证明该分支发生真实写单。",
+      "fix": "将严格拒绝结果以可验证且持久的拒绝决策原子写入本地状态及 reject 通知后再变更和派发订单；若无可靠无发送证明则维持 UNKNOWN/待恢复。",
+      "acceptance": "在真实 broker/host + 假 SDK 返回 DIRECT_PATH 的离线测试中覆盖通知确认、重启恢复、无重复 dispatch 与写入失败 fail-closed。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/gatewaybroker_direct_path_repro.py"
+    },
+    {
+      "id": "gatewaybroker-02",
+      "title": "同序号索引压缩会删除应保留的最新订单与成交",
+      "path": "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "start_line": 1169,
+      "end_line": 1184,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "多个不同订单通过 update_index 更新而未追加通知，共享 next_seq，且订单数超过 retain_orders 后发生压缩（默认阈值 10000，重开或每256次写订单触发）。",
+      "call_chain": "_btapi_strategy_events 中多处 update_index -> _write_index(..., next_seq) -> _compact_index：按 seq 排序获取阈值后 DELETE seq<=阈值。",
+      "evidence": "临时 SQLite、retain_orders=1，分别 index-only 写两个订单及成交；重开压缩前 orders=2 fills=2，重开后 orders=0 fills=0，indexed_fill 最新订单返回 None。",
+      "impact": "超过容量时可能丢失本应保留的近期成交手续费索引，影响进程重启后的迟到手续费修正识别；实际丢失范围取决于相同序号的订单数量。",
+      "fix": "为每次索引更新分配严格递增的独立排序键，或保留稳定排序的精确键集合后仅删除集合外的行；同序号按稳定且符合最新语义的顺序处理。",
+      "acceptance": "覆盖多订单共用通知序号、只更新索引、同一批次多订单、重启及周期压缩，恰好保留最新 N 个订单及其成交和关联 Trade。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/gatewaybroker_index_ties_repro.py"
+    },
+    {
+      "id": "gatewaybroker-03",
+      "title": "行情收敛测试允许新 tick 前提前进入 LIVE 却宣称之后才 LIVE",
+      "path": "tests/integration/test_iter72_05_gateway_feed_convergence.py",
+      "start_line": 403,
+      "end_line": 403,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "Feed 在 resync 完成后、发布新 tick 前已经发出 LIVE 状态，而之后接收新 tick。",
+      "call_chain": "_run_convergence_scenario 在 377 行收集 resync_live_seen；403 行接受该值为真，无须新 tick 后新发 LIVE；418 行固定输出 feed_live_after_fresh_tick=True，外层据此断言。",
+      "evidence": "逐行源码事实：状态容许提前 LIVE，结果标志固定为 True；本次未运行模拟 Gateway。",
+      "impact": "该测试可能在提前进入 LIVE 的情况下通过并把其上报成鲜 tick 后恢复，无法单独支撑所声称的收敛验收。另一个更严格测试存在，但不能修复本用例断言。",
+      "fix": "在 resync 至新 tick 前显式断言没有 LIVE 及无异常投递，随后独立断言鲜 tick 和对应 LIVE；根据实际观测生成报告字段。",
+      "acceptance": "注入在重同步后、鲜 tick 前错误发送 LIVE 的替身应失败；正常恢复案例必须在鲜 tick 后确认 LIVE。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "gatewaybroker-04",
+      "title": "旧 Gateway 账户事件按订单号关联成交时漏校验品种",
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_events.py",
+      "start_line": 692,
+      "end_line": 730,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "显式绑定旧 bind_gateway_execution_events，远端事件中已关联订单 external order_id 的成交属于另一个同策略存在的 Feed 品种。",
+      "call_chain": "_apply_gateway_order 验证订单 instrument 并建立 external ID→client ID；_apply_gateway_trade 通过该 ID 找到本地订单但仅确认成交流的 data_name 存在，未比较订单数据；_apply_trade_update_impl 以 local_ref 查订单，仅查方向和单位后以订单 Feed 更新持仓，调用方记录 fact。",
+      "evidence": "合成脚本用真实 Gateway Broker/SQLite 和现有测试夹具：先连接 rb2701 订单，随后注入相同 order ID 的 hc2701 成交，applied=1，rb order executed=1、rb position=1、fact 已记录，binding=ACTIVE。SDK service_execution_event_consumer._event 逐事件验证账号和 payload 并未建立跨事件订单与品种关联。",
+      "impact": "矛盾的错误事件被永久确认为成功并计入另一个品种的订单及持仓；证据仅限旧账户事件消费路径，未证明新 stream 模式或真实场所会发生。",
+      "fix": "对每笔成交及延迟成交在应用前验证 instrument/data 与已关联订单身份一致，并对冲突失败关闭、不提交游标；同步核对数量单位与经济字段。",
+      "acceptance": "两品种同一外部订单号的成交，以及先成交后订单的 deferred 场景，冲突不修改订单/持仓/通知、不提交或 ACK，匹配品种正常。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/gatewaybroker_instrument_repro.py"
+    },
+    {
+      "id": "gatewaybroker-05",
+      "title": "异步队列测试假设返回时工作线程尚未消费",
+      "path": "tests/unit/notifications/test_async_queue.py",
+      "start_line": 205,
+      "end_line": 207,
+      "severity": "low",
+      "category": "test",
+      "trigger": "测试发送异步消息后，线程调度使工作线程在主线程检查 requests 前运行。",
+      "call_chain": "Notifier.__init__ 启动 worker；send_message 异步入队后工作线程立即可调用 FakeTransport.send；测试无同步屏障便断言请求数仍为一。",
+      "evidence": "源码可验证 worker 在通知配置时启动，enqueue 使用 queue.put_nowait；没有控制该次调度的同步机制。",
+      "impact": "正确的异步实现也可因正常线程调度间歇性失败，且断言将非阻塞误写为尚未开始投递。",
+      "fix": "使用 threading.Event 阻塞替身并确认调用方返回，再释放并验证最终送达。",
+      "acceptance": "在强制 worker 先于断言运行及强制受阻两种调度下，正确实现都稳定通过。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/brokers/gateway_btapi_broker.py",
+      "line": 122,
+      "issue": "冻结的 check_gateway_dispatch_preconditions 未接入真实 submit，提供过期 proof 时无 BT 派发前复核；已转交 storelife/主审核对 SDK 额外保护与历史口径。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "PYTHONPATH=<repo> conda run -n base python /tmp/backtrader-ocr-full-20261130/gatewaybroker_direct_path_repro.py",
+      "result": "UNIT/FAKE: ValueError GATEWAY_NOTIFICATION_NOT_ARMED"
+    },
+    {
+      "command": "PYTHONPATH=<repo> conda run -n base python /tmp/backtrader-ocr-full-20261130/gatewaybroker_index_ties_repro.py",
+      "result": "UNIT/FAKE: 压缩前 2 订单/2 成交，重开后 0/0"
+    },
+    {
+      "command": "PYTHONPATH=<repo> conda run -n base python /tmp/backtrader-ocr-full-20261130/gatewaybroker_instrument_repro.py",
+      "result": "UNIT/FAKE: hc2701 成交使 rb2701 order/position 增加 1，fact 已记录且 binding ACTIVE"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/iter77/test_i77_gateway_behavior_matrix.py::test_injected_event_projection_deduplicates_and_orders_deferred_fill tests/unit/brokers/gateway/test_five_component_fault_matrix.py::test_fault_row4_monitor_stop_new_blocks_open_allows_close_and_cancel",
+      "result": "2 passed, 1 warning（插件自动加载关闭，pytest 配置 asyncio_default_fixture_loop_scope 未识别）；UNIT/FAKE，无法证明真实账户。"
+    },
+    {
+      "command": "校对每个批次文件 sha256、行数及全文读段",
+      "result": "49/49 hash 和清单一致，读取范围完整，无错误。"
+    }
+  ],
+  "gaps": [
+    "真实 Gateway、外部账户和通知服务未运行；仅完成源码与指定离线 UNIT/FAKE 检查。",
+    "BT readiness 核对点未接入提交链的跨批次问题已移交 storelife 与主审；SDK 后续保护、状态合同及去重由主审独立判定。"
+  ]
+}

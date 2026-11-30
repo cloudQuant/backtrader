@@ -1,0 +1,15 @@
+from datetime import datetime
+import requests
+import backtrader as bt
+class Resp:
+ status_code=200
+ text='CrumbStore {"crumb":"TOKEN"}'
+ headers={'Content-Type':'text/csv'}
+class Stub:
+ def get(self,url,**kw):print('URL',url);return Resp()
+requests.Session=Stub
+for a,b in [(datetime(2024,1,1),None),(None,datetime(2024,2,1))]:
+ print('case',a,b)
+ d=bt.feeds.YahooFinanceData(dataname='X',fromdate=a,todate=b,retries=0)
+ try:d.start_v7()
+ except Exception as e:print(type(e).__name__,str(e))

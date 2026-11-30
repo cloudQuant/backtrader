@@ -1,0 +1,822 @@
+{
+  "batch": "strategies10",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "tests/functional/strategies/trend_following/test_0112_1078_kaufwmacross.py",
+      "line_count": 821,
+      "sha256": "d362bb6508e2f76b019e5c8331eba5751b5a3194644c35fedce3f488b4b1880c",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0053_0176_exp_hans_indicator_cloud_system.py",
+      "line_count": 758,
+      "sha256": "0174d41436d8ef3fdc95a842fddddcd168d048da24589f5c5748441667b3ff11",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0059_0184_exp_adaptiverenko_duplex.py",
+      "line_count": 733,
+      "sha256": "ab93e6d516463adf8da117e801435ce1ea062965f72c2c58fa1a407de55716d1",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0179_0135_puria_method.py",
+      "line_count": 718,
+      "sha256": "63b9bc561b999c9557d88b528e97be10a65f1432b0c98645518ddcd78b85b3d2",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0306_1247_amka.py",
+      "line_count": 698,
+      "sha256": "6a7afc2c401b3082c5508bbdfe044cd220dd143e32dc0c0f995c4d7f6769f8de",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0104_1019_color_schaff_wpr_trend_cycle.py",
+      "line_count": 687,
+      "sha256": "5b4d70870b648241c11a7e616a9940054f23b547be0ee5b1f877129008371503",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0117_0361_js_ma_day.py",
+      "line_count": 668,
+      "sha256": "5b8d6c8b51212e71ec3c9379495f8ab5926e08d715754b955af28a9296c4f2e2",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0015_breadth_divergence.py",
+      "line_count": 653,
+      "sha256": "765d18f8066d6ddb37c7eb76f2a884072310fc61aef63b5507bcdb85bfe26ee0",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0097_0977_laguerrefilter.py",
+      "line_count": 643,
+      "sha256": "ff6401b828cb5642b415caea23247af35f9d4e514889f83a4fa7b454473dd5f2",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0305_1246_aroon_signal.py",
+      "line_count": 632,
+      "sha256": "cf3deea712f4bdf869f1a60f5bce5e2ebcf02b70390ee2954cf1f78647734c78",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0319_1289_zpf.py",
+      "line_count": 617,
+      "sha256": "74b6aa77ba6a55c58cc4da931f8eb4f691d1dbdb04d42e145a4bb79016152ac4",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0276_1015_cronex_cci.py",
+      "line_count": 611,
+      "sha256": "3bfe2b42b99722e6d502e7eccc1f6631fdf838c01f5000d8795e28c29a933242",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0007_0125_hmm_regime_detection.py",
+      "line_count": 600,
+      "sha256": "d53c45d019d9773ee70edc3e436c5cf3d4535507012fb23ca7927a058a962245",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0190_0959_dots.py",
+      "line_count": 591,
+      "sha256": "87c93d53bebcd26961bf0a222f6f1e2834f1b48905df696fffe1a2f2d241c809",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0018_0548_pending_orders_by_time.py",
+      "line_count": 586,
+      "sha256": "3105715ef6733c92afe2341a892e18fd1448d7767cb6c9c7722bd7464114f949",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0037_nr7_pattern_breakout.py",
+      "line_count": 579,
+      "sha256": "bd8a9fca9f4cca81abda96cb3c440d7415b82b68cfacbd1491001e07f3a9098f",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0004_gold_momentum_rotation.py",
+      "line_count": 568,
+      "sha256": "8c8d6211bf99c7d1c76dd5e7159b017af251ffff85e74470cdadbbf354472489",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0303_1112_blau_tstochi.py",
+      "line_count": 561,
+      "sha256": "67890c95b0740f45156d4afe88b6aa896a22ae32acc3b44cdcfc911f9e50bb82",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0171_xauusd_trend_pullback.py",
+      "line_count": 552,
+      "sha256": "a54ced0c7826b995fbd16ff8c109b5d67d2b10796960f3280574eff9944f407e",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0198_0494_sar_trading_v2_0.py",
+      "line_count": 545,
+      "sha256": "da7f363168b020dd0c425d14f9d3839d7b5a71daeae3b22bfa3608d7e50078ca",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0224_0660_autotrade.py",
+      "line_count": 536,
+      "sha256": "062d0d853aef0e02ad40345e4f4f558be98d5fbed3ab7f22174752dbf4c19b7b",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0226_0663_gazonkos.py",
+      "line_count": 529,
+      "sha256": "d0c32c8ac674413c02d8ef767acbb404240671921fd89fafa18dd969d6804b17",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0001_sma_trend_following.py",
+      "line_count": 523,
+      "sha256": "47893c65ea93f792da250fdf7f6400b7c1db303506f5fc128d4025109aa10680",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0018_simple_momentum.py",
+      "line_count": 516,
+      "sha256": "e6504e10956c84b1f35b6d9a6768e00cba59ae181b7654d5a1c5ed228c0e43fa",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0317_1278_colorstepxccx.py",
+      "line_count": 512,
+      "sha256": "24a6b32a991b4642c5592b3f2af39cd3a4b1bf8ad354ca916b53d634765abbe2",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0012_pairs_trading.py",
+      "line_count": 502,
+      "sha256": "943ad11e178293e0b35341ed5f828935cdf51bc42d4f012c7078b5ee94f9b19c",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0010_lego_ea.py",
+      "line_count": 498,
+      "sha256": "83ca27aa63d43140237b3474b8870ceec12d6ac1ccb03fe4e9ebb2f80b3796fd",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0282_1152_go.py",
+      "line_count": 490,
+      "sha256": "21c53af95f96c41e45e76f547113973f25d4b10dd996c2751d71108880f0a49c",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0081_0884_roc2_vg.py",
+      "line_count": 482,
+      "sha256": "50209ff22a8babb42ae08f6329dac6e517eb04cc1807056bd85608ba8977f315",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0007_crisis_hedge.py",
+      "line_count": 480,
+      "sha256": "5ad394ef645c05486038f48aba0561c11502afa0f26796f2ef4c92d90e59f023",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0179_0889_vwap_close.py",
+      "line_count": 470,
+      "sha256": "c6dc70bf40662bd409460131510dd7eadfa73251e48f7649eacef77d29a331da",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0039_bitcoin_trend_mean_reversion_strategy.py",
+      "line_count": 468,
+      "sha256": "299d0e269d087f4eb7232d5a3e557d11067436485aa68ff5482a7a6cf9995b3a",
+      "status": "excluded_by_user",
+      "batch": "strategies10"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0004_volatility_managed_portfolio_gold.py",
+      "line_count": 456,
+      "sha256": "45a0339186b033a3ef888371f8428228f0a468d35aa2ce28399f85087fa25345",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          456
+        ]
+      ],
+      "responsibility": "单资产波动率目标与定期再平衡回归",
+      "checks": [
+        "波动率滚动计算与冲击覆盖",
+        "周调仓标记的日期类型",
+        "目标及订单状态"
+      ],
+      "callers_or_tests": [
+        "prepare_volatility_managed_features",
+        "strategies10_weekly_repro.py"
+      ],
+      "finding_ids": [
+        "strategies10-08"
+      ],
+      "conclusion": "PeriodIndex.shift 按周期偏移，周标记每日触发，见 strategies10-08。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0226_1344_three_crows_soldiers_mfi.py",
+      "line_count": 453,
+      "sha256": "3388c20caedb2e5e20091a838f8edc4753a8519bdb907d9d7c4a8170e0283a6a",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          453
+        ]
+      ],
+      "responsibility": "三只乌鸦/白兵形态和 MFI 信号交易与回归",
+      "checks": [
+        "形态窗口",
+        "MFI 上下穿触发方向",
+        "15 分钟年化和结果断言"
+      ],
+      "callers_or_tests": [
+        "test_227_0226_1344_three_crows_soldiers_mfi",
+        "strategies10_mfi_repro.py"
+      ],
+      "finding_ids": [
+        "strategies10-05",
+        "strategies10-07"
+      ],
+      "conclusion": "空头退出穿越方向与合同相反，且年化周期错误。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0027_mean_reversion_across_markets.py",
+      "line_count": 449,
+      "sha256": "ce4af1c161eb9d4015921da663ffb1aa4e682499c85d9c3ae5680fb5b674e303",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          449
+        ]
+      ],
+      "responsibility": "多资产周度收益排序、延迟调仓和绩效回归",
+      "checks": [
+        "周度排名与交易延迟",
+        "多 feed 日期对齐",
+        "成交数与再平衡数回退",
+        "固定指标断言"
+      ],
+      "callers_or_tests": [
+        "test_27_0027_mean_reversion_across_markets"
+      ],
+      "finding_ids": [],
+      "conclusion": "固定场景指标包含真实已平仓交易；无交易时 total_trades 回退 rebalance_count 为测试指标歧义，未核定为独立缺陷。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0011_simple_hedging_time_exit.py",
+      "line_count": 440,
+      "sha256": "91b54601f61e605e484e2771e1058f47e4e4c2e6bfd5bd46ecd75550b97ccee6",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          440
+        ]
+      ],
+      "responsibility": "前值突破后按固定持有期退出的空头对冲与绩效回归",
+      "checks": [
+        "rolling 先移位",
+        "目标/挂单处理",
+        "执行统计与固定值比较"
+      ],
+      "callers_or_tests": [
+        "test_11_0011_simple_hedging_time_exit"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码已审阅；真实数据未运行。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0082_0887_cci_woodies.py",
+      "line_count": 433,
+      "sha256": "6115ef30c934e0f74542728a45d534b97871aa32bc435d349f6bb7954730b1e0",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          433
+        ]
+      ],
+      "responsibility": "多周期 CCI 交叉与保护退出的策略回归",
+      "checks": [
+        "高周期聚合的时间标签",
+        "入场和平仓",
+        "15 分钟年化系数",
+        "测试异常处理"
+      ],
+      "callers_or_tests": [
+        "run()/test_82_0082_0887_cci_woodies",
+        "合成 annualization/woodies 复现"
+      ],
+      "finding_ids": [
+        "strategies10-05",
+        "strategies10-06"
+      ],
+      "conclusion": "年化单位及测试吞掉运行异常，见关联问题。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0320_1296_center_of_gravity.py",
+      "line_count": 420,
+      "sha256": "32e72f35714a5d6646552ca611020b9684140c71fdc65434aa171b3bd928b118",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          420
+        ]
+      ],
+      "responsibility": "重心指标状态切换及双向交易的绩效回归",
+      "checks": [
+        "滞后信号和反转",
+        "十五分钟 bar 分析器年化",
+        "基准断言与运行包装"
+      ],
+      "callers_or_tests": [
+        "Returns/SharpeRatio analyzer",
+        "strategies10_annualization_repro.py"
+      ],
+      "finding_ids": [
+        "strategies10-05"
+      ],
+      "conclusion": "同一 15 分钟年化缩放问题，见 strategies10-05。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0222_1281_asimmetric_stoch_nr.py",
+      "line_count": 416,
+      "sha256": "3de1acd5bec20d6f2db9a8d0fbd1a152a90d0e6acd5c02f63f7c2c858d5489a8",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          416
+        ]
+      ],
+      "responsibility": "非对称随机指标驱动双向交易与绩效回归",
+      "checks": [
+        "指标交叉和仓位翻转",
+        "十五分钟行情的年化周期",
+        "断言有限值与活动"
+      ],
+      "callers_or_tests": [
+        "Returns/SharpeRatio analyzer",
+        "strategies10_annualization_repro.py"
+      ],
+      "finding_ids": [
+        "strategies10-05"
+      ],
+      "conclusion": "十五分钟行情套用了每分钟年化周期，见 strategies10-05。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0232_crypto_rsi.py",
+      "line_count": 380,
+      "sha256": "65856ebbdc7845201e096598dbb22b4ba926cc340f51176e1ea5e1a6f3e6876f",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          380
+        ]
+      ],
+      "responsibility": "滚动 RSI 信号与持仓回归及指标提取",
+      "checks": [
+        "滚动历史和 RSI 零损失边界",
+        "信号交易及固定数值断言"
+      ],
+      "callers_or_tests": [
+        "test_233_0232_crypto_rsi",
+        "strategies10_rsi_repro.py"
+      ],
+      "finding_ids": [
+        "strategies10-04"
+      ],
+      "conclusion": "无损失窗口 RSI 被反转至 0，见 strategies10-04。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_16_cb_strategy.py",
+      "line_count": 373,
+      "sha256": "585d5fabc0e10562104cfee3d059561f102f491e48bb97a481669eda01984ef3",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          373
+        ]
+      ],
+      "responsibility": "可转债多因子与多资产持仓及固定收益回归",
+      "checks": [
+        "指标预热、资产时钟",
+        "退出和未来 bar 访问",
+        "成交与账户权益断言"
+      ],
+      "callers_or_tests": [
+        "test_cb_intraday_strategy",
+        "strategies10_bond_repro.py"
+      ],
+      "finding_ids": [
+        "strategies10-03"
+      ],
+      "conclusion": "提前访问未来 bar 决定退出，见 strategies10-03。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/test_36_macd_atr_strategy.py",
+      "line_count": 290,
+      "sha256": "182b901cfc5ac0b031baf2b1ba54ce4b48b01446107abba444fcee89fd5e6b6f",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          290
+        ]
+      ],
+      "responsibility": "MACD 交叉入场及 ATR 跟踪退出双模式回归",
+      "checks": [
+        "当前行情计算止损并根据成交状态管理",
+        "计数及收益基线"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 测试及目标仓位 helper"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查测试，不运行真实行情。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0060_turbulence_index_strategy.py",
+      "line_count": 263,
+      "sha256": "7e39f14100af5cb981d468dcf98636eef3b9531829f99d06aff8277cea7cedfb",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          263
+        ]
+      ],
+      "responsibility": "按历史收益计算 Mahalanobis 动荡度并按状态配置目标权重",
+      "checks": [
+        "协方差与分位数仅用当时以前数据",
+        "高动荡 EEM=0 时目标数量",
+        "收益与交易基线"
+      ],
+      "callers_or_tests": [
+        "本文件 pytest 测试及目标仓位 helper"
+      ],
+      "finding_ids": [
+        "strategies10-02"
+      ],
+      "conclusion": "同一零权重尘埃仓位缺陷见 strategies10-02。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0055_som_investment_strategy.py",
+      "line_count": 252,
+      "sha256": "e89ba437716bd120f57f73a7729837c7c52f4a130d29ab930d8cccc64e192297",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          252
+        ]
+      ],
+      "responsibility": "多资产滚动特征、SOM 聚类及目标仓位再平衡",
+      "checks": [
+        "特征仅使用截至当前窗口",
+        "组合目标权重与清仓",
+        "实际交易数和固定基准"
+      ],
+      "callers_or_tests": [
+        "pytest 测试及内存替身，无真实数据"
+      ],
+      "finding_ids": [
+        "strategies10-02"
+      ],
+      "conclusion": "目标权重为零仍保留仓位，见 strategies10-02。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_67_two_period_rsi_strategy.py",
+      "line_count": 231,
+      "sha256": "d306a63884b6db289cf3fe410b93dee7115efd31e300c037e11a63e1d40f0e16",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          231
+        ]
+      ],
+      "responsibility": "双周期 RSI 与长短 SMA 的择时回归",
+      "checks": [
+        "对齐策略定义、委托状态和双 runonce 的固定基准"
+      ],
+      "callers_or_tests": [
+        "pytest 测试及内存替身，无真实数据"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查源码和断言；未读取真实数据。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0013_0003_vr_breakdown_level.py",
+      "line_count": 208,
+      "sha256": "e66e59b44d0facebf281378936a32637882acbcdc12f8ee4b0e5151accbce433",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "responsibility": "前一根高低价突破挂单与止损止盈 OCO 保护",
+      "checks": [
+        "通知 clone 身份、委托取消、资金和成交断言"
+      ],
+      "callers_or_tests": [
+        "相应 pytest 回测，数据在本轮未读取"
+      ],
+      "finding_ids": [
+        "strategies10-01"
+      ],
+      "conclusion": "订单通知对象身份错误，见 strategies10-01。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_73_simple_rsi_strategy.py",
+      "line_count": 189,
+      "sha256": "837c55577e0f9e7aa3662f240f3fe67f65743b593287c06e454636274c50de92",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          189
+        ]
+      ],
+      "responsibility": "RSI 超买超卖与 EMA 趋势筛选的回归策略",
+      "checks": [
+        "指标和成交计数、挂单互斥、runonce 双模式基准"
+      ],
+      "callers_or_tests": [
+        "相应 pytest 回测，数据在本轮未读取"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查策略和断言，未运行真实数据。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/test_103_stochastic_strategy.py",
+      "line_count": 170,
+      "sha256": "0c306de3e5c7aab516d5924e3f301fc9f8917fbdc5d3d41a925264283a90d818",
+      "status": "reviewed",
+      "batch": "strategies10",
+      "read_ranges": [
+        [
+          1,
+          170
+        ]
+      ],
+      "responsibility": "随机指标 K/D 交叉并带超买超卖门槛的回归策略",
+      "checks": [
+        "指标预热、委托状态、runonce 双模式与固定结果断言"
+      ],
+      "callers_or_tests": [
+        "相应 pytest 回测，数据在本轮未读取"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查策略和断言，未运行真实数据。"
+    }
+  ],
+  "count": 48,
+  "lines": 24250,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/strategies10-rules.json",
+  "status": "stopped_by_user_scope_change",
+  "findings": [
+    {
+      "id": "strategies10-01",
+      "title": "突破策略按对象身份匹配订单通知，成交后止损止盈不创建",
+      "path": "tests/functional/strategies/trend_following/test_0013_0003_vr_breakdown_level.py",
+      "start_line": 116,
+      "end_line": 124,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "买入或卖出突破委托成交，BackBroker 返回订单通知时使用 order.clone()。",
+      "call_chain": "BackBroker.notify → order.clone → Strategy.notify_order → order is self.buy_stop / self.sell_stop，身份判断均失败，_submit_exit_orders 从不调用。",
+      "evidence": "纯内存五根 OHLC 的真实 Cerebro 复现完成买单 ref=1 时通知不是 entry 对象，持仓为 1，stop_order 和 tp_order 均为 None。原测试仅断言一笔买入且零平仓，恰好将缺少止损止盈固化为基线。",
+      "impact": "回归策略的止损及止盈不会建立，测试不能检验声明的保护逻辑；其他分支的退出状态匹配也使用相同身份比较。",
+      "fix": "使用 order.ref 或稳定身份匹配通知并正确清理各订单；把基线改为验证开仓后保护单实际创建及不同价路径触发 OCO 平仓。",
+      "acceptance": "纯合成行情覆盖买卖入场、止损和止盈先触发，以及 OCO 另一腿取消；runonce 双模式或明确限制；断言成交数和仓位，避免仅固定结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_vr_repro.py"
+    },
+    {
+      "id": "strategies10-02",
+      "title": "SOM 组合的零目标仓位被提升为 0.01，淘汰资产无法清仓",
+      "path": "tests/functional/strategies/others/test_0055_som_investment_strategy.py",
+      "start_line": 146,
+      "end_line": 148,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "再平衡中某资产未被选中，目标百分比设为 0。",
+      "call_chain": "next 将非 selected 资产 target_pct 设为 0 → _target_size 计算零 → max(0.01, 0) → order_target_size 将目标设为 0.01。",
+      "evidence": "合成 broker 资产 10000、价格 100，调用真实 _target_size(0) 返回 0.01；正常 25% 返回 25。原测试固定断言 trade_count=0，与从不归零的持仓行为一致，但未测试清仓。 同样实现存在于 tests/functional/strategies/others/test_0060_turbulence_index_strategy.py:163-165，且高动荡配置 EEM 目标为零。",
+      "impact": "每个未选资产会保留或首次买入 0.01 的残余仓位，扭曲组合权重与交易统计；回归结果无法验证策略宣称的持仓选择。",
+      "fix": "在零目标权重时返回精确 0，仅对非零目标按最小手数规则处理，避免给没有持仓的资产创建尘埃订单。 两份 helper 均需修正。",
+      "acceptance": "合成多资产再平衡：未选且空仓保持 0；已持有但被剔除完整清仓；选中资产的最小下单单位和买卖目标明确。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_som_repro.py"
+    },
+    {
+      "id": "strategies10-03",
+      "title": "可转债测试根据未来两根 bar 是否存在提前平仓",
+      "path": "tests/functional/strategies/misc/test_16_cb_strategy.py",
+      "start_line": 169,
+      "end_line": 175,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "已持仓的债券数据接近该序列末尾，策略 next 在当前时点通过 data.open[2] 判断将来是否有 bar。",
+      "call_chain": "Cerebro 默认 preload → ConvertibleBondIntradayStrategy.next 检查 data.open[2] → 未预载两根未来 bar 即下平仓单。",
+      "evidence": "两份合成 feed 前 50 根 OHLC 完全相同，长度分别为 50 和 52；真实 Cerebro runonce=True 在第 49 根仅短数据触发平仓，长数据不触发。不存在任何当时可观察差异；未读取真实行情。",
+      "impact": "策略使用全样本尾部长度提前获知未来是否还有数据，造成样本依赖的回测结果及非因果提前退出；固定收益断言无法发现。另在 233 行提前读 open[1] 作为入场价，应改用成交回报。",
+      "fix": "按历史时点可获得的到期/交易日历或显式公开生命周期事件决定退出；实际入场价来自 notify_order 成交，不能访问未来线。",
+      "acceptance": "同一前缀但未来数据不同的合成行情，在相同时点策略动作一致；测试实际成交价、到期已知/未知、runonce 与逐步模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_bond_repro.py"
+    },
+    {
+      "id": "strategies10-04",
+      "title": "连续上涨时 RSI 被计算为 0 并误发超卖买入信号",
+      "path": "tests/functional/strategies/mean_reversion/test_0232_crypto_rsi.py",
+      "start_line": 90,
+      "end_line": 96,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "最近 RSI 窗口有上涨但无任何下跌，avg_gain>0 且 avg_loss=0。",
+      "call_chain": "prepare_crypto_rsi_features 将零 avg_loss 替换为 inf → RS=avg_gain/inf=0 → RSI=0 → signal=1 → CryptoRsiStrategy 买入。",
+      "evidence": "20 根单调上升的合成价格、period=14：实际 RSI 0、signal 1；标准定义在有收益且无损失时 RSI 为 100。",
+      "impact": "本应识别的极强上涨趋势被标为极度超卖，生成方向相反信号；固定历史数据指标基线无法验证该边界。",
+      "fix": "分别处理零损失正收益窗口为 RSI=100、零收益正损失为 0 和全平窗口的约定值，其他窗口按正常比值。",
+      "acceptance": "单调上涨/下跌/恒定/混合序列按明确 RSI 合同检验数值与信号，重新验证回测基线。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_rsi_repro.py"
+    },
+    {
+      "id": "strategies10-05",
+      "title": "十五分钟策略按每分钟周期数年化收益和夏普",
+      "path": "tests/functional/strategies/mean_reversion/test_0222_1281_asimmetric_stoch_nr.py",
+      "start_line": 280,
+      "end_line": 284,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "配置 M15，输入 feed 为 15 分钟 bar；分析器却传 252*24*60 作为每年周期数。",
+      "call_chain": "build_cerebro → Returns 以 15 分钟期间计数但 tann 使用每分钟数；Sharpe 按每个观测报酬乘 sqrt(每分钟数)。",
+      "evidence": "相同 80 根合成 15 分钟行情，在既定 252 天×24 小时口径下比较给定 362880 和正确 24192：Sharpe 575.33 vs 148.55，年化收益 20.23% vs 1.24%。差异仅因周期系数和对应 compression。 相同问题还存在 tests/functional/strategies/mean_reversion/test_0320_1296_center_of_gravity.py:244-248。 相同问题还存在 tests/functional/strategies/trend_following/test_0082_0887_cci_woodies.py:294-299。 相同问题还存在 tests/functional/strategies/mean_reversion/test_0226_1344_three_crows_soldiers_mfi.py:288-289。",
+      "impact": "年化收益及 Sharpe 的既有固定基线偏离 15 分钟时间尺度，无法正确比较风险收益；252 天和全天时段是当前测试假设而非对真实市场交易时间的证明。",
+      "fix": "按显式所选交易日历和压缩长度推导每年的 15 分钟观测次数，同时明确设置 Sharpe compression=15。",
+      "acceptance": "合成已知 15 分钟等距收益直接比较对数收益与 Sharpe 的手算年化；同一价格路径按不同周期重采样时单位一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_annualization_repro.py"
+    },
+    {
+      "id": "strategies10-06",
+      "title": "回归测试吞掉运行入口的 NameError 而显示通过",
+      "path": "tests/functional/strategies/trend_following/test_0082_0887_cci_woodies.py",
+      "start_line": 389,
+      "end_line": 396,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "run() 获取指标之后调用不存在的 print_report（第 331 行），测试 wrapper 已经捕获 metrics。",
+      "call_chain": "test_82_0082_0887_cci_woodies → _invoke_strategy_main → run → extract_metrics 捕获 → print_report NameError → except Exception 因已有 metrics 静默吞掉。",
+      "evidence": "替换 loader、Cerebro 和 metrics 为纯内存替身：直接 run 抛 NameError: print_report not defined；运行相同测试函数却通过全部指标断言。",
+      "impact": "策略运行入口实际异常退出而功能回归显示成功，掩盖指标提取之后的错误。",
+      "fix": "实现所需报告函数或删除无效调用；测试不得在捕获指标后吞掉普通异常，并恢复真实入口成功返回断言。",
+      "acceptance": "合成替身注入任意后置异常时测试失败；真实入口正常返回完整结果并完成数值断言。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_woodies_repro.py"
+    },
+    {
+      "id": "strategies10-07",
+      "title": "MFI 空头的 70 线退出方向与策略合同相反",
+      "path": "tests/functional/strategies/mean_reversion/test_0226_1344_three_crows_soldiers_mfi.py",
+      "start_line": 194,
+      "end_line": 197,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "策略持有空头，前一根 MFI 80，当前 MFI 60，下穿 70；或前一根 60、当前 80 上穿 70。",
+      "call_chain": "ThreeCrowsSoldiersMFIStrategy.next 在空头分支用 mfi_1 >70 and mfi_2 <70 判断，检测上穿而不是声明的下穿。",
+      "evidence": "直接调用真实 next 并用合成线数据：80→60 不平仓，60→80 却平仓；文件 27、85 行明确空头向下穿 70 时退出。",
+      "impact": "本应退出的空头继续持有，反向上穿时提前退出，固定历史回归将错误方向固化。",
+      "fix": "将 70 线空头条件改成当前值低于 70 且前值高于 70，明确等于边界。",
+      "acceptance": "合成 MFI 路径覆盖 70、30 两阈值的上下穿和未穿，校验空头仅按声明的下穿平仓；重新验证历史基线。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_mfi_repro.py"
+    },
+    {
+      "id": "strategies10-08",
+      "title": "周度调仓标志由于 PeriodIndex.shift 语义而每日触发",
+      "path": "tests/functional/strategies/asset_allocation/test_0004_volatility_managed_portfolio_gold.py",
+      "start_line": 131,
+      "end_line": 133,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "rebalance_frequency=weekly 且输入为每日 DatetimeIndex。",
+      "call_chain": "prepare_volatility_managed_features 将 DatetimeIndex 转 PeriodIndex → week_key.shift(1) 将每个值加一周 → 与原值比较每行都不等 → 每根 bar 标记 rebalance。",
+      "evidence": "合成 10 个交易日、vol_window=3 的行情，真实函数输出的所有 7 个预热后日期均为 rebalance_signal=1，包括同一周的周二至周五。",
+      "impact": "配置声称每周调仓，实际在目标变化时每天可能提交调整订单，导致交易成本和收益基线与声明策略不同。",
+      "fix": "比较每一行与前一行的周周期（通过 Series.shift 保留索引），并定义首个有效数据日的处理。",
+      "acceptance": "以跨两周合成日线断言每周首个可交易日一次信号，覆盖周一假日、预热截止和月度/日度设置。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies10_weekly_repro.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0027_mean_reversion_across_markets.py",
+      "line": 325,
+      "detail": "无平仓时将 rebalance_count 作为 total_trades，缺乏回测消费者合同证据，暂列疑点。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_vr_repro.py",
+      "result": "仅合成 OHLC；真实引擎完成买单后没有建立止损/止盈。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_som_repro.py",
+      "result": "合成 broker：目标 0 映射为 0.01。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_bond_repro.py",
+      "result": "50/52 根相同前缀的合成行情在第 49 根产生不同平仓决策。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_rsi_repro.py",
+      "result": "单调上涨合成序列得到 RSI=0、买入 signal=1。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_annualization_repro.py",
+      "result": "合成 15 分钟输入用每分钟和每 15 分钟系数分别得到不同 Sharpe、年化收益。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_woodies_repro.py",
+      "result": "合成替身直接运行抛 NameError，回归测试函数仍通过。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_mfi_repro.py",
+      "result": "合成 MFI 80→60 不平空而 60→80 平空。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies10_weekly_repro.py",
+      "result": "合成交易日每根有效 bar 均标记调仓；命令在范围变更消息到达时已结束。"
+    }
+  ],
+  "gaps": [
+    "用户最新要求不再审查 tests 文件；尚未审的策略测试均标记 excluded_by_user。",
+    "已审查及其合成复现保留，用户可自行决定是否采用；未读取真实行情、账户、网络。"
+  ]
+}

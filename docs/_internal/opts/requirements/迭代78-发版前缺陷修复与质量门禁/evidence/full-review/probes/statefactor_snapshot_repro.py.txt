@@ -1,0 +1,14 @@
+from tempfile import TemporaryDirectory
+from uuid import uuid4
+from types import SimpleNamespace
+from collections import defaultdict
+from backtrader.brokers.btapi_state.snapshot import PositionSnapshotStore
+from backtrader.brokers.btapibroker._direct_recovery import _direct_load_local
+from backtrader.position import Position
+with TemporaryDirectory(dir='/tmp/backtrader-ocr-full-20261130') as d:
+ s=PositionSnapshotStore(d); uid=str(uuid4()); h='a'*64
+ data={'mode':'live','strategy_uuid':uid,'account_hash':h,'exchange_name':'CTP___FUTURE','trading_day':'20261130','positions':{'rb':{'long':{'total':1,'today':1,'yesterday':0},'short':{'total':0,'today':0,'yesterday':0},'net':float('nan')}},'local_seq_high':0,'position_prices':{'rb':{'long':float('nan'),'short':float('inf')}}}
+ s.write(data); got=s.read_for_live(h,'CTP___FUTURE',strategy_uuid=uid)
+ b=SimpleNamespace(long_positions=defaultdict(Position),short_positions=defaultdict(Position),_direct_split_of=lambda symbol:{'today':{},'yesterday':{}})
+ _direct_load_local(b,got['positions'],got['position_prices'],'20261130','20261130')
+ print('stored net:',got['positions']['rb']['net'],'stored long price:',got['position_prices']['rb']['long'],'restored long:',b.long_positions['rb'].size,'at price:',b.long_positions['rb'].price)

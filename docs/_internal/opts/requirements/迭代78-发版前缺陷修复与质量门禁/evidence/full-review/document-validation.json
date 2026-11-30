@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "documents": 5,
+  "active_scope": 1033,
+  "new_findings": 157,
+  "task_cards": 196,
+  "probes_with_archive": 118,
+  "unique_probe_texts": 105,
+  "issues": [],
+  "windows_powershell_5_1": "NOT_RUN",
+  "product_tests_after_scope_change": "NOT_RUN",
+  "doc_review_corrections": [
+    "I78-33前置覆盖新增任务",
+    "Gateway任务owner归属",
+    "F78-139影响证据收窄",
+    "沿用记录与探针归档可追溯",
+    "合同改进与缺陷负控区别"
+  ]
+}

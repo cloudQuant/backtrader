@@ -1,0 +1,11 @@
+import ast
+from pathlib import Path
+import pandas as pd
+import numpy as np
+import backtrader as bt
+path='examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_train.py'
+tree=ast.parse(Path(path).read_text()); nodes=[x for x in tree.body if isinstance(x,(ast.FunctionDef,ast.ClassDef)) and x.name in ('BollingerBandStrategy','run_backtest')];ns={'bt':bt,'np':np,'pd':pd,'__name__':'demo_probe'}
+import sys,types
+module=types.ModuleType('demo_probe');sys.modules['demo_probe']=module;module.__dict__.update(ns);exec(compile(ast.Module(body=nodes,type_ignores=[]),path,'exec'),module.__dict__)
+x=100+10*np.sin(np.arange(100)/2);df=pd.DataFrame({'open':x,'high':x+1,'low':x-1,'close':x,'volume':1},index=pd.date_range('2025-01-01',periods=100,freq='15min'))
+r=module.run_backtest(df,period=5,devfactor=0.5);print('trades',r['total_trades'],'sharpe',r['sharpe_ratio'])

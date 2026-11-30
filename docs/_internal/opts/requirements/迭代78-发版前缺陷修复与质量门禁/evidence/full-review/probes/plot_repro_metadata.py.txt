@@ -1,0 +1,4 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.bokeh.tabs.metadata import MetadataTab
+p=[1,2,3]; f=pd.DataFrame({'open':p,'high':p,'low':p,'close':p,'volume':[0]*3},index=pd.date_range('2020-01-01',periods=3));c=bt.Cerebro();c.addstrategy(bt.Strategy);c.adddata(bt.feeds.PandasData(dataname=f));s=c.run()[0];m=MetadataTab._collect_metadata(s);print({k:m[k] for k in ('Start Date','End Date','Total Bars')})

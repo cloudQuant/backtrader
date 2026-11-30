@@ -1,0 +1,32 @@
+import hashlib, json, tempfile
+from pathlib import Path
+from scripts import benchmark_factor_research_pair as pair
+
+root=Path(tempfile.mkdtemp(prefix='scripts_research_pair_',dir='/tmp/backtrader-ocr-full-20261130'))
+inputs=root/'data'; (inputs/'_metadata').mkdir(parents=True)
+(inputs/'_metadata'/'manifest.json').write_text('{}')
+csv=inputs/'asset.csv'; csv.write_text('price\n1\n')
+roots={}
+for side in ('baseline','candidate'):
+    p=root/side; (p/'backtrader').mkdir(parents=True); (p/'backtrader'/'__init__.py').write_text('')
+    roots[side]=p
+observed=[]
+pair._dependency_snapshot=lambda: {'synthetic':True}
+def inspect(p,name,*args,**kwargs):
+    return {'root':str(p),'source_revision':'synthetic','source_hashes':{'x':'constant'},'effective_configs':{'025':{}},'entrypoints':{'025':{'save_mode':'factor_panel_csv','options':{'--no-charts':True}}},'module_probe':{'returncode':0,'modules':{'backtrader':str(p/'backtrader'/'__init__.py'),'research':str(p/'backtrader'/'__init__.py')}}}
+pair._inspect_side=inspect
+pair._source_manifest=lambda root:{'x':'constant'}
+def run(**kw):
+    observed.append((kw['kind'], kw['side'],hashlib.sha256(csv.read_bytes()).hexdigest()))
+    if len(observed)==1:
+        csv.write_text('price\n999\n')
+    return {'kind':kw['kind'],'side':kw['side'],'example':kw['example'],'validation':{'status':'OK','problems':[]},'wall_s':1.,'cpu_tree_s':1.,'peak_rss_tree_bytes':1}
+pair._run_case=run
+out=root/'out'
+rc=pair.main(['--baseline-root',str(roots['baseline']),'--candidate-root',str(roots['candidate']),'--data-dir',str(inputs),'--output',str(out),'--symbols','500','--groups','3','--example','025'])
+payload=json.loads((out/'benchmark.json').read_text())
+print('rc=',rc,'status=',payload['status'],'formal=',payload['sample_scope']['formal_eligible'])
+print('observed input hashes=',observed[:2])
+print('input metadata keys=',list(payload['input']))
+assert observed[0][2] != observed[1][2]
+assert rc == 0 and payload['status']=='OK'

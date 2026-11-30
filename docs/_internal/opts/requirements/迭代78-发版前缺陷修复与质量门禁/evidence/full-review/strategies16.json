@@ -1,0 +1,457 @@
+{
+  "batch": "strategies16",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0279_1031_color_zerolag_rsi_osma.py",
+      "line_count": 806,
+      "sha256": "af0d8ecec96f46f3a9477dec683692ea2fedc9079ac075f2415149eaf4d4c22e",
+      "status": "partial_review",
+      "batch": "strategies16",
+      "read_ranges": [
+        [
+          1,
+          806
+        ]
+      ],
+      "responsibility": "多周期 RSI 振荡器和双时间框架策略的内联回归",
+      "checks": [
+        "已阅读全文并初步核对指标权重、数据重采样、下单及回归断言；疑点尚未复现或独立确认"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "用户缩小范围后停止，未完成复核"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0070_0241_exp_braintrend2_absolutelynolaglwma_x2macandle_mmrec.py",
+      "line_count": 767,
+      "sha256": "7a80121ceb0cc269d0046201d58c33b175b81603e6b62504a6623adc9a33b936",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0301_1241_buysell.py",
+      "line_count": 738,
+      "sha256": "24388910983c7c48260cbc074d313092f7aad90fbf1e4c92e01559b1654edae0",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0188_0239_bars_alligator.py",
+      "line_count": 719,
+      "sha256": "99ffc4f0262742d2301d39e48c7df9b75b3a92b5cfdc6a53b62b7206faa4631e",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/volume_system/test_0006_ergodic_ticks_volume_indicator.py",
+      "line_count": 697,
+      "sha256": "6ee5276936556251fc9030864edbfac90da7401c8be93b10e0bb7d2c552dd70e",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0111_0350_exp_ultraabsolutelynolaglwma.py",
+      "line_count": 690,
+      "sha256": "ef4c8e5cc9e7b8c5d039f46712fb954ae0168b8f248298b849751dafb657aadc",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0309_1215_super_woodies_cci.py",
+      "line_count": 662,
+      "sha256": "2d0540812df78ffdfeba112688f732c36fa8d8da159b698ecfcb0bda512bd685",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0275_1013_dinapoli_stochastic.py",
+      "line_count": 657,
+      "sha256": "15492b6b29541e074441b7e668b370dab05a5e1f044726ec70f3665bfb1db05c",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0185_0950_anchoredmomentumcandle.py",
+      "line_count": 641,
+      "sha256": "b3826c20658b721f964e09e64949db06d3da717e18b58bab8beaf58c36cc4d93",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0036_0451_macd_ea.py",
+      "line_count": 632,
+      "sha256": "fb9525df6b2e7d43c42e6210e74ec6beff8fa96fff90b381b2daeddcd32c6435",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0026_0252_ravi_ao.py",
+      "line_count": 620,
+      "sha256": "4638a2686a7786e883f749b8c8fb6a67d9bd788e23e7c497d796029dae28cb18",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0007_copula_pairs_trading.py",
+      "line_count": 609,
+      "sha256": "c61ad05920971e00690bc72a8326495ea061e0ea3ca3195a17900512974a4fc3",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0150_0694_10pips_once_a_day_opposite_last_n_hour_trend.py",
+      "line_count": 601,
+      "sha256": "9eca085fa7451610ce37dca264c71bcb62bf1c2fba181753f818f04171cbef11",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0001_gold_tactical_allocation.py",
+      "line_count": 590,
+      "sha256": "c9b56a2dea39adab76756f49c0b13e24735e2fd993f38e40acb9648bbe82bb3c",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0004_gold_multi_pair_trading.py",
+      "line_count": 588,
+      "sha256": "ac681b3dffd7d243d2c28a1d7e1b9cf9c786e528d3c8954b4fd217a68b525872",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0014_52week_high_effect.py",
+      "line_count": 574,
+      "sha256": "710475deebb648cb55514b8dda5dfe93d2ab1de31b57ba2d49f8ec926ffd4bf8",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0006_trend_equity_primer.py",
+      "line_count": 574,
+      "sha256": "f42425fab02eb7fd965032cb3cc74f3909b7bad69cf4c5612f4f753a913c8b47",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0022_0016_gold_fomc_effect.py",
+      "line_count": 557,
+      "sha256": "0130b99a21924e2b41b3de3e24580879c7eba7230b872fc9c54b1cd8af92eb64",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/grid_trading/test_0009_1198_martgreg.py",
+      "line_count": 556,
+      "sha256": "05e96fdaf55eacf654187ff4bd350deeff3d7033c950bb38a97a21f1c358dfe0",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0153_0721_macd_pattern_trader_all.py",
+      "line_count": 543,
+      "sha256": "5eec3dbb4fc0aadb522fe16f9972d32e074d9fc6caadd6174cf7abf847b8a5f8",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0281_1144_20_200_expert_v4_2_ants.py",
+      "line_count": 536,
+      "sha256": "87f1792031c322d8c70971a4bd1617a734ec67349a6265cc0243a978c24ba1ea",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0017_roc_mean_reversion.py",
+      "line_count": 528,
+      "sha256": "d30b6429295a0d395ef08b5f6e4ff93f530e48bbf2d9db8a5102ed0a0cb80b72",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0023_modified_hikkake.py",
+      "line_count": 527,
+      "sha256": "591520803228ea0523aa861ccea1d611db13b112fbd7a1b9e6e303ef106a9dd2",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0204_1146_t3ma_mtc.py",
+      "line_count": 514,
+      "sha256": "cbdb91367b4c4a2c1fcac1ab37014f5ca60d8b6d737d3d5a955ea293c25c2805",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0267_0879_irsisign.py",
+      "line_count": 509,
+      "sha256": "0e28a7943c519ab0e238fd49dcfda3c43949328f5a829d8a9ab9defc46a654fa",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0029_0916_karacatica.py",
+      "line_count": 505,
+      "sha256": "895bf7fb8375f73d6aad127e5dc251de206beeba5b5a3417b1b93f85713e52f1",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0024_1324_hammer_mfi.py",
+      "line_count": 494,
+      "sha256": "5c00af006c210b3aeb1f4f664d7268f3781878157c552109757203800fe2131a",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0030_rsi_mean_reversion.py",
+      "line_count": 493,
+      "sha256": "818d4c6a79ad856364127c209e23e016e14a4d84bcd5f132defd56847e1e4469",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0233_0708_robot_macd.py",
+      "line_count": 482,
+      "sha256": "43fbfd685bf09b85a46cc03a9b35b01141ddf92e1376e1c83f46dd120d76638a",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0265_0876_istochkomposter.py",
+      "line_count": 479,
+      "sha256": "bd66ec84c55a10a9b8698f498ba2c5560154b2397a808ee84ace38e5eb0b3c52",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0025_0282_avoid_earnings_strategy.py",
+      "line_count": 471,
+      "sha256": "6243d319df336ada0708abc5cdc2bb59fd5be51f4e78ed0722e054bd7cd4d668",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0228_1346_three_crows_soldiers_stoch.py",
+      "line_count": 468,
+      "sha256": "52c649311d4282367c5cebd9623700244e49ee1c224ab6c286ac7d3979a107fe",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0217_1200_night_ea.py",
+      "line_count": 456,
+      "sha256": "400b8e367b9e515c7365ac5ac4ff408abf7eabe84886d72b870b1f6123ad1d05",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0008_market_timing_indicator_comparison.py",
+      "line_count": 453,
+      "sha256": "0de0e9b0fd85c3a4e4529f9b0643243bb5cf8c84e58740d0524df6e62e2634f7",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0241_0756_go.py",
+      "line_count": 448,
+      "sha256": "16d45fbaec42ad3045e8a14b4cfad809a0d862e71d19245c5503c0808faa5fa6",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0214_0582_intersection_2_ima.py",
+      "line_count": 441,
+      "sha256": "8b6ded4b5d9ed9d36adf18cf8de38dd9ef9eb5428f09549ce7ce6eb8051774a2",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0169_1340_engulfing_mfi.py",
+      "line_count": 431,
+      "sha256": "fac8e948a70c6f1a0bd7913d28282570f9578a5f9c319acc7e1c8a7fc9a14061",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0020_volatility_based_allocation_strategy.py",
+      "line_count": 423,
+      "sha256": "f636a411f4313a2a6ec36df589b7ef1057e53dfce738c9694b119de9268da33a",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0159_1317_darkcloud_stoch.py",
+      "line_count": 411,
+      "sha256": "6548ac1a7c0e3c4566864f62b064ed132f272e9521882ea1faccb13e87f2de2e",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/pivot_fibonacci_system/test_0003_pivotheiken_3.py",
+      "line_count": 388,
+      "sha256": "ac555d978475854c743d6eab6258a27e20758c76ac794516f50c2ca3fba2c725",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0006_mixture_model_bottom_prediction.py",
+      "line_count": 357,
+      "sha256": "997523f9eef1694c1394c0b85373bbc978c9c66235299b09345b5ea029b23fa8",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/test_88_supertrend_indicator_strategy.py",
+      "line_count": 304,
+      "sha256": "fff418cdf267e4a745dccbce94389f322f68b7879c6cd3d6e28d49371fe152e8",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/time_based/test_119_data_replay_ema.py",
+      "line_count": 259,
+      "sha256": "dad6552a8ddaaceef01309c4dcad4f586b24b2970a3c8c14caebcca5be359bae",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_96_ichimoku_cloud_strategy.py",
+      "line_count": 255,
+      "sha256": "91b473f982c6a189f4d92c7739624474df9612c8afc00db851886b7d4cbff016",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/breakout/test_66_donchian_channel_strategy.py",
+      "line_count": 227,
+      "sha256": "64acac5ee85c9546f4d08f15e148a5402fe20428a5e88e45572a29c250098dde",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0066_macro_data_strategy.py",
+      "line_count": 215,
+      "sha256": "520abce08e9d3251b4068c8aade9f2cd5aba9240980a67fdcb9523e9ff170156",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/test_70_keltner_channel_strategy.py",
+      "line_count": 181,
+      "sha256": "7f7bd7cf3df7aaffb87c79ce3dd95f05ef9a0f570b09abaf993d5abc4d64a190",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0247_0819_i4_drf_v2.py",
+      "line_count": 177,
+      "sha256": "486e450eabb8c09117868b237c982fc6b69f1e7c23e42246bb77f909b757102b",
+      "status": "excluded_by_user",
+      "batch": "strategies16",
+      "read_ranges": [],
+      "conclusion": "用户要求不审核 tests 文件"
+    }
+  ],
+  "findings": [],
+  "uncertain": [],
+  "checks": [],
+  "gaps": [
+    "用户要求不审核 tests 文件，剩余 47 文件未审；首文件仅初读，未完成复核。",
+    "原计划的 tests 文件审查已经停止。"
+  ]
+}

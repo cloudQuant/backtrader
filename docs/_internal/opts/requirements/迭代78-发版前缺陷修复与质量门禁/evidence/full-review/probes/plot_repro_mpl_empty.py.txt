@@ -1,0 +1,10 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot
+import pandas as pd
+import backtrader as bt
+from backtrader.plot.plot import Plot
+def feed(ds,p):return bt.feeds.PandasData(dataname=pd.DataFrame({'open':p,'high':p,'low':p,'close':p,'volume':[0]*len(p)},index=pd.to_datetime(ds)))
+c=bt.Cerebro(stdstats=False);c.addstrategy(bt.Strategy);c.adddata(feed(['2020-01-01','2020-01-02'],[1,2]),name='early');c.adddata(feed(['2020-01-01','2020-01-02','2020-01-03','2020-01-04'],[1,2,3,4]),name='late');s=c.run(runonce=False)[0]
+try: Plot().plot(s,start=2,end=4,iplot=False)
+except Exception as e: print(type(e).__name__,e);raise

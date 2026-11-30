@@ -1,0 +1,12 @@
+import importlib.util
+import numpy as np
+from pathlib import Path
+from backtrader.brokers.matching.examples import BasisAlphaQuoteBuilder
+p=Path('examples/backtest/003_hft_notebook_examples/prepare_data.py')
+spec=importlib.util.spec_from_file_location('prepare_data_demo',p)
+m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+t,v=m._resample_last([(1_000_000_001,100.0),(1_090_000_000,200.0)])
+b=BasisAlphaQuoteBuilder(precompute_data=np.array([[float(t[0]), v[0],0.0]]))
+b._advance(1_010_000_000)
+print('BUCKET',t.tolist(),v.tolist(),'DECISION',1_010_000_000,'LAST_SPOT',b.last_spot)
+print('DEFAULT_DATE',m._build_parser().parse_args([]).btc_date)

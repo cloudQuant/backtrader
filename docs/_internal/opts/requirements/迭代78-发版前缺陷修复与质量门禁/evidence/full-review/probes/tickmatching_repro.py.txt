@@ -1,0 +1,34 @@
+from types import SimpleNamespace
+from backtrader.brokers.tickbroker import TickBroker
+from backtrader.brokers.mixbroker import MixBroker
+from backtrader.events import TickEvent,BarEvent,OrderBookSnapshot
+from backtrader.order import Order
+
+d=SimpleNamespace(_name='S',symbol='S')
+for mode in ['net','dual_side']:
+ b=TickBroker(cash=100,position_mode=mode)
+ kw={} if mode=='net' else {'position_side':'long','offset':'open'}
+ o=b.buy(None,d,size=2,exectype=Order.Market,**kw)
+ b.process_tick(TickEvent(timestamp=1,symbol='S',price=100,volume=5))
+ print('margin',mode,o.getstatusname(),b.getcash(),b.getposition(d).size)
+
+b=MixBroker(default_sma_period=3,max_bar_history=30)
+for n in range(1,21):
+ b.process_bar(BarEvent(timestamp=n,symbol='S',open=n,high=n,low=n,close=n,volume=1))
+print('sma20',b.get_context().get_sma('S',20),'expected',10.5)
+
+b=TickBroker(cash=1000)
+o=b.buy(None,d,size=1,price=101,plimit=103,exectype=Order.StopLimit)
+b.process_orderbook(OrderBookSnapshot(timestamp=1,symbol='S',bids=[(100,5)],asks=[(102,5)]))
+print('stoplimit',o.getstatusname(),o.executed.size)
+
+class Impact:
+ def calculate_impact(self,price,size): return 10
+b=TickBroker(cash=1000,enable_impact=True,impact_model=Impact())
+o=b.buy(None,d,size=1,price=101,exectype=Order.Limit)
+b.process_orderbook(OrderBookSnapshot(timestamp=1,symbol='S',bids=[(99,5)],asks=[(100,5)]))
+print('limit impact',o.getstatusname(),o.executed.price)
+b=TickBroker(cash=1000)
+o=b.buy(None,d,size=2,price=101,exectype=Order.Limit,time_in_force='FOK')
+b.process_orderbook(OrderBookSnapshot(timestamp=1,symbol='S',bids=[(99,5)],asks=[(100,1)]))
+print('fok no exchange',o.getstatusname(),o.executed.size)

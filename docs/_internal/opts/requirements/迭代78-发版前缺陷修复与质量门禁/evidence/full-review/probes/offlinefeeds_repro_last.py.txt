@@ -1,0 +1,11 @@
+import pandas as pd
+import backtrader as bt
+class S(bt.Strategy):
+ def __init__(self): self.seen=[]
+ def next(self): self.seen.append((self.data.datetime.date().isoformat(),self.data.close[0],len(self)))
+for is_instance in [False, True]:
+ df=pd.DataFrame({'open':[1.,2.,3.], 'high':[1.5,2.5,3.5], 'low':[.5,1.5,2.5], 'close':[1.2,2.2,3.2], 'volume':[1,1,1]},index=pd.to_datetime(['2024-01-01','2024-01-02','2024-01-03']))
+ d=bt.feeds.PandasData(dataname=df)
+ d.addfilter(bt.filters.BarReplayerOpen(d) if is_instance else bt.filters.BarReplayerOpen)
+ c=bt.Cerebro(stdstats=False); c.adddata(d); c.addstrategy(S)
+ print('instance=',is_instance,'ffilters=',len(d._ffilters),'seen=',c.run(preload=False,runonce=False)[0].seen)

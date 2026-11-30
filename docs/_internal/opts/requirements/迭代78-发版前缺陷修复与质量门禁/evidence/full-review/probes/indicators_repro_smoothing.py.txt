@@ -1,0 +1,13 @@
+import backtrader as bt
+import pandas as pd
+
+class S(bt.Strategy):
+ def __init__(self):
+  self.sma=bt.ind.SMA(self.data.close,period=3)
+  self.x=bt.ind.ExponentialSmoothing(self.sma,period=3)
+ def stop(self):
+  print('minperiod',self.x._minperiod,'sma',list(self.sma.array),'smoothing',list(self.x.array))
+for once in [False,True]:
+ print('runonce=',once)
+ df=pd.DataFrame({'open':range(1,11),'high':range(1,11),'low':range(1,11),'close':range(1,11),'volume':[1]*10},index=pd.date_range('2020-01-01',periods=10))
+ c=bt.Cerebro(runonce=once,stdstats=False); c.adddata(bt.feeds.PandasData(dataname=df)); c.addstrategy(S); c.run()

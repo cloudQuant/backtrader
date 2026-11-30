@@ -1,0 +1,10 @@
+import backtrader as bt
+import pandas as pd, math
+class S(bt.Strategy):
+ def __init__(self): self.std=bt.ind.StdDev(self.data.close,period=3,movav=bt.ind.WMA)
+ def stop(self): print('stddev=',list(self.std.array))
+df=pd.DataFrame({'open':[1,2,3,4,5], 'high':[1,2,3,4,5], 'low':[1,2,3,4,5], 'close':[1,2,3,4,5], 'volume':[1]*5},index=pd.date_range('2020-01-01',periods=5))
+for mode in (False,True):
+ print('runonce=',mode)
+ c=bt.Cerebro(runonce=mode,stdstats=False); c.adddata(bt.feeds.PandasData(dataname=df)); c.addstrategy(S); c.run()
+print('expected=',math.sqrt((1*1+2*4+3*9)/6-((1+2*2+3*3)/6)**2))

@@ -1,0 +1,3 @@
+marker= TERMINAL {'final_status': 'not_found_at_venue', 'resolution_evidence': 'startup_complete_order_query', 'send_outcome': 'unknown'}
+blocked= {}
+not_found= ['d6ca28c0-be95-4f3b-bb79-213f2f7373b9']

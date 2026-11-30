@@ -1,0 +1,1495 @@
+{
+  "batch": "examples_live",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "examples/.gitignore",
+      "sha256": "3f0e2b2c80082da658eff3401d9ce213728715db1b15f2cd2376616ef8633252",
+      "line_count": 10,
+      "read_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "示例生成物和审批密钥忽略规则",
+      "checks": [
+        "检查 state、密钥和本地输出忽略范围"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/__init__.py",
+      "sha256": "225913a9f509a4d2e2a4009731a8fe0c61578645c704d50a215034e53622d7fb",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "示例包标记",
+      "checks": [
+        "检查模块初始化副作用"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "sha256": "def9090dcf0d1c6b48ce944e66da9f6e503e5c3f1793d002b7fea9b43bef977d",
+      "line_count": 1153,
+      "read_ranges": [
+        [
+          1,
+          1153
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "双品种 5 秒价差示例，含订单/仓位追踪和 bar 缓存",
+      "checks": [
+        "对样本全文核对，多份逐字节比较确认完全一致；检查价差时间对齐、订单及强制模式"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-03",
+        "examples_live-04"
+      ],
+      "conclusion": "配对 bar 不同步可产生错误信号；详见 examples_live-03"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/run.py",
+      "sha256": "ce0562771d32a3494e37010e49d84623d478de6f822c35de280cd84b0c4bd34f",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/run.py",
+      "sha256": "62d14588ecfadc75d579869f120e74e5c11137037439467738f1352a249ba40e",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/single_symbol_ma_strategy.py",
+      "sha256": "ad7808e13156de1c08940f892c2f6bdc1bc855fc7a3c0c406b6edf18ca85a594",
+      "line_count": 1038,
+      "read_ranges": [
+        [
+          1,
+          1038
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "5 秒单品种均线策略与订单状态追踪",
+      "checks": [
+        "1–7 行、851–1038 行独立阅读；8–850 行与已读 pair 文件逐字节一致；三个副本 cmp 完全一致"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendar_feed_scope.py",
+      "sha256": "68c371ea38a8c64d579edb8d4126520faf44db48b3929ff6e3cb06927f7f14fb",
+      "line_count": 191,
+      "read_ranges": [
+        [
+          1,
+          191
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "将逐品种声明校验并映射到 Feed 日历范围",
+      "checks": [
+        "检查缺失、重复、非法字段、route/合约/交易所冲突"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendar_gate.py",
+      "sha256": "99a63ffc3f65626e9fae096d306e4f66aab409ec4826a62bd59489a3a2205c1e",
+      "line_count": 172,
+      "read_ranges": [
+        [
+          1,
+          172
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "校验 direct 与 gateway 日历配置并拒绝不可用声明",
+      "checks": [
+        "检查无配置、解析异常与模拟种子分支"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendars/.lock",
+      "sha256": "99d46f2ff3a0bcaac23941096a7e34398aa8bdb2085b7dff06a3b703a37bb5f6",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开 HEAD 日历目录 review-policy 标记",
+      "checks": [
+        "核对单行 JSON schema 和目录身份字段"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅读取 HEAD 已跟踪标记，不读取本地日历数据"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendars/ctp/.lock",
+      "sha256": "d86f2a170b7748fc46b032a5d542f37fdb147acc7234ddc4bafb183e0b2e7574",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开 HEAD 日历目录 review-policy 标记",
+      "checks": [
+        "核对单行 JSON schema 和目录身份字段"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅读取 HEAD 已跟踪标记，不读取本地日历数据"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "sha256": "def9090dcf0d1c6b48ce944e66da9f6e503e5c3f1793d002b7fea9b43bef977d",
+      "line_count": 1153,
+      "read_ranges": [
+        [
+          1,
+          1153
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "双品种 5 秒价差示例，含订单/仓位追踪和 bar 缓存",
+      "checks": [
+        "对样本全文核对，多份逐字节比较确认完全一致；检查价差时间对齐、订单及强制模式"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-03",
+        "examples_live-04"
+      ],
+      "conclusion": "配对 bar 不同步可产生错误信号；详见 examples_live-03"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/run.py",
+      "sha256": "13c23388767e1eff162e70e2d9546997dd79d52a667b7774e4fd877736bbe6b6",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/run.py",
+      "sha256": "5776a8cd43ea5592c45c7c3b1c21993bdd60572b71af95d31d1f98b5d7df47e9",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/single_symbol_ma_strategy.py",
+      "sha256": "ad7808e13156de1c08940f892c2f6bdc1bc855fc7a3c0c406b6edf18ca85a594",
+      "line_count": 1038,
+      "read_ranges": [
+        [
+          1,
+          1038
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "5 秒单品种均线策略与订单状态追踪",
+      "checks": [
+        "1–7 行、851–1038 行独立阅读；8–850 行与已读 pair 文件逐字节一致；三个副本 cmp 完全一致"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/pair_mix_arbitrage_strategy.py",
+      "sha256": "bc4dd984c98d4d3dad7552a540369b727d95f78be9ae05e26f931a8069bb1419",
+      "line_count": 904,
+      "read_ranges": [
+        [
+          1,
+          904
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "混合 bar 与 tick 双腿配对套利策略",
+      "checks": [
+        "1–7、566–904 行独立阅读；8–565 行与已审 pair 基类逐行字节相同",
+        "检查 tick 分桶、逐腿委托与状态跟踪"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-02"
+      ],
+      "conclusion": "同样使用按分钟重置的 tick 分桶"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/run.py",
+      "sha256": "bf46a5972efa227a1ee551b814c706a82939f3d49f66ca94e88e77ce47316c21",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/run.py",
+      "sha256": "435d1e6de7e0e9f90a090bd2f77cc29cf6567d67e013638377b77ddb568a55ee",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/single_symbol_mix_strategy.py",
+      "sha256": "830f992df1c3c01f9d816d64173595661493d0a007278694f6e847d0cdf91b8c",
+      "line_count": 797,
+      "read_ranges": [
+        [
+          1,
+          797
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "混合 bar 信号及逐 tick 下单示例，含公共订单/持仓追踪",
+      "checks": [
+        "按分块全文检查参数、tick 分桶、平仓计划、强制进退及回报"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/run.py",
+        "公开 HEAD config.yaml 模板"
+      ],
+      "finding_ids": [
+        "examples_live-02"
+      ],
+      "conclusion": "tick 合成周期存在 examples_live-02"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/sa_dual_ma_direct/run.py",
+      "sha256": "fef40a27a5813fee6f7e7789c97511caf525de9af9b8a5e4badb301f0663d9bc",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/sa_dual_ma_direct/sa_dual_ma_strategy.py",
+      "sha256": "62b5857308594ad1f1368fdb7489b9e88bad86712860e5c9453245e40ddae724",
+      "line_count": 194,
+      "read_ranges": [
+        [
+          1,
+          194
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 双均线交叉及恢复订单跟踪",
+      "checks": [
+        "检查信号、平开委托、恢复订单以及不可用平仓视图"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "sha256": "def9090dcf0d1c6b48ce944e66da9f6e503e5c3f1793d002b7fea9b43bef977d",
+      "line_count": 1153,
+      "read_ranges": [
+        [
+          1,
+          1153
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "双品种 5 秒价差示例，含订单/仓位追踪和 bar 缓存",
+      "checks": [
+        "对样本全文核对，多份逐字节比较确认完全一致；检查价差时间对齐、订单及强制模式"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-03",
+        "examples_live-04"
+      ],
+      "conclusion": "配对 bar 不同步可产生错误信号；详见 examples_live-03"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/run.py",
+      "sha256": "548bad2f2502f2cf7971a316bfbd39d74e31cf878b149380284be976700eef30",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/run.py",
+      "sha256": "1f60d70b03378cf4a6730cd63ccbaefcabe9a20760efcc4bd2f284749890433b",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/single_symbol_ma_strategy.py",
+      "sha256": "ad7808e13156de1c08940f892c2f6bdc1bc855fc7a3c0c406b6edf18ca85a594",
+      "line_count": 1038,
+      "read_ranges": [
+        [
+          1,
+          1038
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "5 秒单品种均线策略与订单状态追踪",
+      "checks": [
+        "1–7 行、851–1038 行独立阅读；8–850 行与已读 pair 文件逐字节一致；三个副本 cmp 完全一致"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/pair_tick_arbitrage_strategy.py",
+      "sha256": "fdffb9aad1200d2b7c4cd2bd5cfce903847b176ebf380ecf2f9ff33e966c1601",
+      "line_count": 845,
+      "read_ranges": [
+        [
+          1,
+          845
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "逐 tick 单品种动量或双品种套利策略及订单跟踪",
+      "checks": [
+        "以已读 mix 策略为基准，逐项比较共同基类完整差异，独立阅读对应 direct 策略全部特有代码",
+        "逐项阅读 Gateway 对应副本的持仓读取、委托拒绝差异"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/run.py",
+      "sha256": "68258b3c8c25fb50dd889bdeed5822e9368ebe8f52d63b9883abf6bed5785578",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_single_symbol_direct/run.py",
+      "sha256": "ddd311fbbf770992521036497d910629c5f872175d919685d721356170222186",
+      "line_count": 617,
+      "read_ranges": [
+        [
+          1,
+          617
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "CTP direct 策略启动、参数和生命周期入口",
+      "checks": [
+        "完整读取基准副本，逐行字节比对本文件并逐项阅读四处策略名称差异",
+        "核对导入策略类、feed、broker、终止及错误分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已按逐行差异校验整个副本；测试未执行"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_single_symbol_direct/single_symbol_tick_strategy.py",
+      "sha256": "3be421a26194b92f621a499b46d042033f4af928fcb2190a43627bd5d9c97111",
+      "line_count": 753,
+      "read_ranges": [
+        [
+          1,
+          753
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "逐 tick 单品种动量或双品种套利策略及订单跟踪",
+      "checks": [
+        "以已读 mix 策略为基准，逐项比较共同基类完整差异，独立阅读对应 direct 策略全部特有代码",
+        "逐项阅读 Gateway 对应副本的持仓读取、委托拒绝差异"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/pair_spread_strategy.py",
+      "sha256": "a2c53e5e5d5d8677776679c2170d6d0e6954dddfbde59420df7f008ef0c1e301",
+      "line_count": 1214,
+      "read_ranges": [
+        [
+          1,
+          1214
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 双品种 5 秒价差策略",
+      "checks": [
+        "完整读取 direct 基准副本并阅读本文件的所有 diff；三个 gateway 文件逐字节完全一致",
+        "核对 Gateway 持仓读取、失败退避、委托拒绝及两腿数据时间对齐"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-03",
+        "examples_live-04"
+      ],
+      "conclusion": "与 direct 副本具有相同的不同步配对 bar 决策；位置相应后移"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/run.py",
+      "sha256": "4d57eb0fa86ff7dd9f2606906666069433fe8751eb6298e56e9d55a3acb61c49",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/run.py",
+      "sha256": "baeebfee308fb57870d7ebf826c89247489cfc9febd6d3cc95d4203f2c73978f",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/single_symbol_ma_strategy.py",
+      "sha256": "6be87ab25bb510dc81ce2f2439a02798bf07879b5cb29555be2639e5f62dd6e3",
+      "line_count": 1099,
+      "read_ranges": [
+        [
+          1,
+          1099
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 单品种 5 秒均线策略及订单持仓处理",
+      "checks": [
+        "完整读取 direct 基准并逐项检查本文件全量差异；三个 gateway 副本逐字节一致",
+        "核对 Gateway 持仓、拒绝和行情参数"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/calendar_gate.py",
+      "sha256": "99a63ffc3f65626e9fae096d306e4f66aab409ec4826a62bd59489a3a2205c1e",
+      "line_count": 172,
+      "read_ranges": [
+        [
+          1,
+          172
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "校验 direct 与 gateway 日历配置，内容与 direct 副本相同",
+      "checks": [
+        "与 direct 副本进行 SHA256 全文一致性核验"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/gateway_client_runner.py",
+      "sha256": "91b3d8df22c84456529e34f81147be67433a02ec1fd942d82ad082f16ae49c15",
+      "line_count": 556,
+      "read_ranges": [
+        [
+          1,
+          556
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 组合与生命周期入口",
+      "checks": [
+        "资源提供方、行情 Feed 绑定、停止及不确定时保留宿主"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/gateway_local_resources.py",
+      "sha256": "f546574dc7f2f9a793b03edd18c17533975c1595c5119cf76f0a844ae7916f8b",
+      "line_count": 370,
+      "read_ranges": [
+        [
+          1,
+          370
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 本地状态与 CURVE 安全配置资源装配",
+      "checks": [
+        "静态核对 POSIX/Windows 安全读取、私钥权限、状态版本迁移及 first-init"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅审阅公开源码；未读取密钥、状态或执行迁移"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/gateway_runner_lifecycle.py",
+      "sha256": "41dbeee4209955e69eeed36c43166d9af8bb5f9f6710fa6458d2756945c16011",
+      "line_count": 114,
+      "read_ranges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 示例资源清理证明与不确定时保留",
+      "checks": [
+        "检查清理确认、信号守卫和 retained 路径"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_cli.py",
+      "sha256": "a9bdeb0136d0656163f4416e8525f1ad33ae5561421c999c23021dd93504f7f3",
+      "line_count": 141,
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "单策略有界行情观察 CLI",
+      "checks": [
+        "检查有限持续时间、身份租约及失败分支"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_probe.py",
+      "sha256": "26634adc7268099a45362a55cb7b4d0caf540bf0ddd614bbc48d81f10afae1d2",
+      "line_count": 901,
+      "read_ranges": [
+        [
+          1,
+          901
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "有界 MarketHub 只读探针，输出有限摘要及清理状态",
+      "checks": [
+        "静态核对依赖预检、来源序列、不可证明时钟分类、租约与失败保留"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/market_only_resources.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅审阅源码，未执行探针或读取本地资源"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_resources.py",
+      "sha256": "dace1ef3dd1ae5fc2f736d47949b33cf87fc83b7c433bec5c425caeb549cfe52",
+      "line_count": 719,
+      "read_ranges": [
+        [
+          1,
+          719
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Windows 只读行情连接资源校验、跨进程身份租约和观测回执",
+      "checks": [
+        "静态核对锁身份、失败保留、文件权限、严格 schema 和回执写入"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/market_only_cli.py",
+        "examples/live/007_ctp_gateway/market_only_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅审阅源码；未读取本地资源或操作租约"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_runner.py",
+      "sha256": "cd6bbfd594a5ad2cdbd2cc414fea0597f08bc93af845c09cb99fe2c72cbbd699",
+      "line_count": 727,
+      "read_ranges": [
+        [
+          1,
+          727
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "只读 MarketHub tick 投影、策略观察器、禁止委托及身份清理",
+      "checks": [
+        "核对 bootstrap/流序列、local broker 禁写、订阅停止与不确定资源保留"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/market_only_cli.py",
+        "tests/unit/test_007_ctp_gateway_market_only.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅审阅源码；未运行服务、网络或账户"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/pair_spread_strategy.py",
+      "sha256": "a2c53e5e5d5d8677776679c2170d6d0e6954dddfbde59420df7f008ef0c1e301",
+      "line_count": 1214,
+      "read_ranges": [
+        [
+          1,
+          1214
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 双品种 5 秒价差策略",
+      "checks": [
+        "完整读取 direct 基准副本并阅读本文件的所有 diff；三个 gateway 文件逐字节完全一致",
+        "核对 Gateway 持仓读取、失败退避、委托拒绝及两腿数据时间对齐"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-03",
+        "examples_live-04"
+      ],
+      "conclusion": "与 direct 副本具有相同的不同步配对 bar 决策；位置相应后移"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/run.py",
+      "sha256": "9d6e3e56a48d7200313c6e81bd42c78f6ebb65dc70c590bea04b9e09bc09c263",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/run.py",
+      "sha256": "539ffded84e073429c5ba24ac10970bc8d1bc2bc0fa8055342c24bf669854dbb",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/single_symbol_ma_strategy.py",
+      "sha256": "6be87ab25bb510dc81ce2f2439a02798bf07879b5cb29555be2639e5f62dd6e3",
+      "line_count": 1099,
+      "read_ranges": [
+        [
+          1,
+          1099
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 单品种 5 秒均线策略及订单持仓处理",
+      "checks": [
+        "完整读取 direct 基准并逐项检查本文件全量差异；三个 gateway 副本逐字节一致",
+        "核对 Gateway 持仓、拒绝和行情参数"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/pair_mix_arbitrage_strategy.py",
+      "sha256": "e86b0eff5cf898c45cb7a5f8469d98c864380a9954a0adaf4a41aaaf54e4bebd",
+      "line_count": 965,
+      "read_ranges": [
+        [
+          1,
+          965
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 混合 bar 和 tick 策略及订单状态处理",
+      "checks": [
+        "完整读取 direct 基准并逐项核对 gateway 全量差异；包括仓位读取和委托异常",
+        "核对 tick 分桶和策略决策"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-02"
+      ],
+      "conclusion": "tick 合成分桶同样受 examples_live-02 影响"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/run.py",
+      "sha256": "fedbe9ff3bc47716c07fa2615a28b634c353c823953d04b08e6abeb9e572a560",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/run.py",
+      "sha256": "c8f6ee738384710a5ba46061af28f119d5b53f5afd901f5d0f255e3decdfb554",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/single_symbol_mix_strategy.py",
+      "sha256": "237b8fbae3448ef6dff7345141c462e69308841df3515c76580bb9a3cd13917d",
+      "line_count": 858,
+      "read_ranges": [
+        [
+          1,
+          858
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 混合 bar 和 tick 策略及订单状态处理",
+      "checks": [
+        "完整读取 direct 基准并逐项核对 gateway 全量差异；包括仓位读取和委托异常",
+        "核对 tick 分桶和策略决策"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-02"
+      ],
+      "conclusion": "tick 合成分桶同样受 examples_live-02 影响"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/sa_dual_ma_gateway/run.py",
+      "sha256": "3aaea2083e037da0e552899fa3940684e88a0c67afe6f5abb076bab4f44660ca",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/sa_dual_ma_gateway/sa_dual_ma_strategy.py",
+      "sha256": "23eecd1046b3f5e1fb41725d12ad6db3ae061825f647506f2899777de58ac190",
+      "line_count": 216,
+      "read_ranges": [
+        [
+          1,
+          216
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 双均线交叉及策略归属持仓和恢复订单跟踪",
+      "checks": [
+        "检查持仓读取、平仓视图失败及反向开仓的控制流"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [
+        "examples_live-01"
+      ],
+      "conclusion": "已审阅；详见关联 finding"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/pair_spread_strategy.py",
+      "sha256": "a2c53e5e5d5d8677776679c2170d6d0e6954dddfbde59420df7f008ef0c1e301",
+      "line_count": 1214,
+      "read_ranges": [
+        [
+          1,
+          1214
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 双品种 5 秒价差策略",
+      "checks": [
+        "完整读取 direct 基准副本并阅读本文件的所有 diff；三个 gateway 文件逐字节完全一致",
+        "核对 Gateway 持仓读取、失败退避、委托拒绝及两腿数据时间对齐"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [
+        "examples_live-03",
+        "examples_live-04"
+      ],
+      "conclusion": "与 direct 副本具有相同的不同步配对 bar 决策；位置相应后移"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/run.py",
+      "sha256": "5c8a42261c90d7f32867cce3eae8414d1e3771094afcbf8ae685e596d8015cbf",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/run.py",
+      "sha256": "1d6edaa81eabfca977647d2966318789f2a08ddcb947fc4b60b611315c0e243c",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/single_symbol_ma_strategy.py",
+      "sha256": "6be87ab25bb510dc81ce2f2439a02798bf07879b5cb29555be2639e5f62dd6e3",
+      "line_count": 1099,
+      "read_ranges": [
+        [
+          1,
+          1099
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 单品种 5 秒均线策略及订单持仓处理",
+      "checks": [
+        "完整读取 direct 基准并逐项检查本文件全量差异；三个 gateway 副本逐字节一致",
+        "核对 Gateway 持仓、拒绝和行情参数"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/pair_tick_arbitrage_strategy.py",
+      "sha256": "7915eef056a3535e12a5384d4b44e8b1c1c1a49327d1172c4a15e540b38a7ef5",
+      "line_count": 906,
+      "read_ranges": [
+        [
+          1,
+          906
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "逐 tick 单品种动量或双品种套利策略及订单跟踪",
+      "checks": [
+        "以已读 mix 策略为基准，逐项比较共同基类完整差异，独立阅读对应 direct 策略全部特有代码",
+        "逐项阅读 Gateway 对应副本的持仓读取、委托拒绝差异"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/run.py",
+      "sha256": "ba82a27130775501005d18e33900011f6cf5fd798369eac317ef4fbe1cbb0983",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/run.py",
+      "sha256": "9067777862594aa5245fa675581b93c4e3c1d754b048c8633381f298d8194547",
+      "line_count": 14,
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Gateway 策略启动薄入口，导入当前目录策略并委托共享 runner",
+      "checks": [
+        "核对导入类、main 参数、工作目录与返回退出码"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐个核对 14 行及对应策略名称"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/single_symbol_tick_strategy.py",
+      "sha256": "d60247096f86fa961fc063ab65003c16fa54a605f83b46f7185fe488d9e78a0b",
+      "line_count": 814,
+      "read_ranges": [
+        [
+          1,
+          814
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "逐 tick 单品种动量或双品种套利策略及订单跟踪",
+      "checks": [
+        "以已读 mix 策略为基准，逐项比较共同基类完整差异，独立阅读对应 direct 策略全部特有代码",
+        "逐项阅读 Gateway 对应副本的持仓读取、委托拒绝差异"
+      ],
+      "callers_or_tests": [
+        "同目录 run.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅，未确认新增独立问题"
+    },
+    {
+      "path": "examples/service_execution/execution_route_strategy.py",
+      "sha256": "79d75a2c85b7f483b4cc8eeb118bd470df86d2b67e38765256291377baeed893",
+      "line_count": 124,
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "展示显式注入路由端口、提交及撤单",
+      "checks": [
+        "检查 intent 复用和策略执行控制流"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "examples/service_execution/run.py",
+      "sha256": "4deb10664a0ec55951b46f2bf8cc8a540866f785e124252ea1ae3aa5fff01a31",
+      "line_count": 672,
+      "read_ranges": [
+        [
+          1,
+          672
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "离线配置、调度及服务预检示例入口",
+      "checks": [
+        "核对严格 YAML 解析、调度参数、日历、网络探针边界及阻断结果"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已静态审查；未执行服务或网络路径"
+    },
+    {
+      "path": "examples/service_execution_session/run.py",
+      "sha256": "065e048d5618493695bb0aad587b3f209bc4679f938a7639bf5035e63135eef7",
+      "line_count": 649,
+      "read_ranges": [
+        [
+          1,
+          649
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "合成禁写服务进程、client runtime 与 Cerebro 生命周期示例",
+      "checks": [
+        "核对假凭据隔离、无账户写入、资源释放和异常分支"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已静态审查；未执行服务或网络路径"
+    },
+    {
+      "path": "examples/unified/052_provider_demo_roundtrip/config.simnow_cancel.yaml",
+      "sha256": "39639fffa1aed5e056ef80c70f3e0abdd351d667126d6f9af8c78eaed6660094",
+      "line_count": 63,
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "公开 SimNow 撤单演练模板",
+      "checks": [
+        "仅使用 Git HEAD 模板并按批次规则核对 YAML 键"
+      ],
+      "callers_or_tests": [
+        "无函数调用方；静态配置或独立示例入口"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审阅该文件范围"
+    },
+    {
+      "path": "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py",
+      "sha256": "275bd940c81aca2c70ddc3762def37e9b4f359cbc0ac4d6deaf41c1e87f38b75",
+      "line_count": 315,
+      "read_ranges": [
+        [
+          1,
+          315
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "静态检查模板、dry-run CLI 与 direct stack 组装",
+      "checks": [
+        "核对 assertions、跳过条件和实际测试对象；该测试会读取本地 config.yaml，本次禁止执行"
+      ],
+      "callers_or_tests": [
+        "examples/live/007_ctp_direct/*/run.py",
+        "examples/live/007_ctp_gateway/gateway_client_runner.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "仅源码审查；不触碰实际配置或执行测试"
+    }
+  ],
+  "findings": [
+    {
+      "id": "examples_live-01",
+      "title": "Gateway 双均线策略在平仓视图不可用时仍发起反向开仓",
+      "path": "examples/live/007_ctp_gateway/sa_dual_ma_gateway/sa_dual_ma_strategy.py",
+      "start_line": 200,
+      "end_line": 206,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "已有空头、无活动委托、金叉，策略归属持仓可读取但 get_closable 抛 RuntimeError；死叉多头场景对称。",
+      "call_chain": "next -> _own_sizes -> _close_plan 捕获异常返回 [] -> next 继续 _submit(..., offset=\"open\")。",
+      "evidence": "离线合成 fake 调用真实 next 和 _close_plan；输出 short=1、closable view unavailable，然后调用买入 open。文件顶部承诺读取不可用时跳过决策。Broker 在后续路径是否拒绝未验证。",
+      "impact": "发出反向开仓请求而原方向仓位未平；仅证明策略发起请求，不声称实际成交或绕过 Broker 风控。",
+      "fix": "将不可读取与零可平数量明确区分并在决策处终止；对于仅部分可平或平仓提交失败，明确策略期望并保证约束。",
+      "acceptance": "fake 分别覆盖 view 不可用、未知/零可平、部分可平、平仓拒绝、正常平仓，断言不满足策略约束时不发出反向开仓。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_live_gateway_closable_repro.py"
+    },
+    {
+      "id": "examples_live-02",
+      "title": "tick 合成 bar 在非整除分钟周期下按每分钟重置，生成错误周期",
+      "path": "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/single_symbol_mix_strategy.py",
+      "start_line": 601,
+      "end_line": 608,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "bar_source=ticks，bar_seconds=45 且 tick 跨过分钟边界；90 秒等大于 60 的周期也被截成每分钟桶。",
+      "call_chain": "notify_tick -> _ingest_tick_bar -> _tick_bucket_start 只用 datetime.second 取整；跨桶时将 close 推入 bar_closes，notify_tick 用这些值计算均值决定开平仓。",
+      "evidence": "真实 _tick_bucket_start 的本地合成：09:00:50 归 09:00:45，09:01:02 归 09:01:00；相邻桶间隔仅 15 秒。公开 HEAD 模板明确启用 bar_source=ticks，runner 接受 strategy_params，不限制 bar_seconds。默认 1 秒不受此具体例子影响。",
+      "impact": "使用非整除 60 或大于 60 的 bar_seconds 时，生成不等长或过短 bar，改变均值和交易信号；没有执行真实账户操作。",
+      "fix": "按明确时区和连续时间基准做整段秒数分桶，或明确拒绝不支持的 bar_seconds；对异常/乱序 tick 另设清晰行为。",
+      "acceptance": "合成跨分钟和跨小时 tick，验证 45、90 秒及默认 1 秒每桶时长和 close，包含正常边界。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_live_tick_buckets_repro.py"
+    },
+    {
+      "id": "examples_live-03",
+      "title": "配对价差策略在两腿同一 bar 尚未对齐时计算并提交",
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "start_line": 741,
+      "end_line": 756,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "datafeed 模式两个 Feed 同轮先后处理，或公开模板默认 ticks 模式两腿完成同周期 bar 的先后顺序不同；另一腿仍保留旧 bar。",
+      "call_chain": "next 或 notify_tick 逐品种调用 _record_completed_bar 并立即 on_completed_bar；后者使用 latest_bars 混合不同时间及按历史位置 zip 的 _mean_spread 来生成两腿开平仓。",
+      "evidence": "纯内存调用真实 _record_completed_bar/on_completed_bar：两腿各前两根 100，本轮 A 先更新为110 时 B 仍为100，发出 sell A/buy B；B 同轮更新为110 后同步 spread=0、均值=0，无该信号。三份 direct pair_spread 文件逐字节 cmp 相同。Broker 最终是否接受未验证。 Gateway 三份相同策略的差异仅在 Gateway 持仓及委托保护，价差决策部分相同。 公开 HEAD 模板默认 bar_source=ticks；纯内存 tick 聚合路径也复现，脚本 /tmp/backtrader-ocr-full-20261130/examples_live_pair_tick_misaligned_repro.py。",
+      "impact": "无真实同步价差的瞬时错配触发配对委托；尚未声称真实成交。",
+      "fix": "以两个 Feed 时间/周期键配对已完成 bar；两腿对齐并满足质量要求后每周期决策一次，不得用缺失腿旧值，也应按键匹配历史。",
+      "acceptance": "多 Feed 同轮更新顺序互换、缺失一腿、延迟及恢复到齐，断言只对相同完成周期生成信号并验证正确价差。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_live_pair_misaligned_repro.py"
+    },
+    {
+      "id": "examples_live-04",
+      "title": "强制配对策略只检查最后一腿的终态，把单腿成交判成配对开仓完成",
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "start_line": 1111,
+      "end_line": 1123,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "强制配对开仓的第一腿被拒绝，第二腿稍后成交，且第一腿终态通知先到；启用 stop_after_open_position 时误停。",
+      "call_chain": "notify_order 每个终态移除对应 pending ref 并调用 after_terminal_order；该方法累加 terminal refs，仅在所有 pending 清空时检查最后一个 order.status，随后设置 open。",
+      "evidence": "纯内存调用真实 after_terminal_order，先送拒绝腿且另一腿 pending，再清除 pending 送完成腿，结果 phase=open、observed_open_pair=True，stop_after_open_position 触发 runstop。direct 与 Gateway 5 秒 pair_spread 策略各三份逐字节一致、均含此状态机。",
+      "impact": "一腿失败时把不完整配对标记为已开并可提前停止，暴露单腿风险；实际 Broker 回报和账户成交未验证。",
+      "fix": "记录各腿完整终态与实际持仓；所有必要腿成功且达到配对约束后才宣布开仓完成或触发 stop，部分成交、拒绝、取消和 UNKNOWN 进入明确未完成处理。",
+      "acceptance": "覆盖两腿成功、每腿先后拒绝、部分成交后取消和通知顺序倒置，验证无完整配对时不报告 open 或触发完成后停止。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_live_pair_terminal_repro.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_runner.py",
+      "line": 545,
+      "detail": "对于非 5 秒的 mix 策略，强制 bar_source=datafeed 导致其 _use_tick_bars() 为 false，但该观察器仅分发 tick 事件且不为这两种策略重采样；是否应为观察模式产生策略所需 bar、形成信号仍需核对目标合同与合成验证。 本地四个不同秒的合成 tick 运行 _create_cerebro，确认 ticks=4 但 bar_closes 为空；观察器未承诺生成这些 bar，是否构成缺陷待主审确定。",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/examples_live_market_only_mix_repro.py"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_live_gateway_closable_repro.py",
+      "result": "Fake 测试复现策略提交反向开仓；未连接账户"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_live_tick_buckets_repro.py",
+      "result": "45 秒合成输入跨分钟生成 15 秒桶；纯内存"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_live_market_only_mix_repro.py",
+      "result": "纯内存输入 4 tick，mix 策略 bar_closes 为空；无账户或网络"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_live_pair_misaligned_repro.py",
+      "result": "纯内存复现同轮更新不同步时发出错误配对委托"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_live_pair_terminal_repro.py",
+      "result": "第一腿拒绝、第二腿完成仍标记配对开仓并停止；纯内存"
+    },
+    {
+      "command": "逐文件 SHA-256 与批次清单比对；锁标记和公开 yaml 模板仅从 git show HEAD 读取",
+      "result": "63 文件，哈希不一致 0；配置和锁标记未读取工作树内容"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/examples_live_pair_tick_misaligned_repro.py",
+      "result": "默认 ticks 聚合先完成 A 后完成 B 时错误配对信号；纯内存"
+    }
+  ],
+  "gaps": []
+}

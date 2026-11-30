@@ -1,0 +1,904 @@
+{
+  "batch": "strategies21",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0029_0002_price_action_intraday_trading.py",
+      "line_count": 792,
+      "sha256": "2b70ca26d22152d8c58ad28a70feff57ca9a02a29874ee6557bb0d61e9a9436c",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/special/test_04_simple_ma_multi_data.py",
+      "line_count": 774,
+      "sha256": "71da48a6ab4183884899fd6a4d31e99fe312f8b0ba4c7e13962cf919b481b8e7",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0050_0167_extreme_ea.py",
+      "line_count": 743,
+      "sha256": "a766a21220f430110796c7bc66af91277f64ea2f06500ebc91b3eb24e1ccd708",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0060_0676_exppriceposition.py",
+      "line_count": 721,
+      "sha256": "bd8110ba1023b5910ed9f2436813cc4334ffa2479317f6c8ddf3d4f029069737",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0010_0206_volatility_long_memory.py",
+      "line_count": 696,
+      "sha256": "9d1a56c768b7f917a3500fea8de2cc998d69298343154dbebb2889a3e0702d00",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/volume_system/test_0007_xpvt.py",
+      "line_count": 693,
+      "sha256": "be97169ab5a9a2afa020e5d3f6b53bed53b0384cac2e6c3054faefb04398aabf",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0125_0399_exp_kwan_ccc.py",
+      "line_count": 660,
+      "sha256": "5feff2a9cf1bce3a998b7d6df825d9cb5c9394606b05ac9bc2020d7f0e0778ac",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0229_0689_backbone.py",
+      "line_count": 656,
+      "sha256": "ba21f254d91079c2f62cd707980dc6830d623bf6f994160b941ffbdd27ded8b0",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0017_0152_lbs.py",
+      "line_count": 644,
+      "sha256": "d21f80e2ac280fb70576c2396f557919366ea1726a3848fc9d342aecf049d3cb",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0203_1143_kloss.py",
+      "line_count": 630,
+      "sha256": "9a70fde3f4a3757062f47502520658a94924addc73521c73c0727a0a441ed680",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0188_0953_laguerre_roc.py",
+      "line_count": 619,
+      "sha256": "189b93d7e594416673e49555b4450553ed5748138bf3a4bfe4be3b38fe3dc5d8",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0092_0281_exp_trend_intensity_index.py",
+      "line_count": 610,
+      "sha256": "190fab8f25bbd94f6388d40eca4746af454d052510cd05da1b9c744f58f1fcb7",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0157_0732_exp_silvertrend_signal_reopen.py",
+      "line_count": 601,
+      "sha256": "6a09d6a8d935273d0c462d810c5d785a360066df3575e63c33b8b85ef311189e",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0147_0673_expbuysellside.py",
+      "line_count": 590,
+      "sha256": "8ab1b52dedeb1869336e1bcdaa904bf958a6539eb6ad320bdf81699b80ade7d5",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0005_zero_crossing_pairs.py",
+      "line_count": 587,
+      "sha256": "08b815431cfc122fc5a017c57f1c139f48953a94428eaac41e2cd5fc6da5f0b3",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0020_0136_ema_lwma_rsi.py",
+      "line_count": 576,
+      "sha256": "54fbc1b6375b9627c77756f58418ca581f85c7ad4220348813f272ea56650865",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0019_1276_movingaverage_fn.py",
+      "line_count": 573,
+      "sha256": "eff54d0886b5e007a303e572422daacfcccf7f687d707b1c5e98ed8d638a5234",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0136_0520_bollinger_bands_rsi.py",
+      "line_count": 557,
+      "sha256": "6002de24461b1efd5012077bd9564f5bc9af1f7a6089efd8c0515a487a0f7fcf",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/time_session_system/test_0006_times_direction.py",
+      "line_count": 556,
+      "sha256": "7d08d83d7057a2a38da61decbd27cd9b5eca1d1d2e49105f1988b3936d7014a8",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_29_boll_kdj_strategy.py",
+      "line_count": 543,
+      "sha256": "cca3f6afbf545144479e7238700bf01b7dd64c98654bca7ffa41b72bf7c47447",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0229_1347_reversal_candles.py",
+      "line_count": 535,
+      "sha256": "ad9c6b8bee53c14f1d68971f1133ae47eb94451f302cddbb895dadc8706860ed",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0163_0752_exp_zonal_trading.py",
+      "line_count": 529,
+      "sha256": "882b415db6351e820da6f149b3d2cf12543935da5fdc7118c01a1f1bee3bc10b",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0215_1172_marsi.py",
+      "line_count": 526,
+      "sha256": "c69b57ad6f276eff90fe55a428c0a9b103852c43e95950aafe8fc0e88945abc6",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0238_0740_adx_system.py",
+      "line_count": 515,
+      "sha256": "ba3961ec01907ca4510fce487e2accc591eab8ed7b306229ae0205b1a4d59d39",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0171_0774_exp_fishing.py",
+      "line_count": 507,
+      "sha256": "eb53ffc45ade5423e3170ea06b7987812948471302d71bb21901d44309edc62d",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0014_cad_crude_pairs_strategy.py",
+      "line_count": 506,
+      "sha256": "bffb93a6f94a1a19915c51e7d1dc8e7354ca146dd20bfc808fc1a03c453f22ad",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0038_mean_reversion_entry.py",
+      "line_count": 495,
+      "sha256": "8d5b0e39da686cba7cae1b8d1b773d515f9bf840619d5713fddc482b55144bb6",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0013_gold_time_series_momentum.py",
+      "line_count": 493,
+      "sha256": "52cd35255a058aef7e03abeff759fdd30e8b6297fb816e9a016641a0c63e2b33",
+      "status": "excluded_by_user",
+      "batch": "strategies21",
+      "read_ranges": [],
+      "conclusion": "用户缩小范围后停止，未完成全文审查。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0033_1295_color_bb_candles.py",
+      "line_count": 482,
+      "sha256": "4abdb3a5992d9fc9cba4a33da95c104330d81632fea0c3fc0561af3f0ba4a59e",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          482
+        ]
+      ],
+      "responsibility": "布林分层颜色转换与仓位策略回归",
+      "checks": [
+        "指标偏移、反向订单和计数",
+        "runonce强制与异常捕获",
+        "指标快照"
+      ],
+      "callers_or_tests": [
+        "test_33_0033_1295_color_bb_candles"
+      ],
+      "finding_ids": [
+        "strategies21-05"
+      ],
+      "conclusion": "全文阅读；已确认问题见关联 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/special/test_20_arbitrage_strategy.py",
+      "line_count": 478,
+      "sha256": "6a9c79cb842f0434ef3f7d891756324e9c0d9d176b878f0e7a504951bb162db4",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          478
+        ]
+      ],
+      "responsibility": "国债期货跨期价差及换月双模式回归",
+      "checks": [
+        "缺失合约、配对方向及持仓",
+        "换月处理与订单",
+        "结果快照"
+      ],
+      "callers_or_tests": [
+        "test_treasury_futures_spread_arbitrage_strategy"
+      ],
+      "finding_ids": [
+        "strategies21-07"
+      ],
+      "conclusion": "全文阅读；已确认问题见关联 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/grid_trading/test_0007_0555_new_random.py",
+      "line_count": 472,
+      "sha256": "aa94791f1cc15da03ac7e93f342587cc9f5ea4b54571059c869b76e3b9571e7e",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          472
+        ]
+      ],
+      "responsibility": "固定种子随机方向网格策略回归",
+      "checks": [
+        "随机状态与复现",
+        "止盈止损和订单",
+        "指标签名与快照"
+      ],
+      "callers_or_tests": [
+        "test_7_0007_0555_new_random"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文阅读并核对所列关键分支。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0203_0525_osmaster_v0.py",
+      "line_count": 468,
+      "sha256": "ba4bf50ae53ba951cfdc46da5efb245bc07f9c12fe327a1cc9f645c9be70421f",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          468
+        ]
+      ],
+      "responsibility": "MACD柱极值反转与止损测试",
+      "checks": [
+        "MACD turning point 信号及止损状态",
+        "回归指标及异常捕获"
+      ],
+      "callers_or_tests": [
+        "test_202_0203_0525_osmaster_v0"
+      ],
+      "finding_ids": [
+        "strategies21-05"
+      ],
+      "conclusion": "全文阅读；已确认问题见关联 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0018_zweig_breadth_thrust.py",
+      "line_count": 456,
+      "sha256": "71d282d05f2c7f822f107900ae4326ec2a32a6ed9627460f6743fc46de127a60",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          456
+        ]
+      ],
+      "responsibility": "黄金价格动量宽度代理及突破策略回归",
+      "checks": [
+        "代理和滚动阈值信号",
+        "布尔历史值类型",
+        "订单、止损及快照"
+      ],
+      "callers_or_tests": [
+        "prepare_zweig_features / test_18_0018_zweig_breadth_thrust"
+      ],
+      "finding_ids": [
+        "strategies21-05",
+        "strategies21-06"
+      ],
+      "conclusion": "全文阅读；上穿逻辑错误及异常模板见 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0009_risk_premium_value.py",
+      "line_count": 453,
+      "sha256": "d67145668a22f0f96e60c90d95b6f6b66f930f196827b376793461547a7817bc",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          453
+        ]
+      ],
+      "responsibility": "黄金风险溢价和定期切换仓位回归",
+      "checks": [
+        "风险溢价滚动窗口与调仓节奏",
+        "订单状态及仓位",
+        "捕获指标与异常处理"
+      ],
+      "callers_or_tests": [
+        "main / test_9_0009_risk_premium_value"
+      ],
+      "finding_ids": [
+        "strategies21-05"
+      ],
+      "conclusion": "全文阅读；捕获指标后的异常可被吞没，见模板问题。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0178_0814_delta_rsi.py",
+      "line_count": 446,
+      "sha256": "14dabcceee3c9a02961fd904e39e29635db6650953824a4836988fb33924763a",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          446
+        ]
+      ],
+      "responsibility": "H4 Delta RSI 颜色变化交易与回归快照",
+      "checks": [
+        "右闭H4聚合与时间戳",
+        "止损、方向转换和订单",
+        "捕获指标和异常路径"
+      ],
+      "callers_or_tests": [
+        "run / test_179_0178_0814_delta_rsi"
+      ],
+      "finding_ids": [
+        "strategies21-05"
+      ],
+      "conclusion": "全文阅读；捕获指标后的异常可能被测试吞没，见 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0058_0650_ais1.py",
+      "line_count": 443,
+      "sha256": "262d8af6704874868b27765cad99a3852f2ffbb63412da7d5f9903e6563366ab",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          443
+        ]
+      ],
+      "responsibility": "AIS1 单周期突破策略测试及指标快照",
+      "checks": [
+        "M15 到 H1 的数据路径",
+        "订单和止损状态",
+        "run 与指标捕获的异常处理"
+      ],
+      "callers_or_tests": [
+        "run / test_58_0058_0650_ais1"
+      ],
+      "finding_ids": [
+        "strategies21-04",
+        "strategies21-05"
+      ],
+      "conclusion": "全文阅读，H1 标注与输入周期不一致并吞没 NameError。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0018_optimal_gold_allocation_strategy.py",
+      "line_count": 430,
+      "sha256": "0c662207c0b6e61f4aa0a80e9598a8adebcf01bf3b2b61e5c7b2f3e11f8ef3f0",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          430
+        ]
+      ],
+      "responsibility": "多资产黄金权重定期调仓回归",
+      "checks": [
+        "历史窗口及权重",
+        "零目标仓位与下单",
+        "交易/资产指标快照"
+      ],
+      "callers_or_tests": [
+        "test_18_0018_optimal_gold_allocation_strategy"
+      ],
+      "finding_ids": [
+        "strategies21-02"
+      ],
+      "conclusion": "已全文核对，确认问题见 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_19_index_future_momentum.py",
+      "line_count": 426,
+      "sha256": "5c736de79fde17fa4a7f94d03168249029b107d9bc845e673b11d6488c836604",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          426
+        ]
+      ],
+      "responsibility": "国债期货加权指数与换月策略双模式回归",
+      "checks": [
+        "加权指数与合约持仓映射",
+        "换月和订单回调",
+        "双模式财务断言"
+      ],
+      "callers_or_tests": [
+        "test_treasury_futures_macd_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列分支和快照断言。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0005_gold_currency_prediction.py",
+      "line_count": 406,
+      "sha256": "07f3281a573e10062d48cdddf3fcdc26d628d86f3d3aa4c6d9b655c26e5276f0",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          406
+        ]
+      ],
+      "responsibility": "多货币收益线性预测与黄金信号回归",
+      "checks": [
+        "时间交集、滚动训练窗口及收益对齐",
+        "目标仓位、停止条件及成交",
+        "指标快照"
+      ],
+      "callers_or_tests": [
+        "test_5_0005_gold_currency_prediction"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文核对所列分支和快照断言。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0253_0754_stoch.py",
+      "line_count": 396,
+      "sha256": "6ed78bba7dce596d8cc78101cf990ba0bd5908e64b30ddbaa9095d2cd7e3e582",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          396
+        ]
+      ],
+      "responsibility": "M15 Stoch 日限价与成交回归",
+      "checks": [
+        "日界与M15时间戳",
+        "止损/限价与计数",
+        "收益指标快照"
+      ],
+      "callers_or_tests": [
+        "test_254_0253_0754_stoch"
+      ],
+      "finding_ids": [
+        "strategies21-03"
+      ],
+      "conclusion": "已全文核对，确认问题见 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/pivot_fibonacci_system/test_0001_mostashar15_pivot.py",
+      "line_count": 330,
+      "sha256": "a71767d5a9566c4008670a391b1ff4b3d31974121c59d7470f4740bd0dc62396",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          330
+        ]
+      ],
+      "responsibility": "H1均线及会话枢轴支撑阻力策略回归",
+      "checks": [
+        "右闭聚合和上一会话OHLC",
+        "价位分区和止盈止损",
+        "成交回调与快照"
+      ],
+      "callers_or_tests": [
+        "test_001_0001_mostashar15_pivot"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文阅读并核对相关边界与回归断言。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_69_stochastic_cross_strategy.py",
+      "line_count": 310,
+      "sha256": "6e8cecb996261f89ed57b2967926db8564b27b42ffd881e2dd641beb7c14b0c9",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          310
+        ]
+      ],
+      "responsibility": "均线趋势及随机指标策略双模式回归",
+      "checks": [
+        "重复交易抑制",
+        "数据路径和两种运行方式",
+        "收益和回撤断言"
+      ],
+      "callers_or_tests": [
+        "test_stochastic_cross_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文阅读并核对相关边界与回归断言。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0242_0546_anubis.py",
+      "line_count": 286,
+      "sha256": "c7563eb1e636db1ce50e52ddd1819d84a00f6eb25e7595777cb08a3c4de29ff3",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          286
+        ]
+      ],
+      "responsibility": "H4 CCI与M15 MACD策略回归",
+      "checks": [
+        "聚合时间戳及前视",
+        "订单和止损状态",
+        "runonce收益快照"
+      ],
+      "callers_or_tests": [
+        "test_241_0242_0546_anubis"
+      ],
+      "finding_ids": [
+        "strategies21-01"
+      ],
+      "conclusion": "全文阅读；确认问题参见 finding。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0063_0686_ma2cci.py",
+      "line_count": 243,
+      "sha256": "dbf55eaa57b43ec50c2e32625f7b5ce1fcd4f7330d8bdfae159d9123129598aa",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          243
+        ]
+      ],
+      "responsibility": "MA和CCI交叉及ATR止损策略回归",
+      "checks": [
+        "交叉信号和ATR止损",
+        "止损与拒单后的持仓状态",
+        "runonce交易快照"
+      ],
+      "callers_or_tests": [
+        "test_062_0063_0686_ma2cci"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文阅读并核对相关边界与回归断言。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0069_leveraged_etf_strategy.py",
+      "line_count": 230,
+      "sha256": "a906e38bdf3ee030109265d0a0f42d2dcf040353722b7b696cc49e88b31edd26",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          230
+        ]
+      ],
+      "responsibility": "波动率目标杠杆ETF代理回测",
+      "checks": [
+        "滚动波动率及仓位计算",
+        "调仓条件与挂单",
+        "交易和资产快照"
+      ],
+      "callers_or_tests": [
+        "test_069_leveraged_etf_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐段全文核对信号、数据、订单状态与断言；疑点及确认问题见报告。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_82_alligator_strategy.py",
+      "line_count": 211,
+      "sha256": "46b6cc1827850d43dcf02cec2b02d2777b0ee812d2d8c41b3fda6ad5ec2485a7",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          211
+        ]
+      ],
+      "responsibility": "Alligator 指标多运行模式策略回归",
+      "checks": [
+        "指标进入期与待成交订单",
+        "数据路径及历史交易快照",
+        "runonce双模式"
+      ],
+      "callers_or_tests": [
+        "test_alligator_strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐段全文核对信号、数据、订单状态与断言；疑点及确认问题见报告。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0248_0851_aroon_oscillator_sign_alert.py",
+      "line_count": 185,
+      "sha256": "d3b7f24c2429c7f61c18a6251a1985285dfe18b8fd036f84a73511997c22c63b",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "responsibility": "Aroon 振荡信号与订单回测快照",
+      "checks": [
+        "历史信号扫描",
+        "订单开平仓",
+        "runonce交易及资产快照"
+      ],
+      "callers_or_tests": [
+        "test_247_0248_0851_aroon_oscillator_sign_alert"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐段全文核对信号、数据、订单状态与断言；疑点及确认问题见报告。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0245_0808_trigger_line.py",
+      "line_count": 171,
+      "sha256": "50830437e2c804f91ad78c9912c0c2f5b98f730783146f3fdd1d91c53a777215",
+      "status": "reviewed",
+      "batch": "strategies21",
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "responsibility": "240分钟 TriggerLine 信号与订单回测快照",
+      "checks": [
+        "右闭聚合与新bar判断",
+        "开平仓及价格退出",
+        "runonce交易数和资产快照"
+      ],
+      "callers_or_tests": [
+        "test_244_0245_0808_trigger_line"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐段全文核对信号、数据、订单状态与断言；疑点及确认问题见报告。"
+    }
+  ],
+  "count": 48,
+  "lines": 24249,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/strategies21-rules.json",
+  "status": "stopped_by_user_scope_change",
+  "findings": [
+    {
+      "id": "strategies21-01",
+      "title": "H4 聚合标记起始时间导致策略提前看到未来高低价与收盘价",
+      "path": "tests/functional/strategies/mean_reversion/test_0242_0546_anubis.py",
+      "start_line": 41,
+      "end_line": 45,
+      "severity": "high",
+      "category": "test",
+      "trigger": "M15 数据生成 H4 作为第二 feed，Anubis 使用当前 H4 CCI 和 StdDev。",
+      "call_chain": "resample_h4 默认左标记，将 00:00–03:45 全部 M15 聚合标为 00:00 -> cerebro 同步 H4 -> next 读取 h4_cci[0]/h4_std30[0] 决策。",
+      "evidence": "真实 resample_h4 接收合成 16 根 M15：仅 00:00 前缀的 close=1，而完整数据标记为 00:00 的 H4 close=16；脚本 /tmp/backtrader-ocr-full-20261130/strategies21_h4.py。",
+      "impact": "自包含历史回测快照使用未来尚未可用的四小时行情，不能作为无前视策略回归基准；仅限该测试策略，不推断产品或实盘缺陷。",
+      "fix": "按 bar 可用时间标记已完成 H4，正确设置右闭与标签或使用回测引擎的无前视聚合；重新生成和独立核验快照。",
+      "acceptance": "合成前缀与追加未来数据比较，当前可见的已完成 H4 和信号完全一致；覆盖边界及不完整最终窗口。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies21_h4.py"
+    },
+    {
+      "id": "strategies21-02",
+      "title": "零目标权重仍产生非零仓位",
+      "path": "tests/functional/strategies/asset_allocation/test_0018_optimal_gold_allocation_strategy.py",
+      "start_line": 198,
+      "end_line": 200,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "调仓资产目标权重为 0，包括每次 commodity=0 和配置允许 gold=0。",
+      "call_chain": "build_weight_lookup 明确给 commodity 0 -> next 对全部资产调用 _target_size -> max(0.01, round(0,2)) 返回 0.01 -> order_target_size。",
+      "evidence": "源代码直接可核实：正 broker value/price/multiplier 时，target_pct=0 的计算结果固定为 0.01。",
+      "impact": "自包含策略持有应清空资产，影响组合权重及快照；不推断产品运行缺陷。",
+      "fix": "target_pct 为零直接返回 0；最低手数约束仅应用正目标并按交易规则舍入。",
+      "acceptance": "构造正持仓和零目标、未持仓与零目标，分别验证平仓和无单；组合实际目标误差受控。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies21-03",
+      "title": "M15 回测中 23:59 清盘分支不可达",
+      "path": "tests/functional/strategies/mean_reversion/test_0253_0754_stoch.py",
+      "start_line": 194,
+      "end_line": 202,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "按当前配置加载标准 15 分钟周期及 15 分钟整数偏移数据。",
+      "call_chain": "next 检查 dt.hour == 23 and dt.minute == 59 才调用 _delete_all_positions_and_orders；标准 M15 bar 时间为 00/15/30/45 分，永不匹配。",
+      "evidence": "feed 声明 compression=15、配置 bar_shift_minutes=15；整点对齐 15 分钟序列的分钟不可能等于 59。",
+      "impact": "计划中的日终清仓和挂单清理不会在此数据频率执行；策略快照无法覆盖该逻辑，遗留订单/头寸跨日。",
+      "fix": "按会话截止阈值与最后可交易 bar 检测，而非要求精确一分钟时间戳。",
+      "acceptance": "合成 M15 连续跨日行情验证截至时间之前清仓撤单一次，并验证跨周、缺失最后bar及下一交易日。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies21-04",
+      "title": "AIS1 测试将 M15 数据标成 H1 而未聚合",
+      "path": "tests/functional/strategies/trend_following/test_0058_0650_ais1.py",
+      "start_line": 286,
+      "end_line": 291,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行 AIS1 回归测试，配置 H1、compression 60 而输入为 M15 CSV。",
+      "call_chain": "load_backtest_frame 直接返回 M15 帧 -> build_cerebro 仅给 PandasData 标记 compression=60，未 resample -> 每根 M15 作为一根 H1 输入。",
+      "evidence": "模块 data 文档声明 H1；load_backtest_frame 无聚合；快照 bars=6129 等于 M15 行数，而不是 H1 合并数量。",
+      "impact": "该用例回归的是 M15 信号和被错误标注的分析器周期，不能验证声称的 H1 行为。",
+      "fix": "显式在 bar 完成时间聚合到 H1，或更正测试合同和文档并重采基准。",
+      "acceptance": "合成四根 M15 生成一个已完成 H1，验证 OHLC 和时间戳后再对 H1 建立独立回归快照。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies21-05",
+      "title": "指标捕获后宽泛异常被忽略，使失败的策略入口仍通过",
+      "path": "tests/functional/strategies/trend_following/test_0058_0650_ais1.py",
+      "start_line": 399,
+      "end_line": 405,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "策略入口在 extract_metrics 返回后抛出异常，且捕获的指标与快照匹配。",
+      "call_chain": "test 包装 extract_metrics 记录 metrics -> 调用 run -> run 调用不存在的 print_report 而 NameError -> except Exception 仅在未捕获指标时抛出 -> 后续断言仍可通过；Delta RSI 文件同样有捕获后忽略异常的模板。",
+      "evidence": "AIS1 run 第 341 行调用 print_report，但整个模块无该定义；测试 399-405 行只在 metrics 缺失时重新抛异常。",
+      "impact": "活动 run 入口实际报错但回归测试可报告通过，后续生命周期错误同样被遮蔽。",
+      "fix": "禁止吞掉捕获后异常并恢复有效的 print_report；若 SystemExit 为合同仅接受明确成功码。",
+      "acceptance": "在提取指标后注入 RuntimeError / SystemExit 非零，测试必须失败；正常入口结束且指标匹配才通过。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "strategies21-06",
+      "title": "对象布尔取反产生 -1/-2，使上穿信号持续触发",
+      "path": "tests/functional/strategies/others/test_0018_zweig_breadth_thrust.py",
+      "start_line": 121,
+      "end_line": 123,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "breadth_ema 已经超过阈值，并在最近窗口仍曾低于低阈值。",
+      "call_chain": "above_high.shift(1).astype(object) 含 Python bool -> ~False 为 -1、~True 为 -2，两者均视为真 -> 连续高于阈值的每根bar都符合 thrust_signal。",
+      "evidence": "base pandas 合成数据实际调用 prepare_zweig_features，连续 3 根 breadth_ema=1、was_below_low=1 时 thrust_signal 全为 1；纯布尔序列 [False,True,True,False] 的 crossing 结果为 [False,True,True,False]。",
+      "impact": "测试中的价格宽度代理不再只在上穿触发，快照固化了不同策略行为；不涉及产品实盘。",
+      "fix": "将移位结果转换为严格 bool dtype 后再取反，避免 object 布尔的整数按位取反，并重建基准。",
+      "acceptance": "合成从低到高并连续保持高位，只有首次上穿为1；对 pandas 支持版本断言一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies21_zweig.py"
+    },
+    {
+      "id": "strategies21-07",
+      "title": "不足两份当日合约时仅记录日志后仍解引用空对象",
+      "path": "tests/functional/strategies/special/test_20_arbitrage_strategy.py",
+      "start_line": 141,
+      "end_line": 158,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "回测某时刻只有零个或一个当日合约，且策略处于空仓。",
+      "call_chain": "get_near_far_data 返回 [None,None] -> next 仅打印缺失日志 -> 开仓比较 near_data.close 引发 AttributeError。",
+      "evidence": "get_near_far_data 第 245–255 行显式定义不足两个返回 [None,None]，第 152–158 行未 return。",
+      "impact": "无配对窗口导致回测崩溃，不能验证历史间歇合约行为；该问题限于此测试中的样例策略。",
+      "fix": "当缺少有效配对时跳过开仓，持仓时分别明确定义可交易与退出行为。",
+      "acceptance": "合成0、1、2条当日合约，前两种不抛异常不下新单，第三种可正常决策。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "tests/functional/strategies/trend_following/test_0248_0851_aroon_oscillator_sign_alert.py",
+      "line": 98,
+      "note": "历史买卖信号扫描守卫分别检查 buy_close / sell_close，却设置另一变量，并可命中很久以前信号；需原策略合同才能判定交易语义。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "base Python strategies21_h4.py：合成 H4 前缀不变性",
+      "result": "00:00 标记的 close：仅首根=1；包含未来15根=16"
+    },
+    {
+      "command": "base Python strategies21_zweig.py：合成持续上穿行情",
+      "result": "连续3日信号均为1，原因 object 布尔按位取反"
+    }
+  ],
+  "gaps": [
+    "用户要求不再审核 tests 文件；未完成的文件标 excluded_by_user，未运行真实数据或账户。"
+  ]
+}

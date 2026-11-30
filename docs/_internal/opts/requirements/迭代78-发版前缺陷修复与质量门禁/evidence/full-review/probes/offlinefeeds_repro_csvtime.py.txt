@@ -1,0 +1,8 @@
+from io import StringIO
+import backtrader as bt
+class S(bt.Strategy):
+ def next(self): print('openinterest',self.data.openinterest[0], 'time',self.data.datetime.datetime())
+for filtered in [False,True]:
+ d=bt.feeds.GenericCSVData(dataname=StringIO('date,time,open,high,low,close,volume\n20240101,25:00:00,1,2,0.5,1.5,4\n'),dtformat='%Y%m%d',tmformat='%H:%M:%S',datetime=0,time=1,open=2,high=3,low=4,close=5,volume=6,openinterest=-1,nullvalue=123,timeframe=bt.TimeFrame.Minutes)
+ if filtered:d.addfilter(lambda data:False)
+ print('filter',filtered);c=bt.Cerebro(stdstats=False);c.adddata(d);c.addstrategy(S);c.run(preload=False,runonce=False)

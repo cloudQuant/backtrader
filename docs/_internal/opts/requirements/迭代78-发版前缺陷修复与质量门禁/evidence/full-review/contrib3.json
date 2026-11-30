@@ -1,0 +1,2278 @@
+{
+  "batch": "contrib3",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+      "line_count": 599,
+      "sha256": "46781c9113cb5b7ab91ff915207f454087ca167a665c68411fbdf0fed5ea827c",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          599
+        ]
+      ],
+      "responsibility": "随机值双重均线平滑、颜色，含有界流状态及严格因子路径",
+      "checks": [
+        "K 窗、零区间、不同 MA、重放快照、参数/钩子退化、严格溢出、批量分段与异常回滚",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "tests/unit/indicators/test_i71_strict_real.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/lrma_indicator.py",
+      "line_count": 281,
+      "sha256": "efa400ac332a3a51f703950f7649cff66a902acc7b05bf4f4453fad4d0c3763c",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          281
+        ]
+      ],
+      "responsibility": "线性回归终点、动量波动比及 LRMA 均线扇趋势",
+      "checks": [
+        "回归分母与零窗口、波动零分母、扇子价格和方法选择、SMA/WMA/SMMA 历史及 EMA 递推",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/j_brain_trend1_sig_indicator.py",
+      "line_count": 233,
+      "sha256": "89c616a0b3ab3a8c017b50f8d59f567e5c08da709d621def576954ca1b486d94",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          233
+        ]
+      ],
+      "responsibility": "ATR、随机值和均线趋势反转标记；RSI 扇形计数",
+      "checks": [
+        "价格选择、RSI 平滑、多路计数、阈值和 ATR、EMA/SMMA 状态",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/asimmetric_stoch_nr_indicator.py",
+      "line_count": 195,
+      "sha256": "be5c3f14238806b0cf86c99f5aa2f4210689dfca3c78ff2a82a7bfbd00fd1832",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "responsibility": "按高低及信号动态调整周期的随机振荡器",
+      "checks": [
+        "slowing 窗、灵敏度区间、信号 MA、周期切换、重放及 once 局部状态",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_rdp_indicator.py",
+      "line_count": 192,
+      "sha256": "aac63d4e480341b99df336a0e09116740f990977a7cae7559d49cc32e01655ae",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          192
+        ]
+      ],
+      "responsibility": "以 DeMarker、MFI 与所选价格动量合成、平滑 Kwan 及方向",
+      "checks": [
+        "核对价格选择器和动量分子分母；合成 HIGH 与 CLOSE 不同的数据；检查 zero denominator、初始化及移动平均递推",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0124_0398_exp_kwan_rdp.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_probe.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-01"
+      ],
+      "conclusion": "发现问题，详见关联 finding"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ultra_wpr_indicator.py",
+      "line_count": 182,
+      "sha256": "725e375167b2a94c16a00351083238c61b6a0bc4824401d2ef7d6a94b5b97775",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "responsibility": "WPR 多长度平滑上/下计数及再平滑",
+      "checks": [
+        "Williams 输入、NaN、递推初值、窗口平滑、once 重建隐藏状态",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_hma.py",
+      "line_count": 162,
+      "sha256": "51c43659eeaac5759d7f0c03a8300ce1d2f189f6e2690f315b39e14c8b073f0c",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "responsibility": "Hull MA 及斜率方向",
+      "checks": [
+        "半期/平方根期、加权窗、缺值、原位重放、中间 indicator 批量游标恢复",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_coppock_indicator.py",
+      "line_count": 157,
+      "sha256": "9b8e50e49100a155a3f627f6126e7347f50da158abdd3b706e4da039d6fa9f3e",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "responsibility": "两条 ROC 和的 MA 及方向颜色",
+      "checks": [
+        "价格模式、历史除数、均线类别、符号/方向分类及 once",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-13"
+      ],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/forecast_oscilator.py",
+      "line_count": 145,
+      "sha256": "e34763356808ed9b7e1d4bc15d9491d80360d9f746d7d31ead2fd6ac26f7154e",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          145
+        ]
+      ],
+      "responsibility": "线性回归预测偏差、六阶段 T3 和穿越箭头",
+      "checks": [
+        "多价格模式、预测零分母、T3 状态初始化、阈值及历史比较",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vinin_i_trend_indicator.py",
+      "line_count": 143,
+      "sha256": "fc108787c536cea92a889d274362afdea34f022eb2e2644114f1fba86507bb41",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          143
+        ]
+      ],
+      "responsibility": "按均线扇形比较并平滑趋势得分",
+      "checks": [
+        "价格选项、均线 fan、二次平滑选项与 once/next",
+        "合成正弦输入比较 SMA 与 EMA 二次平滑",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_vinin.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-09"
+      ],
+      "conclusion": "二次平滑配置未被输出使用"
+    },
+    {
+      "path": "backtrader/indicators/contrib/as_ctrend_indicator.py",
+      "line_count": 139,
+      "sha256": "2a280554b0a779bc2650082c3dd541d13cdbae8e6715910e66dfa10b30b6a8f0",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "responsibility": "根据多窗口 Williams %R、ATR 类范围及阈值切换生成买卖箭头",
+      "checks": [
+        "核对历史偏移、WPR边界、信号扫描及 exactbars 有界缓冲访问",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_probe.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-02"
+      ],
+      "conclusion": "发现问题，详见关联 finding"
+    },
+    {
+      "path": "backtrader/indicators/contrib/step_manrtr_indicator.py",
+      "line_count": 137,
+      "sha256": "ed9c163b958b2f9784664376c10f9968383c179511faa99ceaa0a21fe818935e",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "responsibility": "波动步长驱动的 NRTR 趋势与翻转信号",
+      "checks": [
+        "高低窗、价格零分母、默认步长、趋势状态和买卖转折",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/t3_alarm_indicator.py",
+      "line_count": 132,
+      "sha256": "46160a63d8e90a4494b40a01d237fe58d749b410bb2d0e15df600b395cc34a94",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "responsibility": "两次均线趋势方向和反转警报",
+      "checks": [
+        "价格/均线选择、shift 的历史位置、前方向、批量和逐 bar 路径",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kalman_filter_line.py",
+      "line_count": 127,
+      "sha256": "cb474b3a0b76c2ced7801fd5a1037056581028ce488bf24a662051f78f5be1d4",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "responsibility": "速度状态递推的 Kalman 风格价格线及其 OHLC 包装",
+      "checks": [
+        "初始化、价格偏移、速度递推、四路蜡烛和颜色",
+        "合成 replay 同 bar 多次修订对照",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_replay_kalman.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-10"
+      ],
+      "conclusion": "同一 bar 重复更新会将临时值计入速度"
+    },
+    {
+      "path": "backtrader/indicators/contrib/non_lag_dot_indicator.py",
+      "line_count": 124,
+      "sha256": "c4f46ff6fcbefb630831e14279af7c2c6a03fd2c0aa9503384866a24c04d55d4",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "responsibility": "SMA 历史的余弦核及滤波趋势色",
+      "checks": [
+        "完整核窗、权重零值、阈值与状态延续",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/muv_nor_diff_cloud_indicator.py",
+      "line_count": 119,
+      "sha256": "f1e88bad86c81b226ee694721f22d76631d59112cf961a7e4ef5b1c07af56b48",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "responsibility": "SMA/EMA 动量归一化云和交易信号",
+      "checks": [
+        "完整有限窗、零范围、中间溢出检查、next/once 信号",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fisher_org_v1_sign.py",
+      "line_count": 118,
+      "sha256": "c1097e07bc258196720129304354a18762141f01dc9f58b1f2b7007b0a8f39f7",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "responsibility": "价格区间归一化 Fisher 递推与 ATR 箭头",
+      "checks": [
+        "价格选择、平价极差、变换裁剪及前状态阈值",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/aroon_horn_sign_indicator.py",
+      "line_count": 112,
+      "sha256": "808657d778c13fccb44627c0f1e2dc16419b06c0b6da72b1a11324a50d288c19",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "相对高低发生时间产生趋势翻转和 ATR 箭头",
+      "checks": [
+        "最大最小并列位置、NaN、平稳状态及 ATR 计算",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rftl_indicator.py",
+      "line_count": 110,
+      "sha256": "5bbbd5770832b18cfb03f69f9bc875bf2bccc9f7650b0ae79deb3dbb709c72d2",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "responsibility": "固定权重历史 close 加权滤波线",
+      "checks": [
+        "权重非空、最小周期、NaN/无穷投影、分段 once 和严格因子",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kdj_indicator.py",
+      "line_count": 108,
+      "sha256": "1f1e880366735da2236867bde9bbd0d79c311a0f7a35a1019aa6bde02795a3e7",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "responsibility": "随机 RSV、K/D 均值与差值",
+      "checks": [
+        "高低窗口、平价回退、NaN 和严格溢出、K/D 预热与分母",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bsi_indicator.py",
+      "line_count": 105,
+      "sha256": "65c6e51b98fd865e458d2be5f73aa8a589bea2b28d30d99ec0f1ec8c856aa120",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "responsibility": "按价格、极值、量能计算 BSI 与趋势颜色",
+      "checks": [
+        "逐窗 OHLC 和 volume_mode 选择；缺失及方向色值",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/frasm_av2_indicator.py",
+      "line_count": 104,
+      "sha256": "2325c112a9aabab1fc13d9c632d2bf1277d51e221c62791446c026af09af9a4a",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "基于分形维数估计速度并求适用价格均值",
+      "checks": [
+        "OHLC 选择、分形窗、常量价零范围及颜色",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/frama_series.py",
+      "line_count": 98,
+      "sha256": "8ec277740f8185a9b13e4baed02fc1f9fb9ce5b5d519bd64ab3c487f083243e5",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "responsibility": "对单序列做 FrAMA，构造四路平滑蜡烛",
+      "checks": [
+        "半窗与整窗维数，有限值检查和 OHLC 合法化",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/force_index_ema.py",
+      "line_count": 96,
+      "sha256": "87c2eb608e2ea04f890d4a75b303158c476639b6adc6d9b0261bdc8a83bc7e55",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "responsibility": "EMA 平滑 Force Index 和价格形态背离箭头",
+      "checks": [
+        "成交量与价格差、两条 EMA 和多 bar 模式、ATR 偏移",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/dots_indicator.py",
+      "line_count": 93,
+      "sha256": "d5f3fe37791c23cb0d204b768763ad39788b27ccc29d1580c08378d8f8049c54",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "多周期余弦加权价格线与方向色值",
+      "checks": [
+        "历史偏移、权重零分母、上一线及首次有效值",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_schaff_de_marker_trend_cycle.py",
+      "line_count": 92,
+      "sha256": "204c74c4f4daffd9307ff3acb9b64382722510227a013a1735f8c4459fdb026f",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "双 DeMarker 差值两次归一化平滑并产生颜色",
+      "checks": [
+        "有界窗口、零范围回退、递推与颜色阈值",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xcci_histogram_vol_indicator.py",
+      "line_count": 92,
+      "sha256": "3be1c368bd1e9229dd33398fb67ef34387439f51e0f1f7e50585499b2012a208",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "成交量缩放的 CCI 平滑直方图与分级阈值",
+      "checks": [
+        "典型价绝对偏差、成交量加权均值、零范围和非有限颜色",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_ts_stochastic.py",
+      "line_count": 85,
+      "sha256": "2da4a90ae7b804d6946ae2efb2e2248ea544db19923c813de7d33275ce919c39",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "分别三重 EMA 平滑随机值与区间并产生信号",
+      "checks": [
+        "高低窗口、价格选择、零除与 EMA 链",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_adx_indicator.py",
+      "line_count": 85,
+      "sha256": "4fcbf72ef1a89306286bb192912373811ae00e23757459b477cff47b9fa55e5e",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "分别对正负 DI 实施 Laguerre 递推",
+      "checks": [
+        "递推阶段、零分母及输出前值回退",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-12"
+      ],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_zerolag_de_marker.py",
+      "line_count": 84,
+      "sha256": "69f34a2c5c38246ca1219f2d32fa85635b53c870c2e981f60ae5d0e29d54fd67",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "responsibility": "五路 DeMarker 加权组合及慢线平滑",
+      "checks": [
+        "各周期与系数、缺值、首次平滑和后续递推",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ef_distance_indicator.py",
+      "line_count": 82,
+      "sha256": "a8f431e5453cf1ea5499545fb3aaeee97e3dea55c448162fd2e6833364fbc171",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "按所选价格的距离能量加权输出",
+      "checks": [
+        "逐偏移计算距离、分母为零、动态合成价格返回类型",
+        "分别核对原始线和复合价格运行态",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_ef.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-03"
+      ],
+      "conclusion": "复合价格选择在运行时崩溃"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ema_rsi_va.py",
+      "line_count": 80,
+      "sha256": "3b0053bfdc52cd99801accb82b532333bfdc54a620993e06998e952b1a057223",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "responsibility": "用 RSI 偏离 50 自适应平滑价格",
+      "checks": [
+        "构造阶段价格选择、RSI 合同、首值和非有限历史",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_metro_de_marker_indicator.py",
+      "line_count": 78,
+      "sha256": "650afa36360b9819afbc2d8303ad0c9298ecd62a8094634a465f7f1b1459cfe9",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "responsibility": "用 DeMarker 通道生成快慢线",
+      "checks": [
+        "状态初始化、快慢阈值及反转更新顺序",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_stoch_komposter_indicator.py",
+      "line_count": 77,
+      "sha256": "9a31eb24244231de48de55d070a39a35a5cacf6f977eac1f59cbebba4728bb84",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "responsibility": "随机值穿越阈值生成 ATR 偏移箭头",
+      "checks": [
+        "滚动高低、零范围、前值和上下阈值",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/time_line.py",
+      "line_count": 76,
+      "sha256": "acb720e449a806bf3624d06db942e417ea9592c63fed08b3563ec9ddfc7d50a6",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "计算当日累计收盘价均值并在日终重置",
+      "checks": [
+        "时区转换、精确日终匹配、同一 bar 重放修订、交易日切换",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_15_fenshi_ma_strategy.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_timeline.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-04"
+      ],
+      "conclusion": "日终重置与交易日边界存在问题"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_histogram_vol_direct_indicator.py",
+      "line_count": 75,
+      "sha256": "174af206bab495e84c61c26fb4edc15509495ddd5dc546ec9b20a65357ec3654",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "responsibility": "计算成交量加权 RSI 偏差及方向",
+      "checks": [
+        "收益窗口、零损失、重复 bar 原位更新、无效输出",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/tri_x_candle_indicator.py",
+      "line_count": 71,
+      "sha256": "a0e7c24c4025b5c01ddcb4a111dc9bcde3b95f434753753456d912781d044dad",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "responsibility": "以 TRIX 四条价格变换形成蜡烛及颜色",
+      "checks": [
+        "各源的缺值、蜡烛高低约束和颜色",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/roc2_vg_indicator.py",
+      "line_count": 70,
+      "sha256": "5261101bed5dc0d78ba39d8140c9e83d1f17681ffc755ec51d073802224e359d",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "按两组参数输出动量和 ROC",
+      "checks": [
+        "负周期拒绝、零历史价和五种 ROC 类型",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_ishimoku_line.py",
+      "line_count": 68,
+      "sha256": "d9766cdb6a777d775acb2e8f86e5c732038718450fb21d6078b2e27b4d90f9aa",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "responsibility": "滚动最高最低中点及指定 MA",
+      "checks": [
+        "不同高低周期、均线选择和时钟预热",
+        "全文逐分支静态核对；无单独运行模式和重放实证",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已进行静态审查；运行边界和关联测试未完成"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_x_derivative.py",
+      "line_count": 65,
+      "sha256": "c31febbc1d231bc9a518524ee78ae6d52c220738b7e3d6f0049597400d794749",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "加权 OHLC 延迟差均值及趋势颜色",
+      "checks": [
+        "双窗、历史偏移、正负值颜色及前值",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_ishimoku_channel_indicator.py",
+      "line_count": 65,
+      "sha256": "ca136d0081832fe8584993c1d0068a13875b61fc56aa9ee73c5199b27afc4d39",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "responsibility": "高低极值中点均线及百分比通道",
+      "checks": [
+        "上下滚动周期、均线、偏移与百分比参数",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/cci_histogram_indicator.py",
+      "line_count": 59,
+      "sha256": "04f4af3c8f57f7c77f7e7ddf9369b4aecfacb03e3c3f18f3dd1e7414fff62659",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "responsibility": "CCI 指标分类与直方图基线",
+      "checks": [
+        "底层 CCI、阈值顺序、非有限颜色",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bulls_power.py",
+      "line_count": 56,
+      "sha256": "2eba1a0bc2ad802cbd1814ccc12b67eedb5a38a38a409aab32e20b82aabd433c",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "responsibility": "最高价或最低价相对 close EMA 的差",
+      "checks": [
+        "EMA 初始化、价格线选择及正负值",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/instantaneous_trend_filter_indicator.py",
+      "line_count": 51,
+      "sha256": "449f083bde7c4338931a1239b98ab2c1411d47403e17a587348edf00c12c8b5d",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "responsibility": "低延迟滤波递推与触发线",
+      "checks": [
+        "初始四 bar、两阶状态、当前与历史价格",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/aroon_oscillator_sign_alert.py",
+      "line_count": 50,
+      "sha256": "feaf71cf95a64c4981fd9fa71d88b095a8f896dfc205c4d531492f75fd869711",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "responsibility": "高低发生时间差生成震荡和 ATR 箭头",
+      "checks": [
+        "高低并列、前值阈值和 ATR 历史",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trading_channel_index_proxy.py",
+      "line_count": 48,
+      "sha256": "e2bbac8802a5861a751b979cf477ac603b5c7fc5abaf2e07ba2fc782562a14b3",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "responsibility": "SMA 和标准差近似通道指数及颜色",
+      "checks": [
+        "价格偏离、标准差下限、区间分类",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/candle_stop_color.py",
+      "line_count": 46,
+      "sha256": "5ef31d266236895cbb842ec567e163828fa15d9ba7b07ef20e7323870d5e736a",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "responsibility": "对滞后最高价最低价窗口生成通道及颜色",
+      "checks": [
+        "上下通道偏移、窗口大小、len 与最小周期、有界缓存",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_candle.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [
+        "contrib3-11"
+      ],
+      "conclusion": "缺少窗口 minperiod，有限缓存崩溃且启动窗口不完整"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rsioma_v2.py",
+      "line_count": 42,
+      "sha256": "44c98713e5865a200b714269096ddce6268bab3db15e3a9c4c055e2b0d8ea149",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "EMA 价格可选动量后 RSI 再 EMA",
+      "checks": [
+        "动量开关、RSI 安全除法、链式 minperiod",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i4_drfv2.py",
+      "line_count": 40,
+      "sha256": "e6ffb9e19fd4bbbd75428c82f57111b88a2b0c57eb3d3c0d2c7c70636a85cd58",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "连续 close 差值正负计数与颜色",
+      "checks": [
+        "滚动变化、非有限历史处理、除数和零变化定义",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/t3_indicator.py",
+      "line_count": 40,
+      "sha256": "d09167e44ed8f2108c85bab7cb0712271e856e99e8ca804495f6fb197ea2befa",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "六层 EMA 的 Tillson T3 线性组合",
+      "checks": [
+        "六级均线周期、四个系数与预热",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/price_extreme_channel.py",
+      "line_count": 35,
+      "sha256": "6134e7844b25b92ca0c24b8c1d65507edf3fbeed24e75366f656cacdb8c8962e",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "responsibility": "前一根起的高低极值通道",
+      "checks": [
+        "窗口偏移、防止含当前 bar、最短 period",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ai_acceleration_deceleration_oscillator.py",
+      "line_count": 34,
+      "sha256": "75bb9d8c34b0ddd28e30c97ddda05785d6652a1637290fae797436519f306492",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "responsibility": "高低中价快慢 SMA 差减信号 SMA",
+      "checks": [
+        "周期与链式 minperiod、价格选择",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "backtrader/indicators/contrib/j_tpo_proxy.py",
+      "line_count": 32,
+      "sha256": "efb2dc2be4c43ac9b42afa8a97998cf8675939580a8b5e7dc189bac47293afde",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "responsibility": "close 减 SMA 的代理振荡器",
+      "checks": [
+        "周期下限、先行均线预热与价格差",
+        "合成波动 OHLC、单点缺失 close 下，公开输出线 runonce 与逐 bar 结果逐元素比较",
+        "全零 OHLC 与成交量的合成模式扫描；异常输出单独核对"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+        "/tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已逐函数静态核对；参见合成模式对照和全局限制"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_awesomeoscillator.py",
+      "line_count": 284,
+      "sha256": "14ba10d5662a000674de1e6de20d913cb741f34fa542df9f6f6d95fd2f21901a",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "responsibility": "AO 传统检查点、合成 EMA/SMA、快慢周期和多时间框架",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；test_run 使用无断言的共同夹具；另外的合成测试对值、minperiod、时钟和模式有独立断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_i71_strict_real.py",
+      "line_count": 159,
+      "sha256": "dcb4ee1180cc3d5f1f11ec596c5ce912b3208eff34c852293b06efadf8076681",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          159
+        ]
+      ],
+      "responsibility": "严格因子上下文中随机直方图的运行模式、溢出和扩展钩子",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；检查两种模式、缺值、溢出异常因果链、覆盖回调与位置恢复的实际断言"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "实际包含数值或异常断言；本轮未执行完整测试套件"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_lrsi.py",
+      "line_count": 120,
+      "sha256": "80e1ecb11f802f8d8f08680bf250ef32e8dfd91d1350f10f478d77599e4c6c92",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "responsibility": "以历史数据检查 lrsi 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_rsi_safe.py",
+      "line_count": 115,
+      "sha256": "713b3c29054b1976b096eb25e39df393c3237bf3f987947f8b872738d1ba646f",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "responsibility": "以历史数据检查 rsi_safe 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_dma.py",
+      "line_count": 111,
+      "sha256": "dceb73ba70f7e1495d2130917d70a7bf6e11f3fafc7888b952658d6aa32f2f73",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "responsibility": "以历史数据检查 dma 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_emaenvelope.py",
+      "line_count": 110,
+      "sha256": "52aceba1fbf4c45d24e508f9c98f286cf3d496e3ebe7742ed95182cb32baf380",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "responsibility": "以历史数据检查 emaenvelope 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_kamaenvelope.py",
+      "line_count": 109,
+      "sha256": "8a55719fb7ced5650a49010fde158ee933627e2d5e8cd3d06e26e2190f159fc2",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "responsibility": "验证对应指标的行为和计算结果",
+      "checks": [
+        "核对被测对象、测试调用链及断言有效性",
+        "完整阅读测试与 testcommon 公共夹具"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05",
+        "contrib3-06"
+      ],
+      "conclusion": "测试有效性缺陷，见关联 finding"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_pivotpoint.py",
+      "line_count": 107,
+      "sha256": "0cd2207510bab143d10539d8726c30ef1848d1f66a8a9f8ebc396afe77cc0fb0",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "responsibility": "验证对应指标的行为和计算结果",
+      "checks": [
+        "核对被测对象、测试调用链及断言有效性",
+        "完整阅读测试与 testcommon 公共夹具"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [
+        "contrib3-08"
+      ],
+      "conclusion": "测试有效性缺陷，见关联 finding"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_demaenvelope.py",
+      "line_count": 105,
+      "sha256": "ccca00e2814d3ea407170c4a2029165e32da7106c183bc56ed13da8f9ceee0e3",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "responsibility": "以历史数据检查 demaenvelope 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_zlema.py",
+      "line_count": 104,
+      "sha256": "ec1e482de2563a299319712f1de6eeccb91672e9e97a358021fbac1f18564a63",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "以历史数据检查 zlema 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_tema.py",
+      "line_count": 102,
+      "sha256": "7aadf9f07f6303f1f9428603384309aacbaa93c37aed9907b95e7ca0d1fb25ce",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "以历史数据检查 tema 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_fractal.py",
+      "line_count": 100,
+      "sha256": "eb60f91d1b6d6654be7bc6be96019ff6b3515a4d26d67832790ca506888a6d15",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "responsibility": "以历史数据检查 test_fractal 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_stochasticfull.py",
+      "line_count": 97,
+      "sha256": "5792707185746307e270e3f321fef073dc4eb43fd8dc1cba5a985372ad17f40b",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "responsibility": "以历史数据检查 stochasticfull 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_smaosc.py",
+      "line_count": 95,
+      "sha256": "debc5ef8de12cb9b8bc2bd835da6b755fdbf0d37fff6123745392b627429f8ec",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "以历史数据检查 smaosc 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_wma.py",
+      "line_count": 94,
+      "sha256": "5a5ba0391b9615da37b15c303f5b28b7f270b6ea115146d9373d7480e13bdc52",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "以历史数据检查 wma 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_heikinashi.py",
+      "line_count": 92,
+      "sha256": "8f3a6449ef9c52d6b57d77aae255d8f0e06763e0e7332b094e422f3a31aada9b",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "验证对应指标的行为和计算结果",
+      "checks": [
+        "核对被测对象、测试调用链及断言有效性",
+        "完整阅读测试与 testcommon 公共夹具"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [
+        "contrib3-07"
+      ],
+      "conclusion": "测试有效性缺陷，见关联 finding"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_pgo.py",
+      "line_count": 91,
+      "sha256": "de99846a697fbcaf1f9b748cf92387a5453ed5afc2015fe0037fb5ec26b6fe45",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "responsibility": "以历史数据检查 pgo 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_stochastic.py",
+      "line_count": 88,
+      "sha256": "f7378891ca85548eec37ebf64c38cc45bea0eb24c7efc44d16a1979d820ac6ff",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "以历史数据检查 stochastic 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_bbands.py",
+      "line_count": 87,
+      "sha256": "16e0379e0651cf16073b2f453d6907fcc2b4fc3f6e459b6a0cdeafeaca26b1fa",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "responsibility": "以历史数据检查 bbands 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_rmi.py",
+      "line_count": 86,
+      "sha256": "b562b318a8028ae8c575be45cac9a5d5675a764f10f8ca06b011154c3ba5f969",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "以历史数据检查 rmi 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_macd.py",
+      "line_count": 81,
+      "sha256": "228b3df4024a7820dc7ad726723923f8472897c6e538e7b4d899ab989dd6599e",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "responsibility": "以历史数据检查 macd 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_hadelta.py",
+      "line_count": 79,
+      "sha256": "e54690358f4c83f8f4708c4814c66d3620a48a2448e78006d6678e72a9c0c888",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "以历史数据检查 hadelta 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_williams.py",
+      "line_count": 78,
+      "sha256": "40564e1188d0566c058e3baed799ecae6be693155737d4b9eb508ac53de02afb",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "responsibility": "以历史数据检查 williams 的指标结果与最小周期",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；测试配置了指标类、预期数值和 minperiod，但调用的 TestStrategy.stop 不执行数值或最小周期断言"
+      ],
+      "callers_or_tests": [
+        "tests/testcommon.py"
+      ],
+      "finding_ids": [
+        "contrib3-05"
+      ],
+      "conclusion": "存在公共夹具问题"
+    },
+    {
+      "path": "tests/unit/indicators/test_macd_master_aliases.py",
+      "line_count": 63,
+      "sha256": "e6f03a607165888c7a0876f7d8e94d34022080e9221aa265973b65219a84b116",
+      "status": "reviewed",
+      "batch": "contrib3",
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "responsibility": "MACD 别名身份及独立 EMA 基准",
+      "checks": [
+        "逐行核对指标身份、预期数据、测试断言和公共夹具；检查两种模式、MACD 类型、别名身份、数值和直方图断言"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "实际包含数值或异常断言；本轮未执行完整测试套件"
+    }
+  ],
+  "findings": [
+    {
+      "id": "contrib3-01",
+      "title": "Kwan 指标的非收盘价动量错误混合价格序列",
+      "path": "backtrader/indicators/contrib/kwan_rdp_indicator.py",
+      "start_line": 123,
+      "end_line": 124,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "momentum_price 设置为 HIGH、OPEN、LOW、MEDIAN、TYPICAL 或 WEIGHTED，且所选价格历史值不同于历史 close。",
+      "call_chain": "Cerebro -> KwanRdpIndicator.next -> _calc_momentum；next 只向 _close_buf 添加 close，而当前值由 _select_price(momentum_price) 计算。",
+      "evidence": "合成 80 根 OHLC 数据，runonce=False，momentum_period=2，HIGH：第 13 根实际动量 110.909090909，等于当前 high / 2 根前 close，正确所选 HIGH 序列的比值为 101.666666667；_calc_momentum 的说明也声明对 selected price 计算。",
+      "impact": "非 CLOSE 动量和 Kwan 合成值、方向可能错误，策略可基于错误信号决策。",
+      "fix": "对历史及当前时点使用同一 momentum_price 选择器，确保递推、回放和缓存一致。",
+      "acceptance": "对全部价格选择和 close 不同的合成 OHLC 数据断言历史、当前值一致；覆盖零分母、runonce 和重复当前 bar。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_probe.py"
+    },
+    {
+      "id": "contrib3-02",
+      "title": "ASCtrend 在有界缓冲下使用全局长度索引导致回测崩溃",
+      "path": "backtrader/indicators/contrib/as_ctrend_indicator.py",
+      "start_line": 54,
+      "end_line": 58,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "策略使用 ASCtrendIndicator 且 Cerebro.run(exactbars=1, runonce=False)，行情超过保留窗口。",
+      "call_chain": "Cerebro -> ASCtrendIndicator.next -> _get_wpr_val；以累计 len(self.data) 计算 idx，并直接索引长度受限的 high/low deque。",
+      "evidence": "80 根合成日线调用真实 Cerebro，exactbars=1 时抛 IndexError: deque index out of range；该函数使用绝对累计索引而非相对 line 索引，运行越过缓冲后索引超界。",
+      "impact": "正常节省内存模式下策略中断；同类时钟或缓冲截断也需验证。",
+      "fix": "使用线相对当前游标的安全历史访问；确保所需的最大 WPR 与扫描历史受限或明确声明所需缓冲长度。",
+      "acceptance": "对 exactbars=0 和 1 使用长于缓冲的合成数据，比较合法范围内的信号并验证不越界；覆盖 WPR 阈值回溯与缺值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_probe.py"
+    },
+    {
+      "id": "contrib3-03",
+      "title": "EFDistance 复合价格选项在第一根有效 bar 崩溃",
+      "path": "backtrader/indicators/contrib/ef_distance_indicator.py",
+      "start_line": 69,
+      "end_line": 69,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "ipc 选择 price_median、price_typical、price_weighted、price_simpl 或 price_quarter 等由多条线组合的价格。",
+      "call_chain": "Cerebro -> EFDistanceIndicator.next -> resolve_price_line；运行态线运算结果为 float，立即 [0]。",
+      "evidence": "真实 Cerebro 和合成日线，length=3、ipc=price_median、runonce=False，在第一根有效 bar 报 TypeError: float object is not subscriptable；堆栈指向第 69 行。",
+      "impact": "公开参数所支持的复合价格无法运行，导致策略中断；即使移除第 69 行也必须修复第 73、76 行。",
+      "fix": "在构造阶段创建并绑定所选价格线，然后在 next 仅以历史偏移读取同一个 line。",
+      "acceptance": "覆盖所有 ipc 选择、runonce/next 以及历史价格加权结果，合成输入的各 OHLC 不同；验证实际值和不抛异常。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_ef.py"
+    },
+    {
+      "id": "contrib3-04",
+      "title": "TimeLine 的日终重置导致跨日混入及重放时遗漏当日价格",
+      "path": "backtrader/indicators/contrib/time_line.py",
+      "start_line": 57,
+      "end_line": 66,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "日终指定的精确分钟没有 bar，或者日终分钟的 replay bar 接收第二次及后续更新。",
+      "call_chain": "Cerebro -> TimeLine.next；仅遇到精确 day_end_time 才清空，且 _reset_pending 令同一 bar 修订取已清空的价格。",
+      "evidence": "真实 Cerebro 合成数据：前日 14:59 close=100、次日 09:00 close=200，无 15:00 bar 时次日输出 150 而不是 200；分钟重放中 14:59=100，15:00 同 bar 依次为 200、300，第二次输出 300，按该日每 bar 最新收盘均价应为 200。",
+      "impact": "当日累计均价污染，可影响使用该线的盘中策略信号。",
+      "fix": "显式区分日终 bar 暂存和下一交易日切换；重放同 bar 应始终从该 bar 之前的累计状态重新计算；明确交易日/跨午夜 session 口径。",
+      "acceptance": "覆盖缺少结束分钟、跨日和日终同 bar 多次更新，逐步核对每个有效 bar 的均值，包含用户配置 day_end_time 与 runonce/next。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_timeline.py"
+    },
+    {
+      "id": "contrib3-05",
+      "title": "共用指标测试夹具忽略所有预期值和最小周期",
+      "path": "tests/testcommon.py",
+      "start_line": 321,
+      "end_line": 328,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "多个单测将 chkvals、chkmin 传入 TestStrategy。",
+      "call_chain": "test_run -> runtest -> TestStrategy.stop；非 main 分支为空，未验证参数。",
+      "evidence": "合成 Wrong 指标始终输出 123456，给 chkvals=-999、chkmin=99，runtest 仍正常结束。",
+      "impact": "大量依赖该夹具的指标回归无法检测数值和最小周期错误，即使所有检查点错误也报告通过。",
+      "fix": "恢复每个输出线和检查点的数值、NaN 及 minperiod 断言，正确处理不同执行模式的可访问窗口。",
+      "acceptance": "用错误常量、错误最小周期和单线错误做负向控制，确保各模式真正失败；用独立预期恢复受影响用例。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_testcommon_probe.py"
+    },
+    {
+      "id": "contrib3-06",
+      "title": "KAMA Envelope 测试实际构造 SMA Envelope",
+      "path": "tests/unit/indicators/test_ind_kamaenvelope.py",
+      "start_line": 64,
+      "end_line": 64,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行名字及文档均标为 KAMA Envelope 的单元测试。",
+      "call_chain": "test_run 将 chkind 交给 testcommon.TestStrategy；chkind 实为 SMAEnvelope。",
+      "evidence": "静态源码 64 行为 chkind = btind.SMAEnvelope，完全未创建 KAMAEnvelope。",
+      "impact": "即使共用夹具的断言恢复，本测试仍不覆盖 KAMA Envelope，无法发现其行为回归。",
+      "fix": "实例化 KAMAEnvelope，以独立计算的 KAMA 和上下轨值替换原有 SMA 基准。",
+      "acceptance": "断言构造的类身份与多个非平稳序列上的输出、minperiod 及运行模式；错误的 KAMA 实现必须使测试失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "contrib3-07",
+      "title": "Heikin Ashi 测试主体被永久禁用却显示通过",
+      "path": "tests/unit/indicators/test_ind_heikinashi.py",
+      "start_line": 78,
+      "end_line": 79,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "pytest 收集执行 test_run。",
+      "call_chain": "test_run 的数据加载、Cerebro 和全部检查都嵌在 if False 中。",
+      "evidence": "静态源码恒假分支，无运行或显式 skip 标记。",
+      "impact": "此用例会以通过呈现，但从未实例化和验证 HeikinAshi。",
+      "fix": "启用有意义的数值检查，或若确实暂不可用则明确标记 skip 和原因。",
+      "acceptance": "以实际 Heikin Ashi 算法独立算多个 OHLC 结果；确认错误实现会使测试失败。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "contrib3-08",
+      "title": "PivotPoint 测试无法检出 NaN 和错误数值",
+      "path": "tests/unit/indicators/test_ind_pivotpoint.py",
+      "start_line": 86,
+      "end_line": 90,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "PivotPoint 输出浮点 NaN 或错误的非 None 数值。",
+      "call_chain": "test_run -> TestInd.next，仅检查各线 is not None。",
+      "evidence": "float(\"nan\") is not None 为 True，所有断言均只检 None，无公式或有限值检查。",
+      "impact": "测试无法检出异常缺失或支撑阻力公式错误。",
+      "fix": "加入独立依据已完成周期计算的 pivot 和 S/R 值，显式检查有限值和不可用周期语义。",
+      "acceptance": "合成不同 high/low/close 的周期验证各线；输出 NaN 或错误常数应使测试失败，避免未来数据进入基准。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "contrib3-09",
+      "title": "VininITrend 忽略二次平滑均线类型配置",
+      "path": "backtrader/indicators/contrib/vinin_i_trend_indicator.py",
+      "start_line": 109,
+      "end_line": 114,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "将 ma_method2 从默认改成 sma、smma 或其他受支持均线类型。",
+      "call_chain": "构造中按 ma_method2 创建 _smooth，但 next 和 once 读取趋势线前值并固定 EMA alpha，不消费 _smooth。",
+      "evidence": "合成 100 根波动行情，分别设置 sma 和 ema、length2=4，86 条输出完全相同；源码 next 和 once 均无模式分支。",
+      "impact": "策略调整均线类型后输出没有按配置改变，回测和信号与调用者配置不一致。",
+      "fix": "依据已选择方法平滑独立原始 score 序列，或明确移除不支持的配置；保持预热与模式一致。",
+      "acceptance": "用变化的 fan 得分独立计算 SMA/EMA/SMMA/WMA 期望；验证两种运行模式、首次窗口及缺值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_vinin.py"
+    },
+    {
+      "id": "contrib3-10",
+      "title": "KalmanFilterLine 将同一 replay bar 的临时价格反复计入速度",
+      "path": "backtrader/indicators/contrib/kalman_filter_line.py",
+      "start_line": 73,
+      "end_line": 76,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "replay 同一 bar 的 close 从初值更新到最终值，策略以已确认的前一 bar 状态计算当前结果。",
+      "call_chain": "replay 调度每次 next，KalmanFilterLine.next 从前 bar 线读 prev_value，却将同一 bar 的 distance 每次增量叠加到 self._velocity。",
+      "evidence": "合成四分钟线，最后 close=103；直接到达时 value=101.3279，而先收到 130 后修订为 103 时为 101.6168。前三根及最终 close 相同。",
+      "impact": "最后指标和下游 KalmanFilterCandle 的过滤线受临时 tick 数量及路径影响，不再是每 bar 最终输入的确定性函数。",
+      "fix": "保存 bar 开始前的速度状态，同一 bar 重算时从该快照计算并覆盖；对 rewind、异常回滚明确处理。",
+      "acceptance": "对同一最终 OHLC 分别单次及多次 replay 更新，末次指标和下一 bar 相等；覆盖多 feed 再次调度、runonce/next、蜡烛封装。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_replay_kalman.py"
+    },
+    {
+      "id": "contrib3-11",
+      "title": "CandleStopColor 未声明窗口导致有限缓存越界",
+      "path": "backtrader/indicators/contrib/candle_stop_color.py",
+      "start_line": 28,
+      "end_line": 31,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "默认 up/dn shift=5、period=5，以 exactbars=1 执行；或历史小于完整窗口。",
+      "call_chain": "CandleStopColor 没有 addminperiod；next 用累计 len(data) 认定偏移可用，但实际 line buffer 只保留由 minperiod 确定的较短历史。",
+      "evidence": "80 根合成 OHLC，runonce=False：exactbars=1 在第 6 根报 IndexError；exactbars=0 第 6 至 9 根仅使用 1–4 根历史就输出通道。",
+      "impact": "节省内存模式中策略中断；常规模式过早产生不同于完整配置窗口的通道和颜色。",
+      "fix": "声明覆盖两组 shift+period 的最小周期并校验参数；只在完整窗口就绪后发布通道。",
+      "acceptance": "分别验证不同正偏移和长度下的首次有效 bar、完整窗口手算、exactbars 与普通模式一致，包含零/异常参数。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_candle.py"
+    },
+    {
+      "id": "contrib3-12",
+      "title": "零波动 DI 表达式在逐 bar 模式除零",
+      "path": "backtrader/indicators/directionalmove.py",
+      "start_line": 172,
+      "end_line": 179,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "有效平价行情使 ATR 为零，LaguerreAdxIndicator 构造 Plus/MinusDirectionalIndicator，runonce=False。",
+      "call_chain": "LaguerreAdxIndicator -> Plus/MinusDirectionalIndicator -> _DirectionalIndicator 构造 DM 均线 / ATR 的线表达式；虽具体类 next 内对 0 真幅写 0，绑定的除法表达式仍先执行。",
+      "evidence": "真实 Cerebro，80 根 OHLC 恒为 100：逐 bar 模式 ZeroDivisionError，而 runonce=True 正常输出 (0,0)。",
+      "impact": "正常无波动行情下依赖 DI 的策略在逐 bar 模式中断；批量和逐 bar 不一致。",
+      "fix": "统一所有构造的 DI 表达式零 ATR 语义与具体 DI 的保护，不能依赖在稍后回调覆盖已抛错的线。",
+      "acceptance": "平价 OHLC、波动后恢复及单侧方向量的 next/once 两模式均不崩溃且与明确零幅合同一致，覆盖 DI 及 LaguerreAdx。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_flat.py"
+    },
+    {
+      "id": "contrib3-13",
+      "title": "Coppock 的零历史价格在逐 bar 模式除零",
+      "path": "backtrader/indicators/contrib/color_coppock_indicator.py",
+      "start_line": 101,
+      "end_line": 105,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "ROC 两个历史价格之一为 0，且 runonce=False。",
+      "call_chain": "Cerebro 评估 ColorCoppockIndicator 构造的 (price - prior)/prior 线表达式，分母为 0。",
+      "evidence": "80 根合成价格，只有第 26 根为零，ROC 窗口 3/4；逐 bar 抛 ZeroDivisionError，runonce=True 输出 NaN 后恢复。",
+      "impact": "单个零价格导致逐 bar 回测中断且与批量执行行为不一致。",
+      "fix": "以明确的除零策略生成两条 ROC，确保两种模式对未定义回报一致。",
+      "acceptance": "对分母为零的点、连续零及恢复数据，检查每条线、两模式和非零价格的数学结果。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib3_coppock_zero.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_probe.py",
+      "result": "HIGH 动量 actual 110.9090909090909 / expected 101.66666666666667；ASCtrend exactbars=1 触发 IndexError。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_ef.py",
+      "result": "合成 ipc=price_median 抛 TypeError，堆栈定位 69 行。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_timeline.py",
+      "result": "跨日实际 150、期望 200；重放日终实际 300、期望 200。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_testcommon_probe.py",
+      "result": "伪造错误输出和错误 minperiod 均未触发断言。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_vinin.py",
+      "result": "SMA 与 EMA 配置 86 条输出完全一致，二次选择未生效。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_replay_kalman.py",
+      "result": "相同最终 close 的单次与二次更新分别产生 101.3279 和 101.6168。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_candle.py",
+      "result": "exactbars=1 抛 IndexError；默认第 6–9 根提前输出部分窗口。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_sweep.py",
+      "result": "60 个公开指标类在 330 根合成波动 OHLC 上 next/once 输出一致。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_sweep_nan.py",
+      "result": "相同输入在第 281 根 close=NaN 时 60 类 next/once 输出一致；该对照不证明 NaN 语义正确。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_sweep_zero.py",
+      "result": "60 类全零输入扫描：ColorCoppock 和 LaguerreAdx 逐 bar 除零；其余此输入上 next/once 比对无差异。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_flat.py",
+      "result": "恒定 100 OHLC：LaguerreAdx 逐 bar 除零，runonce 输出 0,0。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/contrib3_coppock_zero.py",
+      "result": "单个零价格：逐 bar 除零，runonce 在受影响窗口输出 NaN。"
+    }
+  ],
+  "gaps": [
+    "合成扫描仅覆盖默认参数、一个价格缺失位置；并非完整参数、缺失 OHLC、复合多 feed、所有 replay 和 exactbars 的全组合证明。"
+  ]
+}

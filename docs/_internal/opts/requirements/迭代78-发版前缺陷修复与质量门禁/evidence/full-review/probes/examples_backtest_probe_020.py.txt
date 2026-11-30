@@ -1,0 +1,7 @@
+from pathlib import Path
+import zipfile,importlib.util,sys
+p=Path('/tmp/backtrader-ocr-full-20261130/examples_backtest_zip');p.mkdir(exist_ok=True)
+rows='open_time,open,high,low,close,volume\n1703980800000,1,1,1,1,1\n1704066300000,2,2,2,2,1\n'
+with zipfile.ZipFile(p/'sample.zip','w') as z:z.writestr('sample.csv',rows)
+s=importlib.util.spec_from_file_location('opt_demo','examples/backtest/020_bollinger_binance_optimizer/optimize_bollinger_strategy.py');m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+df=m.load_binance_data(str(p),start_date='2023-12-31',end_date='2023-12-31');print('surviving',list(map(str,df.index)))

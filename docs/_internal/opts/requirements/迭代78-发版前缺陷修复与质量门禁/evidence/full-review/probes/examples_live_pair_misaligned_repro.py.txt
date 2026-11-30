@@ -1,0 +1,25 @@
+import importlib.util,sys
+from collections import defaultdict,deque
+from types import SimpleNamespace
+p='examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py'
+s=importlib.util.spec_from_file_location('pair_misaligned_offline',p);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+class Fake:
+ _bar_key=m.FiveSecondBarStrategyBase._bar_key
+ _mean_spread=m.PairSpreadStrategy._mean_spread
+ _record_completed_bar=m.FiveSecondBarStrategyBase._record_completed_bar
+ def __init__(self):
+  self.p=SimpleNamespace(symbol_a='A',symbol_b='B',spread_window=2,entry_edge=1,exit_edge=.2,order_size=1,open_offset='open',close_offset='auto',max_roundtrips=1)
+  self.bar_history=defaultdict(lambda:deque(maxlen=64));self.bar_counts=defaultdict(int);self.latest_bars={};self._last_bar_keys={};self.pending_refs=set();self.completed_roundtrips=0;self.calls=[]
+ def _pair_is_open(self): return False
+ def _pair_is_flat(self): return True
+ def _handle_forced_signals(self): return False
+ def _pair_legs_blocked(self,*args): return None
+ def _submit_market(self,**kwargs): self.calls.append(kwargs)
+ def maybe_stop_after_bar_limit(self): pass
+f=Fake()
+for symbol,time,price in [('A',1,100),('B',1,100),('A',2,100),('B',2,100)]: f._record_completed_bar(symbol,time,price,price,price,price,0)
+bar=f._record_completed_bar('A',3,110,110,110,110,0)
+m.PairSpreadStrategy.on_completed_bar(f,bar)
+print('before simultaneous B update: mean',f._mean_spread(),'latest',f.latest_bars,'orders',[(x['side'],x['symbol']) for x in f.calls])
+f._record_completed_bar('B',3,110,110,110,110,0)
+print('after B update: mean',f._mean_spread(),'spread',f.latest_bars['A']['close']-f.latest_bars['B']['close'])

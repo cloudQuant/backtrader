@@ -1,0 +1,740 @@
+{
+  "batch": "tickmatching",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/brokers/factor_replay.py",
+      "line_count": 191,
+      "sha256": "659b2a5acf73e429c089bc63783c16c9985883d87eccf6b104aa860950138e6c",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "659b2a5acf73e429c089bc63783c16c9985883d87eccf6b104aa860950138e6c",
+      "read_ranges": [
+        [
+          1,
+          191
+        ]
+      ],
+      "responsibility": "带时间准入的本地 bar 撮合",
+      "checks": [
+        "绑定与冻结、时序约束、订单准入、撮合门禁与清理"
+      ],
+      "callers_or_tests": [
+        "BackBroker.submit/_try_exec"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对完成；未确认独立缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/matching/__init__.py",
+      "line_count": 94,
+      "sha256": "bf1f9405b4f8c3b7c48aad57ca5b76d20bd3af99c00280dd34d2febb20958344",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "bf1f9405b4f8c3b7c48aad57ca5b76d20bd3af99c00280dd34d2febb20958344",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "撮合组件公开导出",
+      "checks": [
+        "导入和 __all__ 一致性"
+      ],
+      "callers_or_tests": [
+        "包内组件导出"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对完成；未确认独立缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/matching/binance_bbo.py",
+      "line_count": 626,
+      "sha256": "091ccc9bf894cc425c555d0e1c50aabe0128e49491bed3d9a3918ef206284c1c",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "091ccc9bf894cc425c555d0e1c50aabe0128e49491bed3d9a3918ef206284c1c",
+      "read_ranges": [
+        [
+          1,
+          626
+        ]
+      ],
+      "responsibility": "BBO 和逐笔转换及模拟时延",
+      "checks": [
+        "窗口、时间排序、合成报价、事件排序"
+      ],
+      "callers_or_tests": [
+        "tick CSV 与 orderbook JSONL 回放消费者"
+      ],
+      "finding_ids": [
+        "tickmatching-06"
+      ],
+      "conclusion": "全文核对完成；确认问题见 finding_ids。"
+    },
+    {
+      "path": "backtrader/brokers/matching/binance_bbo_compare.py",
+      "line_count": 1392,
+      "sha256": "4fee7a10f557543c737150d296668e6910ad6b4db8efbd08a9e3a2c440ee8017",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "4fee7a10f557543c737150d296668e6910ad6b4db8efbd08a9e3a2c440ee8017",
+      "read_ranges": [
+        [
+          1,
+          1392
+        ]
+      ],
+      "responsibility": "双引擎逐事件对比与本地盘口构造",
+      "checks": [
+        "时间推进、订单替换、双引擎费用和成交比较",
+        "引用 probe 状态仅用于对照，不证明引擎全路径等价"
+      ],
+      "callers_or_tests": [
+        "compare_binance_bbo_strategy、TickStore、hftbacktest"
+      ],
+      "conclusion": "已全文核对，未确认独立缺陷。",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/brokers/matching/examples.py",
+      "line_count": 1228,
+      "sha256": "362cbc01016082f0460001010b9fa0d034a9b43f193f28a906c9df7134e94f81",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "362cbc01016082f0460001010b9fa0d034a9b43f193f28a906c9df7134e94f81",
+      "read_ranges": [
+        [
+          1,
+          1228
+        ]
+      ],
+      "responsibility": "报价构建器、示例配置和数据清单",
+      "checks": [
+        "各 builder 定价、仓位、历史和预计算时间索引",
+        "识别 example/reference 性质"
+      ],
+      "callers_or_tests": [
+        "build_quote_builder、binance_bbo_compare"
+      ],
+      "conclusion": "已全文核对，未确认独立缺陷。",
+      "finding_ids": []
+    },
+    {
+      "path": "backtrader/brokers/matching/latency.py",
+      "line_count": 309,
+      "sha256": "7e767940dbbd7580fcce82bf89d0f502d6f6706ee28dc02a875d0357b6542664",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "7e767940dbbd7580fcce82bf89d0f502d6f6706ee28dc02a875d0357b6542664",
+      "read_ranges": [
+        [
+          1,
+          309
+        ]
+      ],
+      "responsibility": "时延插值、延迟订单堆与事件时间映射",
+      "checks": [
+        "空样本、边界插值、队列和取消"
+      ],
+      "callers_or_tests": [
+        "TickBroker.submit/process_tick/process_orderbook"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对完成；未确认独立缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/mixbroker.py",
+      "line_count": 895,
+      "sha256": "ccbe39012f3afc6f16dbc95df45e318d0d16c655cb492c3ddbdceaab9a0ea613",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "ccbe39012f3afc6f16dbc95df45e318d0d16c655cb492c3ddbdceaab9a0ea613",
+      "read_ranges": [
+        [
+          1,
+          895
+        ]
+      ],
+      "responsibility": "TickBroker 扩展、bar 统计与 paper 风险账本",
+      "checks": [
+        "持久化封口、并发锁、状态复制和滚动窗口"
+      ],
+      "callers_or_tests": [
+        "MidFreqContext 和 TickBroker"
+      ],
+      "finding_ids": [
+        "tickmatching-05"
+      ],
+      "conclusion": "全文核对完成；确认问题见 finding_ids。"
+    },
+    {
+      "path": "backtrader/brokers/tickbroker.py",
+      "line_count": 1991,
+      "sha256": "fe574b34640b7a1a447bc9e7529fe5adb17d6bd873953085f633c30224b0205a",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "fe574b34640b7a1a447bc9e7529fe5adb17d6bd873953085f633c30224b0205a",
+      "read_ranges": [
+        [
+          1,
+          1991
+        ]
+      ],
+      "responsibility": "逐笔/盘口撮合、订单通知和账户记账",
+      "checks": [
+        "延迟、订单状态、资金、持仓和费用"
+      ],
+      "callers_or_tests": [
+        "MatchingCore、MixBroker、策略事件"
+      ],
+      "finding_ids": [
+        "tickmatching-01",
+        "tickmatching-02",
+        "tickmatching-03",
+        "tickmatching-04"
+      ],
+      "conclusion": "全文核对完成；确认问题见 finding_ids。"
+    },
+    {
+      "path": "tests/unit/brokers/test_mixbroker_more.py",
+      "line_count": 303,
+      "sha256": "8dfdec12a69eae85fb17619a846b3b14fcec25b290a455ee3af56037d26db07c",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "8dfdec12a69eae85fb17619a846b3b14fcec25b290a455ee3af56037d26db07c",
+      "read_ranges": [
+        [
+          1,
+          303
+        ]
+      ],
+      "responsibility": "验证或基准：test_mixbroker_more.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_mixbroker_more.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/bench/test_hft_quick_baseline.py",
+      "line_count": 168,
+      "sha256": "0b91cc7037f6390cb0810fcb11f31f845e1ba661b1e9807a3cfbaf1fae64d9de",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "0b91cc7037f6390cb0810fcb11f31f845e1ba661b1e9807a3cfbaf1fae64d9de",
+      "read_ranges": [
+        [
+          1,
+          168
+        ]
+      ],
+      "responsibility": "验证或基准：test_hft_quick_baseline.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/bench/test_hft_quick_baseline.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_tickbroker_ioc_arbitrage.py",
+      "line_count": 165,
+      "sha256": "42c8b241bc71a04f5cc6d646d24eb4d8552559f34c1dd8ed261f219c27d91bad",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "42c8b241bc71a04f5cc6d646d24eb4d8552559f34c1dd8ed261f219c27d91bad",
+      "read_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "responsibility": "验证或基准：test_tickbroker_ioc_arbitrage.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_tickbroker_ioc_arbitrage.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/test_midfreq_integration.py",
+      "line_count": 162,
+      "sha256": "b05ac3c1b8de3a690d52c9c82ee19dfe9bc96b92d93218491341a8dbdf919731",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "b05ac3c1b8de3a690d52c9c82ee19dfe9bc96b92d93218491341a8dbdf919731",
+      "read_ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "responsibility": "验证或基准：test_midfreq_integration.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/test_midfreq_integration.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/test_strategy_hft_notify.py",
+      "line_count": 137,
+      "sha256": "5f9cb57a2d408cbbecd134fbb3bfedb5849c2f5de439c0059626596438ea4065",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "5f9cb57a2d408cbbecd134fbb3bfedb5849c2f5de439c0059626596438ea4065",
+      "read_ranges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "responsibility": "验证或基准：test_strategy_hft_notify.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/test_strategy_hft_notify.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/integration/test_iter75_p1_tickstore.py",
+      "line_count": 125,
+      "sha256": "f84271bb4b6d5fa3aa66643a5d3059448d6a08c339051967cd3e9cda366cd668",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "f84271bb4b6d5fa3aa66643a5d3059448d6a08c339051967cd3e9cda366cd668",
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "responsibility": "验证或基准：test_iter75_p1_tickstore.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/integration/test_iter75_p1_tickstore.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/integration/test_hft_csv_orderbook_replay.py",
+      "line_count": 124,
+      "sha256": "97e9582a5eac620c69fbd5faf5cfe4ad4340cf9a701e0d0173e9d9a8ff045ad0",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "97e9582a5eac620c69fbd5faf5cfe4ad4340cf9a701e0d0173e9d9a8ff045ad0",
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "responsibility": "验证或基准：test_hft_csv_orderbook_replay.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/integration/test_hft_csv_orderbook_replay.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_tickbroker.py",
+      "line_count": 120,
+      "sha256": "ca24ee037120f7c34992a6f2aef957741d9ca0edc0274c2901e26f3574753aaa",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "ca24ee037120f7c34992a6f2aef957741d9ca0edc0274c2901e26f3574753aaa",
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "responsibility": "验证或基准：test_tickbroker.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_tickbroker.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_tickbroker_semantics.py",
+      "line_count": 114,
+      "sha256": "a436774e181ef8b65043e14657e43c7fd96b2b69338337163bdba3138204443a",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "a436774e181ef8b65043e14657e43c7fd96b2b69338337163bdba3138204443a",
+      "read_ranges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "responsibility": "验证或基准：test_tickbroker_semantics.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_tickbroker_semantics.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/test_mixbroker_midfreq.py",
+      "line_count": 99,
+      "sha256": "20ee5a97a4dabc89d0ccfb4bc79f9ce61074468e1149e18cf03780917a97cb25",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "20ee5a97a4dabc89d0ccfb4bc79f9ce61074468e1149e18cf03780917a97cb25",
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "responsibility": "验证或基准：test_mixbroker_midfreq.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/test_mixbroker_midfreq.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/test_midfreq_context.py",
+      "line_count": 93,
+      "sha256": "e0063e1990d4657da5dd62462990dd983e0af63219962e7b559fa5bbd15a265a",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "e0063e1990d4657da5dd62462990dd983e0af63219962e7b559fa5bbd15a265a",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "验证或基准：test_midfreq_context.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/test_midfreq_context.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_dual_side_tickbroker.py",
+      "line_count": 92,
+      "sha256": "e9602f58407a7bcd1269320967c5791d29c09ad256322c583f2dad9839604fa3",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "e9602f58407a7bcd1269320967c5791d29c09ad256322c583f2dad9839604fa3",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "验证或基准：test_dual_side_tickbroker.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_dual_side_tickbroker.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_tickbroker_futures_value.py",
+      "line_count": 90,
+      "sha256": "534700a1dae2f141c9810b395aae9825d48eb255a7c2d3446020aea23dbbeb48",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "534700a1dae2f141c9810b395aae9825d48eb255a7c2d3446020aea23dbbeb48",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "responsibility": "验证或基准：test_tickbroker_futures_value.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_tickbroker_futures_value.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_matching_core.py",
+      "line_count": 71,
+      "sha256": "45b05b52baaa9c2ac11fa9a858c310f52b9749509f89f10967be3571f0d13929",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "45b05b52baaa9c2ac11fa9a858c310f52b9749509f89f10967be3571f0d13929",
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "responsibility": "验证或基准：test_matching_core.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_matching_core.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/bench/bench_midfreq.py",
+      "line_count": 63,
+      "sha256": "98399289815714c46d3480ec8df62eefeafe28deec09856de37f416fda22a71b",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "98399289815714c46d3480ec8df62eefeafe28deec09856de37f416fda22a71b",
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "responsibility": "验证或基准：bench_midfreq.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/bench/bench_midfreq.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_queue.py",
+      "line_count": 61,
+      "sha256": "55a628aba2b55b119ffb5e3e9b4ffbd239f06fbdad60381dfb3c97ad15f7d42a",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "55a628aba2b55b119ffb5e3e9b4ffbd239f06fbdad60381dfb3c97ad15f7d42a",
+      "read_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "responsibility": "验证或基准：test_queue.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_queue.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/unit/brokers/test_mixbroker_enhanced.py",
+      "line_count": 40,
+      "sha256": "540d9cb2cf98af4ee733d1d3deeb139e1829d270b27f660ba946290d6789b4a0",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "540d9cb2cf98af4ee733d1d3deeb139e1829d270b27f660ba946290d6789b4a0",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "验证或基准：test_mixbroker_enhanced.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/test_mixbroker_enhanced.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    },
+    {
+      "path": "tests/bench/hft_scenario_report.py",
+      "line_count": 32,
+      "sha256": "ef09b277af3f54aaacc7ac89ace225128792050c642c51399948896e849a5bbc",
+      "status": "reviewed",
+      "batch": "tickmatching",
+      "actual_sha256": "ef09b277af3f54aaacc7ac89ace225128792050c642c51399948896e849a5bbc",
+      "read_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "responsibility": "验证或基准：hft_scenario_report.py",
+      "checks": [
+        "全文核对 fixture、调用目标、断言边界与可检测性；不将通过解释为未覆盖分支已验证"
+      ],
+      "callers_or_tests": [
+        "tests/bench/hft_scenario_report.py"
+      ],
+      "conclusion": "对应场景核对完成；未覆盖的问题见产品文件 findings。",
+      "finding_ids": []
+    }
+  ],
+  "count": 26,
+  "lines": 8785,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/tickmatching-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "tickmatching-01",
+      "title": "资金不足拒绝开仓时仍扣除失败的开仓资金",
+      "path": "backtrader/brokers/tickbroker.py",
+      "start_line": 1575,
+      "end_line": 1595,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "资金不足以开仓；net 和 dual_side 均适用。",
+      "call_chain": "process_tick/process_orderbook -> _execute 或 _execute_dual_side",
+      "evidence": "合成现金 100、买入 2@100，订单 Margin、持仓 0，但现金变 -100；dual_side 同结果（对应 1714–1734 行）。",
+      "impact": "未发生的成交减少现金与总权益，后续订单和回测结果失真。",
+      "fix": "只在可承担开仓时提交开仓资金及手续费；若先平后开失败，保留有效平仓现金和实际持仓。",
+      "acceptance": "net/dual、股票/期货、手续费及反手开仓不足均校验现金、持仓、订单状态及通知。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/tickmatching_repro.py"
+    },
+    {
+      "id": "tickmatching-02",
+      "title": "订单簿路径缺失 StopLimit 撮合",
+      "path": "backtrader/brokers/tickbroker.py",
+      "start_line": 1381,
+      "end_line": 1389,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "只有盘口输入，止损限价单触发且盘口满足限价。",
+      "call_chain": "process_orderbook -> _try_match_orderbook",
+      "evidence": "买 StopLimit 触发价 101、限价 103，ask 102、数量 5，订单仍 Submitted、成交 0；tick 分支有对应实现，盘口分支在 Stop 后返回 None。",
+      "impact": "订单可能无限挂起并导致回测仓位和风险控制失真。",
+      "fix": "在盘口路径持久保存触发状态，再按限价与可用盘口撮合；无能力时明确拒绝。",
+      "acceptance": "买卖、触发后盘口越过限价再回落、部分成交及与 tick 混合事件回归。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/tickmatching_repro.py"
+    },
+    {
+      "id": "tickmatching-03",
+      "title": "市场冲击计算后可越过委托限价",
+      "path": "backtrader/brokers/tickbroker.py",
+      "start_line": 1399,
+      "end_line": 1408,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "使用默认无 exchange_model 的盘口撮合、启用 impact 且冲击后价格超限价。",
+      "call_chain": "process_orderbook -> _try_match_orderbook -> _match_buy_orderbook/_match_sell_orderbook",
+      "evidence": "买单限价 101、ask 100、固定冲击 10，实际 Completed @110；卖侧 1426–1435 对称。已有测试仅验证 100.25 未超过 102。",
+      "impact": "回测模拟了限价订单不允许的成交价格。",
+      "fix": "在冲击调整后仍约束每档成交价格，不满足时停止或仅撮合可执行部分。",
+      "acceptance": "买卖冲击越界、等于限价及多档部分成交均保证成交价格符合限价。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/tickmatching_repro.py"
+    },
+    {
+      "id": "tickmatching-04",
+      "title": "默认撮合路径不执行 FOK",
+      "path": "backtrader/brokers/tickbroker.py",
+      "start_line": 1232,
+      "end_line": 1245,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "默认 exchange_model=None，盘口 FOK 订单流动性不足。",
+      "call_chain": "submit 接受 time_in_force -> process_orderbook -> _try_match_orderbook",
+      "evidence": "买 FOK 数量 2、可成交 ask 数量 1，订单 Partial、成交 1 且余单仍挂起；FOK 检查仅位于显式 exchange_model 的 on_new_order。",
+      "impact": "本应全部成交或零成交撤销的订单部分成交，回测仓位偏离策略指令。",
+      "fix": "在统一入口实施 FOK/GTX 等约束或在不支持的模型上明确拒绝；tick 缺少深度时不假定可完全成交。",
+      "acceptance": "默认/两类模型、买卖、不足和足额、tick 与盘口均验证零部分成交。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/tickmatching_repro.py"
+    },
+    {
+      "id": "tickmatching-05",
+      "title": "自定义默认 SMA 周期后 20 周期查询失效",
+      "path": "backtrader/brokers/mixbroker.py",
+      "start_line": 788,
+      "end_line": 795,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "default_sma_period 配为非 20 且已有至少 20 根 bar。",
+      "call_chain": "process_bar -> _update_bar_indicators 创建 sma_3 等 -> MidFreqContext.get_sma(symbol,20)",
+      "evidence": "默认周期 3、close 1..20，get_sma(20) 返回 None，实际应为 10.5；20 被硬编码读缓存，没有走通用计算。",
+      "impact": "依赖 20 周期指标的策略持续不触发或错误使用空值。",
+      "fix": "仅当请求周期等于实际维护周期时使用缓存，其他周期从历史计算。",
+      "acceptance": "非 20 默认周期下查询 20、配置周期及其他周期；覆盖预热及历史长度。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/tickmatching_repro.py"
+    },
+    {
+      "id": "tickmatching-06",
+      "title": "首个盘口晚于成交时转换器写入未来报价",
+      "path": "backtrader/brokers/matching/binance_bbo.py",
+      "start_line": 527,
+      "end_line": 533,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "转换窗口内首个成交早于首个 BBO 的本地时间。",
+      "call_chain": "convert_binance_bbo_zip_pair -> _lookup_book_row -> tick CSV 中 bid/ask",
+      "evidence": "合成 1 秒成交和 2 秒首个盘口：1 秒 CSV 行携带 2 秒 bid=200/ask=201；早于首盘口时函数返回 book_rows[0]。",
+      "impact": "直接消费 CSV 报价字段的研究/回放发生时间前视。当前 TickStore read_ticks 不投影报价字段，因此不能据此声称该路径已受影响。",
+      "fix": "无先前可用盘口时保留缺失或丢弃相应报价，绝不能使用未来值；同步审查首样本延迟回填。",
+      "acceptance": "成交早于、等于和晚于首盘口的合成归档验证输出时间及字段，含窗口截断。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/tickmatching_bbo_repro.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/brokers/matching/binance_bbo.py",
+      "detail": "首样本前使用未来 latency_lookup_ms 也可能产生时序偏差；具体数据及预期策略未核实，未独立确认为缺陷。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/tickmatching_repro.py",
+      "result": "合成复现 5 条：Margin/-100、StopLimit 未执行、限价越界、FOK 部分成交、SMA None"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/tickmatching_bbo_repro.py",
+      "result": "合成 zip：1 秒成交行携带 2 秒 BBO"
+    }
+  ],
+  "gaps": []
+}

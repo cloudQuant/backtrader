@@ -1,0 +1,19 @@
+import sys, types
+import pandas as pd
+from backtrader.research import FactorPanel, write_factor_report
+idx = pd.date_range('2024-01-01', periods=2, tz='UTC')
+grid = pd.DataFrame({'open_time': idx}, index=idx.rename('close_time'))
+factors = pd.DataFrame({'alpha': [1., 99., 2., 98.]}, index=pd.MultiIndex.from_product([idx, ['A','B']], names=['time','asset']))
+prices = pd.DataFrame({'A':[10., 11.], 'B':[20., 21.]}, index=idx)
+universe = pd.DataFrame({'A':[True,True], 'B':[False,False]},index=idx)
+panel = FactorPanel(factors=factors,grid=grid,prices_open=prices,prices_close=prices,universe=universe,directions={'alpha':1})
+fincore=types.ModuleType('fincore'); fincore.__path__=[]
+report=types.ModuleType('fincore.report'); report.__path__=[]
+factor=types.ModuleType('fincore.report.factor')
+def capture(values,prices,path,**kwargs):
+    print('reported factor for excluded B:', values.xs('B', level='asset').tolist())
+    print('kwargs include universe:', 'universe' in kwargs)
+    return path
+factor.write_factor_report=capture
+sys.modules.update({'fincore':fincore,'fincore.report':report,'fincore.report.factor':factor})
+write_factor_report(panel,'alpha','unused')

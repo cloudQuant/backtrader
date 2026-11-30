@@ -1,0 +1,15 @@
+import datetime as dt
+import pandas as pd
+import backtrader as bt
+class S(bt.Strategy):
+    params=(('mode','month'),)
+    def __init__(self): self.seen=[]
+    def start(self):
+        if self.p.mode=='month': self.add_timer(when=dt.time(0),monthdays=[1,15],monthcarry=False)
+        else: self.add_timer(when=dt.time(0),weekdays=[1,5],weekcarry=False)
+    def notify_timer(self,timer,when,*a,**kw): self.seen.append(when.isoformat())
+    def next(self): pass
+for mode, dates in [('month',['2020-01-10','2020-01-15']),('week',['2020-01-08','2020-01-10'])]:
+    idx=pd.to_datetime(dates); frame=pd.DataFrame({'open':[1,1],'high':[1,1],'low':[1,1],'close':[1,1],'volume':[1,1]},index=idx)
+    c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=frame)); c.addstrategy(S,mode=mode)
+    print(mode,dates,c.run()[0].seen)

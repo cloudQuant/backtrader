@@ -1,0 +1,16 @@
+import backtrader as bt
+import pandas as pd
+from backtrader.indicators.contrib.kwan_rdp_indicator import KwanRdpIndicator
+from backtrader.indicators.contrib.as_ctrend_indicator import ASCtrendIndicator
+idx=pd.date_range('2020-01-01',periods=80)
+frame=pd.DataFrame({'open':[90.+i for i in range(80)],'high':[110.+i for i in range(80)],'low':[90.+i for i in range(80)],'close':[100.+i for i in range(80)],'volume':[100.]*80},index=idx)
+class Check(bt.Strategy):
+ def __init__(self): self.k=KwanRdpIndicator(momentum_period=2, momentum_price='HIGH', demarker_period=2,mfi_period=2,x_length=2)
+ def next(self):
+  if len(self.data)==13: print('momentum',self.k._calc_momentum(),'expected',100*self.data.high[0]/self.data.high[-2], 'close_based',100*self.data.high[0]/self.data.close[-2])
+class Asc(bt.Strategy):
+ def __init__(self): self.a=ASCtrendIndicator()
+for strategy,kw in [(Check,{'runonce':False}),(Asc,{'exactbars':1,'runonce':False})]:
+ c=bt.Cerebro();c.adddata(bt.feeds.PandasData(dataname=frame));c.addstrategy(strategy)
+ try: c.run(**kw); print(strategy.__name__,'OK')
+ except Exception as e: print(strategy.__name__,type(e).__name__,str(e))

@@ -1,0 +1,27 @@
+from collections import deque
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import backtrader as bt
+from tests.iter77.tools.i77_04_capture_gateway_golden import _setup_gateway
+from tests.iter77.test_i77_gateway_behavior_matrix import _Consumer, _order_event, _trade_event
+from tests.unit.brokers.direct._fakes import make_feed
+from backtrader.brokers.btapibroker._btapi_gateway_events import GatewayExecutionProjectionStore, _GatewayExecutionBinding
+from backtrader.stores import ProcessModeFence
+with TemporaryDirectory() as directory:
+    root=Path(directory)
+    ProcessModeFence._reset_for_tests()
+    _, broker, *_ = _setup_gateway(root)
+    a,b=make_feed('rb2701'),make_feed('hc2701')
+    owner=SimpleNamespace(datas=[a,b])
+    order=bt.BuyOrder(owner=owner,data=a,size=2,price=3500,exectype=bt.Order.Limit)
+    order.addinfo(client_order_id='key-a')
+    order.addcomminfo(broker.getcommissioninfo(a));order.submit(broker);broker.orders[order.ref]=order
+    projection=GatewayExecutionProjectionStore(root/'projection.sqlite',{'test':'gateway'})
+    consumer=_Consumer(); binding=_GatewayExecutionBinding(owner,'strategy-a',consumer,projection,{'rb2701':'rb2701','hc2701':'hc2701'},'manual')
+    instrument_a=SimpleNamespace(instrument_id='rb2701',native_symbol='rb2701')
+    instrument_b=SimpleNamespace(instrument_id='hc2701',native_symbol='hc2701')
+    consumer.pages.extend([(_order_event('order',1,instrument_a),),(_trade_event('wrong-trade',2,instrument_b),)])
+    print('order event',broker._poll_gateway_binding(binding),'status',order.status)
+    print('wrong instrument fill',broker._poll_gateway_binding(binding),'executed',order.executed.size,'rb position',broker.positions[broker._position_key(a)].size,'recorded',projection.has_fact('wrong-trade'),'binding',binding.state)
+    projection.close();ProcessModeFence._reset_for_tests()

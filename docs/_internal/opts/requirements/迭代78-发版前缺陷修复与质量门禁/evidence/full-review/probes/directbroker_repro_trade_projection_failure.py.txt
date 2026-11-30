@@ -1,0 +1,39 @@
+"""UNIT/FAKE: no provider connections, no real state."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import backtrader as bt
+from tests.unit.brokers.direct._fakes import Env, order_event, trade_event, quiet, SYMBOL
+
+with TemporaryDirectory(prefix='ocr-direct-projection-') as directory:
+    env = Env(Path(directory))
+    try:
+        broker = env.start(first_init=True)
+        quiet(broker)
+        order = broker.buy(env.strategy, env.feed, 1, price=3500, exectype=bt.Order.Limit, offset='open')
+        call = env.api.place_calls[-1]
+        env.api.push(order_event(call.identity, 'accepted', sys_id='9001', qty=1))
+        broker.next()
+        original = broker.getcommissioninfo
+        class BrokenCommission:
+            def getoperationcost(self, size, price):
+                raise ValueError('synthetic custom commission failure')
+        broker.getcommissioninfo = lambda _: BrokenCommission()
+        event = trade_event('T9001', sys_id='9001', qty=1)
+        env.api.push(event)
+        broker.next()
+        broker.getcommissioninfo = original
+        print('after_error:', 'position=', broker.getposition(env.feed).size,
+              'executed=', order.executed.size, 'status=', order.getstatusname(),
+              'blocked=', broker.direct_writes_blocked())
+        env.api.push(event)
+        broker.next()
+        print('after_repeat:', 'position=', broker.getposition(env.feed).size,
+              'executed=', order.executed.size, 'status=', order.getstatusname())
+        newer = broker.buy(env.strategy, env.feed, 1, price=3500, exectype=bt.Order.Limit, offset='open')
+        print('new_order=', newer.getstatusname(), 'total_fake_place_calls=', len(env.api.place_calls))
+        assert broker.getposition(env.feed).size == 1
+        assert order.executed.size == 0
+        assert not broker.direct_writes_blocked()
+        assert len(env.api.place_calls) == 2
+    finally:
+        env.close()

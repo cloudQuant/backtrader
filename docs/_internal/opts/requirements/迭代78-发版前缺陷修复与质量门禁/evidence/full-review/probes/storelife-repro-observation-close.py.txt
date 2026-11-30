@@ -1,0 +1,10 @@
+from backtrader.stores.service_observation import ServiceObservationSession
+from bt_api_py.service_observation_clients import ServiceObservationClients
+class Runtime:
+    state='running'; cleanup_failures=unregister_uncertainties=unknown_registration_count=0
+    def close(self): self.state='closed'
+class Store:
+    def stop(self): return {'shutdown_state':'INCOMPLETE'}
+clients=ServiceObservationClients(runtime=Runtime(),account_client=object(),account_view=None,metadata={},clients={},keys={},resources={},account_config={})
+session=ServiceObservationSession(clients,proxy=object(),store=Store(),bindings={},timeout_seconds=1)
+print(dict(session.close()))

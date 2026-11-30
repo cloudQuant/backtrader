@@ -1,0 +1,1532 @@
+{
+  "batch": "indicators",
+  "baseline": "cf429d5aa",
+  "status": "complete_in_user_scope",
+  "files": [
+    {
+      "path": "backtrader/indicators/__init__.py",
+      "sha256": "7a5967bbdd609ebfd04a6af09c042410b771c078a57a8b01ad335f36768c17d7",
+      "line_count": 142,
+      "read_ranges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "指标包默认全量和轻量导出入口",
+      "checks": [
+        "核对环境变量分支与显式别名、导入顺序"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/*.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已证实的问题"
+    },
+    {
+      "path": "backtrader/indicators/accdecoscillator.py",
+      "sha256": "6950b35d69c66dae4c1f37846f1fbff340cc9a72d76c6c2df3692d32aa862330",
+      "line_count": 64,
+      "read_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "AO 与配置移动平均之差",
+      "checks": [
+        "公式、参数及组合依赖"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_accdecosc.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已证实的问题"
+    },
+    {
+      "path": "backtrader/indicators/aroon.py",
+      "sha256": "f5231b85712efaebb98dc03d1d2dc23de451165cf6a95061034d3070171598f9",
+      "line_count": 640,
+      "read_ranges": [
+        [
+          1,
+          640
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Aroon 各线与缺失值感知滚动索引",
+      "checks": [
+        "窗口为 period+1、并列最新极值、NaN 与 once 退化分支"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_aroonupdown.py",
+        "tests/unit/indicators/test_ind_aroonoscillator.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "参考检查点及 minperiod 值由测试传递给公共 helper；未执行测试"
+    },
+    {
+      "path": "backtrader/indicators/atr.py",
+      "sha256": "aa9f53c10b555ba1ac416191153225b9c46890f59874e052d654c710e73230b6",
+      "line_count": 315,
+      "read_ranges": [
+        [
+          1,
+          315
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "真实高低、真实波幅及 Wilder 平滑",
+      "checks": [
+        "前收依赖、初值窗口、默认与自定义均线分支、next/once"
+      ],
+      "callers_or_tests": [
+        "tests/unit/core/test_core_deep_coverage.py::test_atr"
+      ],
+      "finding_ids": [],
+      "conclusion": "已有测试只断言 ATR 非负；未完成异常输入行为验证"
+    },
+    {
+      "path": "backtrader/indicators/awesomeoscillator.py",
+      "sha256": "264e60278bc70f72df2ea66eb337e98e6fe61717a74c140bd2f8c13726de2828",
+      "line_count": 66,
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "高低中位价的快慢均线差",
+      "checks": [
+        "用户均线选择、窗口及最小周期由组合线继承"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_awesomeoscillator.py::test_awesome_oscillator_movav_minperiod_and_run_mode_parity"
+      ],
+      "finding_ids": [],
+      "conclusion": "测试比较组合均线差及运行模式，参考均线来自同一实现"
+    },
+    {
+      "path": "backtrader/indicators/basicops.py",
+      "sha256": "93ea574e797518622997c3e18846bc2bed1066c9fd49eb32a56cd581d230be4c",
+      "line_count": 1668,
+      "read_ranges": [
+        [
+          1,
+          1668
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "滚动算子、极值索引、累计、平均和平滑基础类",
+      "checks": [
+        "逐 bar 和 batch 路径、rolling 快速路径、缺值、期数、嵌套数据的初始化"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/aroon.py",
+        "backtrader/indicators/kama.py",
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_smoothing.py",
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_reduce_implicit.py"
+      ],
+      "finding_ids": [
+        "indicators-01",
+        "indicators-02"
+      ],
+      "conclusion": "确认平滑嵌套初始化与 ReduceN initializer 问题，见指标批次 findings"
+    },
+    {
+      "path": "backtrader/indicators/bollinger.py",
+      "sha256": "64de1e65a95715cb8edf60548748ade04d93f9193a9a840120c8d757c59a1bb3",
+      "line_count": 313,
+      "read_ranges": [
+        [
+          1,
+          313
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "基于自定义均线与总体标准差计算上下轨和百分比",
+      "checks": [
+        "稳定标准差、NaN/无穷、零宽度、均线参数、next/once"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/deviation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/cci.py",
+      "sha256": "e86df05d7e235cbf6232850585f07e66f8888376f68f90ad26889418d48e5eea",
+      "line_count": 89,
+      "read_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "典型价格相对平均偏差的商品通道指数",
+      "checks": [
+        "典型价、均线及零分母 DivByZero"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/deviation.py::MeanDeviation"
+      ],
+      "finding_ids": [],
+      "conclusion": "等待确认 MeanDev 期望口径"
+    },
+    {
+      "path": "backtrader/indicators/channels_ext.py",
+      "sha256": "b0b42dadca8bc558255adaaaff4763811d11e90edde745d0def336d73fe5c839",
+      "line_count": 83,
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "唐奇安、肯特纳和吊灯止损通道组合",
+      "checks": [
+        "最高最低窗口、EMA 和 ATR 绑定、warmup 差异"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/basicops.py",
+        "backtrader/indicators/atr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/crossover.py",
+      "sha256": "cc02cda9b638a6249b2f83b49b17c00a6be2d3408e6f677cdf9b859108ae436b",
+      "line_count": 337,
+      "read_ranges": [
+        [
+          1,
+          337
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "两线交叉和非零差状态",
+      "checks": [
+        "相等平台上前一非零差、逐 bar/batch、重复 bar 与 replay"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_cross.py"
+      ],
+      "finding_ids": [
+        "indicators-03"
+      ],
+      "conclusion": "确认 CrossUp/CrossDown 漏报交叉；复现见 indicators-03"
+    },
+    {
+      "path": "backtrader/indicators/dema.py",
+      "sha256": "34dd06225a053cbe21a21fab02cf1ff3799d4877480ea3e505bfd717150fc808",
+      "line_count": 175,
+      "read_ranges": [
+        [
+          1,
+          175
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "两层、三层 EMA 组合",
+      "checks": [
+        "均线嵌套、计算公式、最小期数与批量写出"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/ema.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/demarker.py",
+      "sha256": "138d090bb61574b59dfd0034302ad119a0a3e8b582a811d017c3583364b72a67",
+      "line_count": 295,
+      "read_ranges": [
+        [
+          1,
+          295
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "DeMarker、Williams 派生信号及直方图",
+      "checks": [
+        "滚动窗口、缺值、参数、初始窗口与状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/williams.py",
+        "backtrader/indicators/rsi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "滚动版本状态对重复 bar 的处理待进一步验证"
+    },
+    {
+      "path": "backtrader/indicators/deviation.py",
+      "sha256": "3274d5a9f3a1ae0bbdf385f0ec4e344fd9dd5f5d82a9e5f31b101ddc170541ed",
+      "line_count": 820,
+      "read_ranges": [
+        [
+          1,
+          820
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "滚动和递归标准差、平均绝对偏差",
+      "checks": [
+        "均线参数分派、外部均值、数值精度、缺失值、runonce 快路径"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_stddev.py",
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_stddev_precision.py"
+      ],
+      "finding_ids": [
+        "indicators-04",
+        "indicators-05"
+      ],
+      "conclusion": "确认配置均线被忽略及高位基数消减两项，见 findings"
+    },
+    {
+      "path": "backtrader/indicators/directionalmove.py",
+      "sha256": "358a509a3424aca7e01156b55e7ce0a379c468656330d80a8d4f6a7651a2cf10",
+      "line_count": 1071,
+      "read_ranges": [
+        [
+          1,
+          1071
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "DM、DI、ADX、ADXR 系列组合线",
+      "checks": [
+        "检查线组合公式、参数传递、被末尾类赋值覆盖的手写 next/once、零分母路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/atr.py",
+        "backtrader/indicators/smma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "多数手写循环被类末尾替换为 LineRoot 回调，实际执行组合线；零波幅场景仍需定向复现"
+    },
+    {
+      "path": "backtrader/indicators/dma.py",
+      "sha256": "6427a30f8540c0713c5791c00dc5c449bb73f45f08acb5918a3b0e157b2983cc",
+      "line_count": 112,
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "ZeroLag 和 Hull 均线的平均",
+      "checks": [
+        "子指标默认源绑定、平均及参数转发、batch 数组"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_dma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成双数据源两种模式绑定各自输入"
+    },
+    {
+      "path": "backtrader/indicators/dpo.py",
+      "sha256": "a5b2582ad95502219524e870caabbd8520bf67c7d0d3876e7682f242739120f6",
+      "line_count": 99,
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "价格与滞后移动均线的差",
+      "checks": [
+        "文档公式偏移、minperiod、next/once 对齐"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_dpo.py"
+      ],
+      "finding_ids": [
+        "indicators-06"
+      ],
+      "conclusion": "确认偏移与公开公式不一致，见 indicators-06"
+    },
+    {
+      "path": "backtrader/indicators/dv2.py",
+      "sha256": "ada3c75867ac6c40e8516ea4c10b366cf7b951a2f6b70b25cf08ede14f15dcee",
+      "line_count": 56,
+      "read_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "中位价与收盘价比值的均线百分位",
+      "checks": [
+        "均线及百分位嵌套的公式与零分母"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/percentrank.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "零价格时无安全除法，实际数据合同待核"
+    },
+    {
+      "path": "backtrader/indicators/ema.py",
+      "sha256": "ea05b54fc21ad0d0687499e93a9fc61a3159c5256bf8a27164c3898831b382f5",
+      "line_count": 180,
+      "read_ranges": [
+        [
+          1,
+          180
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "指数均线与输入运算结果的批量初始化",
+      "checks": [
+        "minperiod、seed、逐 bar 和 runonce、缺失值及严格计算分支"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/dema.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/envelope.py",
+      "sha256": "bf44196d66d6b17975d84b3295ae39b4c57df837073877da3e6cc5051426c306",
+      "line_count": 533,
+      "read_ranges": [
+        [
+          1,
+          533
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "原始线包络和动态均线包络类生成",
+      "checks": [
+        "百分比换算、生成类参数、next/once 委托与热身"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/mabase.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/hadelta.py",
+      "sha256": "0da6a00141c436977c23cf2d79d2e61a78d2a4249f68f44f908c29c746d42619",
+      "line_count": 199,
+      "read_ranges": [
+        [
+          1,
+          199
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "自动 Heikin Ashi delta 及平滑线",
+      "checks": [
+        "递归首值、历史窗口、可选 autoheikin 与 movav、next/once"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_hadelta.py"
+      ],
+      "finding_ids": [
+        "indicators-07"
+      ],
+      "conclusion": "确认 movav 配置静默忽略，见 indicators-07"
+    },
+    {
+      "path": "backtrader/indicators/heikinashi.py",
+      "sha256": "f8fdc77b5564da2c02eabd27e67325c8f62d98e15ffb57596ac0d6832bfee8f0",
+      "line_count": 153,
+      "read_ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Heikin Ashi 四条线递归及首值",
+      "checks": [
+        "原始 OHLC、递归前值、nextforce 与 batch"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/hadelta.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/hma.py",
+      "sha256": "534fbd406a8e3fe0d5fb2e0967f873131f04c8ee5808c844b299708bb1cb7e68",
+      "line_count": 153,
+      "read_ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "快慢 WMA 差再经窗口平方根 WMA",
+      "checks": [
+        "窗口整数取整、权重次序、预热和批处理"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/wma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/hurst.py",
+      "sha256": "c2273b55b2e9c579245593f9198b1b932844ba620578aebf76233cb116394c86",
+      "line_count": 151,
+      "read_ranges": [
+        [
+          1,
+          151
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "滚动 Hurst 幂律回归估计",
+      "checks": [
+        "lag 参数、窗口、无效差分和批量计算"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_hurst.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "缺少足够有效 lag 时两模式处理差异待核验"
+    },
+    {
+      "path": "backtrader/indicators/ichimoku.py",
+      "sha256": "eb08cffee3e4d1e0969a2488e1b77679c4c888bab9dda93548347c0917953cc1",
+      "line_count": 267,
+      "read_ranges": [
+        [
+          1,
+          267
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "转换、基准、云层和迟行线",
+      "checks": [
+        "偏移、前值数组、子指标窗口及有限值分支"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/basicops.py::Highest"
+      ],
+      "finding_ids": [],
+      "conclusion": "chikou 参数未参与计算及绘图，待单独复核用户可见绘图"
+    },
+    {
+      "path": "backtrader/indicators/kama.py",
+      "sha256": "7bc0b5b1c6c61dbb0566acd33ad13f4d95a18a9b242e5f583f4f20a514b0dedf",
+      "line_count": 185,
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Kaufman 效率比自适应平滑",
+      "checks": [
+        "方向与波动窗口、零波动、种子及嵌套 minperiod、batch 分段"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/ema.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/kst.py",
+      "sha256": "ce88d18a70b4d74548be14bf5068f3d2cdc129cf7821a89b128e1daa82b8b489",
+      "line_count": 183,
+      "read_ranges": [
+        [
+          1,
+          183
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "四组 ROC 均线的加权和与信号线",
+      "checks": [
+        "ROC 参数、权重、预热、信号均线配置及两种运行模式"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_kst.py"
+      ],
+      "finding_ids": [
+        "indicators-08"
+      ],
+      "conclusion": "确认信号均线配置被忽略，见 indicators-08"
+    },
+    {
+      "path": "backtrader/indicators/lrsi.py",
+      "sha256": "abde989678ef5444cabf62a94031bc549f3ce2075680127608dc31f04c213a5c",
+      "line_count": 125,
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Laguerre 递归过滤器与 RSI 比率",
+      "checks": [
+        "滤波四状态、零分母、实例状态及两运行模式"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_laguerre.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成递增输入两模式一致；重复 bar 递归状态有待验证"
+    },
+    {
+      "path": "backtrader/indicators/mabase.py",
+      "sha256": "95e368014e752c6f788fcae79b9d9e5c32292e4924061a5c777de04834e77765",
+      "line_count": 147,
+      "read_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "移动均线命名空间、自动注册及最小窗口基础类",
+      "checks": [
+        "注册别名、继承与上游 minperiod 叠加"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/ema.py",
+        "backtrader/indicators/envelope.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/macd.py",
+      "sha256": "9fd73fbd901ea8c7eedb9cafed0582062ba3f5085693a7c61837c7bbd949972f",
+      "line_count": 322,
+      "read_ranges": [
+        [
+          1,
+          322
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "快慢均线差、信号 EMA 及柱线",
+      "checks": [
+        "上游窗口、信号初值、缺值与运行模式"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_macd.py"
+      ],
+      "finding_ids": [
+        "indicators-09"
+      ],
+      "conclusion": "确认复合输入信号预热提前，见 indicators-09"
+    },
+    {
+      "path": "backtrader/indicators/momentum.py",
+      "sha256": "a1aa5270ba58b21abc2dcf0c1ba95b5ca0088d5417f8055be8091962c4a46864",
+      "line_count": 267,
+      "read_ranges": [
+        [
+          1,
+          267
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "动量、百分比变化与零分母约定",
+      "checks": [
+        "周期前值、minperiod、零值回退及 batch"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/kst.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/moneyflow.py",
+      "sha256": "b84da4526e4778c07308f2f800278ba03bad95ee6eb5789b48d5464bb45cd6c3",
+      "line_count": 240,
+      "read_ranges": [
+        [
+          1,
+          240
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "MFI 当前/滞后窗口及派生状态线",
+      "checks": [
+        "正负资金流、零负流显式回退、分界窗口、子指标门槛"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/atr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/mt5atr.py",
+      "sha256": "1afcf8528705f16b94679b7055ecbab4c6bf8ba6c4516d2f9ed9b720b8244962",
+      "line_count": 124,
+      "read_ranges": [
+        [
+          1,
+          124
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "带首根 high-low 初值的 MT5 ATR",
+      "checks": [
+        "初始 TR、Wilder 种子、递推及批处理"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/atr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "按本模块声明算法核对，未验证外部 MT5 版本"
+    },
+    {
+      "path": "backtrader/indicators/myind.py",
+      "sha256": "518813671790c272473f908f8852a8e92b80af61716f9588173f76030d52f30f",
+      "line_count": 180,
+      "read_ranges": [
+        [
+          1,
+          180
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "均线区间、条件距今周期和 NewDiff 因子",
+      "checks": [
+        "条件分支、计数初始 NaN、延迟前收、窗口求和"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/sma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/obv.py",
+      "sha256": "e149905e5e22c4318c77504026d3ba23b31a036ea0190a1463242943816ad8a6",
+      "line_count": 94,
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "按收盘涨跌累计成交量",
+      "checks": [
+        "首量种子、相等保持、next/oncestart/once"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_obv.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/ols.py",
+      "sha256": "f3c8d577fe781cb8b8fc76ce21cb18b1d04907078fe5ed84544ee10d5d9d1615",
+      "line_count": 521,
+      "read_ranges": [
+        [
+          1,
+          521
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "OLS 截距斜率、配对变换、beta 与协整检验",
+      "checks": [
+        "拟合方向、窗口周期、日期配对、rank 缺值、zscore 的预热"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_ols.py"
+      ],
+      "finding_ids": [
+        "indicators-10"
+      ],
+      "conclusion": "确认 Transformation 内部回归固定周期，见 indicators-10；其他 OLS 类的时间对齐保护不相同"
+    },
+    {
+      "path": "backtrader/indicators/oscillator.py",
+      "sha256": "e95b339db4e9c95032e30cf20366d999c9c08de0483ead8c153a4ea470e1f0da",
+      "line_count": 161,
+      "read_ranges": [
+        [
+          1,
+          161
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "两条线差值及自动生成均线振荡器",
+      "checks": [
+        "单/双源方向、动态类 MRO 和依赖"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/mabase.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/percentchange.py",
+      "sha256": "724c2305d285e675e8981a3dbec3e143d896f6f387ddf477ba875aa5841b3083",
+      "line_count": 83,
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "相对历史值的变化率",
+      "checks": [
+        "周期偏移、零分母回退、next 和 once"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/momentum.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/percentrank.py",
+      "sha256": "7ac0637954bc1766f5c3cf813b9143e932b3e462b2f77702ad34bfdc3c7f3173",
+      "line_count": 46,
+      "read_ranges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "当前值在周期内严格小于占比",
+      "checks": [
+        "重复值的严格比较、窗口、继承 BaseApplyN"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/dv2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/pivotpoint.py",
+      "sha256": "f563209fa8daa4606c7e289337d93c898f372b5b6991da77e70acad880a52b2f",
+      "line_count": 469,
+      "read_ranges": [
+        [
+          1,
+          469
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "标准、Fibonacci 和 Demark 中轴支撑阻力",
+      "checks": [
+        "OHLC 和 open/close 参数分支、各回调公式与耦合器"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_pivotpoint.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "输入较大周期的完成性由数据源负责，未验证实盘重采样"
+    },
+    {
+      "path": "backtrader/indicators/prettygoodoscillator.py",
+      "sha256": "1e6e933fbdbf904dc0263436b403cab66018f22093a561d9061ac56bda772de5",
+      "line_count": 113,
+      "read_ranges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "价格距均线的 ATR 归一化",
+      "checks": [
+        "自定义均线、ATR、零波幅及 batch"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/atr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/priceops_ext.py",
+      "sha256": "a21c8b98c561749d22ac3daa5341f4f37e1ab62709380ca57fdea1c1c15ba3a8",
+      "line_count": 123,
+      "read_ranges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "价格变换和均线、百分比信号",
+      "checks": [
+        "权重、零分母、窗口和组合线"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/sma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/priceoscillator.py",
+      "sha256": "a37acc72dc6432f6cc4594cd1eff0ba146956ddd7501101a5795cfa8fe00750e",
+      "line_count": 274,
+      "read_ranges": [
+        [
+          1,
+          274
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "快慢均线差和百分比振荡器",
+      "checks": [
+        "长短分母、零值、signal 初始化与两模式"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/ema.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/psar.py",
+      "sha256": "8a011239424d4d4ef4bfa973e67f2bb97975c59d606bf0d7031035b5643fd9c3",
+      "line_count": 212,
+      "read_ranges": [
+        [
+          1,
+          212
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "双状态 Parabolic SAR 递推与反转",
+      "checks": [
+        "头两根初始化、持平及极值、加速系数、重复 bar 状态槽"
+      ],
+      "callers_or_tests": [
+        "tests/unit/indicators/test_ind_psar.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/rmi.py",
+      "sha256": "c5991c31c0f8874c82be9f006c29dd61075f2948f87b55e0550c47de16161dec",
+      "line_count": 69,
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "以自定义 lookback 为 RSI 源的子类",
+      "checks": [
+        "参数继承、线别名和 RSI 生命周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/rsi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "RSI lookback 参数由基类消费，未发现独立已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/rsi.py",
+      "sha256": "da3c0e3c74f9bccf96df3225f7f621d324d7f20943d39e41282e2dc99485a53a",
+      "line_count": 444,
+      "read_ranges": [
+        [
+          1,
+          444
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "涨跌变化序列及其平滑相对强度",
+      "checks": [
+        "lookback、均线选择、安全零分母、next 和子指标批量调用"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/rmi.py",
+        "tests/unit/indicators/test_ind_rsi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "默认非 safediv 也将零分母映射 100，与文档是否保留异常的兼容语义待确认"
+    },
+    {
+      "path": "backtrader/indicators/sma.py",
+      "sha256": "d8db3df6a348b89514f1611481668a0606f1403687a0d61bd233459eb355b830",
+      "line_count": 552,
+      "read_ranges": [
+        [
+          1,
+          552
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "算术移动平均及精确滚动优化",
+      "checks": [
+        "窗口预热、NaN、数值溢出回退、优化准入和批量范围"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/basicops.py",
+        "tests/unit/indicators/test_ind_sma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/smma.py",
+      "sha256": "0e5606551d127f13462f5b7333c1b47057ea58304cc85276a5f6f05a5dbb2525",
+      "line_count": 116,
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Wilder 平滑平均",
+      "checks": [
+        "输入 minperiod、简单平均种子和递推、分段批处理"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/rsi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/spread.py",
+      "sha256": "a9415f668fa5462a209487ecbb7bf9651f0db30582f5ec035f4700058deca691",
+      "line_count": 54,
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "两资产差值与标准化分数",
+      "checks": [
+        "可配置均线、标准差和下限、双源输入"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/deviation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "标准差配置和精度问题参见 indicators-04/05"
+    },
+    {
+      "path": "backtrader/indicators/stochastic.py",
+      "sha256": "8df02574951ded68f90af5f7a049be968924c3a92608c75445ef8012d68366d7",
+      "line_count": 263,
+      "read_ranges": [
+        [
+          1,
+          263
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "快、慢、全随机振荡器组合线",
+      "checks": [
+        "高低区间、零分母、平滑层、参数及线绑定"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/basicops.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/supertrend.py",
+      "sha256": "0f259d015c98150ab17b2f1e2630acf06c73bc045f847634bb5f66c4551558e3",
+      "line_count": 488,
+      "read_ranges": [
+        [
+          1,
+          488
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "ATR SuperTrend 与多种带状、CCI、自适应变体",
+      "checks": [
+        "状态初始化、方向反转、ATR 可用性、局部状态与 batch"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_supertrend.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "合成递增数据确认 Bands 变体 period=3 正常在第4根初始化、两模式一致"
+    },
+    {
+      "path": "backtrader/indicators/trend_ext.py",
+      "sha256": "07f7b9e0e0d195e3d638c9ef3b65b3a01a07545b5319162b8a0a6e0f70d323e7",
+      "line_count": 105,
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Alligator 及两个 Vortex 兼容变体",
+      "checks": [
+        "明确未实现的历史 shift 参数、Vortex 窗口与零波幅"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/vortex.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "不将明确声明保留的历史近似当作缺陷"
+    },
+    {
+      "path": "backtrader/indicators/trix.py",
+      "sha256": "6f690a8427378206185f6f96eaa5a1223f036d1f2f315043ff853009fea5dfd0",
+      "line_count": 234,
+      "read_ranges": [
+        [
+          1,
+          234
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "三重 EMA 变化率及信号线",
+      "checks": [
+        "数据预热、变化率 lookback、信号种子、分块 batch"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_trix.py"
+      ],
+      "finding_ids": [
+        "indicators-11"
+      ],
+      "conclusion": "确认信号线种子与本项目 EMA 合同不一致，见 indicators-11"
+    },
+    {
+      "path": "backtrader/indicators/tsi.py",
+      "sha256": "5fff691046ecb836b353b78588fa140e564bcb313c9044ad97a6acb1c981a8ab",
+      "line_count": 253,
+      "read_ranges": [
+        [
+          1,
+          253
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "双重平滑的动量与绝对动量比",
+      "checks": [
+        "自定义均线分支、平滑种子、上游 minperiod、零值与 batch"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/ema.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "缺失和重复 bar 对增量状态的影响仍待核实"
+    },
+    {
+      "path": "backtrader/indicators/ultimateoscillator.py",
+      "sha256": "bd45e4bec7409710a8144b1981c956ccc3e9f0079b49223215481c6e61b3777c",
+      "line_count": 158,
+      "read_ranges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "多窗口买盘压力与真实波幅比值加权",
+      "checks": [
+        "三窗口递归、零波幅、batch 与 warmup"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/atr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "实现假设 p3 为最大窗口但未验证参数顺序，待确认合同"
+    },
+    {
+      "path": "backtrader/indicators/vortex.py",
+      "sha256": "3815acc57221202adafbe7ade666e53b67172bdea322fdf88231e3fc4b23a560",
+      "line_count": 62,
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "方向波幅与真实波幅之和的比值",
+      "checks": [
+        "前值、组合线、窗口、零分母"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/trend_ext.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "零波幅除法需根据使用者的数据合同核定"
+    },
+    {
+      "path": "backtrader/indicators/williams.py",
+      "sha256": "ae479c3936ef038500ee01cfeebd1c2b681a5e7e59074213c5fe667d6f284e49",
+      "line_count": 201,
+      "read_ranges": [
+        [
+          1,
+          201
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Williams %R 与累积 A/D",
+      "checks": [
+        "极值、零分母回退、涨跌分支和累计状态"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/rsi.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "累计状态遇重复 bar 的行为未验证"
+    },
+    {
+      "path": "backtrader/indicators/wma.py",
+      "sha256": "36964a7517174c2f0dc45cad5493177e503163e382828e87e88a494f82cd29ff",
+      "line_count": 110,
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "线性权重移动平均",
+      "checks": [
+        "时间次序、权重和归一化、预热和分段 batch"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/hma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/indicators/zlema.py",
+      "sha256": "6de54e254a1b986aeafd13e00c6ee88b9e3970f41a0638dc008027cb44680f27",
+      "line_count": 141,
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "滞后调整价格的零滞后 EMA",
+      "checks": [
+        "滞后计算、EMA 种子、上游预热、缺值和分块"
+      ],
+      "callers_or_tests": [
+        "/tmp/backtrader-ocr-full-20261130/indicators_repro_zlema.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "私有 _movav 参数未使用；该类定义为 EMA，是否允许自定义替代待核"
+    },
+    {
+      "path": "backtrader/indicators/zlind.py",
+      "sha256": "83a483cfdc21df72ba8c910fa2d44d62f2291193bb623477d35004282c41dd3e",
+      "line_count": 104,
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "增益搜索误差校正移动平均",
+      "checks": [
+        "均线 alpha 协议、初值、增益范围和前值"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicators/dma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认问题"
+    },
+    {
+      "path": "backtrader/talib.py",
+      "sha256": "83e82906eb493258b10b3fd98f79d15549a0454234faee198091d7835b8ac8cd",
+      "line_count": 292,
+      "read_ranges": [
+        [
+          1,
+          292
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "按 TA-Lib 元数据动态注册和计算包装指标",
+      "checks": [
+        "可选依赖、参数过滤、运行模式、lookback 和线输出"
+      ],
+      "callers_or_tests": [
+        "backtrader/indicator.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "当前环境未安装 talib；仅完成源码审查，未执行库对照"
+    }
+  ],
+  "findings": [
+    {
+      "id": "indicators-01",
+      "title": "上游指标延迟就绪时 ExponentialSmoothing 的 runonce 不初始化",
+      "path": "backtrader/indicators/basicops.py",
+      "start_line": 1441,
+      "end_line": 1449,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "用 minperiod 大于 1 的指标作为输入，例如 ExponentialSmoothing(SMA(close, period=3), period=3)，默认 runonce=True。",
+      "call_chain": "Cerebro runonce -> ExponentialSmoothing.oncestart；指标整体 minperiod=5，调用 start=4，但硬编码 start == period-1 (2) 未命中，seed 未赋值；后续 once 仍从上游数组 0 开始重新计算种子。",
+      "evidence": "真实 Cerebro 与 1..10 合成价格：逐 bar 输出前五条 nan,nan,nan,nan,3，此后 4,5,6,7,8；runonce 输出全 NaN。脚本执行成功。",
+      "impact": "复合指标在默认批量回测中全为缺值，可能丢失策略信号或造成无交易；逐 bar 模式正常。",
+      "fix": "以实际依赖 minperiod/当前有效种子窗口初始化，once 继续读取已写入的前值，保留真实缺失值的语义。",
+      "acceptance": "覆盖原始及 SMA 输入、自定义 period、分段批量和缺失值，比较逐 bar 与 runonce；含首个有效值和后续输出。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_smoothing.py"
+    },
+    {
+      "id": "indicators-02",
+      "title": "ReduceN 带 initializer 无法构造",
+      "path": "backtrader/indicators/basicops.py",
+      "start_line": 1061,
+      "end_line": 1066,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "在策略中使用文档支持的 ReduceN(operator.add, period=2, initializer=10)。",
+      "call_chain": "ReduceN.__init__ 将 initializer 留在 kwargs，调用被参数框架包装的 super().__init__，上层 PeriodN.__init__ 再收到 initializer。",
+      "evidence": "真实 Cerebro 合成 3 根价格，两种运行模式均抛 TypeError: PeriodN.__init__() got an unexpected keyword argument initializer；脚本可重现。initializer 未声明为 params；原始源码同时通过关键字绑定 functools.reduce，Python 3.11 支持情况需另核。",
+      "impact": "带初值的滚动 reduce 在开始回测之前失败。",
+      "fix": "将 initializer 明确定义及消费，兼顾数据输入和 Python 3.11 reduce 调用约定。",
+      "acceptance": "两种模式和显式/隐式数据都运行正负值、不同初值，和 Python reduce 的逐窗口结果比较。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_reduce_implicit.py"
+    },
+    {
+      "id": "indicators-03",
+      "title": "CrossUp 和 CrossDown 不产生交叉信号",
+      "path": "backtrader/indicators/crossover.py",
+      "start_line": 85,
+      "end_line": 96,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "使用 CrossUp 或 CrossDown 判断两条普通价格线，存在真实上穿或下穿。",
+      "call_chain": "_CrossBase.next 在运行期使用 self.nzd(-1) 创建延迟线并执行线比较，而不是读取已经计算的前值；之后将比较结果作为 Python 布尔值。",
+      "evidence": "实际 Cerebro、两种运行模式，open 恒 2，close=[3,4,3,1,0,3]：CrossOver=[nan,0,0,-1,0,1]，CrossUp 和 CrossDown 均为 [0,0,0,0,0,0]。",
+      "impact": "两个公开方向交叉指标漏报已有交叉，使用它们的策略丢失交易信号。",
+      "fix": "为上一根非零差建立正确生命周期与最小期数，在回调中读取前值，保持跨相等序列与重复 bar 的约定。",
+      "acceptance": "检查上穿、下穿、相等平台、无交叉、两线预热、重复 bar 在逐 bar 与 runonce 模式均正确，方向结果与 CrossOver 一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_cross.py"
+    },
+    {
+      "id": "indicators-04",
+      "title": "StandardDeviation 静默忽略配置的非 EMA/SMMA 均线",
+      "path": "backtrader/indicators/deviation.py",
+      "start_line": 302,
+      "end_line": 329,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "StdDev(period=3, movav=bt.ind.WMA)；其他自定义均线名称不命中硬编码别名。",
+      "call_chain": "StandardDeviation.next 和 once 根据 _movav_kind 硬编码选择；WMA 未匹配落入 simple，均值与平方均值实际按 SMA 计算，未实例化参数指定均线。",
+      "evidence": "真实 Cerebro 合成价格 [1,2,3,4,5]，WMA 配置下两种模式首个标准差均为 0.8164965809，按照权重 1,2,3 的均值与均方应为 0.7453559925。",
+      "impact": "用户选择的加权/自定义平滑被静默忽略，波动率及依赖它的策略信号错误。",
+      "fix": "根据 movav 实际构造价格和平方价格的均线，或明确拒绝不支持的均线而非默认为 SMA。",
+      "acceptance": "覆盖 WMA 与自定义均线、外部平均值、缺失数据及两种引擎模式，和独立数值参考比较。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_stddev.py"
+    },
+    {
+      "id": "indicators-05",
+      "title": "标准差高基数输入发生严重消减",
+      "path": "backtrader/indicators/deviation.py",
+      "start_line": 331,
+      "end_line": 335,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "输入数值的绝对水平显著大于其窗口内变化，如 1000000001、1000000002、1000000003。",
+      "call_chain": "StandardDeviation.next 和 once 都计算 E[x²]-E[x]²，再由 _finish 开方；浮点消减使非零方差变成零。",
+      "evidence": "真实 Cerebro 合成数据下两种模式均得到 0.0；独立数学期望 sqrt(2/3)=0.816496580927726。",
+      "impact": "波动率被错误归零，依赖它的归一化与阈值判断错误，可能产生零分母。",
+      "fix": "使用中心化或稳定滚动方差算法，保留外部均值与均线选择对应的明确语义。",
+      "acceptance": "高基数小偏差、常数、负值、极值及缺失恢复；与稳定参考对比并检查两种模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_stddev_precision.py"
+    },
+    {
+      "id": "indicators-06",
+      "title": "DPO 回溯窗口比本类文档公式少两根",
+      "path": "backtrader/indicators/dpo.py",
+      "start_line": 65,
+      "end_line": 69,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "计算 period=4 的 DPO，或其他正整数周期。",
+      "call_chain": "初始化将 lookback 算为 period//2-1，next 和 once 使用该值读取历史 MA；类文档声明 period/2+1。",
+      "evidence": "真实 Cerebro 在 close=[1..9] 上两种模式均自第5根开始给出 2.5；第7根文档所要求的 3 根前 MA 为 2.5，收盘 7，预期 4.5，而实际为 2.5。",
+      "impact": "DPO 值与公开公式不一致、预热提前两根，影响基于该指标的交易信号。",
+      "fix": "按明确公式计算平移和依赖最小期数，并说明整数周期的取整规则及历史兼容。",
+      "acceptance": "奇偶周期以独立 SMA 滑窗参考核对全部首值、后续值及两种运行模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_dpo.py"
+    },
+    {
+      "id": "indicators-07",
+      "title": "HaDelta 忽略 movav 参数并始终使用 SMA",
+      "path": "backtrader/indicators/hadelta.py",
+      "start_line": 124,
+      "end_line": 139,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "HaDelta 指定 movav=EMA 或其他非 SMA 移动平均。",
+      "call_chain": "nextstart、next 和 once 均手工求 period 窗口算术平均，movav 参数从未实例化或用于计算。",
+      "evidence": "真实 Cerebro，autoheikin=False，period=3，close-open 为 [1,2,3,4,7,10,11,9,8,5]；两运行模式第7根输出 9.333333，独立 EMA(haDelta) 为 9.0。",
+      "impact": "用户选择的平滑方式被静默忽略，输出和策略阈值信号错误。",
+      "fix": "以配置的 movav 计算 haDelta 平滑并传递正确 minperiod；若不支持则拒绝该参数。",
+      "acceptance": "SMA、EMA 和自定义均线分别与独立参考比较；覆盖 autoheikin、两运行模式和输入预热。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_hadelta.py"
+    },
+    {
+      "id": "indicators-08",
+      "title": "KST 信号线忽略 _smovav 参数",
+      "path": "backtrader/indicators/kst.py",
+      "start_line": 118,
+      "end_line": 123,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "给 KST 设置 _smovav=EMA 或其他非简单均线。",
+      "call_chain": "next 使用简单窗口求和，once 使用相同求和，均不调用配置的 _smovav。",
+      "evidence": "真实 Cerebro，非线性合成价格序列，_smovav=EMA、rsignal=3，两种模式尾值 306.8559218559；按同一 KST 线独立 EMA(3) 得 310.9130908069。",
+      "impact": "KST 交叉信号采用用户未选择的信号线，可改变策略交易。",
+      "fix": "用 _smovav 构建信号线，并从实际输出推导预热；保留 ROC 均线 _rmovav 配置。",
+      "acceptance": "分别覆盖 SMA、EMA 和自定义信号均线，与独立递推参考及两种运行模式比较。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_kst.py"
+    },
+    {
+      "id": "indicators-09",
+      "title": "嵌套 MACD 信号线在不足完整窗口时初始化",
+      "path": "backtrader/indicators/macd.py",
+      "start_line": 85,
+      "end_line": 88,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "MACD 输入为具有自身预热的指标，例如 SMA(close,3)，快慢信号周期 2、4、3。",
+      "call_chain": "MACD 使用快慢参数的最大值而非 subindicator 实际 minperiod 计算 signal_minperiod；nextstart 和 once 忽略 seed 窗口的 NaN 并以已有样本数量求均值。",
+      "evidence": "真实 Cerebro 合成价格，两模式 MACD._minperiod=6，索引5 的首个有效 MACD 为 2.09259259，同时 signal 已为 2.09259259；其后索引7 signal=1.95897119，而首个完整三点 MACD 平均约为 1.93396433。",
+      "impact": "信号线提前发出并以错误初值递推，复合指标交叉和交易时点发生偏差。",
+      "fix": "以快慢均线实际 minperiod 和信号均线实际依赖累计预热，完整信号窗口可用才初始化；缺失值遵循明确的合同。",
+      "acceptance": "原始及有预热的嵌套源、快慢周期顺序、缺失值，逐项比较 MACD 和信号预热及独立参考，两运行模式一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_macd.py"
+    },
+    {
+      "id": "indicators-10",
+      "title": "OLS 变换内部回归忽略配置周期",
+      "path": "backtrader/indicators/ols.py",
+      "start_line": 246,
+      "end_line": 252,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "OLS_TransformationN 设置 period 非 10，例如 period=3。",
+      "call_chain": "构造 OLS_Slope_InterceptN 时只传数据，没有传入 self.p.period；内部回归始终用默认周期 10，而 spread_mean、std 用配置值。",
+      "evidence": "合成两条 15 根数据，两种运行模式 transform.slint.p.period=10；最终内部斜率为 1.2181818181818171，同输入显式 period=3 的 OLS_Slope_InterceptN 斜率为 5.000000000000002。",
+      "impact": "spread、zscore 不按指定窗口拟合且错误预热，影响配对交易。",
+      "fix": "将周期显式传入内部回归，重新计算回归和 spread 统计的依赖预热。",
+      "acceptance": "覆盖不同周期、非线性两序列和首个有效窗口，使用独立最小二乘参考及两运行模式验证。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_ols.py"
+    },
+    {
+      "id": "indicators-11",
+      "title": "TrixSignal 未按 EMA 窗口初始化信号线",
+      "path": "backtrader/indicators/trix.py",
+      "start_line": 150,
+      "end_line": 165,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "TrixSignal 指定 sigperiod > 1，例如 period=3、sigperiod=3。",
+      "call_chain": "TrixSignal 未为 signal 增加 sigperiod 窗口；nextstart 直接以首个 TRIX 值作为信号种子，once 采用相同方法，而声明公式是 EMA(trix,sigperiod)，本项目 EMA 使用周期内 SMA 种子。",
+      "evidence": "真实 Cerebro 合成数据，两模式索引7 首个 TRIX=13.1744 同时 signal=13.1744，索引9 signal=11.4762003；此时前三个 TRIX 平均为约 11.3816919，应为项目 EMA 的首个值。",
+      "impact": "信号线提前出现且初始和后续值不等于指定周期 EMA，可能改变交叉。",
+      "fix": "构造项目 EMA 信号线或使用同样的 SMA 种子并传播窗口预热。",
+      "acceptance": "不同 sigperiod 和上游窗口，两模式与独立 SMA 种子的 EMA 逐值比较，确认首个可用时间。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/indicators_repro_trix.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/indicators/cci.py",
+      "lines": "74-84",
+      "reason": "历史 MeanDeviation 的计算对每根历史典型价使用其当时移动均线，合成 period 3 的递增数据首个有效输出延迟到第5根，之后为66.6667；常见 CCI 当前窗口单一均值参考在第3根为100。源码明确记录沿用历史 MeanDev，需主审裁定兼容合同。",
+      "repro": "/tmp/backtrader-ocr-full-20261130/indicators_repro_cci.py"
+    },
+    {
+      "path": "backtrader/indicators/zlema.py",
+      "lines": "48-58",
+      "reason": "私有 _movav 参数不影响实现，WMA 选项仍按 EMA 输出；类文档仅声明 EMA，是否允许自定义尚不明确。",
+      "repro": "/tmp/backtrader-ocr-full-20261130/indicators_repro_zlema.py"
+    }
+  ],
+  "checks": [
+    {
+      "command": "PYTHONPATH=. conda run -n base python /tmp/backtrader-ocr-full-20261130/indicators_repro_smoothing.py",
+      "result": "合成数据完成；逐 bar 与 runonce 不一致"
+    },
+    {
+      "command": "PYTHONPATH=. conda run -n base python /tmp/backtrader-ocr-full-20261130/indicators_repro_reduce_implicit.py",
+      "result": "合成数据两种模式构造抛 TypeError"
+    },
+    {
+      "command": "PYTHONPATH=. conda run -n base python /tmp/backtrader-ocr-full-20261130/indicators_repro_cross.py",
+      "result": "合成数据完成；方向交叉恒为零，而 CrossOver 显示两次交叉"
+    },
+    {
+      "command": "PYTHONPATH=. conda run -n base python /tmp/backtrader-ocr-full-20261130/indicators_repro_supertrend.py",
+      "result": "合成 period=3 Bands 在第4根正常初始化，两模式相同"
+    },
+    {
+      "command": "conda run -n base python -c importlib.util.find_spec(talib)",
+      "result": "模块未安装；未做第三方库运行验证"
+    },
+    {
+      "command": "测试文件审核",
+      "result": "excluded_by_user：用户后续明确排除测试审核，先前已有局部引用保留"
+    }
+  ],
+  "gaps": [
+    "用户最新指示排除测试文件审查；此前引用的测试只读取局部，不代表其完整性或通过。",
+    "当前 base 环境未安装 TA-Lib，talib.py 未运行第三方库对照。",
+    "部分疑点已明确列于 uncertain 或各文件结论；未将常规源码检查视为所有输入都已验证。"
+  ]
+}

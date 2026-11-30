@@ -1,0 +1,14 @@
+import tempfile
+from pathlib import Path
+from backtrader.brokers.btapibroker.strategy_notification_journal import NotificationScope, StrategyNotificationJournal, JournalIndexUpdate
+with tempfile.TemporaryDirectory() as t:
+    p = Path(t) / 'journal.db'
+    scope = NotificationScope('account', 'route', 'strategy', 'run', 'epoch')
+    j = StrategyNotificationJournal(p, scope, retain_orders=1)
+    j.update_index(JournalIndexUpdate(orders=(('order-a', b'{}'),), fills=(('fill-a', 'order-a', b'{}'),)))
+    j.update_index(JournalIndexUpdate(orders=(('order-b', b'{}'),), fills=(('fill-b', 'order-b', b'{}'),)))
+    print('before', j.index_stats(), j.indexed_order_keys())
+    j.close()
+    j = StrategyNotificationJournal(p, scope, retain_orders=1)
+    print('after', j.index_stats(), j.indexed_order_keys(), j.indexed_fill('fill-b'))
+    j.close()

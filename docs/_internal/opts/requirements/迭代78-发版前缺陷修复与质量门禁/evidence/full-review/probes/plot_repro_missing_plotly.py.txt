@@ -1,0 +1,10 @@
+import builtins,sys
+blocked_module=sys.argv[1] if len(sys.argv)>1 else 'plotly'
+real_import=builtins.__import__
+def blocked(name,*args,**kwargs):
+ if name==blocked_module or name.startswith(blocked_module+'.'):raise ModuleNotFoundError('No module named '+repr(blocked_module),name=blocked_module)
+ return real_import(name,*args,**kwargs)
+builtins.__import__=blocked
+import backtrader
+try:from backtrader.plot import Plot
+except Exception as e:print(blocked_module,type(e).__name__,str(e))

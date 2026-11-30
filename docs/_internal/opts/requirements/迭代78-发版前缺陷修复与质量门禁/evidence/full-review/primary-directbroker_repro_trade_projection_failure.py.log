@@ -1,0 +1,3 @@
+after_error: position= 1.0 executed= 0 status= Accepted blocked= {}
+after_repeat: position= 1.0 executed= 0 status= Accepted
+new_order= Submitted total_fake_place_calls= 2

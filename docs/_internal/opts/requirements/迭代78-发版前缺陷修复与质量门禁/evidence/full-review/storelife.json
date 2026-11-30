@@ -1,0 +1,1187 @@
+{
+  "batch": "storelife",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/stores/__init__.py",
+      "line_count": 44,
+      "sha256": "24938ec4193306534a6dc040fcc4a07906c3dc5f9a616cd7de052a605ebaa74c",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "24938ec4193306534a6dc040fcc4a07906c3dc5f9a616cd7de052a605ebaa74c",
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "responsibility": "Store 惰性导出",
+      "checks": [
+        "核对导出与懒加载解析"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/__init__.py",
+      "line_count": 42,
+      "sha256": "3b9a5e204b9a1217ca8c26fa5c0d160ec246d29a6dcb0a4b70d8213601b2f670",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "3b9a5e204b9a1217ca8c26fa5c0d160ec246d29a6dcb0a4b70d8213601b2f670",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "SDK Store 模式组合导出",
+      "checks": [
+        "核对导出及延迟模式类加载"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_balance_projection.py",
+      "line_count": 155,
+      "sha256": "ddc8c4c5b071682d15a42403ec2e071bb55407c5141364ff9409c93d18d4c4bc",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "ddc8c4c5b071682d15a42403ec2e071bb55407c5141364ff9409c93d18d4c4bc",
+      "read_ranges": [
+        [
+          1,
+          155
+        ]
+      ],
+      "responsibility": "中立余额及账户估值投影",
+      "checks": [
+        "核对币种唯一性、有限数字与推送缓存路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_account_reads.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_projection.py",
+      "line_count": 198,
+      "sha256": "e35b370967ebde260c1faabac4f21dfa9923a6b3a26e104d516b6c019df55f80",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "e35b370967ebde260c1faabac4f21dfa9923a6b3a26e104d516b6c019df55f80",
+      "read_ranges": [
+        [
+          1,
+          198
+        ]
+      ],
+      "responsibility": "持仓快照到 BT feed 映射",
+      "checks": [
+        "核对仓位方向、单位、币种行和价格投影"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_account_reads.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_subscription.py",
+      "line_count": 245,
+      "sha256": "d9eec95aa9d3834c180e11d8b65abeca6570b02359dd5dafba4171fc8ee6f8d4",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "d9eec95aa9d3834c180e11d8b65abeca6570b02359dd5dafba4171fc8ee6f8d4",
+      "read_ranges": [
+        [
+          1,
+          245
+        ]
+      ],
+      "responsibility": "持仓诊断及 SDK 可信切点桥",
+      "checks": [
+        "核对无可信切点返回 incomplete、时间及刷新"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_account_reads.py:227"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_reads.py",
+      "line_count": 583,
+      "sha256": "a90a6b664b4e165dbfdbe7af32be0a7eb68304abcf9b23dc5a94b82b73dc3032",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "a90a6b664b4e165dbfdbe7af32be0a7eb68304abcf9b23dc5a94b82b73dc3032",
+      "read_ranges": [
+        [
+          1,
+          583
+        ]
+      ],
+      "responsibility": "余额持仓、会话、结算 SDK 读接口",
+      "checks": [
+        "核对路由、快照、借用生命周期和错误传播"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/base_btapi_store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_risk.py",
+      "line_count": 213,
+      "sha256": "1d935d5cf38f77b3dd7367c0e56b47e45bf67d543d4527d0c17ea0b1b456f5c7",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "1d935d5cf38f77b3dd7367c0e56b47e45bf67d543d4527d0c17ea0b1b456f5c7",
+      "read_ranges": [
+        [
+          1,
+          213
+        ]
+      ],
+      "responsibility": "账户风险缓存及 SDK 风控会话桥",
+      "checks": [
+        "核对只读缓存、refresh pending 和缺失证据失败关闭"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/account_risk_state.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_bootstrap.py",
+      "line_count": 737,
+      "sha256": "7907ed95f43f67fbe5e478d794b7704849ea9dc48a2dc7198200de3e74cfbb80",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "7907ed95f43f67fbe5e478d794b7704849ea9dc48a2dc7198200de3e74cfbb80",
+      "read_ranges": [
+        [
+          1,
+          737
+        ]
+      ],
+      "responsibility": "Store 初始化与组件装配",
+      "checks": [
+        "核对 route、模式、SDK 能力、队列、风险和生命周期状态初始化"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/base_btapi_store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已审查。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution.py",
+      "line_count": 1596,
+      "sha256": "3a4c81153d974557f2a966740aa01eb8e1bcaf4ebbc305cb1d61a09baf33749c",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "3a4c81153d974557f2a966740aa01eb8e1bcaf4ebbc305cb1d61a09baf33749c",
+      "read_ranges": [
+        [
+          1,
+          1596
+        ]
+      ],
+      "responsibility": "执行命令与 SDK 路由生命周期",
+      "checks": [
+        "核对队列、身份栅栏、异步操作分派和关闭；见 storelife-05"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_reconciliation.py:138"
+      ],
+      "finding_ids": [
+        "storelife-05"
+      ],
+      "conclusion": "完整源码已审查；发现见关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_binding_registry.py",
+      "line_count": 659,
+      "sha256": "fa2d7d3cf0aa4ee579c0470933fdd958743be904303394fd1c5093cd5e0d143e",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "fa2d7d3cf0aa4ee579c0470933fdd958743be904303394fd1c5093cd5e0d143e",
+      "read_ranges": [
+        [
+          1,
+          659
+        ]
+      ],
+      "responsibility": "订单关联、回执与对账索引",
+      "checks": [
+        "核对准备锁、不可变引用、代际清理、一次性回执及冲突检查"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/sdk_correlated_order_adapter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已审查。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_bridge.py",
+      "line_count": 273,
+      "sha256": "08d9de1b96c7268addb7b4ef4ac9bfecb7cebbbe87e5caaccaeee3083e390f5c",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "08d9de1b96c7268addb7b4ef4ac9bfecb7cebbbe87e5caaccaeee3083e390f5c",
+      "read_ranges": [
+        [
+          1,
+          273
+        ]
+      ],
+      "responsibility": "managed 和 strategy group 桥",
+      "checks": [
+        "核对 adapter 生命周期及错误分支；桥委托缺陷见 storelife-01"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/base_btapi_store.py:1014"
+      ],
+      "finding_ids": [
+        "storelife-01"
+      ],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_helpers.py",
+      "line_count": 438,
+      "sha256": "8e05b53caf979f354a20489874eba353873e966946570636f6072df97debfe89",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "8e05b53caf979f354a20489874eba353873e966946570636f6072df97debfe89",
+      "read_ranges": [
+        [
+          1,
+          438
+        ]
+      ],
+      "responsibility": "Store 公共依赖汇聚与中立检查",
+      "checks": [
+        "核对日志脱敏、日历及 facade 类型的辅助合同"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_lifecycle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码完整检查；问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_lifecycle.py",
+      "line_count": 753,
+      "sha256": "830569611a3d0d8c7a6b1585425c02eb01e73560b1c8bd7cb9c956ca5dc95508",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "830569611a3d0d8c7a6b1585425c02eb01e73560b1c8bd7cb9c956ca5dc95508",
+      "read_ranges": [
+        [
+          1,
+          753
+        ]
+      ],
+      "responsibility": "Store 生命周期、安全和资源有界关闭包装",
+      "checks": [
+        "核对启动/停止互斥、部分启动栅栏、命令停止与 close owner"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/store_lifecycle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码完整检查；关联问题见 finding。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_reconciliation.py",
+      "line_count": 448,
+      "sha256": "5c593c2d07079efcc3e5b97765c6c0017971252995209c9a9dcb707930394e80",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "5c593c2d07079efcc3e5b97765c6c0017971252995209c9a9dcb707930394e80",
+      "read_ranges": [
+        [
+          1,
+          448
+        ]
+      ],
+      "responsibility": "SDK 对账请求与结果的框架桥",
+      "checks": [
+        "核对 route/session/handle 对应，异步执行导入失败见 storelife-03"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_execution.py:488"
+      ],
+      "finding_ids": [
+        "storelife-03"
+      ],
+      "conclusion": "源码完整检查；问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_security.py",
+      "line_count": 118,
+      "sha256": "ad2a4d56e08479396f07b7d8825030f77ced48ff6bbd5ce3e5e0c8662063c0ef",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "ad2a4d56e08479396f07b7d8825030f77ced48ff6bbd5ce3e5e0c8662063c0ef",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "responsibility": "Store 脱敏与撤销执行权限桥",
+      "checks": [
+        "核对递归脱敏委托和 disarm 异常处理"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_helpers.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/account_risk_state.py",
+      "line_count": 134,
+      "sha256": "feabf3b4bcbf4eb96b179d7d5115c0320b5af750aa67838b5056f55133da8776",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "feabf3b4bcbf4eb96b179d7d5115c0320b5af750aa67838b5056f55133da8776",
+      "read_ranges": [
+        [
+          1,
+          134
+        ]
+      ],
+      "responsibility": "SDK 风险快照身份代际桥",
+      "checks": [
+        "核对 API、身份引用和 stream generation 栅栏"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_account_risk.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/base_btapi_store.py",
+      "line_count": 1123,
+      "sha256": "f2ff371240fb2570f2d7ae9fa799428c25586d84b32ad611e3ed248420fbf3b0",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "f2ff371240fb2570f2d7ae9fa799428c25586d84b32ad611e3ed248420fbf3b0",
+      "read_ranges": [
+        [
+          1,
+          1123
+        ]
+      ],
+      "responsibility": "Store 公开接口及各模块委托",
+      "checks": [
+        "核对完整 API 包括属性和绑定方法，发现 managed 桥缺 Store 参数"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapi_sessions.py:79"
+      ],
+      "finding_ids": [
+        "storelife-01"
+      ],
+      "conclusion": "源码完整检查；关联问题见 finding。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapi_composition.py",
+      "line_count": 1028,
+      "sha256": "258d8bbfc7c1e026613820c02d20f2da57c2da6ffda3913d9423b00e80e8ba8f",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "258d8bbfc7c1e026613820c02d20f2da57c2da6ffda3913d9423b00e80e8ba8f",
+      "read_ranges": [
+        [
+          1,
+          1028
+        ]
+      ],
+      "responsibility": "Direct/Gateway 模式组合、运行绑定和 readiness 证明合同",
+      "checks": [
+        "核对配置隔离、不可变绑定、readiness 字段与失效、进程模式和两个显式组合入口"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/direct_btapi_store.py",
+        "backtrader/stores/gateway_btapi_store.py",
+        "backtrader/brokers/gateway_btapi_broker.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整审阅；Gateway 派发证明的调用接线问题由 Gateway Broker 批次跟进。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapistore.py",
+      "line_count": 25,
+      "sha256": "d322755e4ea9e0b286eb15525229bb58761a2f95e35b29244c092b78b4354669",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "d322755e4ea9e0b286eb15525229bb58761a2f95e35b29244c092b78b4354669",
+      "read_ranges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "responsibility": "BtApiStore 类型壳和异常导出",
+      "checks": [
+        "核对类继承、错误类型和 API 导出"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/direct_btapi_store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/command_completion_projection.py",
+      "line_count": 42,
+      "sha256": "38fff2110b5e1bd641173c9dae74af21dad40c6104369c2d817e315752c2bdbd",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "38fff2110b5e1bd641173c9dae74af21dad40c6104369c2d817e315752c2bdbd",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "未发送命令终态投影",
+      "checks": [
+        "核对拒绝、未远程发送与命令关联字段"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_execution.py:364"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/direct_btapi_store.py",
+      "line_count": 5,
+      "sha256": "5244c532de76cde600b3e2292888ce28bac10bc0d0c35b66f0868b1124ce24c7",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "5244c532de76cde600b3e2292888ce28bac10bc0d0c35b66f0868b1124ce24c7",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "responsibility": "Direct 类型兼容路径",
+      "checks": [
+        "核对重导出目标"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/direct_btapi_store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_btapi_store.py",
+      "line_count": 5,
+      "sha256": "747cc349c57d055a410dd5b56ba4e45de3d2f9304658e74fc01db3cd78fb5b45",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "747cc349c57d055a410dd5b56ba4e45de3d2f9304658e74fc01db3cd78fb5b45",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "responsibility": "Gateway 类型兼容路径",
+      "checks": [
+        "核对重导出目标"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/gateway_btapi_store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "line_count": 865,
+      "sha256": "8292e5bb3046cfeff08860b5d728337015db689a784cab53de6dbacada6014d9",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "8292e5bb3046cfeff08860b5d728337015db689a784cab53de6dbacada6014d9",
+      "read_ranges": [
+        [
+          1,
+          865
+        ]
+      ],
+      "responsibility": "Gateway 模式启动、重连与资源关闭",
+      "checks": [
+        "核对锁、序号、清理确认及行情租约 drain"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/store_lifecycle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已审查；发现见关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_instrument_status.py",
+      "line_count": 42,
+      "sha256": "6b0f87aa8f9f976d7a30a70c02d50cfc2ae7cbcd0d3084207ed45ebfc71ebcef",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "6b0f87aa8f9f976d7a30a70c02d50cfc2ae7cbcd0d3084207ed45ebfc71ebcef",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "responsibility": "Gateway 状态只读 DTO 校验",
+      "checks": [
+        "核对超时界限、类型和 SDK 脱离验证"
+      ],
+      "callers_or_tests": [
+        "tests/unit/stores/test_gateway_instrument_status_observation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/managed_execution.py",
+      "line_count": 70,
+      "sha256": "55cf7d319615eadf4ad240ee9cef519b4f430ca743f79370cf2cf24ac918f5d2",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "55cf7d319615eadf4ad240ee9cef519b4f430ca743f79370cf2cf24ac918f5d2",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "managed adapter 窄协议和准入",
+      "checks": [
+        "核对无适配器和取消端口缺失时拒绝"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_execution_bridge.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/order_preflight.py",
+      "line_count": 68,
+      "sha256": "4ad17042ef85d181bea38e3344f285c381f47da2f240b7d7c4e39a64edd9ae25",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "4ad17042ef85d181bea38e3344f285c381f47da2f240b7d7c4e39a64edd9ae25",
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "responsibility": "SDK 预检的弱引用 Store 上下文",
+      "checks": [
+        "核对 Store 回调委托和对象已释放时抛错"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_account_risk.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/order_request_projection.py",
+      "line_count": 31,
+      "sha256": "87012842234256bb1d73dab3430be11e8751a0fbf4fbe3211127254ba21188d4",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "87012842234256bb1d73dab3430be11e8751a0fbf4fbe3211127254ba21188d4",
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "responsibility": "SDK 订单请求到本地合同字段投影",
+      "checks": [
+        "核对方向、持仓、单位和减少仓位字段"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/sdk_correlated_order_adapter.py:121"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/reconciliation_projection.py",
+      "line_count": 723,
+      "sha256": "a301468f1ff5557f5f768dd2dc23d1e5a80984e72eb93df398724632dfda526a",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "a301468f1ff5557f5f768dd2dc23d1e5a80984e72eb93df398724632dfda526a",
+      "read_ranges": [
+        [
+          1,
+          723
+        ]
+      ],
+      "responsibility": "对账 DTO、绑定与一次性验证投影",
+      "checks": [
+        "核对身份、数量、成交父项、结果验证和会话寿命"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_reconciliation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已审查；发现见关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_command_runtime.py",
+      "line_count": 72,
+      "sha256": "139e9966746b95c4c9b48c3b2ad1c9306d59228d5ec31f9d736ebdf473f8577e",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "139e9966746b95c4c9b48c3b2ad1c9306d59228d5ec31f9d736ebdf473f8577e",
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "responsibility": "SDK 有界队列的命令回执、丢弃与健康投影",
+      "checks": [
+        "核对拒绝字段、计数映射、队列状态与惰性 SDK 构造"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_bootstrap.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_correlated_order_adapter.py",
+      "line_count": 564,
+      "sha256": "7a84d447db54f9c687d00c6e5f12cbe879bffb1e72f18ea7e0c78ac5293c5a34",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "7a84d447db54f9c687d00c6e5f12cbe879bffb1e72f18ea7e0c78ac5293c5a34",
+      "read_ranges": [
+        [
+          1,
+          564
+        ]
+      ],
+      "responsibility": "SDK 订单关联、请求及回执桥",
+      "checks": [
+        "核对引用身份、授权、写路由和派发租约"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_execution.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已审查。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_execution.py",
+      "line_count": 48,
+      "sha256": "c387b4f4c3d56768a310b60991aedf4c269f05f617a85a039ae9169b97da979a",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "c387b4f4c3d56768a310b60991aedf4c269f05f617a85a039ae9169b97da979a",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "responsibility": "SDK 命令完成及丢弃投影",
+      "checks": [
+        "核对关联字段和 SDK coordinator 构造"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_bootstrap.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_reconciliation_adapter.py",
+      "line_count": 76,
+      "sha256": "6f7de9d4006445ca1b0c37b0136b784a41d565403381ecfd8d8d630240da551d",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "6f7de9d4006445ca1b0c37b0136b784a41d565403381ecfd8d8d630240da551d",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "SDK 对账客户端错误边界",
+      "checks": [
+        "核对合同加载及请求错误映射"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_reconciliation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_execution_group.py",
+      "line_count": 182,
+      "sha256": "1b70451999929a25686cad151768f01edb2f758c31aef19bc3fa12c1a0376300",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "1b70451999929a25686cad151768f01edb2f758c31aef19bc3fa12c1a0376300",
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "responsibility": "Strategy/Broker 对象与 SDK group 路由绑定",
+      "checks": [
+        "核对线程归属、会话状态及策略身份变化拒绝"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_execution_bridge.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_read_proxy.py",
+      "line_count": 673,
+      "sha256": "d5f92b642c8ec8248ab1eeadc797a1ce5e51769e1a1a3ef469c0d40d77eb8af4",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "d5f92b642c8ec8248ab1eeadc797a1ce5e51769e1a1a3ef469c0d40d77eb8af4",
+      "read_ranges": [
+        [
+          1,
+          673
+        ]
+      ],
+      "responsibility": "只读账户行情投影",
+      "checks": [
+        "核对账户覆盖、行情类型、历史交接及只读生命周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/service_observation.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整源码已审查；发现见关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_batch.py",
+      "line_count": 437,
+      "sha256": "28a8201ed9229655cc2945771280e227bb9c77d886b82ce9b1eff73171b53c2f",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "28a8201ed9229655cc2945771280e227bb9c77d886b82ce9b1eff73171b53c2f",
+      "read_ranges": [
+        [
+          1,
+          437
+        ]
+      ],
+      "responsibility": "SDK 事件批次租约、逐条游标和 ACK 协调",
+      "checks": [
+        "核对 claim、批次绑定、预算、预检、未知状态和 ACK 不重试"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/store_event_dispatch.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码完整检查；关联问题见 finding。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_dispatch.py",
+      "line_count": 199,
+      "sha256": "73de8238a806a5e1c2f38989ffb435c2e2b13cbe6419903dd2f3e9aba8fcd783",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "73de8238a806a5e1c2f38989ffb435c2e2b13cbe6419903dd2f3e9aba8fcd783",
+      "read_ranges": [
+        [
+          1,
+          199
+        ]
+      ],
+      "responsibility": "事件批次路由及逐事件分发",
+      "checks": [
+        "核对预检、未验证订单、断连及完成 bar 分支"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/store_event_batch.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_notifier.py",
+      "line_count": 169,
+      "sha256": "3b82b1e97213d69ac3ef729e82fa1ff7e8d4dfdbf9674b5a2e1e0a85274ef88f",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "3b82b1e97213d69ac3ef729e82fa1ff7e8d4dfdbf9674b5a2e1e0a85274ef88f",
+      "read_ranges": [
+        [
+          1,
+          169
+        ]
+      ],
+      "responsibility": "Cerebro 唤醒注册及 SDK 订阅",
+      "checks": [
+        "核对 condition、锁、通知及并发注册注销；见 storelife-02"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/runnext.py:342,492"
+      ],
+      "finding_ids": [
+        "storelife-02"
+      ],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_lifecycle.py",
+      "line_count": 844,
+      "sha256": "318772fd7cbd57d29a25b7606969af1e77f57bf376ce489c5caafff0037049fb",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "318772fd7cbd57d29a25b7606969af1e77f57bf376ce489c5caafff0037049fb",
+      "read_ranges": [
+        [
+          1,
+          844
+        ]
+      ],
+      "responsibility": "Store 与 SDK、行情、资金刷新生命周期协同",
+      "checks": [
+        "核对启动、同步/异步停止、借用 API、工作线程、关闭结果"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_lifecycle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "源码完整检查；关联问题见 finding。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_order_projection.py",
+      "line_count": 218,
+      "sha256": "ff19e668b3380b9e995bbd074705081d2e36f8df672b1c1f60418bd5c9746b40",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "ff19e668b3380b9e995bbd074705081d2e36f8df672b1c1f60418bd5c9746b40",
+      "read_ranges": [
+        [
+          1,
+          218
+        ]
+      ],
+      "responsibility": "BT 订单和 Broker 事件投影",
+      "checks": [
+        "核对订单类型、限价止损字段及事件映射"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/_store_execution.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_route_policy.py",
+      "line_count": 163,
+      "sha256": "1f5a046820de3af9d7dffac6acf0d22ecafc466b7cae87dbf6ee7d4b32c7d4e5",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "1f5a046820de3af9d7dffac6acf0d22ecafc466b7cae87dbf6ee7d4b32c7d4e5",
+      "read_ranges": [
+        [
+          1,
+          163
+        ]
+      ],
+      "responsibility": "写入前 Store 与 SDK 路由一致性",
+      "checks": [
+        "核对 route snapshot、API 实例及 missing route 失败关闭"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/base_btapi_store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/btapistore/unverified_order_projection.py",
+      "line_count": 125,
+      "sha256": "e0aa756ddb223cd80666f51eeb68008cd3afb882f71c01f9be2ac466b84ca30a",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "e0aa756ddb223cd80666f51eeb68008cd3afb882f71c01f9be2ac466b84ca30a",
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "responsibility": "未验证订单事件 UNKNOWN 投影",
+      "checks": [
+        "核对 client ID、symbol、API、关联绑定及风险闩锁"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/store_event_dispatch.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/direct_btapi_store.py",
+      "line_count": 175,
+      "sha256": "f36443adec68303f32994a9c70b4e988111e39e61f3a40dd3d0f4caa7a995607",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "f36443adec68303f32994a9c70b4e988111e39e61f3a40dd3d0f4caa7a995607",
+      "read_ranges": [
+        [
+          1,
+          175
+        ]
+      ],
+      "responsibility": "Direct 模式 Store 工厂与模式校验",
+      "checks": [
+        "核对模式、绑定、Broker/Feed 类型及惰性 Runtime 检查"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/btapi_composition.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/gateway_btapi_store.py",
+      "line_count": 234,
+      "sha256": "f407763358bb005f956917dac5bfb1cc0cc4193b563de8947a5ccfcc87807a40",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "f407763358bb005f956917dac5bfb1cc0cc4193b563de8947a5ccfcc87807a40",
+      "read_ranges": [
+        [
+          1,
+          234
+        ]
+      ],
+      "responsibility": "Gateway 模式 Store 和 readiness 证明",
+      "checks": [
+        "核对 Gateway 配置、绑定、模式及证明有效性委托"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/btapi_composition.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    },
+    {
+      "path": "backtrader/stores/service_observation.py",
+      "line_count": 325,
+      "sha256": "dba6279965bfccadee2520e15635acb88e20beb7c03280d59aa52572103e3d29",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "dba6279965bfccadee2520e15635acb88e20beb7c03280d59aa52572103e3d29",
+      "read_ranges": [
+        [
+          1,
+          325
+        ]
+      ],
+      "responsibility": "SDK 只读服务会话与 Store 生命周期",
+      "checks": [
+        "核对配置、订阅、异常清理和 stop 结果；见 storelife-04"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/btapistore/store_lifecycle.py:14"
+      ],
+      "finding_ids": [
+        "storelife-04"
+      ],
+      "conclusion": "源码完整检查；问题见关联 finding。"
+    },
+    {
+      "path": "backtrader/stores/vchartfile.py",
+      "line_count": 97,
+      "sha256": "520390e8d27ef6627f91400879ad3dee8cbae66669f1d9190f276caa74686810",
+      "status": "reviewed",
+      "batch": "storelife",
+      "actual_sha256": "520390e8d27ef6627f91400879ad3dee8cbae66669f1d9190f276caa74686810",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "responsibility": "VisualChart 根目录查找",
+      "checks": [
+        "核对 Windows 注册表回退与默认路径"
+      ],
+      "callers_or_tests": [
+        "backtrader/stores/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已阅读完整源码，见检查范围及关联问题。"
+    }
+  ],
+  "count": 45,
+  "lines": 15264,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/storelife-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "storelife-01",
+      "title": "Store managed/group 桥属性不可调用且全部委托漏传 Store",
+      "path": "backtrader/stores/btapistore/base_btapi_store.py",
+      "start_line": 1014,
+      "end_line": 1026,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "访问 managed_execution_active 或 service_execution_group_active，或者调用任一 managed/group 委托。",
+      "call_chain": "btapi_sessions.preflight_service_execution / preflight_managed_runtime 读取 Store.managed_execution_active；Broker attach_service_execution_session 和 attach_managed_runtime_session 同样读取该属性；Strategy.bind_service_execution_group 经 Broker 调用 Store.bind_strategy_execution_group。",
+      "evidence": "源码末尾的全部 _managed_bridge 委托均未传 self，四个桥属性由 @property 装饰后被直接调用。临时脚本调用真实 BaseBtApiStore.fget 得 TypeError: property object is not callable；调用 attach 与 bind 分别报缺失 adapter/broker。",
+      "impact": "会话预检和会话接入在读取属性时失败，managed 和 group 各委托也无法正常运行；该失败不证明发生真实订单或真实账户影响。",
+      "fix": "属性直接调用 fget(self) 或使桥暴露普通函数；所有方法委托显式传 self，处理桥错误路径 import。",
+      "acceptance": "真实 Store 的各个属性和桥方法逐一验证正常与错误分支；覆盖 managed、group 的离线会话预检、绑定、提交投影及无适配器分支。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/storelife-repro-bridge.py"
+    },
+    {
+      "id": "storelife-02",
+      "title": "并发注销最后一个等待者与注册新等待者会解绑仍被使用的 SDK 唤醒器",
+      "path": "backtrader/stores/btapistore/store_event_notifier.py",
+      "start_line": 88,
+      "end_line": 94,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "同一 Store 的最后等待者注销，在确认 no_wakers 后尚未解绑时另一个线程注册新的等待者。",
+      "call_chain": "Cerebro live cohort 通过 _register_live_bar_event_waker 注册，结束通过 _unregister_live_bar_event_waker 注销；StoreEventNotifier.unregister 与 register 使用独立的 condition 和 SDK 锁。",
+      "evidence": "使用真实 StoreEventNotifier 和本地 API 替身，线程在 unregister 的 no_wakers 检查后暂停；另线程注册看到旧 API 已绑定而提前返回；前线程继续解绑，输出 waiters=True、sdk_bound=False、sdk_callbacks=0、wake_count=0。",
+      "impact": "新等待者错过 SDK 事件触发，可能只能等 cohort 原有超时后继续轮询，增加事件处理时延；未证明无限期阻塞或真实账户后果。",
+      "fix": "在同一锁次序下原子协调 waiter 集合变化和 SDK 绑定，解绑前在同步保护下重新检查是否仍无等待者。",
+      "acceptance": "通过同步屏障覆盖最后注销与注册交错，以及 SDK 切换/注册失败回滚；只要存在等待者，SDK 回调应能唤醒它。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/storelife-repro-waker.py"
+    },
+    {
+      "id": "storelife-03",
+      "title": "异步对账导入已删除位置的线程辅助函数，执行前直接失败",
+      "path": "backtrader/stores/btapistore/_store_reconciliation.py",
+      "start_line": 329,
+      "end_line": 332,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "异步命令工作线程执行 reconcile 或 reconciliation；或调用结果异步验证。",
+      "call_chain": "Broker 启动或恢复对账 -> Store.enqueue_reconcile / enqueue_reconciliation -> _store_execution._invoke_sdk_command -> _invoke_sdk_reconciliation；函数开头从 .btapistore 导入 _run_in_thread。",
+      "evidence": "该帮助函数仅在 _store_helpers.py 定义，btapistore.py 无此导出；对两个实际 async 函数 await 的离线复现均立即 ImportError，且导入语句在 try 前。",
+      "impact": "队列异步对账无法读取或验证 SDK 快照，影响恢复、订单核对和风险恢复能力；不宣称真实账户行为。",
+      "fix": "从实际 owner _store_helpers 导入，审查类似迁移后旧导入；错误仍须投影为不可用结果。",
+      "acceptance": "离线 fake SDK 跑完整 Broker -> 队列 -> 对账 -> SDK 验证 -> 结果消费，覆盖普通和订单特定对账及异常；对照保持不依赖真实账户。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/storelife-repro-reconcile.py"
+    },
+    {
+      "id": "storelife-04",
+      "title": "只读观察会话将 Store 未完成停止标记为关闭成功",
+      "path": "backtrader/stores/service_observation.py",
+      "start_line": 143,
+      "end_line": 146,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "Store.stop 正常返回 shutdown_state INCOMPLETE，例如资金刷新工作线程尚未停止。",
+      "call_chain": "ServiceObservationSession.close -> Store.stop -> store_lifecycle.stop_store 返回 INCOMPLETE；Session 忽略返回值向 SDK clients.close 传 facades_confirmed=True。",
+      "evidence": "真实 Session + 真实 SDK ServiceObservationClients（无 admission），合成 Store.stop 返回 INCOMPLETE、合成 runtime 正常关闭，结果确实为 status=PASS、facades_closed=True；SDK admission 模式会独立强制 UNCONFIRMED。",
+      "impact": "只读服务资源停止状态可被误报为成功；SDK runtime 继续关闭，Store 保留未完成任务的事实未被正确上报。未测试真实服务或账户。",
+      "fix": "只有 Store 停止结果证明 PASS 时传确认；否则保留不确定资源并上报 UNCONFIRMED，协调 SDK runtime 关闭顺序。",
+      "acceptance": "用 fake Store 覆盖 PASS、INCOMPLETE、FAIL、抛异常和遗留工作线程；legacy 和 admission 均不得误报 facade 已关闭，核对资源与报告。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/storelife-repro-observation-close.py"
+    },
+    {
+      "id": "storelife-05",
+      "title": "订单级对账命令被分派至普通下单适配器",
+      "path": "backtrader/stores/btapistore/_store_execution.py",
+      "start_line": 487,
+      "end_line": 489,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "Broker 触发单笔订单状态或成交对账，enqueue_order_reconciliation 已排入命令。",
+      "call_chain": "_store_reconciliation.enqueue_order_reconciliation 构造 operation=order_reconciliation -> SDK CommandOutcomeCoordinator -> Store._invoke_sdk_command；分支只接收 reconcile/reconciliation，else 调用 SdkCorrelatedOrderAdapter.dispatch_command。",
+      "evidence": "SDK CommandOutcomeCoordinator 源码将 operation 原样传 invoke_command；dispatch_command 仅接受 submit/cancel。对真实 _invoke_sdk_command 以 fake adapter 调用，输出 correlated_dispatch_operation=order_reconciliation 并报 unsupported；与 storelife-03 的缺失导入独立。",
+      "impact": "订单级对账永远不能进入 SDK 订单快照或完成认证，影响 UNKNOWN 恢复；未做真实交易。",
+      "fix": "将 order_reconciliation 路由至 _invoke_sdk_reconciliation，并修复对账异步线程帮助函数的导入。",
+      "acceptance": "离线 fake SDK 从订单级 enqueue 经真实队列及 coordinator 到 snapshot/验证/消费；同时覆盖账户对账、route 改变和失败关闭。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/storelife-repro-order-route.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_bridge.py",
+      "line": 181,
+      "detail": "validate_managed_framework_projection 的异常分支从 btapistore.py 导入未导出的 _safe_log；当前 Store 外包装先因 storelife-01 的漏参失败，修复包装后应覆盖该异常分支并修复导入，尚未证明独立可达调用链。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "storelife-repro-bridge.py",
+      "result": "真实 Store 类方法与属性、本地对象；4 个预期路径均 TypeError"
+    },
+    {
+      "command": "storelife-repro-waker.py",
+      "result": "合成线程交错复现等待者仍存在但 SDK 无回调"
+    },
+    {
+      "command": "storelife-repro-reconcile.py",
+      "result": "两个真实 async 函数执行均 ImportError"
+    },
+    {
+      "command": "storelife-repro-observation-close.py",
+      "result": "真实 BT Session 和真实 SDK clients，无 admission，合成 Store 返回 INCOMPLETE，结果错误报告 PASS / facades_closed=True"
+    },
+    {
+      "command": "storelife-repro-order-route.py",
+      "result": "订单对账操作被分派给 correlated write adapter，模拟报 unsupported"
+    },
+    {
+      "command": "git --no-pager status --short -- backtrader/stores",
+      "result": "无目标源码工作区变更"
+    },
+    {
+      "command": "校验 45 项 manifest SHA-256",
+      "result": "全部与工作区源文件一致"
+    }
+  ],
+  "gaps": [
+    "全部为公开源码及本地合成替身证据；未运行账户、服务或交易验证。",
+    "已审阅完整清单源码，未逐一运行所有未发现问题的功能分支；涉及 SDK 的结论仅覆盖本次明确读取的公开调用路径。"
+  ]
+}

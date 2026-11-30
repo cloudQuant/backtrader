@@ -1,0 +1,789 @@
+{
+  "batch": "strategies08",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "tests/functional/strategies/special/test_02_multi_extend_data.py",
+      "line_count": 842,
+      "sha256": "4f73b4e9ba6cba957ea00d0a7a3391279230bba6ad0902935bf6dac7ea093ba1",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "4f73b4e9ba6cba957ea00d0a7a3391279230bba6ad0902935bf6dac7ea093ba1",
+      "read_ranges": [
+        [
+          1,
+          842
+        ]
+      ],
+      "responsibility": "多资产可转债双低因子策略回归及扩展数据线",
+      "checks": [
+        "因子排名与调仓",
+        "完整测试断言、数据加载和交易时间",
+        "下一 bar 日期及后续三根价格访问"
+      ],
+      "callers_or_tests": [
+        "test_strategy runonce=True/False",
+        "BondConvertTwoFactor.next/expire_order_close"
+      ],
+      "finding_ids": [
+        "strategies08-02",
+        "strategies08-03"
+      ],
+      "conclusion": "正偏移读取未来数据，详见 strategies08-02。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0291_1209_figurelli_series.py",
+      "line_count": 754,
+      "sha256": "b2ad95bd4883fc0d6a79289f715460b303f893d4d03ab370d26cca72dbe298c8",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "b2ad95bd4883fc0d6a79289f715460b303f893d4d03ab370d26cca72dbe298c8",
+      "read_ranges": [
+        [
+          1,
+          754
+        ]
+      ],
+      "responsibility": "M15 数据生成 M30 Figurelli 多均线指标与策略回归",
+      "checks": [
+        "右闭右标重采样与信号读取",
+        "分段头寸、止盈止损",
+        "迁移基准指标及 monkeypatch 恢复"
+      ],
+      "callers_or_tests": [
+        "test_290_0291_1209_figurelli_series -> run -> build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "未发现已确认独立缺陷；基准为迁移时指标快照而非外部真值。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0280_1033_color_zerolag_trix_osma.py",
+      "line_count": 730,
+      "sha256": "4edf3591de9aa22b283d28d580f9ece7e39b7afd977a374c4ba9837f8d8caeee",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "4edf3591de9aa22b283d28d580f9ece7e39b7afd977a374c4ba9837f8d8caeee",
+      "read_ranges": [
+        [
+          1,
+          730
+        ]
+      ],
+      "responsibility": "双时间框架 TRIX 策略及迁移回归",
+      "checks": [
+        "重采样和五分量 TRIX",
+        "触发、风险退出及通知",
+        "基准断言与状态恢复"
+      ],
+      "callers_or_tests": [
+        "load_backtest_frames -> 指标 -> 策略 -> 测试"
+      ],
+      "finding_ids": [
+        "strategies08-01"
+      ],
+      "conclusion": "第三分量权重被忽略，详见 strategies08-01。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0282_1035_color_zerolag_trix.py",
+      "line_count": 712,
+      "sha256": "61993f7c1b6f23b89caa1622468697b0150cdf2384efb0a6bb4036d16dcdd4f1",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "61993f7c1b6f23b89caa1622468697b0150cdf2384efb0a6bb4036d16dcdd4f1",
+      "read_ranges": [
+        [
+          1,
+          712
+        ]
+      ],
+      "responsibility": "双时间框架 TRIX 策略及迁移回归",
+      "checks": [
+        "重采样和五分量 TRIX",
+        "触发、风险退出及通知",
+        "基准断言与状态恢复"
+      ],
+      "callers_or_tests": [
+        "load_backtest_frames -> 指标 -> 策略 -> 测试"
+      ],
+      "finding_ids": [
+        "strategies08-01"
+      ],
+      "conclusion": "第三分量权重被忽略，详见 strategies08-01。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0062_0194_starter.py",
+      "line_count": 694,
+      "sha256": "b89f4509f8442394362592b19ce8bc6b21f64c04b874deb5971aabc8ae9dcd04",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "b89f4509f8442394362592b19ce8bc6b21f64c04b874deb5971aabc8ae9dcd04",
+      "read_ranges": [
+        [
+          1,
+          694
+        ]
+      ],
+      "responsibility": "开盘锚定 CCI/均线和移动止损策略基准",
+      "checks": [
+        "开盘信号只用当根开盘和以往已收线",
+        "止损按前一 bar 检测、损失序列和头寸计算",
+        "确认仅 runonce 模式快照与观察到的委托路径"
+      ],
+      "callers_or_tests": [
+        "test_62_0062_0194_starter -> build_signal_frame -> StarterStrategy.next_open"
+      ],
+      "finding_ids": [],
+      "conclusion": "已审查，指标构造未确认当前价格前视；未运行外部数据测试。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0124_1172_ea_marsi.py",
+      "line_count": 682,
+      "sha256": "ed1a590a81bdd4d9895974a3fdbea86bec5d669916781e8947246548df158049",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "ed1a590a81bdd4d9895974a3fdbea86bec5d669916781e8947246548df158049",
+      "read_ranges": [
+        [
+          1,
+          682
+        ]
+      ],
+      "responsibility": "RSI 自适应均线交叉策略及迁移回归",
+      "checks": [
+        "RSI 边界和 EMA 递推因果性",
+        "信号交叉和反手/止损状态",
+        "回归基准为历史快照并核对异常恢复"
+      ],
+      "callers_or_tests": [
+        "test_124_0124_1172_ea_marsi -> run -> build_cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认独立缺陷；未运行外部数据测试。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0002_gold_walk_forward.py",
+      "line_count": 674,
+      "sha256": "01f7237ceabaf8deac15901306c8e3c4530c427e6102fa2b74bdf0b423499859",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "01f7237ceabaf8deac15901306c8e3c4530c427e6102fa2b74bdf0b423499859",
+      "read_ranges": [
+        [
+          1,
+          674
+        ]
+      ],
+      "responsibility": "黄金滚动训练、样本外信号与策略回归",
+      "checks": [
+        "训练窗口左闭右开，候选信号按当前历史计算",
+        "样本外索引去重及末段裁剪",
+        "仓位、ATR 与回归断言"
+      ],
+      "callers_or_tests": [
+        "test_2_0002_gold_walk_forward -> load_inputs -> run_walk_forward -> GoldWalkForwardStrategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "不宣称统计上可推广；未确认显式未来数据进入训练。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0302_1111_blau_ts_stochastic.py",
+      "line_count": 649,
+      "sha256": "2bbf4ef5430f805d7ef07002690ac74dc35aba6dd55e082301171d1c0d8feee2",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "2bbf4ef5430f805d7ef07002690ac74dc35aba6dd55e082301171d1c0d8feee2",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0116_0356_exp_absolutelynolaglwma_x2.py",
+      "line_count": 637,
+      "sha256": "221518cf30ba91fcacc66b9bcad8cdb722dbc70bcb139842f473d116c0b31147",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "221518cf30ba91fcacc66b9bcad8cdb722dbc70bcb139842f473d116c0b31147",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0090_0921_bykovtrend.py",
+      "line_count": 634,
+      "sha256": "9199d15bb61acbef05bd16f93d293b03f8cfb39c9b1ac3450e7519644a4ffaba",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "9199d15bb61acbef05bd16f93d293b03f8cfb39c9b1ac3450e7519644a4ffaba",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0091_0922_asctrend.py",
+      "line_count": 622,
+      "sha256": "0f1f4cd9e39ca47947178cee6eaeff5aa8962369e96b0d36b95bc6952c3a6e74",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "0f1f4cd9e39ca47947178cee6eaeff5aa8962369e96b0d36b95bc6952c3a6e74",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0295_1223_color_metro.py",
+      "line_count": 607,
+      "sha256": "d6639b67351f3b7aacac3172a7b59a94466495cdea80a71630a694693fca7974",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "d6639b67351f3b7aacac3172a7b59a94466495cdea80a71630a694693fca7974",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0181_0140_macd_no_sample.py",
+      "line_count": 602,
+      "sha256": "dfac8b85f7121a92ff97f4194c0b03a7346816e017ec2460a71960370f576f2c",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "dfac8b85f7121a92ff97f4194c0b03a7346816e017ec2460a71960370f576f2c",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0030_0014_simple_price.py",
+      "line_count": 592,
+      "sha256": "335492256a286d56427ff53538b0dd4da528df7c979fc9059e4556cd96546758",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "335492256a286d56427ff53538b0dd4da528df7c979fc9059e4556cd96546758",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0028_expert_news.py",
+      "line_count": 585,
+      "sha256": "13dca26cc1ce6aaa23f1b920e7f59c26961b53d2c74d332cfe6e45b25fccfb1f",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "13dca26cc1ce6aaa23f1b920e7f59c26961b53d2c74d332cfe6e45b25fccfb1f",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0133_0481_js_sistem_2.py",
+      "line_count": 579,
+      "sha256": "59a12aa94b67ee73ec210db7e39f109465305a4216669ae2db18efddb4c5a2ca",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "59a12aa94b67ee73ec210db7e39f109465305a4216669ae2db18efddb4c5a2ca",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0043_0060_stoch_cross_ea_h1.py",
+      "line_count": 568,
+      "sha256": "23d657f88924c58f724db86a33150da273855a4adbcb2eae8687a3d2af0109c6",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "23d657f88924c58f724db86a33150da273855a4adbcb2eae8687a3d2af0109c6",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0135_0513_20_pips_opposite_last_n_hour_trend.py",
+      "line_count": 561,
+      "sha256": "31bee4041624d9951fb745dc9927d779f161816745fa666398b48f8b645edcb3",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "31bee4041624d9951fb745dc9927d779f161816745fa666398b48f8b645edcb3",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0005_raymond_cloudy_day_for_ea.py",
+      "line_count": 553,
+      "sha256": "85139848dc00c91330f3a4bb474ca61dedd395f156f1869b6c99ca9439b0b968",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "85139848dc00c91330f3a4bb474ca61dedd395f156f1869b6c99ca9439b0b968",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0236_0712_up3x1_premium_v2m.py",
+      "line_count": 545,
+      "sha256": "973da540a80bae95a915bb5164e44f4e0ca85a4645d729f89a1cca24926fadba",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "973da540a80bae95a915bb5164e44f4e0ca85a4645d729f89a1cca24926fadba",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0002_gold_silver_pairs_trading.py",
+      "line_count": 534,
+      "sha256": "c77221d6a3865a51d0c85fa1cf4874ff23975db408208b136331820fd2242bba",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "c77221d6a3865a51d0c85fa1cf4874ff23975db408208b136331820fd2242bba",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0137_0600_bollinger_bands_n_positions.py",
+      "line_count": 530,
+      "sha256": "1f6d7887688f3184a1e85939862c455f666fd417ba2f9e79db14556c7658e73e",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "1f6d7887688f3184a1e85939862c455f666fd417ba2f9e79db14556c7658e73e",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0041_efficiency_ratio_mean_reversion.py",
+      "line_count": 523,
+      "sha256": "13a995354877916abfac6b3a58d7511ff1050bf3bd08c285f5426772ecd35efa",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "13a995354877916abfac6b3a58d7511ff1050bf3bd08c285f5426772ecd35efa",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0315_1270_colorxadx.py",
+      "line_count": 517,
+      "sha256": "ccb81676143314c615356dfa10cf24598e9ee7cc6bfa40fb49d0973407d1e6ec",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "ccb81676143314c615356dfa10cf24598e9ee7cc6bfa40fb49d0973407d1e6ec",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0011_0285_vix_spx_divergence.py",
+      "line_count": 510,
+      "sha256": "35b7103309a92951167de5e345833ef563c8663fff59a47e272c7b99a1bf288e",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "35b7103309a92951167de5e345833ef563c8663fff59a47e272c7b99a1bf288e",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0324_1298_xmacd.py",
+      "line_count": 504,
+      "sha256": "15aefaec012b175f2a891f51552816c3939cfe4bc6f23f107edc0b42e573212c",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "15aefaec012b175f2a891f51552816c3939cfe4bc6f23f107edc0b42e573212c",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/carry_trading/test_0003_0393_carry_trading_strategy.py",
+      "line_count": 494,
+      "sha256": "5c5948275ac87e90ecb0827a6d2156a333c604135d9c33d26e784495ce4a5586",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "5c5948275ac87e90ecb0827a6d2156a333c604135d9c33d26e784495ce4a5586",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/special/test_18_etf_rotation_strategy.py",
+      "line_count": 494,
+      "sha256": "42eefe18950240dd0e19081be4dd2a3255cf6c35e5b8fe4296a21058e5dfd171",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "42eefe18950240dd0e19081be4dd2a3255cf6c35e5b8fe4296a21058e5dfd171",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_28_boll_ema_strategy.py",
+      "line_count": 481,
+      "sha256": "78ecb4bbfbf68bb252aaea94257a2e2e4e100434fc04585b4a21daf812a4153a",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "78ecb4bbfbf68bb252aaea94257a2e2e4e100434fc04585b4a21daf812a4153a",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0256_0798_mastermind_2.py",
+      "line_count": 480,
+      "sha256": "49ef9b3a522f065d3b287e47826ba0a266cfdc38cfe6ab8e21f58af69c13c08e",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "49ef9b3a522f065d3b287e47826ba0a266cfdc38cfe6ab8e21f58af69c13c08e",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0008_0103_sell_in_may.py",
+      "line_count": 470,
+      "sha256": "bd08601b17d44ebcc2d006e565f7cdb70b3df3d93f86014da0b806737cd40de8",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "bd08601b17d44ebcc2d006e565f7cdb70b3df3d93f86014da0b806737cd40de8",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0220_0645_t3ma.py",
+      "line_count": 469,
+      "sha256": "c8ce60f061fce06ede13a96a4c9870dba565c06fcfc9e5ff43b8ff8d37cd0700",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "c8ce60f061fce06ede13a96a4c9870dba565c06fcfc9e5ff43b8ff8d37cd0700",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0008_taa_risk_parity_trend.py",
+      "line_count": 455,
+      "sha256": "299e1576a934f5f25ae930d01435246ac2bba4510b973a0f72ba140065d61e90",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "299e1576a934f5f25ae930d01435246ac2bba4510b973a0f72ba140065d61e90",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0013_0320_vix_futures_basis.py",
+      "line_count": 454,
+      "sha256": "b1bd2491d04036e074f038a5060de6123383a3838ec011be85f625aa53a32c05",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "b1bd2491d04036e074f038a5060de6123383a3838ec011be85f625aa53a32c05",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0010_gold_real_rate_signal.py",
+      "line_count": 444,
+      "sha256": "ad612dfe0ffbbf4c007b83f25e68f496b58b9477677f8815e73bad6921689f34",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "ad612dfe0ffbbf4c007b83f25e68f496b58b9477677f8815e73bad6921689f34",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0042_probability_cones.py",
+      "line_count": 444,
+      "sha256": "a58cf802b0735509d0c9ea2bd6866a1d660d92b5854df2ad7177cabda65eb83e",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "a58cf802b0735509d0c9ea2bd6866a1d660d92b5854df2ad7177cabda65eb83e",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0072_0759_crossma.py",
+      "line_count": 433,
+      "sha256": "bca8b6a2b67b9bbc8e22ec1200710bddc78ba273d3f968f595f2d87e362546d0",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "bca8b6a2b67b9bbc8e22ec1200710bddc78ba273d3f968f595f2d87e362546d0",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/rotation/test_0004_monthly_rotation_ranking.py",
+      "line_count": 421,
+      "sha256": "9e96b4cad34584d3b5bbea69229a69516400bbba87a5a17888f988cb64d3264b",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "9e96b4cad34584d3b5bbea69229a69516400bbba87a5a17888f988cb64d3264b",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0018_n_day_exits.py",
+      "line_count": 412,
+      "sha256": "27eebe5f113d3d6ee8a273432e2c6957b46e3164cdf8e7ebf0c0b7283c886e63",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "27eebe5f113d3d6ee8a273432e2c6957b46e3164cdf8e7ebf0c0b7283c886e63",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0012_gdx_overnight_session_strategy.py",
+      "line_count": 387,
+      "sha256": "638e1e7018adb095cdbc8dbc558fbd123a3eb00c15aedefba0987d47159a8f23",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "638e1e7018adb095cdbc8dbc558fbd123a3eb00c15aedefba0987d47159a8f23",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_30_macd_kdj_strategy.py",
+      "line_count": 358,
+      "sha256": "70787a8ed231312b232c0d522fbbe209b6b0cd7c0d202a390e21bbc3c4291883",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "70787a8ed231312b232c0d522fbbe209b6b0cd7c0d202a390e21bbc3c4291883",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/time_based/test_62_timers.py",
+      "line_count": 302,
+      "sha256": "283a0c21162142cee9c29fd944924888556bcf11dbca6d466c7183ba6bd7f470",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "283a0c21162142cee9c29fd944924888556bcf11dbca6d466c7183ba6bd7f470",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_99_momentum_strategy.py",
+      "line_count": 260,
+      "sha256": "29824da82ed5d41995a0e54bdfda45239b7539c166a2e7093c947524092b1695",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "29824da82ed5d41995a0e54bdfda45239b7539c166a2e7093c947524092b1695",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/grid_trading/test_0003_frank_ud.py",
+      "line_count": 257,
+      "sha256": "dd99ad3cc28dc6502eb9404f3ca44b554702d69f363a4ba03f04c31f564d35a7",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "dd99ad3cc28dc6502eb9404f3ca44b554702d69f363a4ba03f04c31f564d35a7",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_78_percent_rank_strategy.py",
+      "line_count": 223,
+      "sha256": "86a66790e55584f8d93691da43ace62b3701d79ab9816ae6e57bdcaccf334688",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "86a66790e55584f8d93691da43ace62b3701d79ab9816ae6e57bdcaccf334688",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0065_military_expenditure_strategy.py",
+      "line_count": 215,
+      "sha256": "de4cf1e7d8a55aa45903c1948c1d20552df1937dbae1429af028d1c73b4565f1",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "de4cf1e7d8a55aa45903c1948c1d20552df1937dbae1429af028d1c73b4565f1",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/test_107_trix_strategy.py",
+      "line_count": 189,
+      "sha256": "e025462a541a65fb5ec536fc406bb4d89a3c57adcae605808a6d9028376eea61",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "e025462a541a65fb5ec536fc406bb4d89a3c57adcae605808a6d9028376eea61",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0031_end_of_month_treasury.py",
+      "line_count": 155,
+      "sha256": "1ac3ba355b00e16fa81066f19161b509179e28bd197d8a1e49c4aeeabb9689f3",
+      "status": "excluded_by_user",
+      "batch": "strategies08",
+      "actual_sha256": "1ac3ba355b00e16fa81066f19161b509179e28bd197d8a1e49c4aeeabb9689f3",
+      "read_ranges": [],
+      "conclusion": "用户调整范围：测试文件不再审查。"
+    },
+    {
+      "path": "tests/functional/strategies/advanced/__init__.py",
+      "line_count": 1,
+      "sha256": "e7a72a374a0e417e8dc2e23a1a675375fb91438a8b4f759bec832a7b9fe748e4",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "e7a72a374a0e417e8dc2e23a1a675375fb91438a8b4f759bec832a7b9fe748e4",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录的 Python 包标记，仅含模块文档字符串。",
+      "checks": [
+        "全文检查，无执行分支或导出"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无运行逻辑，未发现问题。"
+    },
+    {
+      "path": "tests/functional/strategies/forecasting/__init__.py",
+      "line_count": 1,
+      "sha256": "d5bc1cfcc32a0cdaa1c8d7945b820f859f9f4a40dbd217333b62ac6b81b95064",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "d5bc1cfcc32a0cdaa1c8d7945b820f859f9f4a40dbd217333b62ac6b81b95064",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录的 Python 包标记，仅含模块文档字符串。",
+      "checks": [
+        "全文检查，无执行分支或导出"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无运行逻辑，未发现问题。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/__init__.py",
+      "line_count": 1,
+      "sha256": "634f3aeb6ac4d3a7bfecd88b27bc63f36f91d514970787dfa3d198c7d40cc619",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "634f3aeb6ac4d3a7bfecd88b27bc63f36f91d514970787dfa3d198c7d40cc619",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录的 Python 包标记，仅含模块文档字符串。",
+      "checks": [
+        "全文检查，无执行分支或导出"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无运行逻辑，未发现问题。"
+    },
+    {
+      "path": "tests/functional/strategies/order_types/__init__.py",
+      "line_count": 1,
+      "sha256": "466dd46d3a3042c2162f6e36445d772575756ad4f18d7ca6011cd567e041c1ab",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "466dd46d3a3042c2162f6e36445d772575756ad4f18d7ca6011cd567e041c1ab",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录的 Python 包标记，仅含模块文档字符串。",
+      "checks": [
+        "全文检查，无执行分支或导出"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无运行逻辑，未发现问题。"
+    },
+    {
+      "path": "tests/functional/strategies/time_based/__init__.py",
+      "line_count": 1,
+      "sha256": "982aa4f6c7d7a416f843b3448431fb3d48599a141f66f025b5aa7dc07fa675da",
+      "status": "reviewed",
+      "batch": "strategies08",
+      "actual_sha256": "982aa4f6c7d7a416f843b3448431fb3d48599a141f66f025b5aa7dc07fa675da",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "测试目录的 Python 包标记，仅含模块文档字符串。",
+      "checks": [
+        "全文检查，无执行分支或导出"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包发现"
+      ],
+      "finding_ids": [],
+      "conclusion": "无运行逻辑，未发现问题。"
+    }
+  ],
+  "count": 53,
+  "lines": 24242,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/strategies08-rules.json",
+  "status": "stopped_by_user_scope_change",
+  "findings": [
+    {
+      "id": "strategies08-01",
+      "title": "两个 TRIX 回归策略复用 factor2，忽略 factor3",
+      "path": "tests/functional/strategies/mean_reversion/test_0280_1033_color_zerolag_trix_osma.py",
+      "start_line": 195,
+      "end_line": 195,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行含不同 factor2/factor3 的回归或调整第三分量权重。",
+      "call_chain": "test -> run -> load_backtest_frames -> compute_color_zerolag_trix_osma；test_0282_1035_color_zerolag_trix.py:168 亦有同样逻辑。",
+      "evidence": "合成 350 根趋势正弦序列，factor3 从 0.16 改为 3.0，两文件 fast 均不变；factor2 变化则改变。",
+      "impact": "第三周期 TRIX 使用错误权重，迁移数值快照固化错误信号和绩效；仅涉及此测试内嵌策略。",
+      "fix": "第三项使用 factor3，独立核验公式并审查受影响基准。",
+      "acceptance": "分别调整五个权重，核对分量组合和信号。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies08_repro_trix.py"
+    },
+    {
+      "id": "strategies08-02",
+      "title": "可转债回归使用未来 bar 决定调仓和退场",
+      "path": "tests/functional/strategies/special/test_02_multi_extend_data.py",
+      "start_line": 384,
+      "end_line": 384,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "默认预加载下使用未来下一日期及第三根行情判断调仓或退场。",
+      "call_chain": "test_strategy -> cerebro.run -> BondConvertTwoFactor.next / expire_order_close",
+      "evidence": "合成五日 Pandas feed 首日可读 datetime[1] 和 close[3]；runonce 两模式均可。策略另于 494 行以 close[3] 是否抛错判断退出。",
+      "impact": "回归结果依赖未来可用性，无法作为无前视策略正确性证明。",
+      "fix": "使用当时已知的交易日历及退出规则，禁止正偏移访问，重审基准。",
+      "acceptance": "相同前缀、不同未来尾部时当前订单一致；覆盖月末、节假日及数据结束。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies08_repro_future.py"
+    },
+    {
+      "id": "strategies08-03",
+      "title": "双低可转债回归按最高价格及溢价排序",
+      "path": "tests/functional/strategies/special/test_02_multi_extend_data.py",
+      "start_line": 556,
+      "end_line": 564,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "两个债券一个价格和转股溢价均更低，调仓选择双低候选。",
+      "call_chain": "test_strategy -> BondConvertTwoFactor.next -> get_target_symbol -> result[:num]",
+      "evidence": "合成 low=(100,1)、high=(200,20) 时结果为 high 分数 2、low 分数 1；排名升序赋 rank，结果却按总分降序。",
+      "impact": "内嵌双低策略优先买入高价高溢价债券，固化回归并不能验证声明的双低策略。",
+      "fix": "按升序总分选择或改为反向打分并核对组合权重。",
+      "acceptance": "合成单调因素、平分及不同权重排名，验证选中双低资产与确定性平分规则。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies08_repro_bond.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies08_repro_trix.py",
+      "result": "两个策略 factor3 不改变 fast；factor2 改变 fast。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies08_repro_future.py",
+      "result": "预加载两种 runonce 均读取到未来日期和价格。"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/strategies08_repro_bond.py",
+      "result": "合成双低与双高数据排序输出 high 在前。"
+    }
+  ],
+  "gaps": [
+    "用户要求测试文件不再审查，未审核文件按 excluded_by_user 标记。"
+  ]
+}

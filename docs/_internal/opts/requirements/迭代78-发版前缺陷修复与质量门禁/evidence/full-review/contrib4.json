@@ -1,0 +1,1899 @@
+{
+  "batch": "contrib4",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/indicators/contrib/xma_ichimoku.py",
+      "line_count": 285,
+      "sha256": "55bef91a70b631abd272202189fa2f7899843e46eea93b70fd96468311c27ebc",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          285
+        ]
+      ],
+      "responsibility": "范围中点滑动平滑及双 XMA 振荡器",
+      "checks": [
+        "核对窗口、NaN、SMA 缓存、延迟状态和颜色"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0122_0389_exp_2xma_ichimoku_oscillator.py",
+        "tests/functional/strategies/mean_reversion/test_0122_0389_exp_2xma_ichimoku_oscillator.py"
+      ],
+      "finding_ids": [
+        "contrib4-03"
+      ],
+      "conclusion": "见关联问题"
+    },
+    {
+      "path": "backtrader/indicators/contrib/adx_cross_hull_style_indicator.py",
+      "line_count": 284,
+      "sha256": "54d64c55b5032efa220f80c7cfd2337b8ee08346d3e3b938fd81281d66c84738",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "responsibility": "DI 交叉信号与均线扇形多空计数",
+      "checks": [
+        "核对多空交叉、先前值、递归初始化和 once 分段"
+      ],
+      "callers_or_tests": [
+        "模块导出与两个类的内部调用",
+        "tests/functional/strategies/trend_following/test_0142_1266_adx_cross_hull_style.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述边界；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_step_xccx_indicator.py",
+      "line_count": 284,
+      "sha256": "7eff49c062dfdc8c37dc85f8f56b7ade3b08e204ad21bfa8c9f3cab06d3cc807",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "responsibility": "双平滑振荡及双步长趋势通道",
+      "checks": [
+        "核对有限输入、零分母、暖机及 next/preonce/once 连续状态"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0317_1278_colorstepxccx.py",
+        "tests/functional/strategies/mean_reversion/test_0317_1278_colorstepxccx.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/binary_wave_indicator.py",
+      "line_count": 240,
+      "sha256": "4ac5bac797031d1958bd525770e7a7bbd37f1676ae164adbabe7b3b0ff7b75a1",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          240
+        ]
+      ],
+      "responsibility": "组合七项子指标评分和递归平滑",
+      "checks": [
+        "核对评分条件、分母和 once 分段"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/multi_indicator_system/test_0029_binary_wave.py",
+        "tests/functional/strategies/multi_indicator_system/test_0029_binary_wave.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述边界；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_schaff_trend_cycle_indicator.py",
+      "line_count": 214,
+      "sha256": "52d8df626ad6f3114e9fa7c0b3782a2a28a7f1805c86b72dc91cfaea9a5b45fb",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          214
+        ]
+      ],
+      "responsibility": "基于双均线和随机窗口构造趋势值及颜色",
+      "checks": [
+        "核对窗口、零分母、递归和 next/once 状态"
+      ],
+      "callers_or_tests": [
+        "ColorSchaffTrendCycleIndicator.next/once",
+        "tests/functional/strategies/trend_following/test_0143_1267_color_schaff_trend_cycle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述边界；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trvi_indicator.py",
+      "line_count": 195,
+      "sha256": "0f6156817c05a06079c417e07116384b62518bdb8e8f68b3a9ffb0315d1bc025",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "responsibility": "加权价格区间与成交量比率、信号与 RMACD",
+      "checks": [
+        "核对权重方向、成交量来源、零分母、窗口初始化"
+      ],
+      "callers_or_tests": [
+        "ColorRMACDIndicator.__init__ 调用 TRVIIndicator；合成复现脚本",
+        "tests/functional/strategies/trend_following/test_0093_0928_rvi_histogram.py",
+        "tests/functional/strategies/trend_following/test_0320_1290_rmacd.py"
+      ],
+      "finding_ids": [
+        "contrib4-01",
+        "contrib4-02"
+      ],
+      "conclusion": "见关联问题"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fatl_filter.py",
+      "line_count": 179,
+      "sha256": "cba088cef99e8caa57269bc6e944196949426904a965a9166076b1cdef7f3da4",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          179
+        ]
+      ],
+      "responsibility": "FIR 系数滤波与单线/蜡烛近似平滑",
+      "checks": [
+        "核对回看范围、长度、状态初始化和 OHLC 界限"
+      ],
+      "callers_or_tests": [
+        "FatlFilter、JFatlApprox、JFatlCandleApprox",
+        "tests/functional/strategies/mean_reversion/test_0067_0233_exp_jfatlcandle_mmrec.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述边界；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/average_change_candle.py",
+      "line_count": 165,
+      "sha256": "33a32df6220151aff8aec95a4a41956cc5adb218307c1a1759eeeeb3cbe0b390",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "responsibility": "对价格比值做幂运算和两级平滑输出蜡烛",
+      "checks": [
+        "核对选价、平滑窗口、幂及蜡烛界限"
+      ],
+      "callers_or_tests": [
+        "AverageChangeCandle.next/_smooth",
+        "tests/functional/strategies/mean_reversion/test_0120_0387_exp_average_change_candle.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述边界；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/karacatica_indicator.py",
+      "line_count": 154,
+      "sha256": "ce48d8d8510a21cae6f51330a41dfa615d9e489b069d4ae3450b2de04dedaa43",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          154
+        ]
+      ],
+      "responsibility": "ATR、方向移动及带锁存的箭头",
+      "checks": [
+        "核对 TR/DI、历史边界、NaN/inf 和同 bar 修订"
+      ],
+      "callers_or_tests": [
+        "KaracaticaIndicator.next/_calc_adx_di",
+        "tests/functional/strategies/volatility_systems/test_0029_0916_karacatica.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ma_rounding_channel_indicator.py",
+      "line_count": 149,
+      "sha256": "127a50383395111402132a697fc610267e5e16e2fc0dd017afca441d0aa65469",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "responsibility": "舍入均线与 ATR 通道",
+      "checks": [
+        "核对舍入门槛、ATR 通道及方向状态"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0150_1288_ma_rounding_channel.py",
+        "tests/functional/strategies/trend_following/test_0150_1288_ma_rounding_channel.py"
+      ],
+      "finding_ids": [
+        "contrib4-04"
+      ],
+      "conclusion": "见关联问题"
+    },
+    {
+      "path": "backtrader/indicators/contrib/hma.py",
+      "line_count": 142,
+      "sha256": "27216778926c406dfb904c690b57ff4397ea091c254c84e845e8fb788e28cb54",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "responsibility": "窗口加权 HMA 与快速/慢速直方图",
+      "checks": [
+        "核对 minperiod、权重、next/once 和子类回调"
+      ],
+      "callers_or_tests": [
+        "HMA/OsHMAIndicator；tests/unit/indicators/test_ind_hma.py",
+        "tests/unit/notifications/test_signatures.py",
+        "tests/unit/indicators/test_ind_hma.py",
+        "tests/functional/strategies/trend_following/test_0147_1275_oshma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/moving_average_fn_indicator.py",
+      "line_count": 139,
+      "sha256": "4cc56d55f5e848e452f812998f57c4333a5d7850a5e477c51dff6bfccf335cec",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "responsibility": "从 MQ5 解析 FIR 系数并平滑",
+      "checks": [
+        "核对源文件缺失的显式 fallback、卷积、选价与缓冲"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/risk_management/test_0019_1276_movingaverage_fn.py",
+        "tests/functional/strategies/risk_management/test_0019_1276_movingaverage_fn.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/go_indicator.py",
+      "line_count": 136,
+      "sha256": "4ea679ea3277a900a1dd92ab92563011211a9ccde9347f67fd81e7475b40cb48",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "responsibility": "平滑 OHLC 差值与成交量 GO",
+      "checks": [
+        "核对平滑选择、非有限值、next/once"
+      ],
+      "callers_or_tests": [
+        "GOIndicator._calc_go/next/once"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/arrows_curves_indicator.py",
+      "line_count": 131,
+      "sha256": "df7aa5d008e06d5b223ff7cdf5797abf96918bbec8707b5ccf89fde36158a21c",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "responsibility": "过去高低窗口和趋势锁存的价格信号",
+      "checks": [
+        "核对 relay 窗口、NaN 与重放同 bar 修订"
+      ],
+      "callers_or_tests": [
+        "ArrowsCurvesIndicator.next",
+        "tests/functional/strategies/trend_following/test_0197_0479_arrows_and_curves_ea.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/two_pb_ideal_xosma_indicator.py",
+      "line_count": 127,
+      "sha256": "386c4aedd6c5914408cd4b29ea0929efc28ecedc5611226946e444737cba5512",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "responsibility": "自适应级联平滑及信号",
+      "checks": [
+        "核对递归分母、长度、方法和状态初始化"
+      ],
+      "callers_or_tests": [
+        "TwoPbIdealXOSMAIndicator.next/_ideal_ma_smooth",
+        "tests/functional/strategies/trend_following/test_0322_1294_2pb_ideal_xosma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_c_momentum_indicator.py",
+      "line_count": 123,
+      "sha256": "99d169346e0fe634b34f15eb77587f80d4ab3d662c4f3667ced41cddbff96d6e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "responsibility": "两个所选价格差的三重平滑动量",
+      "checks": [
+        "核对价格偏移、子均线与最小周期"
+      ],
+      "callers_or_tests": [
+        "BlauCMomentumIndicator.__init__",
+        "tests/functional/strategies/momentum/test_0034_1255_blaucmomentum.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/f2a_ao_indicator.py",
+      "line_count": 120,
+      "sha256": "b13f3d19e7b785fdabd3dbd55b46d7401babba76c4a090622f12ede79eae8793",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "responsibility": "快慢 EMA 转向与趋势锁存箭头",
+      "checks": [
+        "核对范围、历史、分段状态和 next/once 等价"
+      ],
+      "callers_or_tests": [
+        "F2aAOIndicator.next/once；合成比较",
+        "tests/functional/strategies/trend_following/test_0313_1262_f2a_ao.py"
+      ],
+      "finding_ids": [
+        "contrib4-05"
+      ],
+      "conclusion": "见关联问题"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_bb_candles_indicator.py",
+      "line_count": 117,
+      "sha256": "9e32c979063214a8ec29b6896ee792e22b7c9cd06b8f446b6a54a8b537ee3ed7",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "responsibility": "标准差通道价格区间分类",
+      "checks": [
+        "核对选价、区间边界、暖机以及线绑定"
+      ],
+      "callers_or_tests": [
+        "ColorBBCandlesIndicator.next/prenext",
+        "tests/functional/strategies/volatility_systems/test_0033_1295_color_bb_candles.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/zig_zag_recent_pivot_signal.py",
+      "line_count": 113,
+      "sha256": "223144a272a915435a20f5817164db54016ece9d779fd10c07fab17750e8598c",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "responsibility": "延迟确认窗口的枢轴、方向与年龄",
+      "checks": [
+        "核对候选范围、偏差阈值、同一数据 bar 重算"
+      ],
+      "callers_or_tests": [
+        "ZigZagRecentPivotSignal.next",
+        "tests/functional/strategies/mean_reversion/test_0132_0473_zigzagevgetrofi_ver_1.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_histogram_vol_indicator.py",
+      "line_count": 110,
+      "sha256": "2a7a73039a100c73d2fc9c7db0fca295235b7562ca32e7f6f5d60d3bd3938cd3",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "responsibility": "成交量加权 RSI 及色阶",
+      "checks": [
+        "核对零损失、窗口及同 bar 更新"
+      ],
+      "callers_or_tests": [
+        "XRSIHistogramVolIndicator.next",
+        "tests/functional/strategies/mean_reversion/test_0075_0251_exp_xrsi_histogram_vol.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_roc_indicator.py",
+      "line_count": 108,
+      "sha256": "00c9131f949a6ee19b0781b5514658765fdb27e6755577ea2d390775fb95ca1f",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "responsibility": "Laguerre 状态递归归一化 ROC",
+      "checks": [
+        "核对零基准、NaN、递归和同 bar 修订"
+      ],
+      "callers_or_tests": [
+        "LaguerreRocIndicator.next",
+        "tests/functional/strategies/mean_reversion/test_0188_0953_laguerre_roc.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/sidus_indicator.py",
+      "line_count": 105,
+      "sha256": "5d9df077f9fabd723d3a771042cc29cbf448ed664f38a34e0c4d11513ffc760c",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "responsibility": "LWMA/近似 EMA 交叉及 ATR 箭头",
+      "checks": [
+        "核对历史偏移、近似平滑、交叉和 ATR"
+      ],
+      "callers_or_tests": [
+        "SidusIndicator.next/_ema/_lwma/_atr",
+        "tests/functional/strategies/trend_following/test_0087_0911_sidus.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/price_channel_stop_indicator.py",
+      "line_count": 104,
+      "sha256": "322a45e1acb9e9cd9776eadc02140c93db8d01e1599dda848c1ce285a4c3d7b7",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "responsibility": "高低通道趋势停止线和转向信号",
+      "checks": [
+        "核对上下通道、趋势和线缓冲上一根。"
+      ],
+      "callers_or_tests": [
+        "高低通道趋势停止线和转向信号 类的 next 和初始化",
+        "tests/functional/strategies/trend_following/test_0088_0913_pricechannel_stop.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/hlr_indicator.py",
+      "line_count": 98,
+      "sha256": "e2fc92a4f37f715a410797d3919e61e644c75017395f9e4cd4b809a1375c173f",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "responsibility": "高低区间位置及多周期加权平滑",
+      "checks": [
+        "核对零区间、源兼容权重、平滑递推和 minperiod。"
+      ],
+      "callers_or_tests": [
+        "高低区间位置及多周期加权平滑 类的 next 和初始化",
+        "tests/functional/strategies/trend_following/test_0100_0991_colorzerolaghlr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/irsi_sign_indicator.py",
+      "line_count": 95,
+      "sha256": "1d59e049d2ba298e027678e13212ead865d0623ddcceb740335975d03795742d",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "responsibility": "按选价 RSI 边界翻转及 ATR 标记",
+      "checks": [
+        "核对回看长度、零损失和前值交叉。"
+      ],
+      "callers_or_tests": [
+        "按选价 RSI 边界翻转及 ATR 标记 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0267_0879_irsisign.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/three_candles_indicator.py",
+      "line_count": 94,
+      "sha256": "809117295dc37f0718e249842538ce9edffd2eeea6cb71cae8a7e1dd8807396a",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "三根 K 线反转与成交量过滤",
+      "checks": [
+        "核对价格/量有限性、价格点和条件分支。"
+      ],
+      "callers_or_tests": [
+        "三根 K 线反转与成交量过滤 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0143_0636_exp_threecandles.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ultra_absolutely_no_lag_lwma_color.py",
+      "line_count": 92,
+      "sha256": "c28497fa8ae87bf25815f61d6068a8338339bb8add27aa10785b27e4cb9dbabc",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "范围内平滑价位置和多空色阶",
+      "checks": [
+        "核对零区间、范围限制、前值和子均线。"
+      ],
+      "callers_or_tests": [
+        "范围内平滑价位置和多空色阶 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0111_0350_exp_ultraabsolutelynolaglwma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_de_marker_histogram.py",
+      "line_count": 90,
+      "sha256": "93b1b036b637c2abc79ab2bae9272646a71ea4d7fe2eda11c064c74b1a62f22f",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "responsibility": "RSI 与 DeMarker 混合及平滑",
+      "checks": [
+        "核对数据组合、平滑缓冲和 minperiod；首值可能存在暖机问题待确认。"
+      ],
+      "callers_or_tests": [
+        "RSI 与 DeMarker 混合及平滑 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0121_0388_exp_xrsidemarker_histogram.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/altr_trend_signal_v22.py",
+      "line_count": 85,
+      "sha256": "0a3b1eebb9bd6a2a71a7406130d4ec9a45976ab659aceec4eb8703a01e6ef9fb",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "ADX 动态窗口突破箭头",
+      "checks": [
+        "核对 ADX 零值、有限窗口、趋势锁存。"
+      ],
+      "callers_or_tests": [
+        "ADX 动态窗口突破箭头 类的 next 和初始化",
+        "tests/functional/strategies/trend_following/test_0115_1103_altrtrend_signal_v2_2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_metro_wpr_indicator.py",
+      "line_count": 85,
+      "sha256": "3dd9a369def7256c3f8c3b655d5e0c57197b56df46568c4223749cfb8ecb1b83",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "Williams 范围值和快慢步长通道",
+      "checks": [
+        "核对零价差、趋势分支和步长状态。"
+      ],
+      "callers_or_tests": [
+        "Williams 范围值和快慢步长通道 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0181_0943_colormetro_wpr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/sliding_range_color.py",
+      "line_count": 85,
+      "sha256": "3f868bcff82daafb0ce2282b1bfccd30891e2618fd4258000f4875f6c91ff9b0",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "responsibility": "高低均值区间与突破色阶",
+      "checks": [
+        "核对前期部分窗口、qbuffer 和非有限值。"
+      ],
+      "callers_or_tests": [
+        "高低均值区间与突破色阶 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0099_0295_exp_rj_slidingrangerj_digit_system_tm_plus.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/any_range_cld_tail_indicator.py",
+      "line_count": 82,
+      "sha256": "12fec168c6d28b881bf0038e4107347c0a1f32c79b3463730a54de89a5354ff7",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "responsibility": "日内指定时间窗口高低通道及色阶",
+      "checks": [
+        "核对窗口边界、跨日复位、通道锁定。"
+      ],
+      "callers_or_tests": [
+        "日内指定时间窗口高低通道及色阶 类的 next 和初始化",
+        "tests/functional/strategies/mean_reversion/test_0072_0243_exp_i_anyrangecldtail_system_tm_plus.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fractal_amambk.py",
+      "line_count": 81,
+      "sha256": "4b97240beb7a98c9bef358e4cd8cf67d71b2c284c5f2b9c8c166c90c5b919509",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "responsibility": "FRAMA 式趋势和触发平滑",
+      "checks": [
+        "检查分段高低区间、对数零界和前值。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0102_1002_fractalama_mbk.py",
+        "tests/functional/strategies/trend_following/test_0102_1002_fractalama_mbk.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/volume_weighted_ma_indicator.py",
+      "line_count": 78,
+      "sha256": "0d0e057307f738d1cba1bedcf2bfd88df7dfc6c9544ec83fe10d19d76489c84c",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "responsibility": "成交量加权选价平均",
+      "checks": [
+        "检查两种权重来源、负量和零量回退。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/volume_system/test_0004_volume_weighted_ma.py",
+        "tests/functional/strategies/volume_system/test_0004_volume_weighted_ma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/malr_indicator.py",
+      "line_count": 77,
+      "sha256": "ed4346c176066568826e1d41f02a4efe1ca90cf8160f36fbd29d363525545ce2",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "responsibility": "均线中心与标准差通道",
+      "checks": [
+        "检查构造、回调、next/once 与区间值。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0119_1140_ea_malr.py",
+        "tests/functional/strategies/trend_following/test_0119_1140_ea_malr.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trigger_line.py",
+      "line_count": 76,
+      "sha256": "16e4c76b29cc3a67dc63aa708bd1b64bc8e713597aac41bfc45f58591b485119",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "responsibility": "线性回归式主线与一阶触发线",
+      "checks": [
+        "检查窗口顺序、首个前值及平滑。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0245_0808_trigger_line.py",
+        "tests/functional/strategies/trend_following/test_0144_1268_rd_trendtrigger.py",
+        "tests/functional/strategies/trend_following/test_0245_0808_trigger_line.py",
+        "tests/functional/strategies/trend_following/test_0144_1268_rd_trendtrigger.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/darvas_boxes_system.py",
+      "line_count": 73,
+      "sha256": "f751c8f7148f7727e775dd1e5cbb2ea1bd0674620a46feca216ffa55b13aa119",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "responsibility": "Darvas 状态机及蜡烛色阶",
+      "checks": [
+        "检查状态转换、上下边界和初始化。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/price_patterns/test_0044_0853_darvasboxes_system.py",
+        "tests/functional/strategies/price_patterns/test_0044_0853_darvasboxes_system.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_anch_mom_indicator.py",
+      "line_count": 72,
+      "sha256": "ee69446682901a90a450133efdc0d2fe2dd266801baf0bd87b8f1240609cd89e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "responsibility": "双均线比例动量",
+      "checks": [
+        "检查选价、零分母及子指标暖机。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0198_0994_ianchmom.py",
+        "tests/functional/strategies/mean_reversion/test_0198_0994_ianchmom.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rkd_indicator.py",
+      "line_count": 70,
+      "sha256": "ef980dbdc62af09dd9a86a6e5c0ae94f2fd73762de4638c3f38fc37579b66a62",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "responsibility": "高低范围 RSV 与逐级平均 K/D",
+      "checks": [
+        "检查分阶段预热、零价差及窗口边界。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0130_1202_rkd_ea.py",
+        "tests/functional/strategies/trend_following/test_0130_1202_rkd_ea.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xcci_histogram_vol_direct_indicator.py",
+      "line_count": 68,
+      "sha256": "902807220fbecdf61f39ed3bd1263ae7e7b418ec62b57a1a8ddbfed5ac2b289a",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "responsibility": "CCI 与成交量平滑及颜色",
+      "checks": [
+        "检查偏差零保护、窗口、NaN 与颜色。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0080_0258_exp_xcci_histogram_vol_direct.py",
+        "tests/functional/strategies/mean_reversion/test_0080_0258_exp_xcci_histogram_vol_direct.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vwap_close_indicator.py",
+      "line_count": 67,
+      "sha256": "9ea6d2546de36ece0827e8bf581d57e6c45feadfd31683163dd4518bb4c77238",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "responsibility": "固定窗口收盘量价加权平均",
+      "checks": [
+        "检查零量、NaN 量、前值与 minperiod。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0179_0889_vwap_close.py",
+        "tests/functional/strategies/mean_reversion/test_0179_0889_vwap_close.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_filter_indicator.py",
+      "line_count": 62,
+      "sha256": "e49daf2fb9cffe0448becd80355567997d86f6e0089662401d738660bdf35a9d",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "responsibility": "Laguerre 递归与 FIR 输出",
+      "checks": [
+        "检查首次初始化、四级递推与同 bar 修订。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0097_0977_laguerrefilter.py",
+        "tests/functional/strategies/trend_following/test_0097_0977_laguerrefilter.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/macd2_indicator.py",
+      "line_count": 61,
+      "sha256": "08fedf21175620547e3a28e78bdf817acfcb6b5ac1f07d5ae645a0987f207533",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "responsibility": "MACD 云与直方图颜色",
+      "checks": [
+        "检查前值、直方图和子指标暖机。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0184_0949_macd_2.py",
+        "tests/functional/strategies/mean_reversion/test_0184_0949_macd_2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_ergodic.py",
+      "line_count": 55,
+      "sha256": "f045473957fa970161a4070b802bdb36999508cbe304b51e5978c2337a08df7d",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "responsibility": "三重 EMA 动量归一化与信号",
+      "checks": [
+        "检查回看、绝对值与零分母。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0304_1113_blau_ergodic_mdi.py",
+        "tests/functional/strategies/mean_reversion/test_0113_0353_exp_blauergodicmdi_tm.py",
+        "tests/functional/strategies/mean_reversion/test_0301_1108_blau_ergodic.py",
+        "tests/functional/strategies/mean_reversion/test_0304_1113_blau_ergodic_mdi.py",
+        "tests/functional/strategies/mean_reversion/test_0301_1108_blau_ergodic.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rd_trend_trigger_indicator.py",
+      "line_count": 54,
+      "sha256": "931bdce6862bf028dd7388e8b0b419328900608636059b0a7edd1828887b7f4e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "responsibility": "双区间高低的趋势触发值",
+      "checks": [
+        "检查双窗口、零分母与指数递推。"
+      ],
+      "callers_or_tests": [
+        "类通过 backtrader.indicators.contrib 导出；本次未发现 tests/examples 中直接引用"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_x2_ma.py",
+      "line_count": 49,
+      "sha256": "58ee8358bb5cc2bc0e514ca7a98bb163ae0258d7e35fe7069876dd15aaf53f86",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "responsibility": "双简单均线与方向色阶",
+      "checks": [
+        "检查线绑定、前值缺失及平滑窗口。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0321_1291_ma_parabolic.py",
+        "tests/functional/strategies/mean_reversion/test_0114_0354_exp_colorx2ma_x2.py",
+        "tests/functional/strategies/mean_reversion/test_0114_0354_exp_colorx2ma_x2.py",
+        "tests/functional/strategies/trend_following/test_0321_1291_ma_parabolic.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brain_trend_signal_proxy.py",
+      "line_count": 47,
+      "sha256": "4865dac42fd3bc27b2e88559e47d7e3d07fbbbe5bc426e5a437cc536afa1178b",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "responsibility": "ATR 与随机振荡器交叉代理信号",
+      "checks": [
+        "检查阈值跨越、ATR 和先前价格。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0086_0268_ascv.py",
+        "tests/functional/strategies/mean_reversion/test_0086_0268_ascv.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/absolutely_no_lag_lwma_color.py",
+      "line_count": 44,
+      "sha256": "8120ac7a4ac67d2c0c06855737aa70bcfced2d40564b89df0736ab3081a04da1",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "responsibility": "双层 WMA 高低通道及色阶",
+      "checks": [
+        "检查两个均线链与上下边界判断。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0101_0297_exp_absolutelynolaglwma_range_channel_tm_plus.py",
+        "tests/functional/strategies/mean_reversion/test_0111_0350_exp_ultraabsolutelynolaglwma.py",
+        "tests/functional/strategies/mean_reversion/test_0101_0297_exp_absolutelynolaglwma_range_channel_tm_plus.py",
+        "tests/functional/strategies/mean_reversion/test_0111_0350_exp_ultraabsolutelynolaglwma.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/wami.py",
+      "line_count": 43,
+      "sha256": "8b114a3dede97e46793e2f5d5bdd5bf5b3eb6629786ae6cb82bb445c4736239e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "responsibility": "多级平滑差分和信号",
+      "checks": [
+        "检查滞后、逐级暖机与零缩放回退。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0109_0346_exp_wami_cloud_x2.py",
+        "tests/functional/strategies/mean_reversion/test_0109_0346_exp_wami_cloud_x2.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/cg_oscillator.py",
+      "line_count": 40,
+      "sha256": "84f2ddf395397d5b7b553e5ab810075ef1711cfd1da667c65f22bab0c25e6987",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "重心窗口比例及滞后一根信号",
+      "checks": [
+        "检查窗口权重、零分母和信号偏移。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0297_1097_fisher_cg_oscillator.py",
+        "tests/functional/strategies/mean_reversion/test_0295_1092_stochastic_cg_oscillator.py",
+        "tests/functional/strategies/mean_reversion/test_0144_0639_exp_cgoscillator_x2.py",
+        "tests/functional/strategies/mean_reversion/test_0297_1097_fisher_cg_oscillator.py",
+        "tests/functional/strategies/mean_reversion/test_0295_1092_stochastic_cg_oscillator.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/p_channel_system.py",
+      "line_count": 40,
+      "sha256": "65ea205e4f8038a10934803cd37c7d61d248b9f6a351a095f590af65943a79a2",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "responsibility": "延迟高低窗口的价格色阶",
+      "checks": [
+        "检查 shift 窗口索引、最小周期和比较。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0077_0854_pchannel_system.py",
+        "tests/functional/strategies/trend_following/test_0077_0854_pchannel_system.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/percent_envelope.py",
+      "line_count": 37,
+      "sha256": "c14801ccda349758b68235331178cf9fd150f13743d7429047175adccb0eb766",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "responsibility": "均线上下百分比包络",
+      "checks": [
+        "检查百分数缩放、负值与暖机。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/trend_following/test_0059_0669_hercules_atc_2006.py",
+        "tests/functional/strategies/trend_following/test_0059_0669_hercules_atc_2006.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/triple_ema_rate.py",
+      "line_count": 34,
+      "sha256": "4925fbd2dcc611727cb6151d74e5418fad79f6d8ae5900b80c690dc980be9250",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "responsibility": "三重 EMA 的相邻变化率",
+      "checks": [
+        "检查三层暖机、前值及零分母。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/pairs_trading/test_0019_0549_ea_trix.py",
+        "tests/functional/strategies/pairs_trading/test_0019_0549_ea_trix.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "backtrader/indicators/contrib/absolutely_no_lag_lwma.py",
+      "line_count": 28,
+      "sha256": "3e2a4bfb6a484860cb7db95f06740e78422b3198bb7a3e242bba35758a723508",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "responsibility": "单层 WMA 的低滞后代理",
+      "checks": [
+        "检查代理定义、参数和暖机。"
+      ],
+      "callers_or_tests": [
+        "tests/functional/strategies/mean_reversion/test_0101_0297_exp_absolutelynolaglwma_range_channel_tm_plus.py",
+        "tests/functional/strategies/mean_reversion/test_0070_0241_exp_braintrend2_absolutelynolaglwma_x2macandle_mmrec.py",
+        "tests/functional/strategies/mean_reversion/test_0111_0350_exp_ultraabsolutelynolaglwma.py",
+        "tests/functional/strategies/mean_reversion/test_0101_0297_exp_absolutelynolaglwma_range_channel_tm_plus.py",
+        "tests/functional/strategies/mean_reversion/test_0070_0241_exp_braintrend2_absolutelynolaglwma_x2macandle_mmrec.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对上述行为；未确认其他问题。"
+    },
+    {
+      "path": "tests/unit/indicators/test_line_operations.py",
+      "line_count": 921,
+      "sha256": "72ec00877ac9216a08157421a9043575af126b82e131c8280cb6345bb9a275fc",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          921
+        ]
+      ],
+      "responsibility": "合成 OHLCV 数据上的线运算、MACD、通道、累计均值和高低极值回归测试",
+      "checks": [
+        "核对四个策略、数据生成、头尾基准断言及 runonce 模式；TimeLine.next 与 once 路径分叉"
+      ],
+      "callers_or_tests": [
+        "pytest test_run 和四个独立 test_*；合成逐 bar 运行"
+      ],
+      "finding_ids": [
+        "contrib4-06"
+      ],
+      "conclusion": "TimeLine 逐 bar 模式无法运行；见关联问题。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_temaenvelope.py",
+      "line_count": 109,
+      "sha256": "8e6bc1809c73407306f0a9a3b5038fc5b85f5a3c7d4ff613a6c27551ca40b06e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.TEMAEnvelope",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_aroonupdown.py",
+      "line_count": 106,
+      "sha256": "a37ffb52cc62a7079d0c8b31d1df10457c7a3233e3683b4a147754e2f996cb96",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.AroonUpDown",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_emaosc.py",
+      "line_count": 105,
+      "sha256": "29a2751e5d171f880361a96a35b6bb85f62df4f2c32d241f318ae28d30ab6d6f",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.EMAOsc",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_dv2.py",
+      "line_count": 103,
+      "sha256": "73e40175b4f9211bae28c63d37ba747388f869a2218c3a0b5f1fd9da9b636e28",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.DV2",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_zlind.py",
+      "line_count": 102,
+      "sha256": "729eeef5f1dbb48a51e6db27cf1a9dbe24d2a546b07ba210ecef44566ec2d59e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.ZeroLagIndicator",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_hma.py",
+      "line_count": 100,
+      "sha256": "abc69fbaf4e8492596cbefbd3c7a295a2528c2e82dc06097458b1b8c839931ab",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.HMA",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_sumn.py",
+      "line_count": 97,
+      "sha256": "c4b32d4ece236bb86427f3fedfd0dfc306e68ccd0765b18a48c4a62d1deb6b42",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.SumN",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_kst.py",
+      "line_count": 94,
+      "sha256": "e332593dfc7db9506b6b464e83923eabf3cfb2e3a96e4bfcc5fc7eae45674ab9",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：bt.ind.KST",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_dema.py",
+      "line_count": 93,
+      "sha256": "1664569500de5acdaef5e3c00d40c7dd00dcb58abd85ba125a45a33e38ca021e",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.DEMA",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_kama.py",
+      "line_count": 92,
+      "sha256": "3584f4a0629ce19871ac08d83be7865c0ac935e11846440bd6656883b402bdea",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.KAMA",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_aroonoscillator.py",
+      "line_count": 90,
+      "sha256": "0a545ae7f27bea4e68e7126c9394ad81e544ef505b6b1e6023cc9d9f2a4891df",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.AroonOscillator",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_tsi.py",
+      "line_count": 88,
+      "sha256": "348abd4c78c99625c5e79f3bb5d0e1a03937757436afb5879f4be79b07bdb0e0",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：bt.ind.TSI",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_downmove.py",
+      "line_count": 87,
+      "sha256": "5214c6cc3d3ceadd041b80308f953f1bbbde401387bc6334ea23656d220f3cb9",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.DownMove",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_williamsad.py",
+      "line_count": 86,
+      "sha256": "edf4e2b48170b6aa167ccc14744982e7a8fa183a59d8431240cbce842bed0f3f",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.WilliamsAD",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_sma.py",
+      "line_count": 81,
+      "sha256": "c21f9f18bb4c363e08980a8c80687efc444433d0c3def69134afb5c9366e8142",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.SMA",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_mabase.py",
+      "line_count": 79,
+      "sha256": "71e1df2d01e9224e604625845fa0b8919ddd1f591753d2d830c6e71763e6f7e7",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.SMA",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_ind_highest.py",
+      "line_count": 77,
+      "sha256": "55df7f52ed9b8c38473ff85b2ce63fc3a3cdc98ea23e1125f6ca69d2f9688c91",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "responsibility": "固定样例指标基准测试：btind.Highest",
+      "checks": [
+        "核对目标类身份、参数、预期值、暖机和 testcommon 传参；共享助手没有任何数值或 minperiod 断言"
+      ],
+      "callers_or_tests": [
+        "test_run -> tests/testcommon.py runtest/TestStrategy.stop",
+        "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+      ],
+      "finding_ids": [
+        "contrib4-07"
+      ],
+      "conclusion": "只验证运行不抛异常；基准值和暖机未被断言。"
+    },
+    {
+      "path": "tests/unit/indicators/test_cci_flat_prices.py",
+      "line_count": 58,
+      "sha256": "3a64f331c990bd5b0ffc0d14c22077975347d131ca1249ad237c741c635330b3",
+      "status": "reviewed",
+      "batch": "contrib4",
+      "read_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "responsibility": "平价行情下 CCI 除零语义和两运行模式一致性测试",
+      "checks": [
+        "核对构造的 8 根平价、有效值非空、两模式全 NaN 断言及长度一致性"
+      ],
+      "callers_or_tests": [
+        "test_cci_flat_prices_are_undefined_not_neutral",
+        "test_cci_flat_price_runonce_runnext_parity"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言能检测有限输出或无输出；未执行 pytest。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "contrib4-01",
+      "title": "TRVI 线性加权平均将最大权重赋予最旧值",
+      "path": "backtrader/indicators/contrib/trvi_indicator.py",
+      "start_line": 65,
+      "end_line": 67,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "period 大于 1，输入窗口有变化",
+      "call_chain": "TRVIIndicator.next -> RollingWeightedAverage.update；ColorRMACDIndicator 复用 TRVI",
+      "evidence": "deque.append 按旧到新排列，权重却为 n..1；合成 1,2,9 返回 2.6667，recency-biased 线性权重期望 5.3333。",
+      "impact": "过去值权重大于当前值，TRVI 和其 signal/RMACD 对变化反应方向与文档不符。",
+      "fix": "按旧到新分配 1..n，评估已有基线变化。",
+      "acceptance": "非对称输入验证逐步暖机、完整窗口、两运行模式及下游信号。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro.py"
+    },
+    {
+      "id": "contrib4-02",
+      "title": "TRVI real 成交量模式混用当前与历史来源",
+      "path": "backtrader/indicators/contrib/trvi_indicator.py",
+      "start_line": 122,
+      "end_line": 125,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "volume_type=real 且 openinterest 与 volume 不相等",
+      "call_chain": "ColorRMACDIndicator -> TRVIIndicator.next -> _volume",
+      "evidence": "当前通过 _volume 选 openinterest，前 1–3 根无条件使用 volume；合成值当前 10、前一根 1、前一根 openinterest 为 10。",
+      "impact": "分子和分母中的各时点使用不同量纲或来源，输出随不相关的 tick volume 变化。",
+      "fix": "所有回看位置复用同一个来源选择逻辑。",
+      "acceptance": "使用两条有区别的合成序列验证全部四根一致且 tick 模式不变。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro.py"
+    },
+    {
+      "id": "contrib4-03",
+      "title": "XmaIchimoku 首个有效值未使用完整 SMA 窗口",
+      "path": "backtrader/indicators/contrib/xma_ichimoku.py",
+      "start_line": 142,
+      "end_line": 144,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "SMA 模式 x_length 大于 1 的首次可用及之后 x_length-2 根",
+      "call_chain": "TwoXmaIchimokuOscillator.__init__ -> XmaIchimoku.next -> _smooth_value；策略 test_0122 消费振荡器",
+      "evidence": "指标只在 next 中填充 _raw_buf，但自身最小周期已延迟到 max(periods)+x_length+5；前面无 prenext 预热；合成递增行情首值 28.5（窗口只有 1），完整三根中点 SMA 为 27.5。",
+      "impact": "minperiod 之后仍有多个未经窗口平滑的值，双 XMA 及初期策略信号错误。",
+      "fix": "在 warmup 期间按数据可用性累积原始值，并在窗口满足后发布，保证一次性及逐 bar 一致。",
+      "acceptance": "合成递增行情对首个和后续输出进行独立窗口对照，并比较 runonce 模式。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro.py"
+    },
+    {
+      "id": "contrib4-04",
+      "title": "均线舍入通道用行情压缩周期代替价格门槛",
+      "path": "backtrader/indicators/contrib/ma_rounding_channel_indicator.py",
+      "start_line": 103,
+      "end_line": 106,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "常规 Feed 的 _compression 为正数（通常为 1）",
+      "call_chain": "MARoundingChannelIndicator.next；趋势策略 test_0150 消费其 base 和边界",
+      "evidence": "把 Feed 的 _compression（时间周期倍数）赋给 ma_ro；只有假值才计算 point * ma_round。PandasData 默认 compression=1，ma_round=1 和 10000 合成递增数据产生完全相同的 base。",
+      "impact": "ma_round 配置失效，切换 bar 压缩倍数会改变价格门槛与交易信号。",
+      "fix": "使用明确的价格最小变动单位与 ma_round 计算门槛，时间压缩不得作为价格。",
+      "acceptance": "同一价格不同 ma_round 产生预期分歧；调整时间 compression 不隐式改变价格阈值。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro-round.py"
+    },
+    {
+      "id": "contrib4-05",
+      "title": "F2aAO 批量计算的趋势状态在分段处重置",
+      "path": "backtrader/indicators/contrib/f2a_ao_indicator.py",
+      "start_line": 92,
+      "end_line": 93,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "oncestart 第一可用 bar 已发出信号，而后续同向转折先于反向信号出现",
+      "call_chain": "Cerebro runonce -> oncestart -> once 首段，再调用 once 余段；F2aAOIndicator next 使用持续的 self._trend",
+      "evidence": "once 每次调用 trend=0，而 next 维持 _trend；固定随机种子 2、100 条合成行情，runonce=True 第 31 根产生 106 买入箭头，runonce=False 为 0。",
+      "impact": "批量回测重复触发同方向箭头，与逐 bar 路径及注释的交替信号合同不符。",
+      "fix": "后续 once 分段延续前段趋势，首段重置必须与实例生命周期一致。",
+      "acceptance": "固定信号序列比较两种运行方式及分段重算，验证买卖交替。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro-f2a.py"
+    },
+    {
+      "id": "contrib4-06",
+      "title": "线运算测试的 TimeLine 逐 bar 路径因空参数崩溃",
+      "path": "tests/unit/indicators/test_line_operations.py",
+      "start_line": 368,
+      "end_line": 370,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "以 runonce=False 使用 TimeLineSmaTestStrategy",
+      "call_chain": "TimeLineSmaTestStrategy -> TimeLine.next -> unpack self.p.day_end_time",
+      "evidence": "day_end_time 实际默认 None，next 中直接解包；调用测试自带随机 Feed 在 Cerebro.run(runonce=False) 抛 TypeError cannot unpack non-iterable NoneType object。测试运行辅助仅使用默认批量模式，无法覆盖该路径。",
+      "impact": "宣称两种模式的自定义指标互操作回归实际只测试 runonce，逐 bar 无法获得结果。",
+      "fix": "消除不相干的日末状态或定义合法时间参数，并对两种模式分别断言。",
+      "acceptance": "同一数据下 runonce True/False 均运行且对累计平均逐 bar 比较。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro-timeline.py"
+    },
+    {
+      "id": "contrib4-07",
+      "title": "指标共用测试助手完全跳过 minperiod 与数值断言",
+      "path": "tests/testcommon.py",
+      "start_line": 322,
+      "end_line": 328,
+      "severity": "high",
+      "category": "test",
+      "trigger": "pytest 使用 testcommon.TestStrategy 与 main=False 的标准指标测试",
+      "call_chain": "test_ind_sma.test_run -> testcommon.runtest 的多配置 Cerebro -> TestStrategy.stop",
+      "evidence": "stop 仅计算 chkpts，然后非 main 分支 pass，从不比较 self.p.chkmin 或 self.p.chkvals；内存中把 test_ind_sma 的 chkmin 改为 999999、所有预期值改为 -999999 后 test_run 仍通过全部配置。",
+      "impact": "大量声明检验指标数值与暖机的测试只能发现运行异常，错误数值和首个有效 bar 不会使测试失败，发布回归证据失效。",
+      "fix": "恢复非 main 模式对最小周期及每条线各个基准点的显式断言；不可容许 NaN 或无结果跳过；针对无足够数据的例外明确配置。",
+      "acceptance": "故意篡改 chkmin 和任一 chkvals 均失败；恢复正确预期后分别跑 runonce、preload 和受支持 exactbars 组合；确认所有调用测试有效断言。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib4-repro.py",
+      "result": "合成加权、TRVI 成交量和 XMA 首值复现"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib4-repro-round.py",
+      "result": "compression=1 时两个不同 ma_round 产生相同 base"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib4-repro-f2a.py",
+      "result": "seed=2 第 31 bar 在两种运行模式出现不同买入箭头"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib4-repro-timeline.py",
+      "result": "runonce=False 触发 TypeError"
+    },
+    {
+      "command": "conda run -n base python /tmp/backtrader-ocr-full-20261130/contrib4-repro-checks.py",
+      "result": "SMA 测试错误预期仍通过"
+    },
+    {
+      "command": "sha256/line-count 对照全部 manifest",
+      "result": "全部匹配"
+    },
+    {
+      "command": "合成 SMA 替身输入，内存篡改 chkmin/chkvals",
+      "result": "12 配置运行成功，见 contrib4-repro-checks.py；初次运行使用仓库固定历史测试夹具，后以全合成输入重做"
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,9 @@
+exec(open('/tmp/backtrader-ocr-full-20261130/contrib3_probe.py').read().split('class Check')[0])
+class S(bt.Strategy):
+ def __init__(self):self.ind=bt.ind.CandleStopColor()
+ def next(self):
+  if len(self)<12:print(len(self),self.ind.upper[0],self.ind.lower[0])
+for ex in (0,1):
+ c=bt.Cerebro();c.adddata(bt.feeds.PandasData(dataname=frame));c.addstrategy(S)
+ try: c.run(runonce=False,exactbars=ex);print(ex,'ok')
+ except Exception as e:print(ex,type(e).__name__,str(e))

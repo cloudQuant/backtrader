@@ -1,0 +1,1028 @@
+{
+  "batch": "backbroker",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/broker.py",
+      "sha256": "9253255f98c8df8ffc82744a460f5e8d805958e794a65814dd2b309f0dc9832a",
+      "line_count": 584,
+      "read_ranges": [
+        [
+          1,
+          584
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "BrokerBase 佣金登记与查找、策略资产视图和 Broker 接口",
+      "checks": [
+        "检查默认佣金、feed 名称规范化缓存及派生 Broker 调用"
+      ],
+      "callers_or_tests": [
+        "BackBroker._execute/getcommissioninfo"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "sha256": "9d4d026cb4952928d680e8cffd4e83fce5844fdaf7aa3aea2b8fb21f794dc28e",
+      "line_count": 2594,
+      "read_ranges": [
+        [
+          1,
+          2594
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "回测订单提交、撮合、净/双边仓及资金盯市",
+      "checks": [
+        "检查模拟订单资金、部分成交、OCO/bracket、滑点、利息与逐 bar 估值"
+      ],
+      "callers_or_tests": [
+        "Order.execute、CommInfoBase、tests/unit/brokers/test_bbroker_edge_cases.py"
+      ],
+      "finding_ids": [
+        "backbroker-01",
+        "backbroker-03"
+      ],
+      "conclusion": "按所列边界完成全文审查；已登记 F78-14/15/16 不重复计数。"
+    },
+    {
+      "path": "backtrader/comminfo.py",
+      "sha256": "35ae77b2a640d9655d2335a5b21eb5470fe7c66b04417fbf8ce89af98fb03c1e",
+      "line_count": 660,
+      "read_ranges": [
+        [
+          1,
+          660
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "佣金、保证金、利息、各类期货及反向合约计算",
+      "checks": [
+        "检查多空成本、佣金角色、参数缓存、盯市与 Trade 计算一致性"
+      ],
+      "callers_or_tests": [
+        "BackBroker._execute/next；反向合约合成回测"
+      ],
+      "finding_ids": [
+        "backbroker-01"
+      ],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/commissions/__init__.py",
+      "sha256": "02d5a5d1fec40914ef8f306628e930f60d467a73928cb9dd7f79fb059e7a1c77",
+      "line_count": 95,
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "预定义股票、期货费用类和期权类导出",
+      "checks": [
+        "检查 legacy params 继承和 commission/margin 分类"
+      ],
+      "callers_or_tests": [
+        "CommInfoBase._post_init_setup"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/commissions/option_premium.py",
+      "sha256": "fbc6d53cdff4aaa948522cb6065ee4a45ddb5a0c525f6a60d0de1a97d684a07a",
+      "line_count": 578,
+      "read_ranges": [
+        [
+          1,
+          578
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "SDK 受信快照驱动的期权权利金、手续费和禁止无证卖方保证金",
+      "checks": [
+        "检查快照新鲜度与合约字段、费用币种、卖方保证金、价量和浮点结果"
+      ],
+      "callers_or_tests": [
+        "BackBroker._execute；需进一步核验 shortcash 分支"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/fillers.py",
+      "sha256": "f88b1e868e20a872106ad71878e72f309aa15352dcc8ffbe1c4936624877e86c",
+      "line_count": 148,
+      "read_ranges": [
+        [
+          1,
+          148
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "按 bar 总量、比例和价格点计算部分成交量",
+      "checks": [
+        "检查剩余数量、分母、最小价格变动与整数量"
+      ],
+      "callers_or_tests": [
+        "BackBroker._execute；test_fillers.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/observers/broker.py",
+      "sha256": "1320282ddde275032b19175af2a062d64553629e08d7b7df75fe20be29218e52",
+      "line_count": 186,
+      "read_ranges": [
+        [
+          1,
+          186
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "策略范围现金、价值、基金净值及份额观察",
+      "checks": [
+        "检查 fund 模式分派与 observer 输入"
+      ],
+      "callers_or_tests": [
+        "backtrader/observers/_strategy_scope.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/order.py",
+      "sha256": "70a86db6ff177c025c345e328d0181452a3aef1f1d253092b37e457422524404",
+      "line_count": 1187,
+      "read_ranges": [
+        [
+          1,
+          1187
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "订单参数、通知快照、状态、有效期和追踪止损价格",
+      "checks": [
+        "检查执行位聚合、ref、高水位、止损限价移动偏移"
+      ],
+      "callers_or_tests": [
+        "BackBroker._try_exec/Strategy 通知"
+      ],
+      "finding_ids": [
+        "backbroker-02"
+      ],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/position.py",
+      "sha256": "adec13ac0046e43f246c3ad6bff970116fa08410690c4c14561e19eab74839a9",
+      "line_count": 424,
+      "read_ranges": [
+        [
+          1,
+          424
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "净仓与双边仓元数据及均价变更",
+      "checks": [
+        "检查开平反手的符号和均价、空仓及克隆"
+      ],
+      "callers_or_tests": [
+        "BackBroker._execute；tests/unit/core/test_position.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/sizer.py",
+      "sha256": "5916fc00d226a6be0c0ae91a1f9ead3a83bb4ff295c9ef89e472ceae6ced0923",
+      "line_count": 191,
+      "read_ranges": [
+        [
+          1,
+          191
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Sizer 接口与策略独立账本的现金读取",
+      "checks": [
+        "检查现金可用性、作用域、委托和失效处理"
+      ],
+      "callers_or_tests": [
+        "Strategy 订单 helper、_strategy_cash"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/sizers/__init__.py",
+      "sha256": "b4db8848c7b1b0d756e1ce047aad5f0f554a6f18c078eb80a41e8b4ebdbb3c7c",
+      "line_count": 28,
+      "read_ranges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "导出各仓位计算类",
+      "checks": [
+        "检查导出模块和公共导入"
+      ],
+      "callers_or_tests": [
+        "backtrader/__init__.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "按所列边界完成源码审查。"
+    },
+    {
+      "path": "backtrader/trade.py",
+      "sha256": "a28e62a201b72497cd7f1b75d66c279efe1aa0d6b3891ceda5cd1daaaee2f253",
+      "line_count": 476,
+      "read_ranges": [
+        [
+          1,
+          476
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "开平仓 Trade 状态、持仓均价、已实现损益和成交历史",
+      "checks": [
+        "检查部分成交、反向拆分、手续费累计、恢复时间字段"
+      ],
+      "callers_or_tests": [
+        "Strategy._addnotification；ComminfoBase.profitandloss"
+      ],
+      "finding_ids": [
+        "backbroker-01"
+      ],
+      "conclusion": "按所列边界完成全文审查；已登记 F78-14/15/16 不重复计数。"
+    },
+    {
+      "path": "tests/unit/brokers/test_broker_refacto.py",
+      "sha256": "7ab393936cb0a51f8ee65d885750cd3d7764bac8e4dfdd0fd13aa9be66fc28e8",
+      "line_count": 730,
+      "read_ranges": [
+        [
+          1,
+          730
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Broker 默认参数、费用接口和兼容性测试",
+      "checks": [
+        "验证断言含初始化、参数值、佣金存在性和速度；部分测试仅断言非空"
+      ],
+      "callers_or_tests": [
+        "BrokerBase、BackBroker"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py",
+      "sha256": "1909824f76bc350aec360c933dc64ef686ac9cb3b68ce2d01dbe39a303196979",
+      "line_count": 540,
+      "read_ranges": [
+        [
+          1,
+          540
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct/Gateway Broker 模式及停机摘要合成测试",
+      "checks": [
+        "检查构造、路由保护测试是否调用真实实现、状态映射 skip、Feed 重绕"
+      ],
+      "callers_or_tests": [
+        "GatewayBtApiBroker、normalize_shutdown_summary"
+      ],
+      "finding_ids": [
+        "backbroker-04"
+      ],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_rows.py",
+      "sha256": "44d17d51405c87827b650bd083c15c2d4fd13569ed9a269b63ac648f88e284ad",
+      "line_count": 444,
+      "read_ranges": [
+        [
+          1,
+          444
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "母子单投影的身份、去重及未知状态行测试",
+      "checks": [
+        "检查 VENUE fill、拒绝、重启快照和逐子单聚合断言"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection、_support"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_bbroker_logging_hotpath.py",
+      "sha256": "34a0c14b0624ce4677452d18498f745cb2b0a9a066e3e3dc05688fe1d886e580",
+      "line_count": 421,
+      "read_ranges": [
+        [
+          1,
+          421
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "BackBroker 订单生命周期日志热路径回归",
+      "checks": [
+        "检查真假对象、日志开关、下单/撤单/资金不足和双边仓"
+      ],
+      "callers_or_tests": [
+        "BackBroker 生命周期方法"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_state_mapping.py",
+      "sha256": "4c43eea4911fbefe88f9444a864eebbbdc9e2c1f38045f249c10afe8ea0b910a",
+      "line_count": 409,
+      "read_ranges": [
+        [
+          1,
+          409
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "母子单、撤单、完成及未知状态映射测试",
+      "checks": [
+        "检查状态前进、终态冲突和真实 Order 绑定"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection、_support"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_bbroker_edge_cases.py",
+      "sha256": "489cbe32d6af9269f0d52ccd125574bc26800058bc309cce3fac3fc0d2d38c03",
+      "line_count": 367,
+      "read_ranges": [
+        [
+          1,
+          367
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "回测 Broker 边界测试",
+      "checks": [
+        "检查资金预演、OCO、聚合行情；部分零值测试只验证表达式"
+      ],
+      "callers_or_tests": [
+        "BackBroker、Cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_refusals.py",
+      "sha256": "290de7542651d842dc4fa73ebb98da262671a5c7df33155f022cfb9a04438375",
+      "line_count": 304,
+      "read_ranges": [
+        [
+          1,
+          304
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "投影拒绝身份冲突及回退测试",
+      "checks": [
+        "检查拒绝码、状态不可回退与拒绝无副作用断言"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection、_support"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_fills.py",
+      "sha256": "d963c10fcc85f69ceb48e8986d1b1c3d00f09b257f5bf83eff60a9d05c42bb4c",
+      "line_count": 278,
+      "read_ranges": [
+        [
+          1,
+          278
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "母子成交投影和持仓增量测试",
+      "checks": [
+        "检查成交来源、幂等、数量/方向/身份约束"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection、Position"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_broker.py",
+      "sha256": "b109f2e7636c10b45aaf9367524c1acc5a55269fb4afac48dfbf083c3bb56e17",
+      "line_count": 252,
+      "read_ranges": [
+        [
+          1,
+          252
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "基本 Broker 与手续费实例集成测试",
+      "checks": [
+        "检查真实策略调用、资金正值、手续费分开平方向及样本时间"
+      ],
+      "callers_or_tests": [
+        "Cerebro、BackBroker、ComminfoFuturesPercent"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/_support.py",
+      "sha256": "34b48c432f61f17f8561c1cbea6aebc72685bd3f82d2522d945292afa16d2827",
+      "line_count": 249,
+      "read_ranges": [
+        [
+          1,
+          249
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Execution parent 测试数据和只读端口桩",
+      "checks": [
+        "核对真实 Feed/Order 绑定、fake 状态和只读行为"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection 测试族"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_isolation.py",
+      "sha256": "cb90e8c5e47566ffa5f018d1d603403c5a32af046ccd55801dfddbaf23d7984c",
+      "line_count": 222,
+      "read_ranges": [
+        [
+          1,
+          222
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "投影模块静态边界和 fake 端口隔离测试",
+      "checks": [
+        "检查 AST 限制、子进程加载、socket 禁用和仅声明端口"
+      ],
+      "callers_or_tests": [
+        "_execution_parent_projection"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_maker_taker_commission.py",
+      "sha256": "1e96ac3364573197041e53138219875923c37e7c5efe7d2030b33b1112de0373",
+      "line_count": 204,
+      "read_ranges": [
+        [
+          1,
+          204
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "maker/taker、开平费用及期货费率测试",
+      "checks": [
+        "核对手续费与逆向合约单步 PnL；缺少跨 bar 现金/Trade 对账"
+      ],
+      "callers_or_tests": [
+        "CommInfoBase、TickBroker、ComminfoFuturesInverse"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_comminfo_fillers_edge_cases.py",
+      "sha256": "367a43d7342668b12720d9eeeb918114791920eb00376f842d1e58e1dd6661dc",
+      "line_count": 200,
+      "read_ranges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "数字货币利息、bar filler 和 funding 输入测试",
+      "checks": [
+        "检查多日利息、空数据及 bar 分母；部分 filler 只检查非负"
+      ],
+      "callers_or_tests": [
+        "ComminfoDC、BarPointPerc、ComminfoFundingRate"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对，证据仅限测试覆盖路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_replay_restart.py",
+      "sha256": "16f96514b5e3b40bcdec5038e6fe186483743ed80b68eb139c1614e91ee0de5f",
+      "line_count": 195,
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "母单投影重启与去重",
+      "checks": [
+        "核对重复、状态回退、畸形快照拒绝与后续成交幂等"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_comminfo_detailed.py",
+      "sha256": "b216c4035469f37ea397231aa314083c4133bac95bf3a3c2b94746ba6d7f4862",
+      "line_count": 190,
+      "read_ranges": [
+        [
+          1,
+          190
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "费用信息诊断与 Broker 集成",
+      "checks": [
+        "核对收集入口；比较函数并未被 pytest 收集，集成只打印"
+      ],
+      "callers_or_tests": [
+        "CommInfoBase 与 Cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/test_execution_parent_unknown_frozen.py",
+      "sha256": "f80c2078ae044c002ffd746e98e1ac699f03cd005c5118bc6bc9a5a4f8ffb260",
+      "line_count": 189,
+      "read_ranges": [
+        [
+          1,
+          189
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "UNKNOWN/frozen 投影的非终态测试",
+      "checks": [
+        "检查缺失和读失败不能伪造成交，恢复只前进一次"
+      ],
+      "callers_or_tests": [
+        "ExecutionParentProjection"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_setcommission.py",
+      "sha256": "7a494cc08eea40a2688fa5e63266e57b65cbecbe90249f65a40352306a88a1ae",
+      "line_count": 189,
+      "read_ranges": [
+        [
+          1,
+          189
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "手续费配置的打印型诊断",
+      "checks": [
+        "只执行和打印；异常在部分路径被捕获，没有经济结果断言"
+      ],
+      "callers_or_tests": [
+        "BrokerBase.setcommission"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_comminfo.py",
+      "sha256": "8a8465ed9eda2147819fe68cb5d4f9b30047e574b6ad160c8154eebae601451b",
+      "line_count": 145,
+      "read_ranges": [
+        [
+          1,
+          145
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "股票和期货基本费用公式测试",
+      "checks": [
+        "核对 position、手续费、盈亏、现金调整的固定单次计算"
+      ],
+      "callers_or_tests": [
+        "CommissionInfo"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_runtime_state_binding.py",
+      "sha256": "81988b139fa31aa6919b26f3bed39aa2e468b8c3fbb71d21d3899c2ab87597c5",
+      "line_count": 136,
+      "read_ranges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "显式 runtime 绑定与版本不匹配测试",
+      "checks": [
+        "检查子进程拒绝顺序与临时 state allocator，无真实账号"
+      ],
+      "callers_or_tests": [
+        "DirectBtApiStore 与 runtime fake"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_hftbacktest_migration_framework.py",
+      "sha256": "32d230a3c52f8879451d061ec179c36c2a3ff3c26ff84f1fb0269824cbc29c84",
+      "line_count": 116,
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "HFT 迁移规范和报价构造单元测试",
+      "checks": [
+        "检查样例元数据、缺失输入与报价层数；时间 ns 插值用合成行"
+      ],
+      "callers_or_tests": [
+        "matching 示例与 quote builder"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_binance_bbo_converter.py",
+      "sha256": "5fc5297660018c48ce6cb9259de7c35d6a9e1794f31e33edb6a78153edba79d9",
+      "line_count": 115,
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "BBO 压缩文件转换测试",
+      "checks": [
+        "检查临时压缩文件、订单簿和逐笔方向；未验证真实市场完整性"
+      ],
+      "callers_or_tests": [
+        "convert_binance_bbo_zip_pair"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_exchange_model.py",
+      "sha256": "cd53977e248cee87585b55fe31558e6853308144bd2090103d2cea236226846b",
+      "line_count": 113,
+      "read_ranges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "订单盘口撮合和队列模型单测",
+      "checks": [
+        "检查深度 taker、GTX 和单一 maker，F78-17/18/19 多订单与精度未覆盖"
+      ],
+      "callers_or_tests": [
+        "SimpleExchangeModel、QueueExchangeModel"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_run_observation.py",
+      "sha256": "141903849b5df3b30f93d010079a5860f6783422f671d85a8467c9b2ca380a3d",
+      "line_count": 105,
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "运行观察投影的 UNKNOWN 状态测试",
+      "checks": [
+        "检查线程锁竞争、不可变状态与读取异常、停止参数"
+      ],
+      "callers_or_tests": [
+        "direct_run_facts、gateway_run_facts"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_fillers.py",
+      "sha256": "54e82acd14e82c89edd59f0171e4e7ee452a44a2814bd93b553ec0bd05998490",
+      "line_count": 102,
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "基本买入回测冒烟",
+      "checks": [
+        "全文未设置或调用任何 filler，仅断言策略返回与账户为正"
+      ],
+      "callers_or_tests": [
+        "Cerebro 默认 broker"
+      ],
+      "finding_ids": [
+        "backbroker-05"
+      ],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_detailed_setcommission.py",
+      "sha256": "94363e7911bdd5b8ed9456a51b5feb16c453503fde9f3a45e7ab8ead891fbbb8",
+      "line_count": 84,
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "佣金配置打印诊断",
+      "checks": [
+        "捕获所有 Exception 并只打印，无正确性断言"
+      ],
+      "callers_or_tests": [
+        "CommInfoBase"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_latency.py",
+      "sha256": "c80438a58c403ee36c068d638d4c305933e88adb3b6fbc581bcf820f6a36369d",
+      "line_count": 63,
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "恒定和插值延迟测试",
+      "checks": [
+        "检查固定时延、事件到达、可见时间和简单插值"
+      ],
+      "callers_or_tests": [
+        "LatencyEngine、IntpLatencyModel"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_hftbacktest_examples_adapted.py",
+      "sha256": "0dd18e44c9703f14c1fd0e84b77ba61e7d8758f5a8cc5ce5948bdad4a1f2ad55",
+      "line_count": 46,
+      "read_ranges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "合成 HFT 情景与简化参考撮合比较",
+      "checks": [
+        "核对两条代码路径与预期数值；参考和产品共用报价 builder，非真实 HFT 原引擎验收"
+      ],
+      "callers_or_tests": [
+        "tests/test_utils/hft_scenarios.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_state_tracker.py",
+      "sha256": "be10cb53755a06d208e51305c345cfe66076466c7cba69b80e96328c76a5e746",
+      "line_count": 38,
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "tick 状态聚合与重置测试",
+      "checks": [
+        "核对双品种手续费、成交量、交易额和 equity"
+      ],
+      "callers_or_tests": [
+        "StateTracker"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/test_recorder.py",
+      "sha256": "823ec266dd85fba8634cb8aa7af837c7127a0f8c98cbc9fbe947b4814a136be8",
+      "line_count": 25,
+      "read_ranges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "事件记录器保留上限及清空测试",
+      "checks": [
+        "检查保留最近两项和清空"
+      ],
+      "callers_or_tests": [
+        "Recorder"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/__init__.py",
+      "sha256": "28bfce4c0d4b88a0a2910345a16b64efbf4ad75879407695b6e9e22140e71048",
+      "line_count": 1,
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Broker 测试包标识",
+      "checks": [
+        "无可执行内容"
+      ],
+      "callers_or_tests": [
+        "pytest 测试包"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "line_count": 0,
+      "read_ranges": [],
+      "status": "reviewed",
+      "responsibility": "Execution parent 测试子包标识",
+      "checks": [
+        "空文件"
+      ],
+      "callers_or_tests": [
+        "pytest 相对导入"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文核对；测试证据仅覆盖所列路径。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "backbroker-01",
+      "title": "反向合约逐 bar 盯市累计与平仓盈亏不一致",
+      "path": "backtrader/comminfo.py",
+      "start_line": 581,
+      "end_line": 583,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "启用 ComminfoFuturesInverse，仓位跨越多个不同的 bar 标记价格后平仓。",
+      "call_chain": "BackBroker.next 按 position.adjbase 调用 cashadjust 并将 adjbase 更新为当根 close；Trade.update 以入场价调用 profitandloss。",
+      "evidence": "backbroker_repro_inverse.py：买入 100，逐根收盘价 110、120，120 平仓，Trade.pnl=20 而最终现金仅增 19.090909；手续费为 0。",
+      "impact": "现金、资产曲线与 Trade 报告不一致；结果取决于 bar 切分，进一步扭曲可用保证金和后续订单。",
+      "fix": "明确反向合约结算币种与盯市合同，使逐步 cashadjust 总和和同一持仓开平的 PnL 在相同口径下可对账，必要时维护入场/结算基准。",
+      "acceptance": "覆盖多 bar、单 bar、反向价格、空头、加减仓和平仓；每种情况下净现金变动与相应已实现损益扣费一致。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/backbroker_repro_inverse.py"
+    },
+    {
+      "id": "backbroker-02",
+      "title": "追踪止损限价单的限价偏移方向反转",
+      "path": "backtrader/order.py",
+      "start_line": 1133,
+      "end_line": 1135,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "StopTrailLimit 指定不同的 price 和 plimit，无论买卖方向。",
+      "call_chain": "OrderBase.__init__ 将 _limitoffset 设为创建止损价减创建限价，随后 trailadjust 将其加到新止损价；BackBroker._try_exec 采用 created.pricelimit。",
+      "evidence": "合成 Cerebro：买单 price=100、plimit=102、trailamount=5，创建的 stop=105 limit=103，原限价偏移 +2 变为 -2；卖单 100/98/5 得 stop=95 limit=97，偏移同样反向。",
+      "impact": "限价委托可在错误价位挂单或错过本应成交的行情，影响止损结果。",
+      "fix": "在重算限价时保留原限价减止损价的有符号偏移，且只在未触发的 trailing 阶段更新。",
+      "acceptance": "覆盖买卖、固定及百分比跟踪、初始化和移动后 price/plimit 的恒定差值，执行路径与限价触发边界。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/backbroker_repro_trail.py"
+    },
+    {
+      "id": "backbroker-03",
+      "title": "默认回测做空期权跳过卖方保证金拒绝",
+      "path": "backtrader/brokers/bbroker.py",
+      "start_line": 1790,
+      "end_line": 1795,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "以 OptionPremiumCommInfo 的权利金式期权作为数据手续费类型，BackBroker 保持默认 shortcash=True，从空仓开卖方仓位。",
+      "call_chain": "BackBroker.check_submitted/_execute 在 shortcash=True 时对开仓调用 getvaluesize，不调用 getoperationcost；OptionPremiumCommInfo.getvaluesize 返回负的权利金，而该类仅在 getoperationcost 的卖方开仓中调用始终拒绝的 _seller_margin_per_unit。双边路径同样见 1977–1981。",
+      "evidence": "backbroker_repro_option.py 仅用子类替代 SDK 快照初始化及费用事实，不改继承的保证金、估值方法：期权价格 5、乘数 10、现金 1000，卖出 1 手结果 Completed、仓位 -1、现金 1050；无预留卖方保证金。未使用真实 SDK 快照或账户。",
+      "impact": "离线回测允许账户在缺少卖方保证金的情况下开仓并误报可用现金，结果不符合该期权类明确的失败关闭合同；不据此推断 live 行为。",
+      "fix": "BackBroker 应单独调用明确的开仓成本/保证金合同并处理权利金现金流，缺卖方保证金时拒绝开仓；双边、反向及加仓同样处理。",
+      "acceptance": "使用真实 SDK 合成规则快照或受控端口，覆盖 shortcash 两种配置、净仓/双边、卖开/买开/平仓，缺保证金拒绝且不修改现金仓位。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/backbroker_repro_option.py"
+    },
+    {
+      "id": "backbroker-04",
+      "title": "Gateway 防直连安全测试自行重写拒绝逻辑",
+      "path": "tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py",
+      "start_line": 262,
+      "end_line": 274,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "直接交易路径防绕过逻辑发生回归，执行名为 test_s03a_strict_gateway_broker_forbids_direct_path_bypass 的测试。",
+      "call_chain": "测试直接调用 fake API，再在测试体中自行 if 判断、reject 并填入预期错误；未调用 Gateway Broker 真实派发方法。",
+      "evidence": "源码 262–274 行完整构造被断言结果；风险和 reserve 列表也仅在未被 Broker 调用的 fake 方法中追加，故删掉产品实际拒绝 guard 后该测试逻辑仍可成立。",
+      "impact": "标称防直连回归测试不能检测生产 guard 删除或绕过，不能作为该安全路径通过的证据；不推断产品当前存在绕过。",
+      "fix": "用受控 fake 路由返回 DIRECT_PATH，经真实 GatewayBroker 下单/路由入口执行并断言拒绝和未调用风险/原生派发；另测正常路径。",
+      "acceptance": "突变移除真实 guard 时测试失败，恢复 guard 后 fake 测试通过且无网络/真实账户。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "backbroker-05",
+      "title": "filler 测试未启用任何 filler",
+      "path": "tests/unit/brokers/test_fillers.py",
+      "start_line": 71,
+      "end_line": 96,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "修改内置 filler 或 Broker 对 filler 的接线，即使完全失效，执行该文件名义上的 filler 测试。",
+      "call_chain": "test_fillers 创建 Cerebro、数据和买入策略后直接 run，从未创建或 set_filler；断言只有策略存在及资产为正。",
+      "evidence": "全文直接可核实；测试自身备注明确将其作为普通 Broker 冒烟。被测对象不是 filler，不能检验任何成交量限制。",
+      "impact": "该测试通过不能证明 filler 实际参与撮合，可能漏掉成交数量和剩余量回归；不推断其他独立测试没有覆盖。",
+      "fix": "改为真实设置各 filler，用合成 OHLCV 和订单检查每 bar 成交数量、剩余数量、最终状态及资金；原冒烟测试更名。",
+      "acceptance": "替换或断开 Broker filler 调用时新增测试失败；固定上限、百分比及零成交和部分成交场景通过。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "sha256 manifest comparison, cf429d5aa",
+      "result": "43/43 paths match manifest digests and line counts"
+    },
+    {
+      "command": "backbroker_repro_inverse.py; backbroker_repro_trail.py; backbroker_repro_option.py",
+      "result": "3 independent synthetic reproductions observed; option uses a controlled subclass for unavailable SDK facts"
+    },
+    {
+      "command": "matching/exchange/queue/tickbroker 7 test files (tests/unit/brokers/test_exchange_model.py correct)",
+      "result": "39 passed, 1 warning: asyncio config unrecognized with plugin autoload disabled"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q -p no:cacheprovider tests/unit/core/test_sizer_fixedsize.py tests/unit/core/test_position.py tests/unit/core/test_order.py tests/unit/brokers/test_broker_refacto.py",
+      "result": "27 passed, 1 warning"
+    }
+  ],
+  "gaps": [
+    "仅离线合成；不包含真实 SDK 快照、账户或交易所验收；未运行全部 43 个文件对应的测试。",
+    "已有 F78-14 至 20 不重复计数；未全面比对迭代78之外的历史记录。"
+  ]
+}

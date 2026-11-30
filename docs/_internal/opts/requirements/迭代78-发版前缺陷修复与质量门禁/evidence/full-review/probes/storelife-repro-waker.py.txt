@@ -1,0 +1,20 @@
+import threading
+from backtrader.stores.btapistore.store_event_notifier import StoreEventNotifier
+class API:
+    def __init__(self): self.callbacks = {}
+    def register_event_waker(self, callback):
+        token = object(); self.callbacks[token] = callback; return token
+    def unregister_event_waker(self, token): self.callbacks.pop(token)
+a = API(); n = StoreEventNotifier(); got=[]
+t1 = n.register(lambda: None, api=a, signal_callback=n.signal)
+entered=threading.Event(); go=threading.Event(); original=n.unbind_api_notifier
+def paused_unbind():
+    entered.set(); assert go.wait(5); original()
+n.unbind_api_notifier=paused_unbind
+worker=threading.Thread(target=n.unregister, args=(t1,)); worker.start()
+assert entered.wait(5)
+t2=n.register(lambda: got.append('wake'), api=a, signal_callback=n.signal)
+go.set(); worker.join()
+for callback in list(a.callbacks.values()): callback()
+print('waiters=', n.has_wakers, 'sdk_bound=', n.has_sdk_binding, 'sdk_callbacks=', len(a.callbacks), 'wake_count=', len(got))
+assert n.has_wakers and not n.has_sdk_binding and got == []

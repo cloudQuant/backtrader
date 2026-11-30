@@ -1,0 +1,599 @@
+{
+  "batch": "storemarket",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/stores/btapistore/_bar_history_cache.py",
+      "line_count": 302,
+      "sha256": "2aa6945eac94055764a445ac1bce52e988a17eaa8cd2adb0ad845ab4b0eac655",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          302
+        ]
+      ],
+      "responsibility": "历史 bar 本地缓存、复制、查询键及 LRU",
+      "checks": [
+        "核查默认/请求缓存、变更失效、复制隔离与投影；已知 F78-23 不重复"
+      ],
+      "callers_or_tests": [
+        "_store_market.fetch_history",
+        "test_bar_history_cache_lru.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_contract_metadata.py",
+      "line_count": 164,
+      "sha256": "634eaf49e7d18c1f27fcdba662bc6ec2774908a3499e63689c8c889fd86371ef",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "responsibility": "合约元数据别名缓存及只读探测配置校验",
+      "checks": [
+        "核查映射快照、写入复制、只读探测关闭和 SDK execution summary"
+      ],
+      "callers_or_tests": [
+        "_store_metadata.py",
+        "test_contract_metadata_component.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_market_delivery_state.py",
+      "line_count": 600,
+      "sha256": "c9a7adf2fbdb36910d1f34f7232b74daa41c7cbd3ce5d39b10679f5691d1cb3a",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          600
+        ]
+      ],
+      "responsibility": "行情队列投影、丢失计数及健康状态",
+      "checks": [
+        "核查每通道丢失计数、恢复及 inflight、保守状态与健康报告"
+      ],
+      "callers_or_tests": [
+        "_store_market._record_market_stream_queue_state"
+      ],
+      "finding_ids": [
+        "storemarket-01"
+      ],
+      "conclusion": "已核对；具体发现见 finding_ids"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_calendar.py",
+      "line_count": 992,
+      "sha256": "9ff836f817af368e1e1e5ddd5362f4619b10c1d011751aad305b6f6160fb6550",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          992
+        ]
+      ],
+      "responsibility": "日历观察查询、gateway 范围查询及品种状态组合",
+      "checks": [
+        "核对配置代际、route、精确时窗、来源声明、访问门槛和结果一致性"
+      ],
+      "callers_or_tests": [
+        "trading_calendar_config.py",
+        "instrument_status 等接口"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_market.py",
+      "line_count": 924,
+      "sha256": "07e0f7dcca12d8b304774c978544c4eb43931f38d69af92b6af4864f72d009e9",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          924
+        ]
+      ],
+      "responsibility": "行情订阅与查询、历史缓存和 tick/bar 轮询",
+      "checks": [
+        "核查生命周期准入、缓存命中、线程代际、通道状态及恢复"
+      ],
+      "callers_or_tests": [
+        "_market_delivery_state.py",
+        "_store_market_delivery.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_market_delivery.py",
+      "line_count": 564,
+      "sha256": "0798e5566ee045859425ffcd55299ae7eb225779aebf36decef60a9e87be9b33",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          564
+        ]
+      ],
+      "responsibility": "SDK 活动 lease、事件分发、行情计数和 Broker 更新入口",
+      "checks": [
+        "核对 start/stop 活动锁、事件队列移交、丢失状态与 wake"
+      ],
+      "callers_or_tests": [
+        "_store_market.py",
+        "bounded_metadata_probe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_metadata.py",
+      "line_count": 391,
+      "sha256": "e2f21bfb702a934ecd893a5f70deb26ee931667c9d6625a7eadac1b5356a6645",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          391
+        ]
+      ],
+      "responsibility": "合约、funding、账户配置及有限只读 metadata probe 门面",
+      "checks": [
+        "核对各 SDK 路由委托、缓存、probe 关闭证明"
+      ],
+      "callers_or_tests": [
+        "base_btapi_store.py:222",
+        "bounded_metadata_probe.py:124"
+      ],
+      "finding_ids": [
+        "storemarket-02"
+      ],
+      "conclusion": "已核对；具体发现见 finding_ids"
+    },
+    {
+      "path": "backtrader/stores/btapistore/bounded_metadata_probe.py",
+      "line_count": 149,
+      "sha256": "5d5f6fd86ac432d3b58e67eb9b81a8f35687aab3b68bfe48c7f165050406e5bc",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "responsibility": "只读元数据探测和生命周期回调桥",
+      "checks": [
+        "核对唯一探测、生命周期、超时与关闭检查回调"
+      ],
+      "callers_or_tests": [
+        "_store_metadata.run_bounded_read_only_metadata_probe"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/btapistore/trading_calendar_config.py",
+      "line_count": 43,
+      "sha256": "dee8d9a0e363a1ea52bf262a3131e15ec0a673e96741775b695ef730af7e625b",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "responsibility": "直接模式交易日历配置解析",
+      "checks": [
+        "核对 route 集合、package seed 显式开关和目录范围"
+      ],
+      "callers_or_tests": [
+        "_store_calendar.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/mixstore.py",
+      "line_count": 115,
+      "sha256": "a7e37b864ed5be0035f6fab433564a702532349dd0fedca7d053ec68da9afcdc",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "responsibility": "历史混合事件源 Store 和 Feed/Broker 装配",
+      "checks": [
+        "核对来源、模式、cursor 创建及关闭"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/mixfeed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "backtrader/stores/tickstore.py",
+      "line_count": 101,
+      "sha256": "6d55660d352e354e7221e6c30cc8c898877477b177d79c9378a626f43847dfaf",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "responsibility": "历史 tick 和 orderbook Store 装配",
+      "checks": [
+        "核对来源配置、单 Feed 绑定、cursor 生命周期"
+      ],
+      "callers_or_tests": [
+        "backtrader/feeds/tickfeed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外问题"
+    },
+    {
+      "path": "tests/unit/stores/test_btapistore_seed_live_bars.py",
+      "line_count": 3734,
+      "sha256": "00220ef5ddf269126b868faca07518b6853596e77d896940e8d34f0d5810ef57",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          3734
+        ]
+      ],
+      "responsibility": "初始化 bar、Store 启停及 SDK 活动生命周期的离线测试",
+      "checks": [
+        "逐例核对队列代际、借用 API、并发 stop、活动 lease、缓存投影与超时断言；通过不证明未覆盖路径"
+      ],
+      "callers_or_tests": [
+        "BtApiStore.start/stop/poll_live/fetch_history"
+      ],
+      "finding_ids": [],
+      "conclusion": "断言针对各合成时序；未覆盖 metadata probe 关闭回调"
+    },
+    {
+      "path": "tests/unit/stores/test_btapistore_event_batch_store_integration.py",
+      "line_count": 745,
+      "sha256": "79b89c2ff161dc60f93f5a5c86ba8b53ce092472079261210e7d5745d82eb139",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          745
+        ]
+      ],
+      "responsibility": "真实 SDK 内存队列配合假 provider 的 Store 批次集成测试",
+      "checks": [
+        "核对 claim、route、dispatch/ACK 不确定及唤醒竞态"
+      ],
+      "callers_or_tests": [
+        "_store_market_delivery._drain_sdk_events"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_btapi_mode_composition_negative.py",
+      "line_count": 644,
+      "sha256": "300ebc2db258ee19038c414bc1fc3d765c5122243460dcb05951926fe310d78f",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          644
+        ]
+      ],
+      "responsibility": "Direct/Gateway 模式组合正反例",
+      "checks": [
+        "核对 socket blocker、配置拒绝、proof、绑定及进程模式断言"
+      ],
+      "callers_or_tests": [
+        "btapi_composition"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_btapistore_event_batch_handoff.py",
+      "line_count": 541,
+      "sha256": "cfc594a56eb6f912326fe140c3b6d2e37290e04b22ae04f1b4abf1d7d57942d0",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          541
+        ]
+      ],
+      "responsibility": "事件批次协调器离线假对象测试",
+      "checks": [
+        "核对输入预算、序列/epoch、dispatch 失败、ACK 不确定与反重试"
+      ],
+      "callers_or_tests": [
+        "StoreEventBatchCoordinator"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_contract_metadata_component.py",
+      "line_count": 338,
+      "sha256": "37111c50161b891ebc7d13eba39f4d23be45ee019aeb994dd952a855e067d62c",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          338
+        ]
+      ],
+      "responsibility": "合约缓存及 metadata probe 底层帮助函数测试",
+      "checks": [
+        "核对别名映射、深浅拷贝及 probe predicate；predicate 直接导入底层，未经过 Store 包装"
+      ],
+      "callers_or_tests": [
+        "StoreContractMetadataCache、_contract_metadata"
+      ],
+      "finding_ids": [
+        "storemarket-02"
+      ],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_strategy_valuation_cut.py",
+      "line_count": 219,
+      "sha256": "2e1fd1055ea93c00a3d6ff853e761c689abdac58f8251a5d6d82e3e829d3dfbb",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          219
+        ]
+      ],
+      "responsibility": "合成策略账本估值和一致 cut 测试",
+      "checks": [
+        "核对 same transaction、身份错配、未平衡及独立 cut 被拒"
+      ],
+      "callers_or_tests": [
+        "value_strategy_book"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_service_refresh_loop.py",
+      "line_count": 195,
+      "sha256": "6ebc007c23e4aa0dc513086960e4e122841ca36457a34c0875929b020667111e",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "responsibility": "managed order 刷新调度测试",
+      "checks": [
+        "核对时钟驱动、退避、错误及配置边界"
+      ],
+      "callers_or_tests": [
+        "ManagedOrderRefreshLoop"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_bar_history_cache_copy_fastpath.py",
+      "line_count": 179,
+      "sha256": "3db43fdd1a57185881e499b52a7fcbce9b5265d70eb9761292d0a837e496d3f3",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          179
+        ]
+      ],
+      "responsibility": "历史缓存复制快速路径测试",
+      "checks": [
+        "核对值类型、复制隔离、别名与回退"
+      ],
+      "callers_or_tests": [
+        "StoreBarHistoryCache"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_service_strategy_account_book.py",
+      "line_count": 165,
+      "sha256": "3f407e14000ced086c28244b371fa15c533dd08a0f86e4c8f04cceb7963c10b0",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "responsibility": "策略账本合成响应 fixture",
+      "checks": [
+        "核对响应、财务 cut、runtime stub 内容与被调用的测试"
+      ],
+      "callers_or_tests": [
+        "test_strategy_valuation_cut.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_bar_history_cache_lru.py",
+      "line_count": 144,
+      "sha256": "b8ff3ed9acff2cbebfb609027ba1b7838d5f4b35eb3ebaf1d533c9bc4f0944e8",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "responsibility": "历史缓存 LRU 和并发测试",
+      "checks": [
+        "核对容量、淘汰、复制和并发读写断言；未覆盖在途 fetch 与 set_history 的跨操作竞态"
+      ],
+      "callers_or_tests": [
+        "StoreBarHistoryCache"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_iter77_concurrency_faults.py",
+      "line_count": 139,
+      "sha256": "f0fdcda21b324a3014aafb35b1a22cb5db720a355d388c35c9ec7506e54fe51e",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "responsibility": "批次协调器故障与并发测试",
+      "checks": [
+        "核对并发 drain、序列回退和未知结果留存"
+      ],
+      "callers_or_tests": [
+        "StoreEventBatchCoordinator"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_latest_tick_cache.py",
+      "line_count": 125,
+      "sha256": "5efea14788d7aff5faa0d6f24933300ed33b6a181e5c183b8fab3a87d9df01ec",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "responsibility": "最近 tick 缓存及 Store 生命周期测试",
+      "checks": [
+        "核对双向复制、别名、锁范围、poll 和 stop"
+      ],
+      "callers_or_tests": [
+        "StoreLatestTickCache"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    },
+    {
+      "path": "tests/unit/stores/test_iter77_owner_migration.py",
+      "line_count": 112,
+      "sha256": "93c98fc6a9099ebb3764434047067c9e0e8f0ba1fe6028c5817b907e75dae7c5",
+      "status": "reviewed",
+      "batch": "storemarket",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "迁移 owner 路径与类型身份测试",
+      "checks": [
+        "核对规范路径与退役路径、mode-specific 身份及 reconnect patch"
+      ],
+      "callers_or_tests": [
+        "import_module"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认额外独立问题"
+    }
+  ],
+  "findings": [
+    {
+      "id": "storemarket-01",
+      "title": "Tick SDK 丢失计数重复累加",
+      "path": "backtrader/stores/btapistore/_market_delivery_state.py",
+      "start_line": 151,
+      "end_line": 156,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "SDK tick 队列累计 dropped_events 较上次增加 delta",
+      "call_chain": "Store 轮询 _poll_sdk_market_stream → _record_market_stream_queue_state → record_queue_state；stream_health 展示计数",
+      "evidence": "离线合成 SimpleNamespace(dropped_events=3, queue_depth=0) 调用 record_queue_state(previous=0) 实得 tick_sdk_dropped=6、sdk_tick_dropped=3；通用 f\"{channel}_sdk_dropped\" 与 tick 分支的同名字段重复累加",
+      "impact": "公开健康数据中的 tick_sdk_dropped 被翻倍，误导丢失量统计；stale 标记仍生效，不声称造成行情放行",
+      "fix": "每个实际丢失事件对 tick_sdk_dropped 只增加一次，保留别名计数及状态逻辑",
+      "acceptance": "合成 tick dropped 递增、未变化、重置及 orderbook 对照；检查公开健康快照计数与累积值一致",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "storemarket-02",
+      "title": "元数据探测关闭证明函数无限递归",
+      "path": "backtrader/stores/btapistore/_store_metadata.py",
+      "start_line": 25,
+      "end_line": 27,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "有限只读 metadata probe 执行关闭健康证明回调",
+      "call_chain": "run_bounded_read_only_metadata_probe → bounded_metadata_probe.run_store_metadata_probe → shutdown_proven=BaseBtApiStore._bounded_metadata_probe_shutdown_proven → _store_metadata 同名函数自身递归",
+      "evidence": "合成完整 PASS 健康映射调用 BaseBtApiStore._bounded_metadata_probe_shutdown_proven，实际抛 RecursionError；_contract_metadata.py:79 存在实现但 _store_metadata 未导入，函数解析自身",
+      "impact": "探测无法正常判定成功关闭；不得推断实际账户交易影响",
+      "fix": "导入并以不冲突别名委托 _contract_metadata 的真正实现",
+      "acceptance": "通过 Store 公开入口验证通过与失败的健康映射；Fake SDK 全流程探测包含关闭证明并验证完整结果",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python: record_queue_state 合成 SimpleNamespace",
+      "result": "tick_sdk_dropped=6；sdk_tick_dropped=3（输入 dropped_events=3）"
+    },
+    {
+      "command": "conda run -n base python: BaseBtApiStore._bounded_metadata_probe_shutdown_proven 合成 PASS 健康",
+      "result": "RecursionError"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/unit/stores/test_contract_metadata_component.py",
+      "result": "10 passed；1 pytest config warning（未加载 asyncio 插件）；直接测试底层 predicate，不覆盖 Store 包装调用"
+    }
+  ],
+  "gaps": []
+}

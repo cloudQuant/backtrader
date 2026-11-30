@@ -1,0 +1,1150 @@
+{
+  "batch": "directbroker",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+      "sha256": "29c28c94965b1e361f8ea9ad17603521f2a119d1285bc7b3bc7bc851dabcdab4",
+      "manifest_sha256": "29c28c94965b1e361f8ea9ad17603521f2a119d1285bc7b3bc7bc851dabcdab4",
+      "line_count": 1505,
+      "read_ranges": [
+        [
+          1,
+          1505
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 主调度、提交撤单、事件队列、后台账户事实线程及子模块委托",
+      "checks": [
+        "逐段检查 pre-dispatch marker、UNKNOWN、止停/换日栅栏、回报匹配与后台事实处理",
+        "事件投影异常仅记录日志，已与成交投影顺序联动复现 directbroker-01"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_fills_gaps.py",
+        "tests/unit/brokers/direct/test_direct_submit.py"
+      ],
+      "finding_ids": [
+        "directbroker-01"
+      ],
+      "conclusion": "参见 directbroker-01；其余段落未确认新增问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_calendar_permissions.py",
+      "sha256": "d4b6906b659bb7d369d6a0f2211aaf6074ce2be9871559e9d73c0ef732ae1976",
+      "manifest_sha256": "d4b6906b659bb7d369d6a0f2211aaf6074ce2be9871559e9d73c0ef732ae1976",
+      "line_count": 563,
+      "read_ranges": [
+        [
+          1,
+          563
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 交易权限与日历/盘中状态观察和报告",
+      "checks": [
+        "核验权限快照只持久化完整同会话事实的否定项；会话/日变化使之失效",
+        "待发订单校验来源、品种、会话代际和交易日；不可用时停止队列推进；日历刷新不会凭缺失证明新鲜性"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_waiting.py",
+        "tests/unit/brokers/direct/test_direct_trading_permissions.py",
+        "tests/unit/brokers/direct/test_direct_instrument_status_gate.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐段阅读并核对限定调用边界；未确认新增缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_day_switch.py",
+      "sha256": "98f0bd73cda848b0572271395d5dc32dec50f036e9dfbdd796fa957a45c7101d",
+      "manifest_sha256": "98f0bd73cda848b0572271395d5dc32dec50f036e9dfbdd796fa957a45c7101d",
+      "line_count": 782,
+      "read_ranges": [
+        [
+          1,
+          782
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "账户回报缺口和交易日切换核验",
+      "checks": [
+        "对照缺口重试、会话代际、账户绑定和无法证明订单的保持阻断；切日遇未完成结算禁止盲重发",
+        "_direct_gap_order_absent 同样使用查询缺失终结 Submitted 订单，client-only 身份语义归 directbroker-02 后续核验"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/test_direct_return_gap.py",
+        "tests/unit/brokers/direct/test_direct_trading_day_switch.py"
+      ],
+      "finding_ids": [
+        "directbroker-02"
+      ],
+      "conclusion": "参见关联 finding，其余未确认新增问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+      "sha256": "0d9d7c333bc62f593e189f3b8d418797d1fec015547942bf61908a31f3096b21",
+      "manifest_sha256": "0d9d7c333bc62f593e189f3b8d418797d1fec015547942bf61908a31f3096b21",
+      "line_count": 583,
+      "read_ranges": [
+        [
+          1,
+          583
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "显式路由父订单状态和成交投影",
+      "checks": [
+        "核对事实端口显式注入、目标身份和状态通知",
+        "_direct_projected_delta 在佣金异常前修改持仓，调用者保留待处理 delta，下一轮重复应用，见 directbroker-01"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+        "tests/unit/brokers/direct/test_direct_execution_routing_apply.py"
+      ],
+      "finding_ids": [
+        "directbroker-01"
+      ],
+      "conclusion": "参见关联 finding，其余未确认新增问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_fills_gaps.py",
+      "sha256": "8c9d2663d7964869f8f9791f0f6239e11b15459a7196e69bd69f748cf249a694",
+      "manifest_sha256": "8c9d2663d7964869f8f9791f0f6239e11b15459a7196e69bd69f748cf249a694",
+      "line_count": 795,
+      "read_ranges": [
+        [
+          1,
+          795
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "成交去重、回报投影、持仓快照、缺口对账及日切持仓投影",
+      "checks": [
+        "检查成交键在成交投影、持仓、快照之间的顺序以及回报重试、未知日界和缺口阻断",
+        "实际佣金异常可造成订单与持仓不一致且重试去重，见 directbroker-01"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/test_direct_fractional_fills.py"
+      ],
+      "finding_ids": [
+        "directbroker-01"
+      ],
+      "conclusion": "参见 directbroker-01；其余段落未确认新增问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_helpers.py",
+      "sha256": "52146923c0d187d60c9cba897e0398aa7591e59709d94271b8edbc0523bce973",
+      "manifest_sha256": "52146923c0d187d60c9cba897e0398aa7591e59709d94271b8edbc0523bce973",
+      "line_count": 333,
+      "read_ranges": [
+        [
+          1,
+          333
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 时间、持仓数量、原生身份及订单有效期无状态工具",
+      "checks": [
+        "核验已验证日期、日历版本、金额数量有限性、原生身份键和不同数量求和处理",
+        "资格读取支持 DataClone 源 Feed；强身份只认会话三元组或交易所订单键"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_recovery.py",
+        "tests/unit/brokers/direct/test_direct_fractional_fills.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐段阅读并核对限定调用边界；未确认新增缺陷。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_recovery.py",
+      "sha256": "d944cff7cebac068ecef49757ecb98c7c773d097f5c3da3fc56d48b646a089e7",
+      "manifest_sha256": "d944cff7cebac068ecef49757ecb98c7c773d097f5c3da3fc56d48b646a089e7",
+      "line_count": 782,
+      "read_ranges": [
+        [
+          1,
+          782
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 启动、账户事实与持仓/挂单恢复",
+      "checks": [
+        "核对启动来源/快照/交易日、未知标记、重建订单和待恢复接管",
+        "对 DISPATCHED 且 send_outcome=unknown 的 client-only 身份，未应用未知身份保护，见 directbroker-02"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_settlement.py",
+        "tests/unit/brokers/direct/test_direct_not_found_at_venue.py"
+      ],
+      "finding_ids": [
+        "directbroker-02"
+      ],
+      "conclusion": "见关联 finding；其余未确认新增问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_settlement.py",
+      "sha256": "1af0a7b3dfdab9bf2933cc786405c1b5a07c06531fc63bef7a95b323b7daa684",
+      "manifest_sha256": "1af0a7b3dfdab9bf2933cc786405c1b5a07c06531fc63bef7a95b323b7daa684",
+      "line_count": 550,
+      "read_ranges": [
+        [
+          1,
+          550
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "结算读回、未知标记及恢复通知",
+      "checks": [
+        "核对未知结算不盲目重试、交易日与代际栅栏及停机竞争",
+        "检查恢复通知要求强身份，与 directbroker-02 的 client-only 终结行为相关"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_recovery.py",
+        "tests/unit/brokers/direct/test_direct_settlement_resolution.py"
+      ],
+      "finding_ids": [
+        "directbroker-02"
+      ],
+      "conclusion": "见关联 finding；其余未确认新增问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_waiting.py",
+      "sha256": "e8339e13c23b355aa458445728274590994b1c4fb0a3c31a33e85bdd27201032",
+      "manifest_sha256": "e8339e13c23b355aa458445728274590994b1c4fb0a3c31a33e85bdd27201032",
+      "line_count": 621,
+      "read_ranges": [
+        [
+          1,
+          621
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "持久等待单与交易时段检查、恢复及 FIFO 发单",
+      "checks": [
+        "核对目标日历不可变、资格重查、等待阶段持久状态和不重放边界；F78-08 已计类型门禁",
+        "调用最终状态核对不能证明交易所授权，明确作为本地投影"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_calendar_permissions.py",
+        "tests/unit/brokers/direct/test_direct_waiting_orders.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐段阅读，未确认新增问题。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_execution_routing_apply.py",
+      "sha256": "351d61b60d00eeb35f55563255197980a31d1e226ed22a7dc21618f2e5b9d457",
+      "manifest_sha256": "351d61b60d00eeb35f55563255197980a31d1e226ed22a7dc21618f2e5b9d457",
+      "line_count": 994,
+      "read_ranges": [
+        [
+          1,
+          994
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "路由父单事实、增量、通知、重启与关闭测试",
+      "checks": [
+        "核对明确 UNIT/FAKE 边界，正常重复事实幂等及无 facts 端口行为；缺乏回调部分修改后抛错的重试断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_execution_projection.py"
+      ],
+      "finding_ids": [
+        "directbroker-01"
+      ],
+      "conclusion": "完整读取，关注关联 finding。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_execution_routing.py",
+      "sha256": "9a4d300cd2d8f30ea0d3cd181f845940e5006ebab92ace994c179a98f2b3c668",
+      "manifest_sha256": "9a4d300cd2d8f30ea0d3cd181f845940e5006ebab92ace994c179a98f2b3c668",
+      "line_count": 759,
+      "read_ranges": [
+        [
+          1,
+          759
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "路由父单下单、键和撤单映射测试",
+      "checks": [
+        "临时 SQLite 与假端口核对稳定键及 UNKNOWN 不重复请求；直接分支与路由分支分开验证"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_execution_projection.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试仅提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/_fakes.py",
+      "sha256": "cd27149affcb6e8f84f74282e5e5ec2845e6c1f4ff668767e43e516e9a5860e4",
+      "manifest_sha256": "cd27149affcb6e8f84f74282e5e5ec2845e6c1f4ff668767e43e516e9a5860e4",
+      "line_count": 709,
+      "read_ranges": [
+        [
+          1,
+          709
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "隔离 Direct 会话、数据、事件和持久状态合成 fixtures",
+      "checks": [
+        "核对临时目录、预提交发生在 fake send 前、事件队列以及账户状态使用假值；不代表实际 SDK/provider"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/conftest.py",
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试仅提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/live_trading/test_run_status.py",
+      "sha256": "d129cd50f265e31db5843260bca434006db5e4479b3bffb40d1c82d9a153088f",
+      "manifest_sha256": "d129cd50f265e31db5843260bca434006db5e4479b3bffb40d1c82d9a153088f",
+      "line_count": 626,
+      "read_ranges": [
+        [
+          1,
+          626
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Runtime 运行状态/停止摘要/预算测试",
+      "checks": [
+        "核验假事实白名单、心跳线程、错误注入、状态码、停止预算与身份；Runtime 缺失整模块 skip。"
+      ],
+      "callers_or_tests": [
+        "bt_api_runtime.run_control",
+        "backtrader/brokers/btapibroker/run_status.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；仅覆盖声明的 UNIT/FAKE 合同。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_trading_day_switch.py",
+      "sha256": "694c7e1323da8af2385091525e6106e75d4ebdc6828be314ceea6c0c6b641db0",
+      "manifest_sha256": "694c7e1323da8af2385091525e6106e75d4ebdc6828be314ceea6c0c6b641db0",
+      "line_count": 621,
+      "read_ranges": [
+        [
+          1,
+          621
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "换日冻结、会话、结算和仓位验证",
+      "checks": [
+        "核对事实不全、身份变化、未知订单、重启及无 offset 路由；UNIT/FAKE。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；仅覆盖声明的 UNIT/FAKE 合同。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_waiting_orders.py",
+      "sha256": "7ca6f309c6da9d564bc57fec13079b587734ddbc249deb92146f89a947a35621",
+      "manifest_sha256": "7ca6f309c6da9d564bc57fec13079b587734ddbc249deb92146f89a947a35621",
+      "line_count": 548,
+      "read_ranges": [
+        [
+          1,
+          548
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "等待单 FIFO/恢复与日历",
+      "checks": [
+        "核对窗口、取消、未发送和不重发、日历漂移/失效；使用可控时钟。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；仅覆盖声明的 UNIT/FAKE 合同。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_restart_reconcile.py",
+      "sha256": "01fe859ccd0e899dd29ffa89f596fe32486080e66c6158cb3a42ececd701866f",
+      "manifest_sha256": "01fe859ccd0e899dd29ffa89f596fe32486080e66c6158cb3a42ececd701866f",
+      "line_count": 485,
+      "read_ranges": [
+        [
+          1,
+          485
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "重启对账与持仓恢复",
+      "checks": [
+        "核对活动标记、错误账户、无 bar 和持仓审计；无 bar 时停止不在测试范围，参见 F78-21。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [
+        "F78-21",
+        "directbroker-02"
+      ],
+      "conclusion": "完整读取；参见关联问题。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_fractional_fills.py",
+      "sha256": "b3a46874cf9a07aef4d8ef058a050cc8cda4f539f7a15ce307bf55e13db7313d",
+      "manifest_sha256": "b3a46874cf9a07aef4d8ef058a050cc8cda4f539f7a15ce307bf55e13db7313d",
+      "line_count": 465,
+      "read_ranges": [
+        [
+          1,
+          465
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "分数成交、精度及重启",
+      "checks": [
+        "核对十进制加总、重试去重、余额和精度，最小实质数量取 0.01；未覆盖回调异常。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [
+        "directbroker-01"
+      ],
+      "conclusion": "完整读取；参见关联问题。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_return_gap.py",
+      "sha256": "7b12141538c98e8a9e272fcb9b5ec9c64947b76f0714c37a8fcfe6bf2b5069ea",
+      "manifest_sha256": "7b12141538c98e8a9e272fcb9b5ec9c64947b76f0714c37a8fcfe6bf2b5069ea",
+      "line_count": 455,
+      "read_ranges": [
+        [
+          1,
+          455
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "回报中断恢复",
+      "checks": [
+        "核对漏回报、已确认单缺失、超时、代际竞态、静默期及日切；强身份测试不覆盖 client-only unknown。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，范围为 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_submit.py",
+      "sha256": "8f27a9c93dcb887aa0b498e5169efa20c8ed2c49baa00779d20c8728803b2e64",
+      "manifest_sha256": "8f27a9c93dcb887aa0b498e5169efa20c8ed2c49baa00779d20c8728803b2e64",
+      "line_count": 429,
+      "read_ranges": [
+        [
+          1,
+          429
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 下单回报撤单",
+      "checks": [
+        "按订单类型、行情、closable、marker、重放和 UNKNOWN 分类逐项核对；提交异常仅覆盖派发前拒绝。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，范围为 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_day_switch_write_fences.py",
+      "sha256": "b502595684d126b74d1b34477bfff01bb7f24751a82e5ed6c1f0e58d926b3974",
+      "manifest_sha256": "b502595684d126b74d1b34477bfff01bb7f24751a82e5ed6c1f0e58d926b3974",
+      "line_count": 408,
+      "read_ranges": [
+        [
+          1,
+          408
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "日切提交与停止栅栏",
+      "checks": [
+        "并行线程下验证未提交不能写，超时持锁、旧日撤单拒绝；参数化测试刻意允许完成但 UNKNOWN 的 settlement 返回 STOPPED，其合同须进一步决定。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，范围为 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_instrument_status_gate.py",
+      "sha256": "07cf68ecbb8c691d60ef5f0c38df635d4fface3608aee7879ccde36f4c07542c",
+      "manifest_sha256": "07cf68ecbb8c691d60ef5f0c38df635d4fface3608aee7879ccde36f4c07542c",
+      "line_count": 398,
+      "read_ranges": [
+        [
+          1,
+          398
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "等待单交易状态门禁",
+      "checks": [
+        "检查品种范围、paused/不可用、资格变化和最终读边界；实时场所授权不在范围。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试只证明限定 UNIT/FAKE 语义。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_trading_permissions.py",
+      "sha256": "683dddc1ff137a7abfb20fdb3b503faae4b731b72b8f650d68f677bda4c6afee",
+      "manifest_sha256": "683dddc1ff137a7abfb20fdb3b503faae4b731b72b8f650d68f677bda4c6afee",
+      "line_count": 387,
+      "read_ranges": [
+        [
+          1,
+          387
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "交易权限的定性否定事实",
+      "checks": [
+        "完整/不完整、跨代过期、缺能力、双边持仓及可选 CTP 类型的假事实断言。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试只证明限定 UNIT/FAKE 语义。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_not_found_notices.py",
+      "sha256": "abe77648cfa521a6127e0410371a24483a07013fd4263d2bb6d408122135c334",
+      "manifest_sha256": "abe77648cfa521a6127e0410371a24483a07013fd4263d2bb6d408122135c334",
+      "line_count": 381,
+      "read_ranges": [
+        [
+          1,
+          381
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "not-found 通知与 UNKNOWN 恢复",
+      "checks": [
+        "检查强身份跨重启通知和持久接管；client-only 测试将 DISPATCHED 正常发送与 UNKNOWN 状态分开，未覆盖 DISPATCHED 内 send_outcome=unknown。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [
+        "directbroker-02"
+      ],
+      "conclusion": "完整读取；参见关联 finding。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_settlement_resolution.py",
+      "sha256": "94a50f3322f1c0995fd6cc6125a579cd6afa59ef11f2a030d2872dabfd4c7601",
+      "manifest_sha256": "94a50f3322f1c0995fd6cc6125a579cd6afa59ef11f2a030d2872dabfd4c7601",
+      "line_count": 364,
+      "read_ranges": [
+        [
+          1,
+          364
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "结算未决读回",
+      "checks": [
+        "检查已确认、确证未确认、未知、限次、会话及停止栅栏；仅 fake readback。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py",
+        "tests/iter77/test_i77_04_snapshot_goldens.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，未确认新增缺陷。"
+    },
+    {
+      "path": "tests/iter77/tools/i77_04_capture_direct_golden.py",
+      "sha256": "21569522131ca82207722d235c6cfc353a3734ecb7de2958483720beac44c8e3",
+      "manifest_sha256": "21569522131ca82207722d235c6cfc353a3734ecb7de2958483720beac44c8e3",
+      "line_count": 332,
+      "read_ranges": [
+        [
+          1,
+          332
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct golden 捕获工具",
+      "checks": [
+        "读取全部生成场景、pending/快照采集与输出；pending _read_all 不存在而回退空映射，见 directbroker-03。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py",
+        "tests/iter77/test_i77_04_snapshot_goldens.py"
+      ],
+      "finding_ids": [
+        "directbroker-03"
+      ],
+      "conclusion": "完整读取；参见关联 finding。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_mid_start_stop.py",
+      "sha256": "bc9a9399ef69c261f1cc34c80683d0ef5d99d7bd0f17dfc4b5972b669e1cbc73",
+      "manifest_sha256": "bc9a9399ef69c261f1cc34c80683d0ef5d99d7bd0f17dfc4b5972b669e1cbc73",
+      "line_count": 314,
+      "read_ranges": [
+        [
+          1,
+          314
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "启动中停止竞争",
+      "checks": [
+        "读取不同副作用边界，核验保锁与未提交写入判断；UNIT/FAKE。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py",
+        "tests/iter77/test_i77_04_snapshot_goldens.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，未确认新增缺陷。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_day_scoped_returns.py",
+      "sha256": "f268abb958b5c8bf356283c280dfe9a98ab913c444707fb53e09bf8479a6c802",
+      "manifest_sha256": "f268abb958b5c8bf356283c280dfe9a98ab913c444707fb53e09bf8479a6c802",
+      "line_count": 305,
+      "read_ranges": [
+        [
+          1,
+          305
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "交易日范围内回报匹配",
+      "checks": [
+        "核验重用交易所单号/会话三元组、先成交后订单和跨日不误匹配。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试属于 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_fill_gap.py",
+      "sha256": "fe00b6731765c083ce00f4992428a70351e6c7ba52564a16d7e8aa7caabd2252",
+      "manifest_sha256": "fe00b6731765c083ce00f4992428a70351e6c7ba52564a16d7e8aa7caabd2252",
+      "line_count": 280,
+      "read_ranges": [
+        [
+          1,
+          280
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "缺失成交补偿",
+      "checks": [
+        "断言后到、重复、缺口阻断、读取不全与重启基线；未覆盖故障中间投影。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [
+        "directbroker-01"
+      ],
+      "conclusion": "完整读取，测试属于 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_shared_sequence.py",
+      "sha256": "807bd45f6b05bc93cc586489938e7267cd71a39ec952f4eaedfa48dd3107448a",
+      "manifest_sha256": "807bd45f6b05bc93cc586489938e7267cd71a39ec952f4eaedfa48dd3107448a",
+      "line_count": 271,
+      "read_ranges": [
+        [
+          1,
+          271
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "回测与实盘序列隔离",
+      "checks": [
+        "审查 subprocess 审计路径及字节比较、旧状态顺序复用和环境依赖 skip。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试属于 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_selection_and_first_init.py",
+      "sha256": "0f9bc96136029d67848deb643d33a24b5081e25774222a0fdc6854e82631a65d",
+      "manifest_sha256": "0f9bc96136029d67848deb643d33a24b5081e25774222a0fdc6854e82631a65d",
+      "line_count": 270,
+      "read_ranges": [
+        [
+          1,
+          270
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 首次初始化和选路",
+      "checks": [
+        "核验空账户、快照身份、锁冲突、资格失败及失败关闭。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取，测试属于 UNIT/FAKE。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_stop_and_facts.py",
+      "sha256": "03c82a4b4282fb39fcc4ddca717f8abf0c0d4b39c435e4ffc511baf01992ab20",
+      "manifest_sha256": "03c82a4b4282fb39fcc4ddca717f8abf0c0d4b39c435e4ffc511baf01992ab20",
+      "line_count": 233,
+      "read_ranges": [
+        [
+          1,
+          233
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 停止和账户刷新",
+      "checks": [
+        "检查本地活动单撤销/持久等待、资金投影、审计及换日；未覆盖 F78-21/22 的两个停止失败场景。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [
+        "F78-21",
+        "F78-22"
+      ],
+      "conclusion": "逐段读取；UNIT/FAKE 条件下测试其声明范围。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_switch_settlement_readback.py",
+      "sha256": "65cfe87e5a2e7216069ecafc5bb788fcfca3826eafd13dc058efca213ab7fcd7",
+      "manifest_sha256": "65cfe87e5a2e7216069ecafc5bb788fcfca3826eafd13dc058efca213ab7fcd7",
+      "line_count": 212,
+      "read_ranges": [
+        [
+          1,
+          212
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "日切结算重启读取",
+      "checks": [
+        "核对已确认/未确认/不可用/会话变化以及旧日 UNKNOWN 保留。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐段读取；UNIT/FAKE 条件下测试其声明范围。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_trade_rematch.py",
+      "sha256": "a4c773852d4bb1b61847f74e87d5e78e87766fb23224675fbc04f0b03616f02f",
+      "manifest_sha256": "a4c773852d4bb1b61847f74e87d5e78e87766fb23224675fbc04f0b03616f02f",
+      "line_count": 194,
+      "read_ranges": [
+        [
+          1,
+          194
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "成交先于订单的短缓冲",
+      "checks": [
+        "检查延迟关联、重复键、超时/溢出及0窗口；未覆盖成交投影异常。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐段读取；UNIT/FAKE 条件下测试其声明范围。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_start_failure_and_retry.py",
+      "sha256": "b81d57bd3737baead24ac593fc02b73b72063a279226340e09a8480dfdcc1632",
+      "manifest_sha256": "b81d57bd3737baead24ac593fc02b73b72063a279226340e09a8480dfdcc1632",
+      "line_count": 178,
+      "read_ranges": [
+        [
+          1,
+          178
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "失败启动/重试",
+      "checks": [
+        "确认未启动和账户查询不完整有界重试，检查停止时机、锁释放、fake 发送次数。"
+      ],
+      "callers_or_tests": [
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "逐段读取；UNIT/FAKE 条件下测试其声明范围。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_not_found_at_venue.py",
+      "sha256": "01b48829b57ef5cf3a478fee86e5c31f88af7645007cff76611b420c91aea1b6",
+      "manifest_sha256": "01b48829b57ef5cf3a478fee86e5c31f88af7645007cff76611b420c91aea1b6",
+      "line_count": 132,
+      "read_ranges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "完整订单查询未命中的已提交和等待订单恢复测试",
+      "checks": [
+        "核对实际断言覆盖强身份完成查询和 orders=None 失败关闭；未覆盖 client-only 的 DISPATCHED 未知发送"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_direct_recovery.py"
+      ],
+      "finding_ids": [
+        "directbroker-02"
+      ],
+      "conclusion": "见关联 finding；其余未确认新增问题。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_unqualified_data.py",
+      "sha256": "2e11d05b304e2a260dac3410486068a54b7998437df54b958e8a03aa97ee151b",
+      "manifest_sha256": "2e11d05b304e2a260dac3410486068a54b7998437df54b958e8a03aa97ee151b",
+      "line_count": 129,
+      "read_ranges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "目标行情资格",
+      "checks": [
+        "无资格、暂停、clone 与待发订单冻结验证"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_refusal_reasons.py",
+      "sha256": "ebc932c260a8d7f0fdb5094eeef153706ea84347aac167f65cb49a5887bf6213",
+      "manifest_sha256": "ebc932c260a8d7f0fdb5094eeef153706ea84347aac167f65cb49a5887bf6213",
+      "line_count": 116,
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "行情资格拒绝原因",
+      "checks": [
+        "有限优先级、全量原因和不误发送的断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_price_guard.py",
+      "sha256": "cbc34e1d48658ec02443845754d1ce1bef55c832a81cd4c7ab238c790ac97680",
+      "manifest_sha256": "cbc34e1d48658ec02443845754d1ce1bef55c832a81cd4c7ab238c790ac97680",
+      "line_count": 102,
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "价格数量 DTO 输入校验",
+      "checks": [
+        "非法限价、零数量、非数字和合法下单断言；numpy 可选跳过"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_trade_logger_live_state_guard.py",
+      "sha256": "8566ad606fe475fb0af21bdbc40657cf0c6f5c40e94e5defbe89740564559585",
+      "manifest_sha256": "8566ad606fe475fb0af21bdbc40657cf0c6f5c40e94e5defbe89740564559585",
+      "line_count": 99,
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "日志器快照覆盖保护",
+      "checks": [
+        "临时 YAML 已有 live 与破损数据不被覆盖、旧样式可写"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_run_status_facts.py",
+      "sha256": "5ed54e8da613c73e0726b27f45808af8407dc353f5a920963535319ad07c4101",
+      "manifest_sha256": "5ed54e8da613c73e0726b27f45808af8407dc353f5a920963535319ad07c4101",
+      "line_count": 96,
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "运行状态事实投影",
+      "checks": [
+        "加锁竞争返回未知值，未运行与数值统计断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_configured_venue.py",
+      "sha256": "6684005a727abf4fc6356cc3186305568e2a664e5ad959e9f96a1cb51901f7a1",
+      "manifest_sha256": "6684005a727abf4fc6356cc3186305568e2a664e5ad959e9f96a1cb51901f7a1",
+      "line_count": 86,
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "配置场所和恢复等待单",
+      "checks": [
+        "交易所键、显式配置优先及非 offset 模式边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_direct_snapshot_split_binding.py",
+      "sha256": "1739fb4275408b7cc40e63ca0ce31648e00edb871c47ebf7cee24b4e2291ed7f",
+      "manifest_sha256": "1739fb4275408b7cc40e63ca0ce31648e00edb871c47ebf7cee24b4e2291ed7f",
+      "line_count": 71,
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "多品种持仓拆分绑定",
+      "checks": [
+        "两个 symbol 各自今昨仓和净仓数值对照"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/conftest.py",
+      "sha256": "c1b57e34853c3a7cf51fa28ebf5287c424f2352c50b3325a675bffb64d6ddb65",
+      "manifest_sha256": "c1b57e34853c3a7cf51fa28ebf5287c424f2352c50b3325a675bffb64d6ddb65",
+      "line_count": 27,
+      "read_ranges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct fake env 和时钟 fixtures",
+      "checks": [
+        "严格 tmp_path、结束清理、测试时钟隔离"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/test_iter77_order_mode_dispatch.py",
+      "sha256": "2a82b69aee29bcbe7606fd9ef95a8bd9b3a9c96ad3113b5be59733cdb915c730",
+      "manifest_sha256": "2a82b69aee29bcbe7606fd9ef95a8bd9b3a9c96ad3113b5be59733cdb915c730",
+      "line_count": 25,
+      "read_ranges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Direct 两方向订单意图",
+      "checks": [
+        "验证买卖 DAY 与 offset 的订单信息及 fake 调用数量"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    },
+    {
+      "path": "tests/unit/brokers/direct/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "line_count": 0,
+      "read_ranges": [],
+      "status": "reviewed",
+      "responsibility": "测试包标记",
+      "checks": [
+        "空文件无执行行为"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+        "tests/unit/brokers/direct/_fakes.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "完整读取；该文件的测试只提供 UNIT/FAKE 证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "directbroker-01",
+      "title": "成交投影中途异常后回报被去重且交易仍可继续",
+      "path": "backtrader/brokers/btapibroker/_direct_fills_gaps.py",
+      "start_line": 273,
+      "end_line": 277,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "已匹配的成交在持仓更新之后，用户配置的佣金计算或其他投影步骤抛异常。",
+      "call_chain": "_direct_drain_events -> _direct_process_event -> _direct_process_matched -> _direct_apply_trade；先写 trade_keys、更新本地腿和已应用键，再查询佣金并更新订单；异常回到 _direct_drain_events 时仅记录日志并丢弃事件。",
+      "evidence": "UNIT/FAKE 使用临时目录及故意抛错的自定义佣金：持仓为1、订单 executed.size=0；再次投递该成交仍不更新订单；direct_writes_blocked 为空，再次提交成功且 fake place_calls 由1增至2。 路由父单另一复现：佣金异常后持仓1订单成交0；回调失败保留待处理 delta，恢复佣金并重试后持仓2而订单成交1。",
+      "impact": "策略持仓、订单成交与通知不一致，未完整投影的成交不能靠重投恢复；仍允许新开仓。后续账户巡检或重启能否修复依赖另行证据。 路由父单重试未完成的回调还会将同一成交重复计入持仓。",
+      "fix": "将可能失败的计算置于状态变更前，确保订单、持仓、去重和持久快照的一致提交；不可原子处理时锁定该路由/品种并记录未确定状态，保留可重放证据。",
+      "acceptance": "佣金、通知、持久化不同阶段故障注入；无部分提交或重复应用；无法确认一致性时拒绝新增暴露，恢复后准确补发订单和成交。 Direct 和 routed 父单分别验证，后者失败后重试不能重复计入。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/directbroker_repro_trade_projection_failure.py; /tmp/backtrader-ocr-full-20261130/directbroker_repro_routed_retry.py"
+    },
+    {
+      "id": "directbroker-02",
+      "title": "未知发送结果的仅客户端身份标记被恢复查询错误终结",
+      "path": "backtrader/brokers/btapibroker/_direct_recovery.py",
+      "start_line": 408,
+      "end_line": 413,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "先前下单返回 sent=None，代码将 marker 记为 DISPATCHED 且 send_outcome=unknown；标记仅有 client_order_id，同日重启时完整订单列表尚未命中。",
+      "call_chain": "_direct_dispatch -> 持久 DISPATCHED/unknown -> _direct_start/_direct_reconcile；仅对 status == UNKNOWN 检查强身份，DISPATCHED 直接以查询空集转 TERMINAL；_direct_queue_not_found_notices 又排除 client-only。",
+      "evidence": "UNIT/FAKE 独立临时目录构造该身份和状态，空 orders 列表；启动后 marker 为 TERMINAL，facts 同时包含 send_outcome=unknown 和 final_status=not_found_at_venue，direct_writes_blocked 为空。未证明实际交易所存在订单。",
+      "impact": "未明确的发送结果被当作不存在，解除品种写入阻断；策略无法收到该 client-only 终结通知，可能基于错误状态继续交易。",
+      "fix": "发送不确定性同时检查状态和事实；仅在合同证明该路由的身份、查询完整性与时间切点允许判定不存在时解除，否则维持 UNKNOWN 和阻断。",
+      "acceptance": "sent=None/client-only 且缺失、延迟可见、存在和终态场景；未能证明不存在时维持标记与阻断，恢复过程不自动重发，并验证策略通知。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/directbroker_repro_client_marker.py"
+    },
+    {
+      "id": "directbroker-03",
+      "title": "Direct golden 捕获忽略所有 pending markers",
+      "path": "tests/iter77/tools/i77_04_capture_direct_golden.py",
+      "start_line": 261,
+      "end_line": 264,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "运行 I77-04 Direct golden 场景，pending 状态中实际有活动或历史 marker。",
+      "call_chain": "test_i77_04_snapshot_goldens._capture_direct -> capture -> hasattr(_read_all) 为假 -> {}；另 place_calls.marker_status 固定 None。",
+      "evidence": "UNIT/FAKE 调用 unknown_send_and_stop 的历史 replay：pending.active() 一条，capture.pending_markers={}，hasattr(_read_all)=False；5个冻结 golden 全为空对象。单独 UNKNOWN 回归确实检查一部分 marker，不等于此 golden 有状态覆盖。",
+      "impact": "golden 等价性测试无法检测 pending 标记状态、序号及订单关联回归，既有检查通过不能证明重构前后持久状态一致。",
+      "fix": "使用当前公开 active/history 读取并以稳定标识归一化有意义字段；构建可信预期并单独说明历史快照缺失，避免重新生成当作迁移前基准。",
+      "acceptance": "构造活动、终态和多标记场景；捕获数和具体状态/关联正确；修改状态后等价性测试失败，未知与终态均有独立断言。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/directbroker_repro_golden_pending.py"
+    }
+  ],
+  "uncertain": [
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+      "description": "tests/unit/brokers/direct/test_direct_execution_routing_apply.py 明确断言仅 completion 可将 executed=0 的订单标记 Completed；需要完整的 Execution completion 合同判断是否是有意终态而非 filled 证明，未作为确认问题。"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+      "line": 695,
+      "description": "_direct_dispatch 捕获所有 make_order 异常并当作派发前拒绝；若 SDK 在 marker 已提交并可能发送之后仍能抛异常，将发生错误拒绝。实际 SDK 对提交后异常的保证未跨仓核实，不列确认问题。"
+    }
+  ],
+  "checks": [
+    {
+      "command": "PYTHONPATH=\"$PWD\" conda run -n base python /tmp/backtrader-ocr-full-20261130/directbroker_repro_trade_projection_failure.py",
+      "result": "UNIT/FAKE 三项断言通过：持仓1、订单成交0、重复成交未修复，未冻结且新单成功。"
+    },
+    {
+      "command": "PYTHONPATH=\"$PWD\" conda run -n base python /tmp/backtrader-ocr-full-20261130/directbroker_repro_client_marker.py",
+      "result": "UNIT/FAKE 复现 DISPATCHED/unknown + client-only -> TERMINAL/not_found_at_venue 且无阻断。"
+    },
+    {
+      "command": "PYTHONPATH=\"$PWD\" conda run -n base python /tmp/backtrader-ocr-full-20261130/directbroker_repro_routed_retry.py",
+      "result": "UNIT/FAKE 故障注入后下一轮重复应用：持仓 2，订单已成交 1。"
+    },
+    {
+      "command": "PYTHONPATH=\"$PWD\" conda run -n base python /tmp/backtrader-ocr-full-20261130/directbroker_repro_golden_pending.py",
+      "result": "UNIT/FAKE 活动标记1个，capture 返回空 pending_markers。"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/unit/brokers/direct/test_direct_not_found_notices.py tests/unit/brokers/direct/test_direct_submit.py tests/iter77/test_i77_04_unknown_regression.py",
+      "result": "43 passed, 1 warning（关闭第三方插件自动加载后 asyncio 配置项未识别）；不证明未覆盖场景。"
+    },
+    {
+      "command": "检查每个批次文件 sha256 和实际行数",
+      "result": "45 个文件均与清单一致。"
+    }
+  ],
+  "gaps": [
+    "仅 UNIT/FAKE 和本地源码证据；未连接真实 provider、SimNow 或账户，未运行完整测试套件。",
+    "子任务未深入跨仓 SDK 合同；可疑的 SDK 提交后异常传播和 Execution completion 语义列为 uncertain，不计入已确认项。"
+  ]
+}

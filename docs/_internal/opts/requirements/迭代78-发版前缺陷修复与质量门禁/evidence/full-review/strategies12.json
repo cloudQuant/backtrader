@@ -1,0 +1,516 @@
+{
+  "batch": "strategies12",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/trend_following/test_0296_1230_macd_xtr.py",
+      "line_count": 819,
+      "sha256": "d54c326e13c49e4caf3db990aae1374022c366c6330023ed29491387e4a8271f",
+      "status": "reviewed",
+      "batch": "strategies12",
+      "read_ranges": [
+        [
+          1,
+          819
+        ]
+      ],
+      "responsibility": "MACD Xtr 多周期策略、M15/H4 行情构建、回测指标提取与迁移期指标回归。",
+      "checks": [
+        "核对右闭右标签的聚合、信号索引及状态转换",
+        "核对测试 hook/异常处理、断言指标和 runonce 覆盖",
+        "年化因子与 15 分钟周期关系需进一步核对"
+      ],
+      "callers_or_tests": [
+        "backtrader/analyzers/returns.py",
+        "backtrader/analyzers/sharpe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已读完整策略和测试；年化周期口径待确认。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0008_three_indicators.py",
+      "line_count": 760,
+      "sha256": "b17b5b242bd3d4675731e3150d5149c5e1f8abde7024b4c344da38ba51c2a71c",
+      "status": "reviewed",
+      "batch": "strategies12",
+      "read_ranges": [
+        [
+          1,
+          760
+        ]
+      ],
+      "responsibility": "三指标策略的行情重采样、指标与信号计算、开盘交易以及回测回归。",
+      "checks": [
+        "核对信号输入时间和 cheat_on_open 可得性",
+        "合成当前 bar 收盘改变并对比开盘成交",
+        "对零价差 stochastic 输入验证",
+        "核对测试仅 runonce 和迁移基准"
+      ],
+      "callers_or_tests": [
+        "strategies12_repro_three_indicator.py",
+        "strategies12_repro_stochflat.py"
+      ],
+      "finding_ids": [
+        "strategies12-01",
+        "strategies12-02"
+      ],
+      "conclusion": "同根完整指标参与开盘交易产生前视；零价差导致 pandas 计算异常。"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0003_tail_risk_ma_warning.py",
+      "line_count": 732,
+      "sha256": "7509b24a77774c288bd948fb444336fb9b1033ef970ce736488c24a4852d9f9e",
+      "status": "reviewed",
+      "batch": "strategies12",
+      "read_ranges": [
+        [
+          1,
+          732
+        ]
+      ],
+      "responsibility": "尾部风险月度均线策略、月度目标敞口特征、回测与指标断言。",
+      "checks": [
+        "核对 risk_state 向后移一月及每月再平衡时点",
+        "区分月末结果用于事后统计与策略消费值",
+        "核对回测指标提取和 runonce 断言"
+      ],
+      "callers_or_tests": [
+        "backtrader/analyzers/returns.py",
+        "backtrader/comminfo.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "当前决策只消费已移位 risk_state/target_pct；月末数据线本身映射整月，若未来用于策略需单独处理时点。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0295_1092_stochastic_cg_oscillator.py",
+      "line_count": 719,
+      "sha256": "b372e2f30b0e4bf7c1d6ca8179f3612215b58b3466dae263a3a442cca6d7742b",
+      "status": "reviewed",
+      "batch": "strategies12",
+      "read_ranges": [
+        [
+          1,
+          719
+        ]
+      ],
+      "responsibility": "Stochastic CG 振荡器环形缓冲、H8 信号和 M15 订单模拟及回归。",
+      "checks": [
+        "核对右闭右标签聚合与已完成信号索引",
+        "核对环缓冲 warm-up、止损条件及订单通知",
+        "检查指标快照断言与 runonce 覆盖"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/bbroker.py",
+        "backtrader/feeds/pandafeed.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认独立缺陷；风险线以信号价而非成交价确定，属该模型口径需留意。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0057_0182_exp_colormetro_duplex.py",
+      "line_count": 697,
+      "sha256": "624759fe22238b18bca232b67121cae3e9bba207edc145756d374de62906d0a5",
+      "status": "reviewed",
+      "batch": "strategies12",
+      "read_ranges": [
+        [
+          1,
+          697
+        ]
+      ],
+      "responsibility": "ColorMETRO 双周期信号、反手订单、风险价格和迁移期回测回归。",
+      "checks": [
+        "核对双周期信号与订单处理",
+        "合成反手验证止损生命周期",
+        "检查迁移期指标断言"
+      ],
+      "callers_or_tests": [
+        "strategies12_repro_metro_reverse.py"
+      ],
+      "finding_ids": [
+        "strategies12-03"
+      ],
+      "conclusion": "旧交易结束通知清除反手新仓风险价格。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0156_0730_exp_weight_oscillator.py",
+      "line_count": 692,
+      "sha256": "99d194acdd49b2ec6147dec2aa07c0d8c42a5a31a33c826692fd542d68ed5194",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0040_0195_support_and_resistance_trader.py",
+      "line_count": 661,
+      "sha256": "7ad923609771f8d95bb59fd86c055e5c232c2c666e9ec5169adfc92a643a02ef",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0108_0345_exp_caudatexperiodcandle_tm_plus.py",
+      "line_count": 655,
+      "sha256": "099a500be5020b7fdf9b3dcb0cfec39d8a04d5826681366bb47ab82e11184751",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0016_1236_2mohlc.py",
+      "line_count": 646,
+      "sha256": "9f8f8a2cb3b310eb8ef6e887e68f82887973d3e16abfac4c892c54b4b17f340c",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0195_0974_lsma_angle.py",
+      "line_count": 627,
+      "sha256": "b3893f1f2946dbce283b4b2c950d63128b5be69cc697969f75595e5e74f4b8a4",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0284_1049_hlrsign.py",
+      "line_count": 621,
+      "sha256": "aadc4013e7f7be6d7f67bd4b5f03fc91955313e7187bae90c1f9b39e0d7a8db1",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0119_1140_ea_malr.py",
+      "line_count": 610,
+      "sha256": "482f492329ffa6ad2eb1a3de4925fcec75ddfd888eb2085136aa9f9b41503b80",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0004_quant_probability_ea.py",
+      "line_count": 599,
+      "sha256": "a023f3b03b01b68496a6cb5a6cbbd7c27e10562b32e7f90e9b2926aca12987c5",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0191_0272_ketty.py",
+      "line_count": 594,
+      "sha256": "9b10288934d4fb0d6c749f1949ad12b96b06da226de9a5d996a6834081923e82",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/test_0008_pairs_trading_strategy.py",
+      "line_count": 584,
+      "sha256": "9e6d35c80897970a6f43c3b3e76a6631b4b6ec98ea9e029e1bd17141f2d45701",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0082_0262_breadandbutter2.py",
+      "line_count": 578,
+      "sha256": "5724e8925d35c80038df8e6bc22ef9439728289e2c5e328d7b546694970efefa",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0061_0677_ema_cross.py",
+      "line_count": 571,
+      "sha256": "34a0c66c004d4de2073547ec014306d797768ae391f1404174e8a34fcddd5040",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0210_1164_gpftc_pivot_stop.py",
+      "line_count": 558,
+      "sha256": "ee6cf21d597d63a66576486ad5be2f4bbbe11f07d725a4e8376f1897c13f2651",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0223_0659_big_dog.py",
+      "line_count": 556,
+      "sha256": "fadea0cef52d11d8975f27db423f37bfa0906077ddb8c8cde71a2d520de6e268",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0043_0597_fractals_minimum_distance.py",
+      "line_count": 541,
+      "sha256": "936ca5a6ac1c97e7d1f7b5cc14f21868904d24663084131be46930de5ed6a273",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0012_trend_factor.py",
+      "line_count": 538,
+      "sha256": "c634cad915e4a6179b253143232194a2a873fb648e09de922e6560514b9f4c34",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0310_1258_brakeparb.py",
+      "line_count": 528,
+      "sha256": "fcf2f8063b888ecd479395db19ecba0a7fdf6f1f01ef479ef55149724911ca9d",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0021_0412_cultural_calendar_gold_strategy.py",
+      "line_count": 521,
+      "sha256": "d131d85684da5b4d476c227496fe6874c3962ebcf072520e085b2463b27c442c",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0196_0455_umnick_trader.py",
+      "line_count": 518,
+      "sha256": "19c0fc8a140051b36bd52301bf03c83ed1448fd7ff28bd252de6289efbac4f7b",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0030_unfilled_gap.py",
+      "line_count": 511,
+      "sha256": "f661ae96c70c166ac11cee412b03ee43ecb30dc2efb13af172f5754426dd7e07",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0003_0025_gold_paired_switching.py",
+      "line_count": 504,
+      "sha256": "772b33941dcb48ac3dfc372e3652a1b937eaaae79f8beb73384abf7a2dbaa448",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator_system/test_0016_macd_stochastic.py",
+      "line_count": 494,
+      "sha256": "e17c2db2f809d9160ff24e215b6f6b64f98a095a594b38f5e0ca421fce13aeba",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0141_1263_trend_continuation.py",
+      "line_count": 494,
+      "sha256": "1434eebd3947da2f1f1724708a548db961e43a5612526a478edb567f0986dcec",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0008_trend_following_macro_strategy.py",
+      "line_count": 481,
+      "sha256": "668f5ce339396679a89b3e945907b60dfaa4ea21fc93c951c130b506a96d0b25",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0084_0905_wprsisignal.py",
+      "line_count": 480,
+      "sha256": "bac0b6996831f09f16d1441b4035b2f1f035ad369cfd5e47de053e0171f56f3e",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0005_bond_risk_premium.py",
+      "line_count": 470,
+      "sha256": "4f866f6b3ed87dec9def9d4a9ba815b1f7db459458aca58856265a6f97da2ca0",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0152_0707_trend_catcher.py",
+      "line_count": 468,
+      "sha256": "0a1bd36ef869d267a5ffbec37e3189c2c5320fe0e8fa0ed70f649e242031718d",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0013_0281_composite_seasonal_strategy.py",
+      "line_count": 456,
+      "sha256": "33c0ba1cac3fc94918b5319c24cfa222a12b99ec3ca173ac2924cbd9ed9164de",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0271_0932_rsi_histogram.py",
+      "line_count": 453,
+      "sha256": "503e8129f86f97bd67940b96095269b78bd7e90b54a91465191388a3f52e0a0b",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0012_0302_adaptive_vix_ma.py",
+      "line_count": 449,
+      "sha256": "5f1605c5018256a3e53c5b59a59881b2ea5a842b9693003c3043e9b9ef98a90c",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0006_gold_commodity_trend.py",
+      "line_count": 439,
+      "sha256": "cbe69562754974e80db5b65738c47f2e4a46573865cf6aedcd9980a9e3d11202",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0266_0878_iwprsign.py",
+      "line_count": 437,
+      "sha256": "6e94bd0e9032dc9adce12e88b8cdfbd78d76731f9b10c4b46f4a27c3b456b584",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0316_1277_colorjvariation.py",
+      "line_count": 418,
+      "sha256": "95e933eb5173f602871b805c54d2d1313e59ff66ae38bb221b9f6b427aa38d6a",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0003_gold_event_momentum_reversal.py",
+      "line_count": 411,
+      "sha256": "68a647e6b7855fee1391fb15ca711d5cfb6345dbe7aebb3ea63352d88c9b8166",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_90_forex_ema_strategy.py",
+      "line_count": 390,
+      "sha256": "5629ff113043d9bd480abf7db9fb5585643e7d4b7486cd765e2a4e2d98e63256",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/test_0016_0726_zerolagea_aip_v0_0_4.py",
+      "line_count": 351,
+      "sha256": "3206f38a59dc29c55bef286212dadf5291479ac908f183a82bb0de5d29b7e4fe",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_17_cb_monday_strategy.py",
+      "line_count": 304,
+      "sha256": "5510813b89be708a587e25eee427e899bb63c87decf66e1f937cbaec2ad4ad5c",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0062_0685_rabbit3.py",
+      "line_count": 276,
+      "sha256": "adfd88e974482b7010aa00ee7d6018a46b3f19d0c200270fb890a3b9e445d6c6",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_91_hma_multitrend_strategy.py",
+      "line_count": 239,
+      "sha256": "8fadc0fa7fb75f1dd7d151d467f6cf85fd4c81ac38bede4c5bd3251b3f32939e",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_72_triple_cross_strategy.py",
+      "line_count": 238,
+      "sha256": "d6127eb6ad76f0a2cfa53deb803014718a64b690ff7cdcaca0dbbd036bdba21d",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0268_0925_cci_histogram.py",
+      "line_count": 199,
+      "sha256": "ba26b83f9b5760b8d037b67dfbc22bcfc55731d393d4f96a467e544c694de3be",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0024_rut_spx_divergence.py",
+      "line_count": 198,
+      "sha256": "76009dcbd83434fec25038965d136700639d3e21fc76ef59c05d41c8a1f9c2ea",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0149_1285_rsi_cci.py",
+      "line_count": 135,
+      "sha256": "3ee8a76337d17b264d30d805e20de7595914c2add5a904c10316745d7f93343a",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    },
+    {
+      "path": "tests/functional/strategies/time_based/test_0201_self_similarity.py",
+      "line_count": 66,
+      "sha256": "76f573337fbd251e2cd339b776ed02b03a9550979105ed4bf315420d6777e788",
+      "status": "excluded_by_user",
+      "batch": "strategies12"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategies12-01",
+      "title": "三指标策略以同根完整 OHLC 计算信号并在该根开盘成交",
+      "path": "tests/functional/strategies/multi_indicator_system/test_0008_three_indicators.py",
+      "start_line": 395,
+      "end_line": 396,
+      "severity": "high",
+      "category": "test",
+      "trigger": "执行该策略/回测，以 cheat_on_open=True 调用 next_open；信号使用当前完整 K 线计算。",
+      "call_chain": "build_signal_frame 当前 high/low/close 生成 macd、stochastic、RSI → ThreeIndicatorsFeed 注入同 bar 信号 → next_open 读 [0] → order_target_size 同 bar 开盘成交。",
+      "evidence": "替换数据加载为纯 DataFrame，前 9 根相同且第 10 根开盘均 100；仅将该根未来 close 从 90 改成 110，真实 build_signal_frame 的信号改变，110 场景在同根开盘 100 成交。",
+      "impact": "回测可利用开盘时尚未知的收盘、高低和派生指标，固定指标断言锁定带前视的收益和交易。",
+      "fix": "在开盘交易时使用前一根已完成 bar 的指标/信号，或等当前 bar 完成后在下一可交易开盘执行，并对应调整数据时间。",
+      "acceptance": "两组仅当前 bar 未结束的 OHLC 不同的输入，在同一开盘前决策一致；当前 bar 完成后信号仅在后续时点可用。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies12_repro_three_indicator.py"
+    },
+    {
+      "id": "strategies12-02",
+      "title": "三指标 stochastic 对平价区间触发 pandas DataError",
+      "path": "tests/functional/strategies/multi_indicator_system/test_0008_three_indicators.py",
+      "start_line": 209,
+      "end_line": 212,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "连续至少 k_period 根 high 等于 low 造成最高价等于最低价，默认 SMA 平滑。",
+      "call_chain": "compute_stochastic_signal 将零 spread 替换为 pd.NA → raw_k 成 object → moving_average 的 rolling.mean 尝试浮点转换。",
+      "evidence": "当前 conda pandas 以 high=low=close=100 的两行和 k_period=2 等配置运行真实函数，抛 pandas.errors.DataError: No numeric types to aggregate；正常分支预期末尾 fillna(50)。",
+      "impact": "平价或无波动的合法行情使该策略的回测中断，而非按函数约定用中性值。",
+      "fix": "使用浮点 NaN 或兼容的 nullable 数值计算，并明确零范围对应的中性策略。",
+      "acceptance": "覆盖全平、单窗口平价与正常窗口；输出数值 dtype、无异常且零范围按约定中性。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies12_repro_stochflat.py"
+    },
+    {
+      "id": "strategies12-03",
+      "title": "ColorMETRO 反手新仓的止损被旧交易关闭回调清空",
+      "path": "tests/functional/strategies/mean_reversion/test_0057_0182_exp_colormetro_duplex.py",
+      "start_line": 451,
+      "end_line": 452,
+      "severity": "high",
+      "category": "test",
+      "trigger": "策略已有多头或空头，反向信号在同一周期提交平仓和反向开仓。",
+      "call_chain": "next 同时提交平仓及反向订单 → 新仓成交并设置风险水平 → notify_trade 收到旧交易 isclosed，调用 _clear_risk_levels。",
+      "evidence": "合成两 feed 信号先买入 0.1，再反向开空；成交后空头止损曾为 110，旧多头 closed 通知后空头仍为 -0.1 且 stop/take 均为 None，后续 bars 未恢复。",
+      "impact": "该策略回测中反手后的新仓不再触发配置的止损止盈；固定回归数值可能锁定这一行为。",
+      "fix": "按订单/交易身份管理风险状态，旧交易关闭只清除属于它的水平，新仓成交后保留对应保护。",
+      "acceptance": "合成多转空、空转多以及仅平仓场景，核对每笔成交后的新仓止损止盈，之后价格触及确实触发退出。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies12_repro_metro_reverse.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/strategies12_repro_three_indicator.py",
+      "result": "真实信号构造在 11:30 close=110 的同一根开盘 100 成交；仅内存数据。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/strategies12_repro_stochflat.py",
+      "result": "复现 pandas DataError。"
+    },
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/strategies12_repro_metro_reverse.py",
+      "result": "空头反手成交后旧交易回调清除 stop/take；合成信号。"
+    }
+  ],
+  "gaps": [
+    "用户要求停止审核 tests 文件；未审核文件按 excluded_by_user 标记。"
+  ]
+}

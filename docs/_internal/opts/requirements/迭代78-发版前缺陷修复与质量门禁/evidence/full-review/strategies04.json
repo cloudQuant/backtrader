@@ -1,0 +1,677 @@
+{
+  "batch": "strategies04",
+  "baseline": "cf429d5aa",
+  "status": "stopped_by_user_scope_change",
+  "files": [
+    {
+      "path": "tests/functional/strategies/trend_following/test_0021_0157_bago_ea.py",
+      "sha256": "240387c62e431fa2003e17bbb21d41d04e1e5fcaf2f3c649c840f5b685b48629",
+      "line_count": 901,
+      "read_ranges": [
+        [
+          1,
+          901
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Vegas EMA/RSI 隧道趋势交易回归",
+      "checks": [
+        "检查逐次聚合、历史指标与买卖及分批止损、交易计数；断言固定期末指标并只测 runonce"
+      ],
+      "callers_or_tests": [
+        "文件内 pytest 入口与 build_cerebro / extract_metrics"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；无单独确认问题。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0219_1222_color_stoch_nr.py",
+      "sha256": "e57a431302d9593b6811a2ff1bf3e0a776a108dc6dbcf7f0ca44d9064d3879ba",
+      "line_count": 749,
+      "read_ranges": [
+        [
+          1,
+          749
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "M15/H4 随机震荡方向回归",
+      "checks": [
+        "检查按过去窗口反向迭代与高周期时间戳、同周期平反向、止损与固定回归基线；仅 runonce"
+      ],
+      "callers_or_tests": [
+        "文件内 pytest 入口与 build_cerebro / extract_metrics"
+      ],
+      "finding_ids": [
+        "strategies04-01"
+      ],
+      "conclusion": "同样以含未平仓 total.total 计算胜率；见 strategies04-01。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0299_1237_2pb_ideal_ma.py",
+      "sha256": "e59c17dd7aaa7984bbe3007de7fee14ba0902916a57c1b0efd3c7ddd66c15b2e",
+      "line_count": 729,
+      "read_ranges": [
+        [
+          1,
+          729
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "多周期双自适应均线交叉回归",
+      "checks": [
+        "检查递归平滑、闭合高周期、反转和限价退出、指标 hook 及固定基线；仅 runonce"
+      ],
+      "callers_or_tests": [
+        "文件内 pytest 入口与 build_cerebro / extract_metrics"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；无单独确认问题。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0288_1070_blauhlm.py",
+      "sha256": "df32c3cb736c6b95cb327f6d23accb3e0c5d824dcdcddb742f68e963ace286f4",
+      "line_count": 705,
+      "read_ranges": [
+        [
+          1,
+          705
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "M15/H4 BlauHLM 平滑与风险退出回归",
+      "checks": [
+        "检查历史计算、订单状态、bar 索引、指标汇总与固定回归值"
+      ],
+      "callers_or_tests": [
+        "本文件 test_289_0288_1070_blauhlm"
+      ],
+      "finding_ids": [],
+      "conclusion": "全文检查；无独立确认问题。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0015_dual_momentum_strategy.py",
+      "sha256": "15735b4592954f4fb584f971fa3856a2e5beaf36e66e5ba372329e5812e791dd",
+      "line_count": 694,
+      "read_ranges": [
+        [
+          1,
+          694
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "月度双动量资产选择与回归",
+      "checks": [
+        "检查月末收益、延迟持仓选择、仓位与胜率计算、基线断言"
+      ],
+      "callers_or_tests": [
+        "本文件 test_15_0015_dual_momentum_strategy; 合成真实 extract_metrics probe"
+      ],
+      "finding_ids": [
+        "strategies04-01"
+      ],
+      "conclusion": "月度目标使用前月信号；期末未平仓被计入胜率分母，见 strategies04-01。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0297_1097_fisher_cg_oscillator.py",
+      "sha256": "bc18487acb9f5e053f66038a0592576ee5df4b78f023124c6148a49195604e74",
+      "line_count": 681,
+      "read_ranges": [
+        [
+          1,
+          681
+        ]
+      ],
+      "status": "reviewed",
+      "responsibility": "Fisher CG H8 信号及 M15 风险退出回归",
+      "checks": [
+        "检查历史窗口、历史回读与期末交易统计和固定基线"
+      ],
+      "callers_or_tests": [
+        "本文件 test_298_0297_1097_fisher_cg_oscillator"
+      ],
+      "finding_ids": [
+        "strategies04-01"
+      ],
+      "conclusion": "胜率同样使用含一笔未平仓的 total.total，见 strategies04-01。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0308_1158_divergence_trader.py",
+      "sha256": "96ee0a3e5421f36d8eaebe6f9a1998b7058afb4cae69e37482fce8072f1b5f0a",
+      "line_count": 659,
+      "read_ranges": [
+        [
+          1,
+          330
+        ]
+      ],
+      "status": "excluded_by_user",
+      "responsibility": "均线偏离信号内联回归",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "只读到第 330 行，按最新用户指令停止，其余未审。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0186_0951_kalmanfiltercandle.py",
+      "sha256": "deb82f615bba42c012d001c77e14686ce7e64118c1ecc922634cfa8f2306de62",
+      "line_count": 648,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0019_0019_ka_gold_bot_mt5.py",
+      "sha256": "49f306740c4e05ab818dc507bc30858e790d392d4879d733d4f7d8ecb412bd85",
+      "line_count": 635,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0238_0369_ea_stochastic.py",
+      "sha256": "1dabd043e3fb374e2f4f75e81fb017f2af5970533dba702d4476827885dfad29",
+      "line_count": 626,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/volatility_systems/test_0023_0105_band_r_squared.py",
+      "sha256": "c1c85d47f0d56af5ca44759fe5483049b3810267df64426940f0f564e45bb678",
+      "line_count": 615,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0030_0317_dematus.py",
+      "sha256": "9965187830d3516c86c216e3858acaec115423f661c73959b177d86b5c9b2bb8",
+      "line_count": 604,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0096_0291_forex_fraus_m1.py",
+      "sha256": "5d3d9621e069651118e099732051b2248babbc53b6afb1abc4efa16bb96d53b6",
+      "line_count": 596,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0144_0639_exp_cgoscillator_x2.py",
+      "sha256": "6357b037fb063a795a84c8ea52df8585fa94c04c45699b7f9439f6108b67859e",
+      "line_count": 588,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0052_0172_exp_timezonepivotsopensystem.py",
+      "sha256": "70309efe1d4dd1b2cb5e38bd711836037b724949b1a461d87e1bbe9cfda8e489",
+      "line_count": 586,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/test_0034_1255_blaucmomentum.py",
+      "sha256": "bce793aaec26a4727b556d36191ef49d9e7468f1278bbf4d6bfece46862090f5",
+      "line_count": 580,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0280_1142_smatf.py",
+      "sha256": "d1eafa0c51e1889b0e4c7373a4220298ec8eee52a6f3d8686a711fee2bbda8cd",
+      "line_count": 567,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/calendar_effects/test_0023_0079_rate_hike_cycle_gold.py",
+      "sha256": "6b4a9ededfbd3afea2aa4e6db473aeefa357e4f01bc471c384a402b9599547e4",
+      "line_count": 561,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0006_0510_n_candles_v5.py",
+      "sha256": "6b7dc177b9b76b6747d4bfdf67b74aba1f1ee4dce3daa9325afbc6dff6ecaa44",
+      "line_count": 554,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0242_0757_expert_macd_eurusd_1_hour.py",
+      "sha256": "ef5df6ca8cb527dc3928e4b37ed09ab0ac6dafb89d97697cacbf31fbfae39c9d",
+      "line_count": 544,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_86_sunrise_ema_crossover_strategy.py",
+      "sha256": "3c1cbef343d140cce5bdd279074327aefb8e95018ad05ba3933d2e020d22d5f7",
+      "line_count": 535,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0005_0495_doji_trader.py",
+      "sha256": "3b34216107b7bebbfeb40aa3581d457d33311bf0144942ead7d31f538cef722c",
+      "line_count": 529,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0009_dual_asset_leveraged_portfolio.py",
+      "sha256": "7b3f0ac54ddecd151f2ffe321525a1eb3fa8d9c307c7ea0318dd778b4adc4f9f",
+      "line_count": 524,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0023_0200_xfisher_org_v1.py",
+      "sha256": "744ca1718d0b6d30efa6383f6fefdf61e46292eb2b9e70c26a0e025fcf76a23f",
+      "line_count": 516,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0122_1165_tradechannel.py",
+      "sha256": "c0a197a2578e4eefd78e84e17867ab5482cd856cb9261e7039ffc4addb12dbcd",
+      "line_count": 510,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0012_0617_candle.py",
+      "sha256": "b0db7383d904b9b3088e0186d3916ba4923b388c54b6a08ff0422433c88a2f72",
+      "line_count": 504,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0009_0587_eveningstar.py",
+      "sha256": "a234593c66d050828b3815b6697cb5d0fef263f63e3a6cd6b62f96d04f8bc3dc",
+      "line_count": 495,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/carry_trading/test_0004_0394_commodity_carry_strategy.py",
+      "sha256": "0b6b93aca9672b09601c91fa88568f45103fe2a6845002396831b0a78bfcb361",
+      "line_count": 491,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0032_0363_two_ma_bunny_cross_expert.py",
+      "sha256": "faad6d316bbf040725af970d965a4de27e83387a47ae3cb9c4d1f62234ed2932",
+      "line_count": 487,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0022_adaptive_asset_allocation_strategy.py",
+      "sha256": "44c252c1978f24a2b618217ca95e6f023512e65b2e55402e543c67220ddf6e49",
+      "line_count": 474,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0007_permanent_portfolio.py",
+      "sha256": "e94050f621c70aef55df9f611f22432487e045238c01145ea7b11fbc18284277",
+      "line_count": 473,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0007_gold_market_reversal.py",
+      "sha256": "8c8210df60e8c73369e384d8785a84918a90bdbff3327192749a1c773dee45ba",
+      "line_count": 466,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/others/test_0052_kelly_optimal_f_strategy.py",
+      "sha256": "1748575f87c7565698bcddc410ca83cdaaa851a5423267e151059b9f52855246",
+      "line_count": 457,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0117_1128_macd_waterline_cross_expectator.py",
+      "sha256": "4514f3185e56dbd6dc434cc3c4e2fad359fa382bae2e1cec9f51449867db0191",
+      "line_count": 454,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/asset_allocation/test_0012_hierarchical_risk_parity.py",
+      "sha256": "6b18db1ce41085c9f3c5de04e2992d06ba0ecb43fde845b661d0ad0aaeca86c3",
+      "line_count": 445,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0195_0454_macd_simple_reshetov.py",
+      "sha256": "cb4cc69952dde5934bbc2af33a0123ea07979e5d0c967efe813c9c0b506dd519",
+      "line_count": 444,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0127_1192_bb_dema.py",
+      "sha256": "1ccc9a74b82e16b221196332528782eec771c4ca03f945c05925a08fd162fdb0",
+      "line_count": 429,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0054_0644_brakeout_trader.py",
+      "sha256": "0457dd0fd1bbc6ad0fa48a3aa3429aa50739107a920effbddb65c42a2fb36da3",
+      "line_count": 427,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0005_holiday_reversal.py",
+      "sha256": "39201002d52c894ada0fd31774a5cf2c0eea0169719871138e3697822adf5c79",
+      "line_count": 402,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/test_0001_gold_momentum_mean_reversion.py",
+      "sha256": "6f3544c32f54865bc4b19c252c5bbb63d912c17f632959170432bb0cddb724e7",
+      "line_count": 400,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/test_106_parabolic_sar_strategy.py",
+      "sha256": "59876fa30877bf9ff1b72ce2a7fd9c63081e32db3cd9679ad390374c2289ef2e",
+      "line_count": 328,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/test_0001_probit_risk_modeling_gold.py",
+      "sha256": "eb27b3740ca3f9d665fbd6de27133a20e51f5e21411a33abb3451af03bbc1ef5",
+      "line_count": 314,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/test_0018_0061_ema_rsi_risk_ea.py",
+      "sha256": "d5bab283d1686777bc0a30c189bdea7b4d34db13d6167b9d421040fe0a3c95c8",
+      "line_count": 284,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/price_patterns/test_0003_0344_exp_xperiodcandle.py",
+      "sha256": "1c732d5b7448c05ca36e52909ff2fbf2f35acd5f46a91790280dd6f4a7164b0c",
+      "line_count": 241,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/misc/test_47_slippage_strategy.py",
+      "sha256": "41a0838fc346ad0913fbb3a0e4052bce62169fe1fa908e8d81cadef70efc96c6",
+      "line_count": 235,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/order_types/test_42_stoptrail_strategy.py",
+      "sha256": "db4663b96534b7b392df6e4245e3a20a8c33ae1312b7a0c9188660fd2bc6d800",
+      "line_count": 204,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/test_109_ultimate_oscillator_strategy.py",
+      "sha256": "7792de9adcfff34c74e29ad7142e29067fcff887cd0f10a20cf8034ce28ee73f",
+      "line_count": 191,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/test_0008_gold_strategy_lifecycle.py",
+      "sha256": "8b4913a07d64ce317eafdbefa5ce18debf981ddd84c9a4001f0409b58713fd47",
+      "line_count": 161,
+      "read_ranges": [],
+      "status": "excluded_by_user",
+      "responsibility": "",
+      "checks": [],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "按最新用户指令排除，未读取。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "strategies04-01",
+      "title": "包含未平仓的交易数被用作胜率分母",
+      "path": "tests/functional/strategies/momentum/test_0015_dual_momentum_strategy.py",
+      "start_line": 520,
+      "end_line": 523,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "回测结束仍有未平仓 Trade 时，提取并断言胜率。",
+      "call_chain": "test_15_0015_dual_momentum_strategy → Cerebro.run → TradeAnalyzer → extract_metrics；第 549 行用 won / total.total。",
+      "evidence": "合成 analyzer: total.total=2、total.closed=1、total.open=1、won.total=1，真实 extract_metrics 返回 50%，已平仓胜率应为 100%。原测试基线显示 total=7、won=2、lost=4，实际只关闭 6，仍断言 2/7=28.5714%。ColorStochNR 测试同类错误，见 test_0219_1222_color_stoch_nr.py:631,654，基线 total=332、won=121、lost=210。",
+      "impact": "测试固定和验证了低估胜率的错误口径，并将未完成交易计入结果；本项仅针对测试样例指标，未发现框架 TradeAnalyzer 有错。",
+      "fix": "明确区分已开仓总数、已平仓总数；胜率使用 closed 作为分母并定义无已平仓结果；重新审核所有受影响固定值。",
+      "acceptance": "覆盖一赢一未平仓、一赢一亏、无已平仓以及零盈利平仓，核对 won、lost、closed、open 与胜率；对固定回归基线独立重算。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/strategies04_winrate_probe.py"
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/strategies04_winrate_probe.py",
+      "result": "真实函数对合成 1 赢已平仓+1 未平仓返回胜率 50%，按已平仓口径应为100%。"
+    }
+  ],
+  "gaps": [
+    "用户要求停止审查 tests 文件；仅保留停止前完成的文件和证据，其他文件按要求排除，0308 仅读 1–330 行。"
+  ]
+}

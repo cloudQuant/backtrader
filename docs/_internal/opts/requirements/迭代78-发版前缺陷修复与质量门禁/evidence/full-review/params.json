@@ -1,0 +1,673 @@
+{
+  "batch": "params",
+  "baseline": "cf429d5aa",
+  "status": "complete",
+  "files": [
+    {
+      "path": "backtrader/metabase.py",
+      "line_count": 1804,
+      "sha256": "d28e098e66891b0a9cd55e3857030e23d24f1df5cfb80371d9a666bfcb865a8d",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          1804
+        ]
+      ],
+      "responsibility": "框架参数派生、实例构造、owner 与绘图辅助",
+      "checks": [
+        "参数声明 MRO 合并、初始化包装、实例参数赋值、owner 栈与 factory 生命周期",
+        "可变默认值共享及有默认值的位置参数丢失已复现"
+      ],
+      "callers_or_tests": [
+        "backtrader/lineseries.py:1708",
+        "backtrader/linebuffer.py:1593"
+      ],
+      "finding_ids": [
+        "params-01",
+        "params-02"
+      ],
+      "conclusion": "参见关联问题"
+    },
+    {
+      "path": "backtrader/mixins/__init__.py",
+      "line_count": 21,
+      "sha256": "3326f72985bad1157ea7f6726eaa56037d5f8be3498af80f7123defd71d54725",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "responsibility": "单例 mixin 的包导出",
+      "checks": [
+        "导出名称与具体实现对应"
+      ],
+      "callers_or_tests": [
+        "backtrader/store.py:23"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认需报告的问题"
+    },
+    {
+      "path": "backtrader/mixins/singleton.py",
+      "line_count": 118,
+      "sha256": "07fd414a3132dba25dd8188ef648e83ecf184e516512808956108d77e0e81838",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "responsibility": "基于弱引用的逐类单例 mixin",
+      "checks": [
+        "检查实例创建、弱引用寿命、重置及线程锁；重复实例初始化的约束仅在直接使用的具体类成立"
+      ],
+      "callers_or_tests": [
+        "backtrader/store.py:23"
+      ],
+      "finding_ids": [],
+      "conclusion": "未确认需报告的问题"
+    },
+    {
+      "path": "backtrader/parameters.py",
+      "line_count": 2396,
+      "sha256": "95be04f3b2ef65a341ccc353f2f55d7b5b7e2c460022f722b9d18482b76f1af1",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          2396
+        ]
+      ],
+      "responsibility": "参数描述符、值管理器、兼容访问器和参数化基类",
+      "checks": [
+        "检查类型与值校验、继承和缓存、事务、参数封装及实例默认值",
+        "核实 constructor/update 与 descriptor 赋值之间的转换、校验差异"
+      ],
+      "callers_or_tests": [
+        "backtrader/cerebro.py:424",
+        "backtrader/comminfo.py:25",
+        "tests/unit/core/test_parameter_system.py"
+      ],
+      "finding_ids": [
+        "params-03",
+        "params-04",
+        "params-05"
+      ],
+      "conclusion": "参见关联问题"
+    },
+    {
+      "path": "tests/unit/core/test_core_deep_coverage.py",
+      "line_count": 1548,
+      "sha256": "0dbe96aba9ce5b0efe16b15504b5aa8e035efa06743104e4282442d72af94d75",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          1548
+        ]
+      ],
+      "responsibility": "使用合成行情验证线系统、策略、多数据、指标与执行路径",
+      "checks": [
+        "逐项核对运行模式、回调、数据线和断言；多数只断言执行/计数，不能证明数值正确",
+        "多数据时钟测试含明确事件和模式对照；部分测试名称不匹配实测断言"
+      ],
+      "callers_or_tests": [
+        "backtrader.lineiterator",
+        "backtrader.lineseries",
+        "backtrader.linebuffer"
+      ],
+      "finding_ids": [],
+      "conclusion": "该文件大多数为运行冒烟，不作为数值正确性的证据。"
+    },
+    {
+      "path": "tests/unit/core/test_parameter_inheritance.py",
+      "line_count": 1017,
+      "sha256": "44664eb6b5713d94f9091571db646a5e0888414acad7481631b83b8b7f4a7f48",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          1017
+        ]
+      ],
+      "responsibility": "参数化基类的多层、菱形继承、覆盖、锁组和历史测试",
+      "checks": [
+        "核对 MRO 冲突、校验器覆盖、初始化与锁等断言；未覆盖多实例可变值及字符串规范化"
+      ],
+      "callers_or_tests": [
+        "backtrader.parameters.ParameterizedBase"
+      ],
+      "finding_ids": [
+        "params-01",
+        "params-03"
+      ],
+      "conclusion": "所核对断言大多有具体结果；未覆盖关联问题。"
+    },
+    {
+      "path": "tests/unit/core/test_parameter_performance.py",
+      "line_count": 1006,
+      "sha256": "32e4cfa8310f4d311b20f5e6376d1b699649a49024ef47e2dc0231cc94ed2728",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          1006
+        ]
+      ],
+      "responsibility": "参数访问、初始化、内存、继承和缓存微基准",
+      "checks": [
+        "检查测量对象、计时条件、时长阈值和 skip；缓存基准两组均已预热",
+        "检查多实例共享 descriptor 的断言只覆盖描述符身份，未保证可变默认值独立"
+      ],
+      "callers_or_tests": [
+        "backtrader.parameters.ParameterManager.get",
+        "backtrader.parameters.ParameterizedBase"
+      ],
+      "finding_ids": [
+        "params-01",
+        "params-06"
+      ],
+      "conclusion": "测量仅为本机阈值；缓存命中效益的基准不能检测缓存消失。"
+    },
+    {
+      "path": "tests/unit/core/test_enhanced_parameter_manager.py",
+      "line_count": 934,
+      "sha256": "aaff452bc647a3e10d021563aacf8d3bbc91e07b026bf0b1c621b57452950aba",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          934
+        ]
+      ],
+      "responsibility": "ParameterManager 锁、分组、继承、惰性默认、事务、依赖及复制测试",
+      "checks": [
+        "逐项检查现有断言及被测方法，批次仅覆盖预校验，未检查 validate_all=False 或带校验器的初始值",
+        "事务断言验证值和回调，未校验回滚历史；复制测试只用不可变数值"
+      ],
+      "callers_or_tests": [
+        "backtrader.parameters.ParameterManager"
+      ],
+      "finding_ids": [
+        "params-04"
+      ],
+      "conclusion": "现有测试不覆盖关联验证绕过。"
+    },
+    {
+      "path": "tests/unit/core/test_parameter_system.py",
+      "line_count": 785,
+      "sha256": "428b5b9ee69a14c725ebab83419aaa2b93c7b20b7483fb154059b744f399c978",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          785
+        ]
+      ],
+      "responsibility": "descriptor、manager、legacy schema 与验证器合同测试",
+      "checks": [
+        "对照直接 descriptor 数值转换与实例初始化测试，后者仅用正确类型；未比较 constructor、p 写入和直接赋值",
+        "核对 pickle、schema、继承与异常断言"
+      ],
+      "callers_or_tests": [
+        "backtrader.parameters.ParameterDescriptor",
+        "backtrader.parameters.LegacyParamsSchema"
+      ],
+      "finding_ids": [
+        "params-03",
+        "params-04"
+      ],
+      "conclusion": "测试覆盖数值直接赋值转换，但未捕获参数初始化和 accessor 的转换不一致。"
+    },
+    {
+      "path": "tests/unit/core/test_parameterized_base.py",
+      "line_count": 705,
+      "sha256": "749d68716e43e47e14291449f481b975c1cbabec45f5bc29c1025a089e282097",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          705
+        ]
+      ],
+      "responsibility": "ParameterizedBase 描述符、初始化、错误、继承与兼容桥单元测试",
+      "checks": [
+        "required=True 测试总是提供参数；验证器范围测试覆盖显式无效值，未检查缺省必需参数",
+        "检查 legacy 转换、拷贝、信息与锁断言"
+      ],
+      "callers_or_tests": [
+        "backtrader.parameters.ParameterizedBase",
+        "backtrader.parameters.ParameterDescriptor"
+      ],
+      "finding_ids": [
+        "params-05"
+      ],
+      "conclusion": "未测试未提供 required 参数，现有对象可以构造为无效状态。"
+    },
+    {
+      "path": "tests/unit/core/test_quality_improvements_v5.py",
+      "line_count": 294,
+      "sha256": "7a4e58bfa29a75aa57dfcbfc4971a119f48c979d233eac2a678907dbd1d0be1c",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          294
+        ]
+      ],
+      "responsibility": "订单哈希/状态、SQN、Writer 容错测试",
+      "checks": [
+        "逐项检查订单状态/引用及 Writer 断言；SQN 两个主用例自己重写计算而未调用被测类"
+      ],
+      "callers_or_tests": [
+        "backtrader.order.OrderBase",
+        "backtrader.analyzers.sqn.SQN.stop",
+        "backtrader.writer.WriterFile.stop"
+      ],
+      "finding_ids": [
+        "params-07"
+      ],
+      "conclusion": "参见关联测试问题。"
+    },
+    {
+      "path": "tests/unit/core/test_strategy.py",
+      "line_count": 260,
+      "sha256": "d29e56cf42378b2dca51fb9e83a921518f41149491708f8898b2d53509a570d6",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          260
+        ]
+      ],
+      "responsibility": "真实 CSV 离线策略、双数据源与参数优化测试",
+      "checks": [
+        "核对结果、数据和优化计数；多数据及优化测试未验证每次参数与数值结果"
+      ],
+      "callers_or_tests": [
+        "backtrader.Cerebro",
+        "backtrader.Strategy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对断言及证据范围。"
+    },
+    {
+      "path": "tests/unit/core/test_functions.py",
+      "line_count": 239,
+      "sha256": "42da7847087eac063dfc4dd4c533a85d74850b433429fad2c3a794f7ee639fdf",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          239
+        ]
+      ],
+      "responsibility": "线运算 And、Or、If、Max、Min 的离线策略冒烟",
+      "checks": [
+        "And/Or 只检查非 None，If 只检查输出集合、Max/Min 只比较大小；没有逐 bar 数学基准"
+      ],
+      "callers_or_tests": [
+        "backtrader.functions"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对断言及证据范围。"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_periodset.py",
+      "line_count": 227,
+      "sha256": "b2cec741366cb57f2aef57445eb35a3001d86f8112222832543df5aa461c3f53",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          227
+        ]
+      ],
+      "responsibility": "Strategy._periodset 的模拟多时钟和遍历测试",
+      "checks": [
+        "核对共享未哈希对象访问次数、动态 Feed 迭代和异常传播；限定为合成对象测试"
+      ],
+      "callers_or_tests": [
+        "backtrader.strategy.Strategy._periodset"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对断言及证据范围。"
+    },
+    {
+      "path": "tests/unit/core/test_utils.py",
+      "line_count": 188,
+      "sha256": "19028a471510e1f69692ea41f6c41a8edab2ce265a38f3210afb0532aa48c451",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          188
+        ]
+      ],
+      "responsibility": "日期转换、自嵌套字典及离线策略集成",
+      "checks": [
+        "核对年月日与字典值断言；策略只检查日期类型，非逐时精度验收"
+      ],
+      "callers_or_tests": [
+        "backtrader.utils.date2num",
+        "backtrader.utils.AutoDict"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对断言及证据范围。"
+    },
+    {
+      "path": "tests/unit/core/test_state_free_backbroker.py",
+      "line_count": 153,
+      "sha256": "bca478833b045974e463e5d702e979616eb23d473099c11cb9874412cc3b851f",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "responsibility": "离线 BackBroker 不依赖策略状态目录的回归",
+      "checks": [
+        "核对临时目录访问、拒绝旧参数、子进程屏蔽导入与成交资金持仓断言；无实盘"
+      ],
+      "callers_or_tests": [
+        "backtrader.brokers.BackBroker",
+        "backtrader.Cerebro"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    },
+    {
+      "path": "tests/unit/core/test_observer_store_data_bridge.py",
+      "line_count": 143,
+      "sha256": "274a07ca6b539c727e057081adf6f6a2300d42af892a158f3a27057e767d12a3",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          143
+        ]
+      ],
+      "responsibility": "用假 Store/Data 验证策略和观察器通知转发与去重",
+      "checks": [
+        "核对事件身份、状态和通知数量；均为合成假对象"
+      ],
+      "callers_or_tests": [
+        "backtrader.cerebro.Cerebro._storenotify",
+        "backtrader.cerebro.Cerebro._datanotify"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    },
+    {
+      "path": "tests/unit/core/test_position.py",
+      "line_count": 128,
+      "sha256": "fb7a4b845f544157f80bd4b0dac18a0a98764cfebd8921d34c350e6e95d3321a",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "responsibility": "持仓增减及反向翻转测试",
+      "checks": [
+        "核对数量、成本、开平量逐步断言"
+      ],
+      "callers_or_tests": [
+        "backtrader.position.Position.update"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    },
+    {
+      "path": "tests/unit/core/test_param_manager.py",
+      "line_count": 112,
+      "sha256": "a1db66a3d4aaec0c5e63b7b02cd7d8f09ef835de230c1d28bdbb4fcb3d4910db",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "responsibility": "CommInfoBase 参数管理器打印诊断",
+      "checks": [
+        "仅打印状态，没有行为断言；说明自身为诊断而非强验证"
+      ],
+      "callers_or_tests": [
+        "backtrader.comminfo.CommInfoBase"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    },
+    {
+      "path": "tests/unit/core/test_metaclass.py",
+      "line_count": 97,
+      "sha256": "f34de951cee09a3ba94e840de3f17d00a373fc6581f693c508f0c2860c699f26",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "responsibility": "frompackages 继承的构造冒烟",
+      "checks": [
+        "只构造测试类，不断言符号值；用户批准破坏式 metaclass 移除不单独报兼容缺口"
+      ],
+      "callers_or_tests": [
+        "testcommon.SampleParamsHolder"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    },
+    {
+      "path": "tests/unit/core/test_to_numpy.py",
+      "line_count": 49,
+      "sha256": "de3224ac334d747e83ffc95fb78820a6488a470cbf1e3cd40858f2bdd933f79b",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "responsibility": "pandas DataFrame 与 numpy 的简单转换测试",
+      "checks": [
+        "精确断言两个数组一致，但只验证第三方行为"
+      ],
+      "callers_or_tests": [
+        "pandas.DataFrame.to_numpy"
+      ],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    },
+    {
+      "path": "tests/unit/core/__init__.py",
+      "line_count": 1,
+      "sha256": "87674a0a181bcd23ba93c3a45a5f9d3fc12402783e98e48ec2bba31842bc34ee",
+      "status": "reviewed",
+      "batch": "params",
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "responsibility": "core 测试包标记",
+      "checks": [
+        "仅包含文档字符串，无运行行为"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "已核对具体测试断言及其证据边界。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "params-01",
+      "title": "可变参数默认值在不同实例之间共享",
+      "path": "backtrader/metabase.py",
+      "start_line": 1319,
+      "end_line": 1324,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "两个 ParamsMixin 子类实例使用同一列表或字典类型的参数默认值，任一实例原位修改。",
+      "call_chain": "LineSeries 和 LineActions 继承 ParamsMixin；ParamsMixin.__new__ 从类级参数 schema 取默认引用并设置到每个实例。",
+      "evidence": "源码运行：X.params=((\"a\",[]),)，x=X(); y=X(); x.p.a.append(42) 后 y.p.a=[42] 且两者同一对象；现有 KST 参数 rfactors 也以列表声明。",
+      "impact": "一个实例的原位修改污染其他实例及后续实例的默认值，可能改变策略或指标设置。",
+      "fix": "参数默认值按实例安全复制，明确不可复制对象或显式共享对象的处理合同，覆盖 ParamsMixin 与 ParameterizedBase 两条路径。",
+      "acceptance": "构造同类多个实例，覆盖嵌套可变值、显式传值、类级默认值不变及不可复制默认对象处理。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "params-02",
+      "title": "参数 mixin 丢弃有默认值的构造位置参数",
+      "path": "backtrader/metabase.py",
+      "start_line": 1155,
+      "end_line": 1159,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "ParamsMixin 子类定义 __init__(self, value=3)，调用 X(99)。",
+      "call_chain": "ParamsMixin.__init_subclass__ 包装构造函数；非可变参数函数先仅使用关键字调用，成功时原位置参数从未传入。",
+      "evidence": "本地构造 X(99) 后 x.val 为 3，而非 99。实际 LineSeries/LineActions 继承 ParamsMixin；具体指标的 data 入参需按自身构造合同区分，不能笼统推断。",
+      "impact": "有可选位置参数的自定义类使用传入值却静默采用默认值。",
+      "fix": "根据签名准确绑定和传递位置参数，不凭捕获运行时 TypeError 重试用户构造函数。",
+      "acceptance": "覆盖必选与可选位置参数、位置专用参数、内部 TypeError 仅执行一次和原有数据输入路径。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "params-03",
+      "title": "布尔参数验证通过后仍保留 False 字符串",
+      "path": "backtrader/parameters.py",
+      "start_line": 398,
+      "end_line": 405,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "构造 Cerebro(runonce=\"False\", preload=\"False\")，类型验证接受文档中支持的布尔文本。",
+      "call_chain": "ParameterizedBase._init_with_new_system -> ParameterManager.update/set -> ParameterDescriptor.validate；validate 接受字符串，但 set 保存原值，Cerebro 后续按真值判断。",
+      "evidence": "源码环境实际运行：两个值均为字符串 False，bool 值均 True，validate_params() 返回 []。直接 descriptor 赋值走另外转换路径。",
+      "impact": "调用者明确请求关闭的 runonce、preload 等运行选项实际仍为真，产生错误的执行模式。",
+      "fix": "对所有写入路径统一执行明确的类型规范化和验证，布尔字符串显式解析；拒绝不支持值。",
+      "acceptance": "覆盖 True/False 的字符串、原生布尔及非法输入，经构造、参数访问器及直接属性赋值保持一致并验证 Cerebro 分支。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "params-04",
+      "title": "ParameterManager 初始值和逐项更新绕过描述符验证",
+      "path": "backtrader/parameters.py",
+      "start_line": 304,
+      "end_line": 306,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "ParameterManager 使用带验证器的 descriptors 和 initial_values，或调用 update(validate_all=False)。",
+      "call_chain": "__init__ 调用 update(validate_all=False)，而 update 将 not validate_all 传入 set 的 skip_validation。",
+      "evidence": "ParameterDescriptor(default=1, validator=Int(0,10)) 创建 manager initial_values n=99 正常成功，descriptor.validate(99) 为 False；update(validate_all=False) 也接受 88。此参数语义为不预验证全部而非声明跳过单项验证。",
+      "impact": "参数管理器初始状态和非原子批量更新可包含超范围值，绕过公开校验合同。LegacyParamsSchema 目前构造无校验器，故不声称其生产行情参数受到该绕过影响。",
+      "fix": "validate_all=False 时仍逐项验证；初始参数同样验证。若确需跳过验证应使用明确的单独选项。",
+      "acceptance": "覆盖初始化、逐项批量更新中的类型和范围错误；原子预校验模式不产生局部修改。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "params-05",
+      "title": "缺失 required 参数时仍创建无效对象",
+      "path": "backtrader/parameters.py",
+      "start_line": 1653,
+      "end_line": 1666,
+      "severity": "medium",
+      "category": "bug",
+      "trigger": "ParameterizedBase 子类定义 ParameterDescriptor(required=True)，构造时没有提供值且默认值为 None。",
+      "call_chain": "ParameterizedBase.__init__ -> _init_with_new_system；只对 kwargs 中出现的字段执行 update，未验证缺省的必需字段。",
+      "evidence": "定义 X.name=ParameterDescriptor(type_=str, required=True)，X() 成功且 x.name 为 None，x.validate_params() 返回 invalid value。现有 tests/unit/core/test_parameterized_base.py 的 required 字段都显式提供。",
+      "impact": "声明必填参数的调用方可能一直运行到后续实际使用才失败，违反其声明合同；仓内搜索未见生产类当前使用该选项。",
+      "fix": "初始化完成前验证必需参数及默认值，及时抛出明确错误；明确 required 与非空默认值的关系。",
+      "acceptance": "覆盖省略、None、合法值、有效/无效默认值及继承 required descriptor；确保异常在对象交付前产生。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "params-06",
+      "title": "缓存效能测试比较同一预热路径",
+      "path": "tests/unit/core/test_parameter_performance.py",
+      "start_line": 879,
+      "end_line": 903,
+      "severity": "low",
+      "category": "test",
+      "trigger": "使用缓存效能测试证明 ParameterManager 的默认值缓存生效。",
+      "call_chain": "测试先访问 1000 次，time_operation 本身额外预热，再将两个已缓存的相同 get_param 循环分别称为 first_access/cached_access。",
+      "evidence": "两组 closure 都是 obj.get_param(\"cached_param\")，区分仅为循环数；断言允许 cached 比所谓 first 慢至 10 倍。没有替换或移除缓存的对照。",
+      "impact": "缓存被完全去除时测试仍可能通过，不能支持测试名称所述的缓存效果或性能回归证据。",
+      "fix": "通过可观察机制断言缓存命中与失效；若要衡量效益需独立的明确基线、重复采样和可复现环境，不以单一吞吐量代替。",
+      "acceptance": "使缓存故意失效的变体能够被行为断言捕获；性能比较报告采样和环境。",
+      "known_duplicate": "",
+      "repro_script": ""
+    },
+    {
+      "id": "params-07",
+      "title": "SQN 零标准差测试没有调用实际分析器",
+      "path": "tests/unit/core/test_quality_improvements_v5.py",
+      "start_line": 213,
+      "end_line": 224,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "质量门禁依赖 TestSQNZeroStddev 验证 SQN 分析器在相同盈亏下不除零。",
+      "call_chain": "测试只调用 average/standarddev，随后在测试代码自己判断零并设置 None；导入的 SQN 没有实例化或调用 stop。",
+      "evidence": "实际分析器实现为 backtrader/analyzers/sqn.py:103 的 SQN.stop；本测试不调用它。相关四个测试在本地通过，但无法检测该方法的回归。",
+      "impact": "删除或破坏 SQN 的零方差分支，这些声称验证该分支的测试仍会通过。",
+      "fix": "用实际 SQN 分析器接收合成已关闭交易并执行 stop，断言真实分析结果；同时覆盖非零方差和极小方差合同。",
+      "acceptance": "故意移除实际零方差保护时测试失败；恢复实现后相同、不同及边界盈亏产生正确结果。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run -n base python 本地最小合成对象及 Cerebro 构造",
+      "result": "复现位置参数被丢弃、可变默认共享、布尔文本真值以及管理器初始验证绕过；不涉及实际账户或行情"
+    },
+    {
+      "command": "sha256 对照批次 manifest 所有路径",
+      "result": "一致"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -p no:cacheprovider -q tests/unit/core/test_enhanced_parameter_manager.py tests/unit/core/test_parameter_inheritance.py",
+      "result": "38 passed，1 warning（禁用自动加载导致 asyncio 配置项未识别）；仅源码本地测试"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -p no:cacheprovider -q tests/unit/core/test_parameter_system.py tests/unit/core/test_parameterized_base.py tests/unit/core/test_quality_improvements_v5.py::TestSQNZeroStddev",
+      "result": "47 passed，1 warning（关闭自动插件加载导致 asyncio 配置项未识别）；SQN 测试未调用被测分析器。"
+    }
+  ],
+  "gaps": []
+}

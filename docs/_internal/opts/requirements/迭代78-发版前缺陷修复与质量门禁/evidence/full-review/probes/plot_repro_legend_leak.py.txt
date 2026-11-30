@@ -1,0 +1,7 @@
+import gc,weakref
+import matplotlib
+matplotlib.use('Agg')
+from matplotlib import pyplot as plt
+from matplotlib.legend import Legend
+from backtrader.plot.finance import plot_lineonclose
+before=len(Legend.get_default_handler_map());fig,ax=plt.subplots();plot_lineonclose(ax,[0,1],[1,2]);ref=weakref.ref(fig);print('map_before=',before,'after=',len(Legend.get_default_handler_map()));plt.close(fig);del ax,fig;gc.collect();print('figure_retained_after_close=',ref() is not None)

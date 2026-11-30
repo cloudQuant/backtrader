@@ -1,0 +1,27 @@
+"""UNIT/FAKE only; local in-temp SQLite, no external activity."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from tests.unit.brokers.direct.test_direct_execution_routing_apply import ApplyEnv, place, status_of, child, fill
+from tests.unit.brokers.direct._fakes import SYMBOL, quiet
+with TemporaryDirectory(prefix='ocr-routed-retry-') as directory:
+    env=ApplyEnv(Path(directory))
+    try:
+        broker=env.start(first_init=True, direct_execution_facts=env.facts)
+        quiet(broker)
+        order=place(env, broker, size=2)
+        env.facts.status_value=status_of(order, children=[child(quantity='2')])
+        env.facts.fills_value=[fill('f1')]
+        original=broker.getcommissioninfo
+        class BrokenCommission:
+            def getoperationcost(self, size, price):
+                raise ValueError('synthetic commission failure')
+        broker.getcommissioninfo=lambda _: BrokenCommission()
+        broker.next()
+        print('after_failed_callback', broker.long_positions[SYMBOL].size, order.executed.size)
+        broker.getcommissioninfo=original
+        broker.next()
+        print('after_retry', broker.long_positions[SYMBOL].size, order.executed.size, order.getstatusname())
+        assert broker.long_positions[SYMBOL].size == 2
+        assert order.executed.size == 1
+    finally:
+        env.close()

@@ -1,0 +1,766 @@
+{
+  "batch": "engine",
+  "baseline": "cf429d5aa",
+  "files": [
+    {
+      "path": "backtrader/_cerebro/__init__.py",
+      "line_count": 5,
+      "sha256": "ff628a8babd717f6f1c9300080136f40128be20283cab2f5e6411b92e625a0f6",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "responsibility": "内部 Cerebro mixin 包标识",
+      "checks": [
+        "无运行时代码、无额外导出"
+      ],
+      "callers_or_tests": [],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "backtrader/_cerebro/execution.py",
+      "line_count": 782,
+      "sha256": "20b86d0a45677988082c51f19babdd4d58f081ed1686d00e631ed9fbd3f708d7",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          782
+        ]
+      ],
+      "responsibility": "运行启动、失败清理、调度、退出与输出",
+      "checks": [
+        "初始化顺序、异常优先、startup 尝试清理、正常退出与数据所有权"
+      ],
+      "callers_or_tests": [
+        "tests/unit/core/test_cerebro_startup_cleanup.py",
+        "backtrader/cerebro.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "backtrader/_cerebro/notifications.py",
+      "line_count": 150,
+      "sha256": "88f6f3f6bffc6478573fe94fc76c9fa5e72ef416b66dc380c34408e6510bed1f",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          150
+        ]
+      ],
+      "responsibility": "Store/Data/Broker 通知投递",
+      "checks": [
+        "队列哨兵、继承实现 fast path、订单 owner 和 quicknotify"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/runnext.py",
+        "backtrader/_cerebro/runonce.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "backtrader/_cerebro/presentation.py",
+      "line_count": 219,
+      "sha256": "cb6ff7c821d508eabbe23e3630e7ee16af11ed1171c330ab3ee2dfc780fef772",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          219
+        ]
+      ],
+      "responsibility": "绘图后端与报告分析器注册、报告输出",
+      "checks": [
+        "后端选择与可选导入、策略结果与空结果边界"
+      ],
+      "callers_or_tests": [
+        "backtrader/cerebro.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "backtrader/_cerebro/registry.py",
+      "line_count": 605,
+      "sha256": "ba5b87712d3063286a172994fec8af4cf689ffb9f90e0082e7e74be429a35a68",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          605
+        ]
+      ],
+      "responsibility": "数据、策略、定时器、指标与优化注册",
+      "checks": [
+        "timer 参数封装/调度；策略/优化迭代与数据注册"
+      ],
+      "callers_or_tests": [
+        "backtrader/timer.py",
+        "backtrader/cerebro.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "backtrader/_cerebro/runnext.py",
+      "line_count": 1523,
+      "sha256": "5441daa8b326f6df0d124a2b6513a5405041650fedd7dabd81572af3137cebc7",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          1523
+        ]
+      ],
+      "responsibility": "普通与 cohort 的事件驱动调度",
+      "checks": [
+        "数据时钟对齐、仅重采样数据剩余、通知/停机、cohort 阶段与失败清理"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/registry.py",
+        "/tmp/backtrader-ocr-full-20261130/engine_resample_probe.py"
+      ],
+      "finding_ids": [
+        "engine-02"
+      ],
+      "conclusion": "已检查；具体可复现问题见 engine-02"
+    },
+    {
+      "path": "backtrader/cerebro.py",
+      "line_count": 1017,
+      "sha256": "83c049eb6ebcc599b57d128b3bd09d2a3e0c73923c13a4961d6abdcb9f218e02",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          1017
+        ]
+      ],
+      "responsibility": "引擎参数、单次与多进程运行、cohort 配置",
+      "checks": [
+        "停机 scope、参数覆盖、事件路由、并行预加载清理"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/execution.py",
+        "backtrader/_cerebro/registry.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "backtrader/timer.py",
+      "line_count": 358,
+      "sha256": "37a66490fbaafacdd2fb67af11a5769ab2bd0c52fce47d7c76aed16665fd046b",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          358
+        ]
+      ],
+      "responsibility": "日期筛选、会话时间和重复定时器",
+      "checks": [
+        "month/week carry 关闭下多日选择实测、事件时间与重复推进"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/registry.py",
+        "tests/unit/core/test_timer.py",
+        "/tmp/backtrader-ocr-full-20261130/engine_timer_probe.py"
+      ],
+      "finding_ids": [
+        "engine-01"
+      ],
+      "conclusion": "定时器日期匹配发现 engine-01"
+    },
+    {
+      "path": "tests/unit/core/test_core_unit_coverage.py",
+      "line_count": 959,
+      "sha256": "4f7037ab8ff907cd3cbb6737f2070e39996f63945fb0e82a7696df994985e907",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          959
+        ]
+      ],
+      "responsibility": "LineBuffer、LineRoot 与运行模式单元/集成测试",
+      "checks": [
+        "算子 once 逐值断言检查、qbuffer、有效数据及 abs/runonce 已知 skip"
+      ],
+      "callers_or_tests": [
+        "backtrader/linebuffer.py",
+        "backtrader/lineroot.py",
+        "K78-01"
+      ],
+      "finding_ids": [
+        "engine-03"
+      ],
+      "conclusion": "相关弱断言见 engine-03；既有 K78-01 单独保留"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro_startup_cleanup.py",
+      "line_count": 883,
+      "sha256": "376bae2e78b255e9cc70e9a1b5ef791a64e5f559145301f9dadf3bd2d5bcee9f",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          883
+        ]
+      ],
+      "responsibility": "普通启动失败时资源与诊断测试",
+      "checks": [
+        "逐启动阶段和次生错误、observer 诊断、嵌套与复用；正常路径保留 Feed 所有权行为"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/execution.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_quality_improvements_v2.py",
+      "line_count": 720,
+      "sha256": "9af66548ca9f38eec16273c828a787b7c246feeb27e6100e9a68d2ed16045f06",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          720
+        ]
+      ],
+      "responsibility": "时间转换、字典、Position、数学函数及 Writer 单元测试",
+      "checks": [
+        "roundtrip、输入边界、持仓变更与字典写入；无跨引擎整体验收"
+      ],
+      "callers_or_tests": [
+        "backtrader/utils/dateintern.py",
+        "backtrader/position.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_quality_improvements_v3.py",
+      "line_count": 572,
+      "sha256": "126be2a20db30e957dc2a0500a2388ac072a4d13c3c1ed2aadd3b6763472a3cd",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          572
+        ]
+      ],
+      "responsibility": "参数数据结构、Position 和 Writer 测试",
+      "checks": [
+        "建仓/平仓/反向的具体数值；文件输出及对象身份语义"
+      ],
+      "callers_or_tests": [
+        "backtrader/position.py",
+        "backtrader/writer.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_simple_classes.py",
+      "line_count": 525,
+      "sha256": "2f17ad36abbe8177d0d3ab2b979dc173abc7aceeeeaf9b2cb8de828a12ee7f0c",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          525
+        ]
+      ],
+      "responsibility": "Sizer、Filter 和参数迁移测试",
+      "checks": [
+        "描述符与默认参数及校验；检查主要为构造和属性，非完整交易"
+      ],
+      "callers_or_tests": [
+        "backtrader/sizers/fixedsize.py",
+        "backtrader/parameters.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro_loop_features.py",
+      "line_count": 452,
+      "sha256": "b5ba57282a79167d1ff59adae72717308ae091cd5e15a3e502a615186ea38e5b",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          452
+        ]
+      ],
+      "responsibility": "传统四种调度与订单行为的冻结轨迹",
+      "checks": [
+        "runonce/oldsync、两个同长 Feed、timer、writer、停止；本次新增短普通源缺口不覆盖"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/runnext.py",
+        "tests/unit/core/iter28_loop_baseline.json"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_quality_improvements_v6.py",
+      "line_count": 388,
+      "sha256": "1cb68b4a7be69425543ce2e1f208cdb5f132c2ae2cea617d8b9f53cc8f6f00f8",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          388
+        ]
+      ],
+      "responsibility": "Trade、Position clone、Store 通知、数学辅助测试",
+      "checks": [
+        "None、状态克隆、无队列通知及 singleton；fake 不证明实盘"
+      ],
+      "callers_or_tests": [
+        "backtrader/trade.py",
+        "backtrader/store.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro_public_stop.py",
+      "line_count": 355,
+      "sha256": "fafb8d344f5d61c7b04d1144d5f6f66f57a8a8a85a95c95d7d3efa9a1f914eaa",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          355
+        ]
+      ],
+      "responsibility": "公开停止跨线程和代际范围测试",
+      "checks": [
+        "待运行消费、启动失败、过期回调、顺序优化与 pickle；并行 worker 不在此覆盖"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/lifecycle.py",
+        "backtrader/cerebro.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_integration_final.py",
+      "line_count": 345,
+      "sha256": "f082f36eadfb54b1d443239fc29ed3d70b0fd12f8a079e654802c9d063fdb82f",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          345
+        ]
+      ],
+      "responsibility": "Broker 参数、佣金和性能集成测试",
+      "checks": [
+        "验证参数访问与有限性能阈值；所谓交易使用案例未下单，不能证明成交"
+      ],
+      "callers_or_tests": [
+        "backtrader/brokers/bbroker.py",
+        "backtrader/parameters.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_strategy_instantiation.py",
+      "line_count": 337,
+      "sha256": "137fbcc084a52e113328ba8cfae1b46a223d6230521faf2f2897d28d500b57c7",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          337
+        ]
+      ],
+      "responsibility": "策略构造和参数传递测试",
+      "checks": [
+        "真实 CSV Feed、策略参数及多实例、初始化和 skip 分支"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/execution.py",
+        "backtrader/strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_quality_improvements_v4.py",
+      "line_count": 309,
+      "sha256": "45fc8787d9762fb511fd1fb9e3450164d2d925e887c0ac542f34124362fe5858",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          309
+        ]
+      ],
+      "responsibility": "字典属性、Position hash、Trade repr、佣金边界测试",
+      "checks": [
+        "异常和数值测试、pickle、计费模型默认值；无策略撮合"
+      ],
+      "callers_or_tests": [
+        "backtrader/position.py",
+        "backtrader/comminfo.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro_iter28_compatibility.py",
+      "line_count": 263,
+      "sha256": "b8f259c327a1944ef0cc4573c637e59d8a78305413ee23f69762a87b77e6e00d",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          263
+        ]
+      ],
+      "responsibility": "Cerebro 公开 API、进程与冻结导出测试",
+      "checks": [
+        "已退役 channel 明确排除；pickle、spawn 和策略全部 skip；冻结是历史基线"
+      ],
+      "callers_or_tests": [
+        "backtrader/cerebro.py",
+        "scripts/iter28_spawn_probe.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已全文检查所列合同与覆盖边界"
+    },
+    {
+      "path": "tests/unit/core/test_order.py",
+      "line_count": 247,
+      "sha256": "de579f365aa5755e44ff0fd1b89cf68ee0eeeb783afb88ddc42ce262e9902210",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          247
+        ]
+      ],
+      "responsibility": "订单执行位与 clone pending 顺序测试",
+      "checks": [
+        "单笔订单多次成交按通知序号检查成交尺寸和价格"
+      ],
+      "callers_or_tests": [
+        "backtrader/order.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_signal_evaluate.py",
+      "line_count": 230,
+      "sha256": "51fb97c4a5f6dc3ab17b0f7f1cc12d64ffcfce7d30308b4d8dd794746c72a35b",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          230
+        ]
+      ],
+      "responsibility": "信号计算直接分支测试",
+      "checks": [
+        "使用真实 unbound 方法及 fake 数据，检查信号方向、退出与反转逻辑"
+      ],
+      "callers_or_tests": [
+        "backtrader/strategy.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_sizer_percents.py",
+      "line_count": 194,
+      "sha256": "66b0bafead92d1f187205ba243ab6cdf2d718a39858b059922d8036f38fb6dad",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          194
+        ]
+      ],
+      "responsibility": "不同百分比 sizer 运行 smoke",
+      "checks": [
+        "各策略只断言长度大于0，不核对数量/实际成交"
+      ],
+      "callers_or_tests": [
+        "backtrader/sizers/percents_sizer.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_order_ref_restore.py",
+      "line_count": 156,
+      "sha256": "067710caffc15ab3601f8246f676b93119b091f0b3b5a92d7fd0e02e56712e25",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          156
+        ]
+      ],
+      "responsibility": "订单引用恢复与并发测试",
+      "checks": [
+        "回退拒绝、类型过滤、线程串行和 fork 后锁"
+      ],
+      "callers_or_tests": [
+        "backtrader/order.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_position_modes.py",
+      "line_count": 147,
+      "sha256": "8611275117f944cf3e8e88cf7f3437c71ef44570c0c2aed724ff0de684e3e32d",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "responsibility": "净额/双边模式与方向映射测试",
+      "checks": [
+        "合法与非法方向、开平组合、trade key"
+      ],
+      "callers_or_tests": [
+        "backtrader/position.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_timer.py",
+      "line_count": 132,
+      "sha256": "309dee832da1b174f2d3fce0dbec7a44b7ac529367dbbf9c07ce560e0266e9ac",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "responsibility": "普通策略定时器 smoke",
+      "checks": [
+        "断言 count>=0 不能检测不触发；weekday 仅单日"
+      ],
+      "callers_or_tests": [
+        "backtrader/timer.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述路径；不声称其他模块已验收"
+    },
+    {
+      "path": "tests/unit/core/test_sizer_base.py",
+      "line_count": 122,
+      "sha256": "73132d69106af063436cdf8395cf0f5e7ceade9a5a4807fbfbe5a9b21fc78b7b",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "responsibility": "固定仓位Sizer普通策略运行 smoke",
+      "checks": [
+        "只校验非空结果及正净值，不核对实际下单量"
+      ],
+      "callers_or_tests": [
+        "backtrader/sizers/fixedsize.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_order_edge_cases.py",
+      "line_count": 102,
+      "sha256": "be9c5ac8da3736e9bb29af42d847d15ee2abf7f65ee27464d069a5f7add371ba",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "responsibility": "订单等值与加成交位边界测试",
+      "checks": [
+        "None 比较、净额归零、成交均价"
+      ],
+      "callers_or_tests": [
+        "backtrader/order.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_cerebro_resampledata_clone.py",
+      "line_count": 69,
+      "sha256": "a3d841057993292834bc836865cbe4ed86caf3d26ab8fb9beb6c65d763c20dce",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "responsibility": "同一 Feed 及重采样副本运行测试",
+      "checks": [
+        "验证复制与长度非零，未覆盖独立普通源先结束情况"
+      ],
+      "callers_or_tests": [
+        "backtrader/_cerebro/registry.py",
+        "backtrader/_cerebro/runnext.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    },
+    {
+      "path": "tests/unit/core/test_mathsupport.py",
+      "line_count": 61,
+      "sha256": "229f9cf1f0065a1d072489acc4dafd28407817486b89c06253e54ab1d399db10",
+      "status": "reviewed",
+      "batch": "engine",
+      "read_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "responsibility": "数学辅助函数边界测试",
+      "checks": [
+        "有限值、空样本、均值/方差、Bessel 约定"
+      ],
+      "callers_or_tests": [
+        "backtrader/mathsupport.py"
+      ],
+      "finding_ids": [],
+      "conclusion": "已检查所述测试场景与断言边界"
+    }
+  ],
+  "count": 30,
+  "lines": 12227,
+  "rules_file": "/tmp/backtrader-ocr-full-20261130/batches/engine-rules.json",
+  "status": "complete",
+  "findings": [
+    {
+      "id": "engine-01",
+      "title": "多日期定时器在缺失较早日期时误触发并移除未来目标",
+      "path": "backtrader/timer.py",
+      "start_line": 201,
+      "end_line": 238,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "monthdays=[1,15]、monthcarry=False，首次 bar 在本月10日；weekday [1,5] 周三首 bar 及 weekcarry=False 同理。",
+      "call_chain": "Cerebro._check_timers → Timer.check → _check_month/_check_week；bisect_right(..., lo=dc)>0 在 dc>0 即为真，错误把下一日期当作当前匹配并弹出。",
+      "evidence": "真实 Cerebro + 本地 Pandas：1月10/15 的 timer 仅10日触发；周三/周五仅周三触发。tests/unit/core/test_timer.py 只断言 count>=0 且用单个日期。",
+      "impact": "错误触发定时调仓/风控并错过本应触发的日期，影响回测或实时调度。",
+      "fix": "对比 bisect_right 与起始位置 dc 或直接做明确等值判断；保持 carry 及合法排序契约。",
+      "acceptance": "月/周多目标，较早目标缺失、carry开关、月末/跨周；应仅在命中日或规定顺延日调用且不丢未来目标。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/engine_timer_probe.py"
+    },
+    {
+      "id": "engine-02",
+      "title": "普通数据先结束后重采样数据继续产出导致时钟选择崩溃",
+      "path": "backtrader/_cerebro/runnext.py",
+      "start_line": 1244,
+      "end_line": 1250,
+      "severity": "high",
+      "category": "bug",
+      "trigger": "普通数据和独立重采样 Feed 同时运行，普通源较短且先 EOF，重采样源仍在后续日期持续产生完整 bar。",
+      "call_chain": "Cerebro.run → runstrategies → _runnext，d0ret=True 但仅重采样分支有时间；混合模式过滤 rsonly 后对空迭代器 min。",
+      "evidence": "engine_resample_probe.py 用普通1根+另一源25小时重采样日线运行，ValueError min() arg is an empty sequence，1/2/3小时未触发。",
+      "impact": "合法多数据回测无法完成；结果不应被误判为成功。",
+      "fix": "明确普通源结束后重采样源的驱动语义，处理候选时钟为空并保证时钟不回退、末桶不丢失；不能只吞异常。",
+      "acceptance": "独立源长短互换、注册顺序互换、重采样单独剩余和末桶；校验完整时间/价格和 runonce/stepwise 可用行为。",
+      "known_duplicate": "",
+      "repro_script": "/tmp/backtrader-ocr-full-20261130/engine_resample_probe.py"
+    },
+    {
+      "id": "engine-03",
+      "title": "向量算术结果测试接受任意错误有限值",
+      "path": "tests/unit/core/test_core_unit_coverage.py",
+      "start_line": 484,
+      "end_line": 520,
+      "severity": "medium",
+      "category": "test",
+      "trigger": "LinesOperation.once 求和或乘法返回与期望不同但为有限值。",
+      "call_chain": "TestLinesOperationOnce.test_once_line_op_line 与 test_once_line_op_scalar 的断言为 actual == expected or not isnan(actual)。",
+      "evidence": "逻辑直接可核实：例如 actual=0.0、expected=11.0 时，第二项 True，因此整条断言通过；同文件另有更严格 _once_op 定向断言，不覆盖该 public once 完整路径。",
+      "impact": "once 数学回归可通过关键测试，损害指标和结果验证的有效性；这是一项测试缺陷，不断言当前产品算术错误。",
+      "fix": "对每个输出严格比较预期值，必要时使用数值容差，并覆盖负数和不同算子。",
+      "acceptance": "验证正常线性及标量操作的逐值输出；将一个输出注入错误有限数应令原对应测试失败；保留非有限值专用测试。",
+      "known_duplicate": "",
+      "repro_script": ""
+    }
+  ],
+  "uncertain": [],
+  "checks": [
+    {
+      "command": "conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/engine_timer_probe.py",
+      "result": "真实 Cerebro 合成数据已复现 month/week 日期错误"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python /tmp/backtrader-ocr-full-20261130/engine_resample_probe.py",
+      "result": "普通1根加25小时独立源重采样日线重现 min 空序列异常"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python -m pytest -p no:timeout -q tests/unit/core/test_timer.py tests/unit/core/test_cerebro_resampledata_clone.py tests/unit/core/test_core_unit_coverage.py -k selected_timer_resample_and_once_cases",
+      "result": "4 passed, 54 deselected in 1.04s；这些断言不覆盖上述日期、独立源和数值负控。"
+    }
+  ],
+  "gaps": [
+    "K78-01 已知 abs 指标链 runonce 跳过仍开放；本轮未解除或复现工作进程崩溃。",
+    "未运行全量测试、实盘及真实账户；逐文件阅读与定向合成复现不等于全项目或全部路径验收。"
+  ]
+}

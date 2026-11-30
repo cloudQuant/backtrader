@@ -1,0 +1,11 @@
+import backtrader as bt
+import pandas as pd
+price=[100.]*6+[101.,102.,90.,91.,105.,104.]
+frame=pd.DataFrame({'open':price,'high':[p+1 for p in price],'low':[p-1 for p in price],'close':price,'volume':[1.]*len(price)},index=pd.date_range('2020-01-01',periods=len(price)))
+for name in ['BrakeParbIndicator','BrakeExpIndicator']:
+ class S(bt.Strategy):
+  def __init__(self): self.ind=getattr(bt.ind,name)(self.data)
+  def next(self):
+   b,s,u,d=(self.ind.buy[0],self.ind.sell[0],self.ind.up[0],self.ind.down[0]) if name.startswith('BrakeParb') else (self.ind.buy_signal[0],self.ind.sell_signal[0],self.ind.up_trend[0],self.ind.down_trend[0])
+   if b or s: print(name,len(self), 'buy',b,'sell',s,'up',u,'down',d)
+ c=bt.Cerebro(runonce=False);c.adddata(bt.feeds.PandasData(dataname=frame));c.addstrategy(S);c.run()
