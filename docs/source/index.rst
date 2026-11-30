@@ -9,7 +9,7 @@ Backtrader Documentation
    <div class="badges">
      <a href="https://github.com/cloudQuant/backtrader"><img src="https://img.shields.io/badge/GitHub-cloudQuant%2Fbacktrader-blue?logo=github" alt="GitHub"></a>
      <a href="https://gitee.com/yunjinqi/backtrader"><img src="https://img.shields.io/badge/Gitee-yunjinqi%2Fbacktrader-C71D23?logo=gitee" alt="Gitee"></a>
-     <img src="https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white" alt="Python">
+     <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python">
      <img src="https://img.shields.io/badge/License-GPLv3-orange" alt="License">
      <img src="https://img.shields.io/badge/Docs-English%20%7C%20中文-1565C0" alt="i18n">
    </div>

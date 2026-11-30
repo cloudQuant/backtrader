@@ -1,4 +1,4 @@
-- --
+﻿- --
 
 title: 开发环境设置
 description: 设置开发环境
@@ -11,7 +11,7 @@ description: 设置开发环境
 
 ## 前置条件
 
-- Python 3.8 或更高版本
+- Python 3.11 或更高版本
 - Git
 - pip
 
@@ -78,7 +78,7 @@ bash scripts/optimize_code.sh
 
 # 或单独执行各步骤
 
-pyupgrade --py38-plus backtrader/
+pyupgrade --py311-plus backtrader/
 isort backtrader/
 black --line-length 124 backtrader/
 ruff check --fix backtrader/
@@ -308,7 +308,7 @@ if __name__ == '__main__':
 确保 Python 版本正确：
 
 ```bash
-python --version  # 应该是 3.8+
+python --version  # 应该是 3.11+
 
 ```bash
 

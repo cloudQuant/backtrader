@@ -1,4 +1,4 @@
-# Backtrader `scripts/` inventory and deletion recommendations
+﻿# Backtrader `scripts/` inventory and deletion recommendations
 
 Baseline: `D:/source_code/backtrader` @ `cb8493f20` (dev), 2026-11-22. 84 Python files + 6 shell scripts + 2 batch files, excluding `__pycache__` (4.4 MB, gitignored) and `scripts/fixtures/` (60 KB).
 
@@ -46,7 +46,7 @@ Rejected from bundling after source check (repo-coupled): `profile_performance.p
 Actively called by `.github/workflows/`:
 - `ci/check_tracked_build_artifacts.py` — `test.yml:46`
 - `ci/classify_pr_risk.py` — `pr-governance.yml:92`, `test.yml:388`
-- `ci/run_iteration41_cpython38_core_runtime.py` — `test.yml:222`
+- `ci/run_minimum_python_core.py` — `test.yml` minimum CPython 3.11 core job
 - `ci/verify_release_wheel.py` — `test.yml:299`
 
 Other CI support: `ci/smoke_iteration41_registered_offline.py` (20-line tombstone marking retired entry; responsibility doc line 430 records the retirement), `ci/run_iteration41_ctp_private_windows_smoke.py` (private-env smoke), `ci/verify_github_governance.py`.

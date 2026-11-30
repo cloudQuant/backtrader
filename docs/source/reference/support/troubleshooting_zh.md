@@ -1,4 +1,4 @@
-# Backtrader 故障排除指南
+﻿# Backtrader 故障排除指南
 
 本指南提供了在使用 Backtrader 过程中可能遇到的常见问题的诊断技术和解决方案。
 
@@ -1126,7 +1126,7 @@ def next(self):
 
 ## 环境信息
 
-- Python 版本: [例如: 3.9.7]
+- Python 版本: [例如: 3.11.8]
 - Backtrader 版本: [例如: 1.9.78.123]
 - 操作系统: [例如: Windows 10, macOS 12, Ubuntu 20.04]
 - 安装方式: [pip install / git clone]

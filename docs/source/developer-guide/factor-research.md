@@ -12,7 +12,7 @@
 
 ## 环境与职责
 
-研究入口要求 Python 3.11 及 pandas。普通 Backtrader 核心仍支持其原有 Python 范围；采集和 CSV 交换不需要 fincore。只有评价时才加载包含本轮研究 API 的 fincore 安装产物，不能用同版本号的旧包替代。
+研究入口要求 Python 3.11+ 及 pandas，普通 Backtrader 核心同样要求 Python 3.11+；采集和 CSV 交换不需要 fincore。只有评价时才加载包含本轮研究 API 的 fincore 安装产物，不能用同版本号的旧包替代。
 
 - `FactorIndicator`：原生参数、输入、子指标、逐资产输出线和计算过程。
 - `ResearchSpec` / `FactorSpec`：日历、研究窗口、目标资产、分组、因子参数及字段绑定。

@@ -46,7 +46,7 @@ For production backtesting, always compile with Cython.
 
 ### Q: Which Python version should I use?
 
-- *A:** Python 3.11 or higher is recommended. The framework is tested on Python 3.8-3.13, but 3.11+ offers the best performance and compatibility.
+- *A:** Python 3.11 or higher is required. The CI matrix is configured for Python 3.11, 3.12 and 3.13; Python 3.8–3.10 are no longer supported.
 
 ### Q: Can I use this framework without git?
 

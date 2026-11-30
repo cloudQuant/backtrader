@@ -1,4 +1,4 @@
-"""Run the CPython 3.8 core compatibility and retired-runtime contract.
+"""Run the CPython 3.11 core compatibility and retired-runtime contract.
 
 This harness covers selected Backtrader core behavior and the Store base
 export, and checks that the retired runtime package and
@@ -8,7 +8,7 @@ install or import optional managed-execution SDKs or contact a provider or
 account.  The retained Iteration 41 Windows smoke helper is historical and
 is not invoked by the active CI workflow because its target was retired.
 
-The default command refuses every interpreter except CPython 3.8.  A caller
+The default command refuses every interpreter except CPython 3.11.  A caller
 can use ``--print-command`` on another interpreter to inspect the exact
 command, but that mode never reports execution as passed.
 """
@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Sequence
 CORE_COMPATIBILITY_TEST_TARGETS = (
     "tests/unit/core/test_errors.py",
     "tests/unit/core/test_store.py",
-    "tests/unit/scripts/test_run_iteration41_cpython38_core_runtime.py",
+    "tests/unit/scripts/test_run_minimum_python_core.py",
 )
 
 _RETIRED_RUNTIME_SOURCE_PATHS = (
@@ -37,8 +37,6 @@ _RETIRED_RUNTIME_SOURCE_PATHS = (
 )
 
 _MANAGED_SDK_EXCLUSIONS = (
-    "bt_api_py and bt_api_execution declare Python >=3.11",
-    "bt_api_base, bt_api_risk, and bt_api_monitor declare Python >=3.9",
     "no provider, account, gateway, or managed-execution SDK path is covered",
     "the retired Store-owned CTP managed-order contract is not covered",
 )
@@ -87,11 +85,11 @@ def _interpreter_metadata() -> Dict[str, str]:
     }
 
 
-def _is_cpython38() -> bool:
+def _is_cpython311() -> bool:
     return (
         platform.python_implementation() == "CPython"
         and sys.version_info.major == 3
-        and sys.version_info.minor == 8
+        and sys.version_info.minor == 11
     )
 
 
@@ -100,9 +98,9 @@ def _result_payload(*, status: str, execution_performed: bool) -> Dict[str, Any]
         "schema_version": 1,
         "status": status,
         "execution_performed": execution_performed,
-        "required_interpreter": "CPython 3.8",
+        "required_interpreter": "CPython 3.11",
         "interpreter": _interpreter_metadata(),
-        "scope": "cpython38_backtrader_core_compatibility_runtime_removal_no_sdk",
+        "scope": "cpython311_backtrader_core_compatibility_runtime_removal_no_sdk",
         "included_test_targets": list(CORE_COMPATIBILITY_TEST_TARGETS),
         "retired_runtime_source_paths_present": _retired_runtime_paths_present(),
         "managed_sdk_exclusions": list(_MANAGED_SDK_EXCLUSIONS),
@@ -123,7 +121,7 @@ def _write_payload(payload: Dict[str, Any], output: Optional[Path]) -> None:
 
 def _parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run the CPython 3.8 core compatibility and retired-runtime contract."
+        description="Run the CPython 3.11 core compatibility and retired-runtime contract."
     )
     parser.add_argument(
         "--output",
@@ -139,12 +137,12 @@ def _parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """Run the current core contract on CPython 3.8, fail-closed."""
+    """Run the current core contract on CPython 3.11, fail-closed."""
 
     args = _parse_args(argv)
     if args.print_command:
         payload = _result_payload(status="COMMAND_READY", execution_performed=False)
-        payload["message"] = "No tests were executed; run this command under CPython 3.8."
+        payload["message"] = "No tests were executed; run this command under CPython 3.11."
         _write_payload(payload, args.output)
         return 0
 
@@ -158,12 +156,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         _write_payload(payload, args.output)
         return 1
 
-    if not _is_cpython38():
+    if not _is_cpython311():
         payload = _result_payload(
             status="NOT_EXECUTED_UNSUPPORTED_INTERPRETER", execution_performed=False
         )
         payload["message"] = (
-            "No tests were executed because the active interpreter is not CPython 3.8."
+            "No tests were executed because the active interpreter is not CPython 3.11."
         )
         _write_payload(payload, args.output)
         return 2
@@ -178,7 +176,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         completed = subprocess.run(command, cwd=str(_source_root()), env=environment, check=False)
     except OSError as error:
         payload = _result_payload(status="FAILED_TO_START", execution_performed=False)
-        payload["message"] = "The CPython 3.8 core-runtime command could not be started."
+        payload["message"] = "The CPython 3.11 core-runtime command could not be started."
         payload["error_type"] = type(error).__name__
         _write_payload(payload, args.output)
         return 1

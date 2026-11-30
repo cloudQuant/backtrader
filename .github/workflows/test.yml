@@ -16,7 +16,7 @@ on:
       - development
       - master
   schedule:
-    # Nightly runs the full 18-cell suite. PRs use one fast matrix cell while
+    # Nightly runs the full 9-cell suite. PRs use one fast matrix cell while
     # SDK, performance, wheel, and applicable branch-specific gates still run.
     - cron: '30 2 * * *'
   workflow_dispatch:  # Allow manual trigger
@@ -72,8 +72,7 @@ jobs:
       - name: Type check with mypy
         shell: bash
         run: |
-          # mypy==1.16.1 keeps the Python 3.8 target available. Keep the
-          # zero-error threshold; the measured baseline is recorded in N72-18.
+          # Keep the zero-error threshold; the measured baseline is recorded in N72-18.
           MYPY_THRESHOLD=0
           set -o pipefail
           mypy backtrader --config-file=pyproject.toml | tee mypy-report.txt
@@ -142,7 +141,7 @@ jobs:
         # Keep one quick PR cell; retain the full Cartesian matrix for pushes,
         # the nightly schedule, and manual runs.
         os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
-        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11"]' || '["3.8","3.9","3.10","3.11","3.12","3.13"]') }}
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11"]' || '["3.11","3.12","3.13"]') }}
 
     steps:
       - name: Checkout
@@ -193,9 +192,9 @@ jobs:
             pytest tests/ -m "not performance" -n auto --tb=short --timeout=300 -q
           fi
 
-  cpython38-core-compatibility:
-    name: Backtrader Core Compatibility CPython 3.8
-    # Keep a focused CPython 3.8 contract alongside the full matrix.
+  cpython311-core-compatibility:
+    name: Backtrader Core Compatibility CPython 3.11
+    # Keep a focused CPython 3.11 contract alongside the full matrix.
     # It checks current Backtrader core behavior and keeps the archived runtime
     # package out of the active source tree.
     runs-on: ubuntu-22.04
@@ -203,30 +202,30 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Set up CPython 3.8
+      - name: Set up CPython 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.8'
+          python-version: '3.11'
       - name: Install Backtrader core dependencies without SDK extras
         shell: bash
         run: |
           # Do not install requirements-ci-sdk.txt or any SDK extras here.
           # Managed SDK routes are not covered by this core-only contract.
-          python -m pip install --upgrade "pip<25.1"
+          python -m pip install --upgrade pip
           python -m pip install -e .
           python -m pip install "pytest>=8.2,<9"
       - name: Execute the core compatibility and retired-runtime contract
         shell: bash
         run: |
-          python -c "import platform, sys; assert platform.python_implementation() == 'CPython'; assert sys.version_info[:2] == (3, 8); print(sys.version)"
-          python scripts/ci/run_iteration41_cpython38_core_runtime.py \
-            --output "$RUNNER_TEMP/cpython38-core-compatibility.json"
-      - name: Upload CPython 3.8 core-compatibility evidence
+          python -c "import platform, sys; assert platform.python_implementation() == 'CPython'; assert sys.version_info[:2] == (3, 11); print(sys.version)"
+          python scripts/ci/run_minimum_python_core.py \
+            --output "$RUNNER_TEMP/cpython311-core-compatibility.json"
+      - name: Upload CPython 3.11 core-compatibility evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cpython38-core-compatibility
-          path: ${{ runner.temp }}/cpython38-core-compatibility.json
+          name: cpython311-core-compatibility
+          path: ${{ runner.temp }}/cpython311-core-compatibility.json
           if-no-files-found: error
 
   sdk:
@@ -343,13 +342,13 @@ jobs:
   test-summary:
     name: Test Summary
     runs-on: ubuntu-latest
-    needs: [test, cpython38-core-compatibility, sdk, performance, wheel-consumer]
+    needs: [test, cpython311-core-compatibility, sdk, performance, wheel-consumer]
     if: always()
     steps:
       - name: Check test results
         run: |
-          if [ "${{ needs.test.result }}" == "success" ] && [ "${{ needs['cpython38-core-compatibility'].result }}" == "success" ] && [ "${{ needs.sdk.result }}" == "success" ] && [ "${{ needs.performance.result }}" == "success" ] && [ "${{ needs['wheel-consumer'].result }}" == "success" ]; then
-            echo "All matrix tests, CPython 3.8 core compatibility, serial performance contracts and wheel consumers passed."
+          if [ "${{ needs.test.result }}" == "success" ] && [ "${{ needs['cpython311-core-compatibility'].result }}" == "success" ] && [ "${{ needs.sdk.result }}" == "success" ] && [ "${{ needs.performance.result }}" == "success" ] && [ "${{ needs['wheel-consumer'].result }}" == "success" ]; then
+            echo "All matrix tests, CPython 3.11 core compatibility, serial performance contracts and wheel consumers passed."
           else
             echo "At least one matrix test job failed"
             exit 1

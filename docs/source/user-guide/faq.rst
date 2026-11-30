@@ -24,7 +24,7 @@ Q: How do I install Backtrader?
 Q: Which Python version should I use?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Python 3.9+ is required. Python 3.11+ is recommended for ~15% performance improvement.
+Python 3.11 or newer is required. Python 3.8–3.10 are no longer supported.
 
 Q: Backtrader won't install on my system
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

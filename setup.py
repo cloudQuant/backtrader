@@ -103,19 +103,14 @@ setup(
         # (DirectBtApiStore/Feed/Broker, GatewayBtApiStore/Feed/Broker, btapi_composition)
         # use the unified bt_api_py facade only, maintaining zero direct imports of
         # optional SDK service subpackages (gateway/risk/execution/monitor/runtime/zmq).
-        # The SDK's current minimum interpreter is Python 3.11; core Backtrader remains
-        # usable without this optional extra on Python 3.8–3.13.
         "live": ["cryptography>=3.4", "bt-api-py>=0.15.5"],
         # Optional durable execution primitives used by the strategy-aware
         # journal.  Direct CTP does not need this extra.
         "execution": ["bt-api-py>=0.15.5", "bt-api-execution>=0.2.0"],
     },  # List of project dependencies
-    python_requires=">=3.8",
+    python_requires=">=3.11",
     classifiers=[
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",

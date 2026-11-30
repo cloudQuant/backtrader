@@ -9,6 +9,8 @@ description: Guidelines for creating Backtrader releases
 
 This document describes the complete release process for the Backtrader project, including version management, pre-release requirements, and post-release tasks.
 
+Current builds require Python 3.11 or newer (`Requires-Python: >=3.11`). Release verification uses the configured Python 3.11, 3.12 and 3.13 matrix. Versioned release-note examples below retain their historical requirements.
+
 ## Version Management
 
 ### Semantic Versioning

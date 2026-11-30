@@ -33,7 +33,7 @@ echo ""
 
 # 步骤 1: 使用 pyupgrade 升级 Python 语法
 echo "🔧 步骤 1: 使用 pyupgrade 升级 Python 语法..."
-find backtrader -name "*.py" -type f ! -path "*/tests/*" -exec python -m pyupgrade --py38-plus {} + 2>/dev/null || true
+find backtrader -name "*.py" -type f ! -path "*/tests/*" -exec python -m pyupgrade --py311-plus {} + 2>/dev/null || true
 echo "✅ pyupgrade 完成"
 echo ""
 

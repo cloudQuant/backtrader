@@ -5,7 +5,7 @@
 **Professional Python Algorithmic Trading Backtesting Framework**
 
 [![Version](https://img.shields.io/badge/Version-1.4.0-blue.svg)](https://github.com/cloudQuant/backtrader)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-green.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-GPLv3-orange.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#)
 
@@ -40,7 +40,7 @@ pip install back-trader-cpp
 
 https://pypi.org/project/back-trader-python/ · https://pypi.org/project/back-trader-cpp/
 
-Both support Python 3.8+ (the C++ wheel covers 3.8-3.14) on macOS, Windows, and Linux.
+This repository and future `back-trader-python` builds require **Python 3.11 or later** on macOS, Windows, and Linux. Python 3.8–3.10 are no longer supported. The separate `back-trader-cpp` distribution has its own interpreter requirements.
 
 ## C++ and pybind11 Performance Highlights
 
@@ -253,7 +253,7 @@ CSV, Pandas, Yahoo Finance, Interactive Brokers, CCXT cryptocurrency, CTP future
 
 ### Requirements
 
-- **Python**: 3.8+ (3.11 recommended for ~15% performance boost)
+- **Python**: 3.11+
 - **OS**: Windows / macOS / Linux
 - **RAM**: 4GB+ recommended
 

@@ -11,7 +11,7 @@ This guide covers setting up a Backtrader development environment.
 
 ## Prerequisites
 
-- Python 3.8 or higher
+- Python 3.11 or higher
 - Git
 - pip
 
@@ -71,7 +71,7 @@ bash scripts/optimize_code.sh
 
 # Or individual steps
 
-pyupgrade --py38-plus backtrader/
+pyupgrade --py311-plus backtrader/
 isort backtrader/
 black --line-length 124 backtrader/
 ruff check --fix backtrader/

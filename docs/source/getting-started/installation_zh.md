@@ -1,4 +1,4 @@
-- --
+﻿- --
 
 title: 安装指南
 description: 如何安装和设置 Backtrader
@@ -9,7 +9,7 @@ description: 如何安装和设置 Backtrader
 
 ## 系统要求
 
-- Python 3.8 或更高版本 (测试至 3.13)
+- Python 3.11 或更高版本（CI 配置覆盖 3.11、3.12、3.13）
 - pip 包管理器
 
 ## 安装方法
@@ -135,7 +135,7 @@ print("安装成功！")
 如果遇到导入错误，请确保 Python 版本正确：
 
 ```bash
-python --version  # 应该是 3.8+
+python --version  # 应该是 3.11+
 
 ```bash
 

@@ -1,4 +1,4 @@
-- --
+﻿- --
 
 title: 常见问题解答 (FAQ)
 description: Backtrader 使用过程中的常见问题及解决方案
@@ -66,7 +66,7 @@ pip show backtrader
 
 # 确认 Python 版本
 
-python --version  # 需要 Python 3.8+
+python --version  # 需要 Python 3.11+
 
 # 重新安装
 

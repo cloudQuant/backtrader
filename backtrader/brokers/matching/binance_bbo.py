@@ -223,9 +223,10 @@ def convert_binance_bbo_zip_pair(
     latency_lookup_ts = []
     latency_lookup_ms = []
 
-    with ticks_path.open("w", encoding="utf-8", newline="") as tick_file, orderbook_path.open(
-        "w", encoding="utf-8"
-    ) as orderbook_file:
+    with (
+        ticks_path.open("w", encoding="utf-8", newline="") as tick_file,
+        orderbook_path.open("w", encoding="utf-8") as orderbook_file,
+    ):
         tick_writer = csv.DictWriter(
             tick_file,
             fieldnames=[

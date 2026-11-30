@@ -1,4 +1,4 @@
-- --
+﻿- --
 
 title: 发布流程指南
 description: Backtrader 版本管理和发布流程的完整指南
@@ -195,8 +195,8 @@ pytest tests/benchmarks/ --benchmark-compare
 
 # 测试 Python 版本兼容性
 
-pyenv local 3.8 3.9 3.10 3.11 3.12 3.13
-for version in 3.8 3.9 3.10 3.11 3.12 3.13; do
+pyenv local 3.11 3.12 3.13
+for version in 3.11 3.12 3.13; do
     pyenv shell $version
     pytest tests/ -q
 done
@@ -204,7 +204,7 @@ done
 ```bash
 
 - *通过标准**:
-- 在 Python 3.8-3.13 上均可运行
+- 在当前 CI 矩阵 Python 3.11、3.12、3.13 上完成验证；发行元数据声明 `Requires-Python: >=3.11`
 - 无弃用警告
 
 ### 6. 依赖检查

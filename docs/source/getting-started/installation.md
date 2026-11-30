@@ -9,7 +9,7 @@ description: How to install and set up Backtrader
 
 ## Requirements
 
-- Python 3.8 or higher (tested up to 3.13)
+- Python 3.11 or higher (CI configured for 3.11, 3.12 and 3.13)
 - pip package manager
 
 ## Installation
@@ -129,7 +129,7 @@ For contributors, see the [Developer Guide](/developer-guide/setup.md).
 If you encounter import errors, ensure you have the correct Python version:
 
 ```bash
-python --version  # Should be 3.8+
+python --version  # Should be 3.11+
 
 ```bash
 

@@ -1,4 +1,4 @@
-- --
+﻿- --
 
 title: Code Style Guide
 description: Python code formatting and style conventions for Backtrader
@@ -454,9 +454,9 @@ Automatically upgrade Python syntax to newer versions:
 
 ```bash
 
-# Upgrade to Python 3.8+ syntax
+# Upgrade to Python 3.11+ syntax
 
-pyupgrade --py38-plus backtrader/
+pyupgrade --py311-plus backtrader/
 
 # Upgrade to Python 3.11+ syntax
 
@@ -495,7 +495,7 @@ ruff format backtrader/
 ```toml
 [tool.ruff]
 line-length = 121
-target-version = "py38"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F"]
@@ -548,7 +548,7 @@ mypy backtrader/indicators/sma.py
 
 ```toml
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 check_untyped_defs = true
@@ -664,7 +664,7 @@ bash scripts/optimize_code.sh
 
 # Or manually
 
-pyupgrade --py38-plus backtrader/
+pyupgrade --py311-plus backtrader/
 isort backtrader/
 ruff format backtrader/
 ruff check --fix backtrader/

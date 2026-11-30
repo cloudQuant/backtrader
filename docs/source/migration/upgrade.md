@@ -43,6 +43,12 @@ The dev branch (version 1.1.0) represents the actively developed version with si
 
 ## Python Version Compatibility
 
+Current and future builds require **Python 3.11 or newer**. Upgrade the interpreter before installing this development branch; Python 3.8–3.10 are no longer supported. The configured CI matrix covers 3.11, 3.12 and 3.13.
+
+### Historical 1.0.0 / 1.1.0 support
+
+The table below describes older releases and does not define the current minimum.
+
 | Python Version | 1.1.0 Status | 1.0.0 Status | Notes |
 
 |----------------|--------------|---------------|-------|
@@ -61,10 +67,10 @@ The dev branch (version 1.1.0) represents the actively developed version with si
 
 |**< 3.8**| ❌ Not Supported | ❌ Not Supported | Upgrade required |
 
-### Recommendation
+### Current requirement
 
-- **New Projects**: Use Python 3.11 or 3.13 for best performance
-- **Existing Projects**: Upgrade from 3.8 to 3.11+ when possible
+- **New Projects**: Use Python 3.11 or newer.
+- **Existing Projects**: Upgrade to Python 3.11+ before installing current or future builds.
 
 - --
 
@@ -874,7 +880,7 @@ if __name__ == '__main__':
 
 ## Checklist for Successful Upgrade
 
-- [ ] Verify Python version (3.9+ recommended)
+- [ ] Verify Python version (3.11+ required)
 - [ ] Backup existing strategy files
 - [ ] Run existing test suite before upgrade
 - [ ] Install new version (`pip install -e .`)

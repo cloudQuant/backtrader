@@ -5,6 +5,12 @@ canonical changelog for the repository.
 
 ## [Unreleased]
 
+### Changed
+
+- Require Python 3.11 or newer for future `back-trader-python` builds; Python
+  3.8–3.10 are no longer supported. Packaging metadata, development-tool targets,
+  the minimum-interpreter core gate and the Python 3.11–3.13 CI matrix now agree.
+
 ## [1.4.0] - 2026-09-15
 
 ### Changed
