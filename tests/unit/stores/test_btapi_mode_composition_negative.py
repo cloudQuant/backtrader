@@ -16,6 +16,8 @@ from typing import Any, Dict
 import pytest
 import yaml
 
+from tests.unit._ctp_public_templates import committed_template
+
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 
 from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
@@ -85,7 +87,7 @@ def _reset_process_fence_and_block_sockets(monkeypatch):
 
 
 def _load_gateway_template_dict(strategy_uuid: str) -> Dict[str, Any]:
-    raw = yaml.safe_load(SAMPLE_GATEWAY_YAML.read_text(encoding="utf-8"))
+    raw = yaml.safe_load(committed_template(SAMPLE_GATEWAY_YAML))
     assert isinstance(raw, dict)
     text = yaml.safe_dump(raw, sort_keys=False).replace(
         "replace-with-registered-strategy-uuid", strategy_uuid

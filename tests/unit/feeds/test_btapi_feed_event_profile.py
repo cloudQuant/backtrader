@@ -8,6 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.unit._ctp_public_templates import committed_template
+
 import backtrader as bt
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 from backtrader.feeds import BtApiFeed, DirectBtApiFeed, GatewayBtApiFeed
@@ -43,7 +45,7 @@ def _no_network(monkeypatch):
 
 def _gateway_store(tmp_path):
     state = StrategyStateDir.initialize(tmp_path, mode="gateway")
-    raw = yaml.safe_load(SAMPLE_GATEWAY_YAML.read_text(encoding="utf-8"))
+    raw = yaml.safe_load(committed_template(SAMPLE_GATEWAY_YAML))
     text = yaml.safe_dump(raw, sort_keys=False).replace(
         "replace-with-registered-strategy-uuid", state.strategy_uuid
     )

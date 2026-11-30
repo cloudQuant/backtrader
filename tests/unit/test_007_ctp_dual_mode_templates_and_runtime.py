@@ -9,6 +9,7 @@ import ast
 import importlib.util
 import json
 import os
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -16,12 +17,25 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.unit._ctp_public_templates import committed_ctp_config_paths, committed_template
+
 from backtrader.brokers.btapibroker.base_btapi_broker import normalize_shutdown_summary
 from backtrader.stores import LiveCompositionError, validate_live_config
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES_007_DIRECT = REPO_ROOT / "examples/live/007_ctp_direct"
 EXAMPLES_007_GATEWAY = REPO_ROOT / "examples/live/007_ctp_gateway"
+
+
+@pytest.fixture(autouse=True)
+def _block_network(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("offline template test cannot open a socket")
+    class OfflineSocket(socket.socket):
+        def __init__(self, *args, **kwargs):
+            forbidden(*args, **kwargs)
+    monkeypatch.setattr(socket, "socket", OfflineSocket)
+    monkeypatch.setattr(socket, "create_connection", forbidden)
 
 
 def _load_gateway_runner_module():
@@ -60,8 +74,8 @@ def test_run_timer_captures_run_scoped_stop_callback(runner_path):
 
 def test_s12_all_22_007_ctp_templates_declare_explicit_mode_and_validate():
     assert not (REPO_ROOT / "examples/live/007_ctp").exists()
-    direct_cfgs = sorted(EXAMPLES_007_DIRECT.glob("*/config.yaml"))
-    gateway_cfgs = sorted(EXAMPLES_007_GATEWAY.glob("*/config.yaml"))
+    direct_cfgs = committed_ctp_config_paths("007_ctp_direct")
+    gateway_cfgs = committed_ctp_config_paths("007_ctp_gateway")
     assert len(direct_cfgs) == 11
     assert len(gateway_cfgs) == 11
 
@@ -70,7 +84,7 @@ def test_s12_all_22_007_ctp_templates_declare_explicit_mode_and_validate():
     for cfg_path in direct_cfgs:
         name = cfg_path.parent.name
         assert name.endswith("_direct"), f"Non-direct folder inside 007_ctp_direct: {name}"
-        raw = yaml.safe_load(cfg_path.read_text(encoding="utf-8-sig"))
+        raw = yaml.safe_load(committed_template(cfg_path))
         assert isinstance(raw, dict), name
         assert raw.get("mode") == "direct", f"{name} must declare mode: direct"
         validated = validate_live_config(raw)
@@ -81,7 +95,7 @@ def test_s12_all_22_007_ctp_templates_declare_explicit_mode_and_validate():
     for cfg_path in gateway_cfgs:
         name = cfg_path.parent.name
         assert name.endswith("_gateway"), f"Non-gateway folder inside 007_ctp_gateway: {name}"
-        raw = yaml.safe_load(cfg_path.read_text(encoding="utf-8-sig"))
+        raw = yaml.safe_load(committed_template(cfg_path))
         assert isinstance(raw, dict), name
         assert raw.get("mode") == "gateway", f"{name} must declare mode: gateway"
         validated = validate_live_config(raw)
@@ -100,7 +114,7 @@ def test_s12_all_22_007_ctp_templates_declare_explicit_mode_and_validate():
 def test_s12_gateway_runner_rejects_missing_mode_and_delegates_shutdown_summary():
     runner = _load_gateway_runner_module()
     raw = yaml.safe_load(
-        (EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/config.yaml").read_text(encoding="utf-8-sig")
+        committed_template(EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/config.yaml")
     )
 
     # Missing mode rejected
@@ -146,10 +160,23 @@ def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp
         EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS,
         EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, exit_code_for,
     )
-    sub_env = {**os.environ, "PYTHONPATH": str(REPO_ROOT)}
+    guard = tmp_path / "offline_guard"
+    guard.mkdir()
+    (guard / "sitecustomize.py").write_text(
+        "import socket\ndef forbidden(*a, **k): raise RuntimeError('network disabled in offline test')\n"
+        "class OfflineSocket(socket.socket):\n def __init__(self, *a, **k): forbidden(*a, **k)\n"
+        "socket.socket = OfflineSocket\nsocket.create_connection = forbidden\n", encoding="utf-8"
+    )
+    sub_env = {key: os.environ[key] for key in ("PATH", "LANG", "LC_ALL", "SYSTEMROOT", "TMPDIR", "TEMP", "TMP") if key in os.environ}
+    sub_env.update({"PYTHONPATH": os.pathsep.join((str(guard), str(REPO_ROOT))),
+                    "PYTHON_DOTENV_DISABLED": "1", "BT_SKIP_PYTEST_TMP_CLEANUP": "1"})
+    gw_template = tmp_path / "gateway.yaml"
+    gw_template.write_text(committed_template(EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/config.yaml"), encoding="utf-8")
+    direct_template = tmp_path / "direct.yaml"
+    direct_template.write_text(committed_template(EXAMPLES_007_DIRECT / "sa_dual_ma_direct/config.yaml"), encoding="utf-8")
     # 1. Gateway runner --dry-run succeeds offline with exit code 0
     gw_res = subprocess.run(
-        [sys.executable, str(EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/run.py"), "--dry-run"],
+        [sys.executable, str(EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/run.py"), "--config", str(gw_template), "--dry-run"],
         cwd=REPO_ROOT,
         env=sub_env,
         capture_output=True,
@@ -162,7 +189,7 @@ def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp
 
     # 2. Direct runner --dry-run succeeds offline with exit code 0
     dir_res = subprocess.run(
-        [sys.executable, str(EXAMPLES_007_DIRECT / "sa_dual_ma_direct/run.py"), "--dry-run"],
+        [sys.executable, str(EXAMPLES_007_DIRECT / "sa_dual_ma_direct/run.py"), "--config", str(direct_template), "--dry-run"],
         cwd=REPO_ROOT,
         env=sub_env,
         capture_output=True,
@@ -173,7 +200,7 @@ def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp
 
     # 3. Direct runner rejects missing mode with exit code 2 (BLOCKED)
     raw_dir = yaml.safe_load(
-        (EXAMPLES_007_DIRECT / "sa_dual_ma_direct/config.yaml").read_text(encoding="utf-8-sig")
+        committed_template(EXAMPLES_007_DIRECT / "sa_dual_ma_direct/config.yaml")
     )
     raw_dir.pop("mode", None)
     bad_dir_cfg = tmp_path / "direct_no_mode.yaml"
@@ -196,7 +223,7 @@ def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp
 
     # 4. Gateway runner rejects missing mode with exit code 2 (BLOCKED)
     raw_gw = yaml.safe_load(
-        (EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/config.yaml").read_text(encoding="utf-8-sig")
+        committed_template(EXAMPLES_007_GATEWAY / "sa_dual_ma_gateway/config.yaml")
     )
     raw_gw.pop("mode", None)
     bad_cfg = tmp_path / "no_mode.yaml"
@@ -239,13 +266,14 @@ def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp
     assert exit_code_for("STOPPED_WITH_WRITE_IN_FLIGHT") == EXIT_STOPPED_WITH_WRITE_IN_FLIGHT == 4
 
 
-def test_s12_all_11_direct_templates_compose_strict_direct_stack():
+def test_s12_all_11_direct_templates_compose_strict_direct_stack(tmp_path, monkeypatch):
     import backtrader as bt
     from backtrader.brokers.direct_btapi_broker import DirectBtApiBroker
     from backtrader.feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
     from backtrader.stores.btapistore.btapi_composition import ProcessModeFence
     from backtrader.stores.btapistore.direct_btapi_store import DirectBtApiStore
 
+    monkeypatch.setenv("BT_API_CTP_CATALOG_CACHE_DIR", str(tmp_path / "catalog"))
     direct_dirs = sorted(
         p for p in EXAMPLES_007_DIRECT.iterdir() if p.is_dir() and p.name.endswith("_direct")
     )
@@ -270,7 +298,12 @@ def test_s12_all_11_direct_templates_compose_strict_direct_stack():
             mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(mod)
 
-            cfg, cfg_path = mod.load_config("config.yaml", strat_dir, "config.yaml")
+            isolated_dir = tmp_path / strat_dir.name
+            isolated_dir.mkdir()
+            isolated_config = isolated_dir / "template.yaml"
+            isolated_config.write_text(committed_template(strat_dir / "config.yaml"), encoding="utf-8")
+            monkeypatch.setattr(mod, "RUN_DIR", isolated_dir)
+            cfg, cfg_path = mod.load_config(str(isolated_config), isolated_dir, "template.yaml")
             symbols = mod.validate_live_config(cfg)
             store = mod.create_store(cfg, {"user_id": "u", "password": "p"}, cfg_path)
             assert isinstance(store, DirectBtApiStore), strat_dir.name

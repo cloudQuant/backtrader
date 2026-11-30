@@ -11,6 +11,8 @@ from typing import Any, Dict
 import pytest
 import yaml
 
+from tests.unit._ctp_public_templates import committed_template
+
 import backtrader as bt
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 from bt_api_py.execution_routing import ExecutionRoutingOutcome, ExecutionRoutingResult
@@ -64,7 +66,7 @@ def _guard(monkeypatch):
 
 def _make_gateway_store(tmp_path: Path):
     state = StrategyStateDir.initialize(tmp_path, mode="gateway")
-    raw = yaml.safe_load(SAMPLE_GATEWAY_YAML.read_text(encoding="utf-8"))
+    raw = yaml.safe_load(committed_template(SAMPLE_GATEWAY_YAML))
     text = yaml.safe_dump(raw, sort_keys=False).replace(
         "replace-with-registered-strategy-uuid", state.strategy_uuid
     )
@@ -536,5 +538,5 @@ def test_gateway_stream_next_and_submit_defer_when_secondary_feed_rewound_to_zer
 
     # _gateway_submit_order must fail cleanly with FEED_NOT_READY without poisoning RESTART_REQUIRED.
     with pytest.raises(GatewayExecutionStreamError, match="GATEWAY_STREAM_FEED_NOT_READY"):
-        g_broker._gateway_submit_order(SimpleNamespace())
+        g_broker._gateway_submit_order(SimpleNamespace(info={}))
     assert binding.state == "WAITING_FEEDS"

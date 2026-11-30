@@ -20,6 +20,8 @@ from typing import List
 import pytest
 import yaml
 
+from tests.unit._ctp_public_templates import committed_template
+
 import backtrader as bt
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 from bt_api_base.market_protocol import MarketInstrumentKey
@@ -71,7 +73,7 @@ def _guard_env(monkeypatch):
 
 def _make_gateway_store(tmp_path: Path, *, mode_stamp: str | None = "gateway"):
     state = StrategyStateDir.initialize(tmp_path, mode=mode_stamp)
-    raw = yaml.safe_load(SAMPLE_GATEWAY_YAML.read_text(encoding="utf-8"))
+    raw = yaml.safe_load(committed_template(SAMPLE_GATEWAY_YAML))
     text = yaml.safe_dump(raw, sort_keys=False).replace(
         "replace-with-registered-strategy-uuid", state.strategy_uuid
     )

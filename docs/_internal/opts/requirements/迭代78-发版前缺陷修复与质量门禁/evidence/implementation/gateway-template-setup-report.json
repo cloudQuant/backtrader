@@ -1,0 +1,23 @@
+{
+  "scope": "Six existing CTP/Gateway test modules: configuration fixtures and setup only",
+  "modified": [
+    "tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py",
+    "tests/unit/feeds/test_btapi_feed_dual_mode_parity.py",
+    "tests/unit/feeds/test_btapi_feed_event_profile.py",
+    "tests/unit/stores/test_btapi_mode_composition_negative.py",
+    "tests/unit/brokers/gateway/test_five_component_fault_matrix.py",
+    "tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py"
+  ],
+  "new": ["tests/unit/_ctp_public_templates.py"],
+  "fixture": "Read publicly tracked config blobs at pinned Git revision with git show; enumerate committed template names with git ls-tree. Never open the working-tree config.yaml. CLI subprocess receives temporary config copies, a minimal environment, disabled dotenv and a socket-blocking sitecustomize; in-process main template tests also block sockets. Direct composition RUN_DIR is isolated to pytest tmp_path. Added info={} to an existing fake order to exercise the same FEED_NOT_READY assertion through the new readiness gate.",
+  "template_revision": "049ff795b1f9bc6bc30d91dd4834c275f149271e",
+  "checks": [
+    {"command": "BT_TEST_PUBLIC_TEMPLATE_REV=049ff795b1f9bc6bc30d91dd4834c275f149271e BT_SKIP_PYTEST_TMP_CLEANUP=1 PYTHON_DOTENV_DISABLED=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -p pytest_asyncio.plugin -o addopts='' --timeout=90 -q [six requested test paths]", "result": "122 passed in 15.24s; exit 0", "log": "/tmp/iteration78-implementation/gateway-templates-pinned-pytest.log"},
+    {"command": "git --no-pager diff --check -- [six modified files]", "result": "passed"}
+  ],
+  "limits": [
+    "UNIT/FAKE/CLI_DRY_RUN only; no live account, network or SimNow evidence.",
+    "Tests read tracked blobs at the frozen revision, not modifications in an uncommitted local config. Git checkout with commit objects is required; not an installed-distribution test.",
+    "Source tree was concurrently modified, so this run is not final same-commit acceptance. Repeat against the frozen integrated candidate."
+  ]
+}
