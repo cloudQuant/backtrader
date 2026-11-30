@@ -1,0 +1,54 @@
+Traceback (most recent call last):
+  File "/tmp/iteration78-implementation/dev-only-ffeb/collect_guard.py", line 10, in <module>
+    raise SystemExit(pytest.main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/__init__.py", line 156, in main
+    config = _prepareconfig(args, plugins)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/__init__.py", line 342, in _prepareconfig
+    config = pluginmanager.hook.pytest_cmdline_parse(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/pluggy/_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/helpconfig.py", line 112, in pytest_cmdline_parse
+    config = yield
+             ^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1146, in pytest_cmdline_parse
+    self.parse(args)
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1530, in parse
+    args = self._parser.parse_setoption(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/argparsing.py", line 141, in parse_setoption
+    parsedoption = self.parse(args, namespace=namespace)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/argparsing.py", line 111, in parse
+    self.optparser = self._getparser()
+                     ^^^^^^^^^^^^^^^^^
+  File "/tmp/iteration78-implementation/dev-only-ffeb/dev/lib/python3.11/site-packages/_pytest/config/argparsing.py", line 128, in _getparser
+    arggroup.add_argument(*n, **a)
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/argparse.py", line 1468, in add_argument
+    return self._add_action(action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/argparse.py", line 1670, in _add_action
+    action = super(_ArgumentGroup, self)._add_action(action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/argparse.py", line 1482, in _add_action
+    self._check_conflict(action)
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/argparse.py", line 1619, in _check_conflict
+    conflict_handler(action, confl_optionals)
+  File "/Users/yunjinqi/opt/anaconda3/lib/python3.11/argparse.py", line 1628, in _handle_conflict_error
+    raise ArgumentError(action, message % conflict_string)
+argparse.ArgumentError: argument --timeout: conflicting option string: --timeout
+
+[exit_code=1]

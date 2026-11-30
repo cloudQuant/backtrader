@@ -1,0 +1,809 @@
+{
+  "scope": "pre-execution safety and selection classification only; tests are not reviewed for defect quality; no account/network operation performed",
+  "inventory": {
+    "integration_test_files": 25,
+    "local_offline_candidate_files": 22,
+    "conditional_external_or_historical_files": 3,
+    "count_basis": "AST function definitions are not pytest collection counts; parametrization and optional dependencies change actual node counts"
+  },
+  "shared_fixture": "tests/integration/conftest.py uses tests.fixtures.fake_btapi.FakeBtApiClient, synthetic bars and fake store",
+  "classes": [
+    {
+      "file": "tests/integration/live/test_dual_mode_single_writer.py",
+      "static_test_functions": 3,
+      "nodes": [
+        {
+          "name": "test_single_writer_run_lock_blocks_second_writer_and_preserves_state",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_multi_strategy_shared_gateway_owner_isolation",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_generation_handoff_rejects_stale_session_generation",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/live/test_legacy_retirement_and_migration.py",
+      "static_test_functions": 3,
+      "nodes": [
+        {
+          "name": "test_s08_path5_retired_on_btapistore_and_direct_store",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_s08_readonly_legacy_sqlite_export_cli_preserves_bytes_and_leaves_gateway_db_untouched",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_s08_migration_gate_enforces_owner_approval_empty_position_and_mode_stamp",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/live/test_persistence_windows_w1_w2_w3.py",
+      "static_test_functions": 3,
+      "nodes": [
+        {
+          "name": "test_w1_bt_live_state_crash_before_ack_preserves_unknown_after_restart",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_w2_execution_parent_persisted_before_risk_and_lost_reply_stays_unknown",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_w3_gateway_pre_dispatch_marker_survives_lost_reply_without_resend",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/live/test_track2_five_component_sdk_integration.py",
+      "static_test_functions": 4,
+      "nodes": [
+        {
+          "name": "test_backtrader_package_maintains_zero_direct_optional_sdk_imports",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_track2_gateway_issuer_to_sdk_client_to_backtrader_broker_checkpoint1",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_track2_execution_pass_v2_and_forbid_direct_path_end_to_end",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_track2_gateway_v2_first_reserve_and_r05_cutpoint_and_five_component_health",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_bokeh_module.py",
+      "static_test_functions": 6,
+      "nodes": [
+        {
+          "name": "test_scheme_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_tab_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_utils_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_register_tab",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_lazy_imports",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_basic_integration",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_factor_research_installed_representatives.py",
+      "static_test_functions": 1,
+      "nodes": [
+        {
+          "name": "test_twenty_installed_formulas_with_real_labels_and_independent_ic",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "EXTERNAL_WHEEL_ACCEPTANCE",
+      "reason": "Requires pinned committed Backtrader and fincore installed wheels plus explicit BT_FACTOR_RESEARCH_RUN_INSTALLED_INTEGRATION=1; source checkout is not wheel acceptance.",
+      "default": "skip; separate artifact consumer acceptance"
+    },
+    {
+      "file": "tests/integration/test_hft_csv_orderbook_replay.py",
+      "static_test_functions": 1,
+      "nodes": [
+        {
+          "name": "test_tickbroker_replays_real_tick_csv_and_orderbook_jsonl",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_improved_examples.py",
+      "static_test_functions": 19,
+      "nodes": [
+        {
+          "name": "test_1_1_UT_001_cerebro_basic_execution",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_1_1_IT_001_cerebro_with_analyzers",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_1_2_UT_001_cerebro_multiple_data_feeds",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_1_3_UT_001_cerebro_with_observers",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_2_1_IT_001_strategy_basic_trading",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_2_1_UT_002_strategy_indicator_registration",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_2_2_UT_001_strategy_parameters",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_2_3_UT_001_strategy_optimization",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_3_1_UT_001_sma_indicator_calculation",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_3_2_UT_001_ema_indicator",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_3_3_UT_001_macd_indicator",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_4_1_UT_001_broker_cash_management",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_4_2_UT_001_broker_commission",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_integration_001_complete_backtest_flow",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_integration_002_multi_strategy_backtest",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_factory_001_create_data_feed_default",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_factory_002_create_data_feed_custom",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_factory_003_create_cerebro_with_commission",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_isolation_001_test_state_cleanup",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_iter72_05_gateway_feed_convergence.py",
+      "static_test_functions": 1,
+      "nodes": [
+        {
+          "name": "test_iter72_05_gateway_md_disconnect_feed_converges_within_30s",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_LOOPBACK_WITH_PINNED_EXTERNAL_SDK",
+      "reason": "Synthetic CTP, spawned Gateway and ephemeral CURVE loopback with temporary journal; requires BT_API_PY_ROOT and committed SDK helper blob 180af291... at SDK revision 896549b2. Current default D:/bt_api_py does not exist on this host and local SDK subpackage src directory is absent.",
+      "default": "not in local baseline; requires explicit verified SDK fixture selection; missing means NOT_RUN"
+    },
+    {
+      "file": "tests/integration/test_iter72_gateway_market_feed_curve.py",
+      "static_test_functions": 2,
+      "nodes": [
+        {
+          "name": "test_gateway_feed_stays_delayed_until_resync_and_fresh_tick",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_pinned_sdk_fixture_imports_in_windows_spawn_bootstrap",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "PINNED_HISTORICAL_CROSS_REPO_AND_WINDOWS",
+      "reason": "Synthetic CURVE loopback and temporary journal but source-bound to SDK root 3ee43c9..., BT source 32f55c0..., five historical submodule commits; current SDK HEAD cbc26db... differs. One node additionally needs canonical Windows C:/anaconda3/python.exe. Cannot count the pinned historical run as current candidate acceptance.",
+      "default": "not in local baseline; source-bound historical check or adapt fixture explicitly; Windows node NOT_RUN on macOS"
+    },
+    {
+      "file": "tests/integration/test_iter75_p0_event_loop.py",
+      "static_test_functions": 2,
+      "nodes": [
+        {
+          "name": "test_two_ticks_no_bar_step",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_default_and_stepwise_flags_both_deliver",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_iter75_p1_p2_contracts.py",
+      "static_test_functions": 5,
+      "nodes": [
+        {
+          "name": "test_a03_subscription_filters_per_strategy",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_a03_zero_and_unknown_mask_rejected",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_a04_merge_order_across_sources",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_a08_bad_lines_skipped_with_diagnostics",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_a10_open_failure_surfaces_before_events",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_iter75_p1_tickstore.py",
+      "static_test_functions": 3,
+      "nodes": [
+        {
+          "name": "test_orderbook_order_fills_on_next_tick",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_real_sample_files_deliver",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_config_rejects_unknown_symbol",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_iter75_p2_from_ticks.py",
+      "static_test_functions": 2,
+      "nodes": [
+        {
+          "name": "test_bucket_boundary_and_ohlcv",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_from_ticks_rejects_bar_source",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_iter75_p2_mixstore.py",
+      "static_test_functions": 3,
+      "nodes": [
+        {
+          "name": "test_f3_three_symbols_missing_middle_bar",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_f3_missing_symbol_as_data0",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_config_rejects_missing_bar_source",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_logging_lifecycle.py",
+      "static_test_functions": 8,
+      "nodes": [
+        {
+          "name": "test_logging_lifecycle_over_real_backtest",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_lifecycle_logging_respects_custom_broker_access_window",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_host_root_info_without_backtrader_output_does_not_probe_broker",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_lifecycle_accessor_failure_does_not_log_third_party_payload",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_lifecycle_final_summary_reads_feed_length_before_stop",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_lifecycle_logging_does_not_require_sized_strategy_iterable",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_channel_lifecycle_logging_entry_removed",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_empty_backbroker_notification_poll_does_not_write_debug_records",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_notifications_lifecycle.py",
+      "static_test_functions": 4,
+      "nodes": [
+        {
+          "name": "test_notifications_do_not_change_backtest_metrics",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_lifecycle_messages_carry_strategy_context_and_backtest_time",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_failing_channel_leaves_the_backtest_untouched",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_not_configured_strategy_runs_are_still_clean",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_plot_bokeh.py",
+      "static_test_functions": 13,
+      "nodes": [
+        {
+          "name": "test_bokehplotter_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_plot_show_and_savefig",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_start_end_slice",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_datetime_start_end_slice",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_plot_parameter_warnings",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_unknown_init_kwargs_warn",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_missing_bokeh_dependency",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_missing_pandas_dependency",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_cerebro_plot_bokeh_dispatch",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_chart_styles",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_multi_strategy",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_bokehplotter_notebook_inline",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_cerebro_plot_default_bokeh_does_not_load_matplotlib",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_plot_matplotlib.py",
+      "static_test_functions": 1,
+      "nodes": [
+        {
+          "name": "test_cerebro_plot_matplotlib_handles_non_string_indicator_labels",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_plot_plotly.py",
+      "static_test_functions": 13,
+      "nodes": [
+        {
+          "name": "test_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_instantiation",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_instantiation_with_style",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_simple_strategy",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_candlestick_style",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_bar_style",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_line_style",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_with_sma",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_with_rsi",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_1000_bars",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plot_5000_bars",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_save_html",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_cerebro_plot_plotly_backend",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_plotly_enhancements.py",
+      "static_test_functions": 7,
+      "nodes": [
+        {
+          "name": "test_tableau_color_schemes",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_wrap_legend_text",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plotly_scheme_new_params",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_scheme_color_method",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_color_mapper",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_plotly_plot_helper_methods",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_integration_with_strategy",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_reports_module.py",
+      "static_test_functions": 10,
+      "nodes": [
+        {
+          "name": "test_performance_calculator_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_report_chart_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_report_generator_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_sqn_to_rating",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_cerebro_add_report_analyzers",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_integration_with_strategy",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_html_report_generation",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_json_report_generation",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_cerebro_generate_report",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_print_summary",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_trade_logger.py",
+      "static_test_functions": 16,
+      "nodes": [
+        {
+          "name": "test_trade_logger_import",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_in_bt_observers",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_params",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_lines",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_ltype",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_file_creation",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_order_log_content",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_bar_log_content",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_trade_log_content",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_position_log_content",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_futures_position_value_uses_contract_multiplier",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_indicator_log_content",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_signal_log_content",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_text_format",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_selective_logging",
+          "relevant_decorators": []
+        },
+        {
+          "name": "test_trade_logger_multiple_data_feeds",
+          "relevant_decorators": []
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_trade_logger_report.py",
+      "static_test_functions": 5,
+      "nodes": [
+        {
+          "name": "test_trade_logger_generic_report_is_live_json_safe_and_frozen",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        },
+        {
+          "name": "test_trade_logger_snapshot_uses_broker_local_report_cache_only",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        },
+        {
+          "name": "test_trade_logger_startup_snapshot_uses_only_unmarked_broker_cache",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        },
+        {
+          "name": "test_trade_logger_report_preserves_dual_side_position_legs",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        },
+        {
+          "name": "test_trade_logger_freezes_report_when_legacy_shutdown_sink_fails",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    },
+    {
+      "file": "tests/integration/test_trade_logger_runtime.py",
+      "static_test_functions": 2,
+      "nodes": [
+        {
+          "name": "test_trade_logger_channel_run_entry_removed",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        },
+        {
+          "name": "test_channel_placeholder_datetime_supports_market_order_construction",
+          "relevant_decorators": [
+            "pytest.mark.integration"
+          ]
+        }
+      ],
+      "category": "LOCAL_OFFLINE_CANDIDATE",
+      "reason": "Source/fixture I/O review: public data or temp/fake framework/SDK objects; optional plotting packages and SDK components may be needed. Static classification is not proof of successful execution."
+    }
+  ],
+  "integration_marked_local_nodes": [
+    "tests/integration/test_hft_csv_orderbook_replay.py::test_tickbroker_replays_real_tick_csv_and_orderbook_jsonl",
+    "tests/integration/test_trade_logger_report.py::test_trade_logger_generic_report_is_live_json_safe_and_frozen",
+    "tests/integration/test_trade_logger_report.py::test_trade_logger_snapshot_uses_broker_local_report_cache_only",
+    "tests/integration/test_trade_logger_report.py::test_trade_logger_startup_snapshot_uses_only_unmarked_broker_cache",
+    "tests/integration/test_trade_logger_report.py::test_trade_logger_report_preserves_dual_side_position_legs",
+    "tests/integration/test_trade_logger_report.py::test_trade_logger_freezes_report_when_legacy_shutdown_sink_fails",
+    "tests/integration/test_trade_logger_runtime.py::test_trade_logger_channel_run_entry_removed",
+    "tests/integration/test_trade_logger_runtime.py::test_channel_placeholder_datetime_supports_market_order_construction"
+  ],
+  "additional_formerly_excluded_local_performance_node": "tests/bench/test_hft_quick_baseline.py::test_hft_quick_replay_baseline_under_15_seconds: marked integration+performance, public tick files, fake local broker; retained in separately serialized performance plan",
+  "conditional_data": [
+    "tests/integration/test_hft_csv_orderbook_replay.py and bench HFT need local tests/datas/tick_data/tick_BTC_USDT.csv and orderbook_BTC_USDT.jsonl; both exist locally, contents not opened here",
+    "tests/integration/test_trade_logger.py can skip when fixture CSV absent; tests/datas/2006-day-001.txt exists locally",
+    "Bokeh tests require optional bokeh; plotly/matplotlib and reporting require corresponding extras",
+    "Gateway/SDK tests require local installed/synthetic SDK family packages; installed distribution/version must be identified when running"
+  ],
+  "safety_boundaries": [
+    "No tests/integration private .env or config were read; dual-mode test now uses committed_template Git helper rather than worktree config",
+    "The two historical iter72 fixtures use temp and synthetic CTP plus 127.0.0.1 CURVE, but depend on external git fixtures/pins; they are not a real account and are deliberately not represented as current-candidate coverage",
+    "Unit notifications real transport deliberately uses 127.0.0.1 loopback; no external exchange connection",
+    "Marker-based and key-I/O inspection cannot prove every dynamic import/socket side effect; full test audit was explicitly excluded"
+  ],
+  "prepared_commands": {
+    "offline_main": "candidate-8e4fe0bf/offline-command.sh",
+    "local_integration": "integration-local-final-command.sh",
+    "performance_serial": "performance-final-command.sh",
+    "installed_wheel": "dedicated pinned wheel consumer process; not this source test"
+  },
+  "execution": "NOT_RUN; all commands require explicit primary dispatch after freeze"
+}

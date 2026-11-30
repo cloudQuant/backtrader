@@ -1,0 +1,8 @@
+dev-build-tools 0
+dev-install 0
+dev-freeze 0
+dev-pip-check 0
+dev-availability 0
+dev-plugin-normal 1
+dev-plugin-no-timeout 2
+dev-offline-collect 2

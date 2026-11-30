@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-11-30T11:20:59.017138+00:00",
+  "candidate": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "method": "read-only public PyPI exact-version JSON endpoints; no installation/upload",
+  "results": [
+    {
+      "distribution": "back-trader-python",
+      "version": "2.2.0",
+      "url": "https://pypi.org/pypi/back-trader-python/2.2.0/json",
+      "status": 404
+    },
+    {
+      "distribution": "bt-api-py",
+      "version": "0.16.0.dev65",
+      "url": "https://pypi.org/pypi/bt-api-py/0.16.0.dev65/json",
+      "status": 404
+    },
+    {
+      "distribution": "bt-api-base",
+      "version": "0.16.0.dev64",
+      "url": "https://pypi.org/pypi/bt-api-base/0.16.0.dev64/json",
+      "status": 404
+    },
+    {
+      "distribution": "bt-api-runtime",
+      "version": "0.4.0",
+      "url": "https://pypi.org/pypi/bt-api-runtime/0.4.0/json",
+      "status": 404
+    },
+    {
+      "distribution": "bt-api-run-contracts",
+      "version": "0.3.0",
+      "url": "https://pypi.org/pypi/bt-api-run-contracts/0.3.0/json",
+      "status": 404
+    },
+    {
+      "distribution": "bt-api-ctp",
+      "version": "2.1.0.dev64",
+      "url": "https://pypi.org/pypi/bt-api-ctp/2.1.0.dev64/json",
+      "status": 404
+    },
+    {
+      "distribution": "bt-api-execution",
+      "version": "0.2.0",
+      "url": "https://pypi.org/pypi/bt-api-execution/0.2.0/json",
+      "status": 404
+    }
+  ]
+}

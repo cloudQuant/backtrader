@@ -1,0 +1,28 @@
+{
+  "back-trader-python": {
+    "hashed_records": 761,
+    "unhashed_records": 752
+  },
+  "bt-api-py": {
+    "hashed_records": 547,
+    "unhashed_records": 515
+  },
+  "bt-api-base": {
+    "hashed_records": 190,
+    "unhashed_records": 184
+  },
+  "bt-api-execution": {
+    "hashed_records": 90,
+    "unhashed_records": 83
+  },
+  "bt-api-runtime": {
+    "hashed_records": 57,
+    "unhashed_records": 50
+  },
+  "bt-api-run-contracts": {
+    "hashed_records": 16,
+    "unhashed_records": 11
+  }
+}
+
+[exit_code=0]

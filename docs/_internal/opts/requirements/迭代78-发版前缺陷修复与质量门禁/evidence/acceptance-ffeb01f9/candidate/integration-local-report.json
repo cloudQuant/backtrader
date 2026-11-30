@@ -1,0 +1,31 @@
+{
+  "candidate": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "head_before": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "head_after": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "tracked_hash_count": 8295,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "hash_before": "integration-local-before-hashes.json",
+  "hash_before_sha256": "f4fc356d05a34706043d769013012e759e54d8746bca851cc24967ae1506a291",
+  "hash_after": "integration-local-after-hashes.json",
+  "hash_after_sha256": "c83acc6cb9a2604dc93c0ee5acb3668b0925592e8705429f4c5377f649a1836d",
+  "command": "integration-local-command.sh",
+  "command_sha256": "3667a555fcaf029656106382b45ae78bbe6a2b97740bf0a887c88f265f268e40",
+  "exit_code": 0,
+  "passed": 175,
+  "failed": 0,
+  "skipped": 0,
+  "deselected": "NOT_REPORTED by xdist -q and JUnit",
+  "failures": [],
+  "skips": [],
+  "elapsed_seconds": 29.93,
+  "log": "integration-local.log",
+  "log_sha256": "d331e571ed1430b955bdee21b718bb43591c74c0dbf231ffc4424aaca5b7d1d4",
+  "junit": "integration-local.xml",
+  "junit_sha256": "774ce1df04b3f94086be2d6ea63dfd1d760361e240ed1c00d0c5087170913126",
+  "selection": "22 locally classified files; integration marker intentionally retained; exclusions in /tmp/iteration78-implementation/offline-coverage-selection.json",
+  "limitations": [
+    "Pinned SDK historic fixture, Windows and installed-wheel acceptance not included",
+    "Local fake SDK/synthetic data only; not real account or venue proof"
+  ]
+}

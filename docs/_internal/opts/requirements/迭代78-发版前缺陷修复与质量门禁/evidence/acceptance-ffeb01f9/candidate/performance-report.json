@@ -1,0 +1,54 @@
+{
+  "candidate": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "head_before": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "head_after": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "tracked_hash_count": 8295,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "hash_before": "performance-final-before-hashes.json",
+  "hash_before_sha256": "b5dd60244862c37a86991f79dbab9739835f8d99089137cee48e2471ace0fefe",
+  "hash_after": "performance-final-after-hashes.json",
+  "hash_after_sha256": "f129217571883d9768811af19dba1bb28bc3c57265effc031191e14661a2a230",
+  "command": "performance-command.sh",
+  "command_sha256": "fbaf18ff3dc0327e2cb621185ca1550763d7b08c6dd3ac4fcc431b565f3d3912",
+  "overall_exit": 0,
+  "preflight": "performance-preflight.json",
+  "preflight_sha256": "fe0e9d5be5c9905833161a1bf3691daf724d03cf07e3b03f8b2891b5917cc8cd",
+  "groups": {
+    "marked": {
+      "exit_code": 0,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 7559,
+      "failures": [],
+      "skip_reasons": [],
+      "log": "performance-marked.log",
+      "log_sha256": "70af596eccb6c92c001f76ff5894d3d4273913b4d123c6b1ebe6a6ffad094439",
+      "junit": "performance-marked.xml",
+      "junit_sha256": "4c4c25e2d7ab3e1fa94918d490c7a7c5bea264fd954a1245b125e517d74a0c3e",
+      "elapsed_summary": "15 passed, 7559 deselected in 38.99s"
+    },
+    "parameters": {
+      "exit_code": 0,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "failures": [],
+      "skip_reasons": [],
+      "log": "performance-parameters.log",
+      "log_sha256": "86f43a73b499ea9940d4c6230a8f9e425b0c5117dd07e3ea64552899717dc3b9",
+      "junit": "performance-parameters.xml",
+      "junit_sha256": "000c9591f612e0b01391719dbdbf21104aaee124d098681aea4d80ce6e7894e2",
+      "elapsed_summary": "11 passed in 1.25s"
+    }
+  },
+  "serial_execution": true,
+  "selection": "marked performance across tests excluding tests/integration and full parameter file; then run entire parameter file separately, n=0 for both",
+  "limitations": [
+    "Marked integration+performance local HFT included; tests/integration directory, Windows, real account and external resources excluded.",
+    "Point-in-time preflight saw no other pytest/build process; this is not exhaustive OS load measurement.",
+    "Local source/performance evidence only; not Windows/SimNow."
+  ]
+}

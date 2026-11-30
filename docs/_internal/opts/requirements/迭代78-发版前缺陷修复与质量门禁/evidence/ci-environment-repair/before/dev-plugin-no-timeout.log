@@ -1,0 +1,48 @@
+
+==================================== ERRORS ====================================
+________ ERROR collecting tests/iteration78/test_gateway_regressions.py ________
+ImportError while importing test module '/private/tmp/iteration78-implementation/dev-only-ffeb/source/tests/iteration78/test_gateway_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iteration78/test_gateway_regressions.py:11: in <module>
+    from backtrader.brokers.btapi_state import StrategyStateDir
+backtrader/brokers/btapi_state/__init__.py:148: in <module>
+    _require_runtime_state()
+backtrader/brokers/btapi_state/__init__.py:114: in _require_runtime_state
+    raise StrategyStateRuntimeUnavailable("strategy_state_runtime_unavailable") from None
+E   backtrader.brokers.btapi_state.StrategyStateRuntimeUnavailable: strategy_state_runtime_unavailable: live strategy state requires bt-api-runtime>=0.4 with STATE_API_VERSION=1
+___________ ERROR collecting tests/iteration78/test_state_repairs.py ___________
+ImportError while importing test module '/private/tmp/iteration78-implementation/dev-only-ffeb/source/tests/iteration78/test_state_repairs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iteration78/test_state_repairs.py:9: in <module>
+    from backtrader.brokers.btapi_state import PendingCommandStore, StrategyStateDir, WaitingOrderStore
+backtrader/brokers/btapi_state/__init__.py:148: in <module>
+    _require_runtime_state()
+backtrader/brokers/btapi_state/__init__.py:114: in _require_runtime_state
+    raise StrategyStateRuntimeUnavailable("strategy_state_runtime_unavailable") from None
+E   backtrader.brokers.btapi_state.StrategyStateRuntimeUnavailable: strategy_state_runtime_unavailable: live strategy state requires bt-api-runtime>=0.4 with STATE_API_VERSION=1
+_________ ERROR collecting tests/iteration78/test_store_integration.py _________
+ImportError while importing test module '/private/tmp/iteration78-implementation/dev-only-ffeb/source/tests/iteration78/test_store_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iteration78/test_store_integration.py:10: in <module>
+    from bt_api_base.reconciliation_protocol import (
+E   ModuleNotFoundError: No module named 'bt_api_base'
+=========================== short test summary info ============================
+ERROR tests/iteration78/test_gateway_regressions.py
+ERROR tests/iteration78/test_state_repairs.py
+ERROR tests/iteration78/test_store_integration.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 3 errors in 3.30s
+
+[exit_code=2]

@@ -1,0 +1,28 @@
+{
+  "backtrader": {
+    "path": "/private/tmp/iteration78-implementation/final-ffeb01f9/v2/venv/lib/python3.11/site-packages/backtrader/__init__.py",
+    "version": "2.2.0"
+  },
+  "bt_api_py": {
+    "path": "/private/tmp/iteration78-implementation/final-ffeb01f9/v2/venv/lib/python3.11/site-packages/bt_api_py/__init__.py",
+    "version": "0.16.0.dev65"
+  },
+  "bt_api_base": {
+    "path": "/private/tmp/iteration78-implementation/final-ffeb01f9/v2/venv/lib/python3.11/site-packages/bt_api_base/__init__.py",
+    "version": "0.16.0.dev64"
+  },
+  "bt_api_execution": {
+    "path": "/private/tmp/iteration78-implementation/final-ffeb01f9/v2/venv/lib/python3.11/site-packages/bt_api_execution/__init__.py",
+    "version": "0.2.0"
+  },
+  "bt_api_runtime": {
+    "path": "/private/tmp/iteration78-implementation/final-ffeb01f9/v2/venv/lib/python3.11/site-packages/bt_api_runtime/__init__.py",
+    "version": "0.4.0"
+  },
+  "bt_api_run_contracts": {
+    "path": "/private/tmp/iteration78-implementation/final-ffeb01f9/v2/venv/lib/python3.11/site-packages/bt_api_run_contracts/__init__.py",
+    "version": "0.3.0"
+  }
+}
+
+[exit_code=0]

@@ -1,0 +1,80 @@
+[tester]	WARNING	nosec encountered (B608), but no failed test on file backtrader/brokers/btapibroker/strategy_notification_journal.py:1179
+[tester]	WARNING	nosec encountered (B608), but no failed test on file backtrader/brokers/btapibroker/strategy_notification_journal.py:1179
+[tester]	WARNING	nosec encountered (B608), but no failed test on file backtrader/brokers/btapibroker/strategy_notification_journal.py:1184
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:128
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:524
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:532
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:547
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:563
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:679
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:682
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:688
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:701
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:704
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/functions.py:710
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/indicator.py:224
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/linebuffer.py:2082
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/linebuffer.py:2098
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/linebuffer.py:2684
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/linebuffer.py:2839
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/linebuffer.py:2939
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/lineiterator.py:63
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/lineiterator.py:1256
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/lineiterator.py:1804
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/lineiterator.py:1986
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/metabase.py:338
+[tester]	WARNING	nosec encountered (B112), but no failed test on file backtrader/metabase.py:1753
+[tester]	WARNING	nosec encountered (B112), but no failed test on file backtrader/metabase.py:1795
+[manager]	WARNING	Test in comment: endpoint is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: no is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: remaining is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: safe is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: diagnostic is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: sink is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: absence is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: of is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: the is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: API is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: means is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: main is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: process is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: at is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: shutdown is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: stderr is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: logging is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: may is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: be is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: gone is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: already is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/notifications/config.py:433
+[manager]	WARNING	Test in comment: retry is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: jitter is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: only is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: endpoint is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: not is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: a is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: credential is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: best is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: effort is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: on is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: platforms is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: without is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: POSIX is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: modes is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/notifications/session.py:160
+[manager]	WARNING	Test in comment: reading is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: an is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: error is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: body is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: is is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: best is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: effort is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: closing is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: a is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: broken is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: session is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: is is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: best is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: effort is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/notifications/transport.py:169
+[tester]	WARNING	nosec encountered (B110), but no failed test on file backtrader/notifications/transport.py:172

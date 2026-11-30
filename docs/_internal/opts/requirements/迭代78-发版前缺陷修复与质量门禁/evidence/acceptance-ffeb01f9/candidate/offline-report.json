@@ -1,0 +1,69 @@
+{
+  "candidate": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "head_before": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "head_after": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "tracked_hash_count": 8295,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "hash_before": "offline-final-before-hashes.json",
+  "hash_before_sha256": "7fb497a0ef46e6cfd7f5656f6cf5e8f9a49f8a78b2427a35332f31320c0f3a7b",
+  "hash_after": "offline-final-after-hashes.json",
+  "hash_after_sha256": "edca87bdea872c0ccbfd3443e41cdc4b7d8d3fc3f43865f7febcbaf5bf7f5690",
+  "command": "offline-command.sh",
+  "command_sha256": "05eac75049053fa5f1da7dc3260868543fc5df035626498f9187b3148438480b",
+  "exit_code": 0,
+  "passed": 7552,
+  "failed": 0,
+  "skipped": 7,
+  "deselected": "NOT_REPORTED by xdist -q and JUnit; no inferred count",
+  "failures": [],
+  "skips": [
+    {
+      "class": "tests.test_windows_anchor",
+      "name": "test_native_windows_anchor_acl_update_old_handle_and_reparse_rejection",
+      "reason": "native Windows handle and DACL contract"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_verify_does_not_swallow_programming_error",
+      "reason": "Windows Win32 security verification vector"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_missing_marker_raises_finite_error",
+      "reason": "Windows Win32 marker disappearance vector"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_modified_reservation_size_is_rejected",
+      "reason": "Windows Win32 reservation mutation vector"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_state_dir_created_owner_only",
+      "reason": "Windows Win32 owner-only state_dir vector"
+    },
+    {
+      "class": "tests.unit.notifications.test_session_channels",
+      "name": "test_anchor_in_place_update_is_visible_through_old_handle",
+      "reason": "Windows same-handle update contract"
+    },
+    {
+      "class": "tests.unit.test_007_ctp_gateway_market_only_cli",
+      "name": "test_global_lease_serializes_and_uncertain_marker_blocks_later_process",
+      "reason": "the production lease deliberately fails closed outside Windows"
+    }
+  ],
+  "elapsed_seconds": 652.94,
+  "log": "offline-final.log",
+  "log_sha256": "40bb9478a9f8f6c40552db46fa53c57b1adcaec0c4d3c5353b30365b5f48d3d6",
+  "junit": "offline-final.xml",
+  "junit_sha256": "025663349ad44179f2c733836a3c346103d3c853d34f4e71f6bd817dac5842d9",
+  "selection": "tests with tests/integration and test_parameter_performance.py ignored; not performance/trading/live/integration/websocket/simnow_serial; four workers",
+  "limitations": [
+    "Performance and tests/integration not included in this run; local integration separately passed 175.",
+    "Windows-specific cases not run.",
+    "Tracked inputs only; ignored private inputs not read.",
+    "Local source evidence, not package/SimNow/remote CI."
+  ]
+}

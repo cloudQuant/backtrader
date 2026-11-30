@@ -1,0 +1,76 @@
+{
+  "git_commit": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "platform": "macOS arm64 Python 3.11.8",
+  "environment": "fresh venv, no system site, editable Git-archive BT with [dev] only; no SDK sibling, no PYTHONPATH, dotenv disabled; network socket connect blocked",
+  "installation": "offline public wheelhouse, build-tools/install/pip-check exit 0",
+  "normal_plugins": {
+    "exit": 1,
+    "reason": "argparse duplicate --timeout",
+    "log": "dev-plugin-normal.log"
+  },
+  "representative_no_timeout": {
+    "exit": 2,
+    "errors": 3,
+    "log": "dev-plugin-no-timeout.log"
+  },
+  "full_offline_collect": {
+    "exit": 2,
+    "collected_before_errors": 5792,
+    "candidate_total": 5807,
+    "deselected": 15,
+    "collection_errors": 22,
+    "causes": {
+      "bt_api_runtime state preflight unavailable": [
+        "tests/iteration78/test_btbroker_economics.py",
+        "tests/iteration78/test_gateway_regressions.py",
+        "tests/iteration78/test_state_repairs.py",
+        "tests/iteration78/test_trade_logger_ownership.py",
+        "tests/unit/brokers/direct/test_direct_shared_sequence.py",
+        "tests/unit/brokers/direct/test_trade_logger_live_state_guard.py",
+        "tests/unit/live_state",
+        "tests/unit/live_trading/test_run_status.py"
+      ],
+      "missing bt_api_base": [
+        "tests/iteration78/test_store_integration.py",
+        "tests/unit/brokers/gateway/test_five_component_fault_matrix.py",
+        "tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py",
+        "tests/unit/feeds/test_btapi_feed_dual_mode_parity.py",
+        "tests/unit/feeds/test_btapi_feed_event_profile.py",
+        "tests/unit/stores/test_btapi_mode_composition_negative.py",
+        "tests/unit/stores/test_gateway_instrument_status_observation.py",
+        "tests/unit/stores/test_iter77_gateway_config_imports.py"
+      ],
+      "missing networkx": [
+        "tests/iteration78/test_tools_regressions.py"
+      ],
+      "missing bt_api_py": [
+        "tests/unit/brokers/test_p02_gateway_execution_parent_rejected_unblocks.py",
+        "tests/unit/service/test_p03_gateway_market_epoch_rotation_recovery.py"
+      ],
+      "missing bt_api_runtime": [
+        "tests/unit/test_007_ctp_gateway_market_only_cli.py",
+        "tests/unit/test_iter77_account_book_lifecycle.py"
+      ],
+      "missing pyarrow": [
+        "tests/unit/test_stock_minute_daily_aggregation.py"
+      ]
+    },
+    "log": "dev-offline-collect.log"
+  },
+  "minimal_v2_file_collection": {
+    "exit": 0,
+    "collected": 1,
+    "scope": "test body imports SDK only when exercise runs; collection alone does not demonstrate installed SDK"
+  },
+  "commands": {
+    "normal": "dev/bin/python -I collect_guard.py tests/iteration78/test_gateway_regressions.py tests/iteration78/test_state_repairs.py tests/iteration78/test_store_integration.py --collect-only -q -o addopts=",
+    "fallback": "same with -p no:timeout",
+    "offline": "dev/bin/python -I collect_guard.py -p no:timeout tests -m \"not performance and not trading and not live and not integration and not websocket and not simnow_serial\" --ignore=tests/integration --ignore=tests/unit/core/test_parameter_performance.py --collect-only -q -o addopts="
+  },
+  "limits": [
+    "no tests executed",
+    "no account, simulated owner, or provider behavior validated",
+    "not a full suite or performance result",
+    "normal plugin startup error occurs before collection; fallback disables third-party timeout but preserves project timeout implementation"
+  ]
+}

@@ -1,0 +1,412 @@
+Processing /tmp/iteration78-implementation/dev-only-ffeb/source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting setuptools
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Using cached wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting numpy<2.0.0,>=1.20.0 (from back-trader-python==2.2.0)
+  Using cached numpy-1.26.4-cp311-cp311-macosx_11_0_arm64.whl.metadata (114 kB)
+Collecting pytz>=2021.1 (from back-trader-python==2.2.0)
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting pandas>=1.3.0 (from back-trader-python==2.2.0)
+  Using cached pandas-3.1.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (16 kB)
+Collecting matplotlib>=3.3.0 (from back-trader-python==2.2.0)
+  Using cached matplotlib-3.11.2-cp311-cp311-macosx_11_0_arm64.whl.metadata (80 kB)
+Collecting scipy>=1.5.0 (from back-trader-python==2.2.0)
+  Using cached scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting statsmodels>=0.12.0 (from back-trader-python==2.2.0)
+  Using cached statsmodels-0.15.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (9.6 kB)
+Collecting PyYAML>=5.4 (from back-trader-python==2.2.0)
+  Using cached pyyaml-6.0.4-cp311-cp311-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Collecting pytest<9,>=8.2 (from back-trader-python==2.2.0)
+  Using cached pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-cov (from back-trader-python==2.2.0)
+  Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+Collecting pytest-xdist (from back-trader-python==2.2.0)
+  Using cached pytest_xdist-3.8.0-py3-none-any.whl.metadata (3.0 kB)
+Collecting pytest-html (from back-trader-python==2.2.0)
+  Downloading pytest_html-4.2.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting pytest-timeout (from back-trader-python==2.2.0)
+  Using cached pytest_timeout-2.4.0-py3-none-any.whl.metadata (20 kB)
+Collecting pytest-asyncio<1,>=0.24 (from back-trader-python==2.2.0)
+  Downloading pytest_asyncio-0.26.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting ruff (from back-trader-python==2.2.0)
+  Downloading ruff-0.17.6-py3-none-macosx_11_0_arm64.whl.metadata (20 kB)
+Collecting black (from back-trader-python==2.2.0)
+  Downloading black-26.10.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (108 kB)
+Collecting isort (from back-trader-python==2.2.0)
+  Downloading isort-9.0.2-cp311-cp311-macosx_11_0_arm64.whl.metadata (11 kB)
+Collecting plotly (from back-trader-python==2.2.0)
+  Downloading plotly-7.2.0-py3-none-any.whl.metadata (9.2 kB)
+Collecting seaborn (from back-trader-python==2.2.0)
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting dash (from back-trader-python==2.2.0)
+  Downloading dash-4.5.2-py3-none-any.whl.metadata (11 kB)
+Collecting bokeh (from back-trader-python==2.2.0)
+  Downloading bokeh-3.9.2-py3-none-any.whl.metadata (10 kB)
+Collecting pyecharts (from back-trader-python==2.2.0)
+  Downloading pyecharts-2.1.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting scikit-learn (from back-trader-python==2.2.0)
+  Using cached scikit_learn-1.9.1-cp311-cp311-macosx_12_0_arm64.whl.metadata (9.3 kB)
+Collecting hmmlearn>=0.3.3 (from back-trader-python==2.2.0)
+  Downloading hmmlearn-0.3.3-cp311-cp311-macosx_10_9_universal2.whl.metadata (3.0 kB)
+Collecting mysql-connector-python (from back-trader-python==2.2.0)
+  Downloading mysql_connector_python-26.10.0-cp311-cp311-macosx_14_0_arm64.whl.metadata (11 kB)
+Collecting python-dotenv (from back-trader-python==2.2.0)
+  Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting psutil (from back-trader-python==2.2.0)
+  Using cached psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+Collecting python-docx>=0.8.11 (from back-trader-python==2.2.0)
+  Downloading python_docx-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting websockets (from back-trader-python==2.2.0)
+  Using cached websockets-17.4-cp311-cp311-macosx_11_0_arm64.whl.metadata (6.3 kB)
+Collecting aiohttp (from back-trader-python==2.2.0)
+  Using cached aiohttp-3.14.5-cp311-cp311-macosx_11_0_arm64.whl.metadata (8.3 kB)
+Collecting cryptography>=3.4 (from back-trader-python==2.2.0)
+  Using cached cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl.metadata (4.4 kB)
+Collecting iniconfig>=1 (from pytest<9,>=8.2->back-trader-python==2.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=20 (from pytest<9,>=8.2->back-trader-python==2.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest<9,>=8.2->back-trader-python==2.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.7.2 (from pytest<9,>=8.2->back-trader-python==2.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting cffi>=2.0.0 (from cryptography>=3.4->back-trader-python==2.2.0)
+  Using cached cffi-2.1.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4->back-trader-python==2.2.0)
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting contourpy>=1.0.1 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached fonttools-4.69.1-cp311-cp311-macosx_10_9_universal2.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached kiwisolver-1.5.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+INFO: pip is looking at multiple versions of pandas to determine which version is compatible with other requirements. This could take a while.
+Collecting pandas>=1.3.0 (from back-trader-python==2.2.0)
+  Using cached pandas-3.1.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (18 kB)
+  Using cached pandas-3.0.6-cp311-cp311-macosx_11_0_arm64.whl.metadata (79 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib>=3.3.0->back-trader-python==2.2.0)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting lxml>=3.1.0 (from python-docx>=0.8.11->back-trader-python==2.2.0)
+  Downloading lxml-6.2.1-cp311-cp311-macosx_10_9_universal2.whl.metadata (4.6 kB)
+Collecting typing_extensions>=4.9.0 (from python-docx>=0.8.11->back-trader-python==2.2.0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting joblib>=1.4.0 (from scikit-learn->back-trader-python==2.2.0)
+  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn->back-trader-python==2.2.0)
+  Using cached narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn->back-trader-python==2.2.0)
+  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn->back-trader-python==2.2.0)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting patsy>=0.5.6 (from statsmodels>=0.12.0->back-trader-python==2.2.0)
+  Using cached patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Collecting formulaic>=1.1.0 (from statsmodels>=0.12.0->back-trader-python==2.2.0)
+  Using cached formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels>=0.12.0->back-trader-python==2.2.0)
+  Using cached interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting wrapt>=1.0 (from formulaic>=1.1.0->statsmodels>=0.12.0->back-trader-python==2.2.0)
+  Using cached wrapt-2.5.2-cp311-cp311-macosx_11_0_arm64.whl.metadata (7.6 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->back-trader-python==2.2.0)
+  Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->back-trader-python==2.2.0)
+  Using cached aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp->back-trader-python==2.2.0)
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->back-trader-python==2.2.0)
+  Using cached frozenlist-1.8.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->back-trader-python==2.2.0)
+  Using cached multidict-7.2.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->back-trader-python==2.2.0)
+  Using cached propcache-0.5.4-cp311-cp311-macosx_11_0_arm64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->back-trader-python==2.2.0)
+  Using cached yarl-1.25.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (111 kB)
+Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp->back-trader-python==2.2.0)
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting click>=8.0.0 (from black->back-trader-python==2.2.0)
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting mypy-extensions>=0.4.3 (from black->back-trader-python==2.2.0)
+  Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Collecting pathspec>=1.0.0 (from black->back-trader-python==2.2.0)
+  Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting platformdirs>=2 (from black->back-trader-python==2.2.0)
+  Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting pytokens~=0.4.0 (from black->back-trader-python==2.2.0)
+  Downloading pytokens-0.4.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (3.8 kB)
+Collecting Jinja2>=2.9 (from bokeh->back-trader-python==2.2.0)
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting tornado>=6.2 (from bokeh->back-trader-python==2.2.0)
+  Downloading tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl.metadata (2.6 kB)
+Collecting xyzservices>=2021.09.1 (from bokeh->back-trader-python==2.2.0)
+  Downloading xyzservices-2026.9.1-py3-none-any.whl.metadata (4.1 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=2.9->bokeh->back-trader-python==2.2.0)
+  Downloading markupsafe-3.0.4-cp311-cp311-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting Flask<3.2,>=1.0.4 (from dash->back-trader-python==2.2.0)
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting Werkzeug<3.2 (from dash->back-trader-python==2.2.0)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting importlib-metadata (from dash->back-trader-python==2.2.0)
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting requests (from dash->back-trader-python==2.2.0)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting retrying (from dash->back-trader-python==2.2.0)
+  Downloading retrying-1.4.2-py3-none-any.whl.metadata (5.5 kB)
+Collecting nest-asyncio (from dash->back-trader-python==2.2.0)
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting janus>=1.0.0 (from dash->back-trader-python==2.2.0)
+  Downloading janus-2.1.1-py3-none-any.whl.metadata (5.2 kB)
+Collecting pydantic>=2.10 (from dash->back-trader-python==2.2.0)
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting comm (from dash->back-trader-python==2.2.0)
+  Downloading comm-0.2.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting blinker>=1.9.0 (from Flask<3.2,>=1.0.4->dash->back-trader-python==2.2.0)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<3.2,>=1.0.4->dash->back-trader-python==2.2.0)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.10->dash->back-trader-python==2.2.0)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.10->dash->back-trader-python==2.2.0)
+  Using cached pydantic_core-2.50.5-cp311-cp311-macosx_11_0_arm64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.10->dash->back-trader-python==2.2.0)
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting zipp>=3.20 (from importlib-metadata->dash->back-trader-python==2.2.0)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib-metadata->dash->back-trader-python==2.2.0)
+  Downloading lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting prettytable (from pyecharts->back-trader-python==2.2.0)
+  Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+Collecting simplejson (from pyecharts->back-trader-python==2.2.0)
+  Downloading simplejson-4.3.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (3.8 kB)
+Collecting wcwidth>=0.3.5 (from prettytable->pyecharts->back-trader-python==2.2.0)
+  Downloading wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl.metadata (26 kB)
+Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov->back-trader-python==2.2.0)
+  Downloading coverage-7.18.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (8.3 kB)
+Collecting pytest-metadata>=2 (from pytest-html->back-trader-python==2.2.0)
+  Downloading pytest_metadata-3.1.1-py3-none-any.whl.metadata (8.6 kB)
+Collecting execnet>=2.1 (from pytest-xdist->back-trader-python==2.2.0)
+  Using cached execnet-2.1.2-py3-none-any.whl.metadata (2.9 kB)
+Collecting charset_normalizer<4,>=2 (from requests->dash->back-trader-python==2.2.0)
+  Using cached charset_normalizer-3.5.3-cp311-cp311-macosx_10_9_universal2.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests->dash->back-trader-python==2.2.0)
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->dash->back-trader-python==2.2.0)
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Using cached numpy-1.26.4-cp311-cp311-macosx_11_0_arm64.whl (14.0 MB)
+Using cached pytest-8.4.2-py3-none-any.whl (365 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pytest_asyncio-0.26.0-py3-none-any.whl (19 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Using cached wheel-0.48.0-py3-none-any.whl (33 kB)
+Using cached cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl (3.9 MB)
+Using cached cffi-2.1.1-cp311-cp311-macosx_11_0_arm64.whl (184 kB)
+Downloading hmmlearn-0.3.3-cp311-cp311-macosx_10_9_universal2.whl (198 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached matplotlib-3.11.2-cp311-cp311-macosx_11_0_arm64.whl (9.3 MB)
+Using cached contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl (270 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached fonttools-4.69.1-cp311-cp311-macosx_10_9_universal2.whl (3.7 MB)
+Using cached kiwisolver-1.5.1-cp311-cp311-macosx_11_0_arm64.whl (64 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pandas-3.0.6-cp311-cp311-macosx_11_0_arm64.whl (10.0 MB)
+Using cached pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl (4.9 MB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading python_docx-1.2.0-py3-none-any.whl (252 kB)
+Downloading lxml-6.2.1-cp311-cp311-macosx_10_9_universal2.whl (8.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 6.4 MB/s  0:00:01
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached pyyaml-6.0.4-cp311-cp311-macosx_11_0_arm64.whl (180 kB)
+Using cached scikit_learn-1.9.1-cp311-cp311-macosx_12_0_arm64.whl (8.3 MB)
+Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached narwhals-2.29.0-py3-none-any.whl (501 kB)
+Using cached scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl (20.3 MB)
+Using cached statsmodels-0.15.0-cp311-cp311-macosx_11_0_arm64.whl (11.6 MB)
+Using cached formulaic-1.2.2-py3-none-any.whl (118 kB)
+Using cached interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Using cached patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached wrapt-2.5.2-cp311-cp311-macosx_11_0_arm64.whl (105 kB)
+Using cached aiohttp-3.14.5-cp311-cp311-macosx_11_0_arm64.whl (552 kB)
+Using cached multidict-7.2.1-cp311-cp311-macosx_11_0_arm64.whl (104 kB)
+Using cached yarl-1.25.1-cp311-cp311-macosx_11_0_arm64.whl (104 kB)
+Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Using cached aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached frozenlist-1.8.0-cp311-cp311-macosx_11_0_arm64.whl (50 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Using cached propcache-0.5.4-cp311-cp311-macosx_11_0_arm64.whl (52 kB)
+Downloading black-26.10.1-cp311-cp311-macosx_11_0_arm64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 8.9 MB/s  0:00:00
+Downloading pytokens-0.4.1-cp311-cp311-macosx_11_0_arm64.whl (160 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Downloading bokeh-3.9.2-py3-none-any.whl (6.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.4/6.4 MB 6.1 MB/s  0:00:01
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-macosx_11_0_arm64.whl (12 kB)
+Downloading tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl (533 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 533.2/533.2 kB 10.4 MB/s  0:00:00
+Downloading xyzservices-2026.9.1-py3-none-any.whl (98 kB)
+Downloading dash-4.5.2-py3-none-any.whl (9.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.4/9.4 MB 8.1 MB/s  0:00:01
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading janus-2.1.1-py3-none-any.whl (12 kB)
+Downloading plotly-7.2.0-py3-none-any.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 7.9 MB/s  0:00:01
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp311-cp311-macosx_11_0_arm64.whl (2.1 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Downloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Downloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading isort-9.0.2-cp311-cp311-macosx_11_0_arm64.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 9.4 MB/s  0:00:00
+Downloading mysql_connector_python-26.10.0-cp311-cp311-macosx_14_0_arm64.whl (20.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.0/20.0 MB 5.9 MB/s  0:00:03
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Using cached psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading pyecharts-2.1.0-py3-none-any.whl (161 kB)
+Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+Downloading wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl (640 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 641.0/641.0 kB 8.0 MB/s  0:00:00
+Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+Downloading coverage-7.18.0-cp311-cp311-macosx_11_0_arm64.whl (231 kB)
+Downloading pytest_html-4.2.0-py3-none-any.whl (23 kB)
+Downloading pytest_metadata-3.1.1-py3-none-any.whl (11 kB)
+Using cached pytest_timeout-2.4.0-py3-none-any.whl (14 kB)
+Using cached pytest_xdist-3.8.0-py3-none-any.whl (46 kB)
+Using cached execnet-2.1.2-py3-none-any.whl (40 kB)
+Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached charset_normalizer-3.5.3-cp311-cp311-macosx_10_9_universal2.whl (409 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading retrying-1.4.2-py3-none-any.whl (10 kB)
+Downloading ruff-0.17.6-py3-none-macosx_11_0_arm64.whl (9.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 6.7 MB/s  0:00:01
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading simplejson-4.3.0-cp311-cp311-macosx_11_0_arm64.whl (103 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached websockets-17.4-cp311-cp311-macosx_11_0_arm64.whl (216 kB)
+Saved ./public-wheels/numpy-1.26.4-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/pytest-8.4.2-py3-none-any.whl
+Saved ./public-wheels/pluggy-1.7.0-py3-none-any.whl
+Saved ./public-wheels/pytest_asyncio-0.26.0-py3-none-any.whl
+Saved ./public-wheels/setuptools-84.2.1-py3-none-any.whl
+Saved ./public-wheels/wheel-0.48.0-py3-none-any.whl
+Saved ./public-wheels/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl
+Saved ./public-wheels/cffi-2.1.1-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/hmmlearn-0.3.3-cp311-cp311-macosx_10_9_universal2.whl
+Saved ./public-wheels/iniconfig-2.3.1-py3-none-any.whl
+Saved ./public-wheels/matplotlib-3.11.2-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/cycler-0.12.1-py3-none-any.whl
+Saved ./public-wheels/fonttools-4.69.1-cp311-cp311-macosx_10_9_universal2.whl
+Saved ./public-wheels/kiwisolver-1.5.1-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/packaging-26.4-py3-none-any.whl
+Saved ./public-wheels/pandas-3.0.6-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/pygments-2.21.0-py3-none-any.whl
+Saved ./public-wheels/pyparsing-3.3.3-py3-none-any.whl
+Saved ./public-wheels/python_dateutil-4.0.0-py3-none-any.whl
+Saved ./public-wheels/python_docx-1.2.0-py3-none-any.whl
+Saved ./public-wheels/lxml-6.2.1-cp311-cp311-macosx_10_9_universal2.whl
+Saved ./public-wheels/pytz-2026.6-py2.py3-none-any.whl
+Saved ./public-wheels/pyyaml-6.0.4-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/scikit_learn-1.9.1-cp311-cp311-macosx_12_0_arm64.whl
+Saved ./public-wheels/joblib-1.6.0-py3-none-any.whl
+Saved ./public-wheels/cloudpickle-3.1.3-py3-none-any.whl
+Saved ./public-wheels/narwhals-2.29.0-py3-none-any.whl
+Saved ./public-wheels/scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl
+Saved ./public-wheels/statsmodels-0.15.0-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/formulaic-1.2.2-py3-none-any.whl
+Saved ./public-wheels/interface_meta-2.0.1-py3-none-any.whl
+Saved ./public-wheels/patsy-1.0.3-py2.py3-none-any.whl
+Saved ./public-wheels/threadpoolctl-3.8.0-py3-none-any.whl
+Saved ./public-wheels/typing_extensions-4.16.0-py3-none-any.whl
+Saved ./public-wheels/wrapt-2.5.2-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/aiohttp-3.14.5-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/multidict-7.2.1-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/yarl-1.25.1-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/aiohappyeyeballs-2.7.1-py3-none-any.whl
+Saved ./public-wheels/aiosignal-1.4.0-py3-none-any.whl
+Saved ./public-wheels/attrs-26.1.0-py3-none-any.whl
+Saved ./public-wheels/frozenlist-1.8.0-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/idna-3.20-py3-none-any.whl
+Saved ./public-wheels/propcache-0.5.4-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/black-26.10.1-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/pytokens-0.4.1-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/click-8.5.1-py3-none-any.whl
+Saved ./public-wheels/mypy_extensions-1.2.0-py3-none-any.whl
+Saved ./public-wheels/pathspec-1.1.1-py3-none-any.whl
+Saved ./public-wheels/platformdirs-4.14.9-py3-none-any.whl
+Saved ./public-wheels/bokeh-3.9.2-py3-none-any.whl
+Saved ./public-wheels/jinja2-3.1.6-py3-none-any.whl
+Saved ./public-wheels/markupsafe-3.0.4-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl
+Saved ./public-wheels/xyzservices-2026.9.1-py3-none-any.whl
+Saved ./public-wheels/dash-4.5.2-py3-none-any.whl
+Saved ./public-wheels/flask-3.1.3-py3-none-any.whl
+Saved ./public-wheels/werkzeug-3.1.9-py3-none-any.whl
+Saved ./public-wheels/blinker-1.9.0-py3-none-any.whl
+Saved ./public-wheels/itsdangerous-2.2.0-py3-none-any.whl
+Saved ./public-wheels/janus-2.1.1-py3-none-any.whl
+Saved ./public-wheels/plotly-7.2.0-py3-none-any.whl
+Saved ./public-wheels/pydantic-2.14.4-py3-none-any.whl
+Saved ./public-wheels/pydantic_core-2.50.5-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/annotated_types-0.8.0-py3-none-any.whl
+Saved ./public-wheels/typing_inspection-0.4.5-py3-none-any.whl
+Saved ./public-wheels/comm-0.2.3-py3-none-any.whl
+Saved ./public-wheels/importlib_metadata-10.2.0-py3-none-any.whl
+Saved ./public-wheels/lazy_importer-0.1.0-py3-none-any.whl
+Saved ./public-wheels/zipp-4.1.2-py3-none-any.whl
+Saved ./public-wheels/isort-9.0.2-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/mysql_connector_python-26.10.0-cp311-cp311-macosx_14_0_arm64.whl
+Saved ./public-wheels/nest_asyncio-1.6.0-py3-none-any.whl
+Saved ./public-wheels/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl
+Saved ./public-wheels/pycparser-3.12-py3-none-any.whl
+Saved ./public-wheels/pyecharts-2.1.0-py3-none-any.whl
+Saved ./public-wheels/prettytable-3.19.0-py3-none-any.whl
+Saved ./public-wheels/wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl
+Saved ./public-wheels/pytest_cov-7.1.0-py3-none-any.whl
+Saved ./public-wheels/coverage-7.18.0-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/pytest_html-4.2.0-py3-none-any.whl
+Saved ./public-wheels/pytest_metadata-3.1.1-py3-none-any.whl
+Saved ./public-wheels/pytest_timeout-2.4.0-py3-none-any.whl
+Saved ./public-wheels/pytest_xdist-3.8.0-py3-none-any.whl
+Saved ./public-wheels/execnet-2.1.2-py3-none-any.whl
+Saved ./public-wheels/python_dotenv-1.2.4-py3-none-any.whl
+Saved ./public-wheels/requests-2.34.2-py3-none-any.whl
+Saved ./public-wheels/charset_normalizer-3.5.3-cp311-cp311-macosx_10_9_universal2.whl
+Saved ./public-wheels/urllib3-2.8.0-py3-none-any.whl
+Saved ./public-wheels/certifi-2026.11.20-py3-none-any.whl
+Saved ./public-wheels/retrying-1.4.2-py3-none-any.whl
+Saved ./public-wheels/ruff-0.17.6-py3-none-macosx_11_0_arm64.whl
+Saved ./public-wheels/seaborn-0.13.2-py3-none-any.whl
+Saved ./public-wheels/simplejson-4.3.0-cp311-cp311-macosx_11_0_arm64.whl
+Saved ./public-wheels/tzdata-2026.6-py2.py3-none-any.whl
+Saved ./public-wheels/websockets-17.4-cp311-cp311-macosx_11_0_arm64.whl
+Successfully downloaded back-trader-python numpy pytest pluggy pytest-asyncio setuptools wheel cryptography cffi hmmlearn iniconfig matplotlib contourpy cycler fonttools kiwisolver packaging pandas pillow pygments pyparsing python-dateutil python-docx lxml pytz PyYAML scikit-learn joblib cloudpickle narwhals scipy statsmodels formulaic interface-meta patsy threadpoolctl typing_extensions wrapt aiohttp multidict yarl aiohappyeyeballs aiosignal attrs frozenlist idna propcache black pytokens click mypy-extensions pathspec platformdirs bokeh Jinja2 MarkupSafe tornado xyzservices dash Flask Werkzeug blinker itsdangerous janus plotly pydantic pydantic-core annotated-types typing-inspection comm importlib-metadata lazy-importer zipp isort mysql-connector-python nest-asyncio psutil pycparser pyecharts prettytable wcwidth pytest-cov coverage pytest-html pytest-metadata pytest-timeout pytest-xdist execnet python-dotenv requests charset_normalizer urllib3 certifi retrying ruff seaborn simplejson tzdata websockets
+
+[exit_code=0]

@@ -1,0 +1,12 @@
+tests/iteration78/test_recovery_v2_integration.py::test_v2_paper_fill_restart_and_notification_replay
+
+=============================== warnings summary ===============================
+../../../../../tmp/iteration78-implementation/dev-only-ffeb/minimal/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+  /tmp/iteration78-implementation/dev-only-ffeb/minimal/lib/python3.11/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 test collected in 0.02s
+
+[exit_code=0]
