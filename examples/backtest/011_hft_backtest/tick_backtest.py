@@ -33,17 +33,18 @@ class SimpleTickStrategy(bt.Strategy):
     def __init__(self):
         """Initialize the strategy with price tracking and position state."""
         self.prices = []
-        self.pos = 0
+        self.pending_order = None
+        self._counted_fills = set()
         self.trades = 0
 
     def notify_order(self, order):
-        """Handle order status changes.
-
-        Args:
-            order: The order object that changed status.
-        """
-        if order.status in [order.Completed]:
-            self.log(f"Order {order.isbuy() and 'BUY' or 'SELL'} executed")
+        """Count orders with real fills once; keep a live partial order pending."""
+        if order.executed.size and order.ref not in self._counted_fills:
+            self._counted_fills.add(order.ref)
+            self.trades += 1
+        if (self.pending_order is not None and order.ref == self.pending_order.ref
+                and not order.alive()):
+            self.pending_order = None
 
     def notify_tick(self, tick):
         """Process incoming tick data and execute mean-reversion logic.
@@ -64,16 +65,16 @@ class SimpleTickStrategy(bt.Strategy):
         avg = sum(self.prices) / len(self.prices)
         data = self.get_hft_data(self.p.symbol)
 
-        # Simple mean reversion
-        if tick.price < avg * 0.999 and self.pos <= 0:
-            self.buy(data=data, size=0.1, exectype=0)
-            self.pos += 1
-            self.trades += 1
+        if self.pending_order is not None:
+            return
+        position = self.getposition(data).size
 
-        elif tick.price > avg * 1.001 and self.pos >= 1:
-            self.sell(data=data, size=0.1, exectype=0)
-            self.pos -= 1
-            self.trades += 1
+        # Simple mean reversion
+        if tick.price < avg * 0.999 and position <= 0:
+            self.pending_order = self.buy(data=data, size=0.1, exectype=0)
+
+        elif tick.price > avg * 1.001 and position > 0:
+            self.pending_order = self.sell(data=data, size=position, exectype=0)
 
     def log(self, txt, dt=None, level="info"):
         """Log a message with strategy prefix.

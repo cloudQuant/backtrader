@@ -20,9 +20,9 @@ Gateway-mode rules this example demonstrates (iterations 62 and 63):
   close offsets the venue allows; closes are planned from the broker's closable
   view and submitted separately for today's and yesterday's positions on
   SHFE/INE, never by a fixed ``close_today`` (D62-18/22);
-* the closing order and the reverse opening order are tracked separately and
-  may be in flight together (D62-24); a rejected close is not retried
-  automatically - the next signal re-plans with fresh facts;
+* a reverse opening order is sent only after all planned closing orders have
+  completed and a fresh position view confirms the prior position is flat;
+  a rejected or incomplete close cancels the pending reversal;
 * orders are marketable limit orders with an explicit price (D62-33); the
   broker refuses orders while the target feed is not LIVE (D62-15a) and keeps
   orders created during a trusted market closure waiting for the next session
@@ -61,6 +61,7 @@ class DualMAStrategy(bt.Strategy):
         self.bar_count = 0
         self.close_orders = {}  # ref -> order (one per close offset)
         self.open_order = None
+        self._pending_reversal = None
         self.fast_ma = bt.ind.SMA(self.data.close, period=self.p.fast_period)
         self.slow_ma = bt.ind.SMA(self.data.close, period=self.p.slow_period)
         self.crossover = bt.ind.CrossOver(self.fast_ma, self.slow_ma)
@@ -114,6 +115,8 @@ class DualMAStrategy(bt.Strategy):
         else:
             reason = order.info.get("error_code") or ""
             self.log(f"order {order.ref} {order.getstatusname()} {reason}")
+        if order.ref in self.close_orders and order.status != order.Completed:
+            self._pending_reversal = None
         if self.open_order is not None and order.ref == self.open_order.ref:
             self.open_order = None
         self.close_orders.pop(order.ref, None)
@@ -165,6 +168,9 @@ class DualMAStrategy(bt.Strategy):
             # can close, Gateway unreachable). The next signal plans again.
             self.log(f"SIGNAL {label}: refused before sending ({exc})")
             return None
+        if order is None:
+            self.log(f"SIGNAL {label}: no order returned")
+            return None
         self.log(f"SIGNAL {label}: {'buy' if buy else 'sell'} {size} {offset} @ {price:.2f} "
                  f"ref={order.ref}")
         return order
@@ -190,27 +196,48 @@ class DualMAStrategy(bt.Strategy):
             f"bar#{self.bar_count} C={self.data.close[0]:.2f} fast={self.fast_ma[0]:.2f} "
             f"slow={self.slow_ma[0]:.2f} cross={self.crossover[0]:.0f} {held}"
         )
-        if sizes is None or not self.live_data or self.crossover[0] == 0:
+        if sizes is None or not self.live_data:
             return
         if self.close_orders or self.open_order is not None:
-            return  # earlier orders still working; never duplicate exposure
+            return
 
         long_size, short_size = sizes
         size = self.p.order_size
-        if self.crossover[0] > 0:  # golden cross: close short, open long
-            for offset, qty in self._close_plan("short", short_size) if short_size else []:
-                order = self._submit(True, qty, offset, "golden cross close short")
-                if order is not None:
+        if self._pending_reversal is not None:
+            buy = self._pending_reversal
+            self._pending_reversal = None
+            # A completed close alone is not a position snapshot. Never open
+            # if the latest strategy-owned view is still non-flat.
+            if long_size == 0 and short_size == 0:
+                self.open_order = self._submit(buy, size, "open", "confirmed reversal")
+            return
+
+        cross = self.crossover[0]
+        if cross == 0:
+            return
+        buy = cross > 0
+        opposing = short_size if buy else long_size
+        same_side = long_size if buy else short_size
+        if opposing:
+            plan = self._close_plan("short" if buy else "long", opposing)
+            # Zero, unknown, and partial capacity are distinct from a full
+            # close and cannot authorize a reverse entry.
+            complete = bool(plan) and abs(sum(qty for _, qty in plan) - opposing) < 1e-12
+            submitted = True
+            for offset, qty in plan:
+                if qty <= 0:
+                    submitted = False
+                    continue
+                order = self._submit(buy, qty, offset, "close before reversal")
+                if order is None:
+                    submitted = False
+                else:
                     self.close_orders[order.ref] = order
-            if long_size <= short_size:
-                self.open_order = self._submit(True, size, "open", "golden cross open long")
-        else:  # death cross: close long, open short
-            for offset, qty in self._close_plan("long", long_size) if long_size else []:
-                order = self._submit(False, qty, offset, "death cross close long")
-                if order is not None:
-                    self.close_orders[order.ref] = order
-            if short_size <= long_size:
-                self.open_order = self._submit(False, size, "open", "death cross open short")
+            if complete and submitted and not same_side:
+                self._pending_reversal = buy
+            return
+        if not same_side:
+            self.open_order = self._submit(buy, size, "open", "cross open")
 
     def stop(self):
         self.log(f"Strategy stopped. bars={self.bar_count}")

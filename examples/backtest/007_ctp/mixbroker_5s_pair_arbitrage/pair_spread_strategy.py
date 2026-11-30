@@ -303,7 +303,11 @@ class ConfigurableFuturesStrategyBase(bt.Strategy):
         Returns:
             The last submitted order instance, or None.
         """
-        quantity = int(round(abs(float(size or 0.0))))
+        requested = abs(float(size or 0.0))
+        if not requested.is_integer():
+            self.log(f"non-integral futures quantity refused for {signal_tag}: {requested}")
+            return None
+        quantity = int(requested)
         if quantity <= 0:
             return None
 
@@ -805,8 +809,25 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
         self._observed_open_pair = False
         self._pair_open_bar_at = None
         self._forced_phase = "idle"
-        self._forced_entry_terminal_refs = set()
-        self._forced_exit_terminal_refs = set()
+        self._forced_entry_terminal_refs = {}
+        self._forced_exit_terminal_refs = {}
+
+    @staticmethod
+    def _forced_terminals_complete(records):
+        # A successful last notification is not proof that the other leg filled.
+        if len(records) < 2:
+            return False
+        legs = set()
+        for tag, completed, filled, requested in records.values():
+            legs.add(tag.rsplit("_", 1)[-1])
+            if not completed or requested <= 0 or abs(filled - requested) > 1e-12:
+                return False
+        return legs == {"a", "b"}
+
+    def _forced_pair_target_open(self):
+        a, b = self._pair_positions()
+        target = abs(float(self.p.order_size))
+        return target > 0 and abs(a + target) <= 1e-12 and abs(b - target) <= 1e-12
 
     def _pair_positions(self):
         """Get positions for both symbols.
@@ -859,6 +880,7 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
         current_bar = self.pair_bar_progress(self.p.symbol_a, self.p.symbol_b)
         if (
             self._forced_phase == "idle"
+            and self._pair_is_flat()
             and int(self.p.force_entry_after_bars or 0) > 0
             and current_bar >= int(self.p.force_entry_after_bars)
         ):
@@ -890,14 +912,14 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
             order_a = self._submit_market(
                 side="buy",
                 symbol=self.p.symbol_a,
-                size=max(abs(pos_a), float(self.p.order_size)),
+                size=abs(pos_a),
                 offset=self.p.close_offset,
                 signal_tag="forced_pair_bar_close_buy_a",
             )
             order_b = self._submit_market(
                 side="sell",
                 symbol=self.p.symbol_b,
-                size=max(abs(pos_b), float(self.p.order_size)),
+                size=abs(pos_b),
                 offset=self.p.close_offset,
                 signal_tag="forced_pair_bar_close_sell_b",
             )
@@ -913,11 +935,14 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
         Args:
             bar: Completed bar dictionary.
         """
+        if self._forced_phase == "unbalanced":
+            return  # reconcile both legs explicitly before trading again
+
         if bar["symbol"] not in (self.p.symbol_a, self.p.symbol_b):
             self.maybe_stop_after_bar_limit()
             return
 
-        if self._pair_is_open():
+        if self._forced_phase != "entry_submitted" and self._pair_is_open():
             self._observed_open_pair = True
             if self._pair_open_bar_at is None:
                 self._pair_open_bar_at = self.pair_bar_progress(self.p.symbol_a, self.p.symbol_b)
@@ -966,14 +991,14 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
             self._submit_market(
                 side="buy",
                 symbol=self.p.symbol_a,
-                size=max(abs(pos_a), float(self.p.order_size)),
+                size=abs(pos_a),
                 offset=self.p.close_offset,
                 signal_tag="pair_bar_close_buy_a",
             )
             self._submit_market(
                 side="sell",
                 symbol=self.p.symbol_b,
-                size=max(abs(pos_b), float(self.p.order_size)),
+                size=abs(pos_b),
                 offset=self.p.close_offset,
                 signal_tag="pair_bar_close_sell_b",
             )
@@ -996,11 +1021,14 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
             info.get("signal_tag", "") if hasattr(info, "get") else getattr(info, "signal_tag", "")
         )
         if signal_tag.startswith("forced_pair_bar_open_"):
-            self._forced_entry_terminal_refs.add(order.ref)
+            self._forced_entry_terminal_refs[order.ref] = (
+                signal_tag, order.status == order.Completed,
+                abs(float(getattr(getattr(order, "executed", None), "size", 0.0) or 0.0)),
+                abs(float(getattr(getattr(order, "created", None), "size", 0.0) or 0.0)),
+            )
             if not self.pending_refs:
-                if order.status in (order.Canceled, order.Margin, order.Rejected):
-                    self._forced_phase = "idle"
-                    self._forced_entry_terminal_refs.clear()
+                if not self._forced_terminals_complete(self._forced_entry_terminal_refs) or not self._forced_pair_target_open():
+                    self._forced_phase = "unbalanced"
                 elif len(self._forced_entry_terminal_refs) >= 2:
                     self._observed_open_pair = True
                     self._pair_open_bar_at = self.pair_bar_progress(
@@ -1011,11 +1039,14 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
             return
 
         if signal_tag.startswith("forced_pair_bar_close_"):
-            self._forced_exit_terminal_refs.add(order.ref)
+            self._forced_exit_terminal_refs[order.ref] = (
+                signal_tag, order.status == order.Completed,
+                abs(float(getattr(getattr(order, "executed", None), "size", 0.0) or 0.0)),
+                abs(float(getattr(getattr(order, "created", None), "size", 0.0) or 0.0)),
+            )
             if not self.pending_refs:
-                if order.status in (order.Canceled, order.Margin, order.Rejected):
-                    self._forced_phase = "open"
-                    self._forced_exit_terminal_refs.clear()
+                if not self._forced_terminals_complete(self._forced_exit_terminal_refs) or not self._pair_is_flat():
+                    self._forced_phase = "unbalanced"
                 elif len(self._forced_exit_terminal_refs) >= 2:
                     self.completed_roundtrips += 1
                     self._observed_open_pair = False
@@ -1025,7 +1056,7 @@ class PairSpreadStrategy(FiveSecondBarStrategyBase):
                     self.stop_if_roundtrips_complete(self.p.max_roundtrips)
             return
 
-        if self._pair_is_open():
+        if self._forced_phase != "entry_submitted" and self._pair_is_open():
             self._observed_open_pair = True
             if self._pair_open_bar_at is None:
                 self._pair_open_bar_at = self.pair_bar_progress(self.p.symbol_a, self.p.symbol_b)

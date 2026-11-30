@@ -147,11 +147,23 @@ def _as_date(value, name):
 _FRAME_CACHE: dict = {}
 
 
+def _file_digest(file_path: str) -> str:
+    digest = hashlib.sha256()
+    with Path(file_path).open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def get_frame(file_path: str, fromdate, todate):
-    """Per-process frame cache; the fork pool inherits it copy-on-write."""
-    key = (str(file_path), str(fromdate), str(todate))
+    """Cache parsed frames only while the actual input bytes are unchanged."""
+    identity = _file_digest(file_path)
+    key = (str(file_path), str(fromdate), str(todate), identity)
     if key not in _FRAME_CACHE:
-        _FRAME_CACHE[key] = load_mt5_csv(file_path, fromdate, todate)
+        frame = load_mt5_csv(file_path, fromdate, todate)
+        if _file_digest(file_path) != identity:
+            raise RunnerConfigurationError("input file changed while it was being loaded")
+        _FRAME_CACHE[key] = frame
     return _FRAME_CACHE[key]
 
 
@@ -167,25 +179,22 @@ def _outputs(cfg: Mapping[str, Any]) -> dict:
     }
 
 
-def _cache_key(cfg: Mapping[str, Any], fromdate, todate, window_bars: int) -> str:
-    digest = hashlib.sha1(
-        json.dumps(
-            {
-                "file": cfg["data"]["file"],
-                "fromdate": str(fromdate),
-                "todate": str(todate),
-                "window": window_bars,
-                "training": cfg.get("training", {}),
-            },
-            sort_keys=True,
-        ).encode()
-    ).hexdigest()[:10]
-    return digest
+def _cache_key(cfg: Mapping[str, Any], fromdate, todate, window_bars: int,
+               horizon_bars: int, frame) -> str:
+    # Hash the exact parsed frame supplied to the engine, including its index,
+    # schema and dtypes. This also protects in-memory callers and parameter
+    # overrides; a pathname alone is not an input identity.
+    import pandas as pd
 
-
-# ---------------------------------------------------------------------------
-# Single backtest
-# ---------------------------------------------------------------------------
+    digest = hashlib.sha256()
+    digest.update(pd.util.hash_pandas_object(frame, index=True).values.tobytes())
+    digest.update(repr((list(frame.columns), list(map(str, frame.dtypes)))).encode())
+    digest.update(json.dumps({
+        "fromdate": str(fromdate), "todate": str(todate),
+        "window": window_bars, "horizon": horizon_bars,
+        "training": cfg.get("training", {}),
+    }, sort_keys=True, default=str).encode())
+    return digest.hexdigest()
 
 
 def run_single(
@@ -236,7 +245,7 @@ def run_single(
         training,
         models_dir=out["models_dir"],
         reports_dir=out["reports_dir"],
-        cache_key=_cache_key(cfg, fromdate, todate, params["window_bars"]),
+        cache_key=_cache_key(cfg, fromdate, todate, params["window_bars"], params["horizon_bars"], frame),
         use_cache=use_cache,
     )
     # The initial encoder is trained lazily inside the strategy loop as
@@ -574,7 +583,7 @@ def run_diagnose(cfg: Mapping[str, Any], *, fromdate=None, todate=None, probes: 
         training,
         models_dir=out["models_dir"],
         reports_dir=out["reports_dir"],
-        cache_key=_cache_key(cfg, fromdate, todate, params["window_bars"]),
+        cache_key=_cache_key(cfg, fromdate, todate, params["window_bars"], params["horizon_bars"], frame),
     )
     trainer.advance_to(frame.index[len(frame) // 2], trigger="diagnose")
     if trainer.current_bundle() is None:

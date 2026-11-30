@@ -598,27 +598,40 @@ class SingleSymbolMixStrategy(ConfigurableFuturesStrategyBase):
     def _use_tick_bars(self):
         return str(getattr(self.p, "bar_source", "bars") or "bars").strip().lower() == "ticks"
 
+    def _tick_datetime(self, tick):
+        value = getattr(tick, "datetime", None)
+        if value is None:
+            value = _dt.datetime.fromtimestamp(float(tick.timestamp), tz=_dt.timezone.utc)
+        return value
+
     def _tick_bucket_start(self, tick):
-        tick_dt = getattr(tick, "datetime", None)
-        if tick_dt is None:
-            tick_dt = _dt.datetime.fromtimestamp(float(getattr(tick, "timestamp", 0.0) or 0.0))
-        tick_dt = tick_dt.replace(microsecond=0)
+        tick_dt = self._tick_datetime(tick)
         bar_seconds = max(int(getattr(self.p, "bar_seconds", 1) or 1), 1)
-        second = (tick_dt.second // bar_seconds) * bar_seconds
-        return tick_dt.replace(second=second)
+        # Aware timestamps use a UTC epoch; naive timestamps use a fixed wall
+        # clock epoch. Both are continuous across minute and hour boundaries.
+        if tick_dt.tzinfo is not None:
+            start = int(tick_dt.timestamp() // bar_seconds) * bar_seconds
+            return _dt.datetime.fromtimestamp(start, tz=tick_dt.tzinfo)
+        epoch = _dt.datetime(1970, 1, 1)
+        seconds = (tick_dt - epoch).total_seconds()
+        return epoch + _dt.timedelta(seconds=int(seconds // bar_seconds) * bar_seconds)
 
     def _ingest_tick_bar(self, tick):
+        tick_dt = self._tick_datetime(tick)
         bucket_start = self._tick_bucket_start(tick)
         price = float(tick.price)
         current = self._tick_bar_state
         if current is None:
-            self._tick_bar_state = {"bucket_start": bucket_start, "close": price}
+            self._tick_bar_state = {"bucket_start": bucket_start, "close": price, "last_tick": tick_dt}
             return
+        if tick_dt < current["last_tick"]:
+            raise ValueError("out-of-order tick cannot update a completed bar")
         if bucket_start == current["bucket_start"]:
             current["close"] = price
+            current["last_tick"] = tick_dt
             return
         self.bar_closes.append(float(current["close"]))
-        self._tick_bar_state = {"bucket_start": bucket_start, "close": price}
+        self._tick_bar_state = {"bucket_start": bucket_start, "close": price, "last_tick": tick_dt}
 
     def _handle_forced_signals(self, position):
         force_entry_after_ticks = int(self.p.force_entry_after_ticks or 0)

@@ -166,7 +166,7 @@ def _parse_bar_point(raw_point):
     raise ValueError(f"Unsupported bar point: {raw_point!r}")
 
 
-def _build_bar_events(symbol, bar_points, start_timestamp):
+def _build_bar_events(symbol, bar_points, start_timestamp, bar_seconds):
     """Build bar events from configuration.
 
     Args:
@@ -180,7 +180,7 @@ def _build_bar_events(symbol, bar_points, start_timestamp):
     events = []
     for index, raw_point in enumerate(bar_points):
         offset, open_, high, low, close, volume = _parse_bar_point(raw_point)
-        timestamp = float(start_timestamp) + offset
+        timestamp = float(start_timestamp) + offset + float(bar_seconds)
         events.append(
             BarEvent(
                 timestamp=timestamp,
@@ -276,7 +276,7 @@ def build_mix_backtest_channel(config):
                     _build_ticks_from_bars(symbol, bars, start_timestamp, bar_seconds),
                 )
             ],
-            bars=[_build_bar_events(symbol, bars, start_timestamp)],
+            bars=[_build_bar_events(symbol, bars, start_timestamp, bar_seconds)],
             adaptive=False,
             preload_window=1.0,
         )
@@ -292,7 +292,7 @@ def build_mix_backtest_channel(config):
                     _build_ticks_from_bars(symbol, symbol_bars, start_timestamp, bar_seconds),
                 )
             )
-            bars.append(_build_bar_events(symbol, symbol_bars, start_timestamp))
+            bars.append(_build_bar_events(symbol, symbol_bars, start_timestamp, bar_seconds))
         return MixedChannel(
             tick_channels=tick_channels,
             bars=bars,

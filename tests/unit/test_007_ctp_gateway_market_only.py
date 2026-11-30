@@ -50,8 +50,8 @@ def _reader_factory(ticks_by_symbol=None):
     return make, readers
 
 
-@pytest.mark.parametrize("strategy_name", tuple(market_only.STRATEGIES))
-def test_all_007_strategies_start_without_restore_or_trading(strategy_name):
+@pytest.mark.parametrize("strategy_name", market_only.MARKET_ONLY_SUPPORTED_STRATEGIES)
+def test_supported_007_strategies_start_without_restore_or_trading(strategy_name):
     make_reader, readers = _reader_factory()
     cerebro = market_only._create_cerebro(strategy_name, make_reader)
     results = cerebro.run(runonce=False, preload=False, exactbars=1)

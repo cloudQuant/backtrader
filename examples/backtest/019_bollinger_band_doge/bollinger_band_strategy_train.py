@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Bollinger Band Strategy with Parameter Optimization.
 
-This script implements a classic Bollinger Band strategy for BTC/USDT 15-minute data.
+This script implements a classic Bollinger Band strategy for DOGE/USDT 15-minute data.
 - Training set: 2020-2024 (for parameter optimization)
 - Test set: 2025 (for out-of-sample performance evaluation)
 
@@ -218,6 +218,8 @@ def run_backtest(df, period, devfactor, initial_cash=1000000.0, commission=0.000
         close='close',
         volume='volume',
         openinterest=-1,
+        timeframe=bt.TimeFrame.Minutes,
+        compression=15,
     )
     cerebro.adddata(data_feed)
 
@@ -228,7 +230,7 @@ def run_backtest(df, period, devfactor, initial_cash=1000000.0, commission=0.000
         save_equity=save_equity,
     )
 
-    cerebro.addanalyzer(bt.analyzers.SharpeRatio, _name='sharpe', riskfreerate=0.0, annualize=True, timeframe=bt.TimeFrame.Minutes)
+    cerebro.addanalyzer(bt.analyzers.SharpeRatio, _name='sharpe', riskfreerate=0.0, annualize=True, timeframe=bt.TimeFrame.Minutes, compression=15, factor=365 * 24 * 4)
     cerebro.addanalyzer(bt.analyzers.Returns, _name='returns')
     cerebro.addanalyzer(bt.analyzers.DrawDown, _name='drawdown')
     cerebro.addanalyzer(bt.analyzers.TradeAnalyzer, _name='trades')
@@ -358,6 +360,19 @@ def run_single_optimization(args):
         }
 
 
+def select_best_sharpe(all_results):
+    """Select by finite annualized Sharpe; do not substitute another objective."""
+    valid_results = [
+        r for r in all_results
+        if r.get('sharpe_ratio') is not None
+        and np.isfinite(r['sharpe_ratio'])
+        and r.get('total_trades', 0) > 0
+    ]
+    if not valid_results:
+        raise ValueError("No optimization candidate has a finite Sharpe ratio and trades")
+    return max(valid_results, key=lambda x: x['sharpe_ratio'])
+
+
 def optimize_parameters(data_path, train_end_date, param_grid, initial_cash=1000000.0, commission=0.0003, n_processes=20, save_equity=True, results_dir=None):
     """Optimize strategy parameters on training data using multiprocessing.
 
@@ -423,16 +438,7 @@ def optimize_parameters(data_path, train_end_date, param_grid, initial_cash=1000
 
     results_df = pd.DataFrame(all_results)
 
-    valid_results = [r for r in all_results if r.get('sharpe_ratio') is not None and r.get('total_trades', 0) > 0]
-
-    if not valid_results:
-        valid_results = [r for r in all_results if r.get('total_trades', 0) > 0]
-        if valid_results:
-            best = max(valid_results, key=lambda x: x.get('total_return', -999))
-        else:
-            best = {'period': periods[0], 'devfactor': devfactors[0], 'total_return': 0, 'sharpe_ratio': None}
-    else:
-        best = max(valid_results, key=lambda x: (x.get('sharpe_ratio') if x.get('sharpe_ratio') else -999))
+    best = select_best_sharpe(all_results)
 
     best_params = {'period': best['period'], 'devfactor': best['devfactor']}
 

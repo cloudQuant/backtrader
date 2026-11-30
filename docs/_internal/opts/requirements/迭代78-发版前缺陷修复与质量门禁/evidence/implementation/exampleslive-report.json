@@ -1,0 +1,17 @@
+{
+  "findings": {
+    "F78-79": "11 self-contained paired strategy copies now retain each terminal order status, requested and executed quantity, require both leg tags and actual target/flat position before phase transitions; unbalanced state halts further signals; closes use actual position and refuse fractional futures amounts instead of rounding up. Split venue close orders are allowed.",
+    "F78-87": "Gateway dual MA defers reverse entry until full close orders complete and a fresh strategy position is flat; absent/partial close capacity, rejected and partial submission cancel reversal.",
+    "F78-88": "Continuous-second tick buckets and out-of-order guard applied to Direct, Gateway and backtest single-symbol mix variants.",
+    "F78-89": "All six Direct/Gateway 5s pair examples match the completed period and historical close series by timestamp, validate OHLCV and process a matching period at most once."
+  },
+  "test_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_exampleslive.py",
+  "result": "149 passed, one unknown asyncio configuration warning (plugin autoload disabled)",
+  "log": "/tmp/iteration78-implementation/exampleslive-test.log",
+  "limitations": [
+    "Synthetic calls only; no live Gateway/Direct or actual account behavior was exercised.",
+    "Unbalanced pair state intentionally halts new strategy decisions; it does not automatically hedge or flatten.",
+    "Dropped/late bars older than the last decided period do not re-run historical decisions; no forward-fill.",
+    "A delayed non-flat position snapshot after successful close cancels pending reverse entry rather than automatically retrying."
+  ]
+}

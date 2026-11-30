@@ -50,12 +50,15 @@ class BondConvertTwoFactor(bt.Strategy):
         first_factor_weight (float): Weight for price factor (default: 0.5)
         second_factor_weight (float): Weight for premium rate factor (default: 0.5)
         hold_percent (int): Number or percentage of bonds to hold (default: 20)
+        maturity_dates (dict): Optional symbol-to-date metadata known at the
+            decision time. Without it the sample end is not treated as maturity.
     """
 
     params = (
         ("first_factor_weight", 0.5),
         ("second_factor_weight", 0.5),
         ("hold_percent", 20),
+        ("maturity_dates", None),
     )
 
     def log(self, txt, dt=None):
@@ -81,6 +84,12 @@ class BondConvertTwoFactor(bt.Strategy):
         self.bar_num = 0
         self.position_dict = {}
         self.stock_dict = {}
+        self._last_rebalance_month = None
+        # Optional dates must be known independently of the bar sample.
+        self._maturity_dates = {
+            name: pd.Timestamp(value).date()
+            for name, value in (self.p.maturity_dates or {}).items()
+        }
 
     def prenext(self):
         """Handle prenext phase by calling next directly."""
@@ -94,34 +103,45 @@ class BondConvertTwoFactor(bt.Strategy):
         """Execute the main strategy logic for each bar."""
         self.bar_num += 1
 
-        pre_date = self.datas[0].datetime.date(-1).strftime("%Y-%m-%d")
         current_date = self.datas[0].datetime.date(0).strftime("%Y-%m-%d")
-        current_month = current_date[5:7]
-
-        try:
-            next_date = self.datas[0].datetime.date(1).strftime("%Y-%m-%d")
-            next_month = next_date[5:7]
-        except IndexError:
-            next_month = current_month
-        except Exception:
-            next_month = current_month
+        current_month = current_date[:7]
+        today = self.datas[0].datetime.date(0)
 
         total_value = self.broker.get_value()
         total_cash = self.broker.get_cash()
 
         self.stock_dict = {}
         for data in self.datas[1:]:
+            if not len(data):
+                continue
             data_date = data.datetime.date(0).strftime("%Y-%m-%d")
-            if current_date == data_date:
+            maturity = self._maturity_dates.get(data._name)
+            if current_date == data_date and (maturity is None or today < maturity):
                 stock_name = data._name
                 if stock_name not in self.stock_dict:
                     self.stock_dict[stock_name] = 1
 
+        # Explicit maturity metadata is usable without looking at future bars.
+        for name in list(self.position_dict):
+            maturity = self._maturity_dates.get(name)
+            if maturity is None or today < maturity:
+                continue
+            data = self.getdatabyname(name)
+            if not len(data) or data.datetime.date(0) != today:
+                continue
+            order = self.position_dict.pop(name)
+            if order is not None and order.alive():
+                self.cancel(order)
+            if self.getposition(data).size:
+                self.close(data)
+
         total_target_stock_num = len(self.stock_dict)
         total_holding_stock_num = len(self.position_dict)
 
-        # Monthly rebalancing
-        if current_month != next_month:
+        # Rebalance on the first observed trading bar of a new month.
+        # This uses only information available at the decision time.
+        if current_month != self._last_rebalance_month:
+            self._last_rebalance_month = current_month
             position_name_list = list(self.position_dict.keys())
             for asset_name in position_name_list:
                 data = self.getdatabyname(asset_name)
@@ -142,6 +162,7 @@ class BondConvertTwoFactor(bt.Strategy):
                 num = self.p.hold_percent
             else:
                 num = int(self.p.hold_percent * total_target_stock_num)
+            num = min(num, len(result))
             buy_list = result[:num]
 
             for data_name, _cumsum_rate in buy_list:
@@ -150,33 +171,6 @@ class BondConvertTwoFactor(bt.Strategy):
                 lots = now_value / data.close[0]
                 order = self.buy(data, size=lots)
                 self.position_dict[data_name] = order
-
-        self.expire_order_close()
-
-    def expire_order_close(self):
-        """Close or cancel orders for bonds with insufficient data."""
-        keys_list = list(self.position_dict.keys())
-        for name in keys_list:
-            order = self.position_dict[name]
-            data = self.getdatabyname(name)
-            close = data.close
-            data_date = data.datetime.date(0).strftime("%Y-%m-%d")
-            current_date = self.datas[0].datetime.date(0).strftime("%Y-%m-%d")
-            if data_date == current_date:
-                try:
-                    close[3]
-                except IndexError:
-                    self.log(f"array index out of range")
-                    self.log(f"{data._name} will be cancelled")
-                    size = self.getposition(data).size
-                    if size != 0:
-                        self.close(data)
-                    else:
-                        if order.alive():
-                            self.cancel(order)
-                    self.position_dict.pop(name)
-                except Exception:
-                    pass
 
     def get_target_symbol(self):
         """Calculate target symbols based on two-factor scoring model."""
@@ -199,7 +193,7 @@ class BondConvertTwoFactor(bt.Strategy):
             df["close_score"] * self.p.first_factor_weight
             + df["rate_score"] * self.p.second_factor_weight
         )
-        df = df.sort_values(by=["total_score", "data_name"], ascending=[False, True])
+        df = df.sort_values(by=["total_score", "data_name"], ascending=[True, True])
 
         result = []
         for _, row in df.iterrows():

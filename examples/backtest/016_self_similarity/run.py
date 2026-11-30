@@ -299,7 +299,9 @@ def build_result_payload(
         "position_open_bars": sum(1 for s in signals if s["reason"] == "POSITION_OPEN"),
         "avg_selected_matches": float(np.mean(selected)) if selected else 0.0,
         "avg_holding_bars": float(np.mean(holding)) if holding else 0.0,
-        "forced_liquidation_count": 1 if strat.position else 0,
+        "forced_liquidation_count": 0,  # No liquidation order is submitted at EOF.
+        "open_position_count": 1 if strat.position else 0,
+        "final_value_basis": "mark_to_market",
         "params": dict(params),
         "data": {
             "file": str(file_path),
@@ -343,6 +345,8 @@ def _optimize_worker(payload: Mapping[str, Any]) -> dict:
                 "signal_count",
                 "avg_selected_matches",
                 "forced_liquidation_count",
+                "open_position_count",
+                "final_value_basis",
             )
         }
     )
@@ -406,6 +410,8 @@ def run_optimize(cfg: Mapping[str, Any]) -> list:
             "signal_count",
             "avg_selected_matches",
             "forced_liquidation_count",
+            "open_position_count",
+            "final_value_basis",
         ]
     )
     with csv_path.open("w", newline="", encoding="utf-8") as handle:

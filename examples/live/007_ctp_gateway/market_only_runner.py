@@ -103,6 +103,28 @@ STRATEGIES: dict[str, StrategySpec] = {
 }
 
 
+# These two strategies consume bars only through notify_bar. The observer
+# currently emits tick events but does not dispatch resampled bars to that
+# callback. Fail before allocating a run identity or connecting rather than
+# reporting a successful observation with an empty bar history.
+_UNSUPPORTED_BAR_STRATEGIES = frozenset({
+    "mixbroker_single_symbol_gateway",
+    "mixbroker_pair_arbitrage_gateway",
+})
+MARKET_ONLY_SUPPORTED_STRATEGIES = tuple(
+    name for name in STRATEGIES if name not in _UNSUPPORTED_BAR_STRATEGIES
+)
+
+
+def _validate_strategy_name(strategy_name: str) -> None:
+    if type(strategy_name) is not str:
+        raise MarketOnlyError("SINGLE_STRATEGY_RUN_REQUIRED")
+    if strategy_name not in STRATEGIES:
+        raise MarketOnlyError("UNKNOWN_STRATEGY")
+    if strategy_name in _UNSUPPORTED_BAR_STRATEGIES:
+        raise MarketOnlyError("MARKET_ONLY_BAR_SOURCE_UNSUPPORTED")
+
+
 @dataclass(frozen=True)
 class MarketOnlyRunIdentity:
     run_id: str
@@ -554,6 +576,7 @@ def _create_cerebro(
     deadline: float | None = None,
     receipt_sink: Any = None,
 ) -> bt.Cerebro:
+    _validate_strategy_name(strategy_name)
     spec = STRATEGIES[strategy_name]
     cerebro = bt.Cerebro(stdstats=False)
     cerebro.setbroker(MarketOnlyBroker())
@@ -624,10 +647,7 @@ def run_market_only(
     config path, old state root, recovery flag, or strategy parameter override.
     A single strategy name is required; this API does not start a strategy group.
     """
-    if type(strategy_name) is not str:
-        raise MarketOnlyError("SINGLE_STRATEGY_RUN_REQUIRED")
-    if strategy_name not in STRATEGIES:
-        raise MarketOnlyError("UNKNOWN_STRATEGY")
+    _validate_strategy_name(strategy_name)
     if run_seconds is not None:
         if type(run_seconds) not in (int, float) or not math.isfinite(float(run_seconds)) or run_seconds <= 0:
             raise MarketOnlyError("INVALID_RUN_DEADLINE")

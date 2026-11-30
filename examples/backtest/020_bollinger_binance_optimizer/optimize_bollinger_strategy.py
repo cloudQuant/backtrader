@@ -120,7 +120,13 @@ def load_binance_data(data_dir: str, start_date: str = None, end_date: str = Non
     if start_date:
         combined = combined[combined['datetime'] >= start_date]
     if end_date:
-        combined = combined[combined['datetime'] <= end_date]
+        end = pd.Timestamp(end_date)
+        if isinstance(end_date, str) and len(end_date.strip()) == 10:
+            # A date-only bound includes the entire day.
+            combined = combined[combined['datetime'] < end.normalize() + pd.Timedelta(days=1)]
+        else:
+            # Explicit timestamps retain inclusive point-in-time semantics.
+            combined = combined[combined['datetime'] <= end]
 
     # Set index
     combined = combined.set_index('datetime')

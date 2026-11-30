@@ -247,7 +247,13 @@ class RollingTrainer:
 
         self._step += 1
         version = "step%03d" % self._step
-        weight_path, meta_path = self._paths(self._step, cutoff)
+        # Bind even direct RollingTrainer callers to the selected training data.
+        selected = np.ascontiguousarray(features)
+        feature_hash = hashlib.sha256()
+        feature_hash.update(str((selected.shape, selected.dtype.str)).encode())
+        feature_hash.update(selected.tobytes())
+        feature_hash.update(np.ascontiguousarray(sample_idx).tobytes())
+        weight_path, meta_path = self._paths(self._step, cutoff, feature_hash.hexdigest())
 
         trained_from_cache = False
         if self.use_cache and weight_path.exists() and meta_path.exists():
@@ -321,9 +327,9 @@ class RollingTrainer:
         rng = np.random.default_rng(self.seed)
         return np.sort(rng.choice(n_available, size=cap, replace=False))
 
-    def _paths(self, step: int, cutoff) -> tuple[Path, Path]:
+    def _paths(self, step: int, cutoff, feature_hash: str) -> tuple[Path, Path]:
         digest = hashlib.sha1(
-            ("%s|%s|%s" % (self.cache_key, cutoff, json.dumps(self.cfg, sort_keys=True))).encode()
+            ("%s|%s|%s|%s" % (self.cache_key, cutoff, feature_hash, json.dumps(self.cfg, sort_keys=True))).encode()
         ).hexdigest()[:12]
         stem = self.models_dir / self.cache_key / ("step%03d_%s" % (step, digest))
         stem.parent.mkdir(parents=True, exist_ok=True)

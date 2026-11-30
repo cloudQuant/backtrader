@@ -706,16 +706,15 @@ class FnnEmbeddingStrategy(bt.Strategy):
     def _update_atr_fast(self) -> None:
         """Bar-level fast ATR over the last 14 M1 bars (stop floor input)."""
         n = 14
-        if len(self.data) < n:
+        if len(self.data) < n + 1:
             self._atr_fast = 0.0
             return
-        prev_close = self.data.close[-1]
         trs = []
         for i in range(n):
+            prev_close = self.data.close[-i - 1]
             high_i = self.data.high[-i]
             low_i = self.data.low[-i]
             trs.append(max(high_i - low_i, abs(high_i - prev_close), abs(low_i - prev_close)))
-            prev_close = self.data.close[-i]
         self._atr_fast = float(sum(trs) / n)
 
     # -- order / trade notifications --------------------------------------

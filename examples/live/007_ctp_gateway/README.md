@@ -23,6 +23,10 @@
 | `tickbroker_single_symbol_gateway/` | `SingleSymbolTickStrategy` | rb2701 |
 | `tickbroker_pair_arbitrage_gateway/` | `PairTickArbitrageStrategy` | rb2701 / hc2701 |
 
+## MarketHub 仅行情观察限制
+
+`market_only_cli.py` 和 `run_market_only` 仅观察行情，不能证明账户、写单或策略信号已通过验收。目前 `mixbroker_single_symbol_gateway`、`mixbroker_pair_arbitrage_gateway` 依赖 `notify_bar`，观察器尚未提供该回调所需的完成 bar，因此这两个策略在本观察入口明确拒绝，且在读取资源、获取运行身份或连接前失败；它们的常规 Gateway 示例入口不受此限制。其他受支持的观察策略以 `market_only_cli.py --help` 中的可选值为准。
+
 ## 运行与离线校验
 
 ```bash

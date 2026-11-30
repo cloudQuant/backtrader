@@ -303,7 +303,11 @@ class ConfigurableFuturesStrategyBase(bt.Strategy):
         Returns:
             The last submitted order instance, or None.
         """
-        quantity = int(round(abs(float(size or 0.0))))
+        requested = abs(float(size or 0.0))
+        if not requested.is_integer():
+            self.log(f"non-integral futures quantity refused for {signal_tag}: {requested}")
+            return None
+        quantity = int(requested)
         if quantity <= 0:
             return None
 
@@ -527,8 +531,8 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
         self._observed_open_pair = False
         self._pair_open_tick_at = None
         self._forced_phase = "idle"
-        self._forced_entry_terminal_refs = set()
-        self._forced_exit_terminal_refs = set()
+        self._forced_entry_terminal_refs = {}
+        self._forced_exit_terminal_refs = {}
         self._tick_bar_state = {}
 
     def _use_tick_bars(self):
@@ -569,6 +573,23 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
             return
         self.bar_closes[bar.symbol].append(float(bar.close))
 
+    @staticmethod
+    def _forced_terminals_complete(records):
+        # A successful last notification is not proof that the other leg filled.
+        if len(records) < 2:
+            return False
+        legs = set()
+        for tag, completed, filled, requested in records.values():
+            legs.add(tag.rsplit("_", 1)[-1])
+            if not completed or requested <= 0 or abs(filled - requested) > 1e-12:
+                return False
+        return legs == {"a", "b"}
+
+    def _forced_pair_target_open(self):
+        a, b = self._pair_positions()
+        target = abs(float(self.p.order_size))
+        return target > 0 and abs(a + target) <= 1e-12 and abs(b - target) <= 1e-12
+
     def _pair_positions(self):
         pos_a = self._position_size(self.p.symbol_a)
         pos_b = self._position_size(self.p.symbol_b)
@@ -588,6 +609,7 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
 
         if (
             self._forced_phase == "idle"
+            and self._pair_is_flat()
             and force_entry_after_ticks > 0
             and self._tick_count >= force_entry_after_ticks
             and len(self.latest_prices) >= 2
@@ -622,14 +644,14 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
             order_a = self._submit_market(
                 side="buy",
                 symbol=self.p.symbol_a,
-                size=max(abs(pos_a), float(self.p.order_size)),
+                size=abs(pos_a),
                 offset=self.p.close_offset,
                 signal_tag="forced_mix_pair_close_buy_a",
             )
             order_b = self._submit_market(
                 side="sell",
                 symbol=self.p.symbol_b,
-                size=max(abs(pos_b), float(self.p.order_size)),
+                size=abs(pos_b),
                 offset=self.p.close_offset,
                 signal_tag="forced_mix_pair_close_sell_b",
             )
@@ -656,6 +678,9 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
         Args:
             tick: Tick data from primary feed.
         """
+        if self._forced_phase == "unbalanced":
+            return  # reconcile both legs explicitly before trading again
+
         if tick.symbol not in (self.p.symbol_a, self.p.symbol_b):
             return
 
@@ -668,7 +693,7 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
         if len(self.latest_prices) < 2:
             return
 
-        if self._pair_is_open():
+        if self._forced_phase != "entry_submitted" and self._pair_is_open():
             self._observed_open_pair = True
             if self._pair_open_tick_at is None:
                 self._pair_open_tick_at = int(self._tick_count)
@@ -683,7 +708,7 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
         if fair_spread is None:
             return
 
-        if self._pair_is_open():
+        if self._forced_phase != "entry_submitted" and self._pair_is_open():
             self._observed_open_pair = True
         if self.pending_refs:
             return
@@ -718,14 +743,14 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
             self._submit_market(
                 side="buy",
                 symbol=self.p.symbol_a,
-                size=max(abs(pos_a), float(self.p.order_size)),
+                size=abs(pos_a),
                 offset=self.p.close_offset,
                 signal_tag="mix_pair_close_buy_a",
             )
             self._submit_market(
                 side="sell",
                 symbol=self.p.symbol_b,
-                size=max(abs(pos_b), float(self.p.order_size)),
+                size=abs(pos_b),
                 offset=self.p.close_offset,
                 signal_tag="mix_pair_close_sell_b",
             )
@@ -742,11 +767,14 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
         )
         if self.forced_order_mode_enabled():
             if signal_tag.startswith("forced_mix_pair_open_"):
-                self._forced_entry_terminal_refs.add(order.ref)
+                self._forced_entry_terminal_refs[order.ref] = (
+                signal_tag, order.status == order.Completed,
+                abs(float(getattr(getattr(order, "executed", None), "size", 0.0) or 0.0)),
+                abs(float(getattr(getattr(order, "created", None), "size", 0.0) or 0.0)),
+            )
                 if not self.pending_refs:
-                    if order.status in (order.Canceled, order.Margin, order.Rejected):
-                        self._forced_phase = "idle"
-                        self._forced_entry_terminal_refs.clear()
+                    if not self._forced_terminals_complete(self._forced_entry_terminal_refs) or not self._forced_pair_target_open():
+                        self._forced_phase = "unbalanced"
                     elif len(self._forced_entry_terminal_refs) >= 2:
                         self._observed_open_pair = True
                         self._pair_open_tick_at = int(getattr(self, "_tick_count", 0))
@@ -754,11 +782,14 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
                 return
 
             if signal_tag.startswith("forced_mix_pair_close_"):
-                self._forced_exit_terminal_refs.add(order.ref)
+                self._forced_exit_terminal_refs[order.ref] = (
+                signal_tag, order.status == order.Completed,
+                abs(float(getattr(getattr(order, "executed", None), "size", 0.0) or 0.0)),
+                abs(float(getattr(getattr(order, "created", None), "size", 0.0) or 0.0)),
+            )
                 if not self.pending_refs:
-                    if order.status in (order.Canceled, order.Margin, order.Rejected):
-                        self._forced_phase = "open"
-                        self._forced_exit_terminal_refs.clear()
+                    if not self._forced_terminals_complete(self._forced_exit_terminal_refs) or not self._pair_is_flat():
+                        self._forced_phase = "unbalanced"
                     elif len(self._forced_exit_terminal_refs) >= 2:
                         self.completed_roundtrips += 1
                         self._observed_open_pair = False
@@ -768,7 +799,7 @@ class PairMixArbitrageStrategy(ConfigurableFuturesStrategyBase):
                         self.stop_if_roundtrips_complete(self.p.max_roundtrips)
                 return
 
-        if self._pair_is_open():
+        if self._forced_phase != "entry_submitted" and self._pair_is_open():
             self._observed_open_pair = True
             if self._pair_open_tick_at is None:
                 self._pair_open_tick_at = int(getattr(self, "_tick_count", 0))

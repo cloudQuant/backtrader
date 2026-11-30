@@ -36,17 +36,18 @@ class OBSpreadStrategy(bt.Strategy):
     def __init__(self):
         """Initialize the strategy with empty tracking variables."""
         self.spreads = []
-        self.pos = 0
+        self.pending_order = None
+        self._counted_fills = set()
         self.trades = 0
 
     def notify_order(self, order):
-        """Handle order status updates.
-
-        Args:
-            order: The order object with updated status.
-        """
-        if order.status in [order.Completed]:
-            print(f"  [Order] {'BUY' if order.isbuy() else 'SELL'} executed")
+        """Count orders with real fills once; keep a live partial order pending."""
+        if order.executed.size and order.ref not in self._counted_fills:
+            self._counted_fills.add(order.ref)
+            self.trades += 1
+        if (self.pending_order is not None and order.ref == self.pending_order.ref
+                and not order.alive()):
+            self.pending_order = None
 
     def notify_orderbook(self, ob):
         """Process order book updates and generate trading signals.
@@ -80,16 +81,15 @@ class OBSpreadStrategy(bt.Strategy):
 
         # Tight spread + strong bid depth → buy
         data = self.get_hft_data(self.p.symbol)
-        if spread < avg_spread * 0.8 and depth_ratio > 1.5 and self.pos <= 0:
-            self.buy(data=data, size=0.05, exectype=0)
-            self.pos += 1
-            self.trades += 1
+        if self.pending_order is not None:
+            return
+        position = self.getposition(data).size
+        if spread < avg_spread * 0.8 and depth_ratio > 1.5 and position <= 0:
+            self.pending_order = self.buy(data=data, size=0.05, exectype=0)
 
         # Wide spread + strong ask depth → sell
-        elif spread > avg_spread * 1.2 and depth_ratio < 0.7 and self.pos >= 1:
-            self.sell(data=data, size=0.05, exectype=0)
-            self.pos -= 1
-            self.trades += 1
+        elif spread > avg_spread * 1.2 and depth_ratio < 0.7 and position > 0:
+            self.pending_order = self.sell(data=data, size=position, exectype=0)
 
     def stop(self):
         """Print final statistics when backtesting completes."""

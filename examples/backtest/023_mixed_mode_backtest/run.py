@@ -41,8 +41,18 @@ class MixedStrategy(bt.Strategy):
         """
         self.tick_prices = []
         self.bar_closes = []
-        self.pos = 0
+        self.pending_order = None
+        self._counted_fills = set()
         self.trades = 0
+
+    def notify_order(self, order):
+        """Count orders with real fills once; keep a live partial order pending."""
+        if order.executed.size and order.ref not in self._counted_fills:
+            self._counted_fills.add(order.ref)
+            self.trades += 1
+        if (self.pending_order is not None and order.ref == self.pending_order.ref
+                and not order.alive()):
+            self.pending_order = None
 
     def notify_tick(self, tick):
         """Process incoming tick events for the configured symbol.
@@ -82,15 +92,15 @@ class MixedStrategy(bt.Strategy):
         tick_avg = sum(self.tick_prices[-50:]) / 50
         data = self.get_hft_data(self.p.symbol)
 
+        if self.pending_order is not None:
+            return
+        position = self.getposition(data).size
+
         # Trend from bars, entry from tick deviation
-        if tick_avg < bar_avg * 0.998 and self.pos <= 0:
-            self.buy(data=data, size=0.1, exectype=0)
-            self.pos += 1
-            self.trades += 1
-        elif tick_avg > bar_avg * 1.002 and self.pos >= 1:
-            self.sell(data=data, size=0.1, exectype=0)
-            self.pos -= 1
-            self.trades += 1
+        if tick_avg < bar_avg * 0.998 and position <= 0:
+            self.pending_order = self.buy(data=data, size=0.1, exectype=0)
+        elif tick_avg > bar_avg * 1.002 and position > 0:
+            self.pending_order = self.sell(data=data, size=position, exectype=0)
 
     def stop(self):
         """Print final trade count when strategy stops.

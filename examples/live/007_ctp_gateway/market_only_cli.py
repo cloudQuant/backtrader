@@ -48,9 +48,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--strategy",
         required=True,
-        choices=tuple(runner.STRATEGIES),
+        choices=runner.MARKET_ONLY_SUPPORTED_STRATEGIES,
         action=_OneStrategy,
-        help="one strategy name from the fixed 007 allowlist",
+        help="one supported market-only strategy; bar-callback-only Mix strategies are unavailable",
     )
     parser.add_argument(
         "--duration-seconds",

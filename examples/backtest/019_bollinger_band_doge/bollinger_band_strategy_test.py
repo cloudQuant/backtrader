@@ -171,6 +171,11 @@ def load_data(filepath):
     return df
 
 
+def select_2025(df):
+    """Select the calendar-year out-of-sample interval, with an exclusive end."""
+    return df[(df.index >= '2025-01-01') & (df.index < '2026-01-01')]
+
+
 def run_backtest(df, period=280, devfactor=2.5, initial_cash=1000000.0, commission=0.0003):
     """Run backtest with given parameters.
 
@@ -189,6 +194,8 @@ def run_backtest(df, period=280, devfactor=2.5, initial_cash=1000000.0, commissi
         close='close',
         volume='volume',
         openinterest=-1,
+        timeframe=bt.TimeFrame.Minutes,
+        compression=15,
     )
     cerebro.adddata(data_feed)
 
@@ -200,7 +207,7 @@ def run_backtest(df, period=280, devfactor=2.5, initial_cash=1000000.0, commissi
 
     # Add analyzers
     cerebro.addanalyzer(bt.analyzers.SharpeRatio, _name='sharpe', riskfreerate=0.0,
-                       annualize=True, timeframe=bt.TimeFrame.Minutes)
+                       annualize=True, timeframe=bt.TimeFrame.Minutes, compression=15, factor=365 * 24 * 4)
     cerebro.addanalyzer(bt.analyzers.Returns, _name='returns')
     cerebro.addanalyzer(bt.analyzers.DrawDown, _name='drawdown')
     cerebro.addanalyzer(bt.analyzers.TradeAnalyzer, _name='trades')
@@ -287,7 +294,8 @@ def plot_equity_curve(strat, price_df, save_path=None):
         shared_xaxes=True,
         vertical_spacing=0.05,
         row_heights=[0.4, 0.3, 0.3],
-        subplot_titles=('Portfolio Value & Price', 'Portfolio Returns (%)', 'Position')
+        subplot_titles=('Portfolio Value & Price', 'Portfolio Returns (%)', 'Position'),
+        specs=[[{'secondary_y': True}], [{}], [{}]]
     )
 
     # Price and portfolio value
@@ -308,12 +316,11 @@ def plot_equity_curve(strat, price_df, save_path=None):
             x=merged['datetime'],
             y=merged['close'],
             mode='lines',
-            name='BTC Price',
+            name='DOGE Price',
             line=dict(color='#3498db', width=1),
-            yaxis='y2',
             hovertemplate='%{x}<br>Price: $%{y:,.0f}<extra></extra>'
         ),
-        row=1, col=1
+        row=1, col=1, secondary_y=True
     )
 
     # Returns
@@ -347,9 +354,9 @@ def plot_equity_curve(strat, price_df, save_path=None):
 
     # Update y-axes
     fig.update_yaxes(title_text="Value ($)", row=1, col=1, secondary_y=False)
-    fig.update_yaxes(title_text="BTC Price ($)", row=1, col=1, secondary_y=True)
+    fig.update_yaxes(title_text="DOGE Price ($)", row=1, col=1, secondary_y=True)
     fig.update_yaxes(title_text="Returns (%)", row=2, col=1)
-    fig.update_yaxes(title_text="Position (BTC)", row=3, col=1)
+    fig.update_yaxes(title_text="Position (DOGE)", row=3, col=1)
 
     fig.update_xaxes(title_text="Date", row=3, col=1)
 
@@ -386,7 +393,7 @@ def main():
     print(f"Date range: {df.index.min()} to {df.index.max()}")
 
     # Filter for 2025 test data
-    df_test = df[df.index >= '2025-01-01']
+    df_test = select_2025(df)
     print(f"\nTest set: {len(df_test)} bars ({df_test.index.min()} to {df_test.index.max()})")
 
     # Run backtest

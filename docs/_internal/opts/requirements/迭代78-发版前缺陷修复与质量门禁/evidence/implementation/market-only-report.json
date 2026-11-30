@@ -1,0 +1,12 @@
+{
+  "contract": "Two non-5s mix observer combinations explicitly rejected before resources, session or reader, since MarketHub-only does not deliver the required bar callback. Normal Gateway runners unchanged. Other nine observer strategies remain supported.",
+  "files": [
+    "examples/live/007_ctp_gateway/market_only_runner.py",
+    "examples/live/007_ctp_gateway/market_only_cli.py",
+    "examples/live/007_ctp_gateway/README.md",
+    "tests/unit/test_007_ctp_gateway_market_only.py",
+    "tests/iteration78/test_market_only78.py"
+  ],
+  "checks": "39 passed, 1 skipped (production lease intentionally Windows-only); 1 warning unknown asyncio config due disabled plugin autoload. Fake ticks prove both supported tick and 5s paths receive observations. Rejections proven before lease/readers/session/run directory creation.",
+  "limits": "Fake-only, no live Gateway or Windows lease; reject path blocks strategy observation, not a finished bar implementation."
+}

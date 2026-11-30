@@ -194,6 +194,7 @@ class BondConvertTwoFactor(bt.Strategy):
         self.position_dict = {}
         # Current convertible bonds
         self.stock_dict = {}
+        self._last_rebalance_month = None
 
     def prenext(self):
         """Called before strategy has minimum period."""
@@ -208,17 +209,9 @@ class BondConvertTwoFactor(bt.Strategy):
         # Assume 1 million capital, each stock uses 10,000 yuan per rebalance
         self.bar_num += 1
         # self.log(f"self.bar_num = {self.bar_num}")
-        # Previous trading day and current trading day
-        pre_date = self.datas[0].datetime.date(-1).strftime("%Y-%m-%d")
+        # Act only on the current bar, on the first observed day of a month.
         current_date = self.datas[0].datetime.date(0).strftime("%Y-%m-%d")
-        # 2025-01-01
-        current_month = current_date[5:7]
-        try:
-            next_date = self.datas[0].datetime.date(1).strftime("%Y-%m-%d")
-            next_month = next_date[5:7]
-        except Exception as e:
-            next_month = current_month
-            print(e)
+        current_month = current_date[:7]
         # Total value
         total_value = self.broker.get_value()
         total_cash = self.broker.get_cash()
@@ -227,6 +220,8 @@ class BondConvertTwoFactor(bt.Strategy):
         # Loop through all stocks, count number of stocks
         self.stock_dict = {}
         for data in self.datas[1:]:
+            if not len(data):
+                continue
             data_date = data.datetime.date(0).strftime("%Y-%m-%d")
             # If two dates are equal, stock is trading
             if current_date == data_date:
@@ -243,7 +238,8 @@ class BondConvertTwoFactor(bt.Strategy):
 
         # If today is rebalancing day
         # self.log(f"current_month={current_month}, next_month={next_month}")
-        if current_month != next_month:
+        if current_month != self._last_rebalance_month:
+            self._last_rebalance_month = current_month
             # self.log(f"Current tradable assets: {total_target_stock_num}, Current held assets: {total_holding_stock_num}")
             # Loop through assets
             position_name_list = list(self.position_dict.keys())
@@ -270,6 +266,7 @@ class BondConvertTwoFactor(bt.Strategy):
                 num = self.p.hold_percent
             else:
                 num = int(self.p.hold_percent * total_target_stock_num)
+            num = min(num, len(result))
             buy_list = result[:num]
 
             # Buy/sell corresponding assets based on calculated signals
@@ -282,31 +279,6 @@ class BondConvertTwoFactor(bt.Strategy):
                 # self.log(f"buy {data_name} : {lots}, {bt.num2date(data.datetime[0])}")
                 order = self.buy(data, size=lots)
                 self.position_dict[data_name] = order
-        # Close expired orders
-        self.expire_order_close()
-
-    def expire_order_close(self):
-        """Close expired orders."""
-        keys_list = list(self.position_dict.keys())
-        for name in keys_list:
-            order = self.position_dict[name]
-            data = self.getdatabyname(name)
-            close = data.close
-            data_date = data.datetime.date(0).strftime("%Y-%m-%d")
-            current_date = self.datas[0].datetime.date(0).strftime("%Y-%m-%d")
-            if data_date == current_date:
-                try:
-                    close[3]
-                except Exception as e:
-                    self.log(f"{e}")
-                    self.log(f"{data._name} will be cancelled")
-                    size = self.getposition(data).size
-                    if size != 0:
-                        self.close(data)
-                    else:
-                        self.cancel(order)
-                    self.position_dict.pop(name)
-
     def get_target_symbol(self):
         """Get target symbols based on factor scores."""
         # self.log("Calling get_target_symbol function")
@@ -342,7 +314,7 @@ class BondConvertTwoFactor(bt.Strategy):
             df["close_score"] * self.p.first_factor_weight
             + df["rate_score"] * self.p.second_factor_weight
         )
-        df = df.sort_values(by=["total_score"], ascending=False)
+        df = df.sort_values(by=["total_score", "data_name"], ascending=[True, True])
         # print(df)
         # Convert to required result format [[data, score], ...]
         result = []
@@ -436,8 +408,6 @@ def run_test_strategy(max_bonds=None, stdstats=True):
             # Add contract data
             cerebro.adddata(feed, name=symbol)
             added_count += 1
-            if added_count > 60:
-                break
             # Add trading fees
             comm = ComminfoFuturesPercent(commission=0.0001, margin=0.1, mult=1)
             cerebro.broker.addcommissioninfo(comm, name=symbol)
