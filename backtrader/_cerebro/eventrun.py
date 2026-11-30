@@ -138,14 +138,28 @@ class EventRunMixin:
     def _commit_bar_batch(self, dtnum, entries):
         """Commit one strategy minute: lines, notify_bar, then one step."""
         for feed, bar in entries:
+            feed._commit_bar(dtnum, bar)
+        if self._timerscheat:
+            self._check_timers(self.runningstrats, dtnum, cheat=True)
+            if self._event_stop:
+                return
+        if self.p.cheat_on_open:
+            for strat in self.runningstrats:
+                strat._next_open()
+                if self._event_stop:
+                    return
+        for feed, bar in entries:
             processor = getattr(self._broker, "process_bar", None)
             if processor is not None:
                 processor(bar, data=feed)
         self._deliver_broker_notifications()
+        if self._timers:
+            self._check_timers(self.runningstrats, dtnum, cheat=False)
+            if self._event_stop:
+                return
 
         barbit = self._subscription_bit("bar")
         for feed, bar in entries:
-            feed._commit_bar(dtnum, bar)
             for strat in self.runningstrats:
                 if not (self._subscription_mask(strat) & barbit):
                     continue
@@ -176,6 +190,8 @@ class EventRunMixin:
         self.p.quicknotify = True
         for strat in runstrats:
             strat._quicknotify = True
+        committed: dict[tuple, tuple] = {}
+        last_bar_time = None
         try:
             while not self._event_stop:
                 heads = []
@@ -209,14 +225,41 @@ class EventRunMixin:
                     # when their feed registration order differs.  Only feeds
                     # whose head is this exact close time participate.
                     target = chosen[0][2][1][0]
-                    batch = [h for h in heads if h[1] == BAR and h[2][1][0] == target]
+                    if last_bar_time is not None and target < last_bar_time:
+                        raise ValueError("event bar time moved backwards")
+                    if last_bar_time is not None and target > last_bar_time:
+                        committed.clear()
+                    available_at = minkey[0]
+                    batch = [h for h in heads if h[1] == BAR and h[2][1][0] == target
+                             and h[2][0][0] == available_at]
                     entries = []
                     for feed, state, item in batch:
-                        popped_state, payload = feed._pop_event()
-                        if popped_state != BAR:
-                            raise RuntimeError("iter75 pop changed bar state")
-                        entries.append((feed, payload[1][1]))
-                    self._commit_bar_batch(target, entries)
+                        # Drain consecutive same-time rows before any visible
+                        # delivery so a conflicting duplicate fails first.
+                        while state == BAR and item[1][0] == target:
+                            popped_state, payload = feed._pop_event()
+                            if popped_state != BAR:
+                                raise RuntimeError("iter75 pop changed bar state")
+                            bar = payload[1][1]
+                            identity = (id(feed), getattr(bar, "symbol", ""), target)
+                            values = tuple(getattr(bar, field, 0.0) for field in
+                                           ("open", "high", "low", "close", "volume", "openinterest"))
+                            previous = committed.get(identity)
+                            if previous is not None:
+                                if previous != values:
+                                    raise ValueError("conflicting duplicate bar for %s at %s" %
+                                                     (getattr(bar, "symbol", ""), target))
+                            else:
+                                if last_bar_time is not None and target < last_bar_time:
+                                    raise ValueError("event bar time moved backwards")
+                                if last_bar_time == target:
+                                    raise ValueError("late bar arrived after its strategy clock advanced")
+                                committed[identity] = values
+                                entries.append((feed, bar))
+                            state, item = feed._peek_event()
+                    if entries:
+                        last_bar_time = target
+                        self._commit_bar_batch(target, entries)
         finally:
             self.p.quicknotify = previous_quicknotify
             for strat, previous in zip(runstrats, previous_strategy_quicknotify):

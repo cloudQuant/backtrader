@@ -1,0 +1,36 @@
+{
+  "group": "params",
+  "files": [
+    "backtrader/metabase.py",
+    "backtrader/parameters.py",
+    "tests/iteration78/test_params.py"
+  ],
+  "findings": {
+    "F78-122": "Clone exact built-in default containers recursively preserving arbitrary leaves and explicit supplied objects. Strategy.__new__ adjusted separately by fix_core.",
+    "F78-123": "Bind constructor signature before a single invocation. Consume framework LineIterator data prefix; strategy user-init fix implemented separately by fix_core.",
+    "F78-124": "Normalize boolean strings, ints and booleans across constructor, manager, accessor and descriptor. Test actual Cerebro run branch.",
+    "F78-125": "Validate every non-atomic item and initialization; pre-validate/normalize all before atomic update.",
+    "F78-126": "Validate effective default/required descriptors after overrides before returning instance, including inherited descriptors."
+  },
+  "additional": "Replace is_class_type id-key cache with weak class keys after observed class-id reuse causing intermittent dynamic indicator misclassification; regression covers GC.",
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q -o addopts='' tests/iteration78/test_params.py tests/iteration78/test_lines.py tests/unit/core/test_writer.py tests/unit/core/test_enhanced_parameter_manager.py tests/unit/core/test_parameter_system.py tests/unit/core/test_parameter_inheritance.py tests/unit/core/test_parameterized_base.py tests/unit/indicators/test_ind_macd.py tests/unit/indicators/test_ind_rsi.py tests/unit/indicators/test_ind_sma.py",
+      "outcome": "114 passed; pytest warns unknown asyncio_default_fixture_loop_scope because auto plugin loading disabled; no async tests in slice.",
+      "log": "/tmp/iteration78-implementation/params-final.log"
+    },
+    {
+      "command": "conda run -n base python -m black backtrader/metabase.py backtrader/parameters.py tests/iteration78/test_params.py",
+      "outcome": "passed"
+    },
+    {
+      "command": "git --no-pager diff --check -- backtrader/metabase.py backtrader/parameters.py",
+      "outcome": "passed"
+    }
+  ],
+  "risks": [
+    "LineIterator framework argument consumption duplicates current donew behavior and should be integrated into a single ownership contract in future.",
+    "All broad/full-suite acceptance and platform matrix remain pending; normalized typed values may change callers that relied on previously unconverted strings.",
+    "strategy.py changes and acceptance owned by fix_core and primary; current test slice exercised those shared changes."
+  ]
+}

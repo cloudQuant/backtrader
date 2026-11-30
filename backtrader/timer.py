@@ -198,7 +198,7 @@ class Timer(ParameterizedBase):
         # If dc is less than length of activation date list
         if dc < len(mask):
             # If new index is still greater than 0, increment dc by 1, otherwise curday is False
-            curday = bisect.bisect_right(mask, dday, lo=dc) > 0  # check dday
+            curday = bisect.bisect_right(mask, dday, lo=dc) > dc  # check dday
             dc += curday
         else:
             curday = False
@@ -235,7 +235,7 @@ class Timer(ParameterizedBase):
         # If dc value is less than length of activation date sequence
         if dc < len(mask):
             # Get specific index, if index > 0, curday equals True
-            curday = bisect.bisect_right(mask, dwkday, lo=dc) > 0  # check dday
+            curday = bisect.bisect_right(mask, dwkday, lo=dc) > dc  # check dday
             # Increment dc
             dc += curday
         else:

@@ -474,137 +474,18 @@ class LineRoot(LineRootMixin, metabase.BaseMixin):
     def __neg__(self):
         return self._operationown(operator.__neg__)
 
-    # a<b
+    # Rich comparisons use the same stage dispatch as arithmetic and equality.
     def __lt__(self, other):
-        # CRITICAL FIX: Always check opstage first to determine behavior
-        if self._opstage == 2:
-            # In stage2, return actual boolean values for direct use in strategies
-            self_value = self[0] if hasattr(self, "__getitem__") else 0.0
+        return self._operation(other, operator.__lt__)
 
-            # Handle None values and convert to floats for comparison
-            if self_value is None:
-                self_value = 0.0
-            elif isinstance(self_value, float):
-                import math
-
-                if not math.isfinite(self_value):
-                    self_value = 0.0
-
-            if other is None:
-                other = 0.0
-            elif isinstance(other, float):
-                import math
-
-                if not math.isfinite(other):
-                    other = 0.0
-
-            # Return actual boolean for direct strategy use
-            try:
-                return float(self_value) < float(other)
-            except (ValueError, TypeError):
-                return False
-        else:
-            # In stage1, use normal operation creation
-            return self._operation(other, operator.__lt__)
-
-    # a>b
     def __gt__(self, other):
-        # CRITICAL FIX: Always check opstage first to determine behavior
-        if self._opstage == 2:
-            # In stage2, return actual boolean values for direct use in strategies
-            self_value = self[0] if hasattr(self, "__getitem__") else 0.0
+        return self._operation(other, operator.__gt__)
 
-            # Handle None values and convert to floats for comparison
-            if self_value is None:
-                self_value = 0.0
-            elif isinstance(self_value, float):
-                import math
-
-                if not math.isfinite(self_value):
-                    self_value = 0.0
-
-            if other is None:
-                other = 0.0
-            elif isinstance(other, float):
-                import math
-
-                if not math.isfinite(other):
-                    other = 0.0
-
-            # Return actual boolean for direct strategy use
-            try:
-                return float(self_value) > float(other)
-            except (ValueError, TypeError):
-                return False
-        else:
-            # In stage1, use normal operation creation
-            return self._operation(other, operator.__gt__)
-
-    # a<=b
     def __le__(self, other):
-        # CRITICAL FIX: Always check opstage first to determine behavior
-        if self._opstage == 2:
-            # In stage2, return actual boolean values for direct use in strategies
-            self_value = self[0] if hasattr(self, "__getitem__") else 0.0
+        return self._operation(other, operator.__le__)
 
-            # Handle None values and convert to floats for comparison
-            if self_value is None:
-                self_value = 0.0
-            elif isinstance(self_value, float):
-                import math
-
-                if not math.isfinite(self_value):
-                    self_value = 0.0
-
-            if other is None:
-                other = 0.0
-            elif isinstance(other, float):
-                import math
-
-                if not math.isfinite(other):
-                    other = 0.0
-
-            # Return actual boolean for direct strategy use
-            try:
-                return float(self_value) <= float(other)
-            except (ValueError, TypeError):
-                return False
-        else:
-            # In stage1, use normal operation creation
-            return self._operation(other, operator.__le__)
-
-    # a>=b
     def __ge__(self, other):
-        # CRITICAL FIX: Always check opstage first to determine behavior
-        if self._opstage == 2:
-            # In stage2, return actual boolean values for direct use in strategies
-            self_value = self[0] if hasattr(self, "__getitem__") else 0.0
-
-            # Handle None values and convert to floats for comparison
-            if self_value is None:
-                self_value = 0.0
-            elif isinstance(self_value, float):
-                import math
-
-                if not math.isfinite(self_value):
-                    self_value = 0.0
-
-            if other is None:
-                other = 0.0
-            elif isinstance(other, float):
-                import math
-
-                if not math.isfinite(other):
-                    other = 0.0
-
-            # Return actual boolean for direct strategy use
-            try:
-                return float(self_value) >= float(other)
-            except (ValueError, TypeError):
-                return False
-        else:
-            # In stage1, use normal operation creation
-            return self._operation(other, operator.__ge__)
+        return self._operation(other, operator.__ge__)
 
     # a = b
     def __eq__(self, other):

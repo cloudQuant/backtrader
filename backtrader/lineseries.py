@@ -1981,45 +1981,49 @@ class LineSeries(LineMultiple, LineSeriesMixin, metabase.ParamsMixin):
         # OPTIMIZATION: Use object.__setattr__ for caching (alias for speed)
         setattr_obj = object.__setattr__
 
-        # OPTIMIZATION: Fast path for dataX attributes (data0, data1, etc.)
-        # Use index check instead of startswith - 2-3x faster
-        if name and len(name) >= 5 and name[0] == "d":
-            if name[:4] == "data" and name[4:5].isdigit():
-                # Extract index
-                data_index = int(name[4:])
-
-                # Try self.datas first
-                try:
-                    datas = object.__getattribute__(self, "datas")
-                    if data_index < len(datas):
-                        result = datas[data_index]
-                        setattr_obj(self, name, result)  # Cache it!
-                        return result
-                except AttributeError:
-                    # No own datas; try the owner's datas next.
-                    pass
-
-                # Try owner.datas
+        # Resolve dataN and the documented dataN_line/data_line aliases from
+        # the actual input list. Never manufacture a feed for a missing index.
+        suffix = name[4:] if name.startswith("data") else ""
+        feed_part, separator, line_part = suffix.partition("_")
+        is_feed_alias = feed_part.isdecimal() and not separator
+        is_line_alias = bool(separator and line_part and (not feed_part or feed_part.isdecimal()))
+        if is_feed_alias or is_line_alias:
+            data_index = int(feed_part) if feed_part else 0
+            try:
+                datas = object.__getattribute__(self, "datas")
+            except AttributeError:
+                # Objects not yet assigned their own data may inherit an owner.
                 try:
                     owner = object.__getattribute__(self, "_owner")
-                    if owner is not None:
-                        try:
-                            owner_datas = object.__getattribute__(owner, "datas")
-                            if data_index < len(owner_datas):
-                                result = owner_datas[data_index]
-                                setattr_obj(self, name, result)  # Cache it!
-                                return result
-                        except AttributeError:
-                            # Owner exposes no datas; fall through to MinimalData.
-                            pass
+                    datas = object.__getattribute__(owner, "datas")
                 except AttributeError:
-                    # No owner available; fall through to MinimalData.
-                    pass
-
-                # Fallback: Return minimal data object
-                result = MinimalData()
-                setattr_obj(self, name, result)  # Cache it!
+                    datas = ()
+            if datas is not None and data_index < len(datas):
+                data = datas[data_index]
+                if is_line_alias:
+                    try:
+                        lines = data.lines
+                        if line_part.isdecimal():
+                            index = int(line_part)
+                            if index >= len(lines):
+                                raise AttributeError(name)
+                            result = lines[index]
+                        else:
+                            # Require a declared line name; a permissive
+                            # __getattr__ on the input must not fabricate one.
+                            aliases = lines.getlinealiases()
+                            if line_part not in aliases:
+                                raise AttributeError(name)
+                            result = lines[aliases.index(line_part)]
+                    except (AttributeError, IndexError, TypeError):
+                        raise AttributeError(
+                            f"'{self.__class__.__name__}' has no configured '{name}'"
+                        ) from None
+                else:
+                    result = data
+                setattr_obj(self, name, result)
                 return result
+            raise AttributeError(f"'{self.__class__.__name__}' has no configured '{name}'")
 
         # Special attributes that need minimal objects
         if name == "_owner":

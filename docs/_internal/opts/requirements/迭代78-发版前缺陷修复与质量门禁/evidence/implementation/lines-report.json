@@ -1,0 +1,41 @@
+{
+  "group": "lines",
+  "findings": {
+    "F78-106": "Four ordering operators now use common _operation dispatch. Stage 1 remains line construction; stage 2 extracts line RHS via _operation_stage2 as equality already does.",
+    "F78-107": "Bind aliases for all input data in LineIteratorFactory; dynamically resolve named/indexed aliases from actual input lines, reject undeclared names and out-of-range indices before permissive Lines indexing.",
+    "F78-108": "Missing dataN or data aliases raise AttributeError; removed fake MinimalData creation. A present self.datas is authoritative.",
+    "F78-96 integration": "Preserve non-numeric non-line positional args in LineIteratorFactory.donew; numeric LineNum and line inputs retained; indicator owner tests ReduceN. LineIterator.__init__ now also retains numeric secondary inputs as LineNum; 9 targeted cases passed before concurrent metabase change."
+  },
+  "changed_files": [
+    "backtrader/lineroot.py",
+    "backtrader/lineseries.py",
+    "backtrader/lineiterator.py",
+    "tests/iteration78/test_lines.py"
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q tests/iteration78/test_lines.py tests/unit/core/test_lineroot_bool_numpy.py tests/unit/test_indicator_registration_identity.py -o addopts=''",
+      "result": "First run: 55 passed; after adding numeric secondary input cases, rerun 55 passed / 2 failed due to concurrent metabase constructor change (owner notified).",
+      "log": "/tmp/iteration78-implementation/lines-stable.log"
+    },
+    {
+      "command": "run existing core and indicator test selection",
+      "result": "104 failed, 69 passed while fix_params changed metabase concurrently; predominantly default Broker Observer constructor gets TypeError from sig.bind(self, data). Communicated to params owner; needs rerun after fix.",
+      "log": "/tmp/iteration78-implementation/lines-related.log"
+    },
+    {
+      "command": "python -m ruff check changed files",
+      "result": "FAIL: existing B905 violations in lineroot.py and lineseries.py, two occurrences assigned to project-wide quality task.",
+      "log": "/tmp/iteration78-implementation/lines-ruff.log"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS for scoped files"
+    }
+  ],
+  "limitations": [
+    "No full strategy/regression suite or release acceptance",
+    "Nonfinite value coercion unchanged as requested by separate contract decision",
+    "Previous broad related selection must be rerun after params owner resolves observer regression."
+  ]
+}

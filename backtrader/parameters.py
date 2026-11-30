@@ -13,6 +13,7 @@ Key Components:
 - Python 3.6+ __set_name__ support
 """
 
+import copy
 import time as _time
 from collections import OrderedDict
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Type, Union, cast
@@ -34,6 +35,38 @@ _PARAMETER_ACCESSOR_DIRECT_ATTRS = frozenset(
         "values",
     }
 )
+
+
+def _clone_parameter_default(value):
+    """Copy built-in containers, keeping arbitrary injected objects by identity.
+
+    Resources such as locks and ports are often deliberately shared defaults and
+    need not support copying.  Memoizing those leaves also permits cycles and
+    aliases between the built-in containers to be preserved by ``deepcopy``.
+    """
+    if type(value) not in (dict, list, tuple, set, frozenset):
+        return value
+
+    memo = {}
+    visited = set()
+
+    def preserve_leaves(item):
+        ident = id(item)
+        if ident in visited:
+            return
+        visited.add(ident)
+        if type(item) is dict:
+            for key, child in item.items():
+                preserve_leaves(key)
+                preserve_leaves(child)
+        elif type(item) in (list, tuple, set, frozenset):
+            for child in item:
+                preserve_leaves(child)
+        else:
+            memo[ident] = item
+
+    preserve_leaves(value)
+    return copy.deepcopy(value, memo)
 
 
 class ParameterDescriptor:
@@ -68,7 +101,7 @@ class ParameterDescriptor:
             validator: Function to validate parameter values
             doc: Documentation string for the parameter
             name: Parameter name (usually set by __set_name__)
-            required: Whether this parameter is required (no default allowed)
+            required: Reject None; a valid non-None default satisfies the requirement
         """
         self.default = default
         self.type_ = type_
@@ -106,7 +139,17 @@ class ParameterDescriptor:
 
     def __set__(self, obj, value):
         """Set parameter value on object instance with validation."""
-        # Type checking
+        # Set value through parameter manager
+        if hasattr(obj, "_param_manager"):
+            obj._param_manager.set(self.name, value)
+        else:
+            # Fallback: set as object attribute (_attr_name is str post __set_name__).
+            setattr(obj, self._attr_name, self.normalize(value))
+
+    def normalize(self, value):
+        """Convert and validate a value consistently for every write path."""
+        if self.required and value is None:
+            raise ValueError(f"Parameter '{self.name}' is required")
         if self.type_ is not None and value is not None:
             if not isinstance(value, self.type_):
                 # Only a single concrete type can be used to coerce the value;
@@ -119,8 +162,15 @@ class ParameterDescriptor:
                         f"got {type(value).__name__}."
                     )
                 try:
-                    # Attempt type conversion
-                    value = self.type_(value)
+                    if self.type_ is bool:
+                        if value in (0, "False", "false"):
+                            value = False
+                        elif value in (1, "True", "true"):
+                            value = True
+                        else:
+                            raise ValueError("expected True, False, 1 or 0")
+                    else:
+                        value = self.type_(value)
                 except (ValueError, TypeError) as e:
                     logger.error("parameters:125 re-raising ValueError,TypeError", exc_info=True)
                     raise TypeError(
@@ -133,12 +183,7 @@ class ParameterDescriptor:
             if not self.validator(value):
                 raise ValueError(f"Invalid value for parameter '{self.name}': {value}")
 
-        # Set value through parameter manager
-        if hasattr(obj, "_param_manager"):
-            obj._param_manager.set(self.name, value)
-        else:
-            # Fallback: set as object attribute (_attr_name is str post __set_name__).
-            setattr(obj, self._attr_name, value)
+        return value
 
     def __delete__(self, obj):
         """Delete parameter value, reverting to default."""
@@ -158,54 +203,7 @@ class ParameterDescriptor:
             True if value is valid, False otherwise
         """
         try:
-            type_ = self.type_
-            validator = self.validator
-
-            # Required check
-            if self.required and value is None:
-                return False
-
-            # Type check - be more flexible with numeric types
-            if type_ is not None and value is not None:
-                if type_ is float:
-                    # For float, accept int, float, and convertible strings
-                    if not isinstance(value, (int, float)):
-                        try:
-                            float(value)  # Test conversion
-                        except (ValueError, TypeError):
-                            return False
-                elif type_ is int:
-                    # For int, accept int and convertible values
-                    if not isinstance(value, int):
-                        try:
-                            int(value)  # Test conversion
-                        except (ValueError, TypeError):
-                            return False
-                elif type_ is bool:
-                    # For bool, be flexible with boolean-like values
-                    if not isinstance(value, bool) and value not in (
-                        0,
-                        1,
-                        "True",
-                        "False",
-                        "true",
-                        "false",
-                    ):
-                        return False
-                elif not isinstance(value, type_):
-                    if isinstance(type_, tuple):
-                        # Tuple of accepted types: isinstance already failed,
-                        # and a tuple is not callable for a conversion test.
-                        return False
-                    try:
-                        type_(value)  # Test conversion for other types
-                    except (ValueError, TypeError):
-                        return False
-
-            # Custom validation
-            if validator is not None:
-                return validator(value)
-
+            self.normalize(value)
             return True
         except (ValueError, TypeError):
             return False
@@ -354,7 +352,7 @@ class ParameterManager:
                     logger.debug("parameters:352 fallback on Exception")
                     desc = self._descriptors.get(name, _MISSING)
                     if desc is not _MISSING:
-                        default_val = desc.default
+                        default_val = self._get_descriptor_default(desc)
                         self._value_cache[name] = default_val
                         return default_val
                     return default
@@ -363,12 +361,22 @@ class ParameterManager:
         # Cache descriptor default for faster subsequent access
         desc = self._descriptors.get(name, _MISSING)
         if desc is not _MISSING:
-            default_val = desc.default
+            default_val = self._get_descriptor_default(desc)
             self._value_cache[name] = default_val
             return default_val
 
         # Use provided default
         return default
+
+    @staticmethod
+    def _get_descriptor_default(desc):
+        value = _clone_parameter_default(desc.default)
+        try:
+            return desc.normalize(value)
+        except (ValueError, TypeError):
+            # Required fields may be filled by an initial override. Instance
+            # initialization checks any defaults which remain in effect.
+            return value
 
     def set(
         self,
@@ -398,8 +406,7 @@ class ParameterManager:
         # Validate if not skipping validation
         descriptor = self._descriptors.get(name) if not skip_validation else None
         if descriptor is not None:
-            if not descriptor.validate(value):
-                raise ValueError(f"Invalid value for parameter '{name}': {value}")
+            value = descriptor.normalize(value)
 
         # Set the value
         self._values[name] = value
@@ -505,9 +512,10 @@ class ParameterManager:
         if isinstance(values, ParameterManager):
             values = values.to_dict()
 
-        # Validate all parameters first if requested
+        # Validate and normalize all parameters first if requested.
         if validate_all:
             validation_errors = []
+            normalized_values = {}
 
             # Check for locked parameters
             for name, value in values.items():
@@ -518,15 +526,20 @@ class ParameterManager:
             for name, value in values.items():
                 if name in self._descriptors:
                     descriptor = self._descriptors[name]
-                    if not descriptor.validate(value):
+                    try:
+                        normalized_values[name] = descriptor.normalize(value)
+                    except (ValueError, TypeError):
                         validation_errors.append(f"Invalid value for '{name}': {value}")
+                else:
+                    normalized_values[name] = value
 
             if validation_errors:
                 raise ValueError("Validation errors: " + "; ".join(validation_errors))
+            values = normalized_values
 
         # Update parameters
         for name, value in values.items():
-            self.set(name, value, force=force, skip_validation=not validate_all)
+            self.set(name, value, force=force, skip_validation=validate_all)
 
     def to_dict(self) -> Dict[str, Any]:
         """
@@ -1633,6 +1646,8 @@ class ParameterizedBase:
                 logger.debug("parameters:1576 fallback on Exception")
                 self._handle_initialization_error(e)
 
+        self._validate_parameter_defaults(descriptors, param_kwargs)
+
         # Return other kwargs for parent class initialization
         return other_kwargs
 
@@ -1668,8 +1683,20 @@ class ParameterizedBase:
                 logger.debug("parameters:1610 fallback on Exception")
                 self._handle_initialization_error(e)
 
+        self._validate_parameter_defaults(descriptors, param_kwargs)
+
         # Return other kwargs for parent class initialization
         return other_kwargs
+
+    def _validate_parameter_defaults(self, descriptors, overrides):
+        """Validate and normalize missing defaults after overrides are applied."""
+        for name, descriptor in descriptors.items():
+            if name not in overrides:
+                try:
+                    value = descriptor.normalize(self._param_manager.get(name))
+                    self._param_manager._value_cache[name] = value
+                except (ValueError, TypeError) as e:
+                    self._handle_initialization_error(e)
 
     def _handle_initialization_error(self, error: Exception):
         """

@@ -329,11 +329,12 @@ class DataChannel:
 
 
 class StreamingEventQueue:
-    """Memory-efficient event queue with adaptive preloading.
+    """Memory-efficient event queue with per-source batched preloading.
 
     Merges events from multiple channels and bar data sources into a
     single ordered stream. Uses a heap (priority queue) for efficient
-    merging and supports adaptive preload windows to control memory usage.
+    merging. Each source retains a buffered head until exhausted; batches
+    are replenished before choosing the next global event.
 
     The queue loads data in chunks rather than all at once, keeping
     memory usage bounded regardless of total data size.
@@ -341,9 +342,9 @@ class StreamingEventQueue:
     Args:
         channels: List of DataChannel instances.
         bars: List of bar data iterators.
-        preload_window: Initial preload time window in seconds.
-        max_memory_mb: Maximum memory target in MB.
-        adaptive: Whether to adapt the preload window based on memory.
+        preload_window: Initial window used for memory statistics.
+        max_memory_mb: Memory target for adaptive window statistics.
+        adaptive: Whether to adapt the window statistic based on memory.
         batch_size: Number of events to load per batch from each channel.
 
     Example::
@@ -385,10 +386,15 @@ class StreamingEventQueue:
         self._max_memory = max_memory_mb * 1024 * 1024
         self._adaptive = adaptive
         self._batch_size = batch_size
+        if not isinstance(batch_size, int) or batch_size < 1:
+            raise ValueError("batch_size must be a positive integer")
 
         # Heap: (timestamp, priority, sequence, Event)
         self._heap = []
         self._sequence = 0
+        self._buffered_by_source = {}
+        self._source_by_event = {}
+        self._last_source_ts = {}
 
         # Tracking
         self._current_ts = float("-inf")
@@ -430,33 +436,31 @@ class StreamingEventQueue:
                 self._bar_exhausted.add(i)
 
     def _ensure_preload(self):
-        """Ensure events are preloaded up to the current window boundary.
-
-        Loads events from all channels and bar data sources up to the target
-        timestamp (current timestamp + preload window). Skips already-loaded
-        ranges to avoid redundant work.
-        """
-        if self._current_ts == float("-inf"):
-            # Initial load: use inf to load the first batch fully
-            target_ts = float("inf")
-        else:
-            target_ts = self._current_ts + self._window
-        if target_ts <= self._preload_up_to:
-            return
+        """Ensure each non-exhausted source has at least one buffered head."""
+        # Global ordering requires at least one buffered head from every
+        # non-exhausted source, regardless of their relative time ranges.
+        target_ts = float("inf")
 
         # Load from channels
         for idx, ch_iter in list(self._channel_iters.items()):
-            if idx in self._channel_exhausted:
+            if idx in self._channel_exhausted or self._buffered_by_source.get(("channel", idx), 0):
                 continue
             self._load_from_channel(idx, ch_iter, target_ts)
 
         # Load from bar data
         for idx, bar_iter in list(self._bar_iters.items()):
-            if idx in self._bar_exhausted:
+            if idx in self._bar_exhausted or self._buffered_by_source.get(("bar", idx), 0):
                 continue
             self._load_from_bars(idx, bar_iter, target_ts)
 
-        self._preload_up_to = target_ts
+    def _push_from_source(self, wrapped, source):
+        previous = self._last_source_ts.get(source)
+        if previous is not None and wrapped.timestamp < previous:
+            raise ValueError("event source timestamps must be nondecreasing")
+        self._last_source_ts[source] = wrapped.timestamp
+        self._source_by_event[id(wrapped)] = source
+        self._buffered_by_source[source] = self._buffered_by_source.get(source, 0) + 1
+        heapq.heappush(self._heap, wrapped)
 
     def _load_from_channel(self, idx, ch_iter, target_ts):
         """Load events from a channel iterator up to target timestamp.
@@ -484,7 +488,7 @@ class StreamingEventQueue:
                     data=event,
                 )
                 self._sequence += 1
-                heapq.heappush(self._heap, wrapped)
+                self._push_from_source(wrapped, ("channel", idx))
                 loaded += 1
 
                 if event.timestamp > target_ts:
@@ -518,7 +522,7 @@ class StreamingEventQueue:
                     data=bar_event,
                 )
                 self._sequence += 1
-                heapq.heappush(self._heap, wrapped)
+                self._push_from_source(wrapped, ("bar", idx))
                 loaded += 1
 
                 if bar_event.timestamp > target_ts:
@@ -571,11 +575,13 @@ class StreamingEventQueue:
             return None
 
         event = heapq.heappop(self._heap)
+        source = self._source_by_event.pop(id(event))
+        self._buffered_by_source[source] -= 1
         self._current_ts = event.timestamp
         self._total_events_popped += 1
 
-        # Trigger preload if we're getting close to the boundary
-        if self._current_ts + self._window * 0.5 >= self._preload_up_to:
+        # Refill an exhausted batch before the next global comparison.
+        if not self._buffered_by_source[source]:
             self._ensure_preload()
 
         # Adaptive window adjustment

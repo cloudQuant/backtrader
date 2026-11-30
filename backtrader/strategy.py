@@ -58,7 +58,7 @@ from .lineroot import LineRoot, LineSingle
 from .lineseries import Lines, LineSeriesStub
 from .metabase import ItemCollection, OwnerContext, findowner
 from .order import Order
-from .parameters import make_legacy_parameter_accessor
+from .parameters import _clone_parameter_default, make_legacy_parameter_accessor
 from .position import (
     POSITION_MODE_DUAL_SIDE,
     POSITION_OFFSET_CLOSE,
@@ -282,12 +282,12 @@ class Strategy(StrategyBase):
             if hasattr(params_cls, "_getpairs"):
                 for key, value in params_cls._getpairs().items():
                     # Use custom value if provided, otherwise use default
-                    final_value = param_kwargs.get(key, value)
+                    final_value = param_kwargs[key] if key in param_kwargs else _clone_parameter_default(value)
                     setattr(instance._params_instance, key, final_value)
             elif hasattr(params_cls, "_gettuple"):
                 for key, value in params_cls._gettuple():
                     # Use custom value if provided, otherwise use default
-                    final_value = param_kwargs.get(key, value)
+                    final_value = param_kwargs[key] if key in param_kwargs else _clone_parameter_default(value)
                     setattr(instance._params_instance, key, final_value)
 
             # Set any extra parameters that were passed but not in the params definition
@@ -422,9 +422,17 @@ class Strategy(StrategyBase):
                             user_init = cls._original_init
                         else:
                             user_init = cls.__dict__["__init__"]
+                        # Cerebro prepends the actual data feeds to the user's
+                        # positional constructor arguments. They are inputs to
+                        # the framework, not arguments of the user constructor.
+                        user_args = args
+                        if self.datas and len(args) >= len(self.datas) and all(
+                            arg is data for arg, data in zip(args, self.datas)
+                        ):
+                            user_args = args[len(self.datas) :]
                         # Use OwnerContext so indicators find this strategy as owner
                         with OwnerContext.set_owner(self):
-                            user_init(self)
+                            user_init(self, *user_args)
                         break
 
         # Initialize tick/channel callback state (auto, no manual init needed)
@@ -3247,8 +3255,13 @@ class Strategy(StrategyBase):
     def _notify_fee_correction_inner(self, order, trade, delta, currency):
         """Deliver a fee notification without reapplying its Trade update."""
         observers = getattr(self, "_lineiterators", {}).get(LineIterator.ObsType, ())
-        listeners = [self, *getattr(self, "analyzers", ()), *observers]
+        listeners = [self, *getattr(self, "analyzers", ()),
+                     *self._iter_observers_for_notification(), *observers]
+        seen = set()
         for listener in listeners:
+            if id(listener) in seen:
+                continue
+            seen.add(id(listener))
             hook = getattr(listener, "notify_fee_correction", None)
             if callable(hook):
                 hook(order, trade, delta, currency)
@@ -4228,6 +4241,9 @@ class Strategy(StrategyBase):
         # Create the main buy order
         o = self.buy(**kargs)
 
+        if o is None:
+            return [None, None, None]
+
         # Create stop-loss order
         if stopexec is not None:
             # low side / stop
@@ -4325,6 +4341,9 @@ class Strategy(StrategyBase):
         kargs.update(kwargs)
         kargs["transmit"] = limitexec is None and stopexec is None
         o = self.sell(**kargs)
+
+        if o is None:
+            return [None, None, None]
 
         if stopexec is not None:
             # high side / stop
@@ -5332,20 +5351,9 @@ class BtApiStrategy(Strategy):
         """
         self.logger.info(txt)
 
-    def _addnotification(self, data, quicknotify=True):
-        """Process notifications for orders and trades with logging.
-
-        This method extends the base notification handling to route
-        notifications to the appropriate handler methods.
-
-        Args:
-            data: The notification data, which can be an order or trade.
-            quicknotify: If True, immediately process notification without queueing.
-        """
-        if data.data_type == "order":
-            self.notify_order(data)
-        if data.data_type == "trade":
-            self.notify_trade(data)
+    def _addnotification(self, order, quicknotify=False):
+        """Use the normal order-to-trade and notification lifecycle."""
+        return super()._addnotification(order, quicknotify=quicknotify)
 
 
 _FINANCIAL_SCOPE_LOCK = None

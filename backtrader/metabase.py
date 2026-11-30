@@ -36,10 +36,15 @@ Note:
 import math
 import sys
 import threading
+import weakref
 from collections import OrderedDict
 from contextlib import contextmanager
 
-from .parameters import LegacyParamsSchema, make_legacy_parameter_accessor
+from .parameters import (
+    LegacyParamsSchema,
+    _clone_parameter_default,
+    make_legacy_parameter_accessor,
+)
 from .utils.log_message import get_logger
 from .utils.py3 import string_types, zip
 
@@ -47,7 +52,7 @@ logger = get_logger(__name__)
 
 # PERFORMANCE OPTIMIZATION: Cache for MRO type checks
 # This avoids repeatedly traversing __mro__ for the same classes
-_type_check_cache: dict = {}
+_type_check_cache = weakref.WeakKeyDictionary()
 
 # PERFORMANCE OPTIMIZATION: One-time guard for indicator alias initialization
 _INDICATOR_ALIASES_INITIALIZED = False
@@ -156,13 +161,15 @@ def is_class_type(cls, type_name):
     Returns:
         bool: True if the class has the type in its MRO
     """
-    cache_key = (id(cls), type_name)
-    if cache_key in _type_check_cache:
-        return _type_check_cache[cache_key]
+    checks = _type_check_cache.get(cls)
+    if checks is not None and type_name in checks:
+        return checks[type_name]
 
     # Check the class name and all base classes
     result = type_name in cls.__name__ or any(type_name in base.__name__ for base in cls.__mro__)
-    _type_check_cache[cache_key] = result
+    if checks is None:
+        checks = _type_check_cache.setdefault(cls, {})
+    checks[type_name] = result
     return result
 
 
@@ -1128,57 +1135,46 @@ class ParamsMixin(BaseMixin):
 
                         self._plotinit = default_plotinit
 
-                # CRITICAL FIX: Try calling original_init with different argument strategies
-                # Some classes (like most indicators) don't accept args
-                # Others (like _LineDelay, LinesOperation) need args
-                # Parameter kwargs are already set via self.p, so don't pass them
-
-                # Check if original_init accepts *args or **kwargs
+                # Data inputs of indicators are installed by the framework and
+                # are not necessarily constructor arguments. Decide how to call
+                # the constructor from its signature, never by retrying after a
+                # TypeError raised inside user code.
                 import inspect
 
                 try:
                     sig = inspect.signature(original_init)
-                    has_var_positional = any(
-                        p.kind == inspect.Parameter.VAR_POSITIONAL for p in sig.parameters.values()
-                    )
-                    has_var_keyword = any(
-                        p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
-                    )
                 except (ValueError, TypeError):
-                    has_var_positional = False
-                    has_var_keyword = False
-
-                # If __init__ accepts *args or **kwargs, pass everything
-                if has_var_positional or has_var_keyword:
                     return original_init(self, *args, **other_kwargs)
 
-                # Otherwise, try without args first (most common case)
-                try:
-                    # First, try without args - most common case for indicators/strategies
-                    return original_init(self, **other_kwargs)
-                except TypeError as e:
-                    # Check if the error is about THIS class's __init__, not an internal call
-                    # If the error mentions a different class name, it's from an internal call - re-raise it
-                    error_str = str(e)
-                    class_name = self.__class__.__name__
+                has_var_positional = any(
+                    p.kind == inspect.Parameter.VAR_POSITIONAL for p in sig.parameters.values()
+                )
+                init_args = args
+                is_line_iterator = any(
+                    base.__name__ == "LineIterator" for base in type(self).__mro__
+                )
+                if args and is_line_iterator and not has_var_positional:
+                    # Mirror LineIterator.donew: consume leading line inputs,
+                    # plus numerical constants while _mindatas needs them.
+                    from numbers import Number
 
-                    # If error mentions a different class, it's from internal code - re-raise
-                    if ".__init__()" in error_str:
-                        # Extract the class name from error message like "SomeClass.__init__() ..."
-                        import re
+                    remaining_data = getattr(self.__class__, "_mindatas", 1)
+                    consumed = 0
+                    for arg in args:
+                        is_line = (
+                            hasattr(arg, "lines")
+                            or hasattr(arg, "_getlinealias")
+                            or any("line" in base.__name__.lower() for base in type(arg).__mro__)
+                        )
+                        if is_line or (remaining_data and isinstance(arg, Number)):
+                            consumed += 1
+                            remaining_data = max(0, remaining_data - 1)
+                        else:
+                            break
+                    init_args = args[consumed:]
 
-                        match = re.search(r"(\w+)\.__init__\(\)", error_str)
-                        if match and match.group(1) != class_name:
-                            # Error is about a different class (internal call) - re-raise
-                            raise
-
-                    # If that failed, check if it's because THIS class needs positional arguments
-                    if "missing" in error_str and "required positional argument" in error_str:
-                        # This class needs positional args (like _LineDelay, LinesOperation)
-                        # Pass all args - they're needed
-                        return original_init(self, *args, **other_kwargs)
-                    # Different error - re-raise it
-                    raise
+                sig.bind(self, *init_args, **other_kwargs)
+                return original_init(self, *init_args, **other_kwargs)
 
             cls.__init__ = patched_init
 
@@ -1320,12 +1316,20 @@ class ParamsMixin(BaseMixin):
             if hasattr(params_cls, "_getpairs"):
                 for key, value in params_cls._getpairs().items():
                     # Use custom value if provided, otherwise use default
-                    final_value = param_kwargs.get(key, value)
+                    final_value = (
+                        param_kwargs[key]
+                        if key in param_kwargs
+                        else _clone_parameter_default(value)
+                    )
                     setattr(instance._params_instance, key, final_value)
             elif hasattr(params_cls, "_gettuple"):
                 for key, value in params_cls._gettuple():
                     # Use custom value if provided, otherwise use default
-                    final_value = param_kwargs.get(key, value)
+                    final_value = (
+                        param_kwargs[key]
+                        if key in param_kwargs
+                        else _clone_parameter_default(value)
+                    )
                     setattr(instance._params_instance, key, final_value)
 
             # Also set any extra parameters that were passed but not in the params definition

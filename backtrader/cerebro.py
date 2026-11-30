@@ -45,6 +45,7 @@ import functools
 import itertools
 import math as _math
 import multiprocessing
+import sys as _sys
 import threading
 from datetime import timezone
 from typing import Dict
@@ -806,6 +807,9 @@ class Cerebro(
         # protocol, not through data.load().  Preloading would consume events
         # before strategies start and vectorized runonce would invent bar
         # steps.  Historical event feeds still report islive() == False.
+        event_feeds = self._event_feeds()
+        if event_feeds and len(event_feeds) != len(self.datas):
+            raise ValueError("mixing event feeds with ordinary feeds is not supported")
         self._use_event_feed_run = self._has_event_feeds()
         if self._use_event_feed_run:
             self._dorunonce = False
@@ -957,34 +961,51 @@ class Cerebro(
                         cb(runstrat)  # callback receives finished strategy
         # If optimization parameters
         else:
-            # If optdatas is True, and _dopreload, and _dorunonce
-            if self.p.optdatas and self._dopreload and self._dorunonce:
-                # Iterate each data, reset, if _exactbars < 1, extend data
-                # Start data
-                # If data _dopreload, call preload on data
-                for data in self.datas:
-                    data.reset()
-                    if self._exactbars < 1:  # datas can be a full length
-                        data.extend(size=self.params.lookahead)
-                    data._start()
-                    data.preload()
-            # Start process pool
-            pool = multiprocessing.Pool(self.p.maxcpus or None)
+            started_datas = []
             try:
-                for r in pool.imap(self, iterstrats):
-                    self.runstrats.append(r)
-                    for cb in self.optcbs:
-                        cb(r)  # callback receives finished strategy
-                pool.close()
-            except BaseException:
-                pool.terminate()
-                raise
+                if self.p.optdatas and self._dopreload and self._dorunonce:
+                    for data in self.datas:
+                        data.reset()
+                        if self._exactbars < 1:
+                            data.extend(size=self.params.lookahead)
+                        # Even a partially failing start may have opened a resource.
+                        started_datas.append(data)
+                        data._start()
+                        data.preload()
+                pool = multiprocessing.Pool(self.p.maxcpus or None)
+                try:
+                    for r in pool.imap(self, iterstrats):
+                        self.runstrats.append(r)
+                        for cb in self.optcbs:
+                            cb(r)
+                    pool.close()
+                except BaseException:
+                    try:
+                        pool.terminate()
+                    except BaseException:
+                        logger.exception("Failed to terminate optimization pool")
+                    raise
+                finally:
+                    if _sys.exc_info()[0] is None:
+                        pool.join()
+                    else:
+                        try:
+                            pool.join()
+                        except BaseException:
+                            logger.exception("Failed to join optimization pool")
             finally:
-                pool.join()
-            # If optdatas is True, and _dopreload, and _dorunonce, iterate data and stop data
-            if self.p.optdatas and self._dopreload and self._dorunonce:
-                for data in self.datas:
-                    data.stop()
+                active_error = _sys.exc_info()[1]
+                cleanup_error = None
+                for data in started_datas:
+                    try:
+                        data.stop()
+                    except BaseException as exc:
+                        if active_error is not None or cleanup_error is not None:
+                            logger.exception("Failed to stop optimization data")
+                        else:
+                            cleanup_error = exc
+                if active_error is None and cleanup_error is not None:
+                    raise cleanup_error
         # If not optimization parameters
         if not self._dooptimize:
             # avoid a list of list for regular cases

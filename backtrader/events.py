@@ -25,6 +25,7 @@ Example:
 """
 
 import os
+import math
 import time
 import uuid
 from abc import ABC, abstractmethod
@@ -34,6 +35,15 @@ from enum import IntFlag
 from typing import Any, List, Optional, Tuple, cast
 
 _CLOCK_DOMAIN_ID = f"process-{os.getpid()}-{uuid.uuid4().hex}"
+
+
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except (TypeError, OverflowError, ValueError):
+        return False
 
 
 class DataSubscription(IntFlag):
@@ -131,19 +141,19 @@ class EventData(ABC):
         Returns:
             True if valid, False otherwise.
         """
-        if not isinstance(self.timestamp, (int, float)) or self.timestamp <= 0:
+        if not _finite_number(self.timestamp) or self.timestamp <= 0:
             return False
         if not isinstance(self.symbol, str) or not self.symbol:
             return False
         if self.local_time is not None:
-            if not isinstance(self.local_time, (int, float)) or self.local_time <= 0:
+            if not _finite_number(self.local_time) or self.local_time <= 0:
                 return False
         if self.exchange_time is not None and (
-            not isinstance(self.exchange_time, (int, float)) or self.exchange_time <= 0
+            not _finite_number(self.exchange_time) or self.exchange_time <= 0
         ):
             return False
         if self.received_wall_time is not None and (
-            not isinstance(self.received_wall_time, (int, float)) or self.received_wall_time <= 0
+            not _finite_number(self.received_wall_time) or self.received_wall_time <= 0
         ):
             return False
         if self.received_monotonic_ns is not None and (
@@ -286,19 +296,19 @@ class TickEvent(EventData):
         """
         if not super().validate():
             return False
-        if not isinstance(self.price, (int, float)) or self.price <= 0:
+        if not _finite_number(self.price) or self.price <= 0:
             return False
-        if not isinstance(self.volume, (int, float)) or self.volume < 0:
+        if not _finite_number(self.volume) or self.volume < 0:
             return False
         if self.direction not in ("buy", "sell"):
             return False
-        if self.bid_price is not None and self.bid_price <= 0:
+        if self.bid_price is not None and (not _finite_number(self.bid_price) or self.bid_price <= 0):
             return False
-        if self.ask_price is not None and self.ask_price <= 0:
+        if self.ask_price is not None and (not _finite_number(self.ask_price) or self.ask_price <= 0):
             return False
-        if self.bid_volume is not None and self.bid_volume < 0:
+        if self.bid_volume is not None and (not _finite_number(self.bid_volume) or self.bid_volume < 0):
             return False
-        if self.ask_volume is not None and self.ask_volume < 0:
+        if self.ask_volume is not None and (not _finite_number(self.ask_volume) or self.ask_volume < 0):
             return False
         return True
 
@@ -431,6 +441,10 @@ class OrderBookSnapshot(EventData):
         if not super().validate() or type(self.recovery_snapshot) is not bool:
             return False
         if not self.bids or not self.asks:
+            return False
+        if any(not isinstance(level, (tuple, list)) or len(level) != 2 or
+               not all(_finite_number(value) for value in level)
+               for level in (*self.bids, *self.asks)):
             return False
         # Validate bid levels: descending order, positive values
         for i, (price, qty) in enumerate(self.bids):
@@ -705,11 +719,13 @@ class FundingEvent(EventData):
         """
         if not super().validate():
             return False
-        if not isinstance(self.mark_price, (int, float)) or self.mark_price <= 0:
+        if not _finite_number(self.mark_price) or self.mark_price <= 0:
             return False
-        if not isinstance(self.rate, (int, float)):
+        if not _finite_number(self.rate) or not _finite_number(self.predicted_rate):
             return False
         if abs(self.rate) >= 1.0:
+            return False
+        if not _finite_number(self.next_funding_time) or self.next_funding_time < 0:
             return False
         if self.next_funding_time > 0 and self.next_funding_time < self.timestamp:
             return False
@@ -836,7 +852,7 @@ class BarEvent(EventData):
         if not super().validate():
             return False
         for price in (self.open, self.high, self.low, self.close):
-            if not isinstance(price, (int, float)) or price <= 0:
+            if not _finite_number(price) or price <= 0:
                 return False
         if self.high < self.low:
             return False
@@ -844,7 +860,7 @@ class BarEvent(EventData):
             return False
         if self.low > self.open or self.low > self.close:
             return False
-        if not isinstance(self.volume, (int, float)) or self.volume < 0:
+        if not _finite_number(self.volume) or self.volume < 0 or not _finite_number(self.openinterest):
             return False
         return True
 

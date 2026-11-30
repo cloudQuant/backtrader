@@ -1244,9 +1244,10 @@ class RunNextMixin:
                         if onlyresample or noresample:
                             dt0 = min(d for d in dts if d is not None)
                         else:
-                            dt0 = min(
-                                (d for i, d in enumerate(dts) if d is not None and i not in rsonly)
-                            )
+                            eligible = [d for i, d in enumerate(dts) if d is not None and i not in rsonly]
+                            # Once the ordinary feeds end, an independent resampled
+                            # feed must still be able to drive the strategy clock.
+                            dt0 = min(eligible or (d for d in dts if d is not None))
                         # Get master data and time
                         dmaster = datas[dts.index(dt0)]  # and timemaster
                     # Guard: dt0 < 1 means ordinal date before 0001-01-01

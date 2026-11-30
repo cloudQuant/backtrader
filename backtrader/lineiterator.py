@@ -14,6 +14,7 @@ The LineIterator manages:
 """
 
 import collections
+from numbers import Number
 import sys
 
 from . import metabase
@@ -512,7 +513,7 @@ class LineIteratorMixin:
 
                 if is_line_object:
                     datas.append(LineSeriesMaker(arg))
-                elif not mindatas:
+                elif not mindatas or not isinstance(arg, Number):
                     break  # found not data and must not be collected
                 else:
                     try:
@@ -536,7 +537,7 @@ class LineIteratorMixin:
                     "LineIterator data argument inspection failed; trying numeric fallback",
                     exc_info=False,
                 )
-                if not mindatas:
+                if not mindatas or not isinstance(arg, Number):
                     break
                 try:
                     datas.append(LineSeriesMaker(LineNum(arg)))
@@ -617,52 +618,29 @@ class LineIteratorMixin:
         # CRITICAL FIX: Set data aliases IMMEDIATELY before any __init__ methods are called
         if _obj.datas:
             _obj.data = _obj.datas[0]
-            # CRITICAL: Set data0, data1, etc. BEFORE any indicator __init__ methods run
+            # Bind each feed and all of its named and numeric line aliases
+            # before user strategy/indicator __init__ runs.
             for d, data in enumerate(_obj.datas):
                 setattr(_obj, f"data{d}", data)
+                try:
+                    lines = data.lines
+                except AttributeError:
+                    continue
+                getlinealias = getattr(lines, "_getlinealias", None)
+                for line_index, line in enumerate(lines):
+                    setattr(_obj, f"data{d}_{line_index}", line)
+                    if d == 0:
+                        setattr(_obj, f"data_{line_index}", line)
+                    linealias = getlinealias(line_index) if getlinealias is not None else ""
+                    if linealias:
+                        setattr(_obj, f"data{d}_{linealias}", line)
+                        if d == 0:
+                            setattr(_obj, f"data_{linealias}", line)
 
-            # CRITICAL FIX: Initialize _minperiod from data sources BEFORE indicator __init__ runs
-            # This ensures that when indicator calls addminperiod(period), it adds to the
-            # data source's minperiod, not to 1
+            # Indicators inherit the largest minperiod of their inputs.
             data_minperiods = [getattr(d, "_minperiod", 1) for d in _obj.datas if d is not None]
             if data_minperiods:
                 _obj._minperiod = max(data_minperiods)
-
-                # Set line aliases if the data has them (PERFORMANCE: use try-except)
-                try:
-                    # Access data.lines to ensure the attribute exists
-                    data.lines
-                    # Try to get _getlinealias method once (PERFORMANCE: avoid repeated hasattr)
-                    try:
-                        getlinealias_method = data._getlinealias
-                        has_getlinealias = True
-                    except AttributeError:
-                        has_getlinealias = False
-
-                    try:
-                        for line_index, line in enumerate(data.lines):
-                            # Use the cached result instead of hasattr
-                            if has_getlinealias:
-                                try:
-                                    linealias = getlinealias_method(line_index)
-                                    if linealias:
-                                        setattr(_obj, f"data{d}_{linealias}", line)
-                                        # Also set without the data prefix for the first data
-                                        if d == 0:
-                                            setattr(_obj, f"data_{linealias}", line)
-                                except (IndexError, AttributeError, TypeError):
-                                    # Skip if alias retrieval fails.
-                                    pass
-                            setattr(_obj, f"data{d}_{line_index}", line)
-                            # Also set without the data prefix for the first data
-                            if d == 0:
-                                setattr(_obj, f"data_{line_index}", line)
-                    except (TypeError, AttributeError, IndexError):
-                        # If lines iteration fails, skip line alias setup.
-                        pass
-                except AttributeError:
-                    # data.lines doesn't exist, skip line alias setup.
-                    pass
         else:
             _obj.data = None
 
@@ -1412,6 +1390,8 @@ class LineIterator(LineIteratorMixin, LineSeries):
                     and "Data" in str(arg.__class__.__name__)
                 ):
                     datas.append(arg)
+                elif isinstance(arg, Number):
+                    datas.append(LineSeriesMaker(LineNum(arg)))
                 else:
                     break
 

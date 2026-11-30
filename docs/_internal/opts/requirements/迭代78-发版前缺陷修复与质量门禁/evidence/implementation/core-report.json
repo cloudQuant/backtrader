@@ -1,0 +1,49 @@
+{
+  "group": "core",
+  "files": [
+    "backtrader/_cerebro/eventrun.py",
+    "backtrader/_cerebro/runnext.py",
+    "backtrader/cerebro.py",
+    "backtrader/channel.py",
+    "backtrader/events.py",
+    "backtrader/strategy.py",
+    "backtrader/timer.py",
+    "tests/iteration78/test_core.py"
+  ],
+  "findings": {
+    "F78-09": "event timers before and after broker plus stop and cheat-on-open",
+    "F78-10": "same-feed identical bar de-dup and conflict rejection; batch only bars available at the same source timestamp; reject later new bar after same-close strategy step",
+    "F78-12": "explicit pre-start mixed-feed error",
+    "F78-13": "track attempted parent Feed starts, clean all even on preload/pool/worker/callback failure; retain original exception",
+    "F78-70": "compare bisect position against lo",
+    "F78-71": "clock fallback to independent resampled candidates after ordinary EOF",
+    "F78-171": "replenish exhausted source batches before next heap decision; reject per-source decreasing timestamp",
+    "F78-172": "reject invalid/non-finite common and concrete event numeric fields",
+    "F78-173": "iterate stats observer groups and explicitly registered observers by identity",
+    "F78-174": "return [None,None,None] when either bracket parent was not created",
+    "F78-175": "delegate BtApiStrategy order processing to base implementation",
+    "F78-122": "clone mutable defaults when Strategy recreates parameter holder",
+    "F78-123": "forward user positional args after injected Feed inputs"
+  },
+  "validation": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -o addopts='' -q tests/iteration78/test_core.py tests/iteration78/test_params.py::test_strategy_gets_user_positional_argument_after_injected_feeds",
+      "result": "59 passed, 1 PytestConfigWarning (asyncio plugin autoload disabled)",
+      "log": "/tmp/iteration78-implementation/core-tests-final4.log"
+    },
+    {
+      "result": "19 passed, 1 warning",
+      "log": "/tmp/iteration78-implementation/core-regression-0.log"
+    },
+    {
+      "result": "36 passed, 1 warning",
+      "log": "/tmp/iteration78-implementation/core-regression-1.log"
+    }
+  ],
+  "limitations": [
+    "Bar deliveries that have identical close timestamps but differing availability are rejected if a later feed arrives after the strategy has already stepped, rather than inventing earlier visibility or a second step; this is an explicit fail-closed limitation, not support for delayed coordination.",
+    "F78-71 has targeted both source length orders, registration orders, runonce modes, and complete/incomplete last resampled daily bars; final candidate broad suites remain.",
+    "Optimization failure checks simulate Pool and use actual Feed lifecycle; the earlier real Pool callback probe also stopped the parent feed once. Independent final candidate, full strategy and platform checks remain for primary.",
+    "No Direct durable Trade journal completion hook exists in ordinary Strategy notification path; informed Direct owner not to treat return as durable proof."
+  ]
+}
