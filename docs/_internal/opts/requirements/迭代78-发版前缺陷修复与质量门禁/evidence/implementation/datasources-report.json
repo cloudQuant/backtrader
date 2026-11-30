@@ -1,0 +1,31 @@
+{
+  "group": "datasources",
+  "files": [
+    "backtrader/feeds/data_sources.py",
+    "tests/iteration78/test_datasources.py"
+  ],
+  "findings": {
+    "F78-11": "SourceCursor validates finite numeric timestamp and per-source nondecreasing order at read boundary; DataError includes source, row, prior/current timestamp and remains fail-closed after error. Equal timestamps allowed.",
+    "F78-119": "TickBarCursor preserves every raw tick and uses its arrival as availability of a completed earlier bar, retaining bucket end as bar timestamp. Same-time priority and EOF watermark are covered."
+  },
+  "validation": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/integration/test_iter75_p0_event_loop.py tests/integration/test_iter75_p1_p2_contracts.py tests/iteration78/test_datasources.py -o addopts=",
+      "result": "21 passed; one asyncio pytest config warning because plugin autoload was disabled"
+    },
+    {
+      "command": "conda run -n base python -m ruff check backtrader/feeds/data_sources.py tests/iteration78/test_datasources.py",
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check -- backtrader/feeds/data_sources.py",
+      "result": "pass"
+    }
+  ],
+  "notes": [
+    "Real MixStore/Cerebro and TickStore/Cerebro exercised using synthetic callable input; no network/real account.",
+    "Per-source errors occur during lookahead; previous callbacks cannot be undone, so the run fails rather than returning a success result.",
+    "Cross-feed delayed bar batching in eventrun.py belongs to core worker; communicated to parent and owner for separate repair.",
+    "Full suite and unified acceptance not run."
+  ]
+}

@@ -216,8 +216,13 @@ class SourceCursor:
         self._iterator = None
         self._head = None
         self._closed = False
+        self._last_timestamp = None
+        self._error = None
 
     def open(self):
+        self._closed = False
+        self._last_timestamp = None
+        self._error = None
         if callable(self.path):
             factory = self.path
             produced = factory()
@@ -235,15 +240,35 @@ class SourceCursor:
 
     def _advance(self):
         try:
-            self._head = next(self._iterator)
+            head = next(self._iterator)
         except StopIteration:
             self._head = None
+            return
+        timestamp, _kind, _event, lineno = head
+        try:
+            ordered = self._last_timestamp is None or timestamp >= self._last_timestamp
+        except TypeError:
+            ordered = False
+        if isinstance(timestamp, (str, bytes, bool)) or not _finite(timestamp) or not ordered:
+            self._head = None
+            self._error = errors.DataError(
+                "iter75 source %r has invalid or decreasing timestamp at row %r "
+                "(previous=%r, current=%r)"
+                % (self.source_id, lineno, self._last_timestamp, timestamp)
+            )
+            raise self._error
+        self._last_timestamp = timestamp
+        self._head = head
 
     def peek(self):
+        if self._error is not None:
+            raise self._error
         return self._head
 
     def pop(self):
-        head = self._head
+        head = self.peek()
+        if head is None:
+            return None
         self._advance()
         return head
 
@@ -325,41 +350,41 @@ class TickBarCursor:
     def close(self):
         self.base.close()
 
-    def _buckets_ready(self, cutoff):
+    def _buckets_ready(self, cutoff, available_at):
         if self._builder is None:
             return
         if self._builder["end"] <= cutoff:
-            self._ready.append((self._builder["end"], "bar", self._builder["event"], 0))
+            self._ready.append(
+                (available_at, "bar", self._builder["event"], self._builder["line"])
+            )
             self._builder = None
 
     def peek(self):
-        if self._ready:
-            return self._ready[0]
         head = self.base.peek()
         if head is None:
             if self._builder is not None and self.end_watermark is not None:
                 if self._builder["end"] <= self.end_watermark:
-                    self._ready.append(
-                        (self._builder["end"], "bar", self._builder["event"], 0)
-                    )
-                    self._builder = None
-                    return self._ready[0]
-            return None
-        ts = head[0]
-        cutoff = (int(ts) // self.bar_seconds) * self.bar_seconds
-        if self._builder is not None and self._builder["end"] <= cutoff:
-            return (self._builder["end"], "bar", self._builder["event"], self._builder["line"])
+                    self._buckets_ready(self.end_watermark, self._builder["end"])
+            return self._ready[0] if self._ready else None
+        if self._ready:
+            ready = self._ready[0]
+            if (ready[0], _PRIORITY["bar"]) <= (head[0], _PRIORITY.get(head[1], 99)):
+                return ready
         return head
 
     def pop(self):
         head = self.peek()
         if head is None:
             return None
-        if self._ready:
+        if self._ready and head is self._ready[0]:
             return self._ready.pop(0)
         raw = self.base.pop()
         ts, kind, event, lineno = raw
         end = (int(ts) // self.bar_seconds) * self.bar_seconds + self.bar_seconds
+        # The crossing tick is itself visible before it proves the previous
+        # bucket complete.  The bar retains its bucket-end timestamp, but its
+        # merge key is the crossing tick's availability time.
+        self._buckets_ready(end - self.bar_seconds, ts)
         if self._builder is None or self._builder["end"] != end:
             self._builder = {
                 "end": end,

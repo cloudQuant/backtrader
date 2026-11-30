@@ -1,19 +1,9 @@
 name: Publish back-trader-python to PyPI
 
-# Builds the sdist/wheel and publishes to PyPI via trusted publishing
-# (OIDC). No PyPI token is stored in repository secrets.
-#
-# One-time setup on PyPI (pending publisher, creates the project on first upload):
-#   pypi.org -> Account settings -> Publishing -> "Add a new pending publisher"
-#     PyPI project name: back-trader-python
-#     Owner:    cloudQuant
-#     Repository: backtrader
-#     Workflow name: publish-pypi.yml
-#     Environment: (leave empty)
-#
-# Publish: run this workflow manually (workflow_dispatch) from the
-# development branch after bumping backtrader/version.py.
-
+# Publish by manually running this workflow on the desired commit. The reusable
+# test workflow checks that same commit; the exact candidate built afterwards
+# must pass the isolated consumer and source-identity checks before publishing.
+# PyPI trusted publishing uses this workflow's OIDC identity; no token is stored.
 on:
   workflow_dispatch:
 
@@ -21,46 +11,116 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    name: Full required test gates
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
   build:
-    name: Build sdist and wheel
+    name: Build release candidate
+    needs: tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Build distribution
+      - name: Build and check distribution
+        shell: bash
         run: |
-          python -m pip install --upgrade pip build
-          python -m build
-
-      - name: Check distribution metadata
-        run: |
-          python -m pip install --upgrade twine
-          twine check dist/*
-
-      - name: Upload distribution artifacts
-        uses: actions/upload-artifact@v4
+          set -euo pipefail
+          python -m pip install --upgrade pip build twine
+          mkdir -p candidate/dist
+          python -m build --outdir candidate/dist
+          python -m twine check candidate/dist/*
+          shopt -s nullglob
+          wheels=(candidate/dist/*.whl)
+          sdists=(candidate/dist/*.tar.gz)
+          files=(candidate/dist/*)
+          test "${#wheels[@]}" -eq 1 && test "${#sdists[@]}" -eq 1 && test "${#files[@]}" -eq 2
+          (cd candidate && sha256sum dist/* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist/
+          name: release-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+
+  consumer:
+    name: Verify the exact release candidate
+    needs: [tests, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+      - name: Check candidate and exercise wheel and sdist consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd candidate && sha256sum --check SHA256SUMS)
+          shopt -s nullglob
+          wheels=("$GITHUB_WORKSPACE"/candidate/dist/*.whl)
+          sdists=("$GITHUB_WORKSPACE"/candidate/dist/*.tar.gz)
+          files=("$GITHUB_WORKSPACE"/candidate/dist/*)
+          test "${#wheels[@]}" -eq 1 && test "${#sdists[@]}" -eq 1 && test "${#files[@]}" -eq 2
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install .
+          version=$(python -c "import runpy; print(runpy.run_path('backtrader/version.py')['__version__'])")
+          python -m pip install --no-deps --target "$RUNNER_TEMP/wheel-installed" "${wheels[0]}"
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/sdist-wheel" "${sdists[0]}"
+          rebuilt=("$RUNNER_TEMP"/sdist-wheel/*.whl)
+          test "${#rebuilt[@]}" -eq 1
+          python -m pip install --no-deps --target "$RUNNER_TEMP/sdist-installed" "${rebuilt[0]}"
+          cd "$RUNNER_TEMP"
+          PYTHONPATH="$RUNNER_TEMP/wheel-installed" python "$GITHUB_WORKSPACE/scripts/ci/verify_release_wheel.py" \
+            --wheel "${wheels[0]}" --source-root "$GITHUB_WORKSPACE" \
+            --install-root "$RUNNER_TEMP/wheel-installed" --version "$version" \
+            --output "$RUNNER_TEMP/wheel-consumer.json"
+          PYTHONPATH="$RUNNER_TEMP/sdist-installed" python "$GITHUB_WORKSPACE/scripts/ci/verify_release_wheel.py" \
+            --wheel "${rebuilt[0]}" --source-root "$GITHUB_WORKSPACE" \
+            --install-root "$RUNNER_TEMP/sdist-installed" --version "$version" \
+            --output "$RUNNER_TEMP/sdist-consumer.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-consumer-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wheel-consumer.json
+            ${{ runner.temp }}/sdist-consumer.json
+          if-no-files-found: error
 
   publish:
-    name: Upload to PyPI
-    needs: build
+    name: Upload the verified candidate to PyPI
+    needs: [tests, build, consumer]
     runs-on: ubuntu-latest
     permissions:
-      id-token: write  # OIDC token for PyPI trusted publishing
+      id-token: write
     steps:
-      - name: Download distribution artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: dist
-          path: dist/
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+          name: release-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+      - name: Verify artifact identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd candidate && sha256sum --check SHA256SUMS)
+          shopt -s nullglob
+          files=(candidate/dist/*)
+          wheels=(candidate/dist/*.whl)
+          sdists=(candidate/dist/*.tar.gz)
+          test "${#files[@]}" -eq 2 && test "${#wheels[@]}" -eq 1 && test "${#sdists[@]}" -eq 1
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: candidate/dist/

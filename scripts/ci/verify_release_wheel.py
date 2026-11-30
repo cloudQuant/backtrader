@@ -94,13 +94,9 @@ def _verify_dist_info(package, members, expected_root, expected_version, source_
         for member in members
         if member.filename.startswith(prefix) and not member.is_dir()
     }
-    allowed_files = DIST_INFO_REQUIRED_FILES | DIST_INFO_OPTIONAL_FILES
     assert DIST_INFO_REQUIRED_FILES.issubset(dist_info_files), (
         f"Wheel metadata is missing required files: "
         f"{sorted(DIST_INFO_REQUIRED_FILES - dist_info_files)!r}"
-    )
-    assert dist_info_files.issubset(allowed_files), (
-        f"Unexpected wheel metadata files: {sorted(dist_info_files - allowed_files)!r}"
     )
     metadata_name = expected_root + "/METADATA"
     wheel_name = expected_root + "/WHEEL"
@@ -111,6 +107,35 @@ def _verify_dist_info(package, members, expected_root, expected_version, source_
         )
 
     metadata = BytesParser().parsebytes(package.read(metadata_name))
+    license_files = metadata.get_all("License-File", [])
+    assert len(license_files) == len(set(license_files)), "Duplicate License-File entries"
+    for path in license_files:
+        parts = path.split("/")
+        assert path and "\\" not in path and all(
+            part not in ("", ".", "..") and ":" not in part for part in parts
+        ) and not any(ord(char) < 32 or ord(char) == 127 for char in path), (
+            f"Unsafe License-File path: {path!r}"
+        )
+        source = (source_root / path).resolve()
+        assert source.is_relative_to(source_root.resolve()) and source.is_file(), (
+            f"License-File is not a checkout file: {path!r}"
+        )
+        # PEP 639 wheels place declared files beneath dist-info/licenses/.
+        # Older setuptools emitted license files directly in dist-info instead.
+        current = "licenses/" + path
+        legacy = path
+        present = {current, legacy} & dist_info_files
+        assert present, f"Missing declared License-File: {path!r}"
+        for wheel_path in present:
+            assert package.read(prefix + wheel_path) == source.read_bytes(), (
+                f"Wheel License-File does not match checkout: {path!r}"
+            )
+    allowed_files = (DIST_INFO_REQUIRED_FILES | DIST_INFO_OPTIONAL_FILES | {
+        "licenses/" + path for path in license_files
+    } | set(license_files))
+    assert dist_info_files.issubset(allowed_files), (
+        f"Unexpected wheel metadata files: {sorted(dist_info_files - allowed_files)!r}"
+    )
     declared_names = metadata.get_all("Name", [])
     declared_versions = metadata.get_all("Version", [])
     assert len(declared_names) == 1 and _distribution_key(declared_names[0]) == _distribution_key(
@@ -197,7 +222,7 @@ def _verify_wheel_source_identity(wheel, source_root, install_root, expected_ver
             p.relative_to(source_root).as_posix()
             for p in (source_root / "backtrader/_cerebro").glob("*.py")
         }
-        assert len(expected_private) == 9
+        assert "backtrader/_cerebro/__init__.py" in expected_private
         expected_sources = {
             p.relative_to(source_root).as_posix()
             for package_root in SOURCE_PACKAGES

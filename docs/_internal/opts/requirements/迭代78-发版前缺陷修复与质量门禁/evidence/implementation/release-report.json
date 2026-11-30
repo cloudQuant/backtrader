@@ -1,0 +1,31 @@
+{
+  "scope": "release F78-01 through F78-05",
+  "files": [
+    ".github/workflows/publish-pypi.yml",
+    ".github/workflows/test.yml",
+    "scripts/ci/verify_release_wheel.py",
+    "scripts/install_unix.sh",
+    "scripts/install_win.bat",
+    "tests/iteration78/test_release_gates.py"
+  ],
+  "findings": {
+    "F78-01": "Reusable test workflow gates build; same-SHA checkout, immutable same-run artifact, digest validation, direct wheel and sdist rebuilt-wheel consumers precede publishing.",
+    "F78-02": "Source-discovered Cerebro module set replaces hardcoded count; existing package byte-for-byte source, installed-file and module import checks remain.",
+    "F78-03": "Declared safe License-File paths checked against checkout for modern licenses/ and legacy flat locations; every present copy and RECORD checked.",
+    "F78-04": "Unix installer returns original pytest failure status; dependency failure remains nonzero.",
+    "F78-05": "Both installers stop deleting existing logs, build, egg-info and benchmark directories."
+  },
+  "checks": [
+    "64 passed: release verifier and release gate tests, including execution of summary shell for each failure/cancel/skip/empty case and artifact hash negative cases; plugin auto-load disabled with asyncio config warning",
+    "bash -n scripts/install_unix.sh passed",
+    "Historical 2.2.0 wheel and wheel rebuilt from historical sdist against snapshot: complete isolated consumer identity and runonce true/false passed; not a current final candidate.",
+    "workflow_dispatch uses full OS/Python matrix, full non-performance suite including strategies, separate performance and SDK jobs; PR-specific extra jobs are intentionally skipped for non-PR caller"
+  ],
+  "not_run": [
+    "Real GitHub Actions execution or PyPI publication",
+    "Windows installer execution",
+    "Real wheel using older supported setuptools (legacy flat license paths covered by synthetic wheel)",
+    "Final same-candidate end-to-end gates and remote governance",
+    "Failure/cancellation checks execute extracted workflow shell locally; GitHub needs/cancellation and reusable workflow semantics are not simulated end-to-end"
+  ]
+}

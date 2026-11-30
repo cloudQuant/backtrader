@@ -20,9 +20,12 @@ on:
     # SDK, performance, wheel, and applicable branch-specific gates still run.
     - cron: '30 2 * * *'
   workflow_dispatch:  # Allow manual trigger
+  workflow_call:  # The release workflow runs these gates on its own commit.
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A called workflow sees the caller's github.workflow. Keep a distinct
+  # prefix so this group cannot cancel the caller's usual workflow/ref group.
+  group: tests-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -342,17 +345,25 @@ jobs:
   test-summary:
     name: Test Summary
     runs-on: ubuntu-latest
-    needs: [test, cpython311-core-compatibility, sdk, performance, wheel-consumer]
+    needs: [lint, test, cpython311-core-compatibility, sdk, performance, wheel-consumer]
     if: always()
     steps:
       - name: Check test results
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          CORE_RESULT: ${{ needs['cpython311-core-compatibility'].result }}
+          SDK_RESULT: ${{ needs.sdk.result }}
+          PERFORMANCE_RESULT: ${{ needs.performance.result }}
+          WHEEL_RESULT: ${{ needs['wheel-consumer'].result }}
         run: |
-          if [ "${{ needs.test.result }}" == "success" ] && [ "${{ needs['cpython311-core-compatibility'].result }}" == "success" ] && [ "${{ needs.sdk.result }}" == "success" ] && [ "${{ needs.performance.result }}" == "success" ] && [ "${{ needs['wheel-consumer'].result }}" == "success" ]; then
-            echo "All matrix tests, CPython 3.11 core compatibility, serial performance contracts and wheel consumers passed."
-          else
-            echo "At least one matrix test job failed"
-            exit 1
-          fi
+          for result in "$LINT_RESULT" "$TEST_RESULT" "$CORE_RESULT" "$SDK_RESULT" "$PERFORMANCE_RESULT" "$WHEEL_RESULT"; do
+            if [ "$result" != "success" ]; then
+              echo "A required job failed, was cancelled, or was skipped: $result"
+              exit 1
+            fi
+          done
+          echo "Lint, all matrix tests, core compatibility, SDK, performance and wheel consumers passed."
 
   pr-risk:
     name: PR Risk Classification
