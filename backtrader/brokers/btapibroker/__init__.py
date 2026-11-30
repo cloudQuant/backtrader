@@ -1,11 +1,31 @@
-"""Explicit Direct and Gateway Broker implementations."""
+"""Explicit Direct and Gateway Broker implementations, resolved on demand."""
+
+from importlib import import_module as _import_module
 
 from .base_btapi_broker import BaseBtApiBroker
-from ..direct_btapi_broker import DirectBtApiBroker
-from ..gateway_btapi_broker import GatewayBtApiBroker
 
 # Public compatibility name only; unlike the retired monolith it owns no
 # implementation and both concrete modes are instances of BaseBtApiBroker.
 BtApiBroker = BaseBtApiBroker
 
-__all__ = ["BaseBtApiBroker", "BtApiBroker", "DirectBtApiBroker", "GatewayBtApiBroker"]
+_MODE_EXPORTS = {
+    "DirectBtApiBroker": "..direct_btapi_broker",
+    "GatewayBtApiBroker": "..gateway_btapi_broker",
+}
+
+
+def __getattr__(name):
+    """Avoid a concrete-mode/package cycle during an independent module import."""
+    module_name = _MODE_EXPORTS.get(name)
+    if module_name is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    value = getattr(_import_module(module_name, __name__), name)
+    globals()[name] = value
+    return value
+
+
+def __dir__():
+    return sorted(set(globals()) | set(_MODE_EXPORTS))
+
+
+__all__ = ["BaseBtApiBroker", "BtApiBroker", *_MODE_EXPORTS]

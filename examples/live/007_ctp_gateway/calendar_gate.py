@@ -103,7 +103,7 @@ def check_direct_calendar(config, *, config_file, ctp_routes, configured_routes)
         return CalendarGateResult(
             "unconfigured", CALENDAR_ROOT_UNCONFIGURED, _REASONS[CALENDAR_ROOT_UNCONFIGURED]
         )
-    from backtrader.service.trading_calendar_config import parse_direct_calendar_status
+    from backtrader.stores.btapistore.trading_calendar_config import parse_direct_calendar_status
 
     try:
         candidate, _roots = parse_direct_calendar_status(

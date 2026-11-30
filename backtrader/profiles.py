@@ -14,7 +14,6 @@ from typing import Any, Callable, Dict, Iterable, Optional, Tuple
 from .brokers.bbroker import BackBroker
 from .cerebro import Cerebro
 from .feeds.btcsv import BacktraderCSVData
-from .stores.btapistore import BtApiStore
 
 
 @dataclass
@@ -186,6 +185,9 @@ def _build_store(profile: LiveProfile):
     """
     if profile.store_factory is not None:
         return profile.store_factory()
+    # Keep importing the root package independent of the optional live stack.
+    from .stores.btapistore import BtApiStore
+
     return BtApiStore(provider=profile.store_provider, **dict(profile.store_kwargs))
 
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 
-from ...execution.managed_execution import ManagedExecutionAdapter, require_managed_execution_adapter
+from .managed_execution import ManagedExecutionAdapter, require_managed_execution_adapter
 from ...errors import BtApiStoreError
 
 
@@ -39,9 +39,7 @@ def attach_service_execution_group_adapter(store, adapter: Any) -> None:
     if store._service_execution_group_adapter is not None:
         raise BtApiStoreError("service group adapter is already attached")
     try:
-        from backtrader.service.service_execution_group import (
-            require_service_execution_group_adapter,
-        )
+        from .service_execution_group import require_service_execution_group_adapter
 
         store._service_execution_group_adapter = require_service_execution_group_adapter(adapter)
     except Exception as error:

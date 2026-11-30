@@ -562,7 +562,7 @@ class BtApiFeed(BaseBtApiFeed):
                 if (self.p.backfill_start or self._history or self._live
                         or self.p.cohort_source_mode or self.p.orderbook_as_ticks):
                     raise ValueError("GATEWAY_MARKET_FEED_CONFIGURATION_UNSUPPORTED")
-                from ...service.gateway_market_adapter import GatewayMarketAdapter
+                from .gateway_market_adapter import GatewayMarketAdapter
 
                 adapter = GatewayMarketAdapter(self.store, self._dataname, self,
                     clock_verification=self.p.gateway_clock_verification)

@@ -681,10 +681,10 @@ def instrument_status_observation(feed, *, timeout_seconds=5.0):
     is no exact instrument to put in the SDK result and ValueError is raised.
     An existing binding that becomes invalid returns SDK UNAVAILABLE.
     """
-    from ...service.gateway_instrument_status import (
+    from ...stores.btapistore.gateway_instrument_status import (
         detached_instrument, detached_result, unavailable, validate_timeout,
     )
-    from ...service.gateway_market_adapter import GatewayMarketAdapter
+    from .gateway_market_adapter import GatewayMarketAdapter
     from ...stores.btapistore.base_btapi_store import BaseBtApiStore
     from ...stores.btapistore.btapistore import BtApiStore
     from ...stores.direct_btapi_store import DirectBtApiStore

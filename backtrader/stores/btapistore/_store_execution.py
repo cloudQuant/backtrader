@@ -119,7 +119,7 @@ def gateway_session_recoverable(store) -> bool:
     """Gateway mode only: the Store still runs, so a lost session may be replaced."""
     if not store._gateway_mode:
         raise RuntimeError("GATEWAY_MODE_REQUIRED")
-    from ...service.gateway_config import gateway_session_recoverable
+    from .gateway_config import gateway_session_recoverable
 
     return gateway_session_recoverable(store)
 
@@ -132,7 +132,7 @@ def gateway_reconnect(store, timeout: Optional[float] = None) -> bool:
     """
     if not store._gateway_mode:
         raise RuntimeError("GATEWAY_MODE_REQUIRED")
-    from ...service.gateway_config import reconnect_gateway_store
+    from .gateway_config import reconnect_gateway_store
 
     return reconnect_gateway_store(store, timeout=timeout)
 

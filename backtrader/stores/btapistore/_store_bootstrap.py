@@ -13,7 +13,7 @@ import uuid
 from collections.abc import Mapping
 from typing import Any, Dict, Iterable, Optional
 
-from ...execution.managed_execution import ManagedExecutionAdapter
+from .managed_execution import ManagedExecutionAdapter
 from ._store_helpers import (
     _coerce_float,
     _contract_metadata_aliases,
@@ -647,7 +647,7 @@ def __init__(
     store._subscribed_datanames: set = set()
     store._successful_connect_count = 0
     if store._gateway_mode:
-        from ...service.gateway_config import compose_gateway_contract_metadata
+        from .gateway_config import compose_gateway_contract_metadata
 
         store.contract_metadata = compose_gateway_contract_metadata(
             store._gateway_strategy_config, store._config.get("contracts"),

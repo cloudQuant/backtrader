@@ -17,7 +17,7 @@ from .btapibroker.base_btapi_broker import (
     normalize_shutdown_summary,
 )
 from .btapibroker._btapi_direct_mode import direct_params
-import backtrader.brokers.btapibroker._btapi_direct_mode as _direct_impl
+from .btapibroker import _btapi_direct_mode as _direct_impl
 from .btapibroker.base_btapi_broker import BaseBtApiBroker
 
 __all__ = ["DirectBtApiBroker"]
@@ -40,7 +40,10 @@ class DirectBtApiBroker(BaseBtApiBroker):
 
         store_binding = getattr(store, "run_binding", None) if store is not None else None
         if explicit_binding is not None:
-            if not isinstance(explicit_binding, LiveRunBinding) or explicit_binding.mode != "direct":
+            if (
+                not isinstance(explicit_binding, LiveRunBinding)
+                or explicit_binding.mode != "direct"
+            ):
                 raise LiveCompositionError(
                     "RUN_BINDING_MISMATCH", detail="direct_broker_binding_mode"
                 )
@@ -109,7 +112,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_read_startup_facts(self)
 
     def _direct_read_facts(self, *, trades=False, all_orders=False, **sections):
-        return _direct_impl._direct_read_facts(self, trades=trades, all_orders=all_orders, **sections)
+        return _direct_impl._direct_read_facts(
+            self, trades=trades, all_orders=all_orders, **sections
+        )
 
     def _direct_reconcile(self, facts):
         return _direct_impl._direct_reconcile(self, facts)
@@ -122,7 +127,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_note_not_found(report, marker, evidence)
 
     def _direct_resolve_unknown_marker(self, marker, order_event, live_event, day):
-        return _direct_impl._direct_resolve_unknown_marker(self, marker, order_event, live_event, day)
+        return _direct_impl._direct_resolve_unknown_marker(
+            self, marker, order_event, live_event, day
+        )
 
     @staticmethod
     def _direct_notice_summary(marker):
@@ -147,7 +154,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_resolvable_settlement_markers(self, day)
 
     def _direct_begin_settlement_resolution(self, day, source, *, schedule=True):
-        return _direct_impl._direct_begin_settlement_resolution(self, day, source, schedule=schedule)
+        return _direct_impl._direct_begin_settlement_resolution(
+            self, day, source, schedule=schedule
+        )
 
     def _direct_schedule_settlement_attempt(self, resolution):
         return _direct_impl._direct_schedule_settlement_attempt(self, resolution)
@@ -156,7 +165,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_end_settlement_resolution(self, resolution, status, reason)
 
     def _direct_close_settlement_marker(self, marker_id, day, generation, outcome):
-        return _direct_impl._direct_close_settlement_marker(self, marker_id, day, generation, outcome)
+        return _direct_impl._direct_close_settlement_marker(
+            self, marker_id, day, generation, outcome
+        )
 
     def _direct_settlement_attempt(self, day, settle, *, generation=None):
         return _direct_impl._direct_settlement_attempt(self, day, settle, generation=generation)
@@ -268,7 +279,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_projected_fact(self, record, fact, code)
 
     def _direct_projected_notification(self, record, notification, *, status_changed=False):
-        return _direct_impl._direct_projected_notification(self, record, notification, status_changed=status_changed)
+        return _direct_impl._direct_projected_notification(
+            self, record, notification, status_changed=status_changed
+        )
 
     def _direct_projected_delta(self, record, delta):
         return _direct_impl._direct_projected_delta(self, record, delta)
@@ -301,7 +314,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_phase(self, symbol, at)
 
     def _direct_waiting_instrument_status(self, order, meta, now, *, calendar_version=None):
-        return _direct_impl._direct_waiting_instrument_status(self, order, meta, now, calendar_version=calendar_version)
+        return _direct_impl._direct_waiting_instrument_status(
+            self, order, meta, now, calendar_version=calendar_version
+        )
 
     def _direct_instrument_status_scope(self, order, meta, *, at=None):
         return _direct_impl._direct_instrument_status_scope(self, order, meta, at=at)
@@ -582,7 +597,9 @@ class DirectBtApiBroker(BaseBtApiBroker):
         return _direct_impl._direct_switch_terminal(self, order, meta, event)
 
     def _direct_calendar_feed_row(self, feed, state, *, previous=None, reason=None):
-        return _direct_impl._direct_calendar_feed_row(self, feed, state, previous=previous, reason=reason)
+        return _direct_impl._direct_calendar_feed_row(
+            self, feed, state, previous=previous, reason=reason
+        )
 
     @staticmethod
     def _direct_calendar_aggregate(rows):

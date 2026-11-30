@@ -875,11 +875,12 @@ def _is_service_read_proxy_instance(api: Any) -> bool:
     cls = type(api)
     if cls.__name__ == "ServiceReadProxy" and (
         cls.__module__.startswith("backtrader.service.")
+        or cls.__module__.startswith("backtrader.stores.")
         or cls.__module__.startswith("bt_api_py.")
     ):
         return True
     try:
-        from ...service.service_read_proxy import ServiceReadProxy
+        from .service_read_proxy import ServiceReadProxy
     except Exception:
         return False
     return isinstance(api, ServiceReadProxy)

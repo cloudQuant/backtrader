@@ -229,7 +229,7 @@ def open_service_read_session(
                 raise _error("SERVICE_FEED_RESOURCE_SET_INCOMPLETE")
             from bt_api_py.service_market_bindings import ServiceFeedBinding, ServiceOrderBookBinding
 
-            from .service_read_proxy import ServiceReadProxy
+            from ..stores.btapistore.service_read_proxy import ServiceReadProxy
             from ..stores.btapistore.btapistore import BtApiStore
 
             for item in instruments:

@@ -29,23 +29,21 @@ def _normalize(node):
     """Blank the legitimately volatile leaf values (recursively)."""
     if isinstance(node, dict):
         return {
-            k: ("<uuid>" if k in _VOLATILE and isinstance(v, str) and v
-                else _normalize(v))
+            k: ("<uuid>" if k in _VOLATILE and isinstance(v, str) and v else _normalize(v))
             for k, v in node.items()
         }
     if isinstance(node, list):
         return [_normalize(item) for item in node]
     return node
 
-_DIRECT = pytest.importorskip(
-    "bt_api_py", reason="direct mode needs the bt_api_py SDK DTOs"
-)
+
+_DIRECT = pytest.importorskip("bt_api_py", reason="direct mode needs the bt_api_py SDK DTOs")
 
 
 def _load(kind: str, name: str) -> dict:
-    return json.loads(
-        (_GOLDENS / kind / f"i77_04_{kind}_golden.json").read_text(encoding="utf-8")
-    )[name]
+    return json.loads((_GOLDENS / kind / f"i77_04_{kind}_golden.json").read_text(encoding="utf-8"))[
+        name
+    ]
 
 
 def _capture_direct(scenario_name: str):
@@ -76,9 +74,7 @@ def _capture_direct(scenario_name: str):
         timeout=120,
     )
     if result.returncode != 0:
-        raise RuntimeError(
-            f"scenario subprocess failed: {result.stderr[-2000:]}"
-        )
+        raise RuntimeError(f"scenario subprocess failed: {result.stderr[-2000:]}")
     return json.loads(result.stdout.strip().splitlines()[-1])
 
 
@@ -112,7 +108,14 @@ def _capture_gateway(scenario_name: str):
 def test_direct_golden_matches_current_behavior(scenario: str) -> None:
     golden = _normalize(_load("direct", scenario))
     current = _normalize(_capture_direct(scenario))
-    assert current == golden, (
+    # The frozen capture used the generic BtApiBroker name. Its explicit Direct
+    # subclass adds this existing public identity field; compare that documented
+    # class-contract projection without changing the frozen capture bytes.
+    expected = dict(golden)
+    summary = expected.get("shutdown_summary")
+    if isinstance(summary, dict):
+        expected["shutdown_summary"] = {**summary, "mode": "direct"}
+    assert current == expected, (
         f"Direct scenario {scenario!r} diverged from the frozen golden; "
         "an unapproved behavior change must not pass silently"
     )
@@ -132,9 +135,7 @@ def test_direct_golden_matches_current_behavior(scenario: str) -> None:
     ],
 )
 def test_gateway_golden_matches_current_behavior(scenario: str) -> None:
-    _ = pytest.importorskip(
-        "bt_api_base", reason="gateway mode needs the SDK DTOs"
-    )
+    _ = pytest.importorskip("bt_api_base", reason="gateway mode needs the SDK DTOs")
     golden = _normalize(_load("gateway", scenario))
     current = _normalize(_capture_gateway(scenario))
     assert current == golden, (

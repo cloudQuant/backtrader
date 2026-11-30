@@ -29,9 +29,9 @@ from ..stores.btapistore.btapi_composition import (
     validate_gateway_readiness_proof,
     verify_run_binding,
 )
-import backtrader.brokers.btapibroker._btapi_gateway_events as _gateway_events
-import backtrader.brokers.btapibroker._btapi_gateway_notifications as _gateway_notifications
-import backtrader.brokers.btapibroker._btapi_gateway_stream as _gateway_stream
+from .btapibroker import _btapi_gateway_events as _gateway_events
+from .btapibroker import _btapi_gateway_notifications as _gateway_notifications
+from .btapibroker import _btapi_gateway_stream as _gateway_stream
 from .btapibroker.base_btapi_broker import (
     DIRECT_ONLY_BROKER_PARAM_NAMES,
     SHARED_BTAPI_BROKER_PARAMS,
@@ -48,7 +48,6 @@ class GatewayBtApiBroker(BaseBtApiBroker):
     """Concrete Gateway-mode live Broker (strict five-component Scheme A + A2)."""
 
     params = SHARED_BTAPI_BROKER_PARAMS
-
 
     def __init__(self, **kwargs: Any) -> None:
         explicit_binding: Optional[LiveRunBinding] = kwargs.pop("run_binding", None)
@@ -149,7 +148,9 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         if norm_action in _CLOSE_OFFSETS:
             norm_action = "close"
 
-        proof = getattr(self.store, "gateway_readiness_proof", None) if self.store is not None else None
+        proof = (
+            getattr(self.store, "gateway_readiness_proof", None) if self.store is not None else None
+        )
         if proof is None:
             if self._require_readiness_proof:
                 raise LiveCompositionError(
@@ -188,15 +189,29 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         raw = super().get_shutdown_summary()
         return normalize_shutdown_summary(raw, mode="gateway")
 
-    def _direct_active(self): return False
-    def _direct_owns_stop(self): return False
-    def _direct_selected(self): return False
-    def _direct_start(self): raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_start_on_gateway_broker")
-    def _direct_stop(self): raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_stop_on_gateway_broker")
-    def _direct_execution_routing(self): return None
-    def _direct_ledger_admission_error(self, order): return None
-    def _direct_data_started(self, data): raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_data_on_gateway_broker")
+    def _direct_active(self):
+        return False
 
+    def _direct_owns_stop(self):
+        return False
+
+    def _direct_selected(self):
+        return False
+
+    def _direct_start(self):
+        raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_start_on_gateway_broker")
+
+    def _direct_stop(self):
+        raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_stop_on_gateway_broker")
+
+    def _direct_execution_routing(self):
+        return None
+
+    def _direct_ledger_admission_error(self, order):
+        return None
+
+    def _direct_data_started(self, data):
+        raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_data_on_gateway_broker")
 
     def poll_gateway_execution_events(self, strategy=None):
         return _gateway_events.poll_gateway_execution_events(self, strategy)
@@ -256,32 +271,46 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_events._gateway_previous_process_duplicate(self, order, event_id)
 
     def _gateway_binding(self, strategy, *, required=False, check_live=True):
-        return _gateway_notifications._gateway_binding(self, strategy, required=required, check_live=check_live)
+        return _gateway_notifications._gateway_binding(
+            self, strategy, required=required, check_live=check_live
+        )
 
     def _gateway_check_live_scope(self, binding):
         return _gateway_notifications._gateway_check_live_scope(self, binding)
 
     def bind_gateway_notification_state(self, strategy, *, host, data_by_ref, orders_by_key):
-        return _gateway_notifications.bind_gateway_notification_state(self, strategy, host=host, data_by_ref=data_by_ref, orders_by_key=orders_by_key)
+        return _gateway_notifications.bind_gateway_notification_state(
+            self, strategy, host=host, data_by_ref=data_by_ref, orders_by_key=orders_by_key
+        )
 
     def _gateway_register_order(self, binding, request_key, order):
         return _gateway_notifications._gateway_register_order(self, binding, request_key, order)
 
     def register_gateway_notification_order(self, strategy, request_key, order):
-        return _gateway_notifications.register_gateway_notification_order(self, strategy, request_key, order)
+        return _gateway_notifications.register_gateway_notification_order(
+            self, strategy, request_key, order
+        )
 
     def bind_strategy_notification_recovery(self, strategy, *args, **kwargs):
-        return _gateway_notifications.bind_strategy_notification_recovery(self, strategy, *args, **kwargs)
+        return _gateway_notifications.bind_strategy_notification_recovery(
+            self, strategy, *args, **kwargs
+        )
 
     @staticmethod
     def _resolve_notification_order_key(binding, raw_key, candidate_keys=None):
-        return _gateway_notifications._resolve_notification_order_key(binding, raw_key, candidate_keys)
+        return _gateway_notifications._resolve_notification_order_key(
+            binding, raw_key, candidate_keys
+        )
 
     def arm_gateway_notification_state(self, strategy, through_sequence):
-        return _gateway_notifications.arm_gateway_notification_state(self, strategy, through_sequence)
+        return _gateway_notifications.arm_gateway_notification_state(
+            self, strategy, through_sequence
+        )
 
     def commit_gateway_trade_metadata(self, strategy, through_sequence):
-        return _gateway_notifications.commit_gateway_trade_metadata(self, strategy, through_sequence)
+        return _gateway_notifications.commit_gateway_trade_metadata(
+            self, strategy, through_sequence
+        )
 
     def _gateway_request(self, binding, order):
         return _gateway_notifications._gateway_request(self, binding, order)
@@ -290,7 +319,9 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_notifications._gateway_graph(self, binding, qorders, qtrades)
 
     def _gateway_notice(self, binding, kind, ordinal, object_key, payload):
-        return _gateway_notifications._gateway_notice(self, binding, kind, ordinal, object_key, payload)
+        return _gateway_notifications._gateway_notice(
+            self, binding, kind, ordinal, object_key, payload
+        )
 
     def _gateway_commit(self, binding, orders, trades, *, fee=None):
         return _gateway_notifications._gateway_commit(self, binding, orders, trades, fee=fee)
@@ -302,13 +333,19 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_notifications._gateway_validate_notification_entry(self, strategy, order)
 
     def _gateway_validate_fee_notifications(self, strategy, order, corrections, done):
-        return _gateway_notifications._gateway_validate_fee_notifications(self, strategy, order, corrections, done)
+        return _gateway_notifications._gateway_validate_fee_notifications(
+            self, strategy, order, corrections, done
+        )
 
     def _gateway_validate_fee_inner(self, binding, order, corrections, done):
-        return _gateway_notifications._gateway_validate_fee_inner(self, binding, order, corrections, done)
+        return _gateway_notifications._gateway_validate_fee_inner(
+            self, binding, order, corrections, done
+        )
 
     def _gateway_prepare_fee_notification(self, strategy, order, trade, delta, currency, sequence):
-        return _gateway_notifications._gateway_prepare_fee_notification(self, strategy, order, trade, delta, currency, sequence)
+        return _gateway_notifications._gateway_prepare_fee_notification(
+            self, strategy, order, trade, delta, currency, sequence
+        )
 
     def _gateway_confirm_notifications(self, strategy, receipt):
         return _gateway_notifications._gateway_confirm_notifications(self, strategy, receipt)
@@ -317,10 +354,14 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_notifications._gateway_abort_notifications(self, strategy, receipt)
 
     def _gateway_resume_notifications(self, strategy, qorders=None, qtrades=None):
-        return _gateway_notifications._gateway_resume_notifications(self, strategy, qorders, qtrades)
+        return _gateway_notifications._gateway_resume_notifications(
+            self, strategy, qorders, qtrades
+        )
 
     def _gateway_metadata_checkpoint(self, binding, checkpoint, batch, *, require_order):
-        return _gateway_notifications._gateway_metadata_checkpoint(self, binding, checkpoint, batch, require_order=require_order)
+        return _gateway_notifications._gateway_metadata_checkpoint(
+            self, binding, checkpoint, batch, require_order=require_order
+        )
 
     def assert_gateway_notifications_ackable(self, strategy, sequence):
         return _gateway_notifications.assert_gateway_notifications_ackable(self, strategy, sequence)
@@ -337,8 +378,33 @@ class GatewayBtApiBroker(BaseBtApiBroker):
     def bind_gateway_execution_events(self, *args, **kwargs):
         return _gateway_stream.bind_gateway_execution_events(self, *args, **kwargs)
 
-    def bind_gateway_execution_stream(self, strategy, *, api, host, data_by_ref, orders_by_key, time_policy, instrument_by_ref, page_limit=128, timeout_seconds=1.0, sequence=None):
-        return _gateway_stream.bind_gateway_execution_stream(self, strategy, api=api, host=host, data_by_ref=data_by_ref, orders_by_key=orders_by_key, time_policy=time_policy, instrument_by_ref=instrument_by_ref, page_limit=page_limit, timeout_seconds=timeout_seconds, sequence=sequence)
+    def bind_gateway_execution_stream(
+        self,
+        strategy,
+        *,
+        api,
+        host,
+        data_by_ref,
+        orders_by_key,
+        time_policy,
+        instrument_by_ref,
+        page_limit=128,
+        timeout_seconds=1.0,
+        sequence=None,
+    ):
+        return _gateway_stream.bind_gateway_execution_stream(
+            self,
+            strategy,
+            api=api,
+            host=host,
+            data_by_ref=data_by_ref,
+            orders_by_key=orders_by_key,
+            time_policy=time_policy,
+            instrument_by_ref=instrument_by_ref,
+            page_limit=page_limit,
+            timeout_seconds=timeout_seconds,
+            sequence=sequence,
+        )
 
     def gateway_risk_summary(self):
         return _gateway_stream.gateway_risk_summary(self)
@@ -352,8 +418,12 @@ class GatewayBtApiBroker(BaseBtApiBroker):
     def _gateway_require_trade_qualification(self, data, instrument):
         return _gateway_stream._gateway_require_trade_qualification(self, data, instrument)
 
-    def _gateway_strategy_position_observation(self, binding, instrument, unit, *, order=None, close=None):
-        return _gateway_stream._gateway_strategy_position_observation(self, binding, instrument, unit, order=order, close=close)
+    def _gateway_strategy_position_observation(
+        self, binding, instrument, unit, *, order=None, close=None
+    ):
+        return _gateway_stream._gateway_strategy_position_observation(
+            self, binding, instrument, unit, order=order, close=close
+        )
 
     def _gateway_position_scope(self, data):
         return _gateway_stream._gateway_position_scope(self, data)
@@ -420,13 +490,19 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_stream._gateway_rebind_session(self, binding)
 
     def _gateway_stream_check(self, binding, *, connected_required=True):
-        return _gateway_stream._gateway_stream_check(self, binding, connected_required=connected_required)
+        return _gateway_stream._gateway_stream_check(
+            self, binding, connected_required=connected_required
+        )
 
     def _gateway_stream_order(self, binding, key, order, *, allow_unreserved=False):
-        return _gateway_stream._gateway_stream_order(self, binding, key, order, allow_unreserved=allow_unreserved)
+        return _gateway_stream._gateway_stream_order(
+            self, binding, key, order, allow_unreserved=allow_unreserved
+        )
 
     def _gateway_stream_events(self, host, after=0, *, page_size=None, max_events=None):
-        return _gateway_stream._gateway_stream_events(self, host, after, page_size=page_size, max_events=max_events)
+        return _gateway_stream._gateway_stream_events(
+            self, host, after, page_size=page_size, max_events=max_events
+        )
 
     @staticmethod
     def _ensure_gateway_trade_facts(binding):
@@ -441,7 +517,9 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_stream._index_gateway_trade_fact(binding, candidate)
 
     def _refresh_gateway_trade_facts(self, binding, checkpoint, *, target_sequence=0):
-        return _gateway_stream._refresh_gateway_trade_facts(self, binding, checkpoint, target_sequence=target_sequence)
+        return _gateway_stream._refresh_gateway_trade_facts(
+            self, binding, checkpoint, target_sequence=target_sequence
+        )
 
     @staticmethod
     def _gateway_host_pass_snapshot(host):
@@ -460,7 +538,9 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_stream._resolve_execution_parent_child_key(binding, notice, request_key)
 
     def _gateway_execution_parent_event_binding(self, binding, event, order, parent_key):
-        return _gateway_stream._gateway_execution_parent_event_binding(self, binding, event, order, parent_key)
+        return _gateway_stream._gateway_execution_parent_event_binding(
+            self, binding, event, order, parent_key
+        )
 
     def _gateway_stream_event_binding(self, binding, event, order):
         return _gateway_stream._gateway_stream_event_binding(self, binding, event, order)

@@ -615,7 +615,7 @@ def trading_calendar_windows(store, route, *, venue, kind, product, contract, st
 
 def gateway_instrument_status(store, route, instrument, *, timeout_seconds=5.0):
     """Read one configured Gateway instrument diagnostic; never authorize trading."""
-    from ...service.gateway_instrument_status import (
+    from .gateway_instrument_status import (
         detached_instrument, detached_result, unavailable, validate_timeout,
     )
     from bt_api_py.gateway_api import GatewayBtApi

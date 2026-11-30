@@ -485,7 +485,7 @@ def get_logging_health(feed):
 def gateway_trade_qualification(feed, *, expected_store, expected_instrument):
     """Qualify only the Gateway Feed bound to this Store and instrument."""
     from dataclasses import replace
-    from ...service.gateway_market_adapter import GatewayMarketAdapter
+    from .gateway_market_adapter import GatewayMarketAdapter
 
     adapter = feed.__dict__.get("_gateway_market_adapter")
     if (type(adapter) is not GatewayMarketAdapter

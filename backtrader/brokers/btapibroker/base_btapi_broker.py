@@ -188,9 +188,6 @@ class BaseBtApiBroker(BrokerBase):
     def _direct_execution_routing(self):
         return None
 
-    def _direct_ledger_admission_error(self, order):
-        return None
-
     def _direct_data_started(self, data):
         raise RuntimeError("direct mode requires DirectBtApiBroker")
 
