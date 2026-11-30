@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from ..livestore import LiveStoreBase
-
 import collections
 import datetime as _dt
 import os
@@ -13,17 +11,10 @@ import uuid
 from collections.abc import Mapping
 from typing import Any, Dict, Iterable, Optional
 
-from .managed_execution import ManagedExecutionAdapter
+from ..livestore import LiveStoreBase
 from ._store_helpers import (
-    _coerce_float,
-    _contract_metadata_aliases,
-    _is_supported_api_facade,
-    _normalize_bar,
-    _resolve_backend,
-    _snapshot_tick,
-    _WRITE_ROUTE_API_UNSET,
     _COMMAND_PRIORITY,
-    _StoreOrderPreflightContext,
+    _WRITE_ROUTE_API_UNSET,
     BtApiMissingDependencyError,
     BtApiStoreError,
     GatewayReadinessProof,
@@ -42,8 +33,16 @@ from ._store_helpers import (
     StoreMarketDeliveryState,
     StoreRouteIdentityPolicy,
     TickStreamResyncPolicy,
+    _coerce_float,
+    _contract_metadata_aliases,
+    _is_supported_api_facade,
+    _normalize_bar,
+    _resolve_backend,
+    _snapshot_tick,
+    _StoreOrderPreflightContext,
     require_managed_execution_adapter,
 )
+from .managed_execution import ManagedExecutionAdapter
 
 
 def __init__(
@@ -252,6 +251,7 @@ def __init__(
         store._gateway_readiness_proof = gateway_readiness_proof
     if store._gateway_mode:
         from bt_api_py.gateway_strategy_config import parse_gateway_strategy_config
+
         from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
         from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 

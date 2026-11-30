@@ -50,20 +50,19 @@ Example:
 import array
 import functools
 import math
-import sys
 import operator
+import sys
 import types
-
 from collections import deque
 
+from ..parameters import _INDEX_ACCESSOR_GETATTRIBUTE as _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE
 from ..parameters import (
-    ParameterAccessor,
-    ParameterManager,
+    _INDEX_ACCESSOR_GETATTRIBUTE_CODE,
     _INDEX_MANAGER_GET,
     _INDEX_MANAGER_GET_CODE,
     _INDEX_MANAGER_GET_DEFAULTS,
-    _INDEX_ACCESSOR_GETATTRIBUTE as _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE,
-    _INDEX_ACCESSOR_GETATTRIBUTE_CODE,
+    ParameterAccessor,
+    ParameterManager,
 )
 from ..utils.log_message import get_logger
 from ..utils.py3 import map, range

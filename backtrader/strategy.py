@@ -87,11 +87,11 @@ from .sizers.fixedsize import FixedSize
 from .trade import Trade
 from .utils import AutoDictList, AutoOrderedDict, date2num
 from .utils.log_message import SpdLogManager, get_logger
+from .utils.py3 import MAXINT, filter, integer_types, iteritems, keys, map, string_types
 from .utils.trade_economics import availability as _trade_economic_availability
 from .utils.trade_economics import mark_from_order as _mark_trade_economics
 from .utils.trade_economics import notification_copy as _trade_notification_copy
 from .utils.trade_economics import order_notification_view as _order_notification_view
-from .utils.py3 import MAXINT, filter, integer_types, iteritems, keys, map, string_types
 
 logger = get_logger(__name__)
 _STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE = "_backtrader_startup_observer_stop_capture"

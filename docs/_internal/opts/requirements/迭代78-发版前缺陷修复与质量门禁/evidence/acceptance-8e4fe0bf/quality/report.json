@@ -1,0 +1,78 @@
+{
+  "candidate": "8e4fe0bf2a225107e8ee4a61c3cb9a078cc506b5",
+  "source_count": 751,
+  "before_after_unchanged": true,
+  "status": "FAIL",
+  "checks": {
+    "ruff": {
+      "version": "0.16.2 standalone binary",
+      "exit": 0,
+      "log": "ruff.json",
+      "command": "RUFF_CACHE_DIR=/tmp/iteration78-implementation/quality-8e4fe0bf/ruff-cache /tmp/backtrader-ocr-20261130/ruff-0.16.2/bin/ruff check backtrader/ --output-format=json"
+    },
+    "black": {
+      "version": "26.1.0",
+      "exit": 0,
+      "log": "black.log",
+      "command": "BLACK_CACHE_DIR=/tmp/iteration78-implementation/quality-8e4fe0bf/black-cache /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m black --check --line-length 100 backtrader/"
+    },
+    "mypy": {
+      "version": "1.16.1",
+      "exit": 0,
+      "log": "mypy.log",
+      "command": "PYTHONPATH=/tmp/backtrader-mypy-1-16-1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m mypy backtrader --config-file=pyproject.toml --cache-dir=/tmp/iteration78-implementation/quality-8e4fe0bf/mypy-cache"
+    },
+    "isort": {
+      "version": "9.0.1 isolated target",
+      "exit": 1,
+      "log": "isort.log",
+      "files": 216,
+      "command": "PYTHONPATH=/tmp/backtrader-isort-9-0-1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m isort --check-only backtrader/"
+    },
+    "bandit": {
+      "version": "1.9.4",
+      "exit": 1,
+      "log": "bandit.json",
+      "medium_findings": 4,
+      "primary_triage": "Four B608 findings: one escaped SQLite identifier; three code-constant table/subquery interpolations. Not a confirmed injection vulnerability; precise triage annotations pending.",
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m bandit -r backtrader -ll -q -f json -o /tmp/iteration78-implementation/quality-8e4fe0bf/bandit.json"
+    },
+    "tracked_build_artifacts": {
+      "exit": 0,
+      "log": "tracked-artifacts.log",
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python scripts/ci/check_tracked_build_artifacts.py"
+    },
+    "star_import_guard": {
+      "argv": [
+        "rg",
+        "-n",
+        "^from .* import \\*",
+        "backtrader",
+        "--glob",
+        "*.py",
+        "--glob",
+        "!__init__.py"
+      ],
+      "rg_exit": 1,
+      "gate_exit": 0,
+      "violations": 0
+    }
+  },
+  "logs_sha256": {
+    "before.json": "9fa678c344ac8a1b3d609b9122a69628834af4586dccfd2019c51c60b68a423a",
+    "bandit.log": "0bd71e8e2a06000ca05d1eb46e25866107a5bc56d3f674f18507aa34b69aae74",
+    "isort-install.log": "ce1d0f3792ea5e0266887130404de7a44bd937e3855deb553990d355e8507ec1",
+    "ruff.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "after.json": "9fa678c344ac8a1b3d609b9122a69628834af4586dccfd2019c51c60b68a423a",
+    "mypy.log": "e55ef5d583494d7563b7b3565b77dc1e8f8223eeebe6b8dd073d66fc181b63fa",
+    "bandit.json": "e06051289cbd6795dbf8dc2d8acc26caa0e6533e2375f12b4f23d176e0d0479c",
+    "isort.log": "84fbf395aabce30467844727b1f3f18f89f687bdcd35512768b42200d1990807",
+    "black.log": "2fe0ae73f89c2e5aac218b362666c849293afabd4fcb67f282c4573cb44acbaa",
+    "tracked-artifacts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limitations": [
+    "isort and Bandit are mandatory CI gates and failed; Ruff/Black/mypy alone do not prove G78-2",
+    "nonblocking pip-audit/radon not run here",
+    "no code mutations during checks; format/import-order and triage candidates under review in temp directories"
+  ]
+}

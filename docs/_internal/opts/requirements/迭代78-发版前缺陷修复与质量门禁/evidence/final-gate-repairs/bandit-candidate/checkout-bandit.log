@@ -1,0 +1,3 @@
+[tester]	WARNING	nosec encountered (B608), but no failed test on file ./backtrader/brokers/btapibroker/strategy_notification_journal.py:1179
+[tester]	WARNING	nosec encountered (B608), but no failed test on file ./backtrader/brokers/btapibroker/strategy_notification_journal.py:1179
+[tester]	WARNING	nosec encountered (B608), but no failed test on file ./backtrader/brokers/btapibroker/strategy_notification_journal.py:1184

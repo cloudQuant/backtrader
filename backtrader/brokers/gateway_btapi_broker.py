@@ -35,9 +35,9 @@ from .btapibroker import _btapi_gateway_stream as _gateway_stream
 from .btapibroker.base_btapi_broker import (
     DIRECT_ONLY_BROKER_PARAM_NAMES,
     SHARED_BTAPI_BROKER_PARAMS,
+    BaseBtApiBroker,
     normalize_shutdown_summary,
 )
-from .btapibroker.base_btapi_broker import BaseBtApiBroker
 
 __all__ = ["GatewayBtApiBroker"]
 

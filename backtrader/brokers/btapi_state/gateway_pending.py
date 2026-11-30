@@ -25,16 +25,15 @@ from bt_api_base.gateway_direct_protocol import (
 from bt_api_py.direct_write import project_direct_strong_identity_keys
 from bt_api_py.gateway_direct_client import (
     GatewayCancelPlan,
-    gateway_intent_from_mapping,
-    gateway_intent_to_mapping,
     gateway_cancel_plan_from_mapping,
     gateway_cancel_plan_to_mapping,
+    gateway_intent_from_mapping,
+    gateway_intent_to_mapping,
     gateway_release_from_mapping,
     gateway_release_to_mapping,
-    validate_gateway_record_progress,
     validate_gateway_cancel_record_progress,
+    validate_gateway_record_progress,
 )
-
 from bt_api_runtime.strategy_state._common import (
     is_strict_int,
     is_uuid4,
@@ -43,7 +42,8 @@ from bt_api_runtime.strategy_state._common import (
     utc_now_iso,
 )
 from bt_api_runtime.strategy_state.atomic import LiveStateCorrupt
-from .pending import PendingCommandStore, STATUS_PREPARED, _identity_key, _identity_view
+
+from .pending import STATUS_PREPARED, PendingCommandStore, _identity_key, _identity_view
 
 _BINDING_FIELDS = ("journal_id", "account_scope", "strategy_scope", "principal")
 _ENTRY_KEYS = {"intent", "record", "marker_id", "release", "local_seq", "bt_ref"}

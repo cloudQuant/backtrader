@@ -1,0 +1,1093 @@
+{
+  "base": "8e4fe0bf2a225107e8ee4a61c3cb9a078cc506b5",
+  "changed_product_files": 217,
+  "import_members_unchanged": true,
+  "non_import_ast_unchanged": true,
+  "files": [
+    {
+      "path": "backtrader/analyzer.py",
+      "before": "2cde25bd6d597dbe0fff518a0ad7485bddcfbd2fcb154718efb6ee389cf0bbfa",
+      "after": "4a1a50d3c4bbf81d6b4d6f637e97a2f957713f02d26711baf622605eaff0c958"
+    },
+    {
+      "path": "backtrader/analyzers/_strategy_scope.py",
+      "before": "f2b6d9c695924948d4a400e89b3d4f621e4306fc75629de1a59ca3e0f6e3326f",
+      "after": "992c0e3ddbb8c89808eec3ed0878d60a6cbf08d79f07df594679da6211505529"
+    },
+    {
+      "path": "backtrader/analyzers/annualreturn.py",
+      "before": "7fa1f912a9125488bb2217b883d0aafb4a9c81ce412069972241fda23b7ab7a2",
+      "after": "2e59c3452bc72b67079709a4361ecd85804af4d87f07616b6504f53be84c4a85"
+    },
+    {
+      "path": "backtrader/analyzers/calmar.py",
+      "before": "7e3f73b47571257a5c5f6f635f4a926342883706998de8b9b0a5e58e016063b2",
+      "after": "ac040a6ece0b71c4973a2c74774b115707fdeafeaf092f1a6be94044637d1c8b"
+    },
+    {
+      "path": "backtrader/analyzers/leverage.py",
+      "before": "14906a794839a82db11bc6d54754e786da826f92d9ec298700b37494feff4807",
+      "after": "128cfb68916d49ec9ebad1cb4eb2eeae350c601cb9f14b8c1c433dbaf962cd2d"
+    },
+    {
+      "path": "backtrader/analyzers/logreturnsrolling.py",
+      "before": "f1a34064e532901d56aff9d947cd39343ea24d61f6640bb03263dc71b24b51f5",
+      "after": "8993dbb0bc7504a74b0203161cf1e07b93758aa7e1b2486aeb098e4678107713"
+    },
+    {
+      "path": "backtrader/analyzers/periodstats.py",
+      "before": "207cbef6be71e89745a2f19e67d6b511e86210fa2465cebfaf10ed61e2b115e8",
+      "after": "7e5534cf7d440fe3ae2c75dd81593b1fa482fc82f72d75f71f272c37b1574070"
+    },
+    {
+      "path": "backtrader/analyzers/pyfolio.py",
+      "before": "053368c2a520c18af372a54dce596e92e1e84d980cd7cc2d0267838606169a46",
+      "after": "68668426703703b456ba66c029cdf3235db5f80f17c305481be46ac34be5ec1b"
+    },
+    {
+      "path": "backtrader/analyzers/sharpe.py",
+      "before": "2007d7ca47381492ecfbca53457294c6484a2bc37a49900f26486254430ccc3f",
+      "after": "93af76722b0edac49e1713dc3c08b311610ab16a8523dc25c292beb9f65df192"
+    },
+    {
+      "path": "backtrader/analyzers/vwr.py",
+      "before": "13bf8e26a7540112418156cd3d3afe1cd8454ccf2c5aa4351020bef1a4362521",
+      "after": "2b14b6ca9c189f4569df291ca698400c499e5af4007841a5575560c968e0a450"
+    },
+    {
+      "path": "backtrader/bokeh/app.py",
+      "before": "33c80dc7656636c3fa6c4f50ec1317de542f6684b733742c2708b1725f8dc4e4",
+      "after": "7419932669e9fc3846fb43f350f01f43c99001eaa12458d0fd8cc5a08768a7eb"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "before": "ef5534e52c252e7b2a34102898a08f7dc8c17822637fb29260a3375a502e0acd",
+      "after": "bfb9b6c5ff93d23719dd8195514c3daf4c516e7726e5d70efb0e10a155c554a3"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "before": "55d541ac329f349d0ab7e665b81e8a5fc2e761183ba901f1818201aaadc8fcee",
+      "after": "298920a415b77694ffcd5f95dc608a6b47efaff1de6c86595d9578c7919fe2ee"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "before": "bb6428df73d8eb6b2ec4c7c5045c2b827e88a9d80a9f0526a276d533c427a0a0",
+      "after": "8f8efbd81a9524352ae18a68a7281536542a3412e003fbac415654d1583c8517"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_route.py",
+      "before": "e207e490058f3db108f48b5320fd95f4fd63e463024d315589541acbecad68f7",
+      "after": "0768811c50029c4f42137b8ae2a9ec8eda4064f4c8faf6b1a9472743139c41ef"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_state.py",
+      "before": "0c500764ac1e3f8b09d006ddbcb5ad50b2d999953b92fb8541c853af281cc670",
+      "after": "f52553eec70820cdd4ea456f2eedbb3e69d71fdde280dd98885e111bc3ce3811"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "before": "0f65b9226d744857cdb6e80bc0b56405d687b9062e27d194c0d067297cf86b48",
+      "after": "da1001e7eb4bfbb534500bf7cb0517abddf8e9712789c2903ae3f4cac5af5aaa"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_order_state.py",
+      "before": "48a1339ba0530ada828baaa5534b7ff516991da195ae01c053135466c83b1ee3",
+      "after": "c85d929df017605423e814a76648244441d1b37329829fd14ac6a74f13b5b188"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_pending.py",
+      "before": "df3448811d9b237551750e96e8d7211201c94c614c597a251dd698161fc187ed",
+      "after": "f21f0f383ae9b471de007addc8b5756fb34972b48142c6de8d9a655e873a8fb1"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "before": "7fedc5d08b01052ec7b794ac6dfa23f594b20e757b8482877fb6b6b348020ff7",
+      "after": "974a53d4e432c74fee037f90c5af548000d22f0cd3c4a489c61c5e3b653c707f"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "before": "85c2303515ef2cf30c23826e10c64ddb3fa8f7fb9bb93db71cc2974fd0ee631b",
+      "after": "729494df66a2f9f6058ff7154e2526ef98fe3974c6cc77b245028e3f8048b719"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/order_ref.py",
+      "before": "dd85cff7583236463588cc243665ba86e152160bd91988885cd37864ba36c095",
+      "after": "fc7b6ccdcf514157fe05cac1f4f517c52c45cba8a11efecf7b09d323030e0b33"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "before": "4c73dea6894bd62d1914b23dc2d39cb9420fd7afb75b102fc12d1723d2aa9553",
+      "after": "cf4b7bf403c23be6b45581a725da9bb2cf2acbdc191f23b97dd7c2b5be7f3dab"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/snapshot.py",
+      "before": "c6932f709b44f586f323d7ec8ce0c608cefeaaf380aca43719c30ad99c770099",
+      "after": "2958eb7e27e6a3c433b5373575986f9a3b79975cff58c37add5ade65b98cc7fb"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "before": "ff6c7624e5e3121ff1728457010058a457c55f3b7c4de447fbc5f48933007228",
+      "after": "0ca950877e7b0032627a69ca3db728921aa471a69c4a4270f8a11ec6968babb3"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "before": "bf66eb98a840aee52eb5ccb29039a88f6eca88063207b9cc60a66e092c65048a",
+      "after": "5df248c2169415aabf7da6ea0b027d684d085306b9341aa823709995fdc6908c"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_account_reads.py",
+      "before": "96d05946c57e99ce3a58bd2bd70d23ea2774a701ecf5f70d20ff084492f0403d",
+      "after": "a412d883919dbf8bedde494e701b9cac4b6325440a15a348467b2c19092efb39"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_fills.py",
+      "before": "5f4f73f94ee7bb5d5569f3bb1634e85d4bf85e67c844452e0647f869ce041a98",
+      "after": "fcc6c12737f3221f4617d47199d93b6a77e73af9776643ae4be745bb73177664"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_projection.py",
+      "before": "cb72b754c5d115ff4f8c152592bdae4208222edc7fb742a2ff1eed6da963922e",
+      "after": "c33923e35ecf64e3c6a74dd81fceddc2fcde26ef9e0c037ad574faffaca6b41e"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_rules.py",
+      "before": "9a883d4eaa5d7694cc7d696f8bce186a7cb771fb26529382bbaa5c6f36aafef1",
+      "after": "0fb46ff520c42c3526afafb3aaa43c70cd7a6deb6eddf9f858146f232e8325e9"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+      "before": "2dcaf9f05f554d81bc3498c08fd7b9efb75bacc15a462120f1b228b50990857c",
+      "after": "a4c9f2e34925cd0054ff036ca7c5cb0e2d0b3eca42c46c6f7674b7640c2733ba"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+      "before": "c0490e5c24136211c141965fe6490d7cde08e72711d0e7250d1c9857f078bb6a",
+      "after": "8b863b989a49d568d7be7acbd7bb221dd572254c842f82193e6a9a621152f0f3"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+      "before": "0e7633f23dfee568a3f8f1fe9f25a6ab062f7e7d28d90b4e78742aae943fcd9a",
+      "after": "f5b8ace285702609ed4bd34af10373a4502778d1c68d94a97acadb7be2709996"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+      "before": "731e021bdbf380e80701be7b1411909ef0729401e25d37aa7ea33d192577621c",
+      "after": "da8a9a9c0b4b65b324ce53852ae5f8cdf498de5ebdea35781f5ea9f97fbc78aa"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_calendar_permissions.py",
+      "before": "d4b6906b659bb7d369d6a0f2211aaf6074ce2be9871559e9d73c0ef732ae1976",
+      "after": "520457b9f59efb85f0da0c7366da788c673ec192eff04fa8f4c48d4acae6457f"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+      "before": "470790b21e2e603f609685c5f4bfbae85ff752135c4db68545f634c70ac5f2a0",
+      "after": "a3207be535b6e261be0237c416af9ccbaf492059e8e229bd266aae745800f3f3"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_stop.py",
+      "before": "a1b1f69f463ff0800d1250941313dafc6ab776601b2acd249fb99350453c2707",
+      "after": "2a306a70b4c6ef03a7e06b67283fa835c759f59a7746fdbc78bbcc360a82baff"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+      "before": "f5e75f81fa6bfa1f0a748d0a78853e7e63d641f86d432fe1a1283d6c5652ac42",
+      "after": "b55c7571befe1c8319f93b77da0fec3b9ef662b6f39b5a8933da9529a9580588"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_observations.py",
+      "before": "193bbe28abe0f50fd97696189556d07c0230c2b65f2133e4120d12e42ea675b1",
+      "after": "cf2b88d0de9bd8f62ac4599654b975fe1ecddb7671c8d6606370ed2128323b8a"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_workflows.py",
+      "before": "90125f502e26902a893506e03b9ea5691dd3228cdf179c4e14739b0d0503bb45",
+      "after": "34b1cbdb502204b87e10d0c1f3d3fd4ae9060606d45e12e4a24172b4bb0a5479"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+      "before": "fd1dd61459f848a4ca28d66ba45b6e8fc0e286f54c701a30a263f1fa7a925b97",
+      "after": "502061530f271b81d59e7f2d86d5062e7c64a265a95e8a0a723f0acd47779bdc"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/base_btapi_broker.py",
+      "before": "a9accc201485cd6519196a1d191e29fbc3fbf18681558ccc11348b4f3ff3ae69",
+      "after": "b7db18d639bcff27e210e79b69fd7e8a0ee0ac28c5e79f4ff8c6eb30e67e1bc3"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/journal_ports.py",
+      "before": "459104fe1a8626cfa5223362f3fe16648c1e3381ab1569eae29015d1c688b09b",
+      "after": "de85f5e4bf90ae78b2d59c758911e2e221be2622aba0f93bbea58f20b67eebca"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/run_status.py",
+      "before": "d2bf4941965384b7b14f2ba18e2ba5565302707829f57d32207707765c87245d",
+      "after": "8745140dbf070e263a1ca2e5b273dd5decd19dcf972a859d0d63e8b1b2bc2b83"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_execution_adapter.py",
+      "before": "48f2f34df48a0f08f70a3e745643daab034285442540a08890c0f5d9c7503242",
+      "after": "9ad604e2dd24ef942fa8506109f609a5ee1b5d863b2f9600fc7a2bc42d8b8d83"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_recovery_attestation.py",
+      "before": "ad625bec22d9c85a01a786b83cef8ee0b0b3fe15cc65f4737c5a70bb1b3bde9a",
+      "after": "f366ea3f3509684a3dc263209dd406e96f3d48153890997fb13abc6a055b20b4"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "before": "1bd9ddf341c9aa7ed5cfbc349d3da7ebf73cb294bf235b704394b85caea5b428",
+      "after": "adac220e525b479c4e47d1acd8ba50c848521fe67c9ab6869931ed4bb6a9a028"
+    },
+    {
+      "path": "backtrader/brokers/direct_btapi_broker.py",
+      "before": "f5324d3cc35a94fd7146e3e4e9490652801c6c6c38660e431efcc7bcbfa27a63",
+      "after": "24324447494e50966fced889564693270609398ddb6ae57127e5738d47cb8ba6"
+    },
+    {
+      "path": "backtrader/brokers/gateway_btapi_broker.py",
+      "before": "19ff4549cf8be813bdeaa6ccb469b80f80b9238c0b0106b388ee6ef106c1a2ed",
+      "after": "f3c2c820a103bee4ac8e6b8959264888f2e420d8ffc4fcea6fcc732ac4b6b205"
+    },
+    {
+      "path": "backtrader/brokers/matching/exchange.py",
+      "before": "89610a4c9b533d776afd98185e76a0642f0e3d162adfafe03744dbe89b45bfc3",
+      "after": "657ad0b2ac965193be5eb196b72d6e7fc65697e58c42fc548fa68003d23f0b3a"
+    },
+    {
+      "path": "backtrader/brokers/tickbroker.py",
+      "before": "153524622759a7be279268a15f16f627a5f9f0a4ad89915ae3acf971821ad1aa",
+      "after": "4b3db4de495727ef30328ca7c823b46d7195667d5827ec9380d7289a64220c87"
+    },
+    {
+      "path": "backtrader/events.py",
+      "before": "2e50fb378559f6bbf3aaed8d4a11333f5affdc9b9600486b5df282186a5af5f7",
+      "after": "1cd44cc6e247771cfd219fb42c6fb3ff7cd04edc6d4e77bac18f4800c09cf77a"
+    },
+    {
+      "path": "backtrader/feeds/__init__.py",
+      "before": "306976e7b2c550a2fef10cbee47ff3107ec5a105913c1a910c5dde1c36863278",
+      "after": "96976469a4d36226e55a3dc2e2c9d27252be3c5097b72a0eab25e1390e163415"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_barrier_quotes.py",
+      "before": "5a115ecad8a7c06aa3c922597bd13eeceb3f85ec62380a3e78003acc2600cc22",
+      "after": "d0ed5a9cc22caf95e4f23dfcfcd1642fb2c723b6a9fef430f30b890b61d09209"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py",
+      "before": "f8b72a3e7962d5d35e9cba8e476ae83bf96937d2a23b210f2caf128942d8cf1e",
+      "after": "a086a817d39a289b6a0c9382652c816d729c1458fbcafd689f8f7e329dead267"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_health.py",
+      "before": "3775f96e681f1e47a7af2736989bd7f3e04bec8c8c3edd366c00c980c88904c2",
+      "after": "cb799478fd036eff94c6cc6923009eaeb89b33bc9d97636f9ebb50929e7ac35d"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+      "before": "50b8fdd5c874bae77952580f6fbc60cb786d48d2e80f31d3003e46f653318b62",
+      "after": "a80e3e21dc5f51933be6c1ed02fa4132de45c87ec78e73ff40c197fef517395c"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_calendar_query_port.py",
+      "before": "583a0c9f4f0008930d3b4d12c7a1783143eefe05bb0bb9dd4c25937bb5c0a80b",
+      "after": "362263f1a3401c5b71dd38a3b97e552624e3fc8d1a6f940bd47bbce836f8dd24"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_market_source_port.py",
+      "before": "89ad4ffa785e477c17eee100068cb7cc01771d8a85b60778edde1fef8cdae1c1",
+      "after": "79c20d0c0c2f9a0d6fe6f94f262c1de40c39b11795cb433e7a61c9976b76b236"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/barrier.py",
+      "before": "4c9ae7f9e6a59ab16abc8135d4391c4c6d56418ad94460a659ac791621b025bc",
+      "after": "d115e51b830506818e5c88802a88b1939b5535b6490cf1a92eb23977771f7a73"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/base_btapi_feed.py",
+      "before": "da83572f752cfebc0b3ad184c16b588e5c44a38ac02731ea4fc279df16c9d3c9",
+      "after": "6b924d78d317fefac0ede69ac57cbeaa9f60dd078bbb64bf85d9c4aa82f87ebc"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_factor_source.py",
+      "before": "c813c5847c96656657beacb238eb977573c4208ecd43d4c7dbcdcd214de08bb7",
+      "after": "000e48a73522bb8c4cf6340bef94fdc8949b7195ce0a03b0fd03e948cfbbb427"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_tick_adapter.py",
+      "before": "0758a2da4feef7bf8c3111911a443a61366720fb07d564645a9301346834bcb6",
+      "after": "eadf69cd199ac44554f21fab4c114ac44ce64c9c4b33994c3788a2bf97f406f0"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/replay_btapi_feed.py",
+      "before": "a6138edac1ab41c815df7ef2bf416a7bde727a796c5eab22e5a70ef4f1b11000",
+      "after": "775b1330fd6772d0da8e1a107f6e35bf7c56b421a51b89b4667815fe595dbd90"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/replay_market_adapter.py",
+      "before": "af808eaa91d442ebb32c13f6faae2fc05253c59d0daf2dfc6a9b7e51475b0719",
+      "after": "46bea2e5e4fcdd881cad9353c66aca3a93c9170fede91076c02a967529a7d607"
+    },
+    {
+      "path": "backtrader/feeds/event_feed.py",
+      "before": "ef17a168ca6df65a1898c8b5e3c89977bb0eb53984eeb0da0eb56d1a2187a1c4",
+      "after": "1b8d5cfa463c568df61ebfdf6443c7feb6a947ee855cfbf15a34d56d56d4d219"
+    },
+    {
+      "path": "backtrader/futures/__init__.py",
+      "before": "3c85e00253a5573d7a79217a0d9c947d93754bb1322a259402cd0da465919ca0",
+      "after": "1102985a257c59542a84e4b92efad9de3e6eafcbe810e288c2ef0fe52426340a"
+    },
+    {
+      "path": "backtrader/futures/bundle.py",
+      "before": "a89502686d3f5b24e3290d108740c7badc38018db2ef86e0fd2640c9326cfeff",
+      "after": "d7a05e157f0c42290150ddaba6e1004aee6f07f70abd36c70f9d8e71cc0d43db"
+    },
+    {
+      "path": "backtrader/futures/calendar.py",
+      "before": "cfeb8c59c6bab9fc0b0fd115111cb6a68492fbcbe185c8e7bd40e5ad2781eefc",
+      "after": "f9cf57642b130b4594200a20bea7e358c659983582e787c98797d577fbcef274"
+    },
+    {
+      "path": "backtrader/futures/expected_projection.py",
+      "before": "7273997d209e5625a685080872bacfb652f89632eac863f2dfd347d138ba95ac",
+      "after": "6cf34cb54f3bec484ff764c64cdcc5b06b0ed55f15d886221f2f49fdf0676679"
+    },
+    {
+      "path": "backtrader/futures/grid.py",
+      "before": "373e34cd48ad4ffe74107e167b298a501346a2d7135b51c094f8ae6afe262375",
+      "after": "74ed9c257b2a2915ad3e926db83d1a202579004ab5b5ae310ca44ea70b5bd66b"
+    },
+    {
+      "path": "backtrader/futures/ranking_projection.py",
+      "before": "36f8e9f466d329e8b1b6646cda993e0c92a58a01770370d89b614d8a491434c1",
+      "after": "7d55ffbcb8fa820c7946acc8be7386b484327dd9c7d5e4fca2d78774a70b2277"
+    },
+    {
+      "path": "backtrader/futures/rollover.py",
+      "before": "ff4eeabeb1a0b43c63e60074f2a83b41422d3a819946c8f38845155ef083d0fe",
+      "after": "4f109f65716188bb471f7a91f0dc2b24e4876944f9036c312acfeca3b28b445a"
+    },
+    {
+      "path": "backtrader/indicators/aroon.py",
+      "before": "f5231b85712efaebb98dc03d1d2dc23de451165cf6a95061034d3070171598f9",
+      "after": "0667d2d55af18853273a646aaae524059227356a9a3816b0f9abd9d9f811bab2"
+    },
+    {
+      "path": "backtrader/indicators/basicops.py",
+      "before": "57dc9583bde53cd330d5544d7f98f14fd51f4ccb9d27939977e0f31e2d0ad8f2",
+      "after": "58c1ea413cc69dc7569833c965c189febf719dd818c8db2ee751e75302d02c2f"
+    },
+    {
+      "path": "backtrader/indicators/contrib/digital_macd.py",
+      "before": "5cae429db51ceb48644e49de6ef3e052bc7bc4067ddc1bb4abfff7f6425cbed5",
+      "after": "e72a8bbcf76c9c02ae5cf34e213890848b1489bc7dcdeace0a65b65475bf4bed"
+    },
+    {
+      "path": "backtrader/indicators/contrib/hma.py",
+      "before": "e83a0a920665ca18ff115cb107406195d8e1feaf4c4b01a42615b256f8be99de",
+      "after": "78ecad3113d13ce408c0de312742084f2787dedb4b68c0dcfa7007c400cc195b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/muv_nor_diff_cloud_indicator.py",
+      "before": "f1e88bad86c81b226ee694721f22d76631d59112cf961a7e4ef5b1c07af56b48",
+      "after": "3415369fbba14ba22666b6c6c670d10fc7d3b195b2d3c09d9a95f5343a6b198d"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rftl_indicator.py",
+      "before": "5bbbd5770832b18cfb03f69f9bc875bf2bccc9f7650b0ae79deb3dbb709c72d2",
+      "after": "63e1bbe99cbebe0cc5702832e87ac5bbee79453a6b44e24f67c4e7455faa3688"
+    },
+    {
+      "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+      "before": "7cc76bf306b9e891ae293a75aecb66f9dd8ea782bfe2d97f928d034a1b390e2d",
+      "after": "da504764cde6354ab2747cb36226f99f2ab58f8d844f1d3abcdd10b384513bd4"
+    },
+    {
+      "path": "backtrader/indicators/directionalmove.py",
+      "before": "aa3edf9212047be1890a592069326a156436d5e45c93743f9fc279d1bb992539",
+      "after": "23dc886686140a0b7924ac3b11bc3ab7c6755026c7a80d6ed0c836fd1e6bf3e4"
+    },
+    {
+      "path": "backtrader/indicators/tsi.py",
+      "before": "e8a73f085186a268cc5e3163ec0d15880139e3c45981469a469f0e1834a73140",
+      "after": "55fd702d02f531bc71e2cd709c150facd8629be36fc0bf16a086e968547cb406"
+    },
+    {
+      "path": "backtrader/lineiterator.py",
+      "before": "09234ab358d1af5a63421a811bb48c54fc9b9c41b1da42264f064df385d6b756",
+      "after": "13b581ee296a9a5cb166dad23bf814bfec8954e67d2abcbf6d5882a3e49bebd1"
+    },
+    {
+      "path": "backtrader/notifications/core.py",
+      "before": "9940ed5a4ee9b2fa56fe11dc0d400b26acbcbe01976de2a8cf2ca89ec705ef6e",
+      "after": "743ece9075d9f127be4b7c05adc181f92d6d034402344aa32abaf8c18e4f7c3a"
+    },
+    {
+      "path": "backtrader/observers/trade_logger.py",
+      "before": "e00ec2f71d8c29083d0d92c3c41d733714f0e02359ef1c4efdb0c3c61ffa17b2",
+      "after": "1149de6fa836a7de93d7d2fa1f75f8b7e06bead181d99c757aca8143681454bc"
+    },
+    {
+      "path": "backtrader/order.py",
+      "before": "05293559cdbdcae7c25f88421484d3c38ad1b7de7171bedf878d328b5973172a",
+      "after": "2397fae6bcb23e56e490ef7f4c96158ecdd30aafc052a48669ffe7018615085e"
+    },
+    {
+      "path": "backtrader/plot/locator.py",
+      "before": "698c1c802c7e0def2660fe864088f324a2ac362b4f9090f7e93d92bafaa73649",
+      "after": "f303737e4cee8c5c8eaa650cd91ff5a4b3658c5e4d63e233adb679b7f17a153a"
+    },
+    {
+      "path": "backtrader/research/__init__.py",
+      "before": "920a0c78929579d1c8a6b6f006bcd7efdd5614fb78b63974778bafc6c00f7d1c",
+      "after": "7a2f449106f4d016443adcc34b6b7f2015cd0fb4dab0f36a86fbafbcf57375a6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha001.py",
+      "before": "0a36d4704e70660b690044d4da41d55c5f341ad571bf320ab6f853801a824b0b",
+      "after": "15f29021e95af56fa2b18ebd216d04b0797bdd3d681e4a394e5859cc3dabd2bc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha002.py",
+      "before": "2bb5bd6f81c548f1f129fc857ae1a69104a6badc4c3be2fc9af157f86d71e152",
+      "after": "6441e8e53f31bddbc4f17d854f6ed0b5da7c2ac19c139d7482718352e6f27e20"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha003.py",
+      "before": "44c7bce300b3d2b3f70bb79ea3edb48a689a55c6c3fe7acff212d798b29e1695",
+      "after": "6d0a74dab3807ab0973ea253022ee341e596732f59f0a282721b26befc295237"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha004.py",
+      "before": "d23facd1bc4e928118d0277414b882b883cf8e00bfeaf3dc8d669a765b70b028",
+      "after": "6a25ea332fa86778660d604bd84e726a533e6673ace974f3f5797c92159b60f1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha005.py",
+      "before": "77a53726f8dd11e19dd5f8fee18ba3aaa95f5e2ae0be6bbda3fc6128f67e40ed",
+      "after": "bd9550ccb4f8c0bf649b3f2265253e986bc52853af0d3400c78718f2006e22e6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha006.py",
+      "before": "1de392debcdd21453eb187b817da7bf1049641ac911f75893f60788eeda37125",
+      "after": "86e9e4b96250e9a65485ec5a73ccfc550a8d14143af75c7c8d32117c0b898ce8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha007.py",
+      "before": "2f5b1e4d41472f0f25114f86f61582c21d8ce56bb69db9995bb8a89c9a7cdc40",
+      "after": "76d93dbd9b15867f5a23001f9d45903577cd0fb13c30fb63cf52e1b12f50f813"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha008.py",
+      "before": "5f626442292a9616e08f4733a576dc800a4e3297d0574747d7fa63d103f8c4f2",
+      "after": "97674986aa37300c4cfbcd0361b298a52b41fdc071e4c4f0a36251cac9001593"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha009.py",
+      "before": "fbf42048e8c5e4539830af55c99762c6aec2a70ac1c7f9c720a72d4379acf12a",
+      "after": "70a504ce06be3b14533e57d096d9f45cdc81993c043ae5150a434ca8054b0b41"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha010.py",
+      "before": "7346f70d8869b7d439619b6c9c1c32a06988f31a0eeb8e63ed5caedcd8b64b0d",
+      "after": "848a894b40a79a67820e57479389672799381e8754d894475a4e48bef631de41"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha011.py",
+      "before": "dcc780de9ac784c5008c31293ff9ae9e9401244623eac7473ed650f3807e0f05",
+      "after": "c77f4bc379cc81e82b59a74bf19716c2ef11ff897c7ec64120b6fe072ad9a746"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha012.py",
+      "before": "f0dfff01abc2c7f377c2feccf1c97fec164dc0d2625308c2077d16286d305868",
+      "after": "b0b87d0f4fba76e3bf97dd4a04ce0752668f01bbba9ecda5692c0becbe4acc28"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha013.py",
+      "before": "d13817f570bf4f4821f5076a23f97eba970d41b53d56619409f4a14611652076",
+      "after": "7a97d921581a7439786df41d05488f0a9b5e455924c35e965bde9746c6dbea08"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha014.py",
+      "before": "b3e48dd2d50df70b0ceb76e7b4e752cdf250e989ea88ed937693c175635ff9a6",
+      "after": "cede557f94f1444e595412c89ad2eaaf672c669ab67b7923e1f1fd01325be042"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha015.py",
+      "before": "766d6be704e94efe0eee7c9705ac82813de3f975abd07173151647a542e3b070",
+      "after": "1e59d732f5eb563e1851cfa3e7b0b781e434d2ea5efe45d900be788a83e435ee"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha016.py",
+      "before": "8ca00b70604f5a55b408e3bff40e8c561dbcace39ac975ac3ce8c76be10c40ee",
+      "after": "6180a998c2425a534d0de01066c66c14bc87dea9212e2c16e785dfe68ce99c75"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha017.py",
+      "before": "acdf4277a5c12dc6b9f6b7008a2f0ee507762901b3392fbf3806c4cf81c2982b",
+      "after": "ba3ba8453a3b96ecb7db164f979bd828687bd01307a88bd60886db80f6a31490"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha018.py",
+      "before": "e24241dfae82cb9bd1a1c9a79f753d7efcd9acacc7e6eff26fa0eb48b69772c6",
+      "after": "84396705e8200e938e4c4ee743bd10b77ff26b5ec6b2e39dc02602ede21cf0c3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha019.py",
+      "before": "d70c2268255fdd6777a7563d21f90b6a1dc3cd69e2916d7054b8dfcda2acd699",
+      "after": "cdd01e721b72c26ed8e51d01b20b27fac29063c337bc1935acf87f577da9754b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha020.py",
+      "before": "829547c46d72ad8f5da13aae6eef0281ba405ef7b80f5ce474a92bf06529b5d7",
+      "after": "20cafe59fbf88894ccf888722ba775371e614c203bd87ba2439153728b3033ca"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha021.py",
+      "before": "4242d2abb5d05e3d75b108ad5ff73395334ab345d30ec15dd91c0eec4f133dc3",
+      "after": "9743565d3c4867232fbb0b0c147f15f1a2424ad32a12babd278981280ab04e4c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha022.py",
+      "before": "ed6b0fb0b83e3a9623dad9937dd48de81239cbcb8f9df02c08ba88de1585152e",
+      "after": "c933a1ac292049a3d45b8374d01076fac1559e98382ee2aa351b3a3cc5af57ac"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha023.py",
+      "before": "c1c519e5a11b5f501bbc0c528031940691907c9d1e36d1d212cd9773cb6b1e86",
+      "after": "bdbee2c6fe5213653f183d556bde9f5679e79972ca0625da4729ebed39f20606"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha024.py",
+      "before": "d838f1cb169ef0dd87ae2678aa8f65cbe57f27b38596efb4ebf9c2f50e9335dc",
+      "after": "7f6c89168db9b12cfe840ce5f35c222c87e62dead4b0f4c341874c6b059799c8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha025.py",
+      "before": "54a2285846c3a153c7c273651a38a867938b4e58c260901d1adabdcacf36d46e",
+      "after": "cd24fc66be99939e648e7d1196b51ee0df9d0a746d952540bd0ab0814cc4f376"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha026.py",
+      "before": "46f8315cc1b07d97d957c03b32dd6b543e4304db8562893855c959bb44018154",
+      "after": "d8e3b3d838212991e7ba8b8062c168859b21193aa52b49c6e630d8bfbcf51c2d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha027.py",
+      "before": "28e37b5859c7b7ba706f2db27a6b385c04e98df1f9bc8c71c142be921f3a4551",
+      "after": "7329d48f60f84212fe9fb55659b78240e94bf5d9532747655ca04442eb9492b7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha028.py",
+      "before": "a94fc427d59dadced57b82350abe0cc3df52e8d232f7b9d538c1f58968881279",
+      "after": "4632ac8cb1dc036b1a7b77f3ce8e080a65b75cf3e55b31e0a66df61ddb8aa0fe"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha029.py",
+      "before": "418d57b8293ced8949c299934c1f1372440a9adb904e3f7ca4ad5b93f2f8b07e",
+      "after": "a18d20f87d01bf630d4eb54829a81e627f5b01ab214f0eac3333f405022875af"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha030.py",
+      "before": "e25555217279e30f12e0a0b1b07646ae100be248f380097181cd9165082ba11c",
+      "after": "a4359ddfd406d4df4457f6332a0a60a6727da0e815252a5bc31d99d7c98d9c02"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha031.py",
+      "before": "74328b5517f7d19e04647878b15ebbf0bc1ea410e783ebd896ac5ee4cd669992",
+      "after": "005e4ba69e329cd02ef2e6d97eb13f886cf204ae5d31b6e6b9e4ab1dcb8dcf9a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha032.py",
+      "before": "4f0ee6066d4ab9b83409f8caf62cc372586509e3486cdcb64440dd1c91f433bb",
+      "after": "8febad057872d78d9ddcc9624eb06b562b90cc72503899e4ec123b8165de0549"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha033.py",
+      "before": "790821a970be2f8e98c65c4644dfe016ebd834dca3831009c5c7284dd8368fc0",
+      "after": "15649ef8a790856ab070265edb450bd98459c8150a8ed61caf634ce25652cdb2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha034.py",
+      "before": "511181fa11c75eefd5a6fc0d6f2770b0f04502f848842a05755d9ee8672c60f7",
+      "after": "8ace4578140c5779a18b6bc8d027788f75f26daa6509f47136e5bc15e24f9182"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha035.py",
+      "before": "5eeb92c378d83708fee761c7d792bc67c3c9cd297273a37881bf631af7d53545",
+      "after": "3b742274149e371e8908ed33e6eff903050dd531239d34a221a78f3f28a3e242"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha036.py",
+      "before": "fa10fc6880820d4784db669b4a3af8e65323f01b099d3568f0e1a76fb545c6f0",
+      "after": "c50be47670bb09b4c6aba842ec71dce0021f5dd73c95e2ed875f0811ef1bc559"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha037.py",
+      "before": "8e0bafb5ab69a16fc62f88a7b33a7a4e7953ecac46310df8c2277cdaa426cbad",
+      "after": "fe3a424c8323474810884ec81841a6f435e67aaa0eaabccb6b946d9d037737fe"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha038.py",
+      "before": "d6fc53e2371e958994a3a04416614b72a496dedad1b945e54ad4a93411453a7e",
+      "after": "335bf7e88e2f47fb5a645db23c9e2d94f80b6986bc190db62074af1841918bf0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha039.py",
+      "before": "322a51e01247062804887b3a708b15bc7e577d5e38d9b29c13273b3de4ed13bc",
+      "after": "0dcc7a2fbd02b772374c73375b77e1768e51eb49d18536179f9722256bd67816"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha040.py",
+      "before": "67f2052aa575036d755ae21717b023f4c83bc0b0baa3ea008536caa30534ed1d",
+      "after": "cae5f3a88500bf25a619a502c4d39485c061c4807baa84c1470e9cac7c0567dc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha041.py",
+      "before": "fdb5e5f045aae2e8b285fb6fa7afed86b9f8d2403ef14a0ec2e37814d24a8704",
+      "after": "98639a82e0c49d5dafa42184ec23c2b9a0217b78e1cf5a800df6dc1e8ab8231c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha042.py",
+      "before": "e4b054750aacd2dcdcf21815e93d381540683e2d37c3d996a9725337702e66cd",
+      "after": "c92c1211e7d59b91153203ae3970857f9dc21a31c1496f1729e87ebdcf71f4cc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha043.py",
+      "before": "f0dbd6c79aaa8fa34f41e70b34690f12d43eeb9ecec49937db699c1310f8ca76",
+      "after": "4eafa72e3a2e819563aa63027b041e3bf48a7901e1262a54ef5b2bf1f22916a4"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha044.py",
+      "before": "80da140cbc89e0236dbe36e0b3477bc6d17ba29a22fd8a176f491d828a957093",
+      "after": "bca6724f796a0479a7f0a185a08e36efd662d54492b924fc8d1b3e8153084ade"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha045.py",
+      "before": "05c0426749f313373346e9ca5633300fddcf3bf7e3a3040f226770a80887ac42",
+      "after": "daec06e2c4067ccc3dcf0f7077f64707ab54234bc1b0677a6e665525c973091f"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha046.py",
+      "before": "19348cbf9fd43ea9ed2921fbe4465562ec3608aa96fbfcbb782d8d5ec5fe6ab7",
+      "after": "b59718cbdd2cce0cced9956c351b9c9bce31bb8256152c31b4fd1b1aafd3d8dc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha047.py",
+      "before": "1fd647c91f20621bea071db373aec3a472b4f830a3c8b07d3e8dd02e73ddf862",
+      "after": "337dff82aa871c3afd25a8aa292b2d67a7422110189575c4933d265731d541a0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha048.py",
+      "before": "4d6c166347227e39cd5af086cf15cbb535f96037e1e9306d539379ea4da131ac",
+      "after": "4aec60c59a36323c221952216bf12561e1190d7af4bff066291914eabf913c9a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha049.py",
+      "before": "83bf91617f8aa7850193bafd4b294f5031ef4452abeee3bf43bb2a4f9c3d5c9f",
+      "after": "3bfd4401240b5caa0212336e09e504e003fecf9799a4148b07a0df3e46d08753"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha050.py",
+      "before": "48304c33557b5f1cc36c94786c346e2df9257869a060346851b879e6daef6e6b",
+      "after": "9d5e2b10d66afcd6e5aa9e1f224f215bdafd7adc2afe160fb0c091de3269433a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha051.py",
+      "before": "475511c4cc5217f8a9788322be6d89bd6ec4955a76f09c742b85e75d0b76005d",
+      "after": "3e52ba6bf25444d6a2a66575c30fe5a60b9d515fa6b5a60b58df29f358bbd6e1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha052.py",
+      "before": "4c728edf229f8b2bec6dc69a4b4b1ea2765b03fecd69997fd8495e8b4887b810",
+      "after": "8e1dcec18cdd8f9f9f59063d10003e03dbe4a5e1b1a5f01d782987d0e4ed9af1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha053.py",
+      "before": "5c8cf344ec924a4c2af281b6b01aa380fb0aab48aa9656c3938c6e5312f9b6be",
+      "after": "502338cc82bc32e17a005d518bc41b925bcba45015dd0a4ab8a8398d954b9f10"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha054.py",
+      "before": "ea0815d78e0929c2a294a786177df250e91f5a23a3b7b8d413e8bd7b8961ddd2",
+      "after": "65d83c677fd1b37458239d2f08e35def26efd8e9d2b3fba76263a0a527abe51e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha055.py",
+      "before": "c459e245e7bdcae4a192416ff48aa89408c4a103b7460a0c43e938f574a6d8bf",
+      "after": "95c332b0030283e300f3bf7d12b5bcff11507376356051d4089879a26c2c6463"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha056.py",
+      "before": "bcfeef047497754d93fb7ddda190831b2fa657a1e8a54271534f7488cccff07d",
+      "after": "868f4b54c43b576de2db51de405c141fde41e28ff0539b3add37f04a94afe036"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha057.py",
+      "before": "1f881744ba5eb56448552c5043017d4a23b95fcf3b3524cc92ea7d878dd80393",
+      "after": "d5804101b3bc7147d5537b06aa99876183dcfecc3756b825be47ada322745a7b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha058.py",
+      "before": "9e9886ff9cbc812a51e28f30dd5d6d80a625e33d1cee88ea3737e086e7cc68b7",
+      "after": "085605b4b69344ed0adba6d9b95bce5813095e3462132b6671c86b36cdd11878"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha059.py",
+      "before": "aae348e3ba5367156cf2497c58343a361931bc9ce0c0cd8d3cc9673aba9853df",
+      "after": "3150ac2f77143ed9d06d28d9773a57f595b1c62b9a157f2abe5821847d0fb059"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha060.py",
+      "before": "4ac706dea9d2adca8ad803296861cf2f458b013e0ffc0b0ee99f31c84bd9ea36",
+      "after": "b7e11bf5e6be993acbc661b6f07df818c6b3f740bdd69c1acc6a26cc626edf2c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha061.py",
+      "before": "08dacc1a7a0a27f023ef34f94f10253176a37103ca24aabcd9a3e172e5caad57",
+      "after": "4e194eff5a4a5d4a4a650663d90e7c4d28cae9ff6230a3e6872a5d4a11069cf6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha062.py",
+      "before": "4928264c6bbfebc292077d5685ede7191ec4d42cddea78c18620da2849fe7b6a",
+      "after": "a66ce9224080e909ea804ad2cbbc8d1860f181987900b322ebc3e1482083fb1d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha063.py",
+      "before": "e5c9a2a6fcfa1af6fd142d0a27671259f12300d7b8ac2b74822d212ce81c8b85",
+      "after": "6f63e14ae5c8a85008f2f4f02589880ae37a96dc364212cc5b5938562cc60d0a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha064.py",
+      "before": "a95c4a429b655b297b6a406bbc22b03679d0b1ab7e1317e16b7723d757e369c8",
+      "after": "be66ea941fc8741b7a1519a7009461dbb85c0d1c7aa400386b51adbe766222f6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha065.py",
+      "before": "4ef37a1022b488258cb7f700d7ba3ce48776dd2962dc94c008b730a029d53f9f",
+      "after": "ee5b6d527c4011ab1f96685edc888e3ac9ddfa8bba13c64d4ab74bfc74868c90"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha066.py",
+      "before": "abb2945d7104295c145ff706e5da8a3f41679956336f731289cb4aa4e2a0f361",
+      "after": "b0c3ae4c89c6650173bed421071f1e83ec95e0dff6e4ff36fb7ae80084869ec0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha067.py",
+      "before": "484f91f2d033f26c6a9c88be086e1186a604696e531ebd58846bf8e2d8cfb1a9",
+      "after": "d046db9252b288fe0830ecc6b38f0835468833f016d1f34b19e3ef3b18d3a95e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha068.py",
+      "before": "8884f688ef17952262cc5562fd84afbe16268746df7aa3e547ed033adb9bedf2",
+      "after": "41fe2a6b4be468910cf177a0f00df908daa7eef505466c250b82b10caafa88c6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha069.py",
+      "before": "e5ed7c31e27e160b16421d79c2da397126fc2152eeed51a9f72f1850eb41b2c7",
+      "after": "ccf2fa6036cbec4e5d3e38b19d56719e5f95e554ed2db9298a3bc330872f61a8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha070.py",
+      "before": "c3be55cf272df7347c1ea31c76a55df505e0018a21aea50451261b93031763c0",
+      "after": "3c17d1b0cc159a3ce59389d7c7c24bb68cded9b10318e15d7f11958128e8c484"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha071.py",
+      "before": "24df318d6ba181a31550ffe05daefe0ae0d7f6618d2b80e7c7d674847a2bade2",
+      "after": "fbd156e4a97551c758084b8c2b7ae16babaa7c9a5298843cabad5bdd40b4efb8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha072.py",
+      "before": "19ecb0fcc1d7237004217ebe11d33cb3aa12f334dbb82cb2f55108719db1b8b3",
+      "after": "89e349e62e6a95c0091798d434847ef039e36cb9432848e199d3800a8f401198"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha073.py",
+      "before": "9bb70292d9b8e45d20f8b2d0a28eb4a14d7c9cddcca4d4adfa01c9d1d9424502",
+      "after": "416e05fc001aece1fc0ee4307fcf7de8b65eb61e91159cbca86752fcbe9c8884"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha074.py",
+      "before": "79fd8a4d54b1e58d33f59366e05190ebb512f5fc289e532cd7810bb89862ceb7",
+      "after": "441d77d8822a9f934f131b620b14f60185ed1480ee6b03e35aededfc9b5006c5"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha075.py",
+      "before": "0bdce8aa8633f2277913a79410de62b12a1049c552552c50c80a757b04ff703e",
+      "after": "d5065ca59b9b8917c32026a2a5bb025f37a1fc15174c720598ca439fab93021c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha076.py",
+      "before": "776dbf687c88f4ed0619c66363af5a9206ddb0913de0b3e441d19b44df6b5840",
+      "after": "04b31758b6d7837231be1ca00c98eda6566de8ac959ccf39afaabb442426054d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha077.py",
+      "before": "d8ff71b6272b4a2b4790606553a4ae5f49d5964ce51d1a4475b11469f078e8af",
+      "after": "bac80c64bb2c1ba952cd60cdd7706ddcfccd1566680e6a402dad680f91bfe7e9"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha078.py",
+      "before": "c425f95f1ed92027e142035fc2eb72a7c8447215fe7457ecf4f71656ef6498f4",
+      "after": "2205fbd7ad9f72547cc79c0d38dff2ba69f3629df27dd8bbe3851477fef1821f"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha079.py",
+      "before": "81c155d691427b0c773dea418b18c165e630f31cdc020962d6fea5dda63be7d9",
+      "after": "e38c7ff3b8a2fa345b7112f010ece80523642d978a74f1900f8d3f2297f8f8d8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha080.py",
+      "before": "878a6984c7e6dcaeee56399760815006c8099b176370729d5777eafc98bac4ac",
+      "after": "5219643f30ed768e5d43d7786c8e02c09f8f7f2017d792dd93940d8f6b8b05ab"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha081.py",
+      "before": "50bc9a2f0c4dd01e87ce400642a7ea706b55b508287099a81e90dec08be3e839",
+      "after": "a200186053b9f63606a0c4d486e9b86ce47ceb4945b4d17b2f926d601356d34d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha082.py",
+      "before": "b6d1e9eb462c7cde3f73aa20f61a153ca9f66b090955d20d274af42548e43fe0",
+      "after": "8ceb973aed8dee4f74dd36aa6038ddc99f65a043a6a2b9c6d5342a4fb4a7cea2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha083.py",
+      "before": "b1559ce9e21aa579a4b40a536ebd4c140157d37ebf0dbad4cf917a732b93e61d",
+      "after": "0c5bc6f79e6776e4dbb93abfa3839cf013435cfd0b1e2a17099be87db3434ac6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha084.py",
+      "before": "5e987ef9eed063b372c931367bdccb316aaaaa39f97d84a37d984928e0dca0e2",
+      "after": "c4693932521ff31edcd5f730f3853222de2f3a299cd7e09c8e68f9f7090e2065"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha085.py",
+      "before": "6c7a533eaf9d70d2da741a95d556a191b9534c571d9807a3177ca9766c98a9d2",
+      "after": "6a4a9973fcee15f52aebb66e97fb62380dfcd7273eb3088680a97e67a185d5a3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha086.py",
+      "before": "27572408776c1841ea61f19157792b1e563a6094c479e6830460ee00bcb5b6db",
+      "after": "e0d3c2d8b48f6aff8a54198ab2db411eac002d5d0bfff8d9e637ad3dd226fc07"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha087.py",
+      "before": "d170f16791dee4eef022d85d1530c28db52d733931d261b09442572ebbebfa6c",
+      "after": "9291336e13f1a680457de909276602eb598ecac2722613075c3b92155a77483c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha088.py",
+      "before": "f1e68ed4617364d587711d9bcf05d6f60d98c9d02cf28339ec58823c5ef3b6af",
+      "after": "65f17334b7338e6d997a6451a1376e1d9120b9bcd313adc2bb73cbb91a64749a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha089.py",
+      "before": "e4e776f7d6aaab273dc4e2d22ae229d56ff0bf2f686d4c342440c209b4e29bbc",
+      "after": "a3c556ed23fc51fa07d0f730d0ebad8b3c79a8c5135b0538d70b9c52cc6b685b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha090.py",
+      "before": "6ee711a216b700ef7aa48bcd9503561ac010f8afb6fc8606a0c7f5e5a18ad311",
+      "after": "94a5cb228c1a2891a6eec47167322af01a251e9d8edbc4bfcd947856ba5d3bc2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha091.py",
+      "before": "8dc61a1b91e3ffc5c80758f6937a77b63492f059772cf53830ae32626a692d6c",
+      "after": "ac3697769a7d1a494b89c6e5f3535482c4ff54bb5b170a0ce58a0bc736cd5eb2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha092.py",
+      "before": "addc63565ce77f3f7b9d2c5071dc77a4f02ad1d21eabb42c05e771dbe18c69b8",
+      "after": "8f36508716369aa8cce69cf081b80fba5809797486059639d56daa76a6d5be6b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha093.py",
+      "before": "91d2876eedba8d09870de459efabef436ef8d699548f630bf76348371b7b03a9",
+      "after": "f62c984e609d8769a4e7a7d703a2d84fc58bdb21d03ca3ef9aeb35871206eff1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha094.py",
+      "before": "228b1a40e297ae58e9ee2358d55db29ae9909510af166915df7f99c807493784",
+      "after": "298e25b84f4ef368245e73e0120e5932b7c0f24c35376eb689042db927815339"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha095.py",
+      "before": "c852d04ac9ca4d8160f00628ca3c0557fa8f0fa48578262d7ccc46abb4e22da6",
+      "after": "069e33049aeb06213f2472698511d2ebd062da4dc0f97587d6f40f3f99852573"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha096.py",
+      "before": "83505da3b70277be984710d8b356b2be72346e848125fdf9187cb0510e0dda7f",
+      "after": "33bbf148c285bb782d02a44d89b6046e55ebd3213bd3090959837cafdb91528c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha097.py",
+      "before": "5b56b9423372cd3b8cda547d31f1ca87ca5931a6ae99746749c427b6fa08967d",
+      "after": "d6ae8a928905a6c3e8c86de16e6a77a3c16c2cee971e48db45ab3f0cefe109aa"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha098.py",
+      "before": "2ffa9496849f3aea4903aa73dfb7310d48a6d903caf9e42798b0960bd5d89236",
+      "after": "95912e721df871bfe8c3377d3f14d28ef880346e52c5e772836d69b008b65b20"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha099.py",
+      "before": "b0862c36c64908498f518de529678ed57c8bdcee0b2dd1be60641a5ea5beebb9",
+      "after": "4004563f8d6f500fa751aa72340d09ef1c4cf3e3dbea8fb526dd1284debe3b94"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha100.py",
+      "before": "8781b8ab9c65f86ea5dc97c32c8d6688cf35019857b45fb123ed4aadeeda7aa1",
+      "after": "900ed66e54889705e154dbeefa44d01130649a15cfe9566892cd9b81e33d896d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha101.py",
+      "before": "ffe67d1c5f7501b1824b9fe454071748e7e9dea0451e019a3eea461eb327d8f9",
+      "after": "e8e46c71111687198ef188f023d21877d8d57921b9710180a91e1c0f2edba516"
+    },
+    {
+      "path": "backtrader/research/factor_indicator.py",
+      "before": "192e1fa13814414a01bacc2f68aa25d685c761a5e084c5100d3d834e2b2953b0",
+      "after": "b1de599bf9b357ed5118d19b3487e45746cc14064a1607a7ce4e767e67434899"
+    },
+    {
+      "path": "backtrader/research/fincore_adapter.py",
+      "before": "e67edb728740303a72663f0e813d32fbadc1536bc4d8c401198893561b4a4fa4",
+      "after": "474afe0d288649502c277abd9623b0bd69bce732be790848881916c897c7605b"
+    },
+    {
+      "path": "backtrader/research/live.py",
+      "before": "08080f445444718eedf55b7e938b3e6b55638e25c3dd24274f60f58d7f23620b",
+      "after": "85f3071efc3774ef68747f83d38479b9e60a06bebfcd6b25ba40ef5a220547f6"
+    },
+    {
+      "path": "backtrader/research/operators.py",
+      "before": "3be70f1c7bf9365a686104dd94373967325f2a1d1deba1e6a8afb27c9bd08804",
+      "after": "ed12e2c9774cc1ecbd06990f9c8c56cefc9297a0cea4ebbe6c4a3b42d8c7cb80"
+    },
+    {
+      "path": "backtrader/research/specs.py",
+      "before": "8eca2e69f73d007a43a0e5ec2eca34b2fb09ffd8ecc9dd75da0c0460067ca1ef",
+      "after": "3bd7acdb95dc026c51820ae450f86e36739ba358c809b77ee097549901963a7f"
+    },
+    {
+      "path": "backtrader/research/strict.py",
+      "before": "f3b9b7a4f2edb54d9d5668b283908acfd55cf16544c0a878f959062eabe3b083",
+      "after": "8512c166ab572b9e321cd7a3c642575a3defb407353312c7225010086a3078b9"
+    },
+    {
+      "path": "backtrader/sizers/strategy_account_book.py",
+      "before": "ce21df832735242637655da92407c20779094def985ff32ca9fc2f63e240c344",
+      "after": "5d1e27d5846395188e54d08df5396765c92dd8e5f839604d4cd72a46c00d18c0"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_balance_projection.py",
+      "before": "08fcc9dc5becd15d49361da015020bcfa36364ebaded01f6205625d0cb41bfa8",
+      "after": "552bd7c828f900cd79bb891bcef6e0feadb926ceba47f415590ca83bbe4eddcd"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_projection.py",
+      "before": "de521f4a90ed749d93bc21f621dcad8a0cfd30a9c55d11a9989e2795c9d549a5",
+      "after": "47a67e3f129e96a09f4a7a7d4c4b48898fb8e7032ea331eb6da365ef6c55dd43"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_reads.py",
+      "before": "f94260e0a9b56ab451e5b481739e6c232b2f78010da17b501b21385efe3f233d",
+      "after": "1f3486156cd7f980afa6f4dbe32c66c0103c471eabe58fb0e46e8113f99983d8"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_bootstrap.py",
+      "before": "e6acff0603f4b5beccde4f2ad7126f67712522ed9f653e7df3793d48e7cf5d49",
+      "after": "d7c9a94ab773cdac04a88718aaca78b19f1e5bbaffb3a40b4300753aae76236f"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_calendar.py",
+      "before": "bc47383bc9a06d51953e9c9669041eb4a6e4249caf74f139d7c7b75a1d57946f",
+      "after": "8d482bcf655dd01d7b5840d2e01ff081d06b2db95534328ecd29a77e1583896d"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution.py",
+      "before": "58e7cc4c9c2552481a4cad219246c003193c9012385e244ee1fed53ced81e571",
+      "after": "61d4271231dff0e19a4c4e0811f9794a24223c65c329bdab21a12f5291fe7c93"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_bridge.py",
+      "before": "696f3e567ac73a3900b0f857ffbca88eab1f3e2aa9b70f3b348ebb75bb840997",
+      "after": "477aa783e85c338c17cf3167373c7940c05dfc9852871a64a15e982a1b27d7fa"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_helpers.py",
+      "before": "9b5969524d49f2085e3a6bde061bc97eca63074226c01e6886c55189a706e261",
+      "after": "625b2912463fba6b388c0575743646468cfae098230436d38b6efa3ecf983fe0"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_market_delivery.py",
+      "before": "984c4ec0ce569772d2b6419ea7a12d3ecfbe1797e36f807bd530ddec90c7eda8",
+      "after": "2e2a3bdb3e1273142ee0fa5e2bf01c5425ecabb62e402cc35ca4e14e7ea72bed"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_reconciliation.py",
+      "before": "8db6c1f70a4ed2b978ea396aa7c4d91a627a756e1599c79e79aa066b99f18822",
+      "after": "fc65219a96616d25cb35b9f2045d97817ee7ef5e6672084f8a0a4295a66a15fc"
+    },
+    {
+      "path": "backtrader/stores/btapistore/base_btapi_store.py",
+      "before": "0cf39df8f0b4ddb27a65ac8b2314291f618a0308688754c79e1ebb061229fb3a",
+      "after": "19fabf283b559180016ea7c0c37d3b455a2b43824dedb8a2796785440fec7895"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapistore.py",
+      "before": "31ba8487910a348664f2c444f3016cd42eb6106abf628074c565495b7ec3331e",
+      "after": "5485f1b41be3ede16fe16ba8dfecc203e1aa237304dd79abdfdd2f249a7b1f86"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "before": "63e783cc098b271b6263d955c31579ca1b4d5d063e84c41f7d34bdba82c7d54c",
+      "after": "e52c13a0a0853d1d49e9a261287d829a034574202bc64369e32f7745f639a871"
+    },
+    {
+      "path": "backtrader/stores/btapistore/reconciliation_projection.py",
+      "before": "c045288818ac6f9f7f71e06f9b4f0f0259cd5375404bd1557e9e8ea1944e6e5f",
+      "after": "2f11798836f93b738e1610bc430024ce908da41dec943b208f7b3108cd62de61"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_read_proxy.py",
+      "before": "91b3b7432ddc5edae174a7b24889f6fd5fed67806caddee001555aeeb8d8169d",
+      "after": "60b141701039b13ac02374b2069a71587b7bec8e9609e694d1c0e6568135147f"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_readonly_store.py",
+      "before": "c67c4dc34eb09f6a37b7a958b592b37bd88d9b678ee9c059de176eab16bd9837",
+      "after": "fd8a0d6b5cb6eacc0c6d7dde3ef25c897f5383c621a9c1441610bd012e768349"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_batch.py",
+      "before": "4eb66972c8b61711e4fec6815efe800fe980fd5ce49c7e375424c001d7ffbeac",
+      "after": "66ecd59ab03632c56fad9d9e82dff3a356169f3fd17701e227fdf82320b0d222"
+    },
+    {
+      "path": "backtrader/stores/gateway_btapi_store.py",
+      "before": "eb1d7d44ef1634bb93a4cb9bedfc8c1a03fddf80445cc35324a5563502f30fd0",
+      "after": "9226e7be6b44eb6339230219e951493ab6e7af301789653f36e0a13ec5a81247"
+    },
+    {
+      "path": "backtrader/strategies/factor_strategy.py",
+      "before": "5033a3c5102718bfd99d37d86a4615225c796fcee5cfe3709ac729a8769e8337",
+      "after": "254ce1697a2bb014549cf9e72659a07c1e389a70d35a85ac81f6eced39702daf"
+    },
+    {
+      "path": "backtrader/strategy.py",
+      "before": "195d206ad40ddb06d0a0ec54f8cbc6f133d2decf6b206ba30c2d910171ac3ec6",
+      "after": "f2a2f37fdd912343c5787e7d01c62ecbb0911fee547659a67893d318e531349c"
+    },
+    {
+      "path": "backtrader/utils/__init__.py",
+      "before": "3cb585daa2e2c59f178761b5e74fb80d80a3f97dac7049c195c90e7f717701bd",
+      "after": "a0e9fa7f63f7289e37fab8178a321f9a4d710604350c959ef8f61f6fdd9d166a"
+    }
+  ]
+}

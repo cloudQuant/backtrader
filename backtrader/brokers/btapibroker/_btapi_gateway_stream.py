@@ -20,8 +20,7 @@ from types import MethodType
 
 from ...utils.dateintern import date2num
 from ...utils.log_message import get_logger
-from . import _gateway_observations
-from . import _gateway_workflows
+from . import _gateway_observations, _gateway_workflows
 
 _logger = get_logger(__name__)
 
@@ -127,13 +126,14 @@ def bind_gateway_execution_stream(
     sequence=None,
 ):
     """Bind a real SDK facade and its exact durable host to one strategy."""
+    from bt_api_base.market_protocol import MarketInstrumentKey
     from bt_api_py.gateway_api import GatewayBtApi
     from bt_api_py.gateway_execution_stream_client import GatewayExecutionStreamClient
     from bt_api_py.gateway_execution_time import GatewayExecutionTimePolicy
-    from bt_api_base.market_protocol import MarketInstrumentKey
+    from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+
     from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
     from backtrader.brokers.btapi_state.order_ref import restore_sequence_ref_basis
-    from bt_api_runtime.strategy_state.sequence import SequenceAllocator
 
     if broker.__dict__.get("_gateway_stream_binding") is not None:
         _fail("ALREADY_BOUND")
@@ -311,8 +311,9 @@ def _gateway_submit_order(broker, order):
         return broker._market_data_only_submit(order)
     from bt_api_py._contracts.models import OrderRequest, OrderType, Side
     from bt_api_py.gateway_direct_client import build_gateway_order_intent
-    from ._btapi_gateway_projection import capture_framework_state
+
     from ...order import Order
+    from ._btapi_gateway_projection import capture_framework_state
 
     binding = broker._gateway_stream_binding
     if binding is None:

@@ -20,12 +20,12 @@ from bt_api_base.gateway_execution_stream_protocol import (
     GatewayExecutionStreamProgress,
 )
 from bt_api_py.gateway_direct_client import gateway_intent_from_mapping
-
 from bt_api_runtime.strategy_state._common import (
     ensure_no_secret_keys,
     is_sha256_hex,
     is_strict_int,
 )
+
 from .gateway_pending import _binding_mapping, _cancel_plan, _cancel_record, _record
 
 _MAX_EVENTS = 100_000

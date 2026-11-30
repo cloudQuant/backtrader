@@ -9,8 +9,8 @@ No snapshot installs objects into a Strategy or Broker.
 from __future__ import annotations
 
 import datetime as dt
-import json
 import inspect
+import json
 import math
 from collections import deque
 from collections.abc import Mapping
@@ -20,22 +20,22 @@ from types import MappingProxyType
 from backtrader.broker import BrokerBase
 from backtrader.comminfo import (
     CommInfoBase,
-    CommissionInfo,
     ComminfoDC,
-    ComminfoFuturesPercent,
-    ComminfoFuturesMixed,
-    ComminfoFuturesInverse,
-    ComminfoFuturesFixed,
     ComminfoFundingRate,
+    ComminfoFuturesFixed,
+    ComminfoFuturesInverse,
+    ComminfoFuturesMixed,
+    ComminfoFuturesPercent,
+    CommissionInfo,
 )
 from backtrader.commissions import (
     CommInfo,
     CommInfoFutures,
-    CommInfoFuturesPerc,
     CommInfoFuturesFixed,
+    CommInfoFuturesPerc,
     CommInfoStocks,
-    CommInfoStocksPerc,
     CommInfoStocksFixed,
+    CommInfoStocksPerc,
 )
 from backtrader.feed import DataBase
 from backtrader.order import BuyOrder, OrderData, OrderExecutionBit, SellOrder
@@ -970,8 +970,9 @@ def _numbers(value, names):
 
 
 def _bounded(snapshot):
-    from backtrader.brokers.btapi_state import _require_runtime_state
     from bt_api_runtime.strategy_state._common import ensure_no_secret_keys
+
+    from backtrader.brokers.btapi_state import _require_runtime_state
 
     _require_runtime_state()
     count = 0

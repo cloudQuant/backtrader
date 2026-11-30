@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, Dict, Optional, Tuple
+
 from typing_extensions import Protocol, runtime_checkable
 
 from ...errors import LiveCompositionError

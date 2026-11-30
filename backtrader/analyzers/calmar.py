@@ -14,16 +14,16 @@ Example:
     >>> print(results[0].analyzers.calmar.get_analysis())
 """
 
-import collections
 import calendar
+import collections
 import datetime
 import math
 
 from ..analyzer import TimeFrameAnalyzerBase
 from ..dataseries import TimeFrame
 from ..metabase import OwnerContext
-from .drawdown import TimeDrawDown
 from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
+from .drawdown import TimeDrawDown
 
 __all__ = ["Calmar"]
 

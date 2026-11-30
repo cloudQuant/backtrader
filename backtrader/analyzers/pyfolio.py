@@ -383,9 +383,10 @@ class PyFolio(Analyzer):
         for no drawdown or unavailable endpoints. TradeAnalyzer, under any name,
         supplies net win/loss counts; without it nonempty trade statistics are NaN.
         """
-        from .tradeanalyzer import TradeAnalyzer
         import numpy as np
         import pandas as pd
+
+        from .tradeanalyzer import TradeAnalyzer
 
         strategy_returns = _daily_returns(returns, "return")
         benchmark = _daily_returns(benchmark_returns, "returns")

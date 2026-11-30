@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from . import _btapi_reconciliation as _reconciliation
 from ...position import (
     POSITION_MODE_DUAL_SIDE,
     normalize_order_position_meta,
     normalize_position_mode,
 )
 from ...utils.redaction import redact_diagnostic as _redact_diagnostic
+from . import _btapi_reconciliation as _reconciliation
 from ._broker_logging import _safe_log
 
 

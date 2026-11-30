@@ -1,0 +1,13 @@
+Collecting isort==9.0.1
+  Downloading isort-9.0.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (11 kB)
+Collecting mypy-extensions>=1.1.0 (from isort==9.0.1)
+  Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Downloading isort-9.0.1-cp311-cp311-macosx_11_0_arm64.whl (1.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 1.4 MB/s  0:00:00
+Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Installing collected packages: mypy-extensions, isort
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+pylint 3.3.9 requires isort!=5.13,<7,>=4.2.5, but you have isort 9.0.1 which is incompatible.
+chainlit 2.8.4 requires fastapi<0.117,>=0.116.1, but you have fastapi 0.136.3 which is incompatible.
+Successfully installed isort-9.0.1 mypy-extensions-1.2.0

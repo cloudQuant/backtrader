@@ -13,8 +13,8 @@ from typing import Any, Dict, List, Optional
 
 from ...order import BuyOrder, Order, SellOrder
 from ...utils.log_message import get_logger
-from ._direct_helpers import _num, _qty_sum, identity_keys
 from ._direct_fills_gaps import _projection_fence_blocks
+from ._direct_helpers import _num, _qty_sum, identity_keys
 
 _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
 _CLOSE_OFFSETS = frozenset(("close", "close_today", "close_yesterday"))

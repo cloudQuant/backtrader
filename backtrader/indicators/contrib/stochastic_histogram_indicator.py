@@ -8,9 +8,9 @@ helper functions and constants without cross-test name collisions.
 import array as array_module
 from collections import deque
 
-from .. import Indicator
-from ...linebuffer import LineBuffer, _ACTIVE_FACTOR_CONTEXT, _factor_context_for_line
+from ...linebuffer import _ACTIVE_FACTOR_CONTEXT, LineBuffer, _factor_context_for_line
 from ...parameters import ParameterAccessor, ParameterManager
+from .. import Indicator
 
 
 class _ProjectedHistory:

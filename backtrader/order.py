@@ -24,7 +24,7 @@ from copy import copy
 from numbers import Real
 from typing import Optional
 
-from .utils import AutoOrderedDict, TIME_MAX
+from .utils import TIME_MAX, AutoOrderedDict
 from .utils.py3 import iteritems, range
 
 _ORDER_REF_LOCK = threading.Lock()

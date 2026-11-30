@@ -22,8 +22,8 @@ from ..dataseries import TimeFrame
 from ..mathsupport import average, is_finite_real, standarddev
 from ..metabase import OwnerContext
 from ..utils.py3 import itervalues
-from .annualreturn import AnnualReturn
 from ._strategy_scope import record_result_gap, scoped_missing_input
+from .annualreturn import AnnualReturn
 from .timereturn import TimeReturn
 
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping, Optional, Sequence, Tuple
-from .calendar import ExchangeSessionCalendar, load_exchange_session_calendar
+
 from bt_api_py.futures_selection import (
     ExchangeTradingCalendar,
     ExchangeTradingDay,
@@ -15,8 +15,10 @@ from bt_api_py.futures_selection import (
     MainContractRankingSnapshot,
     ProductKey,
     ProductRankingCoverage,
+    select_main_contracts,
 )
-from bt_api_py.futures_selection import select_main_contracts
+
+from .calendar import ExchangeSessionCalendar, load_exchange_session_calendar
 
 _BUNDLE_SCHEMA = "backtrader.futures_selection_bundle.v1"
 

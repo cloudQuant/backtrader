@@ -1,0 +1,4538 @@
+--- a/backtrader/analyzer.py
++++ b/backtrader/analyzer.py
+@@ -35,16 +35,15 @@
+ import pprint as pp
+ from collections import OrderedDict
+ 
++from backtrader.account_book import FINANCIAL_SCOPE_LOCK as _FINANCIAL_SCOPE_LOCK
++
++from .analyzers._strategy_scope import notification_context_matches as _notification_context_matches
+ from .dataseries import TimeFrame
+ from .metabase import findowner
+ from .observer import Observer
+ from .parameters import ParameterizedBase
+ from .strategy import Strategy
+ from .utils.py3 import MAXINT
+-from backtrader.account_book import FINANCIAL_SCOPE_LOCK as _FINANCIAL_SCOPE_LOCK
+-from .analyzers._strategy_scope import (
+-    notification_context_matches as _notification_context_matches,
+-)
+ 
+ 
+ # Analyzer class - refactored to not use metaclass
+--- a/backtrader/analyzers/_strategy_scope.py
++++ b/backtrader/analyzers/_strategy_scope.py
+@@ -4,12 +4,10 @@
+ bound account book must not consume them as its own financial data.
+ """
+ 
+-from ..account_book import (
+-    FINANCIAL_SCOPE_LOCK as FINANCIAL_SCOPE_LOCK,
+-    ServiceStrategyAccountBookError,
+-    bind_account_book as bind_account_book,
+-    unbind_account_book as unbind_account_book,
+-)
++from ..account_book import FINANCIAL_SCOPE_LOCK as FINANCIAL_SCOPE_LOCK
++from ..account_book import ServiceStrategyAccountBookError
++from ..account_book import bind_account_book as bind_account_book
++from ..account_book import unbind_account_book as unbind_account_book
+ 
+ 
+ def notification_context_matches(strategy):
+--- a/backtrader/analyzers/annualreturn.py
++++ b/backtrader/analyzers/annualreturn.py
+@@ -18,10 +18,10 @@
+ from collections import OrderedDict
+ 
+ from ..analyzer import Analyzer
+-from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
+ from ..utils.date import num2date
+ from ..utils.log_message import get_logger
+ from ..utils.py3 import range
++from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
+ 
+ logger = get_logger(__name__)
+ 
+--- a/backtrader/analyzers/calmar.py
++++ b/backtrader/analyzers/calmar.py
+@@ -14,16 +14,16 @@
+     >>> print(results[0].analyzers.calmar.get_analysis())
+ """
+ 
++import calendar
+ import collections
+-import calendar
+ import datetime
+ import math
+ 
+ from ..analyzer import TimeFrameAnalyzerBase
+ from ..dataseries import TimeFrame
+ from ..metabase import OwnerContext
++from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
+ from .drawdown import TimeDrawDown
+-from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
+ 
+ __all__ = ["Calmar"]
+ 
+--- a/backtrader/analyzers/leverage.py
++++ b/backtrader/analyzers/leverage.py
+@@ -17,16 +17,16 @@
+ import math
+ 
+ from ..analyzer import Analyzer
++from ..brokers.bbroker import BackBroker
+ from ..comminfo import ComminfoFuturesInverse
+-from ..brokers.bbroker import BackBroker
+ from ..mathsupport import is_finite_real
+ from ._strategy_scope import (
+     clear_result_gap,
+     notified_cash,
+     notified_value,
++    position_value,
+     record_result_gap,
+     scoped_missing_input,
+-    position_value,
+ )
+ 
+ 
+--- a/backtrader/analyzers/logreturnsrolling.py
++++ b/backtrader/analyzers/logreturnsrolling.py
+@@ -16,6 +16,7 @@
+ import math
+ 
+ from ..analyzer import TimeFrameAnalyzerBase
++from ..utils.log_message import get_logger, throttled_warning
+ from ._strategy_scope import (
+     clear_result_gap,
+     notified_value,
+@@ -23,7 +24,6 @@
+     record_result_gap,
+     scoped_missing_input,
+ )
+-from ..utils.log_message import get_logger, throttled_warning
+ 
+ logger = get_logger(__name__)
+ 
+--- a/backtrader/analyzers/periodstats.py
++++ b/backtrader/analyzers/periodstats.py
+@@ -17,11 +17,11 @@
+ import math
+ 
+ from ..analyzer import Analyzer
+-from ._strategy_scope import record_result_gap, scoped_missing_input
+ from ..dataseries import TimeFrame
+ from ..mathsupport import average, standarddev
+ from ..metabase import OwnerContext
+ from ..utils.py3 import itervalues
++from ._strategy_scope import record_result_gap, scoped_missing_input
+ from .timereturn import TimeReturn
+ 
+ __all__ = ["PeriodStats"]
+--- a/backtrader/analyzers/pyfolio.py
++++ b/backtrader/analyzers/pyfolio.py
+@@ -383,9 +383,10 @@
+         for no drawdown or unavailable endpoints. TradeAnalyzer, under any name,
+         supplies net win/loss counts; without it nonempty trade statistics are NaN.
+         """
+-        from .tradeanalyzer import TradeAnalyzer
+         import numpy as np
+         import pandas as pd
++
++        from .tradeanalyzer import TradeAnalyzer
+ 
+         strategy_returns = _daily_returns(returns, "return")
+         benchmark = _daily_returns(benchmark_returns, "returns")
+--- a/backtrader/analyzers/sharpe.py
++++ b/backtrader/analyzers/sharpe.py
+@@ -22,8 +22,8 @@
+ from ..mathsupport import average, is_finite_real, standarddev
+ from ..metabase import OwnerContext
+ from ..utils.py3 import itervalues
++from ._strategy_scope import record_result_gap, scoped_missing_input
+ from .annualreturn import AnnualReturn
+-from ._strategy_scope import record_result_gap, scoped_missing_input
+ from .timereturn import TimeReturn
+ 
+ 
+--- a/backtrader/analyzers/vwr.py
++++ b/backtrader/analyzers/vwr.py
+@@ -20,13 +20,13 @@
+ from ..dataseries import TimeFrame
+ from ..mathsupport import standarddev
+ from ..metabase import OwnerContext
+-from .returns import Returns
+ from ._strategy_scope import (
+     notified_value,
+     portfolio_observation,
+     record_result_gap,
+     scoped_missing_input,
+ )
++from .returns import Returns
+ 
+ 
+ # Get VWR indicator
+--- a/backtrader/bokeh/app.py
++++ b/backtrader/bokeh/app.py
+@@ -5,8 +5,8 @@
+ Provides integration between Backtrader and Bokeh
+ """
+ 
++import math
+ from collections import OrderedDict
+-import math
+ from typing import Any
+ 
+ from backtrader.parameters import make_legacy_parameter_accessor
+@@ -479,6 +479,7 @@
+         # by order ref and its index in that order's append-only execution deque.
+         # Only p2 bits existed when each notification was cloned.
+         from bisect import bisect_right
++
+         from ..utils.date import num2date
+ 
+         orders = list(getattr(strategy, "_orders", ()))
+@@ -531,6 +532,7 @@
+         cannot widen subsequent candles.
+         """
+         import datetime
++
+         from ..dataseries import TimeFrame
+ 
+         period_ms = {
+--- a/backtrader/brokers/bbroker.py
++++ b/backtrader/brokers/bbroker.py
+@@ -23,10 +23,10 @@
+ from backtrader.order import BuyOrder, Order, SellOrder
+ from backtrader.parameters import Float, ParameterDescriptor
+ from backtrader.position import (
+-    Position,
+     POSITION_MODE_DUAL_SIDE,
+     POSITION_SIDE_LONG,
+     POSITION_SIDE_SHORT,
++    Position,
+     normalize_order_position_meta,
+     normalize_position_mode,
+     normalize_position_side,
+--- a/backtrader/brokers/btapi_state/__init__.py
++++ b/backtrader/brokers/btapi_state/__init__.py
+@@ -162,9 +162,11 @@
+     read_json,
+ )
+ from bt_api_runtime.strategy_state.audit import AuditLog, append_audit, read_audit
++from bt_api_runtime.strategy_state.sequence import SequenceAllocator
++
+ from .identity import (
++    IDENTITY_MODE_VERSION,
+     IDENTITY_MODES,
+-    IDENTITY_MODE_VERSION,
+     StrategyIdentity,
+     bind_account,
+     hash_account_id,
+@@ -191,7 +193,6 @@
+     BoundPreDispatchPort,
+     PendingCommandStore,
+ )
+-from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+ from .snapshot import LegacyPositions, PositionSnapshotStore
+ from .state_dir import RunLock, StrategyStateDir
+ from .waiting import CALENDAR_DISPOSITIONS, WAITING_STATUSES, WaitingOrderStore
+--- a/backtrader/brokers/btapi_state/cli.py
++++ b/backtrader/brokers/btapi_state/cli.py
+@@ -35,9 +35,10 @@
+ 
+ from bt_api_runtime.strategy_state.atomic import LiveStateError
+ from bt_api_runtime.strategy_state.audit import read_audit
++from bt_api_runtime.strategy_state.sequence import SequenceAllocator
++
+ from .identity import initialize_identity, load_identity, rebind_identity
+ from .pending import MANUAL_CONCLUSIONS, PendingCommandStore
+-from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+ from .snapshot import PositionSnapshotStore
+ from .waiting import WaitingOrderStore
+ 
+--- a/backtrader/brokers/btapi_state/gateway_execution_route.py
++++ b/backtrader/brokers/btapi_state/gateway_execution_route.py
+@@ -2,12 +2,13 @@
+ 
+ from __future__ import annotations
+ 
+-from dataclasses import dataclass
+ import copy
+ import os
+ import threading
++from dataclasses import dataclass
+ 
+ from bt_api_py.gateway_direct_client import gateway_intent_from_mapping
++
+ from .gateway_order_state import _hex64, _ref, save_order_intent
+ 
+ 
+@@ -314,6 +315,7 @@
+         consume_execution_direct_decision,
+         consume_execution_rejection_decision,
+     )
++
+     from .gateway_order_state import (
+         _REJECT_CODE,
+         _reject_notice_id,
+--- a/backtrader/brokers/btapi_state/gateway_execution_state.py
++++ b/backtrader/brokers/btapi_state/gateway_execution_state.py
+@@ -20,12 +20,12 @@
+     GatewayExecutionStreamProgress,
+ )
+ from bt_api_py.gateway_direct_client import gateway_intent_from_mapping
+-
+ from bt_api_runtime.strategy_state._common import (
+     ensure_no_secret_keys,
+     is_sha256_hex,
+     is_strict_int,
+ )
++
+ from .gateway_pending import _binding_mapping, _cancel_plan, _cancel_record, _record
+ 
+ _MAX_EVENTS = 100_000
+--- a/backtrader/brokers/btapi_state/gateway_initialization.py
++++ b/backtrader/brokers/btapi_state/gateway_initialization.py
+@@ -8,6 +8,7 @@
+ from pathlib import Path
+ 
+ from bt_api_runtime.strategy_state._common import StatePaths
++
+ from .state_dir import StrategyStateDir
+ 
+ __all__ = ("prepare_gateway_state", "verify_gateway_preparation")
+@@ -192,11 +193,9 @@
+ 
+ 
+ def _owner_only_security_attributes(*, inherit=False):
+-    from bt_api_runtime.strategy_state.windows import (
+-        Win32SecurityUnavailable as LocalSecurityError,
+-    )
++    from bt_api_py._win32_security import Win32SecurityUnavailable
++    from bt_api_runtime.strategy_state.windows import Win32SecurityUnavailable as LocalSecurityError
+     from bt_api_runtime.strategy_state.windows import _owner_only_security_attributes as create
+-    from bt_api_py._win32_security import Win32SecurityUnavailable
+ 
+     try:
+         return create(inherit=inherit)
+@@ -208,6 +207,7 @@
+     """Best-effort Windows directory flush via CreateFileW + FlushFileBuffers."""
+     import ctypes
+     import ctypes.wintypes as wintypes
++
+     from bt_api_py._win32_security import Win32SecurityUnavailable, is_reparse_point
+ 
+     try:
+@@ -249,11 +249,9 @@
+ 
+ 
+ def _mkdir_owner_only_windows(path):
+-    from bt_api_runtime.strategy_state.windows import (
+-        Win32SecurityUnavailable as LocalSecurityError,
+-    )
++    from bt_api_py._win32_security import Win32SecurityUnavailable
++    from bt_api_runtime.strategy_state.windows import Win32SecurityUnavailable as LocalSecurityError
+     from bt_api_runtime.strategy_state.windows import _mkdir_owner_only_windows as create
+-    from bt_api_py._win32_security import Win32SecurityUnavailable
+ 
+     try:
+         return create(path)
+--- a/backtrader/brokers/btapi_state/gateway_order_state.py
++++ b/backtrader/brokers/btapi_state/gateway_order_state.py
+@@ -22,8 +22,8 @@
+     gateway_intent_from_mapping,
+     gateway_intent_to_mapping,
+ )
+-
+ from bt_api_runtime.strategy_state._common import is_strict_int
++
+ from .gateway_execution_state import _json_bytes, _projection
+ 
+ _MAX_BYTES = 64 * 1024 * 1024
+@@ -265,6 +265,7 @@
+ def _delegated_cancel_plan(value, state, binding):
+     """A durable delegated cancel plan bound to one known delegated command."""
+     from bt_api_py.gateway_delegated_cancel import GatewayDelegatedCancelPlan
++
+     from .gateway_pending import _binding_from_mapping
+ 
+     gateway = state["gateway"]
+--- a/backtrader/brokers/btapi_state/gateway_pending.py
++++ b/backtrader/brokers/btapi_state/gateway_pending.py
+@@ -25,16 +25,15 @@
+ from bt_api_py.direct_write import project_direct_strong_identity_keys
+ from bt_api_py.gateway_direct_client import (
+     GatewayCancelPlan,
++    gateway_cancel_plan_from_mapping,
++    gateway_cancel_plan_to_mapping,
+     gateway_intent_from_mapping,
+     gateway_intent_to_mapping,
+-    gateway_cancel_plan_from_mapping,
+-    gateway_cancel_plan_to_mapping,
+     gateway_release_from_mapping,
+     gateway_release_to_mapping,
++    validate_gateway_cancel_record_progress,
+     validate_gateway_record_progress,
+-    validate_gateway_cancel_record_progress,
+ )
+-
+ from bt_api_runtime.strategy_state._common import (
+     is_strict_int,
+     is_uuid4,
+@@ -43,7 +42,8 @@
+     utc_now_iso,
+ )
+ from bt_api_runtime.strategy_state.atomic import LiveStateCorrupt
+-from .pending import PendingCommandStore, STATUS_PREPARED, _identity_key, _identity_view
++
++from .pending import STATUS_PREPARED, PendingCommandStore, _identity_key, _identity_view
+ 
+ _BINDING_FIELDS = ("journal_id", "account_scope", "strategy_scope", "principal")
+ _ENTRY_KEYS = {"intent", "record", "marker_id", "release", "local_seq", "bt_ref"}
+--- a/backtrader/brokers/btapi_state/identity.py
++++ b/backtrader/brokers/btapi_state/identity.py
+@@ -6,21 +6,6 @@
+ import os
+ from typing import Any, Mapping
+ 
+-from bt_api_runtime.strategy_state.identity import (
+-    IDENTITY_MODES,
+-    IDENTITY_MODE_VERSION,
+-    IDENTITY_VERSION,
+-    REBIND_MODES,
+-    StrategyIdentity,
+-    hash_account_id,
+-    initialize_identity,
+-    load_identity,
+-    normalize_account_binding,
+-    _audit_best_effort,
+-    _check_pending_mode_compatibility,
+-    _create_state_dir,
+-    _initialize_locked,
+-)
+ from bt_api_runtime.strategy_state._common import (
+     StatePaths,
+     current_hostname,
+@@ -39,6 +24,21 @@
+     fsync_directory,
+ )
+ from bt_api_runtime.strategy_state.audit import append_audit
++from bt_api_runtime.strategy_state.identity import (
++    IDENTITY_MODE_VERSION,
++    IDENTITY_MODES,
++    IDENTITY_VERSION,
++    REBIND_MODES,
++    StrategyIdentity,
++    _audit_best_effort,
++    _check_pending_mode_compatibility,
++    _create_state_dir,
++    _initialize_locked,
++    hash_account_id,
++    initialize_identity,
++    load_identity,
++    normalize_account_binding,
++)
+ 
+ __all__ = (
+     "IDENTITY_MODES",
+@@ -156,8 +156,8 @@
+     pending_state = pending._load()
+     if pending_state["version"] in (2, 3, 4, 5, 6, 7, 8):
+         from .gateway_pending import (
++            has_unresolved_gateway_cancels,
+             has_unresolved_gateway_intents,
+-            has_unresolved_gateway_cancels,
+         )
+ 
+         if has_unresolved_gateway_intents(pending_state) or has_unresolved_gateway_cancels(
+--- a/backtrader/brokers/btapi_state/legacy_export.py
++++ b/backtrader/brokers/btapi_state/legacy_export.py
+@@ -21,10 +21,11 @@
+ from pathlib import Path
+ from typing import Any, Dict, List, Optional
+ 
+-from ...errors import LiveCompositionError
+ from bt_api_runtime.strategy_state._common import StatePaths, is_text, utc_now_iso
+ from bt_api_runtime.strategy_state.atomic import LiveStateError, dumps_json, fsync_directory
+ from bt_api_runtime.strategy_state.audit import append_audit, read_audit
++
++from ...errors import LiveCompositionError
+ from .identity import IDENTITY_MODES, load_identity
+ 
+ __all__ = (
+--- a/backtrader/brokers/btapi_state/order_ref.py
++++ b/backtrader/brokers/btapi_state/order_ref.py
+@@ -1,8 +1,9 @@
+ """Project a trusted Runtime sequence high-water mark into Backtrader refs."""
+ 
+-from backtrader.order import OrderRefError, restore_order_ref_basis
+ from bt_api_runtime.strategy_state.atomic import LiveStateError
+ from bt_api_runtime.strategy_state.sequence import SequenceAllocator
++
++from backtrader.order import OrderRefError, restore_order_ref_basis
+ 
+ from . import _require_runtime_state
+ 
+--- a/backtrader/brokers/btapi_state/pending.py
++++ b/backtrader/brokers/btapi_state/pending.py
+@@ -45,11 +45,6 @@
+ import threading
+ from typing import Any, Iterable, List, Mapping, Optional, Union
+ 
+-from bt_api_runtime.strategy_state.companions import (
+-    PENDING_VERSION,
+-    initial_pending_state as initial_pending_state,
+-    is_pristine_pending as is_pristine_pending,
+-)
+ from bt_api_runtime.strategy_state._common import (
+     StatePaths,
+     ensure_no_secret_keys,
+@@ -72,6 +67,11 @@
+     read_json_bytes,
+ )
+ from bt_api_runtime.strategy_state.audit import append_audit
++from bt_api_runtime.strategy_state.companions import (
++    PENDING_VERSION,
++)
++from bt_api_runtime.strategy_state.companions import initial_pending_state as initial_pending_state
++from bt_api_runtime.strategy_state.companions import is_pristine_pending as is_pristine_pending
+ 
+ __all__ = (
+     "ACTIVE_STATUSES",
+--- a/backtrader/brokers/btapi_state/snapshot.py
++++ b/backtrader/brokers/btapi_state/snapshot.py
+@@ -31,19 +31,19 @@
+ 
+ from __future__ import annotations
+ 
++import json
+ import math
+-import json
+ import os
+ from typing import Any, Mapping, Optional
+ 
+ from bt_api_runtime.strategy_state._common import (
+     StatePaths,
++    ensure_no_secret_keys,
+     is_sha256_hex,
+     is_strict_int,
+     is_text,
+     is_trading_day,
+     is_uuid4,
+-    ensure_no_secret_keys,
+     json_safe_copy,
+     utc_compact,
+     utc_now_iso,
+--- a/backtrader/brokers/btapi_state/state_dir.py
++++ b/backtrader/brokers/btapi_state/state_dir.py
+@@ -7,9 +7,10 @@
+ from bt_api_runtime.strategy_state._common import StatePaths
+ from bt_api_runtime.strategy_state.atomic import FileLock, LiveStateLocked
+ from bt_api_runtime.strategy_state.audit import AuditLog
++from bt_api_runtime.strategy_state.sequence import SequenceAllocator
++
+ from .identity import StrategyIdentity, initialize_identity, load_identity
+ from .pending import PendingCommandStore
+-from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+ from .snapshot import PositionSnapshotStore
+ from .waiting import WaitingOrderStore
+ 
+@@ -107,6 +108,7 @@
+         """
+         from bt_api_runtime.strategy_state.atomic import LiveStateIdentityMismatch
+         from bt_api_runtime.strategy_state.coordination import coordinated
++
+         from .identity import load_identity
+ 
+         # Under the coordination lock (E020) the run lock still never waits,
+--- a/backtrader/brokers/btapi_state/waiting.py
++++ b/backtrader/brokers/btapi_state/waiting.py
+@@ -72,12 +72,6 @@
+ import os
+ from typing import Any, Callable, List, Mapping, Optional, Sequence
+ 
+-from bt_api_runtime.strategy_state.companions import (
+-    LEGACY_WAITING_VERSIONS,
+-    WAITING_VERSION,
+-    initial_waiting_state as initial_waiting_state,
+-    is_pristine_waiting as is_pristine_waiting,
+-)
+ from bt_api_runtime.strategy_state._common import (
+     StatePaths,
+     ensure_no_secret_keys,
+@@ -107,6 +101,13 @@
+     read_json_bytes,
+ )
+ from bt_api_runtime.strategy_state.audit import append_audit
++from bt_api_runtime.strategy_state.companions import (
++    LEGACY_WAITING_VERSIONS,
++    WAITING_VERSION,
++)
++from bt_api_runtime.strategy_state.companions import initial_waiting_state as initial_waiting_state
++from bt_api_runtime.strategy_state.companions import is_pristine_waiting as is_pristine_waiting
++
+ from .waiting_notify import (
+     PAUSE_NOTIFICATION_STATUSES,
+     build_pause_event,
+--- a/backtrader/brokers/btapibroker/_broker_account_reads.py
++++ b/backtrader/brokers/btapibroker/_broker_account_reads.py
+@@ -7,10 +7,10 @@
+ 
+ from __future__ import annotations
+ 
++import math
+ from collections.abc import Mapping
+ from copy import deepcopy
+ from decimal import Decimal
+-import math
+ 
+ from ...broker import BrokerBase
+ from ._broker_logging import _safe_log
+@@ -303,8 +303,9 @@
+     getters keep their account-level semantics.
+     """
+ 
++    from backtrader.strategy import Strategy
++
+     from .service_strategy_account_book import DirectStrategyAccountBookView
+-    from backtrader.strategy import Strategy
+ 
+     if broker._service_execution_session is not None:
+         raise ValueError("strategy books are owned by the active service session")
+--- a/backtrader/brokers/btapibroker/_broker_fills.py
++++ b/backtrader/brokers/btapibroker/_broker_fills.py
+@@ -10,8 +10,8 @@
+ import collections
+ import math
+ import weakref
++from collections.abc import MutableMapping
+ from decimal import Decimal
+-from collections.abc import MutableMapping
+ from typing import Any
+ 
+ from ...position import normalize_position_side
+--- a/backtrader/brokers/btapibroker/_broker_projection.py
++++ b/backtrader/brokers/btapibroker/_broker_projection.py
+@@ -2,6 +2,7 @@
+ """Unified bt_api_py-backed live broker."""
+ 
+ from __future__ import annotations
++
+ import collections
+ import threading
+ import time
+@@ -13,24 +14,19 @@
+ from ...order import OrderBase
+ from ...position import Position, normalize_position_mode
+ from ...utils.redaction import redact_diagnostic as _redact_diagnostic  # noqa: F401
+-from .service_execution_adapter import ServiceExecutionReadError  # noqa: F401
++from . import _broker_account_positions as _account_positions
++from . import _broker_account_reads, _broker_commands
++from . import _broker_fills as _broker_fills
++from . import _broker_lifecycle as _broker_lifecycle
++from . import _broker_managed as _broker_managed
++from . import _broker_recovery_control, _broker_rules, _broker_updates
+ from . import _btapi_reconciliation as _reconciliation  # noqa: F401
++from ._broker_fills import _MAX_APPLIED_FILL_FEES, _BoundedAppliedFillFees
++from ._broker_logging import _safe_log  # same logging contract
++from ._broker_logging import _LOGGING_HEALTH
+ from ._btapi_owner_fence import finish_dispatch_lease as _finish_owner_lease  # noqa: F401
+ from ._btapi_owner_fence import lease_outcome_for_error as _owner_lease_error_outcome  # noqa: F401
+-from . import _broker_account_positions as _account_positions
+-from . import _broker_account_reads
+-from . import _broker_rules
+-from . import _broker_updates
+-from . import _broker_recovery_control
+-from . import _broker_commands
+-from . import _broker_lifecycle as _broker_lifecycle
+-from . import _broker_managed as _broker_managed
+-from . import _broker_fills as _broker_fills
+-from ._broker_fills import _BoundedAppliedFillFees
+-from ._broker_fills import _MAX_APPLIED_FILL_FEES
+-from ._broker_logging import _safe_log  # same logging contract
+-
+-from ._broker_logging import _LOGGING_HEALTH
++from .service_execution_adapter import ServiceExecutionReadError  # noqa: F401
+ 
+ 
+ class _OrderCorrelationUnavailableError(RuntimeError):
+--- a/backtrader/brokers/btapibroker/_broker_rules.py
++++ b/backtrader/brokers/btapibroker/_broker_rules.py
+@@ -9,13 +9,13 @@
+ 
+ from decimal import Decimal
+ 
+-from . import _btapi_reconciliation as _reconciliation
+ from ...position import (
+     POSITION_MODE_DUAL_SIDE,
+     normalize_order_position_meta,
+     normalize_position_mode,
+ )
+ from ...utils.redaction import redact_diagnostic as _redact_diagnostic
++from . import _btapi_reconciliation as _reconciliation
+ from ._broker_logging import _safe_log
+ 
+ 
+--- a/backtrader/brokers/btapibroker/_btapi_direct_mode.py
++++ b/backtrader/brokers/btapibroker/_btapi_direct_mode.py
+@@ -36,15 +36,17 @@
+ 
+ from ...order import Order
+ from ...utils.log_message import get_logger, throttled_warning
+-from . import _direct_helpers
++from . import (
++    _direct_calendar_permissions,
++    _direct_day_switch,
++    _direct_execution_projection,
++    _direct_fills_gaps,
++    _direct_helpers,
++    _direct_recovery,
++    _direct_settlement,
++)
++from . import _direct_stop as _stop_workflow
+ from . import _direct_waiting
+-from . import _direct_recovery
+-from . import _direct_day_switch
+-from . import _direct_fills_gaps
+-from . import _direct_calendar_permissions
+-from . import _direct_settlement
+-from . import _direct_execution_projection
+-from . import _direct_stop as _stop_workflow
+ from ._direct_recovery import DirectModeError
+ 
+ _log = get_logger(__name__)
+--- a/backtrader/brokers/btapibroker/_btapi_gateway_notifications.py
++++ b/backtrader/brokers/btapibroker/_btapi_gateway_notifications.py
+@@ -213,6 +213,7 @@
+ 
+ def bind_gateway_notification_state(broker, strategy, *, host, data_by_ref, orders_by_key):
+     from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
++
+     from ...strategy import Strategy
+ 
+     if (
+--- a/backtrader/brokers/btapibroker/_btapi_gateway_projection.py
++++ b/backtrader/brokers/btapibroker/_btapi_gateway_projection.py
+@@ -9,8 +9,8 @@
+ from __future__ import annotations
+ 
+ import datetime as dt
++import inspect
+ import json
+-import inspect
+ import math
+ from collections import deque
+ from collections.abc import Mapping
+@@ -20,22 +20,22 @@
+ from backtrader.broker import BrokerBase
+ from backtrader.comminfo import (
+     CommInfoBase,
++    ComminfoDC,
++    ComminfoFundingRate,
++    ComminfoFuturesFixed,
++    ComminfoFuturesInverse,
++    ComminfoFuturesMixed,
++    ComminfoFuturesPercent,
+     CommissionInfo,
+-    ComminfoDC,
+-    ComminfoFuturesPercent,
+-    ComminfoFuturesMixed,
+-    ComminfoFuturesInverse,
+-    ComminfoFuturesFixed,
+-    ComminfoFundingRate,
+ )
+ from backtrader.commissions import (
+     CommInfo,
+     CommInfoFutures,
++    CommInfoFuturesFixed,
+     CommInfoFuturesPerc,
+-    CommInfoFuturesFixed,
+     CommInfoStocks,
++    CommInfoStocksFixed,
+     CommInfoStocksPerc,
+-    CommInfoStocksFixed,
+ )
+ from backtrader.feed import DataBase
+ from backtrader.order import BuyOrder, OrderData, OrderExecutionBit, SellOrder
+@@ -970,8 +970,9 @@
+ 
+ 
+ def _bounded(snapshot):
++    from bt_api_runtime.strategy_state._common import ensure_no_secret_keys
++
+     from backtrader.brokers.btapi_state import _require_runtime_state
+-    from bt_api_runtime.strategy_state._common import ensure_no_secret_keys
+ 
+     _require_runtime_state()
+     count = 0
+--- a/backtrader/brokers/btapibroker/_btapi_gateway_stream.py
++++ b/backtrader/brokers/btapibroker/_btapi_gateway_stream.py
+@@ -20,8 +20,7 @@
+ 
+ from ...utils.dateintern import date2num
+ from ...utils.log_message import get_logger
+-from . import _gateway_observations
+-from . import _gateway_workflows
++from . import _gateway_observations, _gateway_workflows
+ 
+ _logger = get_logger(__name__)
+ 
+@@ -127,13 +126,14 @@
+     sequence=None,
+ ):
+     """Bind a real SDK facade and its exact durable host to one strategy."""
++    from bt_api_base.market_protocol import MarketInstrumentKey
+     from bt_api_py.gateway_api import GatewayBtApi
+     from bt_api_py.gateway_execution_stream_client import GatewayExecutionStreamClient
+     from bt_api_py.gateway_execution_time import GatewayExecutionTimePolicy
+-    from bt_api_base.market_protocol import MarketInstrumentKey
++    from bt_api_runtime.strategy_state.sequence import SequenceAllocator
++
+     from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+     from backtrader.brokers.btapi_state.order_ref import restore_sequence_ref_basis
+-    from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+ 
+     if broker.__dict__.get("_gateway_stream_binding") is not None:
+         _fail("ALREADY_BOUND")
+@@ -311,8 +311,9 @@
+         return broker._market_data_only_submit(order)
+     from bt_api_py._contracts.models import OrderRequest, OrderType, Side
+     from bt_api_py.gateway_direct_client import build_gateway_order_intent
++
++    from ...order import Order
+     from ._btapi_gateway_projection import capture_framework_state
+-    from ...order import Order
+ 
+     binding = broker._gateway_stream_binding
+     if binding is None:
+--- a/backtrader/brokers/btapibroker/_direct_calendar_permissions.py
++++ b/backtrader/brokers/btapibroker/_direct_calendar_permissions.py
+@@ -11,7 +11,6 @@
+ from typing import Any, Dict, List, Optional, Tuple
+ 
+ from ...order import Order
+-
+ from ...utils.log_message import get_logger, throttled_warning
+ from ._direct_helpers import (
+     _calendar_instant_text,
+--- a/backtrader/brokers/btapibroker/_direct_execution_projection.py
++++ b/backtrader/brokers/btapibroker/_direct_execution_projection.py
+@@ -14,8 +14,9 @@
+ 
+ from ...order import Order
+ from ...utils.log_message import get_logger, throttled_warning
+-from ._direct_helpers import _exact_execution, _exact_leg_update, _qty_sum
+ from ._direct_fills_gaps import (
++    _order_binding_view,
++    _order_execution_view,
+     _projection_begin,
+     _projection_binding,
+     _projection_end,
+@@ -25,12 +26,11 @@
+     _queued_projection_notice,
+     _remember_applied_key,
+     _routed_delta_key,
+-    _order_execution_view,
+-    _order_binding_view,
+     _symbol_view,
+     _target_order_view,
+     _target_symbol_view,
+ )
++from ._direct_helpers import _exact_execution, _exact_leg_update, _qty_sum
+ 
+ _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
+ _SPLIT_VENUES = frozenset(("SHFE", "INE"))
+--- a/backtrader/brokers/btapibroker/_direct_stop.py
++++ b/backtrader/brokers/btapibroker/_direct_stop.py
+@@ -13,8 +13,8 @@
+ 
+ from ...order import BuyOrder, Order, SellOrder
+ from ...utils.log_message import get_logger
++from ._direct_fills_gaps import _projection_fence_blocks
+ from ._direct_helpers import _num, _qty_sum, identity_keys
+-from ._direct_fills_gaps import _projection_fence_blocks
+ 
+ _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
+ _CLOSE_OFFSETS = frozenset(("close", "close_today", "close_yesterday"))
+--- a/backtrader/brokers/btapibroker/_execution_routing_apply.py
++++ b/backtrader/brokers/btapibroker/_execution_routing_apply.py
+@@ -44,6 +44,7 @@
+ from dataclasses import dataclass, field
+ from decimal import Decimal
+ 
++from ...order import Order
+ from ._execution_parent_projection import (
+     ExecutionParentProjection,
+     ExecutionParentProjectionError,
+@@ -51,7 +52,6 @@
+     PositionDelta,
+     order_binding,
+ )
+-from ...order import Order
+ 
+ SCHEMA = "execution.parent_projection_apply/v1"
+ 
+--- a/backtrader/brokers/btapibroker/_gateway_observations.py
++++ b/backtrader/brokers/btapibroker/_gateway_observations.py
+@@ -159,8 +159,7 @@
+ def _gateway_require_trade_qualification(broker, data, instrument):
+     """Ask the exact Gateway feed to qualify its latest delivered live tick."""
+     from ...feed import DataClone
+-    from ...feeds.btapifeed.base_btapi_feed import BaseBtApiFeed
+-    from ...feeds.btapifeed.base_btapi_feed import FeedTradeQualification
++    from ...feeds.btapifeed.base_btapi_feed import BaseBtApiFeed, FeedTradeQualification
+     from ...feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
+ 
+     source = data.data if isinstance(data, DataClone) else data
+--- a/backtrader/brokers/btapibroker/_gateway_workflows.py
++++ b/backtrader/brokers/btapibroker/_gateway_workflows.py
+@@ -16,7 +16,7 @@
+ from decimal import Decimal
+ 
+ from ...utils.log_message import get_logger
+-from ._gateway_observations import GatewayExecutionStreamError, _TradeFactEntry, _fail
++from ._gateway_observations import GatewayExecutionStreamError, _fail, _TradeFactEntry
+ 
+ _DISPATCH_RECHECK_SECONDS = 2.0
+ 
+@@ -602,10 +602,10 @@
+ 
+ def _gateway_stream_event_binding(broker, binding, event, order):
+     from bt_api_base.direct_write_protocol import DirectExecutionEventKind
++
+     from backtrader.brokers.btapi_state.gateway_execution_state import (
+         verify_gateway_trade_attribution,
+     )
+-
+     from backtrader.brokers.btapi_state.gateway_order_state import GatewayDelegatedCommandRecord
+ 
+     intent, record, request = broker._gateway_stream_order(binding, event.request_key, order)
+--- a/backtrader/brokers/btapibroker/_service_execution_recovery.py
++++ b/backtrader/brokers/btapibroker/_service_execution_recovery.py
+@@ -6,10 +6,10 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
++import json
+ from collections.abc import Callable, Mapping
+ from copy import deepcopy
+-import hashlib
+-import json
+ from typing import Any, Optional
+ 
+ from ...stores.btapistore.managed_execution import ManagedExecutionAdapterError
+--- a/backtrader/brokers/btapibroker/base_btapi_broker.py
++++ b/backtrader/brokers/btapibroker/base_btapi_broker.py
+@@ -11,19 +11,20 @@
+ from collections.abc import Mapping
+ from typing import Any, Dict, FrozenSet, Optional, Tuple
+ 
+-from ...broker import BrokerBase
+-from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
+-from ._btapi_direct_mode import direct_params
+ import backtrader.brokers.btapibroker._broker_projection as _broker_projection
++import backtrader.brokers.btapibroker._btapi_gateway_events as _gateway_events
++import backtrader.brokers.btapibroker._btapi_gateway_notifications as _gateway_notifications
++import backtrader.brokers.btapibroker._btapi_gateway_stream as _gateway_stream
+ import backtrader.brokers.btapibroker._btapi_owner_fence as _owner_fence
+ import backtrader.brokers.btapibroker._btapi_reconciliation as _reconciliation
+ import backtrader.brokers.btapibroker._btapi_recovery as _recovery
+ import backtrader.brokers.btapibroker._btapi_strategy_events as _strategy_events
+ import backtrader.brokers.btapibroker._btapi_strategy_events as _ledger_events
+ import backtrader.brokers.btapibroker._btapi_strategy_ledger as _strategy_ledger
+-import backtrader.brokers.btapibroker._btapi_gateway_events as _gateway_events
+-import backtrader.brokers.btapibroker._btapi_gateway_stream as _gateway_stream
+-import backtrader.brokers.btapibroker._btapi_gateway_notifications as _gateway_notifications
++
++from ...broker import BrokerBase
++from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
++from ._btapi_direct_mode import direct_params
+ 
+ __all__ = [
+     "CANONICAL_SHUTDOWN_OUTCOMES",
+--- a/backtrader/brokers/btapibroker/journal_ports.py
++++ b/backtrader/brokers/btapibroker/journal_ports.py
+@@ -15,15 +15,17 @@
+     ExecutionJournalError,
+     ExecutionJournalPorts,
+     ExecutionJournalProviderAuthority,
+-    bind_execution_journal_ports as _bind_execution_journal_ports,
+-    build_execution_journal_ports as _build_execution_journal_ports,
++)
++from bt_api_py.execution import bind_execution_journal_ports as _bind_execution_journal_ports
++from bt_api_py.execution import build_execution_journal_ports as _build_execution_journal_ports
++from bt_api_py.execution import (
+     configure_execution_journal_ports as _configure_execution_journal_ports,
+-    new_execution_journal as _new_execution_journal,
+ )
+-from bt_api_py.fee_pair_facts_journal_port import FeePairFactsJournalPort
++from bt_api_py.execution import new_execution_journal as _new_execution_journal
+ from bt_api_py.factor_position_attribution import (
+     FactorPositionAttributionJournalPort,
+ )
++from bt_api_py.fee_pair_facts_journal_port import FeePairFactsJournalPort
+ 
+ __all__ = [
+     "BacktraderFeePairFactsJournalPort",
+--- a/backtrader/brokers/btapibroker/run_status.py
++++ b/backtrader/brokers/btapibroker/run_status.py
+@@ -4,11 +4,11 @@
+ database or file I/O and do not confer execution authority.
+ """
+ 
++import math
++import re
+ from collections.abc import Mapping
+ from types import MappingProxyType
+ from typing import Any, Optional, Tuple, cast
+-import math
+-import re
+ 
+ _CODE_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
+ _SECRET_MARKERS = (
+--- a/backtrader/brokers/btapibroker/service_execution_adapter.py
++++ b/backtrader/brokers/btapibroker/service_execution_adapter.py
+@@ -28,7 +28,9 @@
+ 
+ from ._service_execution_recovery import (
+     ServiceExecutionAdapterError as ServiceExecutionAdapterError,
+-    ServiceExecutionReadError as ServiceExecutionReadError,
++)
++from ._service_execution_recovery import ServiceExecutionReadError as ServiceExecutionReadError
++from ._service_execution_recovery import (
+     ServiceExecutionRecoveryMixin,
+     _data_name,
+     _order_recovery_binding,
+--- a/backtrader/brokers/btapibroker/service_recovery_attestation.py
++++ b/backtrader/brokers/btapibroker/service_recovery_attestation.py
+@@ -287,6 +287,7 @@
+     ):
+         return False
+     from bt_api_py.service_recovery import is_strategy_position_ref
++
+     from ._service_execution_recovery import _position_owner_payload_matches
+ 
+     owner = context.get("position_owner")
+--- a/backtrader/brokers/direct_btapi_broker.py
++++ b/backtrader/brokers/direct_btapi_broker.py
+@@ -12,13 +12,13 @@
+ 
+ from ..errors import LiveCompositionError
+ from ..stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
++from .btapibroker import _btapi_direct_mode as _direct_impl
++from .btapibroker._btapi_direct_mode import direct_params
+ from .btapibroker.base_btapi_broker import (
+     SHARED_BTAPI_BROKER_PARAMS,
++    BaseBtApiBroker,
+     normalize_shutdown_summary,
+ )
+-from .btapibroker._btapi_direct_mode import direct_params
+-from .btapibroker import _btapi_direct_mode as _direct_impl
+-from .btapibroker.base_btapi_broker import BaseBtApiBroker
+ 
+ __all__ = ["DirectBtApiBroker"]
+ 
+--- a/backtrader/brokers/gateway_btapi_broker.py
++++ b/backtrader/brokers/gateway_btapi_broker.py
+@@ -35,9 +35,9 @@
+ from .btapibroker.base_btapi_broker import (
+     DIRECT_ONLY_BROKER_PARAM_NAMES,
+     SHARED_BTAPI_BROKER_PARAMS,
++    BaseBtApiBroker,
+     normalize_shutdown_summary,
+ )
+-from .btapibroker.base_btapi_broker import BaseBtApiBroker
+ 
+ __all__ = ["GatewayBtApiBroker"]
+ 
+--- a/backtrader/brokers/matching/exchange.py
++++ b/backtrader/brokers/matching/exchange.py
+@@ -6,9 +6,9 @@
+ matching core.
+ """
+ 
++import copy
+ from dataclasses import dataclass, field
+ from enum import Enum
+-import copy
+ 
+ from backtrader.order import Order
+ 
+--- a/backtrader/brokers/tickbroker.py
++++ b/backtrader/brokers/tickbroker.py
+@@ -27,10 +27,10 @@
+ from backtrader.order import BuyOrder, Order, SellOrder
+ from backtrader.parameters import ParameterDescriptor
+ from backtrader.position import (
+-    Position,
+     POSITION_MODE_DUAL_SIDE,
+     POSITION_SIDE_LONG,
+     POSITION_SIDE_SHORT,
++    Position,
+     normalize_order_position_meta,
+     normalize_position_mode,
+     normalize_position_side,
+--- a/backtrader/events.py
++++ b/backtrader/events.py
+@@ -24,13 +24,13 @@
+         assert tick.event_type == 'tick'
+ """
+ 
++import datetime as _dt
++import math
+ import os
+-import math
+ import time
+ import uuid
+ from abc import ABC, abstractmethod
+ from dataclasses import asdict, dataclass, field
+-import datetime as _dt
+ from enum import IntFlag
+ from typing import Any, List, Optional, Tuple, cast
+ 
+--- a/backtrader/feeds/__init__.py
++++ b/backtrader/feeds/__init__.py
+@@ -31,17 +31,17 @@
+ from .chainer import Chainer as Chainer
+ from .cryptohftdata import CryptoHFTData as CryptoHFTData
+ from .csvgeneric import *
++from .event_feed import EventFeed as EventFeed
+ from .influxfeed import *
+ from .mixed_channel import MixedChannel as MixedChannel
+ from .mixed_channel import build_mixed_channel as build_mixed_channel
+-from .event_feed import EventFeed as EventFeed
+-from .tickfeed import TickFeed as TickFeed
+ from .mixfeed import MixFeed as MixFeed
+ from .mt4csv import *
+ from .pandafeed import *
+ from .quandl import *
+ from .rollover import RollOver as RollOver
+ from .sierrachart import *
++from .tickfeed import TickFeed as TickFeed
+ from .vchart import *
+ from .vchartcsv import *
+ from .vchartfile import VChartFile as VChartFile
+--- a/backtrader/feeds/btapifeed/_barrier_quotes.py
++++ b/backtrader/feeds/btapifeed/_barrier_quotes.py
+@@ -8,8 +8,9 @@
+ 
+ import math
+ from collections.abc import Mapping
+-from typing import Any, Dict, Optional, TYPE_CHECKING
+-
++from typing import TYPE_CHECKING, Any, Dict, Optional
++
++from ._barrier_clock import _freeze
+ from ._barrier_primitives import (
+     _MISSING,
+     _alias,
+@@ -18,7 +19,6 @@
+     _time_is_explicitly_aware,
+     _value,
+ )
+-from ._barrier_clock import _freeze
+ 
+ if TYPE_CHECKING:
+     from .barrier import BarEvidence, QuoteCutoffResult
+--- a/backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py
++++ b/backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py
+@@ -12,25 +12,25 @@
+ import time as _time
+ from dataclasses import replace
+ 
+-from ._btapi_feed_flags import (
+-    _SHANGHAI,
+-    _UTC,
+-)
++from ...utils.log_message import get_logger
+ from ._btapi_feed_calendar import (
++    _CALENDAR_WINDOW_MAX_DAYS,
+     FeedGatewayCalendarBinding,
+     FeedGatewayCalendarRangePolicy,
+     FeedTradingCalendarState,
+     FeedTradingSession,
+     FeedTradingWindowGap,
+     FeedTradingWindows,
+-    _CALENDAR_WINDOW_MAX_DAYS,
++    _bounded_calendar_reason,
+     _FeedCalendarBinding,
+     _FeedGatewayQuery,
+     _FeedGatewayWindow,
+-    _bounded_calendar_reason,
+     _retained_coverage_end,
+ )
+-from ...utils.log_message import get_logger
++from ._btapi_feed_flags import (
++    _SHANGHAI,
++    _UTC,
++)
+ 
+ logger = get_logger(__name__)
+ 
+@@ -802,16 +802,16 @@
+     is no exact instrument to put in the SDK result and ValueError is raised.
+     An existing binding that becomes invalid returns SDK UNAVAILABLE.
+     """
++    from ...stores.btapistore.base_btapi_store import BaseBtApiStore
++    from ...stores.btapistore.btapistore import BtApiStore
+     from ...stores.btapistore.gateway_instrument_status import (
+         detached_instrument,
+         detached_result,
+         unavailable,
+         validate_timeout,
+     )
++    from ...stores.direct_btapi_store import DirectBtApiStore
+     from .gateway_market_adapter import GatewayMarketAdapter
+-    from ...stores.btapistore.base_btapi_store import BaseBtApiStore
+-    from ...stores.btapistore.btapistore import BtApiStore
+-    from ...stores.direct_btapi_store import DirectBtApiStore
+ 
+     timeout = validate_timeout(timeout_seconds)
+     adapter = feed.__dict__.get("_gateway_market_adapter")
+--- a/backtrader/feeds/btapifeed/_btapi_feed_health.py
++++ b/backtrader/feeds/btapifeed/_btapi_feed_health.py
+@@ -14,26 +14,25 @@
+ from collections.abc import Mapping
+ from types import SimpleNamespace
+ 
++from ...dataseries import TimeFrame
++from ...utils import date2num
++from ...utils.bar_projection import normalize_bar as _normalize_bar
++from ...utils.log_message import get_logger, throttled_warning
++from ...utils.redaction import redact_diagnostic as _redact_diagnostic
++from ._btapi_cohort import _tick_value
+ from ._btapi_feed_flags import (
+-    FeedLineBarQuality,
+     _ATTESTED_CONTINUITY,
+     _BAR_HEALTH_MISSING,
+-    FeedTradeQualification,
++    _LOGGING_HEALTH,
+     _UNHEALTHY_CONTINUITY,
+     _UTC,
++    FeedLineBarQuality,
++    FeedTradeQualification,
+     _safe_log,
+-    _LOGGING_HEALTH,
+     _separates_trade_qualification,
+     _tick_continuity,
+ )
+-from ._btapi_cohort import _tick_value
+-from ...utils.log_message import throttled_warning
+ from ._btapi_feed_time import _as_utc_datetime, _set_tick_value
+-from ...dataseries import TimeFrame
+-from ...utils import date2num
+-from ...utils.bar_projection import normalize_bar as _normalize_bar
+-from ...utils.redaction import redact_diagnostic as _redact_diagnostic
+-from ...utils.log_message import get_logger
+ 
+ logger = get_logger("backtrader.feeds.btapifeed.base_btapi_feed")
+ 
+@@ -496,6 +495,7 @@
+ def gateway_trade_qualification(feed, *, expected_store, expected_instrument):
+     """Qualify only the Gateway Feed bound to this Store and instrument."""
+     from dataclasses import replace
++
+     from .gateway_market_adapter import GatewayMarketAdapter
+ 
+     adapter = feed.__dict__.get("_gateway_market_adapter")
+--- a/backtrader/feeds/btapifeed/_btapi_feed_ticks.py
++++ b/backtrader/feeds/btapifeed/_btapi_feed_ticks.py
+@@ -15,6 +15,13 @@
+ import time as _time
+ from types import MappingProxyType, SimpleNamespace
+ 
++from ...channel import EventPriority
++from ...dataseries import TimeFrame
++from ...events import BarEvent
++from ...utils import date2num
++from ...utils.bar_projection import normalize_bar as _normalize_bar
++from ...utils.log_message import get_logger
++from ._btapi_cohort import _COHORT_MISSING, _LIVE_COHORT_EXTRA_LINES, _tick_value
+ from ._btapi_feed_flags import (
+     _ATTESTED_CONTINUITY,
+     _BAR_CONSTRUCTION_TICK_FLAGS,
+@@ -41,7 +48,6 @@
+     _tick_mark_source,
+     _tick_timestamp,
+ )
+-from ._btapi_cohort import _COHORT_MISSING, _LIVE_COHORT_EXTRA_LINES, _tick_value
+ from .barrier import BarEvidence
+ from .market_tick_adapter import (
+     MarketTickAdapterError,
+@@ -49,12 +55,6 @@
+     ingest_market_tick_event,
+     qualify_market_tick_event,
+ )
+-from ...utils import date2num
+-from ...utils.bar_projection import normalize_bar as _normalize_bar
+-from ...dataseries import TimeFrame
+-from ...channel import EventPriority
+-from ...events import BarEvent
+-from ...utils.log_message import get_logger
+ 
+ logger = get_logger(__name__)
+ 
+--- a/backtrader/feeds/btapifeed/_calendar_query_port.py
++++ b/backtrader/feeds/btapifeed/_calendar_query_port.py
+@@ -12,6 +12,7 @@
+ 
+ from collections.abc import Mapping
+ from typing import Any, Dict, Optional, Tuple
++
+ from typing_extensions import Protocol, runtime_checkable
+ 
+ from ...errors import LiveCompositionError
+--- a/backtrader/feeds/btapifeed/_market_source_port.py
++++ b/backtrader/feeds/btapifeed/_market_source_port.py
+@@ -12,6 +12,7 @@
+ from __future__ import annotations
+ 
+ from typing import Any, Optional, Tuple
++
+ from typing_extensions import Protocol, runtime_checkable
+ 
+ __all__ = [
+--- a/backtrader/feeds/btapifeed/barrier.py
++++ b/backtrader/feeds/btapifeed/barrier.py
+@@ -24,6 +24,7 @@
+ from typing import Any, Deque, Dict, Iterable, List, Optional, Tuple
+ 
+ from . import _barrier_primitives  # noqa: F401
++from ._barrier_clock import ClockMapping, _freeze, _json_safe
+ from ._barrier_primitives import (  # noqa: F401
+     _alias,
+     _bar_seal_monotonic,
+@@ -38,7 +39,6 @@
+     _valid_trading_day,
+     _value,
+ )
+-from ._barrier_clock import ClockMapping, _freeze, _json_safe
+ 
+ logger = _barrier_primitives.logger
+ _MAX_ABS_NUMBER = _barrier_primitives._MAX_ABS_NUMBER
+--- a/backtrader/feeds/btapifeed/base_btapi_feed.py
++++ b/backtrader/feeds/btapifeed/base_btapi_feed.py
+@@ -17,45 +17,52 @@
+ 
+ from __future__ import annotations
+ 
+-from typing import Any, Optional
+-
+-from ...errors import LiveCompositionError
+-from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
+-from ._btapi_cohort import LiveBarCohortFeedMixin
+-from ._calendar_query_port import CalendarQueryPort
+-from ._market_source_port import MarketSourcePort
+-from ..livefeed import LiveFeedBase
+-
+ # ---------------------------------------------------------------------------
+ # BtApiFeed implementation (moved from btapifeed.py, iteration 77 G3a/I77-20)
+ # ---------------------------------------------------------------------------
+ import collections
+ import threading
+ import time as _time
++from typing import Any, Optional
++
++import backtrader.feeds.btapifeed._btapi_feed_calendar_methods as _calendar_methods
++import backtrader.feeds.btapifeed._btapi_feed_health as _feed_health
++import backtrader.feeds.btapifeed._btapi_feed_ticks as _feed_ticks
+ 
+ from ...channel import Event
+ from ...dataseries import TimeFrame
++from ...errors import LiveCompositionError
++from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
+ from ...utils.bar_projection import normalize_bar as _normalize_bar  # noqa: F401
++from ...utils.log_message import get_logger
+ from ...utils.redaction import redact_diagnostic as _redact_diagnostic  # noqa: F401
+-from ...utils.log_message import get_logger
+-from .barrier import BarEvidence  # noqa: F401
+-from .market_tick_adapter import (  # noqa: F401
+-    MarketTickAdapterError,
+-    adapt_market_tick_event,
+-    ingest_market_tick_event,
+-    qualify_market_tick_event,
+-)
++from ..livefeed import LiveFeedBase
+ from ._btapi_cohort import (
+     _COHORT_MISSING,
+     _LIVE_COHORT_EXTRA_LINES,
++    LiveBarCohortFeedMixin,
++)
++from ._btapi_feed_calendar import (  # noqa: F401
++    _CALENDAR_REASON_CODES,
++    _CALENDAR_WINDOW_MAX_DAYS,
++    _UNBOUND_CALENDAR,
++    FeedGatewayCalendarBinding,
++    FeedGatewayCalendarRangePolicy,
++    FeedTradingCalendarState,
++    FeedTradingSession,
++    FeedTradingWindowGap,
++    FeedTradingWindows,
++    _bounded_calendar_reason,
++    _FeedCalendarBinding,
++    _FeedGatewayQuery,
++    _FeedGatewayWindow,
++    _retained_coverage_end,
+ )
+ 
+ # Tick-quality flags, qualification DTOs and shared time helpers were moved to
+ # sibling modules (iteration 77 G3a/I77-20); every original name is re-exported
+ # here unchanged so existing callers keep a single import surface.
+ from ._btapi_feed_flags import (  # noqa: F401
+-    FeedLineBarQuality,
+-    FeedTradeQualification,
+     _ATTESTED_CONTINUITY,
+     _BAR_CONSTRUCTION_TICK_FLAGS,
+     _BAR_HEALTH_MISSING,
+@@ -71,6 +78,8 @@
+     _UTC,
+     _VOLUME_ACCOUNTING_TICK_FLAGS,
+     _VOLUME_INCOMPLETE_BAR_FLAGS,
++    FeedLineBarQuality,
++    FeedTradeQualification,
+     _data_quality_flags,
+     _limit_locked_side,
+     _quote_warning_flags,
+@@ -78,22 +87,6 @@
+     _separates_trade_qualification,
+     _tick_continuity,
+     _trade_only_flags,
+-)
+-from ._btapi_feed_calendar import (  # noqa: F401
+-    FeedGatewayCalendarBinding,
+-    FeedGatewayCalendarRangePolicy,
+-    FeedTradingCalendarState,
+-    FeedTradingSession,
+-    FeedTradingWindowGap,
+-    FeedTradingWindows,
+-    _CALENDAR_REASON_CODES,
+-    _CALENDAR_WINDOW_MAX_DAYS,
+-    _FeedCalendarBinding,
+-    _FeedGatewayQuery,
+-    _FeedGatewayWindow,
+-    _UNBOUND_CALENDAR,
+-    _bounded_calendar_reason,
+-    _retained_coverage_end,
+ )
+ from ._btapi_feed_time import (  # noqa: F401
+     _as_utc_datetime,
+@@ -108,10 +101,15 @@
+     _tick_mark_source,
+     _tick_timestamp,
+ )
+-
+-import backtrader.feeds.btapifeed._btapi_feed_calendar_methods as _calendar_methods
+-import backtrader.feeds.btapifeed._btapi_feed_health as _feed_health
+-import backtrader.feeds.btapifeed._btapi_feed_ticks as _feed_ticks
++from ._calendar_query_port import CalendarQueryPort
++from ._market_source_port import MarketSourcePort
++from .barrier import BarEvidence  # noqa: F401
++from .market_tick_adapter import (  # noqa: F401
++    MarketTickAdapterError,
++    adapt_market_tick_event,
++    ingest_market_tick_event,
++    qualify_market_tick_event,
++)
+ 
+ __all__ = [
+     "BaseBtApiFeed",
+--- a/backtrader/feeds/btapifeed/market_factor_source.py
++++ b/backtrader/feeds/btapifeed/market_factor_source.py
+@@ -16,10 +16,10 @@
+ from types import MappingProxyType
+ from typing import Any, Dict, Mapping, Optional, Set
+ 
+-from ...futures import ProductKey
+ from ...futures import (
+     CommonMinuteGrid,
+     ExchangeSessionCalendar,
++    ProductKey,
+     ProductTradingDaySessions,
+     SessionSlotEvidence,
+ )
+--- a/backtrader/feeds/btapifeed/market_tick_adapter.py
++++ b/backtrader/feeds/btapifeed/market_tick_adapter.py
+@@ -71,11 +71,11 @@
+ def _load_market_tick_types():
+     try:
+         from bt_api_py.market_tick_contracts import (
++            MARKET_TICK_SCHEMA,
++            MARKET_TICK_SCHEMA_VERSION,
+             MarketClockQuality,
+             MarketFreshnessStatus,
+             MarketTickEvent,
+-            MARKET_TICK_SCHEMA,
+-            MARKET_TICK_SCHEMA_VERSION,
+         )
+     except (ImportError, AttributeError) as exc:
+         raise MarketTickAdapterError("MARKET_TICK_API_UNAVAILABLE") from exc
+--- a/backtrader/feeds/btapifeed/replay_btapi_feed.py
++++ b/backtrader/feeds/btapifeed/replay_btapi_feed.py
+@@ -10,8 +10,8 @@
+ import datetime as _dt
+ from typing import Any, Optional
+ 
++from ...dataseries import TimeFrame
+ from ...errors import LiveCompositionError
+-from ...dataseries import TimeFrame
+ from ...utils import date2num
+ from ..livefeed import LiveFeedBase
+ from .replay_market_adapter import ReplayMarketTickAdapter
+--- a/backtrader/feeds/btapifeed/replay_market_adapter.py
++++ b/backtrader/feeds/btapifeed/replay_market_adapter.py
+@@ -30,13 +30,13 @@
+     try:
+         from bt_api_py.replay_market_contracts import (
+             REPLAY_MARKET_TICK_SCHEMA_VERSION_TEXT,
++            MarketInstrumentKey,
+             ReplayMarketMode,
+             ReplayMarketPollStatus,
+             ReplayMarketTickEvent,
+             ReplayMarketTickPollResult,
+             ReplayMarketTickPort,
+             ReplayVolumeSemantics,
+-            MarketInstrumentKey,
+         )
+     except (ImportError, ModuleNotFoundError) as exc:
+         raise ReplayMarketAdapterError("REPLAY_CONTRACT_UNAVAILABLE") from exc
+--- a/backtrader/feeds/event_feed.py
++++ b/backtrader/feeds/event_feed.py
+@@ -1,8 +1,8 @@
+ """Base iteration-75 event feed implementing the pull protocol."""
+ 
+-from .. import errors
+ from datetime import datetime, timezone
+ 
++from .. import errors
+ from ..feed import DataBase
+ from ..utils import date2num
+ 
+--- a/backtrader/futures/__init__.py
++++ b/backtrader/futures/__init__.py
+@@ -1,4 +1,31 @@
+ """Futures strategy decisions, models, and Backtrader projections."""
++
++from bt_api_py.futures_selection import (
++    DEFAULT_MAIN_CONTRACT_POLICY,
++    EXCLUSION_REASON_NO_LISTED_CONTRACTS,
++    FUTURES_MARKET_SNAPSHOT_EQUAL_WEIGHT_POLICY,
++    LEGACY_PREVIOUS_COMPLETE_DAY_EOD_OI_POLICY,
++    LEGACY_PREVIOUS_COMPLETE_DAY_EOD_OI_V1,
++    RANKING_MODE_FUTURES_MARKET_SNAPSHOT,
++    RANKING_MODE_LEGACY_PRIOR_DAY_OI,
++    CalendarEvidence,
++    ContractAssessment,
++    ExchangeTradingCalendar,
++    ExchangeTradingDay,
++    FuturesContractRecord,
++    MainContractManifest,
++    MainContractMarketCoverage,
++    MainContractPolicy,
++    MainContractRankingSnapshot,
++    MainContractSelectionBlocked,
++    ProductKey,
++    ProductRankingCoverage,
++    ProductSelection,
++    RolloverBoundaryEvidence,
++    TradingCalendarContractError,
++    TradingDayReference,
++    select_main_contracts,
++)
+ 
+ from .bundle import (
+     SelectionBundleInputError,
+@@ -30,31 +57,6 @@
+     find_planned_common_minute,
+     iter_common_minute_windows,
+ )
+-from bt_api_py.futures_selection import (
+-    CalendarEvidence,
+-    ContractAssessment,
+-    DEFAULT_MAIN_CONTRACT_POLICY,
+-    EXCLUSION_REASON_NO_LISTED_CONTRACTS,
+-    ExchangeTradingCalendar,
+-    ExchangeTradingDay,
+-    FUTURES_MARKET_SNAPSHOT_EQUAL_WEIGHT_POLICY,
+-    FuturesContractRecord,
+-    LEGACY_PREVIOUS_COMPLETE_DAY_EOD_OI_POLICY,
+-    LEGACY_PREVIOUS_COMPLETE_DAY_EOD_OI_V1,
+-    MainContractManifest,
+-    MainContractMarketCoverage,
+-    MainContractPolicy,
+-    MainContractRankingSnapshot,
+-    MainContractSelectionBlocked,
+-    ProductKey,
+-    ProductRankingCoverage,
+-    ProductSelection,
+-    RANKING_MODE_FUTURES_MARKET_SNAPSHOT,
+-    RANKING_MODE_LEGACY_PRIOR_DAY_OI,
+-    RolloverBoundaryEvidence,
+-    TradingCalendarContractError,
+-    TradingDayReference,
+-)
+ from .ranking_projection import (
+     RankingAggregationError,
+     RankingAggregationResult,
+@@ -66,9 +68,9 @@
+     MainContractRolloverPlan,
+     RolloverAuthorization,
+     RolloverReadiness,
++    authorize_main_contract_rollover,
++    plan_main_contract_rollover,
+ )
+-from bt_api_py.futures_selection import select_main_contracts
+-from .rollover import authorize_main_contract_rollover, plan_main_contract_rollover
+ 
+ __all__ = [
+     "EXCLUSION_REASON_NO_LISTED_CONTRACTS",
+--- a/backtrader/futures/bundle.py
++++ b/backtrader/futures/bundle.py
+@@ -5,7 +5,7 @@
+ from datetime import date, datetime
+ from decimal import Decimal, InvalidOperation
+ from typing import Any, Mapping, Optional, Sequence, Tuple
+-from .calendar import ExchangeSessionCalendar, load_exchange_session_calendar
++
+ from bt_api_py.futures_selection import (
+     ExchangeTradingCalendar,
+     ExchangeTradingDay,
+@@ -15,8 +15,10 @@
+     MainContractRankingSnapshot,
+     ProductKey,
+     ProductRankingCoverage,
++    select_main_contracts,
+ )
+-from bt_api_py.futures_selection import select_main_contracts
++
++from .calendar import ExchangeSessionCalendar, load_exchange_session_calendar
+ 
+ _BUNDLE_SCHEMA = "backtrader.futures_selection_bundle.v1"
+ 
+--- a/backtrader/futures/calendar.py
++++ b/backtrader/futures/calendar.py
+@@ -2,13 +2,14 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
++import json
++import re
+ from dataclasses import dataclass
+ from datetime import date, datetime, timedelta, timezone
+ from typing import Any, List, Mapping, Optional, Sequence, Tuple, Union, cast
+ from urllib.parse import urlparse
+-import hashlib
+-import json
+-import re
++
+ from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
+ 
+ _SHA256 = re.compile(r"^[0-9a-f]{64}$")
+--- a/backtrader/futures/expected_projection.py
++++ b/backtrader/futures/expected_projection.py
+@@ -5,13 +5,15 @@
+ from dataclasses import dataclass
+ from datetime import date, datetime, timedelta, timezone
+ from typing import Mapping
++
++from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
++
+ from .calendar import (
+     ExchangeSessionCalendar,
+     ExpectedRuleEvidence,
+     ProductTradingDaySessions,
+     SessionWindow,
+ )
+-from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
+ 
+ EXPECTED_RULE_EVIDENCE_MODE = "expected_rule_derived"
+ 
+--- a/backtrader/futures/grid.py
++++ b/backtrader/futures/grid.py
+@@ -8,28 +8,26 @@
+     Any,
+     Dict,
+     Iterator,
+-    List as _List,
+-    Mapping,
+-    Optional,
+-    Sequence,
+-    Tuple,
+-    Union,
+-    cast as _cast,
+ )
++from typing import List as _List
++from typing import Mapping, Optional, Sequence, Tuple, Union
++from typing import cast as _cast
++
++from bt_api_py.futures_selection import ProductKey
++
+ from .calendar import (
++    _MAX_TARGET_PRODUCTS,
++    _ONE_MINUTE,
+     ExchangeSessionCalendar,
+     ExpectedRuleEvidence,
+     ProductTradingDaySessions,
+     PublicSourceEvidence,
+     SessionCalendarError,
+     SessionWindow,
+-    _MAX_TARGET_PRODUCTS,
+-    _ONE_MINUTE,
+     _aware,
+     _bounded_sequence,
+     _utc,
+ )
+-from bt_api_py.futures_selection import ProductKey
+ 
+ _MAX_EXCHANGE_CALENDARS = 6
+ 
+--- a/backtrader/futures/ranking_projection.py
++++ b/backtrader/futures/ranking_projection.py
+@@ -8,6 +8,7 @@
+ from decimal import Decimal, InvalidOperation
+ from types import SimpleNamespace
+ from typing import Any, Iterable, Optional, Tuple
++
+ from bt_api_py.futures_selection import (
+     FuturesContractRecord,
+     MainContractRankingSnapshot,
+@@ -164,14 +165,14 @@
+             FuturesVolumeSemantics,
+             QuerySnapshotLease,
+         )
++        from bt_api_py.futures_eod_projection import (
++            eod_snapshot_manifest_digest,
++            validate_eod_market_binding,
++            validate_eod_snapshot_lease,
++        )
+         from bt_api_py.futures_market_facade import (
+             FuturesMarketSnapshot,
+             FuturesMarketSnapshotFacade,
+-        )
+-        from bt_api_py.futures_eod_projection import (
+-            eod_snapshot_manifest_digest,
+-            validate_eod_snapshot_lease,
+-            validate_eod_market_binding,
+         )
+     except ImportError:
+         raise RankingAggregationError("EOD_SNAPSHOT_INVALID") from None
+--- a/backtrader/futures/rollover.py
++++ b/backtrader/futures/rollover.py
+@@ -5,18 +5,19 @@
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
+ from typing import Optional, Tuple
++
+ from bt_api_py.futures_selection import (
+     MainContractManifest,
+     MainContractSelectionBlocked,
+     ProductKey,
+     RolloverBoundaryEvidence,
+     TradingDayReference,
+-    canonical_selection_json_sha256 as _canonical_json_sha256,
+-    selection_product_key as _key_order,
+-    selection_utc_text as _utc_text,
+-    validate_aware_selection_datetime as _aware_datetime,
+-    validate_selection_identity_text as _identity_text,
+ )
++from bt_api_py.futures_selection import canonical_selection_json_sha256 as _canonical_json_sha256
++from bt_api_py.futures_selection import selection_product_key as _key_order
++from bt_api_py.futures_selection import selection_utc_text as _utc_text
++from bt_api_py.futures_selection import validate_aware_selection_datetime as _aware_datetime
++from bt_api_py.futures_selection import validate_selection_identity_text as _identity_text
+ 
+ 
+ @dataclass(frozen=True)
+--- a/backtrader/indicators/aroon.py
++++ b/backtrader/indicators/aroon.py
+@@ -29,11 +29,11 @@
+ import types
+ from collections import deque
+ 
+-from . import FindFirstIndexHighest, FindFirstIndexLowest, Indicator
+-from . import basicops as _basicops
+ from ..linebuffer import LineBuffer
+ from ..lineseries import Lines
+ from ..parameters import ParameterManager
++from . import FindFirstIndexHighest, FindFirstIndexLowest, Indicator
++from . import basicops as _basicops
+ 
+ _LINE_GETATTRIBUTE = inspect.getattr_static(LineBuffer, "__getattribute__")
+ _LINES_GETITEM = inspect.getattr_static(Lines, "__getitem__")
+--- a/backtrader/indicators/basicops.py
++++ b/backtrader/indicators/basicops.py
+@@ -50,20 +50,19 @@
+ import array
+ import functools
+ import math
++import operator
+ import sys
+-import operator
+ import types
+-
+ from collections import deque
+ 
++from ..parameters import _INDEX_ACCESSOR_GETATTRIBUTE as _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE
+ from ..parameters import (
+-    ParameterAccessor,
+-    ParameterManager,
++    _INDEX_ACCESSOR_GETATTRIBUTE_CODE,
+     _INDEX_MANAGER_GET,
+     _INDEX_MANAGER_GET_CODE,
+     _INDEX_MANAGER_GET_DEFAULTS,
+-    _INDEX_ACCESSOR_GETATTRIBUTE as _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE,
+-    _INDEX_ACCESSOR_GETATTRIBUTE_CODE,
++    ParameterAccessor,
++    ParameterManager,
+ )
+ from ..utils.log_message import get_logger
+ from ..utils.py3 import map, range
+--- a/backtrader/indicators/contrib/digital_macd.py
++++ b/backtrader/indicators/contrib/digital_macd.py
+@@ -7,18 +7,18 @@
+ 
+ import array as array_module
+ import builtins
++import math
+ from collections import deque
+ from types import BuiltinFunctionType, ModuleType
+-import math
+ 
+ try:
+     import numpy as _np
+ except ImportError:  # pragma: no cover - pure Python fallback
+     _np = None
+ 
+-from .. import Indicator
+ from ...linebuffer import LineBuffer, _factor_context_for_line, _read_infinite_line
+ from ...lineiterator import _clock_is_replaying
++from .. import Indicator
+ 
+ __all__ = [
+     "DigitalMacd",
+--- a/backtrader/indicators/contrib/hma.py
++++ b/backtrader/indicators/contrib/hma.py
+@@ -7,8 +7,8 @@
+ 
+ import math
+ 
++from ...linebuffer import _factor_context_for_line, _factor_phase
+ from .. import Indicator
+-from ...linebuffer import _factor_context_for_line, _factor_phase
+ 
+ __all__ = [
+     "HMA",
+--- a/backtrader/indicators/contrib/muv_nor_diff_cloud_indicator.py
++++ b/backtrader/indicators/contrib/muv_nor_diff_cloud_indicator.py
+@@ -7,12 +7,12 @@
+ 
+ import math
+ 
++from ...linebuffer import _reject_factor_infinity
+ from .. import (
+     ExponentialMovingAverage,
+     Indicator,
+     SimpleMovingAverage,
+ )
+-from ...linebuffer import _reject_factor_infinity
+ 
+ __all__ = [
+     "MUVNorDiffCloudIndicator",
+--- a/backtrader/indicators/contrib/rftl_indicator.py
++++ b/backtrader/indicators/contrib/rftl_indicator.py
+@@ -5,8 +5,8 @@
+ helper functions and constants without cross-test name collisions.
+ """
+ 
++from ...linebuffer import _factor_context_for_line, _reject_factor_infinity
+ from .. import Indicator
+-from ...linebuffer import _factor_context_for_line, _reject_factor_infinity
+ 
+ __all__ = [
+     "RFTLIndicator",
+--- a/backtrader/indicators/contrib/stochastic_histogram_indicator.py
++++ b/backtrader/indicators/contrib/stochastic_histogram_indicator.py
+@@ -8,9 +8,9 @@
+ import array as array_module
+ from collections import deque
+ 
++from ...linebuffer import _ACTIVE_FACTOR_CONTEXT, LineBuffer, _factor_context_for_line
++from ...parameters import ParameterAccessor, ParameterManager
+ from .. import Indicator
+-from ...linebuffer import LineBuffer, _ACTIVE_FACTOR_CONTEXT, _factor_context_for_line
+-from ...parameters import ParameterAccessor, ParameterManager
+ 
+ 
+ class _ProjectedHistory:
+--- a/backtrader/indicators/directionalmove.py
++++ b/backtrader/indicators/directionalmove.py
+@@ -32,8 +32,8 @@
+                 self.buy()
+ """
+ 
++from ..functions import DivByZero
+ from ..lineroot import LineRoot
+-from ..functions import DivByZero
+ from . import ATR, And, If, Indicator, MovAv
+ 
+ 
+--- a/backtrader/indicators/tsi.py
++++ b/backtrader/indicators/tsi.py
+@@ -17,8 +17,8 @@
+                 self.buy()
+ """
+ 
++from ..functions import DivByZero
+ from . import Indicator
+-from ..functions import DivByZero
+ from .ema import ExponentialMovingAverage
+ 
+ 
+--- a/backtrader/lineiterator.py
++++ b/backtrader/lineiterator.py
+@@ -14,8 +14,8 @@
+ """
+ 
+ import collections
++import sys
+ from numbers import Number
+-import sys
+ 
+ from . import metabase
+ from .dataseries import DataSeries
+--- a/backtrader/notifications/core.py
++++ b/backtrader/notifications/core.py
+@@ -16,7 +16,10 @@
+ import threading
+ import time
+ from dataclasses import dataclass
+-from typing import List, Literal as _Literal, Optional, Tuple, Union as _Union
++from typing import List
++from typing import Literal as _Literal
++from typing import Optional, Tuple
++from typing import Union as _Union
+ 
+ from ..utils.log_message import (
+     _is_output_enabled_for,
+--- a/backtrader/observers/trade_logger.py
++++ b/backtrader/observers/trade_logger.py
+@@ -44,7 +44,7 @@
+ from datetime import datetime, timedelta, timezone
+ from typing import Optional
+ 
+-from ..lineseries import LineAlias, LineSeries, Lines
++from ..lineseries import LineAlias, Lines, LineSeries
+ from ..observer import Observer
+ from ..parameters import ParameterAccessor
+ from ..utils.log_message import get_logger
+--- a/backtrader/order.py
++++ b/backtrader/order.py
+@@ -24,7 +24,7 @@
+ from numbers import Real
+ from typing import Optional
+ 
+-from .utils import AutoOrderedDict, TIME_MAX
++from .utils import TIME_MAX, AutoOrderedDict
+ from .utils.py3 import iteritems, range
+ 
+ _ORDER_REF_LOCK = threading.Lock()
+--- a/backtrader/plot/locator.py
++++ b/backtrader/plot/locator.py
+@@ -14,15 +14,16 @@
+     HOURS_PER_DAY,
+     MIN_PER_HOUR,
+     MONTHS_PER_YEAR,
+-    date2num as mpl_date2num,
+ )
+ from matplotlib.dates import AutoDateFormatter as ADFormatter
+ from matplotlib.dates import AutoDateLocator as ADLocator
+ from matplotlib.dates import MicrosecondLocator
+ from matplotlib.dates import RRuleLocator as RRLocator
++from matplotlib.dates import date2num as mpl_date2num
+ from matplotlib.dates import num2date, rrulewrapper
+ 
+-from ..utils.dateintern import num2date as bt_num2date, tzparse as bt_tzparse
++from ..utils.dateintern import num2date as bt_num2date
++from ..utils.dateintern import tzparse as bt_tzparse
+ from ..utils.log_message import get_logger, throttled_warning
+ from ..utils.py3 import string_types
+ 
+--- a/backtrader/research/__init__.py
++++ b/backtrader/research/__init__.py
+@@ -19,7 +19,6 @@
+ from .fincore_adapter import evaluate_frames
+ from .live import (
+     LiveFactorInput,
+-    LiveFieldProvenance,
+     LiveFactorOutput,
+     LiveFactorOutputStatus,
+     LiveFactorPlan,
+@@ -27,11 +26,12 @@
+     LiveFactorResult,
+     LiveFactorSet,
+     LiveFactorSnapshot,
++    LiveFieldProvenance,
+ )
+ from .live_cohort import LiveFieldContract, LiveFieldObservation
+ from .panel import FactorPanel
+ from .sink import CsvSink, FactorSink, MemorySink, PanelContext
+-from .specs import FieldPITPolicy, FactorHistoryContract, FactorSpec, ResearchSpec
++from .specs import FactorHistoryContract, FactorSpec, FieldPITPolicy, ResearchSpec
+ 
+ ConfigError = ResearchConfigError
+ 
+--- a/backtrader/research/alpha101/alpha001.py
++++ b/backtrader/research/alpha101/alpha001.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha001."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     TsArgMax,
+     Where,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha002.py
++++ b/backtrader/research/alpha101/alpha002.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha002."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     RollingCorrelation,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha003.py
++++ b/backtrader/research/alpha101/alpha003.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha003."""
+ 
++from .._helpers import pair_panel, panel
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     _MultiplyPanel,
+     _RollingCorrelationPanel,
+ )
+-from .._helpers import pair_panel, panel
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha004.py
++++ b/backtrader/research/alpha101/alpha004.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha004."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     Multiply,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha005.py
++++ b/backtrader/research/alpha101/alpha005.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha005."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Abs,
+@@ -9,7 +10,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha006.py
++++ b/backtrader/research/alpha101/alpha006.py
+@@ -1,11 +1,11 @@
+ """Native Alpha101 factor implementation for Alpha006."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Multiply,
+     RollingCorrelation,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha007.py
++++ b/backtrader/research/alpha101/alpha007.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha007."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Abs,
+@@ -10,7 +11,6 @@
+     TsRank,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha008.py
++++ b/backtrader/research/alpha101/alpha008.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha008."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -8,7 +9,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha009.py
++++ b/backtrader/research/alpha101/alpha009.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha009."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delta,
+@@ -10,7 +11,6 @@
+     TsMin,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha010.py
++++ b/backtrader/research/alpha101/alpha010.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha010."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -11,7 +12,6 @@
+     TsMin,
+     Where,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha011.py
++++ b/backtrader/research/alpha101/alpha011.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha011."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     TsMax,
+     TsMin,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha012.py
++++ b/backtrader/research/alpha101/alpha012.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha012."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delta,
+     Multiply,
+     Sign,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha013.py
++++ b/backtrader/research/alpha101/alpha013.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha013."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     Multiply,
+     RollingCovariance,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha014.py
++++ b/backtrader/research/alpha101/alpha014.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha014."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -7,7 +8,6 @@
+     Multiply,
+     RollingCorrelation,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha015.py
++++ b/backtrader/research/alpha101/alpha015.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha015."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -7,7 +8,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha016.py
++++ b/backtrader/research/alpha101/alpha016.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha016."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     Multiply,
+     RollingCovariance,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha017.py
++++ b/backtrader/research/alpha101/alpha017.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha017."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -8,7 +9,6 @@
+     Multiply,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha018.py
++++ b/backtrader/research/alpha101/alpha018.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha018."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Abs,
+@@ -10,7 +11,6 @@
+     RollingStd,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha019.py
++++ b/backtrader/research/alpha101/alpha019.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha019."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Sign,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha020.py
++++ b/backtrader/research/alpha101/alpha020.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha020."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -7,7 +8,6 @@
+     Multiply,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha021.py
++++ b/backtrader/research/alpha101/alpha021.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha021."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -12,7 +13,6 @@
+     Subtract,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha022.py
++++ b/backtrader/research/alpha101/alpha022.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha022."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -8,7 +9,6 @@
+     RollingCorrelation,
+     RollingStd,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha023.py
++++ b/backtrader/research/alpha101/alpha023.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha023."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delta,
+@@ -9,7 +10,6 @@
+     RollingSum,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha024.py
++++ b/backtrader/research/alpha101/alpha024.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha024."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delay,
+@@ -14,7 +15,6 @@
+     TsMin,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha025.py
++++ b/backtrader/research/alpha101/alpha025.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha025."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     Multiply,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha026.py
++++ b/backtrader/research/alpha101/alpha026.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha026."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Multiply,
+@@ -7,7 +8,6 @@
+     TsMax,
+     TsRank,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha027.py
++++ b/backtrader/research/alpha101/alpha027.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha027."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -9,7 +10,6 @@
+     RollingSum,
+     Where,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha028.py
++++ b/backtrader/research/alpha101/alpha028.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha028."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -8,7 +9,6 @@
+     RollingCorrelation,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha029.py
++++ b/backtrader/research/alpha101/alpha029.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha029."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -15,7 +16,6 @@
+     TsMin,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha030.py
++++ b/backtrader/research/alpha101/alpha030.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha030."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Sign,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha031.py
++++ b/backtrader/research/alpha101/alpha031.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha031."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     RollingCorrelation,
+     Sign,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha032.py
++++ b/backtrader/research/alpha101/alpha032.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha032."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha033.py
++++ b/backtrader/research/alpha101/alpha033.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha033."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -8,7 +9,6 @@
+     Power,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha034.py
++++ b/backtrader/research/alpha101/alpha034.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha034."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -9,7 +10,6 @@
+     RollingStd,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha035.py
++++ b/backtrader/research/alpha101/alpha035.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha035."""
+ 
++from .._helpers import per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -7,7 +8,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha036.py
++++ b/backtrader/research/alpha101/alpha036.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha036."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Abs,
+@@ -13,7 +14,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha037.py
++++ b/backtrader/research/alpha101/alpha037.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha037."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -8,7 +9,6 @@
+     RollingCorrelation,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha038.py
++++ b/backtrader/research/alpha101/alpha038.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha038."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -7,7 +8,6 @@
+     Multiply,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha039.py
++++ b/backtrader/research/alpha101/alpha039.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha039."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha040.py
++++ b/backtrader/research/alpha101/alpha040.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha040."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -7,7 +8,6 @@
+     RollingCorrelation,
+     RollingStd,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha041.py
++++ b/backtrader/research/alpha101/alpha041.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha041."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Multiply,
+     Power,
+     Subtract,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha042.py
++++ b/backtrader/research/alpha101/alpha042.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha042."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -7,7 +8,6 @@
+     Divide,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha043.py
++++ b/backtrader/research/alpha101/alpha043.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha043."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delta,
+@@ -7,7 +8,6 @@
+     Multiply,
+     TsRank,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha044.py
++++ b/backtrader/research/alpha101/alpha044.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha044."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     Multiply,
+     RollingCorrelation,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha045.py
++++ b/backtrader/research/alpha101/alpha045.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha045."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -9,7 +10,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha046.py
++++ b/backtrader/research/alpha101/alpha046.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha046."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delay,
+@@ -9,7 +10,6 @@
+     Subtract,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha047.py
++++ b/backtrader/research/alpha101/alpha047.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha047."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -9,7 +10,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha048.py
++++ b/backtrader/research/alpha101/alpha048.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha048."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delay,
+@@ -11,7 +12,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha049.py
++++ b/backtrader/research/alpha101/alpha049.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha049."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delay,
+@@ -9,7 +10,6 @@
+     Subtract,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha050.py
++++ b/backtrader/research/alpha101/alpha050.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha050."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -7,7 +8,6 @@
+     RollingCorrelation,
+     TsMax,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha051.py
++++ b/backtrader/research/alpha101/alpha051.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha051."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delay,
+@@ -9,7 +10,6 @@
+     Subtract,
+     Where,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha052.py
++++ b/backtrader/research/alpha101/alpha052.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha052."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -12,7 +13,6 @@
+     TsMin,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha053.py
++++ b/backtrader/research/alpha101/alpha053.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha053."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delta,
+@@ -7,7 +8,6 @@
+     Multiply,
+     Subtract,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha054.py
++++ b/backtrader/research/alpha101/alpha054.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha054."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Divide,
+@@ -7,7 +8,6 @@
+     Power,
+     Subtract,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha055.py
++++ b/backtrader/research/alpha101/alpha055.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha055."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     TsMax,
+     TsMin,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha056.py
++++ b/backtrader/research/alpha101/alpha056.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha056."""
+ 
++from .._helpers import panel, per_asset, simple_returns
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -8,7 +9,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset, simple_returns
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha057.py
++++ b/backtrader/research/alpha101/alpha057.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha057."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -9,7 +10,6 @@
+     Subtract,
+     TsArgMax,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha058.py
++++ b/backtrader/research/alpha101/alpha058.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha058."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     DecayLinear,
+@@ -8,7 +9,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha059.py
++++ b/backtrader/research/alpha101/alpha059.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha059."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha060.py
++++ b/backtrader/research/alpha101/alpha060.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha060."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -9,7 +10,6 @@
+     Subtract,
+     TsArgMax,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha061.py
++++ b/backtrader/research/alpha101/alpha061.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha061."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -8,7 +9,6 @@
+     Subtract,
+     TsMin,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha062.py
++++ b/backtrader/research/alpha101/alpha062.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha062."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha063.py
++++ b/backtrader/research/alpha101/alpha063.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha063."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -12,7 +13,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha064.py
++++ b/backtrader/research/alpha101/alpha064.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha064."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha065.py
++++ b/backtrader/research/alpha101/alpha065.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha065."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsMin,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha066.py
++++ b/backtrader/research/alpha101/alpha066.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha066."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha067.py
++++ b/backtrader/research/alpha101/alpha067.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha067."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     Subtract,
+     TsMin,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha068.py
++++ b/backtrader/research/alpha101/alpha068.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha068."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha069.py
++++ b/backtrader/research/alpha101/alpha069.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha069."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -12,7 +13,6 @@
+     TsMax,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha070.py
++++ b/backtrader/research/alpha101/alpha070.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha070."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha071.py
++++ b/backtrader/research/alpha101/alpha071.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha071."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha072.py
++++ b/backtrader/research/alpha101/alpha072.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha072."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -9,7 +10,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha073.py
++++ b/backtrader/research/alpha101/alpha073.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha073."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Multiply,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha074.py
++++ b/backtrader/research/alpha101/alpha074.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha074."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -9,7 +10,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha075.py
++++ b/backtrader/research/alpha101/alpha075.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha075."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+     LessThan,
+     RollingCorrelation,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha076.py
++++ b/backtrader/research/alpha101/alpha076.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha076."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -11,7 +12,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha077.py
++++ b/backtrader/research/alpha101/alpha077.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha077."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     RollingCorrelation,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha078.py
++++ b/backtrader/research/alpha101/alpha078.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha078."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -9,7 +10,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha079.py
++++ b/backtrader/research/alpha101/alpha079.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha079."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha080.py
++++ b/backtrader/research/alpha101/alpha080.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha080."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -12,7 +13,6 @@
+     Sign,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha081.py
++++ b/backtrader/research/alpha101/alpha081.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha081."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -11,7 +12,6 @@
+     RollingProduct,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha082.py
++++ b/backtrader/research/alpha101/alpha082.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha082."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -13,7 +14,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha083.py
++++ b/backtrader/research/alpha101/alpha083.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha083."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -9,7 +10,6 @@
+     RollingSum,
+     Subtract,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha084.py
++++ b/backtrader/research/alpha101/alpha084.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha084."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Delta,
+@@ -8,7 +9,6 @@
+     TsMax,
+     TsRank,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha085.py
++++ b/backtrader/research/alpha101/alpha085.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha085."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha086.py
++++ b/backtrader/research/alpha101/alpha086.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha086."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha087.py
++++ b/backtrader/research/alpha101/alpha087.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha087."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Abs,
+@@ -14,7 +15,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha088.py
++++ b/backtrader/research/alpha101/alpha088.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha088."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha089.py
++++ b/backtrader/research/alpha101/alpha089.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha089."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha090.py
++++ b/backtrader/research/alpha101/alpha090.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha090."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -11,7 +12,6 @@
+     TsMax,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha091.py
++++ b/backtrader/research/alpha101/alpha091.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha091."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha092.py
++++ b/backtrader/research/alpha101/alpha092.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha092."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -11,7 +12,6 @@
+     RollingCorrelation,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha093.py
++++ b/backtrader/research/alpha101/alpha093.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha093."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -13,7 +14,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha094.py
++++ b/backtrader/research/alpha101/alpha094.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha094."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     TsMin,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha095.py
++++ b/backtrader/research/alpha101/alpha095.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha095."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -13,7 +14,6 @@
+     TsMin,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha096.py
++++ b/backtrader/research/alpha101/alpha096.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha096."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     TsArgMax,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha097.py
++++ b/backtrader/research/alpha101/alpha097.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha097."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -12,7 +13,6 @@
+     Subtract,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha098.py
++++ b/backtrader/research/alpha101/alpha098.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha098."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -10,7 +11,6 @@
+     TsArgMin,
+     TsRank,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha099.py
++++ b/backtrader/research/alpha101/alpha099.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha099."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+@@ -10,7 +11,6 @@
+     RollingCorrelation,
+     RollingSum,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha100.py
++++ b/backtrader/research/alpha101/alpha100.py
+@@ -1,5 +1,6 @@
+ """Native Alpha101 factor implementation for Alpha100."""
+ 
++from .._helpers import panel, per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     CrossSectionalRank,
+@@ -11,7 +12,6 @@
+     Subtract,
+     TsArgMin,
+ )
+-from .._helpers import panel, per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/alpha101/alpha101.py
++++ b/backtrader/research/alpha101/alpha101.py
+@@ -1,12 +1,12 @@
+ """Native Alpha101 factor implementation for Alpha101."""
+ 
++from .._helpers import per_asset
+ from ..factor_indicator import FactorIndicator
+ from ..operators import (
+     Add,
+     Divide,
+     Subtract,
+ )
+-from .._helpers import per_asset
+ from ._metadata import native_alpha
+ 
+ 
+--- a/backtrader/research/factor_indicator.py
++++ b/backtrader/research/factor_indicator.py
+@@ -2,14 +2,15 @@
+ 
+ from __future__ import annotations
+ 
++from collections import deque
+ from contextlib import contextmanager
+-from collections import deque
+ from contextvars import ContextVar
+ from datetime import datetime, timezone
+ from functools import wraps
+ from types import MappingProxyType
+ from typing import Any, Deque, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple, Union, cast
+ 
++from ..errors import FactorComputationContext, ResearchConfigError
+ from ..feed import AbstractDataBase
+ from ..feeds.pandafeed import PandasData
+ from ..indicator import Indicator
+@@ -18,7 +19,6 @@
+ from ..lineiterator import LineIterator
+ from ..lineseries import Lines
+ from ..utils import num2date
+-from ..errors import ResearchConfigError, FactorComputationContext
+ 
+ _FACTOR_ONCE_FEED_ADVANCE = AbstractDataBase.advance
+ _FACTOR_ONCE_FEED_TICK_NULLIFY = AbstractDataBase._tick_nullify
+--- a/backtrader/research/fincore_adapter.py
++++ b/backtrader/research/fincore_adapter.py
+@@ -15,11 +15,11 @@
+ from typing import Any, Dict
+ 
+ from ..errors import (
+-    ResearchConfigError,
+     DataQualityError,
+     DatasetError,
+     DependencyError,
+     FactorComputationError,
++    ResearchConfigError,
+ )
+ 
+ _RESEARCH_MODULE = "fincore.factor_analysis.research"
+--- a/backtrader/research/live.py
++++ b/backtrader/research/live.py
+@@ -453,9 +453,9 @@
+         can bypass the source contract.
+         """
+         from .factor_indicator import FactorIndicator
++        from .live_cohort import LiveBarCohort
++        from .specs import thaw
+         from .strict import live_source_binding_scope
+-        from .specs import thaw
+-        from .live_cohort import LiveBarCohort
+ 
+         if type(plan) is not LiveFactorPlan:
+             raise ResearchConfigError("plan must be a LiveFactorPlan")
+@@ -671,9 +671,8 @@
+                     by_group[group] = instance
+                 instances[factor_name] = by_group
+ 
++        from .alpha101 import ALPHA_REGISTRY
+         from .specs import _source_fingerprint
+-
+-        from .alpha101 import ALPHA_REGISTRY
+ 
+         registered_alpha_ids = {id(indicator) for indicator in ALPHA_REGISTRY.values()}
+         reconstruction = {}
+--- a/backtrader/research/operators.py
++++ b/backtrader/research/operators.py
+@@ -20,23 +20,23 @@
+ """
+ 
+ import array as _array_module
++import math
++import numbers
++import operator
+ from collections import deque as _deque
+ from enum import IntEnum
+ from itertools import islice as _islice
+-import math
+-import numbers
+-import operator
+ from typing import Any, Dict, List, Optional, Sequence, Tuple
+ 
+ from .. import Indicator
++from ..feeds.pandafeed import PandasData
+ from ..linebuffer import LineBuffer
+-from ..feeds.pandafeed import PandasData
+ from ..lineseries import Lines
+ from .factor_indicator import (
+     FactorIndicator,
+-    _PresenceLine,
+     _factor_once_execute,
+     _factor_once_write,
++    _PresenceLine,
+ )
+ 
+ 
+--- a/backtrader/research/specs.py
++++ b/backtrader/research/specs.py
+@@ -12,8 +12,8 @@
+ import hashlib
+ import inspect
+ import json
++import marshal
+ import math
+-import marshal
+ import sys
+ from collections.abc import Mapping
+ from dataclasses import dataclass, field
+@@ -21,7 +21,7 @@
+ from types import MappingProxyType
+ from typing import Any, Dict, Optional, Sequence, Tuple, Type
+ 
+-from ..errors import ResearchConfigError, DatasetError, DependencyError
++from ..errors import DatasetError, DependencyError, ResearchConfigError
+ 
+ 
+ def require_research_runtime() -> Any:
+--- a/backtrader/research/strict.py
++++ b/backtrader/research/strict.py
+@@ -6,9 +6,9 @@
+ """
+ 
+ import math
+-from contextvars import ContextVar
+ from collections.abc import Mapping
+ from contextlib import contextmanager
++from contextvars import ContextVar
+ from numbers import Integral
+ from typing import Any, Dict, NoReturn, Optional, Tuple
+ 
+--- a/backtrader/sizers/strategy_account_book.py
++++ b/backtrader/sizers/strategy_account_book.py
+@@ -7,7 +7,7 @@
+ """
+ 
+ import math
+-from decimal import Decimal, InvalidOperation, ROUND_DOWN
++from decimal import ROUND_DOWN, Decimal, InvalidOperation
+ 
+ from ..parameters import Float, ParameterDescriptor
+ from ..sizer import Sizer
+--- a/backtrader/stores/btapistore/_account_balance_projection.py
++++ b/backtrader/stores/btapistore/_account_balance_projection.py
+@@ -9,8 +9,8 @@
+ from __future__ import annotations
+ 
+ import math
++from collections.abc import Mapping
+ from decimal import Decimal, InvalidOperation
+-from collections.abc import Mapping
+ from typing import Any, Dict, Optional, Tuple, Type
+ 
+ 
+--- a/backtrader/stores/btapistore/_account_position_projection.py
++++ b/backtrader/stores/btapistore/_account_position_projection.py
+@@ -114,12 +114,12 @@
+         raise error
+ 
+     try:
+-        from bt_api_py.instrument_metadata_aliases import configured_position_quantity_unit
+         from bt_api_py.account_position_read import (
+             position_read_has_positions,
+             validate_position_read_batch,
+             validate_position_read_row,
+         )
++        from bt_api_py.instrument_metadata_aliases import configured_position_quantity_unit
+     except ImportError as exc:
+         raise missing_dependency_error_type(
+             "bt_api_py account position read contracts are required"
+--- a/backtrader/stores/btapistore/_store_account_reads.py
++++ b/backtrader/stores/btapistore/_store_account_reads.py
+@@ -10,9 +10,9 @@
+ from typing import Any, Dict, List
+ 
+ from ._store_helpers import (
++    _UTC,
+     BtApiMissingDependencyError,
+     BtApiStoreError,
+-    _UTC,
+     _contract_metadata_aliases,
+     _project_account_balance_snapshot,
+     _project_sdk_account_push_values,
+--- a/backtrader/stores/btapistore/_store_bootstrap.py
++++ b/backtrader/stores/btapistore/_store_bootstrap.py
+@@ -1,8 +1,6 @@
+ """Store workflow functions extracted from the retired monolith."""
+ 
+ from __future__ import annotations
+-
+-from ..livestore import LiveStoreBase
+ 
+ import collections
+ import datetime as _dt
+@@ -13,17 +11,10 @@
+ from collections.abc import Mapping
+ from typing import Any, Dict, Iterable, Optional
+ 
+-from .managed_execution import ManagedExecutionAdapter
++from ..livestore import LiveStoreBase
+ from ._store_helpers import (
+-    _coerce_float,
+-    _contract_metadata_aliases,
+-    _is_supported_api_facade,
+-    _normalize_bar,
+-    _resolve_backend,
+-    _snapshot_tick,
++    _COMMAND_PRIORITY,
+     _WRITE_ROUTE_API_UNSET,
+-    _COMMAND_PRIORITY,
+-    _StoreOrderPreflightContext,
+     BtApiMissingDependencyError,
+     BtApiStoreError,
+     GatewayReadinessProof,
+@@ -42,8 +33,16 @@
+     StoreMarketDeliveryState,
+     StoreRouteIdentityPolicy,
+     TickStreamResyncPolicy,
++    _coerce_float,
++    _contract_metadata_aliases,
++    _is_supported_api_facade,
++    _normalize_bar,
++    _resolve_backend,
++    _snapshot_tick,
++    _StoreOrderPreflightContext,
+     require_managed_execution_adapter,
+ )
++from .managed_execution import ManagedExecutionAdapter
+ 
+ 
+ def __init__(
+@@ -252,6 +251,7 @@
+         store._gateway_readiness_proof = gateway_readiness_proof
+     if store._gateway_mode:
+         from bt_api_py.gateway_strategy_config import parse_gateway_strategy_config
++
+         from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+         from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
+ 
+--- a/backtrader/stores/btapistore/_store_calendar.py
++++ b/backtrader/stores/btapistore/_store_calendar.py
+@@ -10,14 +10,14 @@
+ from typing import Optional
+ 
+ from ._store_helpers import (
++    _UTC,
+     BtApiMissingDependencyError,
+     BtApiStoreError,
+     _CalendarStatusUnavailable,
+-    _UTC,
++    _InstrumentStatusUnavailable,
+     _safe_calendar_mixed_provenance,
+     _safe_calendar_observation,
+     _safe_log,
+-    _InstrumentStatusUnavailable,
+ )
+ 
+ 
+@@ -470,13 +470,14 @@
+         )
+ 
+     try:
++        from zoneinfo import ZoneInfo
++
++        from bt_api_py.bt_api import BtApi
+         from bt_api_py.trading_calendar_runtime_status import (
+             TradingCalendarCurrentQuery,
+             TradingCalendarQueryWindow,
+             TradingCalendarStatusReader,
+         )
+-        from bt_api_py.bt_api import BtApi
+-        from zoneinfo import ZoneInfo
+ 
+         list_routes = getattr(api, "list_exchanges", None)
+         is_local = local_reader is not None and route in local_routes
+@@ -950,14 +951,15 @@
+ 
+ def gateway_instrument_status(store, route, instrument, *, timeout_seconds=5.0):
+     """Read one configured Gateway instrument diagnostic; never authorize trading."""
++    from bt_api_py.gateway_api import GatewayBtApi
++    from bt_api_py.gateway_strategy_config import GatewayStrategyConfig
++
+     from .gateway_instrument_status import (
+         detached_instrument,
+         detached_result,
+         unavailable,
+         validate_timeout,
+     )
+-    from bt_api_py.gateway_api import GatewayBtApi
+-    from bt_api_py.gateway_strategy_config import GatewayStrategyConfig
+ 
+     key = detached_instrument(instrument)
+     timeout = validate_timeout(timeout_seconds)
+--- a/backtrader/stores/btapistore/_store_execution.py
++++ b/backtrader/stores/btapistore/_store_execution.py
+@@ -10,6 +10,9 @@
+ from typing import Any, Dict, List, Optional, Tuple
+ 
+ from ._store_helpers import (
++    _LOGGING_HEALTH,
++    _PLACEHOLDER_PROVIDERS,
++    _WRITE_ROUTE_API_UNSET,
+     BtApiMissingDependencyError,
+     BtApiProviderNotImplementedError,
+     BtApiStoreError,
+@@ -18,10 +21,7 @@
+     ManagedExecutionAdapterError,
+     StoreEventBatchCoordinator,
+     StoreEventBatchError,
+-    _WRITE_ROUTE_API_UNSET,
+     _ApprovalLeaseRejected,
+-    _LOGGING_HEALTH,
+-    _PLACEHOLDER_PROVIDERS,
+     _ensure_store_api_ready,
+     _legacy_gateway_entrypoint,
+     _prepare_store_order_correlation,
+--- a/backtrader/stores/btapistore/_store_execution_bridge.py
++++ b/backtrader/stores/btapistore/_store_execution_bridge.py
+@@ -8,9 +8,8 @@
+ 
+ from typing import Any
+ 
+-
++from ...errors import BtApiStoreError
+ from .managed_execution import ManagedExecutionAdapter, require_managed_execution_adapter
+-from ...errors import BtApiStoreError
+ 
+ 
+ def managed_execution_active(store) -> bool:
+--- a/backtrader/stores/btapistore/_store_helpers.py
++++ b/backtrader/stores/btapistore/_store_helpers.py
+@@ -19,13 +19,22 @@
+ import threading
+ import time
+ import uuid
++from collections.abc import Mapping, Sequence
+ from contextlib import contextmanager
+-from collections.abc import Mapping, Sequence
+ from copy import deepcopy
+ from dataclasses import dataclass
+ from decimal import Decimal, InvalidOperation
+ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple, cast
+ 
++from ...errors import (
++    BtApiMissingDependencyError,
++    BtApiProviderNotImplementedError,
++    BtApiStoreError,
++    LegacyGatewayMigrationRequiredError,
++    LiveCompositionError,
++    _ApprovalLeaseRejected,
++)
++from ...utils.bar_projection import normalize_bar as _normalize_bar
+ from ...utils.coercion import coerce_float as _coerce_float
+ from ...utils.log_message import get_logger
+ from ...utils.redaction import masked_copy as _masked_copy_impl
+@@ -35,100 +44,105 @@
+ from ...utils.runtime_redaction import redact_runtime_value as _runtime_redact_value
+ from ...utils.runtime_redaction import replace_secret_values as _runtime_replace_secrets
+ from ...utils.runtime_redaction import sanitize_exception as _runtime_sanitize_exception
+-from ...utils.bar_projection import normalize_bar as _normalize_bar
+ from ...utils.tick_snapshot import snapshot_tick as _snapshot_tick
++from ._account_balance_projection import (
++    project_account_balance_snapshot as _project_account_balance_snapshot,
++)
++from ._account_balance_projection import (
++    project_sdk_account_push_values as _project_sdk_account_push_values,
++)
++from ._account_balance_projection import (
++    project_venue_balance_snapshot as _project_venue_balance_snapshot,
++)
++from ._account_balance_projection import (
++    require_single_balance_currency as _require_single_balance_currency,
++)
++from ._account_position_projection import (
++    project_store_account_positions as _project_store_account_positions,
++)
++from ._bar_history_cache import StoreBarHistoryCache, history_timeframe
++from ._contract_metadata import (
++    StoreContractMetadataCache,
++)
++from ._contract_metadata import (
++    bounded_metadata_probe_shutdown_proven as _bounded_metadata_probe_shutdown_proven,
++)
++from ._contract_metadata import configure_bounded_metadata_probe_sdk_market_data_only
++from ._contract_metadata import contract_metadata_aliases as _contract_metadata_aliases
++from ._contract_metadata import verify_bounded_metadata_probe_sdk_market_data_only
++from ._latest_tick_cache import StoreLatestTickCache
++from ._live_bar_queue import StoreLiveBarQueue
++from ._market_delivery_state import StoreMarketDeliveryState
++from ._store_execution_binding_registry import StoreExecutionBindingRegistry
++from ._tick_stream_resync import TickStreamResyncPolicy
++from .account_risk_state import (
++    read_store_account_risk_snapshot as _read_store_account_risk_snapshot,
++)
++from .bounded_metadata_probe import run_store_metadata_probe as _run_store_metadata_probe
+ from .btapi_composition import (
+     GatewayReadinessProof,
+     LiveRunBinding,
+     verify_run_binding,
+ )
+-from ...errors import (
+-    BtApiStoreError,
+-    LegacyGatewayMigrationRequiredError,
+-    LiveCompositionError,
+-    _ApprovalLeaseRejected,
+-    BtApiMissingDependencyError,
+-    BtApiProviderNotImplementedError,
+-)
++from .command_completion_projection import unsent_command_completion as _project_unsent_completion
+ from .managed_execution import (
+     ManagedExecutionAdapter,
+     ManagedExecutionAdapterError,
+     require_managed_cancel,
+     require_managed_execution_adapter,
+ )
+-from .sdk_execution import SdkExecutionCoordinator
+-from ._store_execution_binding_registry import StoreExecutionBindingRegistry
+ from .order_preflight import _StoreOrderPreflightContext
++from .reconciliation_projection import apply_reconcile_snapshot as _apply_reconcile_snapshot
++from .reconciliation_projection import verify_order_reconciliation as _verify_order_reconciliation
++from .reconciliation_projection import (
++    verify_reconciliation_snapshot as _verify_reconciliation_snapshot,
++)
++from .sdk_command_runtime import SdkCommandRuntime
+ from .sdk_correlated_order_adapter import (
+     SdkCorrelatedOrderAdapter,
++)
++from .sdk_correlated_order_adapter import (
+     prepare_store_order_correlation as _prepare_store_order_correlation,
++)
++from .sdk_correlated_order_adapter import (
+     resolve_store_order_request_context as _resolve_store_order_request_context,
+ )
+-from .store_route_policy import StoreRouteIdentityPolicy
+-from .store_order_projection import (
+-    extract_dataname as _project_dataname,
+-    order_to_payload as _project_order_to_payload,
+-    order_type_to_payload as _project_order_type_to_payload,
+-    project_broker_runtime_event as _project_broker_runtime_event,
+-)
+-from .command_completion_projection import unsent_command_completion as _project_unsent_completion
+-from ._account_position_projection import (
+-    project_store_account_positions as _project_store_account_positions,
+-)
+-from ._account_balance_projection import (
+-    project_account_balance_snapshot as _project_account_balance_snapshot,
+-    project_venue_balance_snapshot as _project_venue_balance_snapshot,
+-    project_sdk_account_push_values as _project_sdk_account_push_values,
+-    require_single_balance_currency as _require_single_balance_currency,
+-)
+-from .unverified_order_projection import (
+-    project_store_unverified_order_event as _project_store_unverified_order_event,
+-    record_store_unverified_execution_event as _record_store_unverified_execution_event,
+-)
+-from .store_event_dispatch import (
+-    dispatch_store_sdk_event_locked as _dispatch_store_sdk_event_locked,
+-    dispatch_store_sdk_events_locked as _dispatch_store_sdk_events_locked,
+-    poll_store_sdk_events as _poll_store_sdk_events,
+-    preflight_store_sdk_event_batch as _preflight_store_sdk_event_batch,
+-    require_store_event_dispatch_contracts as _require_store_event_dispatch_contracts,
+-)
+-from .account_risk_state import (
+-    read_store_account_risk_snapshot as _read_store_account_risk_snapshot,
+-)
+-from .bounded_metadata_probe import (
+-    run_store_metadata_probe as _run_store_metadata_probe,
+-)
+-from .store_event_notifier import StoreEventNotifier
++from .sdk_execution import SdkExecutionCoordinator
++from .sdk_reconciliation_adapter import SdkReconciliationAdapter
+ from .store_event_batch import (
+     StoreEventBatchCoordinator,
+     StoreEventBatchError,
+ )
+-from .store_lifecycle import (
+-    ensure_store_api_ready as _ensure_store_api_ready,
+-    prepare_store_sdk_start as _prepare_store_sdk_start,
+-    start_store as _start_store,
+-    stop_store as _stop_store,
+-    stop_synchronous_store_sdk as _stop_synchronous_store_sdk,
+-)
+-from .sdk_reconciliation_adapter import SdkReconciliationAdapter
+-from .sdk_command_runtime import SdkCommandRuntime
+-from .reconciliation_projection import (
+-    apply_reconcile_snapshot as _apply_reconcile_snapshot,
+-    verify_order_reconciliation as _verify_order_reconciliation,
+-    verify_reconciliation_snapshot as _verify_reconciliation_snapshot,
+-)
+-from ._live_bar_queue import StoreLiveBarQueue
+-from ._bar_history_cache import StoreBarHistoryCache, history_timeframe
+-from ._contract_metadata import (
+-    StoreContractMetadataCache,
+-    bounded_metadata_probe_shutdown_proven as _bounded_metadata_probe_shutdown_proven,
+-    configure_bounded_metadata_probe_sdk_market_data_only,
+-    contract_metadata_aliases as _contract_metadata_aliases,
+-    verify_bounded_metadata_probe_sdk_market_data_only,
+-)
+-from ._latest_tick_cache import StoreLatestTickCache
+-from ._market_delivery_state import StoreMarketDeliveryState
+-from ._tick_stream_resync import TickStreamResyncPolicy
++from .store_event_dispatch import (
++    dispatch_store_sdk_event_locked as _dispatch_store_sdk_event_locked,
++)
++from .store_event_dispatch import (
++    dispatch_store_sdk_events_locked as _dispatch_store_sdk_events_locked,
++)
++from .store_event_dispatch import poll_store_sdk_events as _poll_store_sdk_events
++from .store_event_dispatch import (
++    preflight_store_sdk_event_batch as _preflight_store_sdk_event_batch,
++)
++from .store_event_dispatch import (
++    require_store_event_dispatch_contracts as _require_store_event_dispatch_contracts,
++)
++from .store_event_notifier import StoreEventNotifier
++from .store_lifecycle import ensure_store_api_ready as _ensure_store_api_ready
++from .store_lifecycle import prepare_store_sdk_start as _prepare_store_sdk_start
++from .store_lifecycle import start_store as _start_store
++from .store_lifecycle import stop_store as _stop_store
++from .store_lifecycle import stop_synchronous_store_sdk as _stop_synchronous_store_sdk
++from .store_order_projection import extract_dataname as _project_dataname
++from .store_order_projection import order_to_payload as _project_order_to_payload
++from .store_order_projection import order_type_to_payload as _project_order_type_to_payload
++from .store_order_projection import project_broker_runtime_event as _project_broker_runtime_event
++from .store_route_policy import StoreRouteIdentityPolicy
++from .unverified_order_projection import (
++    project_store_unverified_order_event as _project_store_unverified_order_event,
++)
++from .unverified_order_projection import (
++    record_store_unverified_execution_event as _record_store_unverified_execution_event,
++)
+ 
+ logger = get_logger(__name__)
+ 
+--- a/backtrader/stores/btapistore/_store_market_delivery.py
++++ b/backtrader/stores/btapistore/_store_market_delivery.py
+@@ -12,14 +12,14 @@
+     BtApiStoreError,
+     StoreEventBatchError,
+     StoreMarketDeliveryState,
++    _contract_metadata_aliases,
++    _dispatch_store_sdk_event_locked,
+     _dispatch_store_sdk_events_locked,
+     _poll_store_sdk_events,
++    _preflight_store_sdk_event_batch,
+     _project_store_unverified_order_event,
+     _record_store_unverified_execution_event,
+     _require_store_event_dispatch_contracts,
+-    _contract_metadata_aliases,
+-    _dispatch_store_sdk_event_locked,
+-    _preflight_store_sdk_event_batch,
+     _resolve_store_order_request_context,
+ )
+ 
+--- a/backtrader/stores/btapistore/_store_reconciliation.py
++++ b/backtrader/stores/btapistore/_store_reconciliation.py
+@@ -9,7 +9,6 @@
+ import datetime as _dt
+ import re
+ from typing import Any, Dict
+-
+ 
+ from .reconciliation_projection import (
+     project_store_reconciliation_result as _project_store_reconciliation_result,
+--- a/backtrader/stores/btapistore/base_btapi_store.py
++++ b/backtrader/stores/btapistore/base_btapi_store.py
+@@ -10,25 +10,25 @@
+ from typing import Any, Optional
+ 
+ from ...errors import LiveCompositionError
++from ..livestore import LiveStoreBase
+ from .btapi_composition import LiveRunBinding, verify_run_binding
+-from ..livestore import LiveStoreBase
+ 
+ __all__ = ["BaseBtApiStore"]
+ 
+ 
+-from ._store_helpers import _WRITE_ROUTE_API_UNSET
++from . import _store_account_reads as _account_reads
++from . import _store_account_risk as _risk
++from . import _store_bootstrap as _bootstrap
++from . import _store_calendar as _calendar
++from . import _store_execution as _execution
+ from . import _store_execution_bridge as _managed_bridge
+-from . import _store_reconciliation as _reconciliation_bridge
+-from . import _store_bootstrap as _bootstrap
+-from . import _store_execution as _execution
+ from . import _store_lifecycle as _lifecycle
+-from . import _store_security as _security
+-from . import _store_account_reads as _account_reads
+ from . import _store_market as _market
+ from . import _store_market_delivery as _delivery
+ from . import _store_metadata as _metadata
+-from . import _store_calendar as _calendar
+-from . import _store_account_risk as _risk
++from . import _store_reconciliation as _reconciliation_bridge
++from . import _store_security as _security
++from ._store_helpers import _WRITE_ROUTE_API_UNSET
+ 
+ 
+ class BaseBtApiStore(LiveStoreBase):
+--- a/backtrader/stores/btapistore/btapistore.py
++++ b/backtrader/stores/btapistore/btapistore.py
+@@ -4,7 +4,6 @@
+ ``BtApiStore`` remains the common type used by existing composition callers.
+ """
+ 
+-from .base_btapi_store import BaseBtApiStore
+ from ...errors import (
+     BtApiMissingDependencyError,
+     BtApiProviderNotImplementedError,
+@@ -12,6 +11,7 @@
+     LegacyGatewayMigrationRequiredError,
+     LiveCompositionError,
+ )
++from .base_btapi_store import BaseBtApiStore
+ 
+ 
+ # The concrete implementation is exposed by the package after Base is loaded.
+--- a/backtrader/stores/btapistore/gateway_config.py
++++ b/backtrader/stores/btapistore/gateway_config.py
+@@ -165,6 +165,7 @@
+     if store._gateway_run_lock is None or not store._gateway_run_lock.held:
+         raise RuntimeError("GATEWAY_RUN_LOCK_INVALID")
+     import sqlite3
++
+     from bt_api_py.execution_routing import install_execution_routing_tables
+ 
+     directory = store._gateway_state.paths.state_dir
+@@ -436,6 +437,7 @@
+ def _check_gateway_sequence_consistency(host, state, error_type, *, execution_selection=None):
+     """Reject state that cannot preserve request, sequence and BT ref identity."""
+     from bt_api_runtime.strategy_state.atomic import read_json
++
+     from backtrader.brokers.btapi_state.pending import validate_pending_state
+ 
+     path = state.pending.path
+--- a/backtrader/stores/btapistore/reconciliation_projection.py
++++ b/backtrader/stores/btapistore/reconciliation_projection.py
+@@ -8,7 +8,6 @@
+ from __future__ import annotations
+ 
+ import datetime as _dt
+-
+ from collections.abc import Mapping
+ from typing import Any, Callable, Dict, Optional
+ 
+@@ -43,11 +42,23 @@
+         from bt_api_py.reconciliation_projection_inputs import (
+             reconciliation_order_identity,
+             reconciliation_projection_inputs,
++        )
++        from bt_api_py.reconciliation_projection_inputs import (
+             valid_reconciliation_fill_binding as _valid_fill_binding,
++        )
++        from bt_api_py.reconciliation_projection_inputs import (
+             valid_reconciliation_fill_economics as _valid_fill_economics,
++        )
++        from bt_api_py.reconciliation_projection_inputs import (
+             valid_reconciliation_order_facts as _valid_order_facts,
++        )
++        from bt_api_py.reconciliation_projection_inputs import (
+             valid_reconciliation_position_economics as _valid_position_economics,
++        )
++        from bt_api_py.reconciliation_projection_inputs import (
+             valid_reconciliation_position_side as _valid_position_side,
++        )
++        from bt_api_py.reconciliation_projection_inputs import (
+             valid_reconciliation_text as _valid_text,
+         )
+     except ImportError:
+--- a/backtrader/stores/btapistore/service_read_proxy.py
++++ b/backtrader/stores/btapistore/service_read_proxy.py
+@@ -16,13 +16,6 @@
+ from types import MappingProxyType
+ from typing import Any
+ 
+-from bt_api_py.service_contracts import (
+-    AccountObservation,
+-    AccountResourceKey,
+-    MarketBar,
+-    MarketInstrumentKey,
+-    MarketSourceDescriptor,
+-)
+ from bt_api_py.service_account_observation import (
+     read_current_service_account_observation,
+     require_service_account_open_order,
+@@ -34,28 +27,34 @@
+     validate_service_account_client,
+     validate_service_account_observation,
+ )
+-from bt_api_py.service_read_lifecycle import ServiceReadLifecycle
++from bt_api_py.service_contracts import (
++    AccountObservation,
++    AccountResourceKey,
++    MarketBar,
++    MarketInstrumentKey,
++    MarketSourceDescriptor,
++)
++from bt_api_py.service_market_bindings import (
++    ServiceFeedBinding,
++    ServiceOrderBookBinding,
++)
++from bt_api_py.service_market_bindings import check_service_text as _check_text
++from bt_api_py.service_market_bindings import parse_service_decimal as _decimal
++from bt_api_py.service_market_bindings import validate_service_market_bindings
+ from bt_api_py.service_market_history import (
+     MarketHistoryCollectionError,
+     ServiceBarHistoryHandoff,
+     ServiceBarStreamSession,
+     collect_market_history,
+-    fixed_timeframe_seconds as _timeframe_seconds,
++)
++from bt_api_py.service_market_history import fixed_timeframe_seconds as _timeframe_seconds
++from bt_api_py.service_market_history import format_market_utc as _format_utc
++from bt_api_py.service_market_history import parse_market_utc as _parse_utc
++from bt_api_py.service_market_history import (
++    require_service_bar_healthy,
+     validate_market_history_limits,
+-    require_service_bar_healthy,
+ )
+-
+-from bt_api_py.service_market_bindings import (
+-    ServiceFeedBinding,
+-    ServiceOrderBookBinding,
+-    check_service_text as _check_text,
+-    parse_service_decimal as _decimal,
+-    validate_service_market_bindings,
+-)
+-from bt_api_py.service_market_history import (
+-    format_market_utc as _format_utc,
+-    parse_market_utc as _parse_utc,
+-)
++from bt_api_py.service_read_lifecycle import ServiceReadLifecycle
+ 
+ from ...dataseries import TimeFrame
+ from ...events import OrderBookSnapshot
+--- a/backtrader/stores/btapistore/service_readonly_store.py
++++ b/backtrader/stores/btapistore/service_readonly_store.py
+@@ -11,12 +11,12 @@
+ 
+ from typing import Any, Dict, List, Optional
+ 
++from ...errors import BtApiStoreError, LiveCompositionError
+ from ...store import Store
+-from ...errors import BtApiStoreError, LiveCompositionError
+ from ...utils.bar_projection import normalize_bar
++from ..livestore import LiveStoreBase
+ from ._bar_history_cache import StoreBarHistoryCache
+ from .btapi_composition import _is_service_read_proxy_instance
+-from ..livestore import LiveStoreBase
+ 
+ __all__ = ["ServiceReadOnlyStore"]
+ 
+--- a/backtrader/stores/btapistore/store_event_batch.py
++++ b/backtrader/stores/btapistore/store_event_batch.py
+@@ -7,9 +7,9 @@
+ 
+ from __future__ import annotations
+ 
+-from copy import deepcopy
+ import re
+ import threading
++from copy import deepcopy
+ from dataclasses import dataclass
+ from typing import Any, Callable, Iterable
+ 
+--- a/backtrader/stores/gateway_btapi_store.py
++++ b/backtrader/stores/gateway_btapi_store.py
+@@ -118,6 +118,7 @@
+         host_paths = getattr(host_store, "paths", None)
+         if host_paths is not None and getattr(host_paths, "strategy_dir", None):
+             from bt_api_runtime.strategy_state.atomic import LiveStateModeMismatch
++
+             from backtrader.brokers.btapi_state.identity import load_identity
+ 
+             try:
+--- a/backtrader/strategies/factor_strategy.py
++++ b/backtrader/strategies/factor_strategy.py
+@@ -12,8 +12,7 @@
+ from typing import Any, Dict, List, Optional, Sequence, Tuple, cast
+ 
+ from .. import Strategy
+-from ..utils import date2num, num2date
+-from ..errors import ResearchConfigError, DatasetError
++from ..errors import DatasetError, ResearchConfigError
+ from ..lineiterator import LineIterator
+ from ..metabase import OwnerContext
+ from ..research.factor_indicator import FactorIndicator
+@@ -24,6 +23,7 @@
+     require_research_runtime,
+     thaw,
+ )
++from ..utils import date2num, num2date
+ 
+ _ALIGNMENT_V1 = "_factor_research_alignment_v1"
+ _ALIGNMENT_V2 = "_factor_research_alignment_v2"
+--- a/backtrader/strategy.py
++++ b/backtrader/strategy.py
+@@ -87,11 +87,11 @@
+ from .trade import Trade
+ from .utils import AutoDictList, AutoOrderedDict, date2num
+ from .utils.log_message import SpdLogManager, get_logger
++from .utils.py3 import MAXINT, filter, integer_types, iteritems, keys, map, string_types
+ from .utils.trade_economics import availability as _trade_economic_availability
+ from .utils.trade_economics import mark_from_order as _mark_trade_economics
+ from .utils.trade_economics import notification_copy as _trade_notification_copy
+ from .utils.trade_economics import order_notification_view as _order_notification_view
+-from .utils.py3 import MAXINT, filter, integer_types, iteritems, keys, map, string_types
+ 
+ logger = get_logger(__name__)
+ _STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE = "_backtrader_startup_observer_stop_capture"
+--- a/backtrader/utils/__init__.py
++++ b/backtrader/utils/__init__.py
+@@ -22,6 +22,9 @@
+ from .autodict import AutoDictList as AutoDictList
+ from .autodict import AutoOrderedDict as AutoOrderedDict
+ from .autodict import DotDict as DotDict
++from .date import normalize_utc_index as normalize_utc_index
++from .date import parse_utc_timestamp as parse_utc_timestamp
++from .date import require_utc_index as require_utc_index
+ from .dateintern import TIME_MAX as TIME_MAX
+ from .dateintern import UTC as UTC
+ from .dateintern import Localizer as Localizer
+@@ -32,9 +35,10 @@
+ from .dateintern import num2time as num2time
+ from .dateintern import time2num as time2num
+ from .dateintern import tzparse as tzparse
+-from .date import normalize_utc_index as normalize_utc_index
+-from .date import parse_utc_timestamp as parse_utc_timestamp
+-from .date import require_utc_index as require_utc_index
++from .get_metrics import STANDARD_METRIC_FIELDS as STANDARD_METRIC_FIELDS
++from .get_metrics import extract_backtest_metrics as extract_backtest_metrics
++from .get_metrics import get_backtest_metrics as get_backtest_metrics
++from .get_metrics import write_metrics as write_metrics
+ from .load_data import astype_frame as astype_frame
+ from .load_data import copy_frame_with_owned_index as copy_frame_with_owned_index
+ from .load_data import numeric_column as numeric_column
+@@ -43,10 +47,6 @@
+ from .load_data import shallow_copy_frame as shallow_copy_frame
+ from .load_data import validate_bool_frame as validate_bool_frame
+ from .load_data import validate_float_frame as validate_float_frame
+-from .get_metrics import STANDARD_METRIC_FIELDS as STANDARD_METRIC_FIELDS
+-from .get_metrics import extract_backtest_metrics as extract_backtest_metrics
+-from .get_metrics import get_backtest_metrics as get_backtest_metrics
+-from .get_metrics import write_metrics as write_metrics
+ from .log_message import configure_logging as configure_logging
+ from .log_message import get_logger as get_logger
+ from .log_message import reset_logging as reset_logging

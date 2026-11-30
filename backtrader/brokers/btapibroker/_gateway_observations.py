@@ -159,8 +159,7 @@ def _gateway_notify_local(broker, binding, order):
 def _gateway_require_trade_qualification(broker, data, instrument):
     """Ask the exact Gateway feed to qualify its latest delivered live tick."""
     from ...feed import DataClone
-    from ...feeds.btapifeed.base_btapi_feed import BaseBtApiFeed
-    from ...feeds.btapifeed.base_btapi_feed import FeedTradeQualification
+    from ...feeds.btapifeed.base_btapi_feed import BaseBtApiFeed, FeedTradeQualification
     from ...feeds.btapifeed.direct_btapi_feed import DirectBtApiFeed
 
     source = data.data if isinstance(data, DataClone) else data

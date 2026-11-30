@@ -35,9 +35,10 @@ from typing import Any, List, Optional
 
 from bt_api_runtime.strategy_state.atomic import LiveStateError
 from bt_api_runtime.strategy_state.audit import read_audit
+from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+
 from .identity import initialize_identity, load_identity, rebind_identity
 from .pending import MANUAL_CONCLUSIONS, PendingCommandStore
-from bt_api_runtime.strategy_state.sequence import SequenceAllocator
 from .snapshot import PositionSnapshotStore
 from .waiting import WaitingOrderStore
 

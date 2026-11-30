@@ -16,6 +16,7 @@ import collections
 import math
 
 from ..analyzer import TimeFrameAnalyzerBase
+from ..utils.log_message import get_logger, throttled_warning
 from ._strategy_scope import (
     clear_result_gap,
     notified_value,
@@ -23,7 +24,6 @@ from ._strategy_scope import (
     record_result_gap,
     scoped_missing_input,
 )
-from ..utils.log_message import get_logger, throttled_warning
 
 logger = get_logger(__name__)
 

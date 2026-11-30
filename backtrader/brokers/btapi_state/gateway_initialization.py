@@ -8,6 +8,7 @@ import stat
 from pathlib import Path
 
 from bt_api_runtime.strategy_state._common import StatePaths
+
 from .state_dir import StrategyStateDir
 
 __all__ = ("prepare_gateway_state", "verify_gateway_preparation")
@@ -192,11 +193,9 @@ _WIN_ERROR_ALREADY_EXISTS = 183
 
 
 def _owner_only_security_attributes(*, inherit=False):
-    from bt_api_runtime.strategy_state.windows import (
-        Win32SecurityUnavailable as LocalSecurityError,
-    )
-    from bt_api_runtime.strategy_state.windows import _owner_only_security_attributes as create
     from bt_api_py._win32_security import Win32SecurityUnavailable
+    from bt_api_runtime.strategy_state.windows import Win32SecurityUnavailable as LocalSecurityError
+    from bt_api_runtime.strategy_state.windows import _owner_only_security_attributes as create
 
     try:
         return create(inherit=inherit)
@@ -208,6 +207,7 @@ def _flush_dir_windows(path) -> bool:
     """Best-effort Windows directory flush via CreateFileW + FlushFileBuffers."""
     import ctypes
     import ctypes.wintypes as wintypes
+
     from bt_api_py._win32_security import Win32SecurityUnavailable, is_reparse_point
 
     try:
@@ -249,11 +249,9 @@ def _flush_dir_windows(path) -> bool:
 
 
 def _mkdir_owner_only_windows(path):
-    from bt_api_runtime.strategy_state.windows import (
-        Win32SecurityUnavailable as LocalSecurityError,
-    )
-    from bt_api_runtime.strategy_state.windows import _mkdir_owner_only_windows as create
     from bt_api_py._win32_security import Win32SecurityUnavailable
+    from bt_api_runtime.strategy_state.windows import Win32SecurityUnavailable as LocalSecurityError
+    from bt_api_runtime.strategy_state.windows import _mkdir_owner_only_windows as create
 
     try:
         return create(path)

@@ -1,0 +1,332 @@
+{
+  "star_identity_origins_different": {},
+  "original_origin": "/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/__init__.py",
+  "candidate_origin": "/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py",
+  "original_cerebro": [
+    {
+      "runonce": false,
+      "sma": 9.0,
+      "position": 1,
+      "value": 10006.0
+    },
+    {
+      "runonce": true,
+      "sma": 9.0,
+      "position": 1,
+      "value": 10006.0
+    }
+  ],
+  "candidate_cerebro": [
+    {
+      "runonce": false,
+      "sma": 9.0,
+      "position": 1,
+      "value": 10006.0
+    },
+    {
+      "runonce": true,
+      "sma": 9.0,
+      "position": 1,
+      "value": 10006.0
+    }
+  ],
+  "aliases_equal": true,
+  "aliases": {
+    "SMA": {
+      "type": "object",
+      "module": "backtrader.indicators.sma",
+      "name": "MovingAverageSimple"
+    },
+    "EMA": {
+      "type": "object",
+      "module": "backtrader.indicators.ema",
+      "name": "ExponentialMovingAverage"
+    },
+    "TRIX": {
+      "type": "object",
+      "module": "backtrader.indicators.trix",
+      "name": "Trix"
+    },
+    "Trix": {
+      "type": "object",
+      "module": "backtrader.indicators.trix",
+      "name": "Trix"
+    },
+    "TrixSignal": {
+      "type": "object",
+      "module": "backtrader.indicators.trix",
+      "name": "TrixSignal"
+    },
+    "MACD": {
+      "type": "object",
+      "module": "backtrader.indicators.macd",
+      "name": "MACD"
+    }
+  },
+  "package_exports_different": {},
+  "star_modules_original": [
+    {
+      "module": "backtrader.feeds.btcsv",
+      "exports": [
+        "BacktraderCSV",
+        "BacktraderCSVData",
+        "date",
+        "feed",
+        "get_logger",
+        "logger",
+        "math"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.csvgeneric",
+      "exports": [
+        "GenericCSV",
+        "GenericCSVData",
+        "TimeFrame",
+        "UTC",
+        "date",
+        "date2num",
+        "datetime",
+        "feed",
+        "get_logger",
+        "integer_types",
+        "logger",
+        "math",
+        "string_types",
+        "timezone"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.influxfeed",
+      "exports": [
+        "Any",
+        "DataBase",
+        "InfluxDB",
+        "InfluxDBClientError",
+        "Iterator",
+        "Optional",
+        "TIMEFRAMES",
+        "TimeFrame",
+        "date2num",
+        "dt",
+        "get_logger",
+        "idbclient",
+        "logger"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.mt4csv",
+      "exports": [
+        "GenericCSVData",
+        "MT4CSVData"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.pandafeed",
+      "exports": [
+        "DataBase",
+        "PandasData",
+        "PandasDirectData",
+        "date2num",
+        "filter",
+        "get_logger",
+        "integer_types",
+        "logger",
+        "string_types"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.quandl",
+      "exports": [
+        "Quandl",
+        "QuandlCSV"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.sierrachart",
+      "exports": [
+        "GenericCSVData",
+        "SierraChartCSVData"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.vchart",
+      "exports": [
+        "TimeFrame",
+        "VChartData",
+        "VChartFeed",
+        "date2num",
+        "datetime",
+        "feed",
+        "os",
+        "struct"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.vchartcsv",
+      "exports": [
+        "TimeFrame",
+        "VChartCSV",
+        "VChartCSVData",
+        "date2num",
+        "datetime",
+        "feed"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.yahoo",
+      "exports": [
+        "TimeFrame",
+        "YahooFinance",
+        "YahooFinanceCSV",
+        "YahooFinanceCSVData",
+        "YahooFinanceData",
+        "YahooLegacyCSV",
+        "collections",
+        "date",
+        "date2num",
+        "datetime",
+        "feed",
+        "get_logger",
+        "io",
+        "itertools",
+        "logger",
+        "timedelta"
+      ]
+    }
+  ],
+  "star_modules_candidate": [
+    {
+      "module": "backtrader.feeds.btcsv",
+      "exports": [
+        "BacktraderCSV",
+        "BacktraderCSVData",
+        "date",
+        "feed",
+        "get_logger",
+        "logger",
+        "math"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.csvgeneric",
+      "exports": [
+        "GenericCSV",
+        "GenericCSVData",
+        "TimeFrame",
+        "UTC",
+        "date",
+        "date2num",
+        "datetime",
+        "feed",
+        "get_logger",
+        "integer_types",
+        "logger",
+        "math",
+        "string_types",
+        "timezone"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.influxfeed",
+      "exports": [
+        "Any",
+        "DataBase",
+        "InfluxDB",
+        "InfluxDBClientError",
+        "Iterator",
+        "Optional",
+        "TIMEFRAMES",
+        "TimeFrame",
+        "date2num",
+        "dt",
+        "get_logger",
+        "idbclient",
+        "logger"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.mt4csv",
+      "exports": [
+        "GenericCSVData",
+        "MT4CSVData"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.pandafeed",
+      "exports": [
+        "DataBase",
+        "PandasData",
+        "PandasDirectData",
+        "date2num",
+        "filter",
+        "get_logger",
+        "integer_types",
+        "logger",
+        "string_types"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.quandl",
+      "exports": [
+        "Quandl",
+        "QuandlCSV"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.sierrachart",
+      "exports": [
+        "GenericCSVData",
+        "SierraChartCSVData"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.vchart",
+      "exports": [
+        "TimeFrame",
+        "VChartData",
+        "VChartFeed",
+        "date2num",
+        "datetime",
+        "feed",
+        "os",
+        "struct"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.vchartcsv",
+      "exports": [
+        "TimeFrame",
+        "VChartCSV",
+        "VChartCSVData",
+        "date2num",
+        "datetime",
+        "feed"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.yahoo",
+      "exports": [
+        "TimeFrame",
+        "YahooFinance",
+        "YahooFinanceCSV",
+        "YahooFinanceCSVData",
+        "YahooFinanceData",
+        "YahooLegacyCSV",
+        "collections",
+        "date",
+        "date2num",
+        "datetime",
+        "feed",
+        "get_logger",
+        "io",
+        "itertools",
+        "logger",
+        "timedelta"
+      ]
+    }
+  ],
+  "star_collision_order_changed": {},
+  "star_resolved_bindings_different": {},
+  "explicit_duplicate_binding_groups": []
+}

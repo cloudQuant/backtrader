@@ -1,0 +1,72 @@
+[
+  {
+    "tree": "original",
+    "module": "backtrader.brokers.btapi_state",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.brokers.btapi_state\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/brokers/btapi_state/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "original",
+    "module": "backtrader.feeds",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.feeds\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/feeds/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "original",
+    "module": "backtrader.futures",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.futures\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/futures/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "original",
+    "module": "backtrader.research",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.research\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/research/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "original",
+    "module": "backtrader.utils",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.utils\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/utils/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/.original/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "candidate",
+    "module": "backtrader.brokers.btapi_state",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.brokers.btapi_state\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/brokers/btapi_state/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "candidate",
+    "module": "backtrader.feeds",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.feeds\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/feeds/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "candidate",
+    "module": "backtrader.futures",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.futures\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/futures/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "candidate",
+    "module": "backtrader.research",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.research\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/research/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  },
+  {
+    "tree": "candidate",
+    "module": "backtrader.utils",
+    "exit_code": 0,
+    "stdout": "{\"module\": \"backtrader.utils\", \"origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/utils/__init__.py\", \"backtrader_origin\": \"/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py\", \"interpreter\": \"/Users/yunjinqi/opt/anaconda3/bin/python\"}",
+    "stderr": ""
+  }
+]

@@ -21,10 +21,11 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from ...errors import LiveCompositionError
 from bt_api_runtime.strategy_state._common import StatePaths, is_text, utc_now_iso
 from bt_api_runtime.strategy_state.atomic import LiveStateError, dumps_json, fsync_directory
 from bt_api_runtime.strategy_state.audit import append_audit, read_audit
+
+from ...errors import LiveCompositionError
 from .identity import IDENTITY_MODES, load_identity
 
 __all__ = (
@@ -135,7 +136,10 @@ def export_legacy_execution_routing(
         ]
         for tname in table_names:
             quoted = '"' + tname.replace('"', '""') + '"'
-            rows = [dict(r) for r in conn.execute(f"SELECT * FROM {quoted}").fetchall()]
+            # sqlite_master names use double-quoted identifiers with embedded quotes escaped.
+            rows = [
+                dict(r) for r in conn.execute(f"SELECT * FROM {quoted}").fetchall()  # nosec B608
+            ]
             tables[tname] = rows
             total_rows += len(rows)
             for row in rows:

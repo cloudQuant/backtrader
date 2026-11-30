@@ -22,8 +22,8 @@ from bt_api_py.gateway_direct_client import (
     gateway_intent_from_mapping,
     gateway_intent_to_mapping,
 )
-
 from bt_api_runtime.strategy_state._common import is_strict_int
+
 from .gateway_execution_state import _json_bytes, _projection
 
 _MAX_BYTES = 64 * 1024 * 1024
@@ -265,6 +265,7 @@ def _cancel_plan_mapping(plan):
 def _delegated_cancel_plan(value, state, binding):
     """A durable delegated cancel plan bound to one known delegated command."""
     from bt_api_py.gateway_delegated_cancel import GatewayDelegatedCancelPlan
+
     from .gateway_pending import _binding_from_mapping
 
     gateway = state["gateway"]

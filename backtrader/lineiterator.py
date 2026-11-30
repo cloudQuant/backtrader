@@ -14,8 +14,8 @@ The LineIterator manages:
 """
 
 import collections
-from numbers import Number
 import sys
+from numbers import Number
 
 from . import metabase
 from .dataseries import DataSeries

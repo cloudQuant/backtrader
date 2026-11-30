@@ -16,7 +16,10 @@ import random
 import threading
 import time
 from dataclasses import dataclass
-from typing import List, Literal as _Literal, Optional, Tuple, Union as _Union
+from typing import List
+from typing import Literal as _Literal
+from typing import Optional, Tuple
+from typing import Union as _Union
 
 from ..utils.log_message import (
     _is_output_enabled_for,

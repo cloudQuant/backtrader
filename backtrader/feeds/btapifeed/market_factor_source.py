@@ -16,10 +16,10 @@ from datetime import date, datetime, timedelta, timezone
 from types import MappingProxyType
 from typing import Any, Dict, Mapping, Optional, Set
 
-from ...futures import ProductKey
 from ...futures import (
     CommonMinuteGrid,
     ExchangeSessionCalendar,
+    ProductKey,
     ProductTradingDaySessions,
     SessionSlotEvidence,
 )

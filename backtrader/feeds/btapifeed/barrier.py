@@ -24,6 +24,7 @@ from types import MappingProxyType
 from typing import Any, Deque, Dict, Iterable, List, Optional, Tuple
 
 from . import _barrier_primitives  # noqa: F401
+from ._barrier_clock import ClockMapping, _freeze, _json_safe
 from ._barrier_primitives import (  # noqa: F401
     _alias,
     _bar_seal_monotonic,
@@ -38,7 +39,6 @@ from ._barrier_primitives import (  # noqa: F401
     _valid_trading_day,
     _value,
 )
-from ._barrier_clock import ClockMapping, _freeze, _json_safe
 
 logger = _barrier_primitives.logger
 _MAX_ABS_NUMBER = _barrier_primitives._MAX_ABS_NUMBER

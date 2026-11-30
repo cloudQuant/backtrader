@@ -17,8 +17,8 @@ Example:
                 self.buy()
 """
 
-from . import Indicator
 from ..functions import DivByZero
+from . import Indicator
 from .ema import ExponentialMovingAverage
 
 

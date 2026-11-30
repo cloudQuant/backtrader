@@ -5,8 +5,8 @@ Generated from a single functional strategy module to preserve file-local
 helper functions and constants without cross-test name collisions.
 """
 
-from .. import Indicator
 from ...linebuffer import _factor_context_for_line, _reject_factor_infinity
+from .. import Indicator
 
 __all__ = [
     "RFTLIndicator",

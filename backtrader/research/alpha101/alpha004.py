@@ -1,12 +1,12 @@
 """Native Alpha101 factor implementation for Alpha004."""
 
+from .._helpers import panel, per_asset
 from ..factor_indicator import FactorIndicator
 from ..operators import (
     CrossSectionalRank,
     Multiply,
     TsRank,
 )
-from .._helpers import panel, per_asset
 from ._metadata import native_alpha
 
 

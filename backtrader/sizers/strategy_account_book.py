@@ -7,7 +7,7 @@ conversion. Those constraints remain the order writer's responsibility.
 """
 
 import math
-from decimal import Decimal, InvalidOperation, ROUND_DOWN
+from decimal import ROUND_DOWN, Decimal, InvalidOperation
 
 from ..parameters import Float, ParameterDescriptor
 from ..sizer import Sizer

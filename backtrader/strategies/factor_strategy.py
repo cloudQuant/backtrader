@@ -12,8 +12,7 @@ from threading import Lock
 from typing import Any, Dict, List, Optional, Sequence, Tuple, cast
 
 from .. import Strategy
-from ..utils import date2num, num2date
-from ..errors import ResearchConfigError, DatasetError
+from ..errors import DatasetError, ResearchConfigError
 from ..lineiterator import LineIterator
 from ..metabase import OwnerContext
 from ..research.factor_indicator import FactorIndicator
@@ -24,6 +23,7 @@ from ..research.specs import (
     require_research_runtime,
     thaw,
 )
+from ..utils import date2num, num2date
 
 _ALIGNMENT_V1 = "_factor_research_alignment_v1"
 _ALIGNMENT_V2 = "_factor_research_alignment_v2"

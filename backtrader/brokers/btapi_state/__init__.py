@@ -162,9 +162,11 @@ from bt_api_runtime.strategy_state.atomic import (
     read_json,
 )
 from bt_api_runtime.strategy_state.audit import AuditLog, append_audit, read_audit
+from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+
 from .identity import (
-    IDENTITY_MODES,
     IDENTITY_MODE_VERSION,
+    IDENTITY_MODES,
     StrategyIdentity,
     bind_account,
     hash_account_id,
@@ -191,7 +193,6 @@ from .pending import (
     BoundPreDispatchPort,
     PendingCommandStore,
 )
-from bt_api_runtime.strategy_state.sequence import SequenceAllocator
 from .snapshot import LegacyPositions, PositionSnapshotStore
 from .state_dir import RunLock, StrategyStateDir
 from .waiting import CALENDAR_DISPOSITIONS, WAITING_STATUSES, WaitingOrderStore

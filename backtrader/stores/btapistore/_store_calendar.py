@@ -10,14 +10,14 @@ from collections.abc import Mapping
 from typing import Optional
 
 from ._store_helpers import (
+    _UTC,
     BtApiMissingDependencyError,
     BtApiStoreError,
     _CalendarStatusUnavailable,
-    _UTC,
+    _InstrumentStatusUnavailable,
     _safe_calendar_mixed_provenance,
     _safe_calendar_observation,
     _safe_log,
-    _InstrumentStatusUnavailable,
 )
 
 
@@ -470,13 +470,14 @@ def trading_calendar_query(store, route, *, venue, kind, product, contract, trad
         )
 
     try:
+        from zoneinfo import ZoneInfo
+
+        from bt_api_py.bt_api import BtApi
         from bt_api_py.trading_calendar_runtime_status import (
             TradingCalendarCurrentQuery,
             TradingCalendarQueryWindow,
             TradingCalendarStatusReader,
         )
-        from bt_api_py.bt_api import BtApi
-        from zoneinfo import ZoneInfo
 
         list_routes = getattr(api, "list_exchanges", None)
         is_local = local_reader is not None and route in local_routes
@@ -950,14 +951,15 @@ def trading_calendar_windows(
 
 def gateway_instrument_status(store, route, instrument, *, timeout_seconds=5.0):
     """Read one configured Gateway instrument diagnostic; never authorize trading."""
+    from bt_api_py.gateway_api import GatewayBtApi
+    from bt_api_py.gateway_strategy_config import GatewayStrategyConfig
+
     from .gateway_instrument_status import (
         detached_instrument,
         detached_result,
         unavailable,
         validate_timeout,
     )
-    from bt_api_py.gateway_api import GatewayBtApi
-    from bt_api_py.gateway_strategy_config import GatewayStrategyConfig
 
     key = detached_instrument(instrument)
     timeout = validate_timeout(timeout_seconds)

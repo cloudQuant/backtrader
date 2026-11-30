@@ -213,6 +213,7 @@ def _gateway_check_live_scope(broker, binding):
 
 def bind_gateway_notification_state(broker, strategy, *, host, data_by_ref, orders_by_key):
     from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+
     from ...strategy import Strategy
 
     if (

@@ -1,5 +1,6 @@
 """Native Alpha101 factor implementation for Alpha052."""
 
+from .._helpers import panel, per_asset, simple_returns
 from ..factor_indicator import FactorIndicator
 from ..operators import (
     Add,
@@ -12,7 +13,6 @@ from ..operators import (
     TsMin,
     TsRank,
 )
-from .._helpers import panel, per_asset, simple_returns
 from ._metadata import native_alpha
 
 

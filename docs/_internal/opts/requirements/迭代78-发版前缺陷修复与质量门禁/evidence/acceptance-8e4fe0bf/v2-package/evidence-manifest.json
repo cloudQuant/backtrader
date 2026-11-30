@@ -1,0 +1,13 @@
+{
+  "exercise.log": "6d5547fb316df0d415ee537190ef96d9613ec5f7943ef9f03bb64201486a66f4",
+  "freeze.log": "db78d8b1c7d94d8525a9f8e1f392de97f9f4ccc578e21b5aa31edda43f18c218",
+  "import-provenance.log": "ea2d07786cae7d4cb59bde4f11cad944b6e9bec82ee3165713630ee9b2f11a39",
+  "install.log": "78a287fb7204fe68db83138db015a55bdde8a5677aabd41d9422377da8a50931",
+  "installed-payload-hashes.json": "20af479a833e11ec07ec5a6b17aee369b413bc45c816f4ed76ec171115f874dd",
+  "installed-record-check.log": "8ad28d6b142159eadef9e05f859eedf475b3582dd73b6758d13e89a8ba9201eb",
+  "pip-check.log": "e8565b05153ed7105b767504464fecb6eb6e0ffb701e5f148c2928eece688508",
+  "pytest.log": "dd1168e0dec87103a07389fd901d4799938ac934134afa5b935c8ca7bae45a20",
+  "result.json": "576d7b93d46cc77ed28f253e3ff37efe934996d08380cd8e87ee1229c46ffb32",
+  "run_v2_installed.py": "e58d90ff1844127ecbfda249dbba039231169929a1e78993991560055abf24bf",
+  "test_recovery_v2_integration.py": "9d66687b3bc38658fb35db715892327578af376052ff146b4cf2223b172665e1"
+}

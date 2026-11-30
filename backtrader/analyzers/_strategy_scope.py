@@ -4,12 +4,10 @@ Broker getters and fund notifications are account-scoped.  A strategy with a
 bound account book must not consume them as its own financial data.
 """
 
-from ..account_book import (
-    FINANCIAL_SCOPE_LOCK as FINANCIAL_SCOPE_LOCK,
-    ServiceStrategyAccountBookError,
-    bind_account_book as bind_account_book,
-    unbind_account_book as unbind_account_book,
-)
+from ..account_book import FINANCIAL_SCOPE_LOCK as FINANCIAL_SCOPE_LOCK
+from ..account_book import ServiceStrategyAccountBookError
+from ..account_book import bind_account_book as bind_account_book
+from ..account_book import unbind_account_book as unbind_account_book
 
 
 def notification_context_matches(strategy):

@@ -5,13 +5,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Mapping
+
+from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
+
 from .calendar import (
     ExchangeSessionCalendar,
     ExpectedRuleEvidence,
     ProductTradingDaySessions,
     SessionWindow,
 )
-from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
 
 EXPECTED_RULE_EVIDENCE_MODE = "expected_rule_derived"
 

@@ -1,0 +1,60 @@
+diff --git a/backtrader/brokers/btapi_state/legacy_export.py b/backtrader/brokers/btapi_state/legacy_export.py
+index 81d15b472..8d7189d96 100644
+--- a/backtrader/brokers/btapi_state/legacy_export.py
++++ b/backtrader/brokers/btapi_state/legacy_export.py
+@@ -21,10 +21,11 @@ from collections.abc import Iterable, Mapping
+ from pathlib import Path
+ from typing import Any, Dict, List, Optional
+ 
+-from ...errors import LiveCompositionError
+ from bt_api_runtime.strategy_state._common import StatePaths, is_text, utc_now_iso
+ from bt_api_runtime.strategy_state.atomic import LiveStateError, dumps_json, fsync_directory
+ from bt_api_runtime.strategy_state.audit import append_audit, read_audit
++
++from ...errors import LiveCompositionError
+ from .identity import IDENTITY_MODES, load_identity
+ 
+ __all__ = (
+@@ -135,7 +136,10 @@ def export_legacy_execution_routing(
+         ]
+         for tname in table_names:
+             quoted = '"' + tname.replace('"', '""') + '"'
+-            rows = [dict(r) for r in conn.execute(f"SELECT * FROM {quoted}").fetchall()]
++            # sqlite_master names use double-quoted identifiers with embedded quotes escaped.
++            rows = [
++                dict(r) for r in conn.execute(f"SELECT * FROM {quoted}").fetchall()  # nosec B608
++            ]
+             tables[tname] = rows
+             total_rows += len(rows)
+             for row in rows:
+diff --git a/backtrader/brokers/btapibroker/strategy_notification_journal.py b/backtrader/brokers/btapibroker/strategy_notification_journal.py
+index 423ba2290..d22ccd44a 100644
+--- a/backtrader/brokers/btapibroker/strategy_notification_journal.py
++++ b/backtrader/brokers/btapibroker/strategy_notification_journal.py
+@@ -1175,11 +1175,14 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
+         )
+         for table in ("journal_fill", "journal_link"):
+             db.execute(
+-                f"DELETE FROM {table} WHERE order_key IN ({discard})",
++                # table and subquery are fixed literals; the offset is bound.
++                f"DELETE FROM {table} WHERE order_key IN ({discard})",  # nosec B608
+                 (self._retain_orders,),
+             )
+         db.execute(
+-            f"DELETE FROM journal_order WHERE order_key IN ({discard})", (self._retain_orders,)
++            # discard is a fixed subquery; the offset is a bound parameter.
++            f"DELETE FROM journal_order WHERE order_key IN ({discard})",  # nosec B608
++            (self._retain_orders,),
+         )
+         db.execute(
+             "DELETE FROM journal_trade WHERE trade_key NOT IN "
+@@ -1255,7 +1258,8 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
+         with self._lock, self._transaction():
+             self._meta()
+             return {
+-                name: self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
++                # table is selected exclusively from the literal tuples below.
++                name: self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]  # nosec B608
+                 for name, table in (
+                     ("orders", "journal_order"),
+                     ("fills", "journal_fill"),

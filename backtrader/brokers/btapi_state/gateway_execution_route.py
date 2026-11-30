@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import copy
 import os
 import threading
+from dataclasses import dataclass
 
 from bt_api_py.gateway_direct_client import gateway_intent_from_mapping
+
 from .gateway_order_state import _hex64, _ref, save_order_intent
 
 
@@ -314,6 +315,7 @@ def _reject_pre_submit(host, request_key, *, bt_ref, snapshot, code, decision, d
         consume_execution_direct_decision,
         consume_execution_rejection_decision,
     )
+
     from .gateway_order_state import (
         _REJECT_CODE,
         _reject_notice_id,

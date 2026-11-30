@@ -1,5 +1,6 @@
 """Native Alpha101 factor implementation for Alpha046."""
 
+from .._helpers import per_asset
 from ..factor_indicator import FactorIndicator
 from ..operators import (
     Delay,
@@ -9,7 +10,6 @@ from ..operators import (
     Subtract,
     Where,
 )
-from .._helpers import per_asset
 from ._metadata import native_alpha
 
 

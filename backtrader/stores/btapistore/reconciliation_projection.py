@@ -8,7 +8,6 @@ ports so there is one owner for those lifecycles and registries.
 from __future__ import annotations
 
 import datetime as _dt
-
 from collections.abc import Mapping
 from typing import Any, Callable, Dict, Optional
 
@@ -43,11 +42,23 @@ def project_reconciliation_result(
         from bt_api_py.reconciliation_projection_inputs import (
             reconciliation_order_identity,
             reconciliation_projection_inputs,
+        )
+        from bt_api_py.reconciliation_projection_inputs import (
             valid_reconciliation_fill_binding as _valid_fill_binding,
+        )
+        from bt_api_py.reconciliation_projection_inputs import (
             valid_reconciliation_fill_economics as _valid_fill_economics,
+        )
+        from bt_api_py.reconciliation_projection_inputs import (
             valid_reconciliation_order_facts as _valid_order_facts,
+        )
+        from bt_api_py.reconciliation_projection_inputs import (
             valid_reconciliation_position_economics as _valid_position_economics,
+        )
+        from bt_api_py.reconciliation_projection_inputs import (
             valid_reconciliation_position_side as _valid_position_side,
+        )
+        from bt_api_py.reconciliation_projection_inputs import (
             valid_reconciliation_text as _valid_text,
         )
     except ImportError:

@@ -7,18 +7,18 @@ helper functions and constants without cross-test name collisions.
 
 import array as array_module
 import builtins
+import math
 from collections import deque
 from types import BuiltinFunctionType, ModuleType
-import math
 
 try:
     import numpy as _np
 except ImportError:  # pragma: no cover - pure Python fallback
     _np = None
 
-from .. import Indicator
 from ...linebuffer import LineBuffer, _factor_context_for_line, _read_infinite_line
 from ...lineiterator import _clock_is_replaying
+from .. import Indicator
 
 __all__ = [
     "DigitalMacd",

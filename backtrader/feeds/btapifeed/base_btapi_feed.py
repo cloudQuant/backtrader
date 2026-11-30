@@ -17,45 +17,52 @@ mode-neutral class is an internal intermediate and is not for production use.
 
 from __future__ import annotations
 
-from typing import Any, Optional
-
-from ...errors import LiveCompositionError
-from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
-from ._btapi_cohort import LiveBarCohortFeedMixin
-from ._calendar_query_port import CalendarQueryPort
-from ._market_source_port import MarketSourcePort
-from ..livefeed import LiveFeedBase
-
 # ---------------------------------------------------------------------------
 # BtApiFeed implementation (moved from btapifeed.py, iteration 77 G3a/I77-20)
 # ---------------------------------------------------------------------------
 import collections
 import threading
 import time as _time
+from typing import Any, Optional
+
+import backtrader.feeds.btapifeed._btapi_feed_calendar_methods as _calendar_methods
+import backtrader.feeds.btapifeed._btapi_feed_health as _feed_health
+import backtrader.feeds.btapifeed._btapi_feed_ticks as _feed_ticks
 
 from ...channel import Event
 from ...dataseries import TimeFrame
+from ...errors import LiveCompositionError
+from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
 from ...utils.bar_projection import normalize_bar as _normalize_bar  # noqa: F401
-from ...utils.redaction import redact_diagnostic as _redact_diagnostic  # noqa: F401
 from ...utils.log_message import get_logger
-from .barrier import BarEvidence  # noqa: F401
-from .market_tick_adapter import (  # noqa: F401
-    MarketTickAdapterError,
-    adapt_market_tick_event,
-    ingest_market_tick_event,
-    qualify_market_tick_event,
-)
+from ...utils.redaction import redact_diagnostic as _redact_diagnostic  # noqa: F401
+from ..livefeed import LiveFeedBase
 from ._btapi_cohort import (
     _COHORT_MISSING,
     _LIVE_COHORT_EXTRA_LINES,
+    LiveBarCohortFeedMixin,
+)
+from ._btapi_feed_calendar import (  # noqa: F401
+    _CALENDAR_REASON_CODES,
+    _CALENDAR_WINDOW_MAX_DAYS,
+    _UNBOUND_CALENDAR,
+    FeedGatewayCalendarBinding,
+    FeedGatewayCalendarRangePolicy,
+    FeedTradingCalendarState,
+    FeedTradingSession,
+    FeedTradingWindowGap,
+    FeedTradingWindows,
+    _bounded_calendar_reason,
+    _FeedCalendarBinding,
+    _FeedGatewayQuery,
+    _FeedGatewayWindow,
+    _retained_coverage_end,
 )
 
 # Tick-quality flags, qualification DTOs and shared time helpers were moved to
 # sibling modules (iteration 77 G3a/I77-20); every original name is re-exported
 # here unchanged so existing callers keep a single import surface.
 from ._btapi_feed_flags import (  # noqa: F401
-    FeedLineBarQuality,
-    FeedTradeQualification,
     _ATTESTED_CONTINUITY,
     _BAR_CONSTRUCTION_TICK_FLAGS,
     _BAR_HEALTH_MISSING,
@@ -71,6 +78,8 @@ from ._btapi_feed_flags import (  # noqa: F401
     _UTC,
     _VOLUME_ACCOUNTING_TICK_FLAGS,
     _VOLUME_INCOMPLETE_BAR_FLAGS,
+    FeedLineBarQuality,
+    FeedTradeQualification,
     _data_quality_flags,
     _limit_locked_side,
     _quote_warning_flags,
@@ -78,22 +87,6 @@ from ._btapi_feed_flags import (  # noqa: F401
     _separates_trade_qualification,
     _tick_continuity,
     _trade_only_flags,
-)
-from ._btapi_feed_calendar import (  # noqa: F401
-    FeedGatewayCalendarBinding,
-    FeedGatewayCalendarRangePolicy,
-    FeedTradingCalendarState,
-    FeedTradingSession,
-    FeedTradingWindowGap,
-    FeedTradingWindows,
-    _CALENDAR_REASON_CODES,
-    _CALENDAR_WINDOW_MAX_DAYS,
-    _FeedCalendarBinding,
-    _FeedGatewayQuery,
-    _FeedGatewayWindow,
-    _UNBOUND_CALENDAR,
-    _bounded_calendar_reason,
-    _retained_coverage_end,
 )
 from ._btapi_feed_time import (  # noqa: F401
     _as_utc_datetime,
@@ -108,10 +101,15 @@ from ._btapi_feed_time import (  # noqa: F401
     _tick_mark_source,
     _tick_timestamp,
 )
-
-import backtrader.feeds.btapifeed._btapi_feed_calendar_methods as _calendar_methods
-import backtrader.feeds.btapifeed._btapi_feed_health as _feed_health
-import backtrader.feeds.btapifeed._btapi_feed_ticks as _feed_ticks
+from ._calendar_query_port import CalendarQueryPort
+from ._market_source_port import MarketSourcePort
+from .barrier import BarEvidence  # noqa: F401
+from .market_tick_adapter import (  # noqa: F401
+    MarketTickAdapterError,
+    adapt_market_tick_event,
+    ingest_market_tick_event,
+    qualify_market_tick_event,
+)
 
 __all__ = [
     "BaseBtApiFeed",

@@ -19,7 +19,6 @@ from .factor_report import write_factor_report
 from .fincore_adapter import evaluate_frames
 from .live import (
     LiveFactorInput,
-    LiveFieldProvenance,
     LiveFactorOutput,
     LiveFactorOutputStatus,
     LiveFactorPlan,
@@ -27,11 +26,12 @@ from .live import (
     LiveFactorResult,
     LiveFactorSet,
     LiveFactorSnapshot,
+    LiveFieldProvenance,
 )
 from .live_cohort import LiveFieldContract, LiveFieldObservation
 from .panel import FactorPanel
 from .sink import CsvSink, FactorSink, MemorySink, PanelContext
-from .specs import FieldPITPolicy, FactorHistoryContract, FactorSpec, ResearchSpec
+from .specs import FactorHistoryContract, FactorSpec, FieldPITPolicy, ResearchSpec
 
 ConfigError = ResearchConfigError
 

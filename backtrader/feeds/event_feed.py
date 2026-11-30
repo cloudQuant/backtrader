@@ -1,8 +1,8 @@
 """Base iteration-75 event feed implementing the pull protocol."""
 
-from .. import errors
 from datetime import datetime, timezone
 
+from .. import errors
 from ..feed import DataBase
 from ..utils import date2num
 

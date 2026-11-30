@@ -2,6 +2,7 @@
 """Unified bt_api_py-backed live broker."""
 
 from __future__ import annotations
+
 import collections
 import threading
 import time
@@ -13,24 +14,19 @@ from ...broker import BrokerBase
 from ...order import OrderBase
 from ...position import Position, normalize_position_mode
 from ...utils.redaction import redact_diagnostic as _redact_diagnostic  # noqa: F401
-from .service_execution_adapter import ServiceExecutionReadError  # noqa: F401
-from . import _btapi_reconciliation as _reconciliation  # noqa: F401
-from ._btapi_owner_fence import finish_dispatch_lease as _finish_owner_lease  # noqa: F401
-from ._btapi_owner_fence import lease_outcome_for_error as _owner_lease_error_outcome  # noqa: F401
 from . import _broker_account_positions as _account_positions
-from . import _broker_account_reads
-from . import _broker_rules
-from . import _broker_updates
-from . import _broker_recovery_control
-from . import _broker_commands
+from . import _broker_account_reads, _broker_commands
+from . import _broker_fills as _broker_fills
 from . import _broker_lifecycle as _broker_lifecycle
 from . import _broker_managed as _broker_managed
-from . import _broker_fills as _broker_fills
-from ._broker_fills import _BoundedAppliedFillFees
-from ._broker_fills import _MAX_APPLIED_FILL_FEES
+from . import _broker_recovery_control, _broker_rules, _broker_updates
+from . import _btapi_reconciliation as _reconciliation  # noqa: F401
+from ._broker_fills import _MAX_APPLIED_FILL_FEES, _BoundedAppliedFillFees
 from ._broker_logging import _safe_log  # same logging contract
-
 from ._broker_logging import _LOGGING_HEALTH
+from ._btapi_owner_fence import finish_dispatch_lease as _finish_owner_lease  # noqa: F401
+from ._btapi_owner_fence import lease_outcome_for_error as _owner_lease_error_outcome  # noqa: F401
+from .service_execution_adapter import ServiceExecutionReadError  # noqa: F401
 
 
 class _OrderCorrelationUnavailableError(RuntimeError):

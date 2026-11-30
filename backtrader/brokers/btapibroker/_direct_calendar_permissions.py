@@ -11,7 +11,6 @@ import datetime as _dt
 from typing import Any, Dict, List, Optional, Tuple
 
 from ...order import Order
-
 from ...utils.log_message import get_logger, throttled_warning
 from ._direct_helpers import (
     _calendar_instant_text,

@@ -1,0 +1,11 @@
+Processing /private/tmp/iteration78-implementation/final-8e4fe0bf/wheels/back_trader_python-2.2.0.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: back-trader-python
+  Building wheel for back-trader-python (pyproject.toml): started
+  Building wheel for back-trader-python (pyproject.toml): finished with status 'done'
+  Created wheel for back-trader-python: filename=back_trader_python-2.2.0-py3-none-any.whl size=2442906 sha256=b7637225c56f5622fe2534f5509ba1152176cbd3e462dee776d70b072a0f4487
+  Stored in directory: /Users/yunjinqi/Library/Caches/pip/wheels/ed/84/42/ab266891d9447e8c6d3bc29b8cc680b083855fa0b53587e1df
+Successfully built back-trader-python
+
+[exit_code=0]

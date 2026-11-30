@@ -6,9 +6,9 @@ plus :class:`FillRole` and :class:`OrderResult`. Used by the tick broker's
 matching core.
 """
 
+import copy
 from dataclasses import dataclass, field
 from enum import Enum
-import copy
 
 from backtrader.order import Order
 

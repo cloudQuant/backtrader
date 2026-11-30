@@ -15,6 +15,13 @@ import math
 import time as _time
 from types import MappingProxyType, SimpleNamespace
 
+from ...channel import EventPriority
+from ...dataseries import TimeFrame
+from ...events import BarEvent
+from ...utils import date2num
+from ...utils.bar_projection import normalize_bar as _normalize_bar
+from ...utils.log_message import get_logger
+from ._btapi_cohort import _COHORT_MISSING, _LIVE_COHORT_EXTRA_LINES, _tick_value
 from ._btapi_feed_flags import (
     _ATTESTED_CONTINUITY,
     _BAR_CONSTRUCTION_TICK_FLAGS,
@@ -41,7 +48,6 @@ from ._btapi_feed_time import (
     _tick_mark_source,
     _tick_timestamp,
 )
-from ._btapi_cohort import _COHORT_MISSING, _LIVE_COHORT_EXTRA_LINES, _tick_value
 from .barrier import BarEvidence
 from .market_tick_adapter import (
     MarketTickAdapterError,
@@ -49,12 +55,6 @@ from .market_tick_adapter import (
     ingest_market_tick_event,
     qualify_market_tick_event,
 )
-from ...utils import date2num
-from ...utils.bar_projection import normalize_bar as _normalize_bar
-from ...dataseries import TimeFrame
-from ...channel import EventPriority
-from ...events import BarEvent
-from ...utils.log_message import get_logger
 
 logger = get_logger(__name__)
 

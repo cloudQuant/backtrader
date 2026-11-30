@@ -1,0 +1,724 @@
+* Getting build dependencies for wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running egg_info
+creating src/bt_api_base.egg-info
+writing src/bt_api_base.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_base.egg-info/dependency_links.txt
+writing requirements to src/bt_api_base.egg-info/requires.txt
+writing top-level names to src/bt_api_base.egg-info/top_level.txt
+writing manifest file 'src/bt_api_base.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_base.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_base.egg-info/SOURCES.txt'
+* Building wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_base
+copying src/bt_api_base/normalization_policy.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_permission_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_intent.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_risk_first_reserve_v2.py -> build/lib/bt_api_base
+copying src/bt_api_base/direct_write_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/deployment_evidence.py -> build/lib/bt_api_base
+copying src/bt_api_base/wire_codec_v1.py -> build/lib/bt_api_base
+copying src/bt_api_base/config_loader.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_cancel_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_rules_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/managed_runtime_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_query_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/provider_order_source_aliases.py -> build/lib/bt_api_base
+copying src/bt_api_base/futures_market_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/position_bootstrap_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_direct_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_parent_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/error.py -> build/lib/bt_api_base
+copying src/bt_api_base/paper_fill_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_book_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/telemetry_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_recovery_journal_event.py -> build/lib/bt_api_base
+copying src/bt_api_base/logging_factory.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_history_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/_version.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_tick_provider_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_economics_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/query_provider_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_session_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_session_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/registry.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_stream_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_stream_provider_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_provenance_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/contract_errors.py -> build/lib/bt_api_base
+copying src/bt_api_base/auth_config.py -> build/lib/bt_api_base
+copying src/bt_api_base/security.py -> build/lib/bt_api_base
+copying src/bt_api_base/position_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/risk_dispatch_evidence.py -> build/lib/bt_api_base
+copying src/bt_api_base/balance_utils.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_tick_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/rate_limiter.py -> build/lib/bt_api_base
+copying src/bt_api_base/cache.py -> build/lib/bt_api_base
+copying src/bt_api_base/__init__.py -> build/lib/bt_api_base
+copying src/bt_api_base/claim_fence.py -> build/lib/bt_api_base
+copying src/bt_api_base/query_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/service_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_quantity_units.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_row_observation_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_command_wire_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/managed_execution_runtime_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_ledger_identity_policy.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_delegation_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/risk_service_capability_v2.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_row_observation_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_observation_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/event_bus.py -> build/lib/bt_api_base
+copying src/bt_api_base/instrument_manager.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_risk_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_readiness_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/direct_place_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_configuration_policy.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_risk_cut_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_capacity_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_identity_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/trading_calendar_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_position_snapshot_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/trading_calendar_owner_bounds.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_position_evidence_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/trading_session_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_balance_snapshot_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_identity_fields.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_request_receipt_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/frozen_algorithm_plan.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_orderbook_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/exceptions.py -> build/lib/bt_api_base
+copying src/bt_api_base/reconciliation_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/replay_market_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_observation_contracts.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_risk_source_policy.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_identity_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_execution_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_cancel_attempt_event.py -> build/lib/bt_api_base
+copying src/bt_api_base/_compat.py -> build/lib/bt_api_base
+copying src/bt_api_base/email_sender.py -> build/lib/bt_api_base
+copying src/bt_api_base/event_clock.py -> build/lib/bt_api_base
+copying src/bt_api_base/logging_context.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_execution_snapshot_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/fee_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_execution_stream_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/futures_expected_calendar_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/balance_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_certification_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/risk_service_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_request_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_history_provider_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/account_session_registry_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/provider_configuration_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_correlation_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/futures_eod_ranking_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/instrument_metadata_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/gateway_risk_order_values.py -> build/lib/bt_api_base
+copying src/bt_api_base/market_recovery_observation.py -> build/lib/bt_api_base
+copying src/bt_api_base/direct_cancel_protocol.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_side_projection.py -> build/lib/bt_api_base
+copying src/bt_api_base/order_provenance_fields.py -> build/lib/bt_api_base
+copying src/bt_api_base/logging_setup.py -> build/lib/bt_api_base
+copying src/bt_api_base/connection_pool.py -> build/lib/bt_api_base
+copying src/bt_api_base/_plugin_shims.py -> build/lib/bt_api_base
+copying src/bt_api_base/websocket_manager.py -> build/lib/bt_api_base
+copying src/bt_api_base/execution_identity_protocol.py -> build/lib/bt_api_base
+creating build/lib/bt_api_base/websocket
+copying src/bt_api_base/websocket/exchange_adapters.py -> build/lib/bt_api_base/websocket
+copying src/bt_api_base/websocket/__init__.py -> build/lib/bt_api_base/websocket
+creating build/lib/bt_api_base/core
+copying src/bt_api_base/core/dependency_injection.py -> build/lib/bt_api_base/core
+copying src/bt_api_base/core/interfaces.py -> build/lib/bt_api_base/core
+copying src/bt_api_base/core/services.py -> build/lib/bt_api_base/core
+copying src/bt_api_base/core/__init__.py -> build/lib/bt_api_base/core
+copying src/bt_api_base/core/async_context.py -> build/lib/bt_api_base/core
+creating build/lib/bt_api_base/plugins
+copying src/bt_api_base/plugins/protocol.py -> build/lib/bt_api_base/plugins
+copying src/bt_api_base/plugins/__init__.py -> build/lib/bt_api_base/plugins
+copying src/bt_api_base/plugins/loader.py -> build/lib/bt_api_base/plugins
+copying src/bt_api_base/plugins/errors.py -> build/lib/bt_api_base/plugins
+creating build/lib/bt_api_base/utils
+copying src/bt_api_base/utils/time.py -> build/lib/bt_api_base/utils
+copying src/bt_api_base/utils/__init__.py -> build/lib/bt_api_base/utils
+creating build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/connection_mixin.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/http_client.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/abstract_feed.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/__init__.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/transport_safety.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/feed.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/base_stream.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/my_websocket_app.py -> build/lib/bt_api_base/feeds
+copying src/bt_api_base/feeds/capability.py -> build/lib/bt_api_base/feeds
+creating build/lib/bt_api_base/testing
+copying src/bt_api_base/testing/__init__.py -> build/lib/bt_api_base/testing
+copying src/bt_api_base/testing/fixtures.py -> build/lib/bt_api_base/testing
+creating build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/timestamps.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/signers.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/rate_limiters.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/__init__.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/utils.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/async_base.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/calculate_time.py -> build/lib/bt_api_base/functions
+copying src/bt_api_base/functions/log_message.py -> build/lib/bt_api_base/functions
+creating build/lib/bt_api_base/containers
+copying src/bt_api_base/containers/auto_init_mixin.py -> build/lib/bt_api_base/containers
+copying src/bt_api_base/containers/semantics.py -> build/lib/bt_api_base/containers
+copying src/bt_api_base/containers/__init__.py -> build/lib/bt_api_base/containers
+copying src/bt_api_base/containers/instrument.py -> build/lib/bt_api_base/containers
+creating build/lib/bt_api_base/containers/exchanges
+copying src/bt_api_base/containers/exchanges/__init__.py -> build/lib/bt_api_base/containers/exchanges
+copying src/bt_api_base/containers/exchanges/exchange_data.py -> build/lib/bt_api_base/containers/exchanges
+creating build/lib/bt_api_base/containers/trades
+copying src/bt_api_base/containers/trades/trade.py -> build/lib/bt_api_base/containers/trades
+copying src/bt_api_base/containers/trades/__init__.py -> build/lib/bt_api_base/containers/trades
+creating build/lib/bt_api_base/containers/timers
+copying src/bt_api_base/containers/timers/timer.py -> build/lib/bt_api_base/containers/timers
+copying src/bt_api_base/containers/timers/__init__.py -> build/lib/bt_api_base/containers/timers
+creating build/lib/bt_api_base/containers/markprices
+copying src/bt_api_base/containers/markprices/__init__.py -> build/lib/bt_api_base/containers/markprices
+copying src/bt_api_base/containers/markprices/mark_price.py -> build/lib/bt_api_base/containers/markprices
+creating build/lib/bt_api_base/containers/liquidations
+copying src/bt_api_base/containers/liquidations/__init__.py -> build/lib/bt_api_base/containers/liquidations
+copying src/bt_api_base/containers/liquidations/liquidation.py -> build/lib/bt_api_base/containers/liquidations
+creating build/lib/bt_api_base/containers/orderbooks
+copying src/bt_api_base/containers/orderbooks/__init__.py -> build/lib/bt_api_base/containers/orderbooks
+copying src/bt_api_base/containers/orderbooks/orderbook.py -> build/lib/bt_api_base/containers/orderbooks
+creating build/lib/bt_api_base/containers/tickers
+copying src/bt_api_base/containers/tickers/__init__.py -> build/lib/bt_api_base/containers/tickers
+copying src/bt_api_base/containers/tickers/ticker.py -> build/lib/bt_api_base/containers/tickers
+creating build/lib/bt_api_base/containers/bars
+copying src/bt_api_base/containers/bars/__init__.py -> build/lib/bt_api_base/containers/bars
+copying src/bt_api_base/containers/bars/bar.py -> build/lib/bt_api_base/containers/bars
+creating build/lib/bt_api_base/containers/accounts
+copying src/bt_api_base/containers/accounts/__init__.py -> build/lib/bt_api_base/containers/accounts
+copying src/bt_api_base/containers/accounts/account.py -> build/lib/bt_api_base/containers/accounts
+creating build/lib/bt_api_base/containers/requestdatas
+copying src/bt_api_base/containers/requestdatas/__init__.py -> build/lib/bt_api_base/containers/requestdatas
+copying src/bt_api_base/containers/requestdatas/request_data.py -> build/lib/bt_api_base/containers/requestdatas
+creating build/lib/bt_api_base/containers/greeks
+copying src/bt_api_base/containers/greeks/__init__.py -> build/lib/bt_api_base/containers/greeks
+copying src/bt_api_base/containers/greeks/greeks.py -> build/lib/bt_api_base/containers/greeks
+creating build/lib/bt_api_base/containers/balances
+copying src/bt_api_base/containers/balances/__init__.py -> build/lib/bt_api_base/containers/balances
+copying src/bt_api_base/containers/balances/balance.py -> build/lib/bt_api_base/containers/balances
+creating build/lib/bt_api_base/containers/symbols
+copying src/bt_api_base/containers/symbols/__init__.py -> build/lib/bt_api_base/containers/symbols
+copying src/bt_api_base/containers/symbols/symbol.py -> build/lib/bt_api_base/containers/symbols
+creating build/lib/bt_api_base/containers/positions
+copying src/bt_api_base/containers/positions/__init__.py -> build/lib/bt_api_base/containers/positions
+copying src/bt_api_base/containers/positions/position.py -> build/lib/bt_api_base/containers/positions
+creating build/lib/bt_api_base/containers/orders
+copying src/bt_api_base/containers/orders/order.py -> build/lib/bt_api_base/containers/orders
+copying src/bt_api_base/containers/orders/__init__.py -> build/lib/bt_api_base/containers/orders
+creating build/lib/bt_api_base/containers/fundingrates
+copying src/bt_api_base/containers/fundingrates/funding_rate.py -> build/lib/bt_api_base/containers/fundingrates
+copying src/bt_api_base/containers/fundingrates/__init__.py -> build/lib/bt_api_base/containers/fundingrates
+creating build/lib/bt_api_base/containers/incomes
+copying src/bt_api_base/containers/incomes/income.py -> build/lib/bt_api_base/containers/incomes
+copying src/bt_api_base/containers/incomes/__init__.py -> build/lib/bt_api_base/containers/incomes
+running egg_info
+writing src/bt_api_base.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_base.egg-info/dependency_links.txt
+writing requirements to src/bt_api_base.egg-info/requires.txt
+writing top-level names to src/bt_api_base.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_base.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_base.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base
+copying build/lib/bt_api_base/normalization_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_permission_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_intent.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_risk_first_reserve_v2.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/direct_write_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/deployment_evidence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/wire_codec_v1.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/config_loader.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_cancel_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_rules_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/managed_runtime_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_query_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/provider_order_source_aliases.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/websocket
+copying build/lib/bt_api_base/websocket/exchange_adapters.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/websocket
+copying build/lib/bt_api_base/websocket/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/websocket
+copying build/lib/bt_api_base/futures_market_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/position_bootstrap_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_direct_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_parent_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/core
+copying build/lib/bt_api_base/core/dependency_injection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/core
+copying build/lib/bt_api_base/core/interfaces.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/core
+copying build/lib/bt_api_base/core/services.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/core
+copying build/lib/bt_api_base/core/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/core
+copying build/lib/bt_api_base/core/async_context.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/core
+copying build/lib/bt_api_base/error.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/paper_fill_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_book_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/telemetry_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_recovery_journal_event.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/logging_factory.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_history_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/_version.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_tick_provider_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_economics_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/query_provider_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_session_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_session_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/registry.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/plugins
+copying build/lib/bt_api_base/plugins/protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/plugins
+copying build/lib/bt_api_base/plugins/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/plugins
+copying build/lib/bt_api_base/plugins/loader.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/plugins
+copying build/lib/bt_api_base/plugins/errors.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/plugins
+copying build/lib/bt_api_base/market_stream_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_stream_provider_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_provenance_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/contract_errors.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/auth_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/security.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/position_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/risk_dispatch_evidence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/balance_utils.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_tick_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/rate_limiter.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/cache.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/claim_fence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/query_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/utils
+copying build/lib/bt_api_base/utils/time.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/utils
+copying build/lib/bt_api_base/utils/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/utils
+copying build/lib/bt_api_base/service_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_quantity_units.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_row_observation_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_command_wire_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/managed_execution_runtime_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_ledger_identity_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_delegation_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/risk_service_capability_v2.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/connection_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/http_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/abstract_feed.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/transport_safety.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/feed.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/base_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/my_websocket_app.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/feeds/capability.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/feeds
+copying build/lib/bt_api_base/execution_row_observation_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_observation_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/event_bus.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/instrument_manager.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/testing
+copying build/lib/bt_api_base/testing/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/testing
+copying build/lib/bt_api_base/testing/fixtures.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/testing
+copying build/lib/bt_api_base/account_risk_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_readiness_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/direct_place_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_configuration_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_risk_cut_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_capacity_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_identity_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/trading_calendar_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_position_snapshot_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/trading_calendar_owner_bounds.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_position_evidence_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/trading_session_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_balance_snapshot_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_identity_fields.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_request_receipt_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/frozen_algorithm_plan.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_orderbook_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/functions
+copying build/lib/bt_api_base/functions/timestamps.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/signers.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/rate_limiters.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/utils.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/async_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/calculate_time.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/functions/log_message.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/functions
+copying build/lib/bt_api_base/exceptions.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/reconciliation_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/replay_market_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_observation_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_risk_source_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_identity_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_execution_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_cancel_attempt_event.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers
+copying build/lib/bt_api_base/containers/auto_init_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/exchanges
+copying build/lib/bt_api_base/containers/exchanges/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/exchanges
+copying build/lib/bt_api_base/containers/exchanges/exchange_data.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/exchanges
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/trades
+copying build/lib/bt_api_base/containers/trades/trade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/trades
+copying build/lib/bt_api_base/containers/trades/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/trades
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/timers
+copying build/lib/bt_api_base/containers/timers/timer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/timers
+copying build/lib/bt_api_base/containers/timers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/timers
+copying build/lib/bt_api_base/containers/semantics.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/markprices
+copying build/lib/bt_api_base/containers/markprices/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/markprices
+copying build/lib/bt_api_base/containers/markprices/mark_price.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/markprices
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/liquidations
+copying build/lib/bt_api_base/containers/liquidations/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/liquidations
+copying build/lib/bt_api_base/containers/liquidations/liquidation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/liquidations
+copying build/lib/bt_api_base/containers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/orderbooks
+copying build/lib/bt_api_base/containers/orderbooks/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/orderbooks
+copying build/lib/bt_api_base/containers/orderbooks/orderbook.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/orderbooks
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/tickers
+copying build/lib/bt_api_base/containers/tickers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/tickers
+copying build/lib/bt_api_base/containers/tickers/ticker.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/tickers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/bars
+copying build/lib/bt_api_base/containers/bars/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/bars
+copying build/lib/bt_api_base/containers/bars/bar.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/bars
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/accounts
+copying build/lib/bt_api_base/containers/accounts/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/accounts
+copying build/lib/bt_api_base/containers/accounts/account.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/accounts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/requestdatas
+copying build/lib/bt_api_base/containers/requestdatas/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/requestdatas
+copying build/lib/bt_api_base/containers/requestdatas/request_data.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/requestdatas
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/greeks
+copying build/lib/bt_api_base/containers/greeks/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/greeks
+copying build/lib/bt_api_base/containers/greeks/greeks.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/greeks
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/balances
+copying build/lib/bt_api_base/containers/balances/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/balances
+copying build/lib/bt_api_base/containers/balances/balance.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/balances
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/symbols
+copying build/lib/bt_api_base/containers/symbols/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/symbols
+copying build/lib/bt_api_base/containers/symbols/symbol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/symbols
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/positions
+copying build/lib/bt_api_base/containers/positions/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/positions
+copying build/lib/bt_api_base/containers/positions/position.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/positions
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/orders
+copying build/lib/bt_api_base/containers/orders/order.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/orders
+copying build/lib/bt_api_base/containers/orders/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/orders
+copying build/lib/bt_api_base/containers/instrument.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/fundingrates
+copying build/lib/bt_api_base/containers/fundingrates/funding_rate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/fundingrates
+copying build/lib/bt_api_base/containers/fundingrates/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/fundingrates
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base/containers/incomes
+copying build/lib/bt_api_base/containers/incomes/income.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/incomes
+copying build/lib/bt_api_base/containers/incomes/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base/containers/incomes
+copying build/lib/bt_api_base/_compat.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/email_sender.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/event_clock.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/logging_context.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_execution_snapshot_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/fee_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_execution_stream_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/futures_expected_calendar_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/balance_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_certification_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/risk_service_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_request_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_history_provider_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/account_session_registry_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/provider_configuration_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_correlation_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/futures_eod_ranking_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/instrument_metadata_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/gateway_risk_order_values.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/market_recovery_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/direct_cancel_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_side_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/order_provenance_fields.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/logging_setup.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/connection_pool.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/_plugin_shims.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/websocket_manager.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+copying build/lib/bt_api_base/execution_identity_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_base
+running install_egg_info
+Copying src/bt_api_base.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_base-0.16.0.dev64-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_base-0.16.0.dev64.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/final-8e4fe0bf/wheels/.tmp-dvbjx5sw/bt_api_base-0.16.0.dev64-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_base/__init__.py'
+adding 'bt_api_base/_compat.py'
+adding 'bt_api_base/_plugin_shims.py'
+adding 'bt_api_base/_version.py'
+adding 'bt_api_base/account_balance_snapshot_protocol.py'
+adding 'bt_api_base/account_book_protocol.py'
+adding 'bt_api_base/account_certification_protocol.py'
+adding 'bt_api_base/account_execution_snapshot_protocol.py'
+adding 'bt_api_base/account_permission_projection.py'
+adding 'bt_api_base/account_position_snapshot_protocol.py'
+adding 'bt_api_base/account_protocol.py'
+adding 'bt_api_base/account_risk_cut_protocol.py'
+adding 'bt_api_base/account_risk_protocol.py'
+adding 'bt_api_base/account_risk_source_policy.py'
+adding 'bt_api_base/account_row_observation_protocol.py'
+adding 'bt_api_base/account_session_protocol.py'
+adding 'bt_api_base/account_session_registry_protocol.py'
+adding 'bt_api_base/auth_config.py'
+adding 'bt_api_base/balance_projection.py'
+adding 'bt_api_base/balance_utils.py'
+adding 'bt_api_base/cache.py'
+adding 'bt_api_base/claim_fence.py'
+adding 'bt_api_base/config_loader.py'
+adding 'bt_api_base/connection_pool.py'
+adding 'bt_api_base/contract_errors.py'
+adding 'bt_api_base/deployment_evidence.py'
+adding 'bt_api_base/direct_cancel_protocol.py'
+adding 'bt_api_base/direct_place_protocol.py'
+adding 'bt_api_base/direct_write_protocol.py'
+adding 'bt_api_base/email_sender.py'
+adding 'bt_api_base/error.py'
+adding 'bt_api_base/event_bus.py'
+adding 'bt_api_base/event_clock.py'
+adding 'bt_api_base/exceptions.py'
+adding 'bt_api_base/execution_capacity_protocol.py'
+adding 'bt_api_base/execution_command_wire_protocol.py'
+adding 'bt_api_base/execution_configuration_policy.py'
+adding 'bt_api_base/execution_correlation_protocol.py'
+adding 'bt_api_base/execution_economics_protocol.py'
+adding 'bt_api_base/execution_identity_projection.py'
+adding 'bt_api_base/execution_identity_protocol.py'
+adding 'bt_api_base/execution_ledger_identity_policy.py'
+adding 'bt_api_base/execution_parent_protocol.py'
+adding 'bt_api_base/execution_query_protocol.py'
+adding 'bt_api_base/execution_request_receipt_protocol.py'
+adding 'bt_api_base/execution_row_observation_protocol.py'
+adding 'bt_api_base/execution_rules_protocol.py'
+adding 'bt_api_base/fee_projection.py'
+adding 'bt_api_base/frozen_algorithm_plan.py'
+adding 'bt_api_base/futures_eod_ranking_protocol.py'
+adding 'bt_api_base/futures_expected_calendar_protocol.py'
+adding 'bt_api_base/futures_market_protocol.py'
+adding 'bt_api_base/gateway_cancel_attempt_event.py'
+adding 'bt_api_base/gateway_cancel_protocol.py'
+adding 'bt_api_base/gateway_delegation_protocol.py'
+adding 'bt_api_base/gateway_direct_protocol.py'
+adding 'bt_api_base/gateway_execution_protocol.py'
+adding 'bt_api_base/gateway_execution_stream_protocol.py'
+adding 'bt_api_base/gateway_readiness_protocol.py'
+adding 'bt_api_base/gateway_risk_first_reserve_v2.py'
+adding 'bt_api_base/gateway_risk_order_values.py'
+adding 'bt_api_base/instrument_manager.py'
+adding 'bt_api_base/instrument_metadata_projection.py'
+adding 'bt_api_base/logging_context.py'
+adding 'bt_api_base/logging_factory.py'
+adding 'bt_api_base/logging_setup.py'
+adding 'bt_api_base/managed_execution_runtime_protocol.py'
+adding 'bt_api_base/managed_runtime_protocol.py'
+adding 'bt_api_base/market_history_protocol.py'
+adding 'bt_api_base/market_history_provider_protocol.py'
+adding 'bt_api_base/market_observation_protocol.py'
+adding 'bt_api_base/market_orderbook_protocol.py'
+adding 'bt_api_base/market_protocol.py'
+adding 'bt_api_base/market_recovery_journal_event.py'
+adding 'bt_api_base/market_recovery_observation.py'
+adding 'bt_api_base/market_session_protocol.py'
+adding 'bt_api_base/market_stream_protocol.py'
+adding 'bt_api_base/market_stream_provider_protocol.py'
+adding 'bt_api_base/market_tick_protocol.py'
+adding 'bt_api_base/market_tick_provider_protocol.py'
+adding 'bt_api_base/normalization_policy.py'
+adding 'bt_api_base/order_identity_fields.py'
+adding 'bt_api_base/order_identity_projection.py'
+adding 'bt_api_base/order_intent.py'
+adding 'bt_api_base/order_observation_contracts.py'
+adding 'bt_api_base/order_position_evidence_protocol.py'
+adding 'bt_api_base/order_provenance_fields.py'
+adding 'bt_api_base/order_provenance_projection.py'
+adding 'bt_api_base/order_quantity_units.py'
+adding 'bt_api_base/order_request_projection.py'
+adding 'bt_api_base/order_side_projection.py'
+adding 'bt_api_base/paper_fill_protocol.py'
+adding 'bt_api_base/position_bootstrap_protocol.py'
+adding 'bt_api_base/position_projection.py'
+adding 'bt_api_base/provider_configuration_protocol.py'
+adding 'bt_api_base/provider_order_source_aliases.py'
+adding 'bt_api_base/query_protocol.py'
+adding 'bt_api_base/query_provider_protocol.py'
+adding 'bt_api_base/rate_limiter.py'
+adding 'bt_api_base/reconciliation_protocol.py'
+adding 'bt_api_base/registry.py'
+adding 'bt_api_base/replay_market_protocol.py'
+adding 'bt_api_base/risk_dispatch_evidence.py'
+adding 'bt_api_base/risk_service_capability_v2.py'
+adding 'bt_api_base/risk_service_protocol.py'
+adding 'bt_api_base/security.py'
+adding 'bt_api_base/service_protocol.py'
+adding 'bt_api_base/telemetry_protocol.py'
+adding 'bt_api_base/trading_calendar_owner_bounds.py'
+adding 'bt_api_base/trading_calendar_protocol.py'
+adding 'bt_api_base/trading_session_protocol.py'
+adding 'bt_api_base/websocket_manager.py'
+adding 'bt_api_base/wire_codec_v1.py'
+adding 'bt_api_base/containers/__init__.py'
+adding 'bt_api_base/containers/auto_init_mixin.py'
+adding 'bt_api_base/containers/instrument.py'
+adding 'bt_api_base/containers/semantics.py'
+adding 'bt_api_base/containers/accounts/__init__.py'
+adding 'bt_api_base/containers/accounts/account.py'
+adding 'bt_api_base/containers/balances/__init__.py'
+adding 'bt_api_base/containers/balances/balance.py'
+adding 'bt_api_base/containers/bars/__init__.py'
+adding 'bt_api_base/containers/bars/bar.py'
+adding 'bt_api_base/containers/exchanges/__init__.py'
+adding 'bt_api_base/containers/exchanges/exchange_data.py'
+adding 'bt_api_base/containers/fundingrates/__init__.py'
+adding 'bt_api_base/containers/fundingrates/funding_rate.py'
+adding 'bt_api_base/containers/greeks/__init__.py'
+adding 'bt_api_base/containers/greeks/greeks.py'
+adding 'bt_api_base/containers/incomes/__init__.py'
+adding 'bt_api_base/containers/incomes/income.py'
+adding 'bt_api_base/containers/liquidations/__init__.py'
+adding 'bt_api_base/containers/liquidations/liquidation.py'
+adding 'bt_api_base/containers/markprices/__init__.py'
+adding 'bt_api_base/containers/markprices/mark_price.py'
+adding 'bt_api_base/containers/orderbooks/__init__.py'
+adding 'bt_api_base/containers/orderbooks/orderbook.py'
+adding 'bt_api_base/containers/orders/__init__.py'
+adding 'bt_api_base/containers/orders/order.py'
+adding 'bt_api_base/containers/positions/__init__.py'
+adding 'bt_api_base/containers/positions/position.py'
+adding 'bt_api_base/containers/requestdatas/__init__.py'
+adding 'bt_api_base/containers/requestdatas/request_data.py'
+adding 'bt_api_base/containers/symbols/__init__.py'
+adding 'bt_api_base/containers/symbols/symbol.py'
+adding 'bt_api_base/containers/tickers/__init__.py'
+adding 'bt_api_base/containers/tickers/ticker.py'
+adding 'bt_api_base/containers/timers/__init__.py'
+adding 'bt_api_base/containers/timers/timer.py'
+adding 'bt_api_base/containers/trades/__init__.py'
+adding 'bt_api_base/containers/trades/trade.py'
+adding 'bt_api_base/core/__init__.py'
+adding 'bt_api_base/core/async_context.py'
+adding 'bt_api_base/core/dependency_injection.py'
+adding 'bt_api_base/core/interfaces.py'
+adding 'bt_api_base/core/services.py'
+adding 'bt_api_base/feeds/__init__.py'
+adding 'bt_api_base/feeds/abstract_feed.py'
+adding 'bt_api_base/feeds/base_stream.py'
+adding 'bt_api_base/feeds/capability.py'
+adding 'bt_api_base/feeds/connection_mixin.py'
+adding 'bt_api_base/feeds/feed.py'
+adding 'bt_api_base/feeds/http_client.py'
+adding 'bt_api_base/feeds/my_websocket_app.py'
+adding 'bt_api_base/feeds/transport_safety.py'
+adding 'bt_api_base/functions/__init__.py'
+adding 'bt_api_base/functions/async_base.py'
+adding 'bt_api_base/functions/calculate_time.py'
+adding 'bt_api_base/functions/log_message.py'
+adding 'bt_api_base/functions/rate_limiters.py'
+adding 'bt_api_base/functions/signers.py'
+adding 'bt_api_base/functions/timestamps.py'
+adding 'bt_api_base/functions/utils.py'
+adding 'bt_api_base/plugins/__init__.py'
+adding 'bt_api_base/plugins/errors.py'
+adding 'bt_api_base/plugins/loader.py'
+adding 'bt_api_base/plugins/protocol.py'
+adding 'bt_api_base/testing/__init__.py'
+adding 'bt_api_base/testing/fixtures.py'
+adding 'bt_api_base/utils/__init__.py'
+adding 'bt_api_base/utils/time.py'
+adding 'bt_api_base/websocket/__init__.py'
+adding 'bt_api_base/websocket/exchange_adapters.py'
+adding 'bt_api_base-0.16.0.dev64.dist-info/licenses/LICENSE'
+adding 'bt_api_base-0.16.0.dev64.dist-info/METADATA'
+adding 'bt_api_base-0.16.0.dev64.dist-info/WHEEL'
+adding 'bt_api_base-0.16.0.dev64.dist-info/top_level.txt'
+adding 'bt_api_base-0.16.0.dev64.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_base-0.16.0.dev64-py3-none-any.whl

@@ -29,11 +29,11 @@ import inspect
 import types
 from collections import deque
 
-from . import FindFirstIndexHighest, FindFirstIndexLowest, Indicator
-from . import basicops as _basicops
 from ..linebuffer import LineBuffer
 from ..lineseries import Lines
 from ..parameters import ParameterManager
+from . import FindFirstIndexHighest, FindFirstIndexLowest, Indicator
+from . import basicops as _basicops
 
 _LINE_GETATTRIBUTE = inspect.getattr_static(LineBuffer, "__getattribute__")
 _LINES_GETITEM = inspect.getattr_static(Lines, "__getitem__")

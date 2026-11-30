@@ -72,12 +72,6 @@ import hashlib
 import os
 from typing import Any, Callable, List, Mapping, Optional, Sequence
 
-from bt_api_runtime.strategy_state.companions import (
-    LEGACY_WAITING_VERSIONS,
-    WAITING_VERSION,
-    initial_waiting_state as initial_waiting_state,
-    is_pristine_waiting as is_pristine_waiting,
-)
 from bt_api_runtime.strategy_state._common import (
     StatePaths,
     ensure_no_secret_keys,
@@ -107,6 +101,13 @@ from bt_api_runtime.strategy_state.atomic import (
     read_json_bytes,
 )
 from bt_api_runtime.strategy_state.audit import append_audit
+from bt_api_runtime.strategy_state.companions import (
+    LEGACY_WAITING_VERSIONS,
+    WAITING_VERSION,
+)
+from bt_api_runtime.strategy_state.companions import initial_waiting_state as initial_waiting_state
+from bt_api_runtime.strategy_state.companions import is_pristine_waiting as is_pristine_waiting
+
 from .waiting_notify import (
     PAUSE_NOTIFICATION_STATUSES,
     build_pause_event,

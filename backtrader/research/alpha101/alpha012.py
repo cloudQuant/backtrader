@@ -1,12 +1,12 @@
 """Native Alpha101 factor implementation for Alpha012."""
 
+from .._helpers import per_asset
 from ..factor_indicator import FactorIndicator
 from ..operators import (
     Delta,
     Multiply,
     Sign,
 )
-from .._helpers import per_asset
 from ._metadata import native_alpha
 
 

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from types import SimpleNamespace
 from typing import Any, Iterable, Optional, Tuple
+
 from bt_api_py.futures_selection import (
     FuturesContractRecord,
     MainContractRankingSnapshot,
@@ -164,14 +165,14 @@ def aggregate_eod_ranking_snapshot(
             FuturesVolumeSemantics,
             QuerySnapshotLease,
         )
+        from bt_api_py.futures_eod_projection import (
+            eod_snapshot_manifest_digest,
+            validate_eod_market_binding,
+            validate_eod_snapshot_lease,
+        )
         from bt_api_py.futures_market_facade import (
             FuturesMarketSnapshot,
             FuturesMarketSnapshotFacade,
-        )
-        from bt_api_py.futures_eod_projection import (
-            eod_snapshot_manifest_digest,
-            validate_eod_snapshot_lease,
-            validate_eod_market_binding,
         )
     except ImportError:
         raise RankingAggregationError("EOD_SNAPSHOT_INVALID") from None

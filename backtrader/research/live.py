@@ -453,9 +453,9 @@ class LiveFactorSet:
         can bypass the source contract.
         """
         from .factor_indicator import FactorIndicator
-        from .strict import live_source_binding_scope
-        from .specs import thaw
         from .live_cohort import LiveBarCohort
+        from .specs import thaw
+        from .strict import live_source_binding_scope
 
         if type(plan) is not LiveFactorPlan:
             raise ResearchConfigError("plan must be a LiveFactorPlan")
@@ -671,9 +671,8 @@ class LiveFactorSet:
                     by_group[group] = instance
                 instances[factor_name] = by_group
 
-        from .specs import _source_fingerprint
-
         from .alpha101 import ALPHA_REGISTRY
+        from .specs import _source_fingerprint
 
         registered_alpha_ids = {id(indicator) for indicator in ALPHA_REGISTRY.values()}
         reconstruction = {}

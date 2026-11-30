@@ -15,11 +15,11 @@ from collections.abc import Mapping
 from typing import Any, Dict
 
 from ..errors import (
-    ResearchConfigError,
     DataQualityError,
     DatasetError,
     DependencyError,
     FactorComputationError,
+    ResearchConfigError,
 )
 
 _RESEARCH_MODULE = "fincore.factor_analysis.research"

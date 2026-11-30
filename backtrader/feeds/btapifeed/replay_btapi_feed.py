@@ -10,8 +10,8 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Any, Optional
 
-from ...errors import LiveCompositionError
 from ...dataseries import TimeFrame
+from ...errors import LiveCompositionError
 from ...utils import date2num
 from ..livefeed import LiveFeedBase
 from .replay_market_adapter import ReplayMarketTickAdapter

@@ -12,6 +12,7 @@ capability checks while preserving:
 from __future__ import annotations
 
 from typing import Any, Optional, Tuple
+
 from typing_extensions import Protocol, runtime_checkable
 
 __all__ = [

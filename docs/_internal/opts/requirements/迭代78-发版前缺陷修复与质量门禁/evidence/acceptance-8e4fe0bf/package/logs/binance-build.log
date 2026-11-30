@@ -1,0 +1,424 @@
+* Getting build dependencies for wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running egg_info
+creating src/bt_api_binance.egg-info
+writing src/bt_api_binance.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_binance.egg-info/dependency_links.txt
+writing entry points to src/bt_api_binance.egg-info/entry_points.txt
+writing requirements to src/bt_api_binance.egg-info/requires.txt
+writing top-level names to src/bt_api_binance.egg-info/top_level.txt
+writing manifest file 'src/bt_api_binance.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_binance.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_binance.egg-info/SOURCES.txt'
+* Building wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_binance
+copying src/bt_api_binance/normalization_policy.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/order_request_mapping.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/account_session_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/market_stream_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/market_tick_stream.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/provider_configuration_registration.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/unified_account_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/position_mode_projection.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/client.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/account_config_projection.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/funding_schedule.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/__init__.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/direct_write_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/managed_runtime_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/gateway_execution_observations.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/execution_configuration_policy.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/execution_identity_assurance_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/order_identity_projection.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/order_readiness_service.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/environment.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/plugin.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/error_classification.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/instrument_rules_projection.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/market_provider.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/registry_registration.py -> build/lib/bt_api_binance
+copying src/bt_api_binance/order_side_projection.py -> build/lib/bt_api_binance
+creating build/lib/bt_api_binance/websocket
+copying src/bt_api_binance/websocket/exchange_adapters.py -> build/lib/bt_api_binance/websocket
+copying src/bt_api_binance/websocket/__init__.py -> build/lib/bt_api_binance/websocket
+creating build/lib/bt_api_binance/exchange_data
+copying src/bt_api_binance/exchange_data/__init__.py -> build/lib/bt_api_binance/exchange_data
+copying src/bt_api_binance/exchange_data/binance_exchange_data.py -> build/lib/bt_api_binance/exchange_data
+creating build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/async_rest.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/vip_loan.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/grid.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/staking.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/mining.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/option.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/account_wss_base.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/swap.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/normalize.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/market_wss_base.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/sub_account.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/__init__.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/margin.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/host_mixin.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/wallet_transfer.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/coin_m.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/rest_derivatives.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/spot.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/algo.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/portfolio.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/rest_market.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/request_base.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/rest_trade.py -> build/lib/bt_api_binance/feeds
+copying src/bt_api_binance/feeds/wallet.py -> build/lib/bt_api_binance/feeds
+creating build/lib/bt_api_binance/configs
+copying src/bt_api_binance/configs/__init__.py -> build/lib/bt_api_binance/configs
+creating build/lib/bt_api_binance/containers
+copying src/bt_api_binance/containers/__init__.py -> build/lib/bt_api_binance/containers
+creating build/lib/bt_api_binance/errors
+copying src/bt_api_binance/errors/__init__.py -> build/lib/bt_api_binance/errors
+copying src/bt_api_binance/errors/binance_translator.py -> build/lib/bt_api_binance/errors
+creating build/lib/bt_api_binance/gateway
+copying src/bt_api_binance/gateway/__init__.py -> build/lib/bt_api_binance/gateway
+creating build/lib/bt_api_binance/containers/trades
+copying src/bt_api_binance/containers/trades/__init__.py -> build/lib/bt_api_binance/containers/trades
+copying src/bt_api_binance/containers/trades/binance_trade.py -> build/lib/bt_api_binance/containers/trades
+creating build/lib/bt_api_binance/containers/markprices
+copying src/bt_api_binance/containers/markprices/__init__.py -> build/lib/bt_api_binance/containers/markprices
+copying src/bt_api_binance/containers/markprices/binance_mark_price.py -> build/lib/bt_api_binance/containers/markprices
+creating build/lib/bt_api_binance/containers/orderbooks
+copying src/bt_api_binance/containers/orderbooks/__init__.py -> build/lib/bt_api_binance/containers/orderbooks
+copying src/bt_api_binance/containers/orderbooks/binance_orderbook.py -> build/lib/bt_api_binance/containers/orderbooks
+creating build/lib/bt_api_binance/containers/tickers
+copying src/bt_api_binance/containers/tickers/__init__.py -> build/lib/bt_api_binance/containers/tickers
+copying src/bt_api_binance/containers/tickers/binance_ticker.py -> build/lib/bt_api_binance/containers/tickers
+creating build/lib/bt_api_binance/containers/bars
+copying src/bt_api_binance/containers/bars/binance_bar.py -> build/lib/bt_api_binance/containers/bars
+copying src/bt_api_binance/containers/bars/__init__.py -> build/lib/bt_api_binance/containers/bars
+creating build/lib/bt_api_binance/containers/accounts
+copying src/bt_api_binance/containers/accounts/wss_accounts.py -> build/lib/bt_api_binance/containers/accounts
+copying src/bt_api_binance/containers/accounts/request_accounts.py -> build/lib/bt_api_binance/containers/accounts
+copying src/bt_api_binance/containers/accounts/__init__.py -> build/lib/bt_api_binance/containers/accounts
+copying src/bt_api_binance/containers/accounts/binance_account.py -> build/lib/bt_api_binance/containers/accounts
+creating build/lib/bt_api_binance/containers/balances
+copying src/bt_api_binance/containers/balances/__init__.py -> build/lib/bt_api_binance/containers/balances
+copying src/bt_api_binance/containers/balances/binance_balance.py -> build/lib/bt_api_binance/containers/balances
+creating build/lib/bt_api_binance/containers/symbols
+copying src/bt_api_binance/containers/symbols/binance_symbol.py -> build/lib/bt_api_binance/containers/symbols
+copying src/bt_api_binance/containers/symbols/__init__.py -> build/lib/bt_api_binance/containers/symbols
+creating build/lib/bt_api_binance/containers/positions
+copying src/bt_api_binance/containers/positions/binance_position.py -> build/lib/bt_api_binance/containers/positions
+copying src/bt_api_binance/containers/positions/__init__.py -> build/lib/bt_api_binance/containers/positions
+creating build/lib/bt_api_binance/containers/orders
+copying src/bt_api_binance/containers/orders/__init__.py -> build/lib/bt_api_binance/containers/orders
+copying src/bt_api_binance/containers/orders/binance_order.py -> build/lib/bt_api_binance/containers/orders
+creating build/lib/bt_api_binance/containers/fundingrates
+copying src/bt_api_binance/containers/fundingrates/__init__.py -> build/lib/bt_api_binance/containers/fundingrates
+copying src/bt_api_binance/containers/fundingrates/binance_funding_rate.py -> build/lib/bt_api_binance/containers/fundingrates
+creating build/lib/bt_api_binance/containers/incomes
+copying src/bt_api_binance/containers/incomes/binance_income.py -> build/lib/bt_api_binance/containers/incomes
+copying src/bt_api_binance/containers/incomes/__init__.py -> build/lib/bt_api_binance/containers/incomes
+running egg_info
+writing src/bt_api_binance.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_binance.egg-info/dependency_links.txt
+writing entry points to src/bt_api_binance.egg-info/entry_points.txt
+writing requirements to src/bt_api_binance.egg-info/requires.txt
+writing top-level names to src/bt_api_binance.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_binance.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_binance.egg-info/SOURCES.txt'
+copying src/bt_api_binance/configs/binance.yaml -> build/lib/bt_api_binance/configs
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance
+copying build/lib/bt_api_binance/normalization_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/order_request_mapping.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/websocket
+copying build/lib/bt_api_binance/websocket/exchange_adapters.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/websocket
+copying build/lib/bt_api_binance/websocket/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/websocket
+copying build/lib/bt_api_binance/account_session_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/market_stream_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/exchange_data
+copying build/lib/bt_api_binance/exchange_data/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/exchange_data
+copying build/lib/bt_api_binance/exchange_data/binance_exchange_data.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/exchange_data
+copying build/lib/bt_api_binance/market_tick_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/provider_configuration_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/unified_account_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/position_mode_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/account_config_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/funding_schedule.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/direct_write_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/managed_runtime_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/gateway_execution_observations.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/async_rest.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/vip_loan.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/grid.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/staking.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/mining.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/option.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/account_wss_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/swap.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/normalize.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/market_wss_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/sub_account.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/margin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/host_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/wallet_transfer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/coin_m.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/rest_derivatives.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/spot.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/algo.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/portfolio.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/rest_market.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/request_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/rest_trade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/feeds/wallet.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/feeds
+copying build/lib/bt_api_binance/execution_configuration_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/execution_identity_assurance_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/order_identity_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/configs
+copying build/lib/bt_api_binance/configs/binance.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/configs
+copying build/lib/bt_api_binance/configs/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/configs
+copying build/lib/bt_api_binance/order_readiness_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/environment.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/plugin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/error_classification.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/instrument_rules_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/trades
+copying build/lib/bt_api_binance/containers/trades/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/trades
+copying build/lib/bt_api_binance/containers/trades/binance_trade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/trades
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/markprices
+copying build/lib/bt_api_binance/containers/markprices/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/markprices
+copying build/lib/bt_api_binance/containers/markprices/binance_mark_price.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/markprices
+copying build/lib/bt_api_binance/containers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/orderbooks
+copying build/lib/bt_api_binance/containers/orderbooks/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/orderbooks
+copying build/lib/bt_api_binance/containers/orderbooks/binance_orderbook.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/orderbooks
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/tickers
+copying build/lib/bt_api_binance/containers/tickers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/tickers
+copying build/lib/bt_api_binance/containers/tickers/binance_ticker.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/tickers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/bars
+copying build/lib/bt_api_binance/containers/bars/binance_bar.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/bars
+copying build/lib/bt_api_binance/containers/bars/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/bars
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/accounts
+copying build/lib/bt_api_binance/containers/accounts/wss_accounts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/accounts
+copying build/lib/bt_api_binance/containers/accounts/request_accounts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/accounts
+copying build/lib/bt_api_binance/containers/accounts/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/accounts
+copying build/lib/bt_api_binance/containers/accounts/binance_account.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/accounts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/balances
+copying build/lib/bt_api_binance/containers/balances/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/balances
+copying build/lib/bt_api_binance/containers/balances/binance_balance.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/balances
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/symbols
+copying build/lib/bt_api_binance/containers/symbols/binance_symbol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/symbols
+copying build/lib/bt_api_binance/containers/symbols/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/symbols
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/positions
+copying build/lib/bt_api_binance/containers/positions/binance_position.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/positions
+copying build/lib/bt_api_binance/containers/positions/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/positions
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/orders
+copying build/lib/bt_api_binance/containers/orders/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/orders
+copying build/lib/bt_api_binance/containers/orders/binance_order.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/orders
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/fundingrates
+copying build/lib/bt_api_binance/containers/fundingrates/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/fundingrates
+copying build/lib/bt_api_binance/containers/fundingrates/binance_funding_rate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/fundingrates
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/containers/incomes
+copying build/lib/bt_api_binance/containers/incomes/binance_income.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/incomes
+copying build/lib/bt_api_binance/containers/incomes/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/containers/incomes
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/errors
+copying build/lib/bt_api_binance/errors/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/errors
+copying build/lib/bt_api_binance/errors/binance_translator.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/errors
+copying build/lib/bt_api_binance/market_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+copying build/lib/bt_api_binance/registry_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance/gateway
+copying build/lib/bt_api_binance/gateway/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance/gateway
+copying build/lib/bt_api_binance/order_side_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance
+running install_egg_info
+Copying src/bt_api_binance.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_binance-2.1.0.dev63-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_binance-2.1.0.dev63.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/final-8e4fe0bf/wheels/.tmp-lx6ujhfp/bt_api_binance-2.1.0.dev63-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_binance/__init__.py'
+adding 'bt_api_binance/account_config_projection.py'
+adding 'bt_api_binance/account_session_provider.py'
+adding 'bt_api_binance/client.py'
+adding 'bt_api_binance/direct_write_provider.py'
+adding 'bt_api_binance/environment.py'
+adding 'bt_api_binance/error_classification.py'
+adding 'bt_api_binance/execution_configuration_policy.py'
+adding 'bt_api_binance/execution_identity_assurance_provider.py'
+adding 'bt_api_binance/funding_schedule.py'
+adding 'bt_api_binance/gateway_execution_observations.py'
+adding 'bt_api_binance/instrument_rules_projection.py'
+adding 'bt_api_binance/managed_runtime_provider.py'
+adding 'bt_api_binance/market_provider.py'
+adding 'bt_api_binance/market_stream_provider.py'
+adding 'bt_api_binance/market_tick_stream.py'
+adding 'bt_api_binance/normalization_policy.py'
+adding 'bt_api_binance/order_identity_projection.py'
+adding 'bt_api_binance/order_readiness_service.py'
+adding 'bt_api_binance/order_request_mapping.py'
+adding 'bt_api_binance/order_side_projection.py'
+adding 'bt_api_binance/plugin.py'
+adding 'bt_api_binance/position_mode_projection.py'
+adding 'bt_api_binance/provider_configuration_registration.py'
+adding 'bt_api_binance/registry_registration.py'
+adding 'bt_api_binance/unified_account_provider.py'
+adding 'bt_api_binance/configs/__init__.py'
+adding 'bt_api_binance/configs/binance.yaml'
+adding 'bt_api_binance/containers/__init__.py'
+adding 'bt_api_binance/containers/accounts/__init__.py'
+adding 'bt_api_binance/containers/accounts/binance_account.py'
+adding 'bt_api_binance/containers/accounts/request_accounts.py'
+adding 'bt_api_binance/containers/accounts/wss_accounts.py'
+adding 'bt_api_binance/containers/balances/__init__.py'
+adding 'bt_api_binance/containers/balances/binance_balance.py'
+adding 'bt_api_binance/containers/bars/__init__.py'
+adding 'bt_api_binance/containers/bars/binance_bar.py'
+adding 'bt_api_binance/containers/fundingrates/__init__.py'
+adding 'bt_api_binance/containers/fundingrates/binance_funding_rate.py'
+adding 'bt_api_binance/containers/incomes/__init__.py'
+adding 'bt_api_binance/containers/incomes/binance_income.py'
+adding 'bt_api_binance/containers/markprices/__init__.py'
+adding 'bt_api_binance/containers/markprices/binance_mark_price.py'
+adding 'bt_api_binance/containers/orderbooks/__init__.py'
+adding 'bt_api_binance/containers/orderbooks/binance_orderbook.py'
+adding 'bt_api_binance/containers/orders/__init__.py'
+adding 'bt_api_binance/containers/orders/binance_order.py'
+adding 'bt_api_binance/containers/positions/__init__.py'
+adding 'bt_api_binance/containers/positions/binance_position.py'
+adding 'bt_api_binance/containers/symbols/__init__.py'
+adding 'bt_api_binance/containers/symbols/binance_symbol.py'
+adding 'bt_api_binance/containers/tickers/__init__.py'
+adding 'bt_api_binance/containers/tickers/binance_ticker.py'
+adding 'bt_api_binance/containers/trades/__init__.py'
+adding 'bt_api_binance/containers/trades/binance_trade.py'
+adding 'bt_api_binance/errors/__init__.py'
+adding 'bt_api_binance/errors/binance_translator.py'
+adding 'bt_api_binance/exchange_data/__init__.py'
+adding 'bt_api_binance/exchange_data/binance_exchange_data.py'
+adding 'bt_api_binance/feeds/__init__.py'
+adding 'bt_api_binance/feeds/account_wss_base.py'
+adding 'bt_api_binance/feeds/algo.py'
+adding 'bt_api_binance/feeds/async_rest.py'
+adding 'bt_api_binance/feeds/coin_m.py'
+adding 'bt_api_binance/feeds/grid.py'
+adding 'bt_api_binance/feeds/host_mixin.py'
+adding 'bt_api_binance/feeds/margin.py'
+adding 'bt_api_binance/feeds/market_wss_base.py'
+adding 'bt_api_binance/feeds/mining.py'
+adding 'bt_api_binance/feeds/normalize.py'
+adding 'bt_api_binance/feeds/option.py'
+adding 'bt_api_binance/feeds/portfolio.py'
+adding 'bt_api_binance/feeds/request_base.py'
+adding 'bt_api_binance/feeds/rest_derivatives.py'
+adding 'bt_api_binance/feeds/rest_market.py'
+adding 'bt_api_binance/feeds/rest_trade.py'
+adding 'bt_api_binance/feeds/spot.py'
+adding 'bt_api_binance/feeds/staking.py'
+adding 'bt_api_binance/feeds/sub_account.py'
+adding 'bt_api_binance/feeds/swap.py'
+adding 'bt_api_binance/feeds/vip_loan.py'
+adding 'bt_api_binance/feeds/wallet.py'
+adding 'bt_api_binance/feeds/wallet_transfer.py'
+adding 'bt_api_binance/gateway/__init__.py'
+adding 'bt_api_binance/websocket/__init__.py'
+adding 'bt_api_binance/websocket/exchange_adapters.py'
+adding 'bt_api_binance-2.1.0.dev63.dist-info/licenses/LICENSE'
+adding 'bt_api_binance-2.1.0.dev63.dist-info/METADATA'
+adding 'bt_api_binance-2.1.0.dev63.dist-info/WHEEL'
+adding 'bt_api_binance-2.1.0.dev63.dist-info/entry_points.txt'
+adding 'bt_api_binance-2.1.0.dev63.dist-info/top_level.txt'
+adding 'bt_api_binance-2.1.0.dev63.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_binance-2.1.0.dev63-py3-none-any.whl

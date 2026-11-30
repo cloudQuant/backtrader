@@ -30,13 +30,13 @@ def _load_replay_contracts():
     try:
         from bt_api_py.replay_market_contracts import (
             REPLAY_MARKET_TICK_SCHEMA_VERSION_TEXT,
+            MarketInstrumentKey,
             ReplayMarketMode,
             ReplayMarketPollStatus,
             ReplayMarketTickEvent,
             ReplayMarketTickPollResult,
             ReplayMarketTickPort,
             ReplayVolumeSemantics,
-            MarketInstrumentKey,
         )
     except (ImportError, ModuleNotFoundError) as exc:
         raise ReplayMarketAdapterError("REPLAY_CONTRACT_UNAVAILABLE") from exc

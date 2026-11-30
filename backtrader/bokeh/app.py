@@ -5,8 +5,8 @@ Bokeh Application Core Classes
 Provides integration between Backtrader and Bokeh
 """
 
-from collections import OrderedDict
 import math
+from collections import OrderedDict
 from typing import Any
 
 from backtrader.parameters import make_legacy_parameter_accessor
@@ -479,6 +479,7 @@ class BacktraderBokeh:
         # by order ref and its index in that order's append-only execution deque.
         # Only p2 bits existed when each notification was cloned.
         from bisect import bisect_right
+
         from ..utils.date import num2date
 
         orders = list(getattr(strategy, "_orders", ()))
@@ -531,6 +532,7 @@ class BacktraderBokeh:
         cannot widen subsequent candles.
         """
         import datetime
+
         from ..dataseries import TimeFrame
 
         period_ms = {

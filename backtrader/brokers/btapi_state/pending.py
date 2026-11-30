@@ -45,11 +45,6 @@ import os
 import threading
 from typing import Any, Iterable, List, Mapping, Optional, Union
 
-from bt_api_runtime.strategy_state.companions import (
-    PENDING_VERSION,
-    initial_pending_state as initial_pending_state,
-    is_pristine_pending as is_pristine_pending,
-)
 from bt_api_runtime.strategy_state._common import (
     StatePaths,
     ensure_no_secret_keys,
@@ -72,6 +67,11 @@ from bt_api_runtime.strategy_state.atomic import (
     read_json_bytes,
 )
 from bt_api_runtime.strategy_state.audit import append_audit
+from bt_api_runtime.strategy_state.companions import (
+    PENDING_VERSION,
+)
+from bt_api_runtime.strategy_state.companions import initial_pending_state as initial_pending_state
+from bt_api_runtime.strategy_state.companions import is_pristine_pending as is_pristine_pending
 
 __all__ = (
     "ACTIVE_STATUSES",

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from contextlib import contextmanager
 from collections import deque
+from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timezone
 from functools import wraps
 from types import MappingProxyType
 from typing import Any, Deque, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple, Union, cast
 
+from ..errors import FactorComputationContext, ResearchConfigError
 from ..feed import AbstractDataBase
 from ..feeds.pandafeed import PandasData
 from ..indicator import Indicator
@@ -18,7 +19,6 @@ from ..linebuffer import LineBuffer
 from ..lineiterator import LineIterator
 from ..lineseries import Lines
 from ..utils import num2date
-from ..errors import ResearchConfigError, FactorComputationContext
 
 _FACTOR_ONCE_FEED_ADVANCE = AbstractDataBase.advance
 _FACTOR_ONCE_FEED_TICK_NULLIFY = AbstractDataBase._tick_nullify

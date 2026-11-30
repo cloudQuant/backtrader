@@ -14,26 +14,25 @@ import time as _time
 from collections.abc import Mapping
 from types import SimpleNamespace
 
-from ._btapi_feed_flags import (
-    FeedLineBarQuality,
-    _ATTESTED_CONTINUITY,
-    _BAR_HEALTH_MISSING,
-    FeedTradeQualification,
-    _UNHEALTHY_CONTINUITY,
-    _UTC,
-    _safe_log,
-    _LOGGING_HEALTH,
-    _separates_trade_qualification,
-    _tick_continuity,
-)
-from ._btapi_cohort import _tick_value
-from ...utils.log_message import throttled_warning
-from ._btapi_feed_time import _as_utc_datetime, _set_tick_value
 from ...dataseries import TimeFrame
 from ...utils import date2num
 from ...utils.bar_projection import normalize_bar as _normalize_bar
+from ...utils.log_message import get_logger, throttled_warning
 from ...utils.redaction import redact_diagnostic as _redact_diagnostic
-from ...utils.log_message import get_logger
+from ._btapi_cohort import _tick_value
+from ._btapi_feed_flags import (
+    _ATTESTED_CONTINUITY,
+    _BAR_HEALTH_MISSING,
+    _LOGGING_HEALTH,
+    _UNHEALTHY_CONTINUITY,
+    _UTC,
+    FeedLineBarQuality,
+    FeedTradeQualification,
+    _safe_log,
+    _separates_trade_qualification,
+    _tick_continuity,
+)
+from ._btapi_feed_time import _as_utc_datetime, _set_tick_value
 
 logger = get_logger("backtrader.feeds.btapifeed.base_btapi_feed")
 
@@ -496,6 +495,7 @@ def get_logging_health(feed):
 def gateway_trade_qualification(feed, *, expected_store, expected_instrument):
     """Qualify only the Gateway Feed bound to this Store and instrument."""
     from dataclasses import replace
+
     from .gateway_market_adapter import GatewayMarketAdapter
 
     adapter = feed.__dict__.get("_gateway_market_adapter")

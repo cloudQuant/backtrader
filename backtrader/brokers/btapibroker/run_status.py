@@ -4,11 +4,11 @@ None represents unknown information. These helpers do not perform RPC,
 database or file I/O and do not confer execution authority.
 """
 
+import math
+import re
 from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Any, Optional, Tuple, cast
-import math
-import re
 
 _CODE_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
 _SECRET_MARKERS = (

@@ -11,19 +11,20 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any, Dict, FrozenSet, Optional, Tuple
 
-from ...broker import BrokerBase
-from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
-from ._btapi_direct_mode import direct_params
 import backtrader.brokers.btapibroker._broker_projection as _broker_projection
+import backtrader.brokers.btapibroker._btapi_gateway_events as _gateway_events
+import backtrader.brokers.btapibroker._btapi_gateway_notifications as _gateway_notifications
+import backtrader.brokers.btapibroker._btapi_gateway_stream as _gateway_stream
 import backtrader.brokers.btapibroker._btapi_owner_fence as _owner_fence
 import backtrader.brokers.btapibroker._btapi_reconciliation as _reconciliation
 import backtrader.brokers.btapibroker._btapi_recovery as _recovery
 import backtrader.brokers.btapibroker._btapi_strategy_events as _strategy_events
 import backtrader.brokers.btapibroker._btapi_strategy_events as _ledger_events
 import backtrader.brokers.btapibroker._btapi_strategy_ledger as _strategy_ledger
-import backtrader.brokers.btapibroker._btapi_gateway_events as _gateway_events
-import backtrader.brokers.btapibroker._btapi_gateway_stream as _gateway_stream
-import backtrader.brokers.btapibroker._btapi_gateway_notifications as _gateway_notifications
+
+from ...broker import BrokerBase
+from ...stores.btapistore.btapi_composition import LiveRunBinding, verify_run_binding
+from ._btapi_direct_mode import direct_params
 
 __all__ = [
     "CANONICAL_SHUTDOWN_OUTCOMES",

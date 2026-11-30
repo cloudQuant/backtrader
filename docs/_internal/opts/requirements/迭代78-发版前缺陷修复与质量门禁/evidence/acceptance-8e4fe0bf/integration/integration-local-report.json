@@ -1,0 +1,39 @@
+{
+  "candidate": "8e4fe0bf2a225107e8ee4a61c3cb9a078cc506b5",
+  "head_before": "8e4fe0bf2a225107e8ee4a61c3cb9a078cc506b5",
+  "head_after": "8e4fe0bf2a225107e8ee4a61c3cb9a078cc506b5",
+  "tracked_hash_count": 8295,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "hash_before": "integration-local-before-hashes.json",
+  "hash_before_sha256": "de9096e2ac4088d8dac97c336e9e6b60aaa4f72a7e81139cf403658c76e33ea8",
+  "hash_after": "integration-local-after-hashes.json",
+  "hash_after_sha256": "a33eae9a44ef5292ebbc56c5e6dff5475b91895d01fa69bd02f12f718c55a2f9",
+  "command": "integration-local-command.sh",
+  "command_sha256": "23490eccbc5feae4c27936f17d1c0156b7e18a2eae38ed5e5681713407151c51",
+  "exit_code": 1,
+  "passed": 137,
+  "failed": 1,
+  "skipped": 0,
+  "deselected": "NOT_REPORTED by xdist -q and JUnit",
+  "failures": [
+    {
+      "class": "tests.integration.live.test_track2_five_component_sdk_integration",
+      "name": "test_backtrader_package_maintains_zero_direct_optional_sdk_imports",
+      "message": "AssertionError: assert ['brokers/bta...e.audit', ...] == []\n  \n  Left contains 53 more items, first extra item: 'brokers/btapibroker/_direct_waiting.py:bt_api_runtime.strategy_state.atomic'\n  Use -v to get more diff"
+    }
+  ],
+  "skips": [],
+  "elapsed_seconds": 52.53,
+  "log": "integration-local.log",
+  "log_sha256": "f303b2852a4a5738cddbcff076a0afc554f759e495d61a82b11fdfe40fd58121",
+  "junit": "integration-local.xml",
+  "junit_sha256": "a71790e7d188c19430ef26fd0c55d6cf9a86ef30c548c1754b738c4c0b43ccc7",
+  "failure_analysis": "AST check requires zero direct imports from six optional SDK packages; current 53 hits all bt_api_runtime; iteration77 moves strategy state to runtime and requires it for explicit live modes; primary must compare with actual core-no-extras installation and live contracts.",
+  "selection": "22 locally classified files; integration marker intentionally retained; exclusions in /tmp/iteration78-implementation/offline-coverage-selection.json",
+  "limitations": [
+    "Pinned SDK historic fixture and Windows and separate installed-wheel acceptance not included",
+    "Tests use local fake SDK/synthetic data; not real account or venue proof",
+    "Baseline failure remains FAIL until adjudicated and repaired"
+  ]
+}

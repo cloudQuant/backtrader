@@ -1,0 +1,127 @@
+{
+  "errors": [],
+  "generated_at": "2026-11-30T10:56:01Z",
+  "metrics": {
+    "/tmp/iteration78-implementation/bandit-candidate/backtrader/brokers/btapi_state/legacy_export.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 208,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/iteration78-implementation/bandit-candidate/backtrader/brokers/btapibroker/strategy_notification_journal.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1188,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1396,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "138             # sqlite_master names use double-quoted identifiers with embedded quotes escaped.\n139             rows = [dict(r) for r in conn.execute(f\"SELECT * FROM {quoted}\").fetchall()]  # nosec B608\n140             tables[tname] = rows\n",
+      "col_offset": 50,
+      "end_col_offset": 75,
+      "filename": "/tmp/iteration78-implementation/bandit-candidate/backtrader/brokers/btapi_state/legacy_export.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 139,
+      "line_range": [
+        139
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "1178                 # table and subquery are fixed literals; the offset is bound.\n1179                 f\"DELETE FROM {table} WHERE order_key IN ({discard})\",  # nosec B608\n1180                 (self._retain_orders,),\n",
+      "col_offset": 16,
+      "end_col_offset": 69,
+      "filename": "/tmp/iteration78-implementation/bandit-candidate/backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 1179,
+      "line_range": [
+        1179
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "1183             # discard is a fixed subquery; the offset is a bound parameter.\n1184             f\"DELETE FROM journal_order WHERE order_key IN ({discard})\", (self._retain_orders,)  # nosec B608\n1185         )\n",
+      "col_offset": 12,
+      "end_col_offset": 71,
+      "filename": "/tmp/iteration78-implementation/bandit-candidate/backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 1184,
+      "line_range": [
+        1184
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "1260                 # table is selected exclusively from the literal tuples below.\n1261                 name: self._db.execute(f\"SELECT COUNT(*) FROM {table}\").fetchone()[0]  # nosec B608\n1262                 for name, table in (\n",
+      "col_offset": 39,
+      "end_col_offset": 70,
+      "filename": "/tmp/iteration78-implementation/bandit-candidate/backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 1261,
+      "line_range": [
+        1261
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    }
+  ]
+}

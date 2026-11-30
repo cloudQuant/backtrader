@@ -12,8 +12,8 @@ from __future__ import annotations
 import hashlib
 import inspect
 import json
-import math
 import marshal
+import math
 import sys
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -21,7 +21,7 @@ from datetime import datetime, timedelta
 from types import MappingProxyType
 from typing import Any, Dict, Optional, Sequence, Tuple, Type
 
-from ..errors import ResearchConfigError, DatasetError, DependencyError
+from ..errors import DatasetError, DependencyError, ResearchConfigError
 
 
 def require_research_runtime() -> Any:

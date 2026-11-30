@@ -165,6 +165,7 @@ def _open_gateway_execution_db(store):
     if store._gateway_run_lock is None or not store._gateway_run_lock.held:
         raise RuntimeError("GATEWAY_RUN_LOCK_INVALID")
     import sqlite3
+
     from bt_api_py.execution_routing import install_execution_routing_tables
 
     directory = store._gateway_state.paths.state_dir
@@ -436,6 +437,7 @@ def _gateway_facade_cleanup_confirmed(api):
 def _check_gateway_sequence_consistency(host, state, error_type, *, execution_selection=None):
     """Reject state that cannot preserve request, sequence and BT ref identity."""
     from bt_api_runtime.strategy_state.atomic import read_json
+
     from backtrader.brokers.btapi_state.pending import validate_pending_state
 
     path = state.pending.path

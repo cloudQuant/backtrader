@@ -20,13 +20,13 @@ from ..analyzer import TimeFrameAnalyzerBase
 from ..dataseries import TimeFrame
 from ..mathsupport import standarddev
 from ..metabase import OwnerContext
-from .returns import Returns
 from ._strategy_scope import (
     notified_value,
     portfolio_observation,
     record_result_gap,
     scoped_missing_input,
 )
+from .returns import Returns
 
 
 # Get VWR indicator

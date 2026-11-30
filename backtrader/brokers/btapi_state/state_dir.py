@@ -7,9 +7,10 @@ from typing import Any, Optional
 from bt_api_runtime.strategy_state._common import StatePaths
 from bt_api_runtime.strategy_state.atomic import FileLock, LiveStateLocked
 from bt_api_runtime.strategy_state.audit import AuditLog
+from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+
 from .identity import StrategyIdentity, initialize_identity, load_identity
 from .pending import PendingCommandStore
-from bt_api_runtime.strategy_state.sequence import SequenceAllocator
 from .snapshot import PositionSnapshotStore
 from .waiting import WaitingOrderStore
 
@@ -107,6 +108,7 @@ class StrategyStateDir:
         """
         from bt_api_runtime.strategy_state.atomic import LiveStateIdentityMismatch
         from bt_api_runtime.strategy_state.coordination import coordinated
+
         from .identity import load_identity
 
         # Under the coordination lock (E020) the run lock still never waits,

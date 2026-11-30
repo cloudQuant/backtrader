@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from ..lineseries import LineAlias, LineSeries, Lines
+from ..lineseries import LineAlias, Lines, LineSeries
 from ..observer import Observer
 from ..parameters import ParameterAccessor
 from ..utils.log_message import get_logger

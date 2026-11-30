@@ -7,9 +7,9 @@ producer shutdown proof, or exactly-once business effects.
 
 from __future__ import annotations
 
-from copy import deepcopy
 import re
 import threading
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 

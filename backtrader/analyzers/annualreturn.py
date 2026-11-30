@@ -18,10 +18,10 @@ import math
 from collections import OrderedDict
 
 from ..analyzer import Analyzer
-from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
 from ..utils.date import num2date
 from ..utils.log_message import get_logger
 from ..utils.py3 import range
+from ._strategy_scope import portfolio_observation, record_result_gap, scoped_missing_input
 
 logger = get_logger(__name__)
 

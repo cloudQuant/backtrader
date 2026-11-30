@@ -7,10 +7,10 @@ account when a strategy-scoped read is unavailable.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from copy import deepcopy
 from decimal import Decimal
-import math
 
 from ...broker import BrokerBase
 from ._broker_logging import _safe_log
@@ -303,8 +303,9 @@ def bind_direct_strategy_account_book(broker, strategy, reader):
     getters keep their account-level semantics.
     """
 
-    from .service_strategy_account_book import DirectStrategyAccountBookView
     from backtrader.strategy import Strategy
+
+    from .service_strategy_account_book import DirectStrategyAccountBookView
 
     if broker._service_execution_session is not None:
         raise ValueError("strategy books are owned by the active service session")

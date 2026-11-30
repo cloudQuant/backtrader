@@ -32,8 +32,8 @@ Example:
                 self.buy()
 """
 
-from ..lineroot import LineRoot
 from ..functions import DivByZero
+from ..lineroot import LineRoot
 from . import ATR, And, If, Indicator, MovAv
 
 

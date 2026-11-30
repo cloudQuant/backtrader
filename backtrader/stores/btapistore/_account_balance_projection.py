@@ -9,8 +9,8 @@ single-currency ``cash`` and ``value`` interface.
 from __future__ import annotations
 
 import math
-from decimal import Decimal, InvalidOperation
 from collections.abc import Mapping
+from decimal import Decimal, InvalidOperation
 from typing import Any, Dict, Optional, Tuple, Type
 
 

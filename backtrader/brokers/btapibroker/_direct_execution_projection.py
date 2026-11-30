@@ -14,8 +14,9 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ...order import Order
 from ...utils.log_message import get_logger, throttled_warning
-from ._direct_helpers import _exact_execution, _exact_leg_update, _qty_sum
 from ._direct_fills_gaps import (
+    _order_binding_view,
+    _order_execution_view,
     _projection_begin,
     _projection_binding,
     _projection_end,
@@ -25,12 +26,11 @@ from ._direct_fills_gaps import (
     _queued_projection_notice,
     _remember_applied_key,
     _routed_delta_key,
-    _order_execution_view,
-    _order_binding_view,
     _symbol_view,
     _target_order_view,
     _target_symbol_view,
 )
+from ._direct_helpers import _exact_execution, _exact_leg_update, _qty_sum
 
 _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
 _SPLIT_VENUES = frozenset(("SHFE", "INE"))

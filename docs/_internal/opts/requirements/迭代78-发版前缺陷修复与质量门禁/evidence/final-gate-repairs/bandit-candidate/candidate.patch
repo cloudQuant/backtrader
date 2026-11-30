@@ -1,0 +1,43 @@
+--- a/backtrader/brokers/btapi_state/legacy_export.py
++++ b/backtrader/brokers/btapi_state/legacy_export.py
+@@ -135,7 +135,10 @@
+         ]
+         for tname in table_names:
+             quoted = '"' + tname.replace('"', '""') + '"'
+-            rows = [dict(r) for r in conn.execute(f"SELECT * FROM {quoted}").fetchall()]
++            # sqlite_master names use double-quoted identifiers with embedded quotes escaped.
++            rows = [
++                dict(r) for r in conn.execute(f"SELECT * FROM {quoted}").fetchall()  # nosec B608
++            ]
+             tables[tname] = rows
+             total_rows += len(rows)
+             for row in rows:
+--- a/backtrader/brokers/btapibroker/strategy_notification_journal.py
++++ b/backtrader/brokers/btapibroker/strategy_notification_journal.py
+@@ -1175,11 +1175,14 @@
+         )
+         for table in ("journal_fill", "journal_link"):
+             db.execute(
+-                f"DELETE FROM {table} WHERE order_key IN ({discard})",
++                # table and subquery are fixed literals; the offset is bound.
++                f"DELETE FROM {table} WHERE order_key IN ({discard})",  # nosec B608
+                 (self._retain_orders,),
+             )
+         db.execute(
+-            f"DELETE FROM journal_order WHERE order_key IN ({discard})", (self._retain_orders,)
++            # discard is a fixed subquery; the offset is a bound parameter.
++            f"DELETE FROM journal_order WHERE order_key IN ({discard})",  # nosec B608
++            (self._retain_orders,),
+         )
+         db.execute(
+             "DELETE FROM journal_trade WHERE trade_key NOT IN "
+@@ -1255,7 +1258,8 @@
+         with self._lock, self._transaction():
+             self._meta()
+             return {
+-                name: self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
++                # table is selected exclusively from the literal tuples below.
++                name: self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]  # nosec B608
+                 for name, table in (
+                     ("orders", "journal_order"),
+                     ("fills", "journal_fill"),

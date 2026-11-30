@@ -16,7 +16,7 @@ import time
 from decimal import Decimal
 
 from ...utils.log_message import get_logger
-from ._gateway_observations import GatewayExecutionStreamError, _TradeFactEntry, _fail
+from ._gateway_observations import GatewayExecutionStreamError, _fail, _TradeFactEntry
 
 _DISPATCH_RECHECK_SECONDS = 2.0
 
@@ -602,10 +602,10 @@ def _gateway_execution_parent_event_binding(broker, binding, event, order, paren
 
 def _gateway_stream_event_binding(broker, binding, event, order):
     from bt_api_base.direct_write_protocol import DirectExecutionEventKind
+
     from backtrader.brokers.btapi_state.gateway_execution_state import (
         verify_gateway_trade_attribution,
     )
-
     from backtrader.brokers.btapi_state.gateway_order_state import GatewayDelegatedCommandRecord
 
     intent, record, request = broker._gateway_stream_order(binding, event.request_key, order)

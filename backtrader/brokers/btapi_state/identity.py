@@ -6,21 +6,6 @@ import dataclasses
 import os
 from typing import Any, Mapping
 
-from bt_api_runtime.strategy_state.identity import (
-    IDENTITY_MODES,
-    IDENTITY_MODE_VERSION,
-    IDENTITY_VERSION,
-    REBIND_MODES,
-    StrategyIdentity,
-    hash_account_id,
-    initialize_identity,
-    load_identity,
-    normalize_account_binding,
-    _audit_best_effort,
-    _check_pending_mode_compatibility,
-    _create_state_dir,
-    _initialize_locked,
-)
 from bt_api_runtime.strategy_state._common import (
     StatePaths,
     current_hostname,
@@ -39,6 +24,21 @@ from bt_api_runtime.strategy_state.atomic import (
     fsync_directory,
 )
 from bt_api_runtime.strategy_state.audit import append_audit
+from bt_api_runtime.strategy_state.identity import (
+    IDENTITY_MODE_VERSION,
+    IDENTITY_MODES,
+    IDENTITY_VERSION,
+    REBIND_MODES,
+    StrategyIdentity,
+    _audit_best_effort,
+    _check_pending_mode_compatibility,
+    _create_state_dir,
+    _initialize_locked,
+    hash_account_id,
+    initialize_identity,
+    load_identity,
+    normalize_account_binding,
+)
 
 __all__ = (
     "IDENTITY_MODES",
@@ -156,8 +156,8 @@ def _ensure_no_active_state(paths: StatePaths, strategy_uuid: str) -> None:
     pending_state = pending._load()
     if pending_state["version"] in (2, 3, 4, 5, 6, 7, 8):
         from .gateway_pending import (
-            has_unresolved_gateway_intents,
             has_unresolved_gateway_cancels,
+            has_unresolved_gateway_intents,
         )
 
         if has_unresolved_gateway_intents(pending_state) or has_unresolved_gateway_cancels(

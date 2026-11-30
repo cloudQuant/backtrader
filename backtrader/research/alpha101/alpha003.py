@@ -1,12 +1,12 @@
 """Native Alpha101 factor implementation for Alpha003."""
 
+from .._helpers import pair_panel, panel
 from ..factor_indicator import FactorIndicator
 from ..operators import (
     CrossSectionalRank,
     _MultiplyPanel,
     _RollingCorrelationPanel,
 )
-from .._helpers import pair_panel, panel
 from ._metadata import native_alpha
 
 

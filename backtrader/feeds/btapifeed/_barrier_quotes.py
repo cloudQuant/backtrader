@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping
-from typing import Any, Dict, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Dict, Optional
 
+from ._barrier_clock import _freeze
 from ._barrier_primitives import (
     _MISSING,
     _alias,
@@ -18,7 +19,6 @@ from ._barrier_primitives import (
     _time_is_explicitly_aware,
     _value,
 )
-from ._barrier_clock import _freeze
 
 if TYPE_CHECKING:
     from .barrier import BarEvidence, QuoteCutoffResult

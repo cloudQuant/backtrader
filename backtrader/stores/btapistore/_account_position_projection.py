@@ -114,12 +114,12 @@ def project_store_account_positions(
         raise error
 
     try:
-        from bt_api_py.instrument_metadata_aliases import configured_position_quantity_unit
         from bt_api_py.account_position_read import (
             position_read_has_positions,
             validate_position_read_batch,
             validate_position_read_row,
         )
+        from bt_api_py.instrument_metadata_aliases import configured_position_quantity_unit
     except ImportError as exc:
         raise missing_dependency_error_type(
             "bt_api_py account position read contracts are required"

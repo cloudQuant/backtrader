@@ -6,9 +6,9 @@ line-iterator tree.
 """
 
 import math
-from contextvars import ContextVar
 from collections.abc import Mapping
 from contextlib import contextmanager
+from contextvars import ContextVar
 from numbers import Integral
 from typing import Any, Dict, NoReturn, Optional, Tuple
 

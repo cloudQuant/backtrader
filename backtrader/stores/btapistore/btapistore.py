@@ -4,7 +4,6 @@ The former monolithic implementation has been split into function modules;
 ``BtApiStore`` remains the common type used by existing composition callers.
 """
 
-from .base_btapi_store import BaseBtApiStore
 from ...errors import (
     BtApiMissingDependencyError,
     BtApiProviderNotImplementedError,
@@ -12,6 +11,7 @@ from ...errors import (
     LegacyGatewayMigrationRequiredError,
     LiveCompositionError,
 )
+from .base_btapi_store import BaseBtApiStore
 
 
 # The concrete implementation is exposed by the package after Base is loaded.

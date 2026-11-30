@@ -1,8 +1,9 @@
 """Project a trusted Runtime sequence high-water mark into Backtrader refs."""
 
-from backtrader.order import OrderRefError, restore_order_ref_basis
 from bt_api_runtime.strategy_state.atomic import LiveStateError
 from bt_api_runtime.strategy_state.sequence import SequenceAllocator
+
+from backtrader.order import OrderRefError, restore_order_ref_basis
 
 from . import _require_runtime_state
 

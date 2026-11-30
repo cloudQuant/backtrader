@@ -39,24 +39,105 @@ def _sha(value: object) -> str:
     return hashlib.sha256(raw.encode("ascii")).hexdigest()
 
 
-def test_backtrader_package_maintains_zero_direct_optional_sdk_imports():
-    """Confirm backtrader/ still has 0 direct imports of the 6 optional SDK service packages."""
-    bt_root = pathlib.Path(__file__).resolve().parents[3] / "backtrader"
-    forbidden = set(FORBIDDEN_DIRECT_SUBPACKAGES)
-    violations: list[str] = []
-    for py_file in bt_root.rglob("*.py"):
-        tree = ast.parse(py_file.read_text(encoding="utf-8", errors="ignore"))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
+# I77 migrated strategy-directory state into Runtime. These are explicit BT
+# live-state bridges; core backtests still have no mandatory Runtime dependency.
+_RUNTIME_STATE_IMPORT_FILES = frozenset(
+    {
+        "brokers/btapibroker/_direct_waiting.py",
+        "brokers/btapibroker/_btapi_gateway_projection.py",
+        "brokers/btapibroker/_btapi_gateway_stream.py",
+        "stores/btapistore/gateway_config.py",
+        "stores/gateway_btapi_store.py",
+    }
+)
+
+
+def _forbidden_sdk_imports(source: str, relative_path: str) -> list[str]:
+    """Find forbidden static imports; permit only the approved state bridges."""
+    path = pathlib.PurePosixPath(relative_path)
+    state_bridge = path.parts[:2] == ("brokers", "btapi_state") or (
+        path.as_posix() in _RUNTIME_STATE_IMPORT_FILES
+    )
+    violations = []
+
+    def check(name: str) -> None:
+        if name.split(".", 1)[0] not in FORBIDDEN_DIRECT_SUBPACKAGES:
+            return
+        runtime_state = name == "bt_api_runtime.strategy_state" or name.startswith(
+            "bt_api_runtime.strategy_state."
+        )
+        if not (state_bridge and runtime_state):
+            violations.append(f"{relative_path}:{name}")
+
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                check(alias.name)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            if node.module == "bt_api_runtime":
+                # `from bt_api_runtime import state, run_control` checks every
+                # alias; the root package itself is not an unrestricted import.
                 for alias in node.names:
-                    top = alias.name.split(".")[0]
-                    if top in forbidden:
-                        violations.append(f"{py_file.relative_to(bt_root)}:{alias.name}")
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                top = node.module.split(".")[0]
-                if top in forbidden:
-                    violations.append(f"{py_file.relative_to(bt_root)}:{node.module}")
+                    check(f"{node.module}.{alias.name}")
+            else:
+                check(node.module)
+    return violations
+
+
+def test_backtrader_package_restricts_direct_optional_sdk_imports():
+    """Only the enumerated live-state bridges may import Runtime strategy state."""
+    bt_root = pathlib.Path(__file__).resolve().parents[3] / "backtrader"
+    violations = []
+    for py_file in bt_root.rglob("*.py"):
+        violations.extend(
+            _forbidden_sdk_imports(
+                py_file.read_text(encoding="utf-8-sig"), py_file.relative_to(bt_root).as_posix()
+            )
+        )
     assert violations == []
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "brokers/btapi_state/nested/state.py",
+        *sorted(_RUNTIME_STATE_IMPORT_FILES),
+    ],
+)
+@pytest.mark.parametrize(
+    "source",
+    [
+        "import bt_api_runtime.strategy_state.atomic",
+        "from bt_api_runtime.strategy_state.atomic import LiveStateError",
+        "from bt_api_runtime import strategy_state",
+    ],
+)
+def test_runtime_strategy_state_allowed_only_on_designated_bridges(path, source):
+    assert _forbidden_sdk_imports(source, path) == []
+
+
+@pytest.mark.parametrize(
+    "source,path",
+    [
+        ("import bt_api_runtime.strategy_state.atomic", "cerebro.py"),
+        ("from bt_api_runtime.strategy_state import atomic", "brokers/btapi_state_extra/file.py"),
+        ("from bt_api_runtime import strategy_state", "brokers/btapibroker/other.py"),
+        ("import bt_api_runtime", "brokers/btapi_state/identity.py"),
+        ("import bt_api_runtime.run_control", "brokers/btapi_state/identity.py"),
+        ("from bt_api_runtime import run_control", "brokers/btapi_state/identity.py"),
+        ("from bt_api_runtime import strategy_state, run_control", "stores/gateway_btapi_store.py"),
+        ("import bt_api_runtime.strategy_state_extra", "stores/gateway_btapi_store.py"),
+        ("from bt_api_runtime.supervision import stop_file", "brokers/btapi_state/identity.py"),
+    ],
+)
+def test_runtime_import_guard_rejects_other_components_or_locations(source, path):
+    assert _forbidden_sdk_imports(source, path)
+
+
+@pytest.mark.parametrize("package", sorted(set(FORBIDDEN_DIRECT_SUBPACKAGES) - {"bt_api_runtime"}))
+@pytest.mark.parametrize("template", ["import {package}.module", "from {package} import module"])
+def test_other_optional_sdk_direct_imports_remain_forbidden(package, template):
+    assert _forbidden_sdk_imports(template.format(package=package), "brokers/btapi_state/state.py")
 
 
 def test_track2_gateway_issuer_to_sdk_client_to_backtrader_broker_checkpoint1():
@@ -354,7 +435,9 @@ def test_track2_gateway_v2_first_reserve_and_r05_cutpoint_and_five_component_hea
     from bt_api_gateway.active_order_cutpoint import build_gateway_order_cut_snapshot
     from bt_api_gateway.direct_command_journal import GatewayDirectCommandJournal
     from bt_api_gateway.direct_delegation import GatewayDelegateGrant, authorize_delegated_command
-    from bt_api_gateway.risk_v2_first_reserve_coordinator import GatewayRiskFirstReserveV2Coordinator
+    from bt_api_gateway.risk_v2_first_reserve_coordinator import (
+        GatewayRiskFirstReserveV2Coordinator,
+    )
     from bt_api_gateway.session_guard import LocalAccountSessionGuard
     from bt_api_monitor.five_component_health import (
         ComponentObservation,
@@ -398,9 +481,7 @@ def test_track2_gateway_v2_first_reserve_and_r05_cutpoint_and_five_component_hea
             "volume": 1,
             "price": "3500",
         }
-        identity = WireIdentity(
-            role=WireRole.SERVICE, principal_ref="risk-p", actor_ref="risk-a"
-        )
+        identity = WireIdentity(role=WireRole.SERVICE, principal_ref="risk-p", actor_ref="risk-a")
         scope = WireScope(
             execution_domain_ref="dom-1",
             account_ref="acct-simnow",

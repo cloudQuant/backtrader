@@ -19,13 +19,22 @@ import re
 import threading
 import time
 import uuid
-from contextlib import contextmanager
 from collections.abc import Mapping, Sequence
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple, cast
 
+from ...errors import (
+    BtApiMissingDependencyError,
+    BtApiProviderNotImplementedError,
+    BtApiStoreError,
+    LegacyGatewayMigrationRequiredError,
+    LiveCompositionError,
+    _ApprovalLeaseRejected,
+)
+from ...utils.bar_projection import normalize_bar as _normalize_bar
 from ...utils.coercion import coerce_float as _coerce_float
 from ...utils.log_message import get_logger
 from ...utils.redaction import masked_copy as _masked_copy_impl
@@ -35,100 +44,105 @@ from ...utils.runtime_redaction import is_sensitive_key as _runtime_is_sensitive
 from ...utils.runtime_redaction import redact_runtime_value as _runtime_redact_value
 from ...utils.runtime_redaction import replace_secret_values as _runtime_replace_secrets
 from ...utils.runtime_redaction import sanitize_exception as _runtime_sanitize_exception
-from ...utils.bar_projection import normalize_bar as _normalize_bar
 from ...utils.tick_snapshot import snapshot_tick as _snapshot_tick
+from ._account_balance_projection import (
+    project_account_balance_snapshot as _project_account_balance_snapshot,
+)
+from ._account_balance_projection import (
+    project_sdk_account_push_values as _project_sdk_account_push_values,
+)
+from ._account_balance_projection import (
+    project_venue_balance_snapshot as _project_venue_balance_snapshot,
+)
+from ._account_balance_projection import (
+    require_single_balance_currency as _require_single_balance_currency,
+)
+from ._account_position_projection import (
+    project_store_account_positions as _project_store_account_positions,
+)
+from ._bar_history_cache import StoreBarHistoryCache, history_timeframe
+from ._contract_metadata import (
+    StoreContractMetadataCache,
+)
+from ._contract_metadata import (
+    bounded_metadata_probe_shutdown_proven as _bounded_metadata_probe_shutdown_proven,
+)
+from ._contract_metadata import configure_bounded_metadata_probe_sdk_market_data_only
+from ._contract_metadata import contract_metadata_aliases as _contract_metadata_aliases
+from ._contract_metadata import verify_bounded_metadata_probe_sdk_market_data_only
+from ._latest_tick_cache import StoreLatestTickCache
+from ._live_bar_queue import StoreLiveBarQueue
+from ._market_delivery_state import StoreMarketDeliveryState
+from ._store_execution_binding_registry import StoreExecutionBindingRegistry
+from ._tick_stream_resync import TickStreamResyncPolicy
+from .account_risk_state import (
+    read_store_account_risk_snapshot as _read_store_account_risk_snapshot,
+)
+from .bounded_metadata_probe import run_store_metadata_probe as _run_store_metadata_probe
 from .btapi_composition import (
     GatewayReadinessProof,
     LiveRunBinding,
     verify_run_binding,
 )
-from ...errors import (
-    BtApiStoreError,
-    LegacyGatewayMigrationRequiredError,
-    LiveCompositionError,
-    _ApprovalLeaseRejected,
-    BtApiMissingDependencyError,
-    BtApiProviderNotImplementedError,
-)
+from .command_completion_projection import unsent_command_completion as _project_unsent_completion
 from .managed_execution import (
     ManagedExecutionAdapter,
     ManagedExecutionAdapterError,
     require_managed_cancel,
     require_managed_execution_adapter,
 )
-from .sdk_execution import SdkExecutionCoordinator
-from ._store_execution_binding_registry import StoreExecutionBindingRegistry
 from .order_preflight import _StoreOrderPreflightContext
+from .reconciliation_projection import apply_reconcile_snapshot as _apply_reconcile_snapshot
+from .reconciliation_projection import verify_order_reconciliation as _verify_order_reconciliation
+from .reconciliation_projection import (
+    verify_reconciliation_snapshot as _verify_reconciliation_snapshot,
+)
+from .sdk_command_runtime import SdkCommandRuntime
 from .sdk_correlated_order_adapter import (
     SdkCorrelatedOrderAdapter,
+)
+from .sdk_correlated_order_adapter import (
     prepare_store_order_correlation as _prepare_store_order_correlation,
+)
+from .sdk_correlated_order_adapter import (
     resolve_store_order_request_context as _resolve_store_order_request_context,
 )
-from .store_route_policy import StoreRouteIdentityPolicy
-from .store_order_projection import (
-    extract_dataname as _project_dataname,
-    order_to_payload as _project_order_to_payload,
-    order_type_to_payload as _project_order_type_to_payload,
-    project_broker_runtime_event as _project_broker_runtime_event,
-)
-from .command_completion_projection import unsent_command_completion as _project_unsent_completion
-from ._account_position_projection import (
-    project_store_account_positions as _project_store_account_positions,
-)
-from ._account_balance_projection import (
-    project_account_balance_snapshot as _project_account_balance_snapshot,
-    project_venue_balance_snapshot as _project_venue_balance_snapshot,
-    project_sdk_account_push_values as _project_sdk_account_push_values,
-    require_single_balance_currency as _require_single_balance_currency,
-)
-from .unverified_order_projection import (
-    project_store_unverified_order_event as _project_store_unverified_order_event,
-    record_store_unverified_execution_event as _record_store_unverified_execution_event,
-)
-from .store_event_dispatch import (
-    dispatch_store_sdk_event_locked as _dispatch_store_sdk_event_locked,
-    dispatch_store_sdk_events_locked as _dispatch_store_sdk_events_locked,
-    poll_store_sdk_events as _poll_store_sdk_events,
-    preflight_store_sdk_event_batch as _preflight_store_sdk_event_batch,
-    require_store_event_dispatch_contracts as _require_store_event_dispatch_contracts,
-)
-from .account_risk_state import (
-    read_store_account_risk_snapshot as _read_store_account_risk_snapshot,
-)
-from .bounded_metadata_probe import (
-    run_store_metadata_probe as _run_store_metadata_probe,
-)
-from .store_event_notifier import StoreEventNotifier
+from .sdk_execution import SdkExecutionCoordinator
+from .sdk_reconciliation_adapter import SdkReconciliationAdapter
 from .store_event_batch import (
     StoreEventBatchCoordinator,
     StoreEventBatchError,
 )
-from .store_lifecycle import (
-    ensure_store_api_ready as _ensure_store_api_ready,
-    prepare_store_sdk_start as _prepare_store_sdk_start,
-    start_store as _start_store,
-    stop_store as _stop_store,
-    stop_synchronous_store_sdk as _stop_synchronous_store_sdk,
+from .store_event_dispatch import (
+    dispatch_store_sdk_event_locked as _dispatch_store_sdk_event_locked,
 )
-from .sdk_reconciliation_adapter import SdkReconciliationAdapter
-from .sdk_command_runtime import SdkCommandRuntime
-from .reconciliation_projection import (
-    apply_reconcile_snapshot as _apply_reconcile_snapshot,
-    verify_order_reconciliation as _verify_order_reconciliation,
-    verify_reconciliation_snapshot as _verify_reconciliation_snapshot,
+from .store_event_dispatch import (
+    dispatch_store_sdk_events_locked as _dispatch_store_sdk_events_locked,
 )
-from ._live_bar_queue import StoreLiveBarQueue
-from ._bar_history_cache import StoreBarHistoryCache, history_timeframe
-from ._contract_metadata import (
-    StoreContractMetadataCache,
-    bounded_metadata_probe_shutdown_proven as _bounded_metadata_probe_shutdown_proven,
-    configure_bounded_metadata_probe_sdk_market_data_only,
-    contract_metadata_aliases as _contract_metadata_aliases,
-    verify_bounded_metadata_probe_sdk_market_data_only,
+from .store_event_dispatch import poll_store_sdk_events as _poll_store_sdk_events
+from .store_event_dispatch import (
+    preflight_store_sdk_event_batch as _preflight_store_sdk_event_batch,
 )
-from ._latest_tick_cache import StoreLatestTickCache
-from ._market_delivery_state import StoreMarketDeliveryState
-from ._tick_stream_resync import TickStreamResyncPolicy
+from .store_event_dispatch import (
+    require_store_event_dispatch_contracts as _require_store_event_dispatch_contracts,
+)
+from .store_event_notifier import StoreEventNotifier
+from .store_lifecycle import ensure_store_api_ready as _ensure_store_api_ready
+from .store_lifecycle import prepare_store_sdk_start as _prepare_store_sdk_start
+from .store_lifecycle import start_store as _start_store
+from .store_lifecycle import stop_store as _stop_store
+from .store_lifecycle import stop_synchronous_store_sdk as _stop_synchronous_store_sdk
+from .store_order_projection import extract_dataname as _project_dataname
+from .store_order_projection import order_to_payload as _project_order_to_payload
+from .store_order_projection import order_type_to_payload as _project_order_type_to_payload
+from .store_order_projection import project_broker_runtime_event as _project_broker_runtime_event
+from .store_route_policy import StoreRouteIdentityPolicy
+from .unverified_order_projection import (
+    project_store_unverified_order_event as _project_store_unverified_order_event,
+)
+from .unverified_order_projection import (
+    record_store_unverified_execution_event as _record_store_unverified_execution_event,
+)
 
 logger = get_logger(__name__)
 

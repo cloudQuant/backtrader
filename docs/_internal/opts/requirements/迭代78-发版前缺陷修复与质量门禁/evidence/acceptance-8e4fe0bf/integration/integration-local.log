@@ -1,0 +1,38 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 52%]
+....F.............................................................       [100%]
+=================================== FAILURES ===================================
+______ test_backtrader_package_maintains_zero_direct_optional_sdk_imports ______
+[gw0] darwin -- Python 3.11.8 /Users/yunjinqi/opt/anaconda3/bin/python
+
+    def test_backtrader_package_maintains_zero_direct_optional_sdk_imports():
+        """Confirm backtrader/ still has 0 direct imports of the 6 optional SDK service packages."""
+        bt_root = pathlib.Path(__file__).resolve().parents[3] / "backtrader"
+        forbidden = set(FORBIDDEN_DIRECT_SUBPACKAGES)
+        violations: list[str] = []
+        for py_file in bt_root.rglob("*.py"):
+            tree = ast.parse(py_file.read_text(encoding="utf-8", errors="ignore"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        top = alias.name.split(".")[0]
+                        if top in forbidden:
+                            violations.append(f"{py_file.relative_to(bt_root)}:{alias.name}")
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    top = node.module.split(".")[0]
+                    if top in forbidden:
+                        violations.append(f"{py_file.relative_to(bt_root)}:{node.module}")
+>       assert violations == []
+E       AssertionError: assert ['brokers/bta...e.audit', ...] == []
+E         
+E         Left contains 53 more items, first extra item: 'brokers/btapibroker/_direct_waiting.py:bt_api_runtime.strategy_state.atomic'
+E         Use -v to get more diff
+
+tests/integration/live/test_track2_five_component_sdk_integration.py:59: AssertionError
+- generated xml file: /tmp/iteration78-implementation/candidate-8e4fe0bf/integration-local.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/live/test_track2_five_component_sdk_integration.py::test_backtrader_package_maintains_zero_direct_optional_sdk_imports
+1 failed, 137 passed in 52.53s
+ERROR conda.cli.main_run:execute(125): `conda run python -m pytest -p xdist.plugin -p pytest_asyncio.plugin -p pytest_mock.plugin tests/integration/live/test_dual_mode_single_writer.py tests/integration/live/test_legacy_retirement_and_migration.py tests/integration/live/test_persistence_windows_w1_w2_w3.py tests/integration/live/test_track2_five_component_sdk_integration.py tests/integration/test_bokeh_module.py tests/integration/test_hft_csv_orderbook_replay.py tests/integration/test_improved_examples.py tests/integration/test_iter75_p0_event_loop.py tests/integration/test_iter75_p1_p2_contracts.py tests/integration/test_iter75_p1_tickstore.py tests/integration/test_iter75_p2_from_ticks.py tests/integration/test_iter75_p2_mixstore.py tests/integration/test_logging_lifecycle.py tests/integration/test_notifications_lifecycle.py tests/integration/test_plot_bokeh.py tests/integration/test_plot_matplotlib.py tests/integration/test_plot_plotly.py tests/integration/test_plotly_enhancements.py tests/integration/test_reports_module.py tests/integration/test_trade_logger.py tests/integration/test_trade_logger_report.py tests/integration/test_trade_logger_runtime.py -m not performance and not trading and not live and not websocket and not simnow_serial --timeout=300 --basetemp=/tmp/backtrader-i78-local-integration-gzLiRf -n 2 -q -o addopts= --junitxml=/tmp/iteration78-implementation/candidate-8e4fe0bf/integration-local.xml` failed. (See above for error)

@@ -7,8 +7,8 @@ helper functions and constants without cross-test name collisions.
 
 import math
 
-from .. import Indicator
 from ...linebuffer import _factor_context_for_line, _factor_phase
+from .. import Indicator
 
 __all__ = [
     "HMA",

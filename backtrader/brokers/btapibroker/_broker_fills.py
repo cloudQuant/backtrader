@@ -10,8 +10,8 @@ from __future__ import annotations
 import collections
 import math
 import weakref
-from decimal import Decimal
 from collections.abc import MutableMapping
+from decimal import Decimal
 from typing import Any
 
 from ...position import normalize_position_side

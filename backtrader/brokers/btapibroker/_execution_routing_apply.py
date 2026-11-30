@@ -44,6 +44,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+from ...order import Order
 from ._execution_parent_projection import (
     ExecutionParentProjection,
     ExecutionParentProjectionError,
@@ -51,7 +52,6 @@ from ._execution_parent_projection import (
     PositionDelta,
     order_binding,
 )
-from ...order import Order
 
 SCHEMA = "execution.parent_projection_apply/v1"
 

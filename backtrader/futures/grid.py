@@ -8,28 +8,26 @@ from typing import (
     Any,
     Dict,
     Iterator,
-    List as _List,
-    Mapping,
-    Optional,
-    Sequence,
-    Tuple,
-    Union,
-    cast as _cast,
 )
+from typing import List as _List
+from typing import Mapping, Optional, Sequence, Tuple, Union
+from typing import cast as _cast
+
+from bt_api_py.futures_selection import ProductKey
+
 from .calendar import (
+    _MAX_TARGET_PRODUCTS,
+    _ONE_MINUTE,
     ExchangeSessionCalendar,
     ExpectedRuleEvidence,
     ProductTradingDaySessions,
     PublicSourceEvidence,
     SessionCalendarError,
     SessionWindow,
-    _MAX_TARGET_PRODUCTS,
-    _ONE_MINUTE,
     _aware,
     _bounded_sequence,
     _utc,
 )
-from bt_api_py.futures_selection import ProductKey
 
 _MAX_EXCHANGE_CALENDARS = 6
 

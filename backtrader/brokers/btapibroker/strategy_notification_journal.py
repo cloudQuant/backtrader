@@ -1175,11 +1175,14 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
         )
         for table in ("journal_fill", "journal_link"):
             db.execute(
-                f"DELETE FROM {table} WHERE order_key IN ({discard})",
+                # table and subquery are fixed literals; the offset is bound.
+                f"DELETE FROM {table} WHERE order_key IN ({discard})",  # nosec B608
                 (self._retain_orders,),
             )
         db.execute(
-            f"DELETE FROM journal_order WHERE order_key IN ({discard})", (self._retain_orders,)
+            # discard is a fixed subquery; the offset is a bound parameter.
+            f"DELETE FROM journal_order WHERE order_key IN ({discard})",  # nosec B608
+            (self._retain_orders,),
         )
         db.execute(
             "DELETE FROM journal_trade WHERE trade_key NOT IN "
@@ -1255,7 +1258,8 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
         with self._lock, self._transaction():
             self._meta()
             return {
-                name: self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                # table is selected exclusively from the literal tuples below.
+                name: self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]  # nosec B608
                 for name, table in (
                     ("orders", "journal_order"),
                     ("fills", "journal_fill"),

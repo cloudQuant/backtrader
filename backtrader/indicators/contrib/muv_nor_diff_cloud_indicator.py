@@ -7,12 +7,12 @@ helper functions and constants without cross-test name collisions.
 
 import math
 
+from ...linebuffer import _reject_factor_infinity
 from .. import (
     ExponentialMovingAverage,
     Indicator,
     SimpleMovingAverage,
 )
-from ...linebuffer import _reject_factor_infinity
 
 __all__ = [
     "MUVNorDiffCloudIndicator",

@@ -6,10 +6,10 @@ strategy/Order bindings, trade projection, and local error adaptation.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
-from copy import deepcopy
 import hashlib
 import json
+from collections.abc import Callable, Mapping
+from copy import deepcopy
 from typing import Any, Optional
 
 from ...stores.btapistore.managed_execution import ManagedExecutionAdapterError

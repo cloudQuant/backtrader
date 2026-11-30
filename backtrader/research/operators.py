@@ -20,23 +20,23 @@ takes ordinary feed category lines through ``groups=`` (or reads the requested
 """
 
 import array as _array_module
-from collections import deque as _deque
-from enum import IntEnum
-from itertools import islice as _islice
 import math
 import numbers
 import operator
+from collections import deque as _deque
+from enum import IntEnum
+from itertools import islice as _islice
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import Indicator
-from ..linebuffer import LineBuffer
 from ..feeds.pandafeed import PandasData
+from ..linebuffer import LineBuffer
 from ..lineseries import Lines
 from .factor_indicator import (
     FactorIndicator,
-    _PresenceLine,
     _factor_once_execute,
     _factor_once_write,
+    _PresenceLine,
 )
 
 

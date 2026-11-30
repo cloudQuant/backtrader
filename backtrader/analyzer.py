@@ -35,16 +35,15 @@ import datetime
 import pprint as pp
 from collections import OrderedDict
 
+from backtrader.account_book import FINANCIAL_SCOPE_LOCK as _FINANCIAL_SCOPE_LOCK
+
+from .analyzers._strategy_scope import notification_context_matches as _notification_context_matches
 from .dataseries import TimeFrame
 from .metabase import findowner
 from .observer import Observer
 from .parameters import ParameterizedBase
 from .strategy import Strategy
 from .utils.py3 import MAXINT
-from backtrader.account_book import FINANCIAL_SCOPE_LOCK as _FINANCIAL_SCOPE_LOCK
-from .analyzers._strategy_scope import (
-    notification_context_matches as _notification_context_matches,
-)
 
 
 # Analyzer class - refactored to not use metaclass

@@ -287,6 +287,7 @@ def recovery_intent_binding_matches(
     ):
         return False
     from bt_api_py.service_recovery import is_strategy_position_ref
+
     from ._service_execution_recovery import _position_owner_payload_matches
 
     owner = context.get("position_owner")

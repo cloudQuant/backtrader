@@ -1,0 +1,1764 @@
+* Getting build dependencies for wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running egg_info
+creating bt_api_py.egg-info
+writing bt_api_py.egg-info/PKG-INFO
+writing dependency_links to bt_api_py.egg-info/dependency_links.txt
+writing entry points to bt_api_py.egg-info/entry_points.txt
+writing requirements to bt_api_py.egg-info/requires.txt
+writing top-level names to bt_api_py.egg-info/top_level.txt
+writing manifest file 'bt_api_py.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'bt_api_py.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+adding license file 'LICENSE'
+adding license file 'LICENSE-REVIEW.md'
+adding license file 'LICENSE-SCOPE-DRAFT.md'
+adding license file 'LICENSE-SOURCE-AVAILABLE-DRAFT.md'
+writing manifest file 'bt_api_py.egg-info/SOURCES.txt'
+* Building wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_py
+copying bt_api_py/execution_journal.py -> build/lib/bt_api_py
+copying bt_api_py/correlated_command_dispatch.py -> build/lib/bt_api_py
+copying bt_api_py/service_route_selection.py -> build/lib/bt_api_py
+copying bt_api_py/execution_parent_grant.py -> build/lib/bt_api_py
+copying bt_api_py/reconciliation_projection_inputs.py -> build/lib/bt_api_py
+copying bt_api_py/risk_parent_port.py -> build/lib/bt_api_py
+copying bt_api_py/service_strategy_ledger_host.py -> build/lib/bt_api_py
+copying bt_api_py/market_cohort.py -> build/lib/bt_api_py
+copying bt_api_py/market_stream_session.py -> build/lib/bt_api_py
+copying bt_api_py/market_stream_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/runtime_operator_cli.py -> build/lib/bt_api_py
+copying bt_api_py/service_group_reservations.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_source_evidence.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_financial.py -> build/lib/bt_api_py
+copying bt_api_py/managed_runtime_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_recovery_observation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_notify_cli.py -> build/lib/bt_api_py
+copying bt_api_py/risk_account_facts_coordinator.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_required_monitor.py -> build/lib/bt_api_py
+copying bt_api_py/_risk_market_subscriber_custody.py -> build/lib/bt_api_py
+copying bt_api_py/_operation_backend.py -> build/lib/bt_api_py
+copying bt_api_py/direct_correlated_execution.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_cancel_authority.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_staleness.py -> build/lib/bt_api_py
+copying bt_api_py/service_observation_assembly.py -> build/lib/bt_api_py
+copying bt_api_py/venue_order_identity.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_monitor_config.py -> build/lib/bt_api_py
+copying bt_api_py/instrument_metadata_aliases.py -> build/lib/bt_api_py
+copying bt_api_py/market_session_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_status_query.py -> build/lib/bt_api_py
+copying bt_api_py/futures_eod_projection.py -> build/lib/bt_api_py
+copying bt_api_py/service_recovery.py -> build/lib/bt_api_py
+copying bt_api_py/managed_execution_client.py -> build/lib/bt_api_py
+copying bt_api_py/startup_recovery.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_strategy_reads.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_session_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_coverage_health.py -> build/lib/bt_api_py
+copying bt_api_py/_feed_adapter.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_web_local_host.py -> build/lib/bt_api_py
+copying bt_api_py/venue_order_side_projection.py -> build/lib/bt_api_py
+copying bt_api_py/account_request_labels.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_api.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_lease_recovery.py -> build/lib/bt_api_py
+copying bt_api_py/_normalization.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_review_bundle.py -> build/lib/bt_api_py
+copying bt_api_py/fee_pair_facts_journal_port.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegate_service_client.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_order_cut.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegate_actor_stream_service.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_preview_reports.py -> build/lib/bt_api_py
+copying bt_api_py/execution_capacity.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group_compensation_source.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_risk_position_source.py -> build/lib/bt_api_py
+copying bt_api_py/service_risk_order_entry.py -> build/lib/bt_api_py
+copying bt_api_py/_risk_market_cleanup_token.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_risk_v2_direct_origin.py -> build/lib/bt_api_py
+copying bt_api_py/service_runtime_thread.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_stream_owner.py -> build/lib/bt_api_py
+copying bt_api_py/execution_management_read_grant.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_bindings.py -> build/lib/bt_api_py
+copying bt_api_py/runtime_gateway_control.py -> build/lib/bt_api_py
+copying bt_api_py/execution.py -> build/lib/bt_api_py
+copying bt_api_py/query_preflight.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_observer_client.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_interruption_compare_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_risk_cancel.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_client.py -> build/lib/bt_api_py
+copying bt_api_py/monitor_threshold_composition.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_monitor_composition.py -> build/lib/bt_api_py
+copying bt_api_py/account_position_read.py -> build/lib/bt_api_py
+copying bt_api_py/execution_identity_fence.py -> build/lib/bt_api_py
+copying bt_api_py/execution_management_read_host.py -> build/lib/bt_api_py
+copying bt_api_py/risk_gateway_first_reserve_client.py -> build/lib/bt_api_py
+copying bt_api_py/_calendar_compat.py -> build/lib/bt_api_py
+copying bt_api_py/_gateway_risk_first_scope.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_hours_candidate.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_legacy_ports.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_recovery_qualified_capture.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_application_client.py -> build/lib/bt_api_py
+copying bt_api_py/_plugin_catalog.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_market_attestation.py -> build/lib/bt_api_py
+copying bt_api_py/_direct_backend.py -> build/lib/bt_api_py
+copying bt_api_py/service_account_certification.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_return_ingestion.py -> build/lib/bt_api_py
+copying bt_api_py/service_group_monitor.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_callback_evidence.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_market.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_terminal_order_query.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_execution_identity_bridge.py -> build/lib/bt_api_py
+copying bt_api_py/execution_parent_replay.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_clock_history.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_facts_client.py -> build/lib/bt_api_py
+copying bt_api_py/position_stream_bootstrap.py -> build/lib/bt_api_py
+copying bt_api_py/execution_event_projection.py -> build/lib/bt_api_py
+copying bt_api_py/execution_rule_preparation.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_recovery_query.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_range_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/market_history_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_direct_dispatch.py -> build/lib/bt_api_py
+copying bt_api_py/execution_read_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_monitor_calendar_client.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_comparison.py -> build/lib/bt_api_py
+copying bt_api_py/command_coordinator.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_readiness_client.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_calendar_day_switch.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_observation_derived.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_calendar_config.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group_client.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_calendar_service.py -> build/lib/bt_api_py
+copying bt_api_py/strategy_event_feed.py -> build/lib/bt_api_py
+copying bt_api_py/service_command_wire.py -> build/lib/bt_api_py
+copying bt_api_py/reconciliation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mixed_publication.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_query_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/execution_risk_client.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_interruption_publication_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/service_group_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_trading.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_ingress.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_calendar.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_expected_days_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/service_account.py -> build/lib/bt_api_py
+copying bt_api_py/account_coordination.py -> build/lib/bt_api_py
+copying bt_api_py/managed_execution_dispatcher.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_parent_service.py -> build/lib/bt_api_py
+copying bt_api_py/service_host.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_review_supplement.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_history.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_detail_collection.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_stream.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mock_publication.py -> build/lib/bt_api_py
+copying bt_api_py/execution_identity_assurance_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_execution_time.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gate_approval_validation.py -> build/lib/bt_api_py
+copying bt_api_py/data_downloader.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_lease_recovery.py -> build/lib/bt_api_py
+copying bt_api_py/market_tick_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/service_group_roll_exit.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_recent_executions.py -> build/lib/bt_api_py
+copying bt_api_py/execution_management_read_client.py -> build/lib/bt_api_py
+copying bt_api_py/service_migration_gate.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_semantic_diff.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_monitor.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group_cancel.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mock_akshare.py -> build/lib/bt_api_py
+copying bt_api_py/service_migration_boundary.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_execution.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_direct_range.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_profiles.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_dispatch_claim.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_composite.py -> build/lib/bt_api_py
+copying bt_api_py/execution_parent_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_cancel_only.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_order_contract.py -> build/lib/bt_api_py
+copying bt_api_py/factor_order_correlation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_snapshot_budget.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mock_cli.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_execution_owner.py -> build/lib/bt_api_py
+copying bt_api_py/service_group_compensation_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/_execution_route_match.py -> build/lib/bt_api_py
+copying bt_api_py/execution_management_plan_contract.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_product_observation.py -> build/lib/bt_api_py
+copying bt_api_py/execution_gateway_source_preparation.py -> build/lib/bt_api_py
+copying bt_api_py/query_composition.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_execution_runtime.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_operator.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_daily_batch.py -> build/lib/bt_api_py
+copying bt_api_py/account_execution_snapshot.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_coverage_notification_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_config.py -> build/lib/bt_api_py
+copying bt_api_py/execution_economics_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_financial_service.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_product_fetch_observation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_navigation_fetch_observation.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_market_projection.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_bound_session_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_market_runtime.py -> build/lib/bt_api_py
+copying bt_api_py/managed_execution_mailbox.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_managed_runtime_host.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_probe.py -> build/lib/bt_api_py
+copying bt_api_py/risk_dispatch_evidence.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_projection.py -> build/lib/bt_api_py
+copying bt_api_py/service_atomic_monitor_assembly.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group_authority.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_managed_runtime_registration.py -> build/lib/bt_api_py
+copying bt_api_py/monitor_query_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_preview.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_spec_codec.py -> build/lib/bt_api_py
+copying bt_api_py/__init__.py -> build/lib/bt_api_py
+copying bt_api_py/monitor_recovery_duration_worker.py -> build/lib/bt_api_py
+copying bt_api_py/execution_parent_strategy_session.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_position.py -> build/lib/bt_api_py
+copying bt_api_py/futures_contract_lookup.py -> build/lib/bt_api_py
+copying bt_api_py/service_account_consumer.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_strategy_ledger.py -> build/lib/bt_api_py
+copying bt_api_py/contract_mapping.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_staleness_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/_execution_session.py -> build/lib/bt_api_py
+copying bt_api_py/query_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mock.py -> build/lib/bt_api_py
+copying bt_api_py/monitor_service_config.py -> build/lib/bt_api_py
+copying bt_api_py/order_quantity_units.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_managed_cancel_port.py -> build/lib/bt_api_py
+copying bt_api_py/command_outcome.py -> build/lib/bt_api_py
+copying bt_api_py/direct_api_assembly.py -> build/lib/bt_api_py
+copying bt_api_py/account_writer_authority.py -> build/lib/bt_api_py
+copying bt_api_py/venue_normalization_policy.py -> build/lib/bt_api_py
+copying bt_api_py/replay_market_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/risk_service_component.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_interruption_prepare_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_tick_projection.py -> build/lib/bt_api_py
+copying bt_api_py/service_deployment.py -> build/lib/bt_api_py
+copying bt_api_py/execution_ledger_identity_policy.py -> build/lib/bt_api_py
+copying bt_api_py/service_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_recovery_clock_qualification.py -> build/lib/bt_api_py
+copying bt_api_py/order_readiness_composition.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_account_books.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_application_service.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_operator_profile.py -> build/lib/bt_api_py
+copying bt_api_py/service_observation_clients.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_zero_fill_tracked_order.py -> build/lib/bt_api_py
+copying bt_api_py/service_monitor_authenticated.py -> build/lib/bt_api_py
+copying bt_api_py/strategy_ledger.py -> build/lib/bt_api_py
+copying bt_api_py/account_risk_projection.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_status_service.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_instrument_status.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_interruption_review_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/monitor_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_events.py -> build/lib/bt_api_py
+copying bt_api_py/service_registry.py -> build/lib/bt_api_py
+copying bt_api_py/account_session_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_cancel_attempts_client.py -> build/lib/bt_api_py
+copying bt_api_py/strategy_rates.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_candidate_inbox.py -> build/lib/bt_api_py
+copying bt_api_py/account_config_composition.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_update_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/clock_verification.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_migration_barrier.py -> build/lib/bt_api_py
+copying bt_api_py/facade_protocol.py -> build/lib/bt_api_py
+copying bt_api_py/execution_routing.py -> build/lib/bt_api_py
+copying bt_api_py/queued_command_runtime.py -> build/lib/bt_api_py
+copying bt_api_py/execution_management_read_service.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_projection_relay.py -> build/lib/bt_api_py
+copying bt_api_py/service_components.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_settlement_claim.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_order_target_query.py -> build/lib/bt_api_py
+copying bt_api_py/simnow_acceptance_bootstrap.py -> build/lib/bt_api_py
+copying bt_api_py/journal_capacity.py -> build/lib/bt_api_py
+copying bt_api_py/futures_market_facade.py -> build/lib/bt_api_py
+copying bt_api_py/query_facade.py -> build/lib/bt_api_py
+copying bt_api_py/runtime_operator_config.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_orderbook.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_schedule_once.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_operator_market.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_simnow_execution.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegation_service.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegate_actor_service.py -> build/lib/bt_api_py
+copying bt_api_py/broker_event_envelope.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group_roll_exit_source.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_package_seed.py -> build/lib/bt_api_py
+copying bt_api_py/bounded_metadata_probe.py -> build/lib/bt_api_py
+copying bt_api_py/monitor_recovery_fact_coordinator.py -> build/lib/bt_api_py
+copying bt_api_py/run_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_admission_authority.py -> build/lib/bt_api_py
+copying bt_api_py/account_risk_state.py -> build/lib/bt_api_py
+copying bt_api_py/account_position_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/service_recovery_quote.py -> build/lib/bt_api_py
+copying bt_api_py/order_position_evidence_composition.py -> build/lib/bt_api_py
+copying bt_api_py/risk_service_client.py -> build/lib/bt_api_py
+copying bt_api_py/service_monitor.py -> build/lib/bt_api_py
+copying bt_api_py/service_local_parent_monitor_sink.py -> build/lib/bt_api_py
+copying bt_api_py/service_config.py -> build/lib/bt_api_py
+copying bt_api_py/execution_configuration_policy.py -> build/lib/bt_api_py
+copying bt_api_py/futures_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/service_local_parent_monitor.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_account_process.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_sharded_validation.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group_proofs.py -> build/lib/bt_api_py
+copying bt_api_py/futures_eod_ranking.py -> build/lib/bt_api_py
+copying bt_api_py/_win32_security.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_legacy_seed_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/config_migration.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_scope_index.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_monitor.py -> build/lib/bt_api_py
+copying bt_api_py/account_owner_handoff.py -> build/lib/bt_api_py
+copying bt_api_py/market_tick_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_market_dispatch_gate.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_execution_authorization.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_holiday_evidence_candidate.py -> build/lib/bt_api_py
+copying bt_api_py/provider_configuration.py -> build/lib/bt_api_py
+copying bt_api_py/execution_action_grant.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_coverage_status.py -> build/lib/bt_api_py
+copying bt_api_py/provider_session_revocation.py -> build/lib/bt_api_py
+copying bt_api_py/futures_expected_calendar_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegate_risk_host.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_state_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_recovery_monitor_worker.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_delegated.py -> build/lib/bt_api_py
+copying bt_api_py/risk_first_payload_consistency.py -> build/lib/bt_api_py
+copying bt_api_py/managed_execution.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mock_confirmation_owner.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_server_clock_refresh.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_config.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_settlement.py -> build/lib/bt_api_py
+copying bt_api_py/_execution_route_journal.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_parent_client.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_runtime_composition.py -> build/lib/bt_api_py
+copying bt_api_py/bt_api.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_financial_source.py -> build/lib/bt_api_py
+copying bt_api_py/factor_position_attribution.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_local_profile.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_assembly.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_origin_source.py -> build/lib/bt_api_py
+copying bt_api_py/service_telemetry.py -> build/lib/bt_api_py
+copying bt_api_py/order_correlation_issuer.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_product_client.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_parent_acceptance_service.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_owner_market.py -> build/lib/bt_api_py
+copying bt_api_py/funding_refresh.py -> build/lib/bt_api_py
+copying bt_api_py/multi_route_read.py -> build/lib/bt_api_py
+copying bt_api_py/execution_rule_evaluation_composition.py -> build/lib/bt_api_py
+copying bt_api_py/_owner_stop_file.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_budget.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_akshare_observation.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_close_plan.py -> build/lib/bt_api_py
+copying bt_api_py/service_local_parent_monitor_owner.py -> build/lib/bt_api_py
+copying bt_api_py/service_risk_position_snapshot.py -> build/lib/bt_api_py
+copying bt_api_py/execution_economics_evaluation.py -> build/lib/bt_api_py
+copying bt_api_py/_ctp_credential_binding.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_binding.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_risk_journal_bridge.py -> build/lib/bt_api_py
+copying bt_api_py/instrument_status_composition.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_association_candidate.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_reconciliation_candidate.py -> build/lib/bt_api_py
+copying bt_api_py/service_migration_map.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mixed_simulation_version.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_group.py -> build/lib/bt_api_py
+copying bt_api_py/managed_order_refresh.py -> build/lib/bt_api_py
+copying bt_api_py/futures_expected_calendar_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_legacy_comparison.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_recovery_monitor_relay.py -> build/lib/bt_api_py
+copying bt_api_py/service_risk_order_journal.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_observer.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_direct_service.py -> build/lib/bt_api_py
+copying bt_api_py/exceptions.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_risk_composition.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_observed_order_source.py -> build/lib/bt_api_py
+copying bt_api_py/execution_parent_dispatcher.py -> build/lib/bt_api_py
+copying bt_api_py/account_risk_source_policy.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_drain_observer.py -> build/lib/bt_api_py
+copying bt_api_py/account_balance_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/service_runtime.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_product_codec.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_akshare_mock_projection.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_cancel_attempts.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_account.py -> build/lib/bt_api_py
+copying bt_api_py/account_book_contracts.py -> build/lib/bt_api_py
+copying bt_api_py/service_account_book_client.py -> build/lib/bt_api_py
+copying bt_api_py/provider_entrypoints.py -> build/lib/bt_api_py
+copying bt_api_py/event_batch_handoff.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_epoch_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_observation_run.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_product_service.py -> build/lib/bt_api_py
+copying bt_api_py/_gateway_owner_guard_binding.py -> build/lib/bt_api_py
+copying bt_api_py/_calendar_fdops.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_block.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_event_consumer.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegated_cancel.py -> build/lib/bt_api_py
+copying bt_api_py/runtime_monitor_bridge.py -> build/lib/bt_api_py
+copying bt_api_py/service_runtime_cleanup.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_coverage_cli.py -> build/lib/bt_api_py
+copying bt_api_py/service_account_projection.py -> build/lib/bt_api_py
+copying bt_api_py/service_monitor_lifecycle.py -> build/lib/bt_api_py
+copying bt_api_py/order_fee_projection.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_risk_dispatch_bridge.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_execution_subject_scopes.py -> build/lib/bt_api_py
+copying bt_api_py/order_position_evidence_read.py -> build/lib/bt_api_py
+copying bt_api_py/runtime_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/risk_service_gateway.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_strategy_financial.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_check.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_product_config.py -> build/lib/bt_api_py
+copying bt_api_py/account_balance_read.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_facts_identity.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_full_diff.py -> build/lib/bt_api_py
+copying bt_api_py/bounded_api_close.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_mock_run.py -> build/lib/bt_api_py
+copying bt_api_py/account_position_stream.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_direct_owner.py -> build/lib/bt_api_py
+copying bt_api_py/service_read_lifecycle.py -> build/lib/bt_api_py
+copying bt_api_py/execution_rules_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_continuity_witness.py -> build/lib/bt_api_py
+copying bt_api_py/approval_lease.py -> build/lib/bt_api_py
+copying bt_api_py/allocation_sizing.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_strategy_instrument.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_order_cut_client.py -> build/lib/bt_api_py
+copying bt_api_py/write_admission.py -> build/lib/bt_api_py
+copying bt_api_py/correlated_execution.py -> build/lib/bt_api_py
+copying bt_api_py/account_balance_facade.py -> build/lib/bt_api_py
+copying bt_api_py/service_risk_group_roll_exit.py -> build/lib/bt_api_py
+copying bt_api_py/route_identity_projection.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_supplement_capture.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_operator_application.py -> build/lib/bt_api_py
+copying bt_api_py/cross_venue.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_notifications.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_legacy_scan_simulation.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_service_execution.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_lease_drain.py -> build/lib/bt_api_py
+copying bt_api_py/service_monitor_control.py -> build/lib/bt_api_py
+copying bt_api_py/service_group_rpc_client.py -> build/lib/bt_api_py
+copying bt_api_py/futures_snapshot_workflow.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_managed_submit_port.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_runtime_status.py -> build/lib/bt_api_py
+copying bt_api_py/execution_combined_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_instrument_service.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_product_navigation_observation.py -> build/lib/bt_api_py
+copying bt_api_py/doctor.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_hours_evidence_candidate.py -> build/lib/bt_api_py
+copying bt_api_py/strategy_financial_model.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_direct_client.py -> build/lib/bt_api_py
+copying bt_api_py/risk_service_host.py -> build/lib/bt_api_py
+copying bt_api_py/order_preflight.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_calendar_codec.py -> build/lib/bt_api_py
+copying bt_api_py/market_stream_composition.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_storage_trust.py -> build/lib/bt_api_py
+copying bt_api_py/service_migration_import.py -> build/lib/bt_api_py
+copying bt_api_py/market_delivery_projection.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_order_cut_service.py -> build/lib/bt_api_py
+copying bt_api_py/service_paper_legacy_import_client.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_return_maintenance.py -> build/lib/bt_api_py
+copying bt_api_py/risk_service_config.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_execution_stream_client.py -> build/lib/bt_api_py
+copying bt_api_py/execution_gateway_source_config.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_clock_source.py -> build/lib/bt_api_py
+copying bt_api_py/execution_management_audit.py -> build/lib/bt_api_py
+copying bt_api_py/account_position_snapshot_facade.py -> build/lib/bt_api_py
+copying bt_api_py/service_market_legs.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_order_cut_codec.py -> build/lib/bt_api_py
+copying bt_api_py/service_config_io.py -> build/lib/bt_api_py
+copying bt_api_py/execution_parent_client.py -> build/lib/bt_api_py
+copying bt_api_py/service_execution_workflow.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_operator_cli.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_recovery_relay_config.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_account_facts.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_execution_stream_service.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_store.py -> build/lib/bt_api_py
+copying bt_api_py/risk_web_local_host.py -> build/lib/bt_api_py
+copying bt_api_py/balance_manager.py -> build/lib/bt_api_py
+copying bt_api_py/direct_write.py -> build/lib/bt_api_py
+copying bt_api_py/reconciliation_routes.py -> build/lib/bt_api_py
+copying bt_api_py/service_market.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_detail_batch.py -> build/lib/bt_api_py
+copying bt_api_py/service_account_observation.py -> build/lib/bt_api_py
+copying bt_api_py/trading_calendar_scope_checks.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_order_provider_dependencies.py -> build/lib/bt_api_py
+copying bt_api_py/position_mode_composition.py -> build/lib/bt_api_py
+copying bt_api_py/order_source_alias_policy.py -> build/lib/bt_api_py
+copying bt_api_py/gateway_delegate_actor_stream_client.py -> build/lib/bt_api_py
+copying bt_api_py/ctp_gateway_order_cut_source.py -> build/lib/bt_api_py
+creating build/lib/bt_api_risk_observer
+copying bt_api_risk_observer/service.py -> build/lib/bt_api_risk_observer
+copying bt_api_risk_observer/__init__.py -> build/lib/bt_api_risk_observer
+copying bt_api_risk_observer/__main__.py -> build/lib/bt_api_risk_observer
+creating build/lib/bt_api_py/futures_selection
+copying bt_api_py/futures_selection/models.py -> build/lib/bt_api_py/futures_selection
+copying bt_api_py/futures_selection/__init__.py -> build/lib/bt_api_py/futures_selection
+copying bt_api_py/futures_selection/decision.py -> build/lib/bt_api_py/futures_selection
+copying bt_api_py/futures_selection/market_selection.py -> build/lib/bt_api_py/futures_selection
+copying bt_api_py/futures_selection/selection.py -> build/lib/bt_api_py/futures_selection
+copying bt_api_py/futures_selection/ranking_lookup.py -> build/lib/bt_api_py/futures_selection
+creating build/lib/bt_api_py/utils
+copying bt_api_py/utils/__init__.py -> build/lib/bt_api_py/utils
+copying bt_api_py/utils/hyperliquid_types.py -> build/lib/bt_api_py/utils
+creating build/lib/bt_api_py/testing
+copying bt_api_py/testing/__init__.py -> build/lib/bt_api_py/testing
+copying bt_api_py/testing/fixtures.py -> build/lib/bt_api_py/testing
+creating build/lib/bt_api_py/configs
+copying bt_api_py/configs/__init__.py -> build/lib/bt_api_py/configs
+creating build/lib/bt_api_py/_contracts
+copying bt_api_py/_contracts/models.py -> build/lib/bt_api_py/_contracts
+copying bt_api_py/_contracts/subscriptions.py -> build/lib/bt_api_py/_contracts
+copying bt_api_py/_contracts/__init__.py -> build/lib/bt_api_py/_contracts
+copying bt_api_py/_contracts/capabilities.py -> build/lib/bt_api_py/_contracts
+copying bt_api_py/_contracts/errors.py -> build/lib/bt_api_py/_contracts
+copying bt_api_py/_contracts/cache_policy.py -> build/lib/bt_api_py/_contracts
+creating build/lib/bt_api_py/_venue_mappers
+copying bt_api_py/_venue_mappers/__init__.py -> build/lib/bt_api_py/_venue_mappers
+creating build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/catalog.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/managed_recovery.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/cancellation_control.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/fake_dispatch_authority.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/__init__.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/reconcile_control.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/managed.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/contracts.py -> build/lib/bt_api_py/runtime_plugins
+copying bt_api_py/runtime_plugins/instrument_risk.py -> build/lib/bt_api_py/runtime_plugins
+creating build/lib/bt_api_py/certification
+copying bt_api_py/certification/scenarios.py -> build/lib/bt_api_py/certification
+copying bt_api_py/certification/audit.py -> build/lib/bt_api_py/certification
+copying bt_api_py/certification/__init__.py -> build/lib/bt_api_py/certification
+creating build/lib/bt_api_py/security_compliance
+copying bt_api_py/security_compliance/framework.py -> build/lib/bt_api_py/security_compliance
+copying bt_api_py/security_compliance/__init__.py -> build/lib/bt_api_py/security_compliance
+creating build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/__init__.py -> build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/identity_manager.py -> build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/compliance_monitor.py -> build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/audit_logger.py -> build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/threat_detection.py -> build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/access_control.py -> build/lib/bt_api_py/security_compliance/core
+copying bt_api_py/security_compliance/core/encryption_manager.py -> build/lib/bt_api_py/security_compliance/core
+creating build/lib/bt_api_py/security_compliance/auth
+copying bt_api_py/security_compliance/auth/__init__.py -> build/lib/bt_api_py/security_compliance/auth
+copying bt_api_py/security_compliance/auth/mfa_provider.py -> build/lib/bt_api_py/security_compliance/auth
+copying bt_api_py/security_compliance/auth/oauth2_provider.py -> build/lib/bt_api_py/security_compliance/auth
+creating build/lib/bt_api_py/security_compliance/recovery
+copying bt_api_py/security_compliance/recovery/__init__.py -> build/lib/bt_api_py/security_compliance/recovery
+copying bt_api_py/security_compliance/recovery/disaster_recovery.py -> build/lib/bt_api_py/security_compliance/recovery
+creating build/lib/bt_api_py/security_compliance/network
+copying bt_api_py/security_compliance/network/__init__.py -> build/lib/bt_api_py/security_compliance/network
+copying bt_api_py/security_compliance/network/tls_manager.py -> build/lib/bt_api_py/security_compliance/network
+creating build/lib/bt_api_py/security_compliance/monitoring
+copying bt_api_py/security_compliance/monitoring/security_monitoring.py -> build/lib/bt_api_py/security_compliance/monitoring
+copying bt_api_py/security_compliance/monitoring/__init__.py -> build/lib/bt_api_py/security_compliance/monitoring
+creating build/lib/bt_api_py/security_compliance/data
+copying bt_api_py/security_compliance/data/__init__.py -> build/lib/bt_api_py/security_compliance/data
+copying bt_api_py/security_compliance/data/protection.py -> build/lib/bt_api_py/security_compliance/data
+running egg_info
+writing bt_api_py.egg-info/PKG-INFO
+writing dependency_links to bt_api_py.egg-info/dependency_links.txt
+writing entry points to bt_api_py.egg-info/entry_points.txt
+writing requirements to bt_api_py.egg-info/requires.txt
+writing top-level names to bt_api_py.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'bt_api_py.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+adding license file 'LICENSE'
+adding license file 'LICENSE-REVIEW.md'
+adding license file 'LICENSE-SCOPE-DRAFT.md'
+adding license file 'LICENSE-SOURCE-AVAILABLE-DRAFT.md'
+writing manifest file 'bt_api_py.egg-info/SOURCES.txt'
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/command/build_py.py:215: _Warning: Package 'bt_api_py.trading_calendar_seed' is absent from the `packages` configuration.
+!!
+
+        ********************************************************************************
+        ############################
+        # Package would be ignored #
+        ############################
+        Python recognizes 'bt_api_py.trading_calendar_seed' as an importable package[^1],
+        but it is absent from setuptools' `packages` configuration.
+
+        This leads to an ambiguous overall configuration. If you want to distribute this
+        package, please make sure that 'bt_api_py.trading_calendar_seed' is explicitly added
+        to the `packages` configuration field.
+
+        Alternatively, you can also rely on setuptools' discovery methods
+        (for example by using `find_namespace_packages(...)`/`find_namespace:`
+        instead of `find_packages(...)`/`find:`).
+
+        You can read more about "package discovery" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+
+        If you don't want 'bt_api_py.trading_calendar_seed' to be distributed and are
+        already explicitly excluding 'bt_api_py.trading_calendar_seed' via
+        `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+        you can try to use `exclude_package_data`, or `include-package-data=False` in
+        combination with a more fine grained `package-data` configuration.
+
+        You can read more about "package data files" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+
+
+        [^1]: For Python, any directory (with suitable naming) can be imported,
+              even if it does not contain any `.py` files.
+              On the other hand, currently there is no concept of package data
+              directory, all directories are treated like packages.
+        ********************************************************************************
+
+!!
+  check.warn(importable)
+copying bt_api_py/py.typed -> build/lib/bt_api_py
+creating build/lib/bt_api_py/trading_calendar_seed
+copying bt_api_py/trading_calendar_seed/index.json -> build/lib/bt_api_py/trading_calendar_seed
+creating build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying bt_api_py/trading_calendar_seed/seed-2026-2027-v1/exceptions.json -> build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying bt_api_py/trading_calendar_seed/seed-2026-2027-v1/manifest.json -> build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying bt_api_py/trading_calendar_seed/seed-2026-2027-v1/sources.json -> build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying bt_api_py/trading_calendar_seed/seed-2026-2027-v1/trading_days.json -> build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying bt_api_py/trading_calendar_seed/seed-2026-2027-v1/trading_hours.json -> build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying bt_api_py/configs/binance_swap_symbol_info.pkl -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/binance_spot_symbol_info.pkl -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/exchange-bundles.toml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/curve.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/sushiswap.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/pancakeswap.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/cow_swap.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/balancer.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/account_config_example.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/uniswap.yaml -> build/lib/bt_api_py/configs
+copying bt_api_py/configs/raydium.yaml -> build/lib/bt_api_py/configs
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py
+copying build/lib/bt_api_py/execution_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/correlated_command_dispatch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_route_selection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_parent_grant.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/reconciliation_projection_inputs.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_parent_port.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_strategy_ledger_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_cohort.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_stream_session.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_stream_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/runtime_operator_cli.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_group_reservations.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_source_evidence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_financial.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/managed_runtime_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_recovery_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_notify_cli.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_account_facts_coordinator.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_required_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_risk_market_subscriber_custody.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_operation_backend.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/direct_correlated_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_cancel_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_staleness.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_observation_assembly.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/venue_order_identity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_monitor_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/instrument_metadata_aliases.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_session_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_status_query.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_eod_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/managed_execution_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/startup_recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_strategy_reads.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_session_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_coverage_health.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_feed_adapter.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_web_local_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/venue_order_side_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_request_labels.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_api.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_lease_recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_normalization.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_review_bundle.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/fee_pair_facts_journal_port.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegate_service_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_order_cut.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegate_actor_stream_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_preview_reports.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_capacity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group_compensation_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_risk_position_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_risk_order_entry.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_risk_market_cleanup_token.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_risk_v2_direct_origin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_runtime_thread.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_stream_owner.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_management_read_grant.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_bindings.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/runtime_gateway_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/query_preflight.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_observer_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_interruption_compare_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_risk_cancel.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/monitor_threshold_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_monitor_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_position_read.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_identity_fence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_management_read_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_gateway_first_reserve_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_calendar_compat.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_gateway_risk_first_scope.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_hours_candidate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_legacy_ports.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_recovery_qualified_capture.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_application_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_plugin_catalog.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_market_attestation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_direct_backend.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_account_certification.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_return_ingestion.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_group_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_callback_evidence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_market.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_terminal_order_query.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_execution_identity_bridge.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_parent_replay.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_clock_history.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_facts_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/position_stream_bootstrap.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_event_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_rule_preparation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_recovery_query.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_range_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_history_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_direct_dispatch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_read_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_monitor_calendar_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_comparison.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/command_coordinator.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_readiness_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_calendar_day_switch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_observation_derived.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_calendar_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_calendar_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/strategy_event_feed.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_command_wire.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/reconciliation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mixed_publication.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_query_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_risk_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_interruption_publication_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_group_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_trading.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_ingress.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_calendar.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_expected_days_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_account.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_coordination.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/managed_execution_dispatcher.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_parent_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_review_supplement.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_history.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_detail_collection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mock_publication.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_identity_assurance_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_execution_time.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gate_approval_validation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/data_downloader.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_lease_recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_tick_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_group_roll_exit.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_recent_executions.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_management_read_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_migration_gate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_semantic_diff.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group_cancel.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mock_akshare.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_migration_boundary.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_direct_range.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_profiles.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_dispatch_claim.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_composite.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_parent_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_cancel_only.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_order_contract.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/factor_order_correlation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_snapshot_budget.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mock_cli.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_execution_owner.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_group_compensation_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_execution_route_match.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_management_plan_contract.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_product_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_gateway_source_preparation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/query_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_execution_runtime.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/futures_selection
+copying build/lib/bt_api_py/futures_selection/models.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/futures_selection
+copying build/lib/bt_api_py/futures_selection/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/futures_selection
+copying build/lib/bt_api_py/futures_selection/decision.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/futures_selection
+copying build/lib/bt_api_py/futures_selection/market_selection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/futures_selection
+copying build/lib/bt_api_py/futures_selection/selection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/futures_selection
+copying build/lib/bt_api_py/futures_selection/ranking_lookup.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/futures_selection
+copying build/lib/bt_api_py/gateway_operator.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_daily_batch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_execution_snapshot.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_coverage_notification_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_economics_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_financial_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_product_fetch_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_navigation_fetch_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_market_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_bound_session_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_market_runtime.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/managed_execution_mailbox.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_managed_runtime_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_probe.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_dispatch_evidence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_atomic_monitor_assembly.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_managed_runtime_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/monitor_query_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_preview.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_spec_codec.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/monitor_recovery_duration_worker.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_parent_strategy_session.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_position.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_contract_lookup.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_account_consumer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_strategy_ledger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/contract_mapping.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_staleness_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_execution_session.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/query_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/utils
+copying build/lib/bt_api_py/utils/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/utils
+copying build/lib/bt_api_py/utils/hyperliquid_types.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/utils
+copying build/lib/bt_api_py/trading_calendar_mock.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/monitor_service_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_quantity_units.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_managed_cancel_port.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/command_outcome.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/direct_api_assembly.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_writer_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/venue_normalization_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/replay_market_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_service_component.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_interruption_prepare_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_tick_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_deployment.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_ledger_identity_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_recovery_clock_qualification.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_readiness_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_account_books.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_application_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_operator_profile.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_observation_clients.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_zero_fill_tracked_order.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_monitor_authenticated.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/strategy_ledger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_risk_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_status_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_instrument_status.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_interruption_review_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/monitor_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_events.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_registry.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_session_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_cancel_attempts_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/strategy_rates.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_candidate_inbox.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_config_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_update_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/trading_calendar_seed
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1/sources.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1/trading_hours.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1/trading_days.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1/exceptions.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying build/lib/bt_api_py/trading_calendar_seed/seed-2026-2027-v1/manifest.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/trading_calendar_seed/seed-2026-2027-v1
+copying build/lib/bt_api_py/trading_calendar_seed/index.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/trading_calendar_seed
+copying build/lib/bt_api_py/clock_verification.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_migration_barrier.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/facade_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_routing.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/queued_command_runtime.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_management_read_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_projection_relay.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_components.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/testing
+copying build/lib/bt_api_py/testing/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/testing
+copying build/lib/bt_api_py/testing/fixtures.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/testing
+copying build/lib/bt_api_py/gateway_settlement_claim.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_order_target_query.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/simnow_acceptance_bootstrap.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/journal_capacity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_market_facade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/query_facade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/runtime_operator_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_orderbook.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_schedule_once.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_operator_market.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_simnow_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegation_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegate_actor_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/broker_event_envelope.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group_roll_exit_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_package_seed.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/bounded_metadata_probe.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/monitor_recovery_fact_coordinator.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/run_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_admission_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_risk_state.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_position_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_recovery_quote.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_position_evidence_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_service_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_local_parent_monitor_sink.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_configuration_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_local_parent_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_account_process.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_sharded_validation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group_proofs.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_eod_ranking.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_win32_security.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_legacy_seed_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/config_migration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_scope_index.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_owner_handoff.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_tick_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_market_dispatch_gate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_execution_authorization.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_holiday_evidence_candidate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/provider_configuration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_action_grant.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_coverage_status.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/provider_session_revocation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_expected_calendar_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegate_risk_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_state_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_recovery_monitor_worker.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_delegated.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_first_payload_consistency.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/managed_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mock_confirmation_owner.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_server_clock_refresh.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_settlement.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_execution_route_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/configs
+copying build/lib/bt_api_py/configs/curve.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/binance_swap_symbol_info.pkl -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/sushiswap.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/exchange-bundles.toml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/pancakeswap.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/cow_swap.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/balancer.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/binance_spot_symbol_info.pkl -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/account_config_example.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/uniswap.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/configs/raydium.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/configs
+copying build/lib/bt_api_py/gateway_parent_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_runtime_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/bt_api.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_financial_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/factor_position_attribution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_local_profile.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_assembly.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_origin_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_telemetry.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_correlation_issuer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_product_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_parent_acceptance_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_owner_market.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/funding_refresh.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/multi_route_read.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_rule_evaluation_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_owner_stop_file.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_budget.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_akshare_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_close_plan.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_local_parent_monitor_owner.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_risk_position_snapshot.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_economics_evaluation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_ctp_credential_binding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_binding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/_contracts
+copying build/lib/bt_api_py/_contracts/models.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_contracts
+copying build/lib/bt_api_py/_contracts/subscriptions.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_contracts
+copying build/lib/bt_api_py/_contracts/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_contracts
+copying build/lib/bt_api_py/_contracts/capabilities.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_contracts
+copying build/lib/bt_api_py/_contracts/errors.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_contracts
+copying build/lib/bt_api_py/_contracts/cache_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_contracts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/_venue_mappers
+copying build/lib/bt_api_py/_venue_mappers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/_venue_mappers
+copying build/lib/bt_api_py/service_execution_risk_journal_bridge.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/instrument_status_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_association_candidate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_reconciliation_candidate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_migration_map.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/py.typed -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mixed_simulation_version.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_group.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/managed_order_refresh.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_expected_calendar_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_legacy_comparison.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_recovery_monitor_relay.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_risk_order_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_observer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_direct_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/exceptions.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_risk_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_observed_order_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_parent_dispatcher.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_risk_source_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_drain_observer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_balance_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_runtime.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_product_codec.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_akshare_mock_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_cancel_attempts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_account.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_book_contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_account_book_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/provider_entrypoints.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/event_batch_handoff.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_epoch_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_observation_run.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_product_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_gateway_owner_guard_binding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/_calendar_fdops.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_block.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_event_consumer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegated_cancel.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/runtime_monitor_bridge.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_runtime_cleanup.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_coverage_cli.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_account_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_monitor_lifecycle.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_fee_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_risk_dispatch_bridge.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_execution_subject_scopes.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_position_evidence_read.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/runtime_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_service_gateway.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_strategy_financial.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_check.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_product_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_balance_read.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_facts_identity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_full_diff.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/bounded_api_close.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_mock_run.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_position_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_direct_owner.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_read_lifecycle.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_rules_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_continuity_witness.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/approval_lease.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/allocation_sizing.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_strategy_instrument.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_order_cut_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/catalog.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/managed_recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/cancellation_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/fake_dispatch_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/reconcile_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/managed.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/contracts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/runtime_plugins/instrument_risk.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/runtime_plugins
+copying build/lib/bt_api_py/write_admission.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/correlated_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_balance_facade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_risk_group_roll_exit.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/route_identity_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_supplement_capture.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_operator_application.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/cross_venue.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_notifications.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_legacy_scan_simulation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_service_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_lease_drain.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_monitor_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_group_rpc_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/futures_snapshot_workflow.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_managed_submit_port.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_runtime_status.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_combined_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_instrument_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_product_navigation_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/doctor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_hours_evidence_candidate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/strategy_financial_model.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_direct_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_service_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_preflight.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_calendar_codec.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_stream_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_storage_trust.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_migration_import.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/market_delivery_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_order_cut_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_paper_legacy_import_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_return_maintenance.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_service_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_execution_stream_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_gateway_source_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_clock_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/certification
+copying build/lib/bt_api_py/certification/scenarios.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/certification
+copying build/lib/bt_api_py/certification/audit.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/certification
+copying build/lib/bt_api_py/certification/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/certification
+copying build/lib/bt_api_py/execution_management_audit.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/account_position_snapshot_facade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_market_legs.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_order_cut_codec.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_config_io.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/execution_parent_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_execution_workflow.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_operator_cli.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_recovery_relay_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_account_facts.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_execution_stream_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_store.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/risk_web_local_host.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/balance_manager.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/direct_write.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/reconciliation_routes.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/identity_manager.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/compliance_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/audit_logger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/threat_detection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/access_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+copying build/lib/bt_api_py/security_compliance/core/encryption_manager.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/core
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance/auth
+copying build/lib/bt_api_py/security_compliance/auth/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/auth
+copying build/lib/bt_api_py/security_compliance/auth/mfa_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/auth
+copying build/lib/bt_api_py/security_compliance/auth/oauth2_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/auth
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance/recovery
+copying build/lib/bt_api_py/security_compliance/recovery/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/recovery
+copying build/lib/bt_api_py/security_compliance/recovery/disaster_recovery.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/recovery
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance/network
+copying build/lib/bt_api_py/security_compliance/network/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/network
+copying build/lib/bt_api_py/security_compliance/network/tls_manager.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/network
+copying build/lib/bt_api_py/security_compliance/framework.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance
+copying build/lib/bt_api_py/security_compliance/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance/monitoring
+copying build/lib/bt_api_py/security_compliance/monitoring/security_monitoring.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/monitoring
+copying build/lib/bt_api_py/security_compliance/monitoring/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/monitoring
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py/security_compliance/data
+copying build/lib/bt_api_py/security_compliance/data/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/data
+copying build/lib/bt_api_py/security_compliance/data/protection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py/security_compliance/data
+copying build/lib/bt_api_py/service_market.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_detail_batch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/service_account_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/trading_calendar_scope_checks.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_order_provider_dependencies.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/position_mode_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/order_source_alias_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/gateway_delegate_actor_stream_client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+copying build/lib/bt_api_py/ctp_gateway_order_cut_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_py
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_risk_observer
+copying build/lib/bt_api_risk_observer/service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_risk_observer
+copying build/lib/bt_api_risk_observer/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_risk_observer
+copying build/lib/bt_api_risk_observer/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_risk_observer
+running install_egg_info
+Copying bt_api_py.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_py-0.16.0.dev65-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_py-0.16.0.dev65.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/final-8e4fe0bf/wheels/.tmp-isl2gjzn/bt_api_py-0.16.0.dev65-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_py/__init__.py'
+adding 'bt_api_py/_calendar_compat.py'
+adding 'bt_api_py/_calendar_fdops.py'
+adding 'bt_api_py/_ctp_budget.py'
+adding 'bt_api_py/_ctp_credential_binding.py'
+adding 'bt_api_py/_ctp_execution_authorization.py'
+adding 'bt_api_py/_ctp_execution_identity_bridge.py'
+adding 'bt_api_py/_ctp_ingress.py'
+adding 'bt_api_py/_ctp_market_attestation.py'
+adding 'bt_api_py/_ctp_recovery_query.py'
+adding 'bt_api_py/_direct_backend.py'
+adding 'bt_api_py/_execution_route_journal.py'
+adding 'bt_api_py/_execution_route_match.py'
+adding 'bt_api_py/_execution_session.py'
+adding 'bt_api_py/_feed_adapter.py'
+adding 'bt_api_py/_gateway_owner_guard_binding.py'
+adding 'bt_api_py/_gateway_risk_first_scope.py'
+adding 'bt_api_py/_normalization.py'
+adding 'bt_api_py/_operation_backend.py'
+adding 'bt_api_py/_owner_stop_file.py'
+adding 'bt_api_py/_plugin_catalog.py'
+adding 'bt_api_py/_risk_market_cleanup_token.py'
+adding 'bt_api_py/_risk_market_subscriber_custody.py'
+adding 'bt_api_py/_win32_security.py'
+adding 'bt_api_py/account_balance_contracts.py'
+adding 'bt_api_py/account_balance_facade.py'
+adding 'bt_api_py/account_balance_read.py'
+adding 'bt_api_py/account_book_contracts.py'
+adding 'bt_api_py/account_config_composition.py'
+adding 'bt_api_py/account_coordination.py'
+adding 'bt_api_py/account_execution_snapshot.py'
+adding 'bt_api_py/account_owner_handoff.py'
+adding 'bt_api_py/account_position_contracts.py'
+adding 'bt_api_py/account_position_read.py'
+adding 'bt_api_py/account_position_snapshot_facade.py'
+adding 'bt_api_py/account_position_stream.py'
+adding 'bt_api_py/account_request_labels.py'
+adding 'bt_api_py/account_risk_projection.py'
+adding 'bt_api_py/account_risk_source_policy.py'
+adding 'bt_api_py/account_risk_state.py'
+adding 'bt_api_py/account_session_composition.py'
+adding 'bt_api_py/account_writer_authority.py'
+adding 'bt_api_py/allocation_sizing.py'
+adding 'bt_api_py/approval_lease.py'
+adding 'bt_api_py/balance_manager.py'
+adding 'bt_api_py/bounded_api_close.py'
+adding 'bt_api_py/bounded_metadata_probe.py'
+adding 'bt_api_py/broker_event_envelope.py'
+adding 'bt_api_py/bt_api.py'
+adding 'bt_api_py/clock_verification.py'
+adding 'bt_api_py/command_coordinator.py'
+adding 'bt_api_py/command_outcome.py'
+adding 'bt_api_py/config_migration.py'
+adding 'bt_api_py/contract_mapping.py'
+adding 'bt_api_py/correlated_command_dispatch.py'
+adding 'bt_api_py/correlated_execution.py'
+adding 'bt_api_py/cross_venue.py'
+adding 'bt_api_py/ctp_account_process.py'
+adding 'bt_api_py/ctp_admission_authority.py'
+adding 'bt_api_py/ctp_callback_evidence.py'
+adding 'bt_api_py/ctp_cancel_authority.py'
+adding 'bt_api_py/ctp_close_plan.py'
+adding 'bt_api_py/ctp_execution_owner.py'
+adding 'bt_api_py/ctp_execution_runtime.py'
+adding 'bt_api_py/ctp_gate_approval_validation.py'
+adding 'bt_api_py/ctp_gateway_calendar_config.py'
+adding 'bt_api_py/ctp_gateway_calendar_day_switch.py'
+adding 'bt_api_py/ctp_gateway_clock_source.py'
+adding 'bt_api_py/ctp_gateway_composition.py'
+adding 'bt_api_py/ctp_gateway_lease_recovery.py'
+adding 'bt_api_py/ctp_gateway_local_profile.py'
+adding 'bt_api_py/ctp_gateway_monitor_config.py'
+adding 'bt_api_py/ctp_gateway_observed_order_source.py'
+adding 'bt_api_py/ctp_gateway_operator_profile.py'
+adding 'bt_api_py/ctp_gateway_order_cut.py'
+adding 'bt_api_py/ctp_gateway_order_cut_source.py'
+adding 'bt_api_py/ctp_gateway_recovery_relay_config.py'
+adding 'bt_api_py/ctp_gateway_return_ingestion.py'
+adding 'bt_api_py/ctp_gateway_return_maintenance.py'
+adding 'bt_api_py/ctp_gateway_strategy_financial.py'
+adding 'bt_api_py/ctp_gateway_strategy_ledger.py'
+adding 'bt_api_py/ctp_gateway_trading.py'
+adding 'bt_api_py/ctp_managed_cancel_port.py'
+adding 'bt_api_py/ctp_managed_runtime_host.py'
+adding 'bt_api_py/ctp_managed_runtime_registration.py'
+adding 'bt_api_py/ctp_managed_submit_port.py'
+adding 'bt_api_py/ctp_order_provider_dependencies.py'
+adding 'bt_api_py/ctp_order_target_query.py'
+adding 'bt_api_py/ctp_probe.py'
+adding 'bt_api_py/ctp_profiles.py'
+adding 'bt_api_py/ctp_risk_dispatch_bridge.py'
+adding 'bt_api_py/ctp_runtime_composition.py'
+adding 'bt_api_py/ctp_service_execution.py'
+adding 'bt_api_py/ctp_simnow_execution.py'
+adding 'bt_api_py/ctp_terminal_order_query.py'
+adding 'bt_api_py/ctp_zero_fill_tracked_order.py'
+adding 'bt_api_py/data_downloader.py'
+adding 'bt_api_py/direct_api_assembly.py'
+adding 'bt_api_py/direct_correlated_execution.py'
+adding 'bt_api_py/direct_write.py'
+adding 'bt_api_py/doctor.py'
+adding 'bt_api_py/event_batch_handoff.py'
+adding 'bt_api_py/exceptions.py'
+adding 'bt_api_py/execution.py'
+adding 'bt_api_py/execution_action_grant.py'
+adding 'bt_api_py/execution_capacity.py'
+adding 'bt_api_py/execution_combined_service_host.py'
+adding 'bt_api_py/execution_configuration_policy.py'
+adding 'bt_api_py/execution_economics_composition.py'
+adding 'bt_api_py/execution_economics_evaluation.py'
+adding 'bt_api_py/execution_event_projection.py'
+adding 'bt_api_py/execution_gateway_source_config.py'
+adding 'bt_api_py/execution_gateway_source_preparation.py'
+adding 'bt_api_py/execution_identity_assurance_composition.py'
+adding 'bt_api_py/execution_identity_fence.py'
+adding 'bt_api_py/execution_journal.py'
+adding 'bt_api_py/execution_ledger_identity_policy.py'
+adding 'bt_api_py/execution_management_audit.py'
+adding 'bt_api_py/execution_management_plan_contract.py'
+adding 'bt_api_py/execution_management_read_client.py'
+adding 'bt_api_py/execution_management_read_grant.py'
+adding 'bt_api_py/execution_management_read_host.py'
+adding 'bt_api_py/execution_management_read_service.py'
+adding 'bt_api_py/execution_parent_client.py'
+adding 'bt_api_py/execution_parent_dispatcher.py'
+adding 'bt_api_py/execution_parent_grant.py'
+adding 'bt_api_py/execution_parent_replay.py'
+adding 'bt_api_py/execution_parent_service_host.py'
+adding 'bt_api_py/execution_parent_strategy_session.py'
+adding 'bt_api_py/execution_read_service_host.py'
+adding 'bt_api_py/execution_risk_client.py'
+adding 'bt_api_py/execution_routing.py'
+adding 'bt_api_py/execution_rule_evaluation_composition.py'
+adding 'bt_api_py/execution_rule_preparation.py'
+adding 'bt_api_py/execution_rules_composition.py'
+adding 'bt_api_py/facade_protocol.py'
+adding 'bt_api_py/factor_order_correlation.py'
+adding 'bt_api_py/factor_position_attribution.py'
+adding 'bt_api_py/fee_pair_facts_journal_port.py'
+adding 'bt_api_py/funding_refresh.py'
+adding 'bt_api_py/futures_contract_lookup.py'
+adding 'bt_api_py/futures_contracts.py'
+adding 'bt_api_py/futures_eod_projection.py'
+adding 'bt_api_py/futures_eod_ranking.py'
+adding 'bt_api_py/futures_expected_calendar_composition.py'
+adding 'bt_api_py/futures_expected_calendar_contracts.py'
+adding 'bt_api_py/futures_market_facade.py'
+adding 'bt_api_py/futures_snapshot_workflow.py'
+adding 'bt_api_py/gateway_account_cancel_attempts.py'
+adding 'bt_api_py/gateway_account_cancel_attempts_client.py'
+adding 'bt_api_py/gateway_account_comparison.py'
+adding 'bt_api_py/gateway_account_facts.py'
+adding 'bt_api_py/gateway_account_facts_client.py'
+adding 'bt_api_py/gateway_account_facts_identity.py'
+adding 'bt_api_py/gateway_account_observer.py'
+adding 'bt_api_py/gateway_account_observer_client.py'
+adding 'bt_api_py/gateway_account_recent_executions.py'
+adding 'bt_api_py/gateway_account_strategy_reads.py'
+adding 'bt_api_py/gateway_api.py'
+adding 'bt_api_py/gateway_calendar_codec.py'
+adding 'bt_api_py/gateway_calendar_service.py'
+adding 'bt_api_py/gateway_cancel_only.py'
+adding 'bt_api_py/gateway_clock_history.py'
+adding 'bt_api_py/gateway_continuity_witness.py'
+adding 'bt_api_py/gateway_delegate_actor_service.py'
+adding 'bt_api_py/gateway_delegate_actor_stream_client.py'
+adding 'bt_api_py/gateway_delegate_actor_stream_service.py'
+adding 'bt_api_py/gateway_delegate_risk_host.py'
+adding 'bt_api_py/gateway_delegate_service_client.py'
+adding 'bt_api_py/gateway_delegated_cancel.py'
+adding 'bt_api_py/gateway_delegation_service.py'
+adding 'bt_api_py/gateway_direct_client.py'
+adding 'bt_api_py/gateway_direct_dispatch.py'
+adding 'bt_api_py/gateway_direct_owner.py'
+adding 'bt_api_py/gateway_direct_service.py'
+adding 'bt_api_py/gateway_dispatch_claim.py'
+adding 'bt_api_py/gateway_drain_observer.py'
+adding 'bt_api_py/gateway_execution_stream_client.py'
+adding 'bt_api_py/gateway_execution_stream_service.py'
+adding 'bt_api_py/gateway_execution_subject_scopes.py'
+adding 'bt_api_py/gateway_execution_time.py'
+adding 'bt_api_py/gateway_instrument_block.py'
+adding 'bt_api_py/gateway_instrument_product_client.py'
+adding 'bt_api_py/gateway_instrument_product_codec.py'
+adding 'bt_api_py/gateway_instrument_product_config.py'
+adding 'bt_api_py/gateway_instrument_product_service.py'
+adding 'bt_api_py/gateway_instrument_service.py'
+adding 'bt_api_py/gateway_instrument_spec_codec.py'
+adding 'bt_api_py/gateway_instrument_status_query.py'
+adding 'bt_api_py/gateway_instrument_status_service.py'
+adding 'bt_api_py/gateway_lease_drain.py'
+adding 'bt_api_py/gateway_lease_recovery.py'
+adding 'bt_api_py/gateway_market_dispatch_gate.py'
+adding 'bt_api_py/gateway_market_projection.py'
+adding 'bt_api_py/gateway_market_runtime.py'
+adding 'bt_api_py/gateway_monitor_calendar_client.py'
+adding 'bt_api_py/gateway_operator.py'
+adding 'bt_api_py/gateway_operator_application.py'
+adding 'bt_api_py/gateway_operator_cli.py'
+adding 'bt_api_py/gateway_operator_market.py'
+adding 'bt_api_py/gateway_order_contract.py'
+adding 'bt_api_py/gateway_order_cut_client.py'
+adding 'bt_api_py/gateway_order_cut_codec.py'
+adding 'bt_api_py/gateway_order_cut_service.py'
+adding 'bt_api_py/gateway_owner_market.py'
+adding 'bt_api_py/gateway_parent_acceptance_service.py'
+adding 'bt_api_py/gateway_parent_client.py'
+adding 'bt_api_py/gateway_parent_service.py'
+adding 'bt_api_py/gateway_readiness_client.py'
+adding 'bt_api_py/gateway_reconciliation_candidate.py'
+adding 'bt_api_py/gateway_recovery_clock_qualification.py'
+adding 'bt_api_py/gateway_recovery_monitor_relay.py'
+adding 'bt_api_py/gateway_recovery_monitor_worker.py'
+adding 'bt_api_py/gateway_recovery_observation.py'
+adding 'bt_api_py/gateway_recovery_qualified_capture.py'
+adding 'bt_api_py/gateway_required_monitor.py'
+adding 'bt_api_py/gateway_risk_position_source.py'
+adding 'bt_api_py/gateway_risk_v2_direct_origin.py'
+adding 'bt_api_py/gateway_server_clock_refresh.py'
+adding 'bt_api_py/gateway_settlement.py'
+adding 'bt_api_py/gateway_settlement_claim.py'
+adding 'bt_api_py/gateway_storage_trust.py'
+adding 'bt_api_py/gateway_strategy_account.py'
+adding 'bt_api_py/gateway_strategy_calendar.py'
+adding 'bt_api_py/gateway_strategy_client.py'
+adding 'bt_api_py/gateway_strategy_config.py'
+adding 'bt_api_py/gateway_strategy_delegated.py'
+adding 'bt_api_py/gateway_strategy_execution.py'
+adding 'bt_api_py/gateway_strategy_financial.py'
+adding 'bt_api_py/gateway_strategy_financial_service.py'
+adding 'bt_api_py/gateway_strategy_financial_source.py'
+adding 'bt_api_py/gateway_strategy_instrument.py'
+adding 'bt_api_py/gateway_strategy_instrument_status.py'
+adding 'bt_api_py/gateway_strategy_market.py'
+adding 'bt_api_py/gateway_strategy_origin_source.py'
+adding 'bt_api_py/gateway_strategy_position.py'
+adding 'bt_api_py/gateway_web_local_host.py'
+adding 'bt_api_py/instrument_metadata_aliases.py'
+adding 'bt_api_py/instrument_status_composition.py'
+adding 'bt_api_py/journal_capacity.py'
+adding 'bt_api_py/managed_execution.py'
+adding 'bt_api_py/managed_execution_client.py'
+adding 'bt_api_py/managed_execution_dispatcher.py'
+adding 'bt_api_py/managed_execution_mailbox.py'
+adding 'bt_api_py/managed_order_refresh.py'
+adding 'bt_api_py/managed_runtime_composition.py'
+adding 'bt_api_py/market_cohort.py'
+adding 'bt_api_py/market_delivery_projection.py'
+adding 'bt_api_py/market_history_composition.py'
+adding 'bt_api_py/market_session_composition.py'
+adding 'bt_api_py/market_stream_composition.py'
+adding 'bt_api_py/market_stream_contracts.py'
+adding 'bt_api_py/market_stream_session.py'
+adding 'bt_api_py/market_tick_composition.py'
+adding 'bt_api_py/market_tick_contracts.py'
+adding 'bt_api_py/monitor_query_service_host.py'
+adding 'bt_api_py/monitor_recovery_duration_worker.py'
+adding 'bt_api_py/monitor_recovery_fact_coordinator.py'
+adding 'bt_api_py/monitor_service_config.py'
+adding 'bt_api_py/monitor_service_host.py'
+adding 'bt_api_py/monitor_threshold_composition.py'
+adding 'bt_api_py/multi_route_read.py'
+adding 'bt_api_py/order_correlation_issuer.py'
+adding 'bt_api_py/order_fee_projection.py'
+adding 'bt_api_py/order_position_evidence_composition.py'
+adding 'bt_api_py/order_position_evidence_read.py'
+adding 'bt_api_py/order_preflight.py'
+adding 'bt_api_py/order_quantity_units.py'
+adding 'bt_api_py/order_readiness_composition.py'
+adding 'bt_api_py/order_source_alias_policy.py'
+adding 'bt_api_py/position_mode_composition.py'
+adding 'bt_api_py/position_stream_bootstrap.py'
+adding 'bt_api_py/provider_configuration.py'
+adding 'bt_api_py/provider_entrypoints.py'
+adding 'bt_api_py/provider_session_revocation.py'
+adding 'bt_api_py/py.typed'
+adding 'bt_api_py/query_composition.py'
+adding 'bt_api_py/query_contracts.py'
+adding 'bt_api_py/query_facade.py'
+adding 'bt_api_py/query_preflight.py'
+adding 'bt_api_py/queued_command_runtime.py'
+adding 'bt_api_py/reconciliation.py'
+adding 'bt_api_py/reconciliation_projection_inputs.py'
+adding 'bt_api_py/reconciliation_routes.py'
+adding 'bt_api_py/replay_market_contracts.py'
+adding 'bt_api_py/risk_account_facts_coordinator.py'
+adding 'bt_api_py/risk_dispatch_evidence.py'
+adding 'bt_api_py/risk_first_payload_consistency.py'
+adding 'bt_api_py/risk_gateway_first_reserve_client.py'
+adding 'bt_api_py/risk_parent_port.py'
+adding 'bt_api_py/risk_service_client.py'
+adding 'bt_api_py/risk_service_component.py'
+adding 'bt_api_py/risk_service_config.py'
+adding 'bt_api_py/risk_service_gateway.py'
+adding 'bt_api_py/risk_service_host.py'
+adding 'bt_api_py/risk_web_local_host.py'
+adding 'bt_api_py/route_identity_projection.py'
+adding 'bt_api_py/run_contracts.py'
+adding 'bt_api_py/runtime_gateway_control.py'
+adding 'bt_api_py/runtime_monitor_bridge.py'
+adding 'bt_api_py/runtime_operator_cli.py'
+adding 'bt_api_py/runtime_operator_config.py'
+adding 'bt_api_py/runtime_service_host.py'
+adding 'bt_api_py/service_account.py'
+adding 'bt_api_py/service_account_book_client.py'
+adding 'bt_api_py/service_account_certification.py'
+adding 'bt_api_py/service_account_consumer.py'
+adding 'bt_api_py/service_account_observation.py'
+adding 'bt_api_py/service_account_projection.py'
+adding 'bt_api_py/service_atomic_monitor_assembly.py'
+adding 'bt_api_py/service_command_wire.py'
+adding 'bt_api_py/service_components.py'
+adding 'bt_api_py/service_config.py'
+adding 'bt_api_py/service_config_io.py'
+adding 'bt_api_py/service_contracts.py'
+adding 'bt_api_py/service_deployment.py'
+adding 'bt_api_py/service_execution.py'
+adding 'bt_api_py/service_execution_account_books.py'
+adding 'bt_api_py/service_execution_assembly.py'
+adding 'bt_api_py/service_execution_event_consumer.py'
+adding 'bt_api_py/service_execution_group.py'
+adding 'bt_api_py/service_execution_group_authority.py'
+adding 'bt_api_py/service_execution_group_cancel.py'
+adding 'bt_api_py/service_execution_group_client.py'
+adding 'bt_api_py/service_execution_group_compensation_source.py'
+adding 'bt_api_py/service_execution_group_proofs.py'
+adding 'bt_api_py/service_execution_group_roll_exit_source.py'
+adding 'bt_api_py/service_execution_monitor.py'
+adding 'bt_api_py/service_execution_monitor_composition.py'
+adding 'bt_api_py/service_execution_projection_relay.py'
+adding 'bt_api_py/service_execution_risk_cancel.py'
+adding 'bt_api_py/service_execution_risk_composition.py'
+adding 'bt_api_py/service_execution_risk_journal_bridge.py'
+adding 'bt_api_py/service_execution_workflow.py'
+adding 'bt_api_py/service_group_compensation_contracts.py'
+adding 'bt_api_py/service_group_contracts.py'
+adding 'bt_api_py/service_group_monitor.py'
+adding 'bt_api_py/service_group_reservations.py'
+adding 'bt_api_py/service_group_roll_exit.py'
+adding 'bt_api_py/service_group_rpc_client.py'
+adding 'bt_api_py/service_host.py'
+adding 'bt_api_py/service_local_parent_monitor.py'
+adding 'bt_api_py/service_local_parent_monitor_owner.py'
+adding 'bt_api_py/service_local_parent_monitor_sink.py'
+adding 'bt_api_py/service_market.py'
+adding 'bt_api_py/service_market_bindings.py'
+adding 'bt_api_py/service_market_events.py'
+adding 'bt_api_py/service_market_history.py'
+adding 'bt_api_py/service_market_legs.py'
+adding 'bt_api_py/service_market_monitor.py'
+adding 'bt_api_py/service_market_orderbook.py'
+adding 'bt_api_py/service_market_projection.py'
+adding 'bt_api_py/service_market_stream.py'
+adding 'bt_api_py/service_market_stream_owner.py'
+adding 'bt_api_py/service_market_tick_projection.py'
+adding 'bt_api_py/service_migration_boundary.py'
+adding 'bt_api_py/service_migration_gate.py'
+adding 'bt_api_py/service_migration_import.py'
+adding 'bt_api_py/service_migration_map.py'
+adding 'bt_api_py/service_monitor.py'
+adding 'bt_api_py/service_monitor_authenticated.py'
+adding 'bt_api_py/service_monitor_control.py'
+adding 'bt_api_py/service_monitor_lifecycle.py'
+adding 'bt_api_py/service_observation_assembly.py'
+adding 'bt_api_py/service_observation_clients.py'
+adding 'bt_api_py/service_paper_legacy_import_client.py'
+adding 'bt_api_py/service_read_lifecycle.py'
+adding 'bt_api_py/service_recovery.py'
+adding 'bt_api_py/service_recovery_quote.py'
+adding 'bt_api_py/service_registry.py'
+adding 'bt_api_py/service_risk_group_roll_exit.py'
+adding 'bt_api_py/service_risk_order_entry.py'
+adding 'bt_api_py/service_risk_order_journal.py'
+adding 'bt_api_py/service_risk_position_snapshot.py'
+adding 'bt_api_py/service_route_selection.py'
+adding 'bt_api_py/service_runtime.py'
+adding 'bt_api_py/service_runtime_cleanup.py'
+adding 'bt_api_py/service_runtime_thread.py'
+adding 'bt_api_py/service_strategy_ledger_host.py'
+adding 'bt_api_py/service_telemetry.py'
+adding 'bt_api_py/simnow_acceptance_bootstrap.py'
+adding 'bt_api_py/startup_recovery.py'
+adding 'bt_api_py/strategy_event_feed.py'
+adding 'bt_api_py/strategy_financial_model.py'
+adding 'bt_api_py/strategy_ledger.py'
+adding 'bt_api_py/strategy_rates.py'
+adding 'bt_api_py/trading_calendar_akshare_mock_projection.py'
+adding 'bt_api_py/trading_calendar_akshare_observation.py'
+adding 'bt_api_py/trading_calendar_application_client.py'
+adding 'bt_api_py/trading_calendar_application_service.py'
+adding 'bt_api_py/trading_calendar_association_candidate.py'
+adding 'bt_api_py/trading_calendar_binding.py'
+adding 'bt_api_py/trading_calendar_bound_session_simulation.py'
+adding 'bt_api_py/trading_calendar_candidate_inbox.py'
+adding 'bt_api_py/trading_calendar_check.py'
+adding 'bt_api_py/trading_calendar_composite.py'
+adding 'bt_api_py/trading_calendar_config.py'
+adding 'bt_api_py/trading_calendar_coverage_cli.py'
+adding 'bt_api_py/trading_calendar_coverage_health.py'
+adding 'bt_api_py/trading_calendar_coverage_notification_simulation.py'
+adding 'bt_api_py/trading_calendar_coverage_status.py'
+adding 'bt_api_py/trading_calendar_daily_batch.py'
+adding 'bt_api_py/trading_calendar_detail_batch.py'
+adding 'bt_api_py/trading_calendar_detail_collection.py'
+adding 'bt_api_py/trading_calendar_direct_range.py'
+adding 'bt_api_py/trading_calendar_epoch_simulation.py'
+adding 'bt_api_py/trading_calendar_expected_days_simulation.py'
+adding 'bt_api_py/trading_calendar_full_diff.py'
+adding 'bt_api_py/trading_calendar_holiday_evidence_candidate.py'
+adding 'bt_api_py/trading_calendar_hours_candidate.py'
+adding 'bt_api_py/trading_calendar_hours_evidence_candidate.py'
+adding 'bt_api_py/trading_calendar_interruption_compare_simulation.py'
+adding 'bt_api_py/trading_calendar_interruption_prepare_simulation.py'
+adding 'bt_api_py/trading_calendar_interruption_publication_simulation.py'
+adding 'bt_api_py/trading_calendar_interruption_review_simulation.py'
+adding 'bt_api_py/trading_calendar_legacy_comparison.py'
+adding 'bt_api_py/trading_calendar_legacy_ports.py'
+adding 'bt_api_py/trading_calendar_legacy_scan_simulation.py'
+adding 'bt_api_py/trading_calendar_legacy_seed_simulation.py'
+adding 'bt_api_py/trading_calendar_migration_barrier.py'
+adding 'bt_api_py/trading_calendar_mixed_publication.py'
+adding 'bt_api_py/trading_calendar_mixed_simulation_version.py'
+adding 'bt_api_py/trading_calendar_mock.py'
+adding 'bt_api_py/trading_calendar_mock_akshare.py'
+adding 'bt_api_py/trading_calendar_mock_cli.py'
+adding 'bt_api_py/trading_calendar_mock_confirmation_owner.py'
+adding 'bt_api_py/trading_calendar_mock_publication.py'
+adding 'bt_api_py/trading_calendar_mock_run.py'
+adding 'bt_api_py/trading_calendar_navigation_fetch_observation.py'
+adding 'bt_api_py/trading_calendar_notifications.py'
+adding 'bt_api_py/trading_calendar_notify_cli.py'
+adding 'bt_api_py/trading_calendar_observation_derived.py'
+adding 'bt_api_py/trading_calendar_observation_run.py'
+adding 'bt_api_py/trading_calendar_package_seed.py'
+adding 'bt_api_py/trading_calendar_preview.py'
+adding 'bt_api_py/trading_calendar_preview_reports.py'
+adding 'bt_api_py/trading_calendar_product_fetch_observation.py'
+adding 'bt_api_py/trading_calendar_product_navigation_observation.py'
+adding 'bt_api_py/trading_calendar_product_observation.py'
+adding 'bt_api_py/trading_calendar_query_simulation.py'
+adding 'bt_api_py/trading_calendar_range_simulation.py'
+adding 'bt_api_py/trading_calendar_review_bundle.py'
+adding 'bt_api_py/trading_calendar_review_supplement.py'
+adding 'bt_api_py/trading_calendar_runtime_status.py'
+adding 'bt_api_py/trading_calendar_schedule_once.py'
+adding 'bt_api_py/trading_calendar_scope_checks.py'
+adding 'bt_api_py/trading_calendar_scope_index.py'
+adding 'bt_api_py/trading_calendar_semantic_diff.py'
+adding 'bt_api_py/trading_calendar_session_simulation.py'
+adding 'bt_api_py/trading_calendar_sharded_validation.py'
+adding 'bt_api_py/trading_calendar_snapshot_budget.py'
+adding 'bt_api_py/trading_calendar_source_evidence.py'
+adding 'bt_api_py/trading_calendar_staleness.py'
+adding 'bt_api_py/trading_calendar_staleness_simulation.py'
+adding 'bt_api_py/trading_calendar_state_simulation.py'
+adding 'bt_api_py/trading_calendar_store.py'
+adding 'bt_api_py/trading_calendar_supplement_capture.py'
+adding 'bt_api_py/trading_calendar_update_simulation.py'
+adding 'bt_api_py/venue_normalization_policy.py'
+adding 'bt_api_py/venue_order_identity.py'
+adding 'bt_api_py/venue_order_side_projection.py'
+adding 'bt_api_py/write_admission.py'
+adding 'bt_api_py/_contracts/__init__.py'
+adding 'bt_api_py/_contracts/cache_policy.py'
+adding 'bt_api_py/_contracts/capabilities.py'
+adding 'bt_api_py/_contracts/errors.py'
+adding 'bt_api_py/_contracts/models.py'
+adding 'bt_api_py/_contracts/subscriptions.py'
+adding 'bt_api_py/_venue_mappers/__init__.py'
+adding 'bt_api_py/certification/__init__.py'
+adding 'bt_api_py/certification/audit.py'
+adding 'bt_api_py/certification/scenarios.py'
+adding 'bt_api_py/configs/__init__.py'
+adding 'bt_api_py/configs/account_config_example.yaml'
+adding 'bt_api_py/configs/balancer.yaml'
+adding 'bt_api_py/configs/binance_spot_symbol_info.pkl'
+adding 'bt_api_py/configs/binance_swap_symbol_info.pkl'
+adding 'bt_api_py/configs/cow_swap.yaml'
+adding 'bt_api_py/configs/curve.yaml'
+adding 'bt_api_py/configs/exchange-bundles.toml'
+adding 'bt_api_py/configs/pancakeswap.yaml'
+adding 'bt_api_py/configs/raydium.yaml'
+adding 'bt_api_py/configs/sushiswap.yaml'
+adding 'bt_api_py/configs/uniswap.yaml'
+adding 'bt_api_py/futures_selection/__init__.py'
+adding 'bt_api_py/futures_selection/decision.py'
+adding 'bt_api_py/futures_selection/market_selection.py'
+adding 'bt_api_py/futures_selection/models.py'
+adding 'bt_api_py/futures_selection/ranking_lookup.py'
+adding 'bt_api_py/futures_selection/selection.py'
+adding 'bt_api_py/runtime_plugins/__init__.py'
+adding 'bt_api_py/runtime_plugins/cancellation_control.py'
+adding 'bt_api_py/runtime_plugins/catalog.py'
+adding 'bt_api_py/runtime_plugins/contracts.py'
+adding 'bt_api_py/runtime_plugins/fake_dispatch_authority.py'
+adding 'bt_api_py/runtime_plugins/instrument_risk.py'
+adding 'bt_api_py/runtime_plugins/managed.py'
+adding 'bt_api_py/runtime_plugins/managed_recovery.py'
+adding 'bt_api_py/runtime_plugins/reconcile_control.py'
+adding 'bt_api_py/security_compliance/__init__.py'
+adding 'bt_api_py/security_compliance/framework.py'
+adding 'bt_api_py/security_compliance/auth/__init__.py'
+adding 'bt_api_py/security_compliance/auth/mfa_provider.py'
+adding 'bt_api_py/security_compliance/auth/oauth2_provider.py'
+adding 'bt_api_py/security_compliance/core/__init__.py'
+adding 'bt_api_py/security_compliance/core/access_control.py'
+adding 'bt_api_py/security_compliance/core/audit_logger.py'
+adding 'bt_api_py/security_compliance/core/compliance_monitor.py'
+adding 'bt_api_py/security_compliance/core/encryption_manager.py'
+adding 'bt_api_py/security_compliance/core/identity_manager.py'
+adding 'bt_api_py/security_compliance/core/threat_detection.py'
+adding 'bt_api_py/security_compliance/data/__init__.py'
+adding 'bt_api_py/security_compliance/data/protection.py'
+adding 'bt_api_py/security_compliance/monitoring/__init__.py'
+adding 'bt_api_py/security_compliance/monitoring/security_monitoring.py'
+adding 'bt_api_py/security_compliance/network/__init__.py'
+adding 'bt_api_py/security_compliance/network/tls_manager.py'
+adding 'bt_api_py/security_compliance/recovery/__init__.py'
+adding 'bt_api_py/security_compliance/recovery/disaster_recovery.py'
+adding 'bt_api_py/testing/__init__.py'
+adding 'bt_api_py/testing/fixtures.py'
+adding 'bt_api_py/trading_calendar_seed/index.json'
+adding 'bt_api_py/trading_calendar_seed/seed-2026-2027-v1/exceptions.json'
+adding 'bt_api_py/trading_calendar_seed/seed-2026-2027-v1/manifest.json'
+adding 'bt_api_py/trading_calendar_seed/seed-2026-2027-v1/sources.json'
+adding 'bt_api_py/trading_calendar_seed/seed-2026-2027-v1/trading_days.json'
+adding 'bt_api_py/trading_calendar_seed/seed-2026-2027-v1/trading_hours.json'
+adding 'bt_api_py/utils/__init__.py'
+adding 'bt_api_py/utils/hyperliquid_types.py'
+adding 'bt_api_py-0.16.0.dev65.dist-info/licenses/LICENSE'
+adding 'bt_api_py-0.16.0.dev65.dist-info/licenses/LICENSE-REVIEW.md'
+adding 'bt_api_py-0.16.0.dev65.dist-info/licenses/LICENSE-SCOPE-DRAFT.md'
+adding 'bt_api_py-0.16.0.dev65.dist-info/licenses/LICENSE-SOURCE-AVAILABLE-DRAFT.md'
+adding 'bt_api_risk_observer/__init__.py'
+adding 'bt_api_risk_observer/__main__.py'
+adding 'bt_api_risk_observer/service.py'
+adding 'bt_api_py-0.16.0.dev65.dist-info/METADATA'
+adding 'bt_api_py-0.16.0.dev65.dist-info/WHEEL'
+adding 'bt_api_py-0.16.0.dev65.dist-info/entry_points.txt'
+adding 'bt_api_py-0.16.0.dev65.dist-info/top_level.txt'
+adding 'bt_api_py-0.16.0.dev65.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_py-0.16.0.dev65-py3-none-any.whl

@@ -17,16 +17,16 @@ Example:
 import math
 
 from ..analyzer import Analyzer
-from ..comminfo import ComminfoFuturesInverse
 from ..brokers.bbroker import BackBroker
+from ..comminfo import ComminfoFuturesInverse
 from ..mathsupport import is_finite_real
 from ._strategy_scope import (
     clear_result_gap,
     notified_cash,
     notified_value,
+    position_value,
     record_result_gap,
     scoped_missing_input,
-    position_value,
 )
 
 

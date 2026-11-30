@@ -12,25 +12,25 @@ import datetime as _dt
 import time as _time
 from dataclasses import replace
 
-from ._btapi_feed_flags import (
-    _SHANGHAI,
-    _UTC,
-)
+from ...utils.log_message import get_logger
 from ._btapi_feed_calendar import (
+    _CALENDAR_WINDOW_MAX_DAYS,
     FeedGatewayCalendarBinding,
     FeedGatewayCalendarRangePolicy,
     FeedTradingCalendarState,
     FeedTradingSession,
     FeedTradingWindowGap,
     FeedTradingWindows,
-    _CALENDAR_WINDOW_MAX_DAYS,
+    _bounded_calendar_reason,
     _FeedCalendarBinding,
     _FeedGatewayQuery,
     _FeedGatewayWindow,
-    _bounded_calendar_reason,
     _retained_coverage_end,
 )
-from ...utils.log_message import get_logger
+from ._btapi_feed_flags import (
+    _SHANGHAI,
+    _UTC,
+)
 
 logger = get_logger(__name__)
 
@@ -802,16 +802,16 @@ def instrument_status_observation(feed, *, timeout_seconds=5.0):
     is no exact instrument to put in the SDK result and ValueError is raised.
     An existing binding that becomes invalid returns SDK UNAVAILABLE.
     """
+    from ...stores.btapistore.base_btapi_store import BaseBtApiStore
+    from ...stores.btapistore.btapistore import BtApiStore
     from ...stores.btapistore.gateway_instrument_status import (
         detached_instrument,
         detached_result,
         unavailable,
         validate_timeout,
     )
-    from .gateway_market_adapter import GatewayMarketAdapter
-    from ...stores.btapistore.base_btapi_store import BaseBtApiStore
-    from ...stores.btapistore.btapistore import BtApiStore
     from ...stores.direct_btapi_store import DirectBtApiStore
+    from .gateway_market_adapter import GatewayMarketAdapter
 
     timeout = validate_timeout(timeout_seconds)
     adapter = feed.__dict__.get("_gateway_market_adapter")

@@ -27,10 +27,10 @@ from backtrader.brokers.matching import (
 from backtrader.order import BuyOrder, Order, SellOrder
 from backtrader.parameters import ParameterDescriptor
 from backtrader.position import (
-    Position,
     POSITION_MODE_DUAL_SIDE,
     POSITION_SIDE_LONG,
     POSITION_SIDE_SHORT,
+    Position,
     normalize_order_position_meta,
     normalize_position_mode,
     normalize_position_side,

@@ -24,13 +24,13 @@ Example:
         assert tick.event_type == 'tick'
 """
 
-import os
+import datetime as _dt
 import math
+import os
 import time
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass, field
-import datetime as _dt
 from enum import IntFlag
 from typing import Any, List, Optional, Tuple, cast
 

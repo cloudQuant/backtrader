@@ -17,11 +17,11 @@ Example:
 import math
 
 from ..analyzer import Analyzer
-from ._strategy_scope import record_result_gap, scoped_missing_input
 from ..dataseries import TimeFrame
 from ..mathsupport import average, standarddev
 from ..metabase import OwnerContext
 from ..utils.py3 import itervalues
+from ._strategy_scope import record_result_gap, scoped_missing_input
 from .timereturn import TimeReturn
 
 __all__ = ["PeriodStats"]

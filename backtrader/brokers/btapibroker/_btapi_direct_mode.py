@@ -36,15 +36,17 @@ from typing import Any, Dict, List, Optional
 
 from ...order import Order
 from ...utils.log_message import get_logger, throttled_warning
-from . import _direct_helpers
-from . import _direct_waiting
-from . import _direct_recovery
-from . import _direct_day_switch
-from . import _direct_fills_gaps
-from . import _direct_calendar_permissions
-from . import _direct_settlement
-from . import _direct_execution_projection
+from . import (
+    _direct_calendar_permissions,
+    _direct_day_switch,
+    _direct_execution_projection,
+    _direct_fills_gaps,
+    _direct_helpers,
+    _direct_recovery,
+    _direct_settlement,
+)
 from . import _direct_stop as _stop_workflow
+from . import _direct_waiting
 from ._direct_recovery import DirectModeError
 
 _log = get_logger(__name__)

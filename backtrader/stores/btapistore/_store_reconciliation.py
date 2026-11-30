@@ -10,7 +10,6 @@ import datetime as _dt
 import re
 from typing import Any, Dict
 
-
 from .reconciliation_projection import (
     project_store_reconciliation_result as _project_store_reconciliation_result,
 )

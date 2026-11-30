@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from ...store import Store
 from ...errors import BtApiStoreError, LiveCompositionError
+from ...store import Store
 from ...utils.bar_projection import normalize_bar
+from ..livestore import LiveStoreBase
 from ._bar_history_cache import StoreBarHistoryCache
 from .btapi_composition import _is_service_read_proxy_instance
-from ..livestore import LiveStoreBase
 
 __all__ = ["ServiceReadOnlyStore"]
 

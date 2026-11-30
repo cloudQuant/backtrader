@@ -71,11 +71,11 @@ def _resolved_market_tick_api():
 def _load_market_tick_types():
     try:
         from bt_api_py.market_tick_contracts import (
+            MARKET_TICK_SCHEMA,
+            MARKET_TICK_SCHEMA_VERSION,
             MarketClockQuality,
             MarketFreshnessStatus,
             MarketTickEvent,
-            MARKET_TICK_SCHEMA,
-            MARKET_TICK_SCHEMA_VERSION,
         )
     except (ImportError, AttributeError) as exc:
         raise MarketTickAdapterError("MARKET_TICK_API_UNAVAILABLE") from exc

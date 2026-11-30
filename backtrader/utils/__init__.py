@@ -22,6 +22,9 @@ from .autodict import AutoDict as AutoDict
 from .autodict import AutoDictList as AutoDictList
 from .autodict import AutoOrderedDict as AutoOrderedDict
 from .autodict import DotDict as DotDict
+from .date import normalize_utc_index as normalize_utc_index
+from .date import parse_utc_timestamp as parse_utc_timestamp
+from .date import require_utc_index as require_utc_index
 from .dateintern import TIME_MAX as TIME_MAX
 from .dateintern import UTC as UTC
 from .dateintern import Localizer as Localizer
@@ -32,9 +35,10 @@ from .dateintern import num2dt as num2dt
 from .dateintern import num2time as num2time
 from .dateintern import time2num as time2num
 from .dateintern import tzparse as tzparse
-from .date import normalize_utc_index as normalize_utc_index
-from .date import parse_utc_timestamp as parse_utc_timestamp
-from .date import require_utc_index as require_utc_index
+from .get_metrics import STANDARD_METRIC_FIELDS as STANDARD_METRIC_FIELDS
+from .get_metrics import extract_backtest_metrics as extract_backtest_metrics
+from .get_metrics import get_backtest_metrics as get_backtest_metrics
+from .get_metrics import write_metrics as write_metrics
 from .load_data import astype_frame as astype_frame
 from .load_data import copy_frame_with_owned_index as copy_frame_with_owned_index
 from .load_data import numeric_column as numeric_column
@@ -43,10 +47,6 @@ from .load_data import reject_infinite as reject_infinite
 from .load_data import shallow_copy_frame as shallow_copy_frame
 from .load_data import validate_bool_frame as validate_bool_frame
 from .load_data import validate_float_frame as validate_float_frame
-from .get_metrics import STANDARD_METRIC_FIELDS as STANDARD_METRIC_FIELDS
-from .get_metrics import extract_backtest_metrics as extract_backtest_metrics
-from .get_metrics import get_backtest_metrics as get_backtest_metrics
-from .get_metrics import write_metrics as write_metrics
 from .log_message import configure_logging as configure_logging
 from .log_message import get_logger as get_logger
 from .log_message import reset_logging as reset_logging

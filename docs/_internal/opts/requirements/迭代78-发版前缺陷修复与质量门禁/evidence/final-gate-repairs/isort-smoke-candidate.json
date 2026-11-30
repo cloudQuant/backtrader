@@ -1,0 +1,1669 @@
+{
+  "source_root": "/private/tmp/iteration78-implementation/isort-candidate",
+  "backtrader_origin": "/private/tmp/iteration78-implementation/isort-candidate/backtrader/__init__.py",
+  "package_exports": {
+    "backtrader.brokers.btapi_state": {
+      "ACTIVE_STATUSES": {
+        "type": "instance",
+        "class": "builtins.frozenset"
+      },
+      "APPROVAL_AUTHORITY": {
+        "type": "value",
+        "value": "project_account_owner"
+      },
+      "AuditLog": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.audit",
+        "name": "AuditLog"
+      },
+      "BoundPreDispatchPort": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.pending",
+        "name": "BoundPreDispatchPort"
+      },
+      "CALENDAR_DISPOSITIONS": {
+        "type": "instance",
+        "class": "builtins.frozenset"
+      },
+      "ERROR_CODES": {
+        "type": "instance",
+        "class": "builtins.frozenset"
+      },
+      "FileLock": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "FileLock"
+      },
+      "GATEWAY_EXECUTION_ROUTING_DB_FILENAME": {
+        "type": "value",
+        "value": "gateway_execution_routing.sqlite"
+      },
+      "IDENTITY_MODES": {
+        "type": "instance",
+        "class": "builtins.frozenset"
+      },
+      "IDENTITY_MODE_VERSION": {
+        "type": "value",
+        "value": 2
+      },
+      "LEGACY_EXECUTION_ROUTING_DB_FILENAME": {
+        "type": "value",
+        "value": "execution_routing.sqlite"
+      },
+      "LegacyPositions": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.snapshot",
+        "name": "LegacyPositions"
+      },
+      "LiveStateCorrupt": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "LiveStateCorrupt"
+      },
+      "LiveStateError": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "LiveStateError"
+      },
+      "LiveStateIdentityMismatch": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "LiveStateIdentityMismatch"
+      },
+      "LiveStateLocked": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "LiveStateLocked"
+      },
+      "LiveStateModeMismatch": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "LiveStateModeMismatch"
+      },
+      "LiveStateNotInitialized": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "LiveStateNotInitialized"
+      },
+      "MANUAL_CONCLUSIONS": {
+        "type": "instance",
+        "class": "builtins.frozenset"
+      },
+      "PendingCommandStore": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.pending",
+        "name": "PendingCommandStore"
+      },
+      "PositionSnapshotStore": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.snapshot",
+        "name": "PositionSnapshotStore"
+      },
+      "RunLock": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.state_dir",
+        "name": "RunLock"
+      },
+      "STATUS_ACCEPTED": {
+        "type": "value",
+        "value": "ACCEPTED"
+      },
+      "STATUS_DISPATCHED": {
+        "type": "value",
+        "value": "DISPATCHED"
+      },
+      "STATUS_PREPARED": {
+        "type": "value",
+        "value": "PREPARED"
+      },
+      "STATUS_TERMINAL": {
+        "type": "value",
+        "value": "TERMINAL"
+      },
+      "STATUS_UNKNOWN": {
+        "type": "value",
+        "value": "UNKNOWN"
+      },
+      "SequenceAllocator": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.sequence",
+        "name": "SequenceAllocator"
+      },
+      "StrategyIdentity": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.identity",
+        "name": "StrategyIdentity"
+      },
+      "StrategyStateDir": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.state_dir",
+        "name": "StrategyStateDir"
+      },
+      "StrategyStateRuntimeUnavailable": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state",
+        "name": "StrategyStateRuntimeUnavailable"
+      },
+      "WAITING_STATUSES": {
+        "type": "instance",
+        "class": "builtins.tuple"
+      },
+      "WaitingOrderStore": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.waiting",
+        "name": "WaitingOrderStore"
+      },
+      "append_audit": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.audit",
+        "name": "append_audit"
+      },
+      "atomic_write_bytes": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "atomic_write_bytes"
+      },
+      "atomic_write_json": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "atomic_write_json"
+      },
+      "atomic_write_text": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "atomic_write_text"
+      },
+      "bind_account": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.identity",
+        "name": "bind_account"
+      },
+      "export_legacy_execution_routing": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.legacy_export",
+        "name": "export_legacy_execution_routing"
+      },
+      "hash_account_id": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.identity",
+        "name": "hash_account_id"
+      },
+      "identity": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.identity"
+      },
+      "initialize_identity": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.identity",
+        "name": "initialize_identity"
+      },
+      "legacy_export": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.legacy_export"
+      },
+      "load_identity": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.identity",
+        "name": "load_identity"
+      },
+      "pending": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.pending"
+      },
+      "read_audit": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.audit",
+        "name": "read_audit"
+      },
+      "read_json": {
+        "type": "object",
+        "module": "bt_api_runtime.strategy_state.atomic",
+        "name": "read_json"
+      },
+      "rebind_identity": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.identity",
+        "name": "rebind_identity"
+      },
+      "snapshot": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.snapshot"
+      },
+      "stamp_identity_mode": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.identity",
+        "name": "stamp_identity_mode"
+      },
+      "state_dir": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.state_dir"
+      },
+      "verify_mode_migration_preconditions": {
+        "type": "object",
+        "module": "backtrader.brokers.btapi_state.legacy_export",
+        "name": "verify_mode_migration_preconditions"
+      },
+      "waiting": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.waiting"
+      },
+      "waiting_notify": {
+        "type": "module",
+        "name": "backtrader.brokers.btapi_state.waiting_notify"
+      }
+    },
+    "backtrader.feeds": {
+      "Any": {
+        "type": "object",
+        "module": "typing",
+        "name": "Any"
+      },
+      "BacktraderCSV": {
+        "type": "object",
+        "module": "backtrader.feeds.btcsv",
+        "name": "BacktraderCSV"
+      },
+      "BacktraderCSVData": {
+        "type": "object",
+        "module": "backtrader.feeds.btcsv",
+        "name": "BacktraderCSVData"
+      },
+      "Chainer": {
+        "type": "object",
+        "module": "backtrader.feeds.chainer",
+        "name": "Chainer"
+      },
+      "CryptoHFTData": {
+        "type": "object",
+        "module": "backtrader.feeds.cryptohftdata",
+        "name": "CryptoHFTData"
+      },
+      "DataBase": {
+        "type": "object",
+        "module": "backtrader.feed",
+        "name": "DataBase"
+      },
+      "EventFeed": {
+        "type": "object",
+        "module": "backtrader.feeds.event_feed",
+        "name": "EventFeed"
+      },
+      "GenericCSV": {
+        "type": "object",
+        "module": "backtrader.feeds.csvgeneric",
+        "name": "GenericCSV"
+      },
+      "GenericCSVData": {
+        "type": "object",
+        "module": "backtrader.feeds.csvgeneric",
+        "name": "GenericCSVData"
+      },
+      "InfluxDB": {
+        "type": "object",
+        "module": "backtrader.feeds.influxfeed",
+        "name": "InfluxDB"
+      },
+      "InfluxDBClientError": {
+        "type": "object",
+        "module": "backtrader.feeds.influxfeed",
+        "name": "InfluxDBClientError"
+      },
+      "Iterator": {
+        "type": "object",
+        "module": "typing",
+        "name": "Iterator"
+      },
+      "MT4CSVData": {
+        "type": "object",
+        "module": "backtrader.feeds.mt4csv",
+        "name": "MT4CSVData"
+      },
+      "MixFeed": {
+        "type": "object",
+        "module": "backtrader.feeds.mixfeed",
+        "name": "MixFeed"
+      },
+      "MixedChannel": {
+        "type": "object",
+        "module": "backtrader.feeds.mixed_channel",
+        "name": "MixedChannel"
+      },
+      "Optional": {
+        "type": "object",
+        "module": "typing",
+        "name": "Optional"
+      },
+      "PandasData": {
+        "type": "object",
+        "module": "backtrader.feeds.pandafeed",
+        "name": "PandasData"
+      },
+      "PandasDirectData": {
+        "type": "object",
+        "module": "backtrader.feeds.pandafeed",
+        "name": "PandasDirectData"
+      },
+      "Quandl": {
+        "type": "object",
+        "module": "backtrader.feeds.quandl",
+        "name": "Quandl"
+      },
+      "QuandlCSV": {
+        "type": "object",
+        "module": "backtrader.feeds.quandl",
+        "name": "QuandlCSV"
+      },
+      "RollOver": {
+        "type": "object",
+        "module": "backtrader.feeds.rollover",
+        "name": "RollOver"
+      },
+      "SierraChartCSVData": {
+        "type": "object",
+        "module": "backtrader.feeds.sierrachart",
+        "name": "SierraChartCSVData"
+      },
+      "TIMEFRAMES": {
+        "type": "instance",
+        "class": "builtins.dict"
+      },
+      "TickFeed": {
+        "type": "object",
+        "module": "backtrader.feeds.tickfeed",
+        "name": "TickFeed"
+      },
+      "TimeFrame": {
+        "type": "object",
+        "module": "backtrader.dataseries",
+        "name": "TimeFrame"
+      },
+      "UTC": {
+        "type": "instance",
+        "class": "datetime.timezone"
+      },
+      "VChartCSV": {
+        "type": "object",
+        "module": "backtrader.feeds.vchartcsv",
+        "name": "VChartCSV"
+      },
+      "VChartCSVData": {
+        "type": "object",
+        "module": "backtrader.feeds.vchartcsv",
+        "name": "VChartCSVData"
+      },
+      "VChartData": {
+        "type": "object",
+        "module": "backtrader.feeds.vchart",
+        "name": "VChartData"
+      },
+      "VChartFeed": {
+        "type": "object",
+        "module": "backtrader.feeds.vchart",
+        "name": "VChartFeed"
+      },
+      "VChartFile": {
+        "type": "object",
+        "module": "backtrader.feeds.vchartfile",
+        "name": "VChartFile"
+      },
+      "YahooFinance": {
+        "type": "object",
+        "module": "backtrader.feeds.yahoo",
+        "name": "YahooFinance"
+      },
+      "YahooFinanceCSV": {
+        "type": "object",
+        "module": "backtrader.feeds.yahoo",
+        "name": "YahooFinanceCSV"
+      },
+      "YahooFinanceCSVData": {
+        "type": "object",
+        "module": "backtrader.feeds.yahoo",
+        "name": "YahooFinanceCSVData"
+      },
+      "YahooFinanceData": {
+        "type": "object",
+        "module": "backtrader.feeds.yahoo",
+        "name": "YahooFinanceData"
+      },
+      "YahooLegacyCSV": {
+        "type": "object",
+        "module": "backtrader.feeds.yahoo",
+        "name": "YahooLegacyCSV"
+      },
+      "btcsv": {
+        "type": "module",
+        "name": "backtrader.feeds.btcsv"
+      },
+      "build_mixed_channel": {
+        "type": "object",
+        "module": "backtrader.feeds.mixed_channel",
+        "name": "build_mixed_channel"
+      },
+      "chainer": {
+        "type": "module",
+        "name": "backtrader.feeds.chainer"
+      },
+      "collections": {
+        "type": "module",
+        "name": "collections"
+      },
+      "cryptohftdata": {
+        "type": "module",
+        "name": "backtrader.feeds.cryptohftdata"
+      },
+      "csvgeneric": {
+        "type": "module",
+        "name": "backtrader.feeds.csvgeneric"
+      },
+      "date": {
+        "type": "object",
+        "module": "datetime",
+        "name": "date"
+      },
+      "date2num": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "date2num"
+      },
+      "datetime": {
+        "type": "object",
+        "module": "datetime",
+        "name": "datetime"
+      },
+      "dt": {
+        "type": "module",
+        "name": "datetime"
+      },
+      "event_feed": {
+        "type": "module",
+        "name": "backtrader.feeds.event_feed"
+      },
+      "feed": {
+        "type": "module",
+        "name": "backtrader.feed"
+      },
+      "filter": {
+        "type": "object",
+        "module": "builtins",
+        "name": "filter"
+      },
+      "get_logger": {
+        "type": "object",
+        "module": "backtrader.utils.log_message",
+        "name": "get_logger"
+      },
+      "idbclient": {
+        "type": "value",
+        "value": null
+      },
+      "influxfeed": {
+        "type": "module",
+        "name": "backtrader.feeds.influxfeed"
+      },
+      "integer_types": {
+        "type": "instance",
+        "class": "builtins.tuple"
+      },
+      "io": {
+        "type": "module",
+        "name": "io"
+      },
+      "itertools": {
+        "type": "module",
+        "name": "itertools"
+      },
+      "logger": {
+        "type": "logger",
+        "name": "backtrader.feeds.yahoo"
+      },
+      "math": {
+        "type": "module",
+        "name": "math"
+      },
+      "mixed_channel": {
+        "type": "module",
+        "name": "backtrader.feeds.mixed_channel"
+      },
+      "mixfeed": {
+        "type": "module",
+        "name": "backtrader.feeds.mixfeed"
+      },
+      "mt4csv": {
+        "type": "module",
+        "name": "backtrader.feeds.mt4csv"
+      },
+      "os": {
+        "type": "module",
+        "name": "os"
+      },
+      "pandafeed": {
+        "type": "module",
+        "name": "backtrader.feeds.pandafeed"
+      },
+      "quandl": {
+        "type": "module",
+        "name": "backtrader.feeds.quandl"
+      },
+      "rollover": {
+        "type": "module",
+        "name": "backtrader.feeds.rollover"
+      },
+      "sierrachart": {
+        "type": "module",
+        "name": "backtrader.feeds.sierrachart"
+      },
+      "string_types": {
+        "type": "instance",
+        "class": "builtins.tuple"
+      },
+      "struct": {
+        "type": "module",
+        "name": "struct"
+      },
+      "tickfeed": {
+        "type": "module",
+        "name": "backtrader.feeds.tickfeed"
+      },
+      "timedelta": {
+        "type": "object",
+        "module": "datetime",
+        "name": "timedelta"
+      },
+      "timezone": {
+        "type": "object",
+        "module": "datetime",
+        "name": "timezone"
+      },
+      "vchart": {
+        "type": "module",
+        "name": "backtrader.feeds.vchart"
+      },
+      "vchartcsv": {
+        "type": "module",
+        "name": "backtrader.feeds.vchartcsv"
+      },
+      "vchartfile": {
+        "type": "module",
+        "name": "backtrader.feeds.vchartfile"
+      },
+      "yahoo": {
+        "type": "module",
+        "name": "backtrader.feeds.yahoo"
+      }
+    },
+    "backtrader.futures": {
+      "CHINA_TIME": {
+        "type": "instance",
+        "class": "datetime.timezone"
+      },
+      "CalendarEvidence": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "CalendarEvidence"
+      },
+      "CommonMinuteGrid": {
+        "type": "object",
+        "module": "backtrader.futures.grid",
+        "name": "CommonMinuteGrid"
+      },
+      "ContractAssessment": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "ContractAssessment"
+      },
+      "DEFAULT_MAIN_CONTRACT_POLICY": {
+        "type": "instance",
+        "class": "bt_api_py.futures_selection.models.MainContractPolicy"
+      },
+      "EXCLUSION_REASON_NO_LISTED_CONTRACTS": {
+        "type": "value",
+        "value": "NO_LISTED_CONTRACTS"
+      },
+      "EXPECTED_RULE_EVIDENCE_MODE": {
+        "type": "value",
+        "value": "expected_rule_derived"
+      },
+      "ExchangeSessionCalendar": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "ExchangeSessionCalendar"
+      },
+      "ExchangeTradingCalendar": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "ExchangeTradingCalendar"
+      },
+      "ExchangeTradingDay": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "ExchangeTradingDay"
+      },
+      "ExpectedCalendarBuild": {
+        "type": "object",
+        "module": "backtrader.futures.expected_projection",
+        "name": "ExpectedCalendarBuild"
+      },
+      "ExpectedCalendarError": {
+        "type": "object",
+        "module": "backtrader.futures.expected_projection",
+        "name": "ExpectedCalendarError"
+      },
+      "ExpectedRuleEvidence": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "ExpectedRuleEvidence"
+      },
+      "FUTURES_MARKET_SNAPSHOT_EQUAL_WEIGHT_POLICY": {
+        "type": "instance",
+        "class": "bt_api_py.futures_selection.models.MainContractPolicy"
+      },
+      "FuturesContractRecord": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "FuturesContractRecord"
+      },
+      "LEGACY_PREVIOUS_COMPLETE_DAY_EOD_OI_POLICY": {
+        "type": "instance",
+        "class": "bt_api_py.futures_selection.models.MainContractPolicy"
+      },
+      "LEGACY_PREVIOUS_COMPLETE_DAY_EOD_OI_V1": {
+        "type": "value",
+        "value": "legacy_previous_complete_day_eod_oi_v1"
+      },
+      "MainContractBinding": {
+        "type": "object",
+        "module": "backtrader.futures.rollover",
+        "name": "MainContractBinding"
+      },
+      "MainContractManifest": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "MainContractManifest"
+      },
+      "MainContractMarketCoverage": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "MainContractMarketCoverage"
+      },
+      "MainContractPolicy": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "MainContractPolicy"
+      },
+      "MainContractRankingSnapshot": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "MainContractRankingSnapshot"
+      },
+      "MainContractRolloverPlan": {
+        "type": "object",
+        "module": "backtrader.futures.rollover",
+        "name": "MainContractRolloverPlan"
+      },
+      "MainContractSelectionBlocked": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "MainContractSelectionBlocked"
+      },
+      "PlannedCommonMinute": {
+        "type": "object",
+        "module": "backtrader.futures.grid",
+        "name": "PlannedCommonMinute"
+      },
+      "ProductKey": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "ProductKey"
+      },
+      "ProductRankingCoverage": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "ProductRankingCoverage"
+      },
+      "ProductSelection": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "ProductSelection"
+      },
+      "ProductTradingDaySessions": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "ProductTradingDaySessions"
+      },
+      "PublicSourceEvidence": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "PublicSourceEvidence"
+      },
+      "RANKING_MODE_FUTURES_MARKET_SNAPSHOT": {
+        "type": "value",
+        "value": "futures_market_snapshot_equal_weight_v1"
+      },
+      "RANKING_MODE_LEGACY_PRIOR_DAY_OI": {
+        "type": "value",
+        "value": "legacy_previous_complete_day_eod_oi_v1"
+      },
+      "RankingAggregationError": {
+        "type": "object",
+        "module": "backtrader.futures.ranking_projection",
+        "name": "RankingAggregationError"
+      },
+      "RankingAggregationResult": {
+        "type": "object",
+        "module": "backtrader.futures.ranking_projection",
+        "name": "RankingAggregationResult"
+      },
+      "RankingProductCoverage": {
+        "type": "object",
+        "module": "backtrader.futures.ranking_projection",
+        "name": "RankingProductCoverage"
+      },
+      "RolloverAuthorization": {
+        "type": "object",
+        "module": "backtrader.futures.rollover",
+        "name": "RolloverAuthorization"
+      },
+      "RolloverBoundaryEvidence": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "RolloverBoundaryEvidence"
+      },
+      "RolloverReadiness": {
+        "type": "object",
+        "module": "backtrader.futures.rollover",
+        "name": "RolloverReadiness"
+      },
+      "SelectionBundleInputError": {
+        "type": "object",
+        "module": "backtrader.futures.bundle",
+        "name": "SelectionBundleInputError"
+      },
+      "SessionCalendarError": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "SessionCalendarError"
+      },
+      "SessionSlotEvidence": {
+        "type": "object",
+        "module": "backtrader.futures.grid",
+        "name": "SessionSlotEvidence"
+      },
+      "SessionWindow": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "SessionWindow"
+      },
+      "TradingCalendarContractError": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "TradingCalendarContractError"
+      },
+      "TradingDayReference": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.models",
+        "name": "TradingDayReference"
+      },
+      "aggregate_eod_ranking_snapshot": {
+        "type": "object",
+        "module": "backtrader.futures.ranking_projection",
+        "name": "aggregate_eod_ranking_snapshot"
+      },
+      "authorize_main_contract_rollover": {
+        "type": "object",
+        "module": "backtrader.futures.rollover",
+        "name": "authorize_main_contract_rollover"
+      },
+      "build_common_minute_grid": {
+        "type": "object",
+        "module": "backtrader.futures.grid",
+        "name": "build_common_minute_grid"
+      },
+      "build_expected_daytime_calendars": {
+        "type": "object",
+        "module": "backtrader.futures.expected_projection",
+        "name": "build_expected_daytime_calendars"
+      },
+      "bundle": {
+        "type": "module",
+        "name": "backtrader.futures.bundle"
+      },
+      "calendar": {
+        "type": "module",
+        "name": "backtrader.futures.calendar"
+      },
+      "expected_2026_trading_days": {
+        "type": "object",
+        "module": "backtrader.futures.expected_projection",
+        "name": "expected_2026_trading_days"
+      },
+      "expected_projection": {
+        "type": "module",
+        "name": "backtrader.futures.expected_projection"
+      },
+      "find_planned_common_minute": {
+        "type": "object",
+        "module": "backtrader.futures.grid",
+        "name": "find_planned_common_minute"
+      },
+      "grid": {
+        "type": "module",
+        "name": "backtrader.futures.grid"
+      },
+      "iter_common_minute_windows": {
+        "type": "object",
+        "module": "backtrader.futures.grid",
+        "name": "iter_common_minute_windows"
+      },
+      "load_exchange_session_calendar": {
+        "type": "object",
+        "module": "backtrader.futures.calendar",
+        "name": "load_exchange_session_calendar"
+      },
+      "load_selection_bundle": {
+        "type": "object",
+        "module": "backtrader.futures.bundle",
+        "name": "load_selection_bundle"
+      },
+      "plan_main_contract_rollover": {
+        "type": "object",
+        "module": "backtrader.futures.rollover",
+        "name": "plan_main_contract_rollover"
+      },
+      "ranking_projection": {
+        "type": "module",
+        "name": "backtrader.futures.ranking_projection"
+      },
+      "rollover": {
+        "type": "module",
+        "name": "backtrader.futures.rollover"
+      },
+      "select_main_contracts": {
+        "type": "object",
+        "module": "bt_api_py.futures_selection.decision",
+        "name": "select_main_contracts"
+      },
+      "selection_bundle_to_dict": {
+        "type": "object",
+        "module": "backtrader.futures.bundle",
+        "name": "selection_bundle_to_dict"
+      }
+    },
+    "backtrader.research": {
+      "AlignedFeed": {
+        "type": "object",
+        "module": "backtrader.research.align",
+        "name": "AlignedFeed"
+      },
+      "ConfigError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "ResearchConfigError"
+      },
+      "CsvSink": {
+        "type": "object",
+        "module": "backtrader.research.sink",
+        "name": "CsvSink"
+      },
+      "DataQualityError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "DataQualityError"
+      },
+      "DatasetError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "DatasetError"
+      },
+      "DependencyError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "DependencyError"
+      },
+      "FactorComputationContext": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "FactorComputationContext"
+      },
+      "FactorComputationError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "FactorComputationError"
+      },
+      "FactorHistoryContract": {
+        "type": "object",
+        "module": "backtrader.research.specs",
+        "name": "FactorHistoryContract"
+      },
+      "FactorIndicator": {
+        "type": "object",
+        "module": "backtrader.research.factor_indicator",
+        "name": "FactorIndicator"
+      },
+      "FactorPanel": {
+        "type": "object",
+        "module": "backtrader.research.panel",
+        "name": "FactorPanel"
+      },
+      "FactorSink": {
+        "type": "object",
+        "module": "backtrader.research.sink",
+        "name": "FactorSink"
+      },
+      "FactorSpec": {
+        "type": "object",
+        "module": "backtrader.research.specs",
+        "name": "FactorSpec"
+      },
+      "FieldPITPolicy": {
+        "type": "object",
+        "module": "backtrader.research.specs",
+        "name": "FieldPITPolicy"
+      },
+      "LiveFactorInput": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorInput"
+      },
+      "LiveFactorOutput": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorOutput"
+      },
+      "LiveFactorOutputStatus": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorOutputStatus"
+      },
+      "LiveFactorPlan": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorPlan"
+      },
+      "LiveFactorReadiness": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorReadiness"
+      },
+      "LiveFactorResult": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorResult"
+      },
+      "LiveFactorSet": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorSet"
+      },
+      "LiveFactorSnapshot": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFactorSnapshot"
+      },
+      "LiveFieldContract": {
+        "type": "object",
+        "module": "backtrader.research.live_cohort",
+        "name": "LiveFieldContract"
+      },
+      "LiveFieldObservation": {
+        "type": "object",
+        "module": "backtrader.research.live_cohort",
+        "name": "LiveFieldObservation"
+      },
+      "LiveFieldProvenance": {
+        "type": "object",
+        "module": "backtrader.research.live",
+        "name": "LiveFieldProvenance"
+      },
+      "MemorySink": {
+        "type": "object",
+        "module": "backtrader.research.sink",
+        "name": "MemorySink"
+      },
+      "PanelContext": {
+        "type": "object",
+        "module": "backtrader.research.sink",
+        "name": "PanelContext"
+      },
+      "ResearchConfigError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "ResearchConfigError"
+      },
+      "ResearchError": {
+        "type": "object",
+        "module": "backtrader.errors",
+        "name": "ResearchError"
+      },
+      "ResearchSpec": {
+        "type": "object",
+        "module": "backtrader.research.specs",
+        "name": "ResearchSpec"
+      },
+      "align": {
+        "type": "module",
+        "name": "backtrader.research.align"
+      },
+      "align_to_grid": {
+        "type": "object",
+        "module": "backtrader.research.align",
+        "name": "align_to_grid"
+      },
+      "evaluate_frames": {
+        "type": "object",
+        "module": "backtrader.research.fincore_adapter",
+        "name": "evaluate_frames"
+      },
+      "factor_indicator": {
+        "type": "module",
+        "name": "backtrader.research.factor_indicator"
+      },
+      "factor_report": {
+        "type": "module",
+        "name": "backtrader.research.factor_report"
+      },
+      "feed_alignment": {
+        "type": "object",
+        "module": "backtrader.research.align",
+        "name": "feed_alignment"
+      },
+      "fincore_adapter": {
+        "type": "module",
+        "name": "backtrader.research.fincore_adapter"
+      },
+      "live": {
+        "type": "module",
+        "name": "backtrader.research.live"
+      },
+      "live_cohort": {
+        "type": "module",
+        "name": "backtrader.research.live_cohort"
+      },
+      "panel": {
+        "type": "module",
+        "name": "backtrader.research.panel"
+      },
+      "sink": {
+        "type": "module",
+        "name": "backtrader.research.sink"
+      },
+      "specs": {
+        "type": "module",
+        "name": "backtrader.research.specs"
+      },
+      "write_factor_report": {
+        "type": "object",
+        "module": "backtrader.research.factor_report",
+        "name": "write_factor_report"
+      }
+    },
+    "backtrader.utils": {
+      "AutoDict": {
+        "type": "object",
+        "module": "backtrader.utils.autodict",
+        "name": "AutoDict"
+      },
+      "AutoDictList": {
+        "type": "object",
+        "module": "backtrader.utils.autodict",
+        "name": "AutoDictList"
+      },
+      "AutoOrderedDict": {
+        "type": "object",
+        "module": "backtrader.utils.autodict",
+        "name": "AutoOrderedDict"
+      },
+      "DotDict": {
+        "type": "object",
+        "module": "backtrader.utils.autodict",
+        "name": "DotDict"
+      },
+      "Localizer": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "Localizer"
+      },
+      "OrderedDict": {
+        "type": "object",
+        "module": "collections",
+        "name": "OrderedDict"
+      },
+      "STANDARD_METRIC_FIELDS": {
+        "type": "instance",
+        "class": "builtins.tuple"
+      },
+      "TIME_MAX": {
+        "type": "instance",
+        "class": "datetime.time"
+      },
+      "TZLocal": {
+        "type": "instance",
+        "class": "backtrader.utils.dateintern._LocalTimezone"
+      },
+      "UTC": {
+        "type": "instance",
+        "class": "backtrader.utils.dateintern._UTC"
+      },
+      "astype_frame": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "astype_frame"
+      },
+      "autodict": {
+        "type": "module",
+        "name": "backtrader.utils.autodict"
+      },
+      "configure_logging": {
+        "type": "object",
+        "module": "backtrader.utils.log_message",
+        "name": "configure_logging"
+      },
+      "copy_frame_with_owned_index": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "copy_frame_with_owned_index"
+      },
+      "date": {
+        "type": "module",
+        "name": "backtrader.utils.date"
+      },
+      "date2num": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "date2num"
+      },
+      "dateintern": {
+        "type": "module",
+        "name": "backtrader.utils.dateintern"
+      },
+      "extract_backtest_metrics": {
+        "type": "object",
+        "module": "backtrader.utils.get_metrics",
+        "name": "get_backtest_metrics"
+      },
+      "get_backtest_metrics": {
+        "type": "object",
+        "module": "backtrader.utils.get_metrics",
+        "name": "get_backtest_metrics"
+      },
+      "get_logger": {
+        "type": "object",
+        "module": "backtrader.utils.log_message",
+        "name": "get_logger"
+      },
+      "get_metrics": {
+        "type": "module",
+        "name": "backtrader.utils.get_metrics"
+      },
+      "load_data": {
+        "type": "module",
+        "name": "backtrader.utils.load_data"
+      },
+      "log_message": {
+        "type": "module",
+        "name": "backtrader.utils.log_message"
+      },
+      "normalize_utc_index": {
+        "type": "object",
+        "module": "backtrader.utils.date",
+        "name": "normalize_utc_index"
+      },
+      "num2date": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "num2date"
+      },
+      "num2dt": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "num2dt"
+      },
+      "num2time": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "num2time"
+      },
+      "numeric_column": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "numeric_column"
+      },
+      "parse_utc_timestamp": {
+        "type": "object",
+        "module": "backtrader.utils.date",
+        "name": "parse_utc_timestamp"
+      },
+      "py3": {
+        "type": "module",
+        "name": "backtrader.utils.py3"
+      },
+      "read_csv_frame": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "read_csv_frame"
+      },
+      "reject_infinite": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "reject_infinite"
+      },
+      "require_utc_index": {
+        "type": "object",
+        "module": "backtrader.utils.date",
+        "name": "require_utc_index"
+      },
+      "reset_logging": {
+        "type": "object",
+        "module": "backtrader.utils.log_message",
+        "name": "reset_logging"
+      },
+      "set_level": {
+        "type": "object",
+        "module": "backtrader.utils.log_message",
+        "name": "set_level"
+      },
+      "shallow_copy_frame": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "shallow_copy_frame"
+      },
+      "time2num": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "time2num"
+      },
+      "trade_economics": {
+        "type": "module",
+        "name": "backtrader.utils.trade_economics"
+      },
+      "tzparse": {
+        "type": "object",
+        "module": "backtrader.utils.dateintern",
+        "name": "tzparse"
+      },
+      "validate_bool_frame": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "validate_bool_frame"
+      },
+      "validate_float_frame": {
+        "type": "object",
+        "module": "backtrader.utils.load_data",
+        "name": "validate_float_frame"
+      },
+      "write_metrics": {
+        "type": "object",
+        "module": "backtrader.utils.get_metrics",
+        "name": "write_metrics"
+      }
+    }
+  },
+  "aliases": {
+    "SMA": {
+      "type": "object",
+      "module": "backtrader.indicators.sma",
+      "name": "MovingAverageSimple"
+    },
+    "EMA": {
+      "type": "object",
+      "module": "backtrader.indicators.ema",
+      "name": "ExponentialMovingAverage"
+    },
+    "TRIX": {
+      "type": "object",
+      "module": "backtrader.indicators.trix",
+      "name": "Trix"
+    },
+    "Trix": {
+      "type": "object",
+      "module": "backtrader.indicators.trix",
+      "name": "Trix"
+    },
+    "TrixSignal": {
+      "type": "object",
+      "module": "backtrader.indicators.trix",
+      "name": "TrixSignal"
+    },
+    "MACD": {
+      "type": "object",
+      "module": "backtrader.indicators.macd",
+      "name": "MACD"
+    }
+  },
+  "cerebro": [
+    {
+      "runonce": false,
+      "sma": 9.0,
+      "position": 1,
+      "value": 10006.0
+    },
+    {
+      "runonce": true,
+      "sma": 9.0,
+      "position": 1,
+      "value": 10006.0
+    }
+  ],
+  "star_imports": [
+    {
+      "module": "backtrader.feeds.btcsv",
+      "exports": [
+        "BacktraderCSV",
+        "BacktraderCSVData",
+        "date",
+        "feed",
+        "get_logger",
+        "logger",
+        "math"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.csvgeneric",
+      "exports": [
+        "GenericCSV",
+        "GenericCSVData",
+        "TimeFrame",
+        "UTC",
+        "date",
+        "date2num",
+        "datetime",
+        "feed",
+        "get_logger",
+        "integer_types",
+        "logger",
+        "math",
+        "string_types",
+        "timezone"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.influxfeed",
+      "exports": [
+        "Any",
+        "DataBase",
+        "InfluxDB",
+        "InfluxDBClientError",
+        "Iterator",
+        "Optional",
+        "TIMEFRAMES",
+        "TimeFrame",
+        "date2num",
+        "dt",
+        "get_logger",
+        "idbclient",
+        "logger"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.mt4csv",
+      "exports": [
+        "GenericCSVData",
+        "MT4CSVData"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.pandafeed",
+      "exports": [
+        "DataBase",
+        "PandasData",
+        "PandasDirectData",
+        "date2num",
+        "filter",
+        "get_logger",
+        "integer_types",
+        "logger",
+        "string_types"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.quandl",
+      "exports": [
+        "Quandl",
+        "QuandlCSV"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.sierrachart",
+      "exports": [
+        "GenericCSVData",
+        "SierraChartCSVData"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.vchart",
+      "exports": [
+        "TimeFrame",
+        "VChartData",
+        "VChartFeed",
+        "date2num",
+        "datetime",
+        "feed",
+        "os",
+        "struct"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.vchartcsv",
+      "exports": [
+        "TimeFrame",
+        "VChartCSV",
+        "VChartCSVData",
+        "date2num",
+        "datetime",
+        "feed"
+      ]
+    },
+    {
+      "module": "backtrader.feeds.yahoo",
+      "exports": [
+        "TimeFrame",
+        "YahooFinance",
+        "YahooFinanceCSV",
+        "YahooFinanceCSVData",
+        "YahooFinanceData",
+        "YahooLegacyCSV",
+        "collections",
+        "date",
+        "date2num",
+        "datetime",
+        "feed",
+        "get_logger",
+        "io",
+        "itertools",
+        "logger",
+        "timedelta"
+      ]
+    }
+  ],
+  "star_or_explicit_name_collisions": {
+    "DataBase": [
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed"
+    ],
+    "GenericCSVData": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.mt4csv",
+      "backtrader.feeds.sierrachart"
+    ],
+    "TimeFrame": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "date": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.yahoo"
+    ],
+    "date2num": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "datetime": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "feed": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "get_logger": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed",
+      "backtrader.feeds.yahoo"
+    ],
+    "integer_types": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.pandafeed"
+    ],
+    "logger": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed",
+      "backtrader.feeds.yahoo"
+    ],
+    "math": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric"
+    ],
+    "string_types": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.pandafeed"
+    ]
+  },
+  "resolved_feed_collision_bindings": {
+    "DataBase": {
+      "type": "object",
+      "module": "backtrader.feed",
+      "name": "DataBase"
+    },
+    "GenericCSVData": {
+      "type": "object",
+      "module": "backtrader.feeds.csvgeneric",
+      "name": "GenericCSVData"
+    },
+    "TimeFrame": {
+      "type": "object",
+      "module": "backtrader.dataseries",
+      "name": "TimeFrame"
+    },
+    "date": {
+      "type": "object",
+      "module": "datetime",
+      "name": "date"
+    },
+    "date2num": {
+      "type": "object",
+      "module": "backtrader.utils.dateintern",
+      "name": "date2num"
+    },
+    "datetime": {
+      "type": "object",
+      "module": "datetime",
+      "name": "datetime"
+    },
+    "feed": {
+      "type": "module",
+      "name": "backtrader.feed"
+    },
+    "get_logger": {
+      "type": "object",
+      "module": "backtrader.utils.log_message",
+      "name": "get_logger"
+    },
+    "integer_types": {
+      "type": "instance",
+      "class": "builtins.tuple"
+    },
+    "logger": {
+      "type": "logger",
+      "name": "backtrader.feeds.yahoo"
+    },
+    "math": {
+      "type": "module",
+      "name": "math"
+    },
+    "string_types": {
+      "type": "instance",
+      "class": "builtins.tuple"
+    }
+  },
+  "resolved_feed_identity_origins": {
+    "DataBase": [
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed"
+    ],
+    "GenericCSVData": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.mt4csv",
+      "backtrader.feeds.sierrachart"
+    ],
+    "TimeFrame": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "date": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.yahoo"
+    ],
+    "date2num": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "datetime": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.yahoo"
+    ],
+    "feed": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.vchart",
+      "backtrader.feeds.vchartcsv",
+      "backtrader.feeds.yahoo"
+    ],
+    "get_logger": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.influxfeed",
+      "backtrader.feeds.pandafeed",
+      "backtrader.feeds.yahoo"
+    ],
+    "integer_types": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.pandafeed"
+    ],
+    "logger": [
+      "backtrader.feeds.yahoo"
+    ],
+    "math": [
+      "backtrader.feeds.btcsv",
+      "backtrader.feeds.csvgeneric"
+    ],
+    "string_types": [
+      "backtrader.feeds.csvgeneric",
+      "backtrader.feeds.pandafeed"
+    ]
+  }
+}

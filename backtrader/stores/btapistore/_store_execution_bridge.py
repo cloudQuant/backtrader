@@ -8,9 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
-
-from .managed_execution import ManagedExecutionAdapter, require_managed_execution_adapter
 from ...errors import BtApiStoreError
+from .managed_execution import ManagedExecutionAdapter, require_managed_execution_adapter
 
 
 def managed_execution_active(store) -> bool:

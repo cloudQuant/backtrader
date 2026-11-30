@@ -31,17 +31,17 @@ from .btcsv import *
 from .chainer import Chainer as Chainer
 from .cryptohftdata import CryptoHFTData as CryptoHFTData
 from .csvgeneric import *
+from .event_feed import EventFeed as EventFeed
 from .influxfeed import *
 from .mixed_channel import MixedChannel as MixedChannel
 from .mixed_channel import build_mixed_channel as build_mixed_channel
-from .event_feed import EventFeed as EventFeed
-from .tickfeed import TickFeed as TickFeed
 from .mixfeed import MixFeed as MixFeed
 from .mt4csv import *
 from .pandafeed import *
 from .quandl import *
 from .rollover import RollOver as RollOver
 from .sierrachart import *
+from .tickfeed import TickFeed as TickFeed
 from .vchart import *
 from .vchartcsv import *
 from .vchartfile import VChartFile as VChartFile
