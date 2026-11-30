@@ -1,0 +1,218 @@
+{
+  "phase": "iteration77_strategy_state",
+  "baseline": {
+    "backtrader": "62dddf1ff",
+    "runtime": "278d2cc",
+    "contracts": "0f83e56"
+  },
+  "scope": "public-source synthetic-data only",
+  "modules": [
+    {
+      "old_path": "backtrader/_strategy_state/__init__.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/__init__.py",
+      "before_sha256": "df6d2e024c72be6b89acdf4b2527e0f501b49c2ac50e18efc141d9a85244ce66",
+      "after_sha256": "0c8fa874d07fcad57ea5924e6558b36f2aa246ee15eb1bb007693475d4512f3b",
+      "unchanged_bytes": false,
+      "top_level_symbols": []
+    },
+    {
+      "old_path": "backtrader/_strategy_state/_common.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/_common.py",
+      "before_sha256": "053bd73b99c76f36b899cfc547c7190fe392a60ee29970711648d649d1da9df3",
+      "after_sha256": "9b75b3fb97609c7348b1618f0c9ea6b72354d609bed1e0eaeef826a027881a46",
+      "unchanged_bytes": false,
+      "top_level_symbols": [
+        "get_logger",
+        "StatePaths",
+        "resolve_strategy_dir",
+        "same_directory",
+        "current_hostname",
+        "utc_now_iso",
+        "utc_compact",
+        "is_uuid4",
+        "new_uuid4",
+        "is_strict_int",
+        "is_finite_number",
+        "is_text",
+        "is_trading_day",
+        "is_sha256_hex",
+        "parse_aware_iso",
+        "_secret_key",
+        "find_secret_key",
+        "ensure_no_secret_keys",
+        "json_safe_copy",
+        "scalar_mapping",
+        "strict_equal"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/atomic.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/atomic.py",
+      "before_sha256": "eff12a42fbad1e555f383e4a2bac8cb7718f6e07d963532e16dbb644a2c68af6",
+      "after_sha256": "1e9dcd6363ede5f0c8ae2efa5e1a1569f94b919ec9d021811d99fc148292b28b",
+      "unchanged_bytes": false,
+      "top_level_symbols": [
+        "LiveStateError",
+        "LiveStateCorrupt",
+        "LiveStateLocked",
+        "LiveStateIdentityMismatch",
+        "LiveStateModeMismatch",
+        "LiveStateNotInitialized",
+        "fsync_directory",
+        "_replace",
+        "atomic_write_bytes",
+        "atomic_write_text",
+        "dumps_json",
+        "atomic_write_json",
+        "_DuplicateKey",
+        "_pairs_no_duplicates",
+        "_reject_constant",
+        "read_json",
+        "read_json_bytes",
+        "_parse_json_bytes",
+        "_is_lock_contention",
+        "_PlatformFileLockBackend",
+        "_Win32FileLockBackend",
+        "_PosixFileLockBackend",
+        "_select_platform_lock_backend",
+        "get_platform_file_lock_backend",
+        "try_lock_fd",
+        "unlock_fd",
+        "_try_lock",
+        "_unlock",
+        "FileLock"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/audit.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/audit.py",
+      "before_sha256": "3d45ef72fb3549872c737517e5685585948d4a49d0631057301d2e7ce2603417",
+      "after_sha256": "3d45ef72fb3549872c737517e5685585948d4a49d0631057301d2e7ce2603417",
+      "unchanged_bytes": true,
+      "top_level_symbols": [
+        "append_audit",
+        "read_audit",
+        "AuditLog"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/companions.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/companions.py",
+      "before_sha256": "720683d50bf77b70e6a1068a5a0969f17acf58415f7d7af2f450353081dee6b8",
+      "after_sha256": "720683d50bf77b70e6a1068a5a0969f17acf58415f7d7af2f450353081dee6b8",
+      "unchanged_bytes": true,
+      "top_level_symbols": [
+        "initial_pending_state",
+        "is_pristine_pending",
+        "initial_waiting_state",
+        "is_pristine_waiting"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/coordination.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/coordination.py",
+      "before_sha256": "e00b43f2e3b6a852db7300c1dcca0c9a1cc651cacee09a7c1b8f36315cb1197e",
+      "after_sha256": "e00b43f2e3b6a852db7300c1dcca0c9a1cc651cacee09a7c1b8f36315cb1197e",
+      "unchanged_bytes": true,
+      "top_level_symbols": [
+        "_depths",
+        "coordinated",
+        "CoordinatedFileLock"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/identity.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/identity.py",
+      "before_sha256": "3724e6346a16c601ec2c3aee1c7745841913156cfda271b751308e446484c02d",
+      "after_sha256": "3724e6346a16c601ec2c3aee1c7745841913156cfda271b751308e446484c02d",
+      "unchanged_bytes": true,
+      "top_level_symbols": [
+        "hash_account_id",
+        "normalize_account_binding",
+        "StrategyIdentity",
+        "_identity_from_file",
+        "_check_host_path",
+        "_check_pending_mode_compatibility",
+        "load_identity",
+        "_companions",
+        "_create_exclusive",
+        "_initialize_locked",
+        "_audit_best_effort",
+        "_create_state_dir",
+        "initialize_identity"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/identity_port.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/identity_port.py",
+      "before_sha256": "dbaa2db4eca066632e59ddfa13088577bc007d098a8294e0b6af044a325046d9",
+      "after_sha256": "9c2af92e99464e287a3542e3e289dd296fd535c1aee608bdfdab65d45c8de424",
+      "unchanged_bytes": false,
+      "top_level_symbols": [
+        "read_strategy_identity",
+        "RuntimeIdentityReader"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/sequence.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/sequence.py",
+      "before_sha256": "766715a76e5a481c1a5085333c48c12a709e8405b7c9fda5ed94609b1b8a8b14",
+      "after_sha256": "95a54b98f602846ea835d32fb83ec36b9996e87fa03ba78c11ee53bfae8f4315",
+      "unchanged_bytes": false,
+      "top_level_symbols": [
+        "initial_sequence_state",
+        "validate_sequence_state",
+        "is_pristine_sequence",
+        "_check_ref",
+        "SequenceAllocator"
+      ]
+    },
+    {
+      "old_path": "backtrader/_strategy_state/windows.py",
+      "owner": "bt_api_runtime",
+      "new_path": "runtime/src/bt_api_runtime/strategy_state/windows.py",
+      "before_sha256": "1c8d2efa46b4a0f290dda2a3332ba1c8e8b6ca27a470a34b032f25550ac56326",
+      "after_sha256": "1c8d2efa46b4a0f290dda2a3332ba1c8e8b6ca27a470a34b032f25550ac56326",
+      "unchanged_bytes": true,
+      "top_level_symbols": [
+        "Win32SecurityUnavailable",
+        "_owner_only_security_attributes",
+        "_mkdir_owner_only_windows"
+      ]
+    }
+  ],
+  "removed": [
+    "BackBroker.strategy_dir",
+    "BackBroker.set_strategy_state_port",
+    "BackBroker._open_local_sequence",
+    "LocalStrategyState",
+    "StrategyStatePort",
+    "backtrader.read_strategy_identity",
+    "bt_api_run_contracts.BacktraderIdentityReader",
+    "Runtime.run_control._file_io"
+  ],
+  "new_ports": [
+    "backtrader.order.restore_order_ref_basis",
+    "backtrader.order.OrderRefError",
+    "bt_api_runtime.strategy_state.STATE_API_VERSION",
+    "bt_api_runtime.strategy_state.RuntimeIdentityReader"
+  ],
+  "kept_in_bt": [
+    "brokers.btapi_state trading-specific identity binding/pending/waiting/snapshot/Gateway lifecycle and CLI",
+    "brokers.btapi_state.order_ref framework ref adapter"
+  ],
+  "limitations": [
+    "Static import inventory is not proof of external caller exhaustion",
+    "Runtime state primitives have no BT import; Runtime assembly/session modules separately consume public BT ports",
+    "Real strategy state and retained hosts were not accessed"
+  ]
+}

@@ -1,0 +1,2534 @@
+{
+  "git_base": "96e48ffa45275c5d79db4159c0060a7aa9723955",
+  "basis": "当前工作树，静态代码，非行为或账户验收；不扫描 run_control",
+  "backbroker": [
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 343,
+      "symbol": "strategy_dir",
+      "observation": "非空策略目录可用，默认 None；按计划移除，旧关键字需显式拒绝"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 377,
+      "symbol": "_local_sequence / _strategy_state_port / _strategy_state_active",
+      "observation": "实例保存本地序号、端口与运行状态"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 471,
+      "symbol": "start",
+      "observation": "super().start 与 position_mode freeze 之后惰性导入/创建 LocalStrategyState；sequence_for(None) 返回 None 但先导入 atomic/identity/sequence；失败尝试 close 保留原始异常"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 503,
+      "symbol": "set_strategy_state_port / stop / _open_local_sequence",
+      "observation": "更换或停止时 close，开始后禁止换端口；删除状态功能时仍保留 super().stop() 和其它 Broker 生命周期"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 1382,
+      "symbol": "submit",
+      "observation": "local_seq 缺失时先 allocate(order.ref) 再 _take_children：含本地拒绝及未传输 bracket；若自带 local_seq 则跳过；allocate I/O 异常可在通知前冒出"
+    },
+    {
+      "path": "backtrader/order.py",
+      "line": 561,
+      "symbol": "OrderBase.__init__",
+      "observation": "next(self.refbasis) 创建进程内 Order.ref；取消持久化不等于每 run 重置 ref 或保证跨进程序号"
+    },
+    {
+      "path": "backtrader/parameters.py",
+      "line": 1542,
+      "symbol": "ParameterizedBase.__init__/_init_with_new_system",
+      "observation": "未知 kwargs 收集为 other_kwargs 且调用方忽略返回，仅移除 descriptor 会静默丢弃旧参数；必须定点明确拒绝"
+    }
+  ],
+  "minimum_port_candidates": [
+    {
+      "name": "运行时策略目录身份/初始化/只读接口",
+      "evidence": [
+        "backtrader/brokers/btapi_state/state_dir.py",
+        "backtrader/_strategy_state/identity_port.py",
+        "backtrader/__init__.py:217",
+        "bt_api_run_contracts/identity.py:48"
+      ],
+      "required": "身份 mode/账户/host 校验和公开读取状态及错误；初始化为显式动作，不自清未决"
+    },
+    {
+      "name": "持久序号唯一类型/可信 port 与 BT ref 投影",
+      "evidence": [
+        "backtrader/brokers/btapibroker/_btapi_gateway_stream.py:135",
+        "backtrader/brokers/btapibroker/_btapi_direct_mode.py:489",
+        "backtrader/stores/btapistore/gateway_config.py:514",
+        "backtrader/order.py:561"
+      ],
+      "required": "绑定 strategy_uuid/规范目录；allocate(ref)、read/local_seq、observe_ref；BT 持有 refbasis 恢复，不能放松 exact type 检查；需解决订单构造并发"
+    },
+    {
+      "name": "原子写、状态目录、异常与协调锁",
+      "evidence": [
+        "backtrader/brokers/btapi_state/pending.py",
+        "backtrader/brokers/btapi_state/waiting.py",
+        "backtrader/brokers/btapi_state/state_dir.py"
+      ],
+      "required": "唯一样本、异常身份、coordination→run→identity→store/audit 与锁生命周期，沿用文件格式"
+    },
+    {
+      "name": "first-init 与运维 CLI",
+      "evidence": [
+        "bt_api_runtime/supervision/first_init.py:298",
+        "backtrader/brokers/btapi_state/cli.py"
+      ],
+      "required": "Runtime 显式组合 gateway-init；受限子进程与独立 identity read 的关系需改接并验证，不自动访问真实目录"
+    }
+  ],
+  "direct_imports": [
+    {
+      "path": "backtrader/__init__.py",
+      "line": 218,
+      "kind": "dynamic_import_literal",
+      "target": "._strategy_state.identity_port",
+      "symbols": [],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 529,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state",
+      "symbols": [
+        {
+          "name": "LocalStrategyState",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "line": 488,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state",
+      "symbols": [
+        {
+          "name": "LocalStrategyState",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+      "line": 135,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.sequence",
+      "symbols": [
+        {
+          "name": "SequenceAllocator",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+      "line": 45,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "ensure_no_secret_keys",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "line": 7,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "line": 8,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "FileLock",
+          "alias": null
+        },
+        {
+          "name": "LiveStateLocked",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "line": 9,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "AuditLog",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "line": 12,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.sequence",
+      "symbols": [
+        {
+          "name": "SequenceAllocator",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "line": 108,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "line": 109,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "coordinated",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_pending.py",
+      "line": 38,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "is_strict_int",
+          "alias": null
+        },
+        {
+          "name": "is_uuid4",
+          "alias": null
+        },
+        {
+          "name": "new_uuid4",
+          "alias": null
+        },
+        {
+          "name": "strict_equal",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_pending.py",
+      "line": 45,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "line": 10,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "line": 195,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.windows",
+      "symbols": [
+        {
+          "name": "Win32SecurityUnavailable",
+          "alias": "LocalSecurityError"
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "line": 198,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.windows",
+      "symbols": [
+        {
+          "name": "_owner_only_security_attributes",
+          "alias": "create"
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "line": 252,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.windows",
+      "symbols": [
+        {
+          "name": "Win32SecurityUnavailable",
+          "alias": "LocalSecurityError"
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "line": 255,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.windows",
+      "symbols": [
+        {
+          "name": "_mkdir_owner_only_windows",
+          "alias": "create"
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "line": 19,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "ERROR_CODES",
+          "alias": null
+        },
+        {
+          "name": "FileLock",
+          "alias": null
+        },
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateLocked",
+          "alias": null
+        },
+        {
+          "name": "LiveStateModeMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_bytes",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_text",
+          "alias": null
+        },
+        {
+          "name": "read_json",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "line": 33,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "AuditLog",
+          "alias": null
+        },
+        {
+          "name": "append_audit",
+          "alias": null
+        },
+        {
+          "name": "read_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "line": 45,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.identity_port",
+      "symbols": [
+        {
+          "name": "StrategyIdentityRead",
+          "alias": null
+        },
+        {
+          "name": "StrategyIdentitySnapshot",
+          "alias": null
+        },
+        {
+          "name": "read_strategy_identity",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "line": 68,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.sequence",
+      "symbols": [
+        {
+          "name": "SequenceAllocator",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "line": 48,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.companions",
+      "symbols": [
+        {
+          "name": "PENDING_VERSION",
+          "alias": null
+        },
+        {
+          "name": "initial_pending_state",
+          "alias": "initial_pending_state"
+        },
+        {
+          "name": "is_pristine_pending",
+          "alias": "is_pristine_pending"
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "line": 53,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "ensure_no_secret_keys",
+          "alias": null
+        },
+        {
+          "name": "get_logger",
+          "alias": null
+        },
+        {
+          "name": "is_strict_int",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "is_uuid4",
+          "alias": null
+        },
+        {
+          "name": "json_safe_copy",
+          "alias": null
+        },
+        {
+          "name": "new_uuid4",
+          "alias": null
+        },
+        {
+          "name": "scalar_mapping",
+          "alias": null
+        },
+        {
+          "name": "strict_equal",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "line": 66,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        },
+        {
+          "name": "read_json_bytes",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "line": 74,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "append_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "line": 554,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "CoordinatedFileLock",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "line": 75,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.companions",
+      "symbols": [
+        {
+          "name": "LEGACY_WAITING_VERSIONS",
+          "alias": null
+        },
+        {
+          "name": "WAITING_VERSION",
+          "alias": null
+        },
+        {
+          "name": "initial_waiting_state",
+          "alias": "initial_waiting_state"
+        },
+        {
+          "name": "is_pristine_waiting",
+          "alias": "is_pristine_waiting"
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "line": 81,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "ensure_no_secret_keys",
+          "alias": null
+        },
+        {
+          "name": "get_logger",
+          "alias": null
+        },
+        {
+          "name": "is_finite_number",
+          "alias": null
+        },
+        {
+          "name": "is_sha256_hex",
+          "alias": null
+        },
+        {
+          "name": "is_strict_int",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "is_trading_day",
+          "alias": null
+        },
+        {
+          "name": "is_uuid4",
+          "alias": null
+        },
+        {
+          "name": "json_safe_copy",
+          "alias": null
+        },
+        {
+          "name": "new_uuid4",
+          "alias": null
+        },
+        {
+          "name": "parse_aware_iso",
+          "alias": null
+        },
+        {
+          "name": "utc_compact",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "line": 97,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_bytes",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        },
+        {
+          "name": "dumps_json",
+          "alias": null
+        },
+        {
+          "name": "fsync_directory",
+          "alias": null
+        },
+        {
+          "name": "read_json",
+          "alias": null
+        },
+        {
+          "name": "read_json_bytes",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "line": 109,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "append_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "line": 505,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "CoordinatedFileLock",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "line": 36,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "line": 37,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "read_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "line": 40,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.sequence",
+      "symbols": [
+        {
+          "name": "SequenceAllocator",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "line": 138,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "line": 24,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "line": 25,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "line": 26,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "append_audit",
+          "alias": null
+        },
+        {
+          "name": "read_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_order_state.py",
+      "line": 26,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "is_strict_int",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 9,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.identity",
+      "symbols": [
+        {
+          "name": "IDENTITY_MODES",
+          "alias": null
+        },
+        {
+          "name": "IDENTITY_MODE_VERSION",
+          "alias": null
+        },
+        {
+          "name": "IDENTITY_VERSION",
+          "alias": null
+        },
+        {
+          "name": "REBIND_MODES",
+          "alias": null
+        },
+        {
+          "name": "StrategyIdentity",
+          "alias": null
+        },
+        {
+          "name": "hash_account_id",
+          "alias": null
+        },
+        {
+          "name": "initialize_identity",
+          "alias": null
+        },
+        {
+          "name": "load_identity",
+          "alias": null
+        },
+        {
+          "name": "normalize_account_binding",
+          "alias": null
+        },
+        {
+          "name": "_audit_best_effort",
+          "alias": null
+        },
+        {
+          "name": "_check_pending_mode_compatibility",
+          "alias": null
+        },
+        {
+          "name": "_create_state_dir",
+          "alias": null
+        },
+        {
+          "name": "_initialize_locked",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 24,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "current_hostname",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "same_directory",
+          "alias": null
+        },
+        {
+          "name": "utc_compact",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 31,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "FileLock",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateLocked",
+          "alias": null
+        },
+        {
+          "name": "LiveStateModeMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        },
+        {
+          "name": "fsync_directory",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 41,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "append_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 74,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "coordinated",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 127,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "coordinated",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "line": 205,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "coordinated",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_state.py",
+      "line": 24,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "ensure_no_secret_keys",
+          "alias": null
+        },
+        {
+          "name": "is_sha256_hex",
+          "alias": null
+        },
+        {
+          "name": "is_strict_int",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/snapshot.py",
+      "line": 38,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "is_sha256_hex",
+          "alias": null
+        },
+        {
+          "name": "is_strict_int",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "is_trading_day",
+          "alias": null
+        },
+        {
+          "name": "is_uuid4",
+          "alias": null
+        },
+        {
+          "name": "utc_compact",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/snapshot.py",
+      "line": 48,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "FileLock",
+          "alias": null
+        },
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_bytes",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_text",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/stores/gateway_btapi_store.py",
+      "line": 118,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateModeMismatch",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "line": 209,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "read_json",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "line": 229,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "read_json",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "line": 401,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "read_json",
+          "alias": null
+        }
+      ],
+      "within_shared": false
+    },
+    {
+      "path": "backtrader/_strategy_state/identity_port.py",
+      "line": 14,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity_port.py",
+      "line": 19,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.identity",
+      "symbols": [
+        {
+          "name": "load_identity",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/audit.py",
+      "line": 16,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "current_hostname",
+          "alias": null
+        },
+        {
+          "name": "ensure_no_secret_keys",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "json_safe_copy",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/audit.py",
+      "line": 24,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "FileLock",
+          "alias": null
+        },
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "fsync_directory",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/audit.py",
+      "line": 70,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "coordinated",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/sequence.py",
+      "line": 22,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "is_strict_int",
+          "alias": null
+        },
+        {
+          "name": "is_uuid4",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/sequence.py",
+      "line": 23,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        },
+        {
+          "name": "read_json",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/sequence.py",
+      "line": 97,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "CoordinatedFileLock",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/_common.py",
+      "line": 96,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/_common.py",
+      "line": 120,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/_common.py",
+      "line": 252,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/_common.py",
+      "line": 266,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/_common.py",
+      "line": 297,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateError",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/__init__.py",
+      "line": 15,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/__init__.py",
+      "line": 16,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.identity",
+      "symbols": [
+        {
+          "name": "initialize_identity",
+          "alias": null
+        },
+        {
+          "name": "load_identity",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/__init__.py",
+      "line": 17,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.sequence",
+      "symbols": [
+        {
+          "name": "SequenceAllocator",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/companions.py",
+      "line": 3,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "is_uuid4",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 26,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state._common",
+      "symbols": [
+        {
+          "name": "StatePaths",
+          "alias": null
+        },
+        {
+          "name": "current_hostname",
+          "alias": null
+        },
+        {
+          "name": "get_logger",
+          "alias": null
+        },
+        {
+          "name": "is_sha256_hex",
+          "alias": null
+        },
+        {
+          "name": "is_strict_int",
+          "alias": null
+        },
+        {
+          "name": "is_text",
+          "alias": null
+        },
+        {
+          "name": "is_uuid4",
+          "alias": null
+        },
+        {
+          "name": "new_uuid4",
+          "alias": null
+        },
+        {
+          "name": "resolve_strategy_dir",
+          "alias": null
+        },
+        {
+          "name": "same_directory",
+          "alias": null
+        },
+        {
+          "name": "utc_now_iso",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 39,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "FileLock",
+          "alias": null
+        },
+        {
+          "name": "LiveStateCorrupt",
+          "alias": null
+        },
+        {
+          "name": "LiveStateError",
+          "alias": null
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateModeMismatch",
+          "alias": null
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "alias": null
+        },
+        {
+          "name": "atomic_write_json",
+          "alias": null
+        },
+        {
+          "name": "dumps_json",
+          "alias": null
+        },
+        {
+          "name": "fsync_directory",
+          "alias": null
+        },
+        {
+          "name": "read_json",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 51,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.audit",
+      "symbols": [
+        {
+          "name": "append_audit",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 282,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.companions",
+      "symbols": [
+        {
+          "name": "initial_pending_state",
+          "alias": null
+        },
+        {
+          "name": "is_pristine_pending",
+          "alias": null
+        },
+        {
+          "name": "initial_waiting_state",
+          "alias": null
+        },
+        {
+          "name": "is_pristine_waiting",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 288,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.sequence",
+      "symbols": [
+        {
+          "name": "initial_sequence_state",
+          "alias": null
+        },
+        {
+          "name": "is_pristine_sequence",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 407,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.coordination",
+      "symbols": [
+        {
+          "name": "coordinated",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/identity.py",
+      "line": 369,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.windows",
+      "symbols": [
+        {
+          "name": "_mkdir_owner_only_windows",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    },
+    {
+      "path": "backtrader/_strategy_state/coordination.py",
+      "line": 31,
+      "kind": "import_from",
+      "target": "backtrader._strategy_state.atomic",
+      "symbols": [
+        {
+          "name": "FileLock",
+          "alias": null
+        }
+      ],
+      "within_shared": true
+    }
+  ],
+  "shared_modules": [
+    {
+      "module": "backtrader._strategy_state.identity_port",
+      "path": "backtrader/_strategy_state/identity_port.py",
+      "sha256": "dbaa2db4eca066632e59ddfa13088577bc007d098a8294e0b6af044a325046d9",
+      "definitions": [
+        {
+          "name": "StrategyIdentitySnapshot",
+          "kind": "ClassDef",
+          "line": 23,
+          "methods": []
+        },
+        {
+          "name": "StrategyIdentityRead",
+          "kind": "ClassDef",
+          "line": 31,
+          "methods": []
+        },
+        {
+          "name": "read_strategy_identity",
+          "kind": "FunctionDef",
+          "line": 37,
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.audit",
+      "path": "backtrader/_strategy_state/audit.py",
+      "sha256": "3d45ef72fb3549872c737517e5685585948d4a49d0631057301d2e7ce2603417",
+      "definitions": [
+        {
+          "name": "append_audit",
+          "kind": "FunctionDef",
+          "line": 37,
+          "methods": []
+        },
+        {
+          "name": "read_audit",
+          "kind": "FunctionDef",
+          "line": 89,
+          "methods": []
+        },
+        {
+          "name": "AuditLog",
+          "kind": "ClassDef",
+          "line": 119,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 122
+            },
+            {
+              "name": "path",
+              "line": 127
+            },
+            {
+              "name": "append",
+              "line": 130
+            },
+            {
+              "name": "records",
+              "line": 133
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.sequence",
+      "path": "backtrader/_strategy_state/sequence.py",
+      "sha256": "766715a76e5a481c1a5085333c48c12a709e8405b7c9fda5ed94609b1b8a8b14",
+      "definitions": [
+        {
+          "name": "initial_sequence_state",
+          "kind": "FunctionDef",
+          "line": 39,
+          "methods": []
+        },
+        {
+          "name": "validate_sequence_state",
+          "kind": "FunctionDef",
+          "line": 48,
+          "methods": []
+        },
+        {
+          "name": "is_pristine_sequence",
+          "kind": "FunctionDef",
+          "line": 66,
+          "methods": []
+        },
+        {
+          "name": "_check_ref",
+          "kind": "FunctionDef",
+          "line": 74,
+          "methods": []
+        },
+        {
+          "name": "SequenceAllocator",
+          "kind": "ClassDef",
+          "line": 82,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 85
+            },
+            {
+              "name": "path",
+              "line": 93
+            },
+            {
+              "name": "_lock",
+              "line": 96
+            },
+            {
+              "name": "read",
+              "line": 101
+            },
+            {
+              "name": "allocate",
+              "line": 109
+            },
+            {
+              "name": "observe_ref",
+              "line": 125
+            },
+            {
+              "name": "local_seq",
+              "line": 136
+            },
+            {
+              "name": "ref_high_water",
+              "line": 140
+            },
+            {
+              "name": "restore_ref_basis",
+              "line": 143
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state._common",
+      "path": "backtrader/_strategy_state/_common.py",
+      "sha256": "053bd73b99c76f36b899cfc547c7190fe392a60ee29970711648d649d1da9df3",
+      "definitions": [
+        {
+          "name": "get_logger",
+          "kind": "FunctionDef",
+          "line": 23,
+          "methods": []
+        },
+        {
+          "name": "StatePaths",
+          "kind": "ClassDef",
+          "line": 48,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 71
+            }
+          ]
+        },
+        {
+          "name": "resolve_strategy_dir",
+          "kind": "FunctionDef",
+          "line": 94,
+          "methods": []
+        },
+        {
+          "name": "same_directory",
+          "kind": "FunctionDef",
+          "line": 109,
+          "methods": []
+        },
+        {
+          "name": "current_hostname",
+          "kind": "FunctionDef",
+          "line": 119,
+          "methods": []
+        },
+        {
+          "name": "utc_now_iso",
+          "kind": "FunctionDef",
+          "line": 128,
+          "methods": []
+        },
+        {
+          "name": "utc_compact",
+          "kind": "FunctionDef",
+          "line": 133,
+          "methods": []
+        },
+        {
+          "name": "is_uuid4",
+          "kind": "FunctionDef",
+          "line": 138,
+          "methods": []
+        },
+        {
+          "name": "new_uuid4",
+          "kind": "FunctionDef",
+          "line": 149,
+          "methods": []
+        },
+        {
+          "name": "is_strict_int",
+          "kind": "FunctionDef",
+          "line": 153,
+          "methods": []
+        },
+        {
+          "name": "is_finite_number",
+          "kind": "FunctionDef",
+          "line": 159,
+          "methods": []
+        },
+        {
+          "name": "is_text",
+          "kind": "FunctionDef",
+          "line": 165,
+          "methods": []
+        },
+        {
+          "name": "is_trading_day",
+          "kind": "FunctionDef",
+          "line": 174,
+          "methods": []
+        },
+        {
+          "name": "is_sha256_hex",
+          "kind": "FunctionDef",
+          "line": 178,
+          "methods": []
+        },
+        {
+          "name": "parse_aware_iso",
+          "kind": "FunctionDef",
+          "line": 182,
+          "methods": []
+        },
+        {
+          "name": "_secret_key",
+          "kind": "FunctionDef",
+          "line": 225,
+          "methods": []
+        },
+        {
+          "name": "find_secret_key",
+          "kind": "FunctionDef",
+          "line": 232,
+          "methods": []
+        },
+        {
+          "name": "ensure_no_secret_keys",
+          "kind": "FunctionDef",
+          "line": 251,
+          "methods": []
+        },
+        {
+          "name": "json_safe_copy",
+          "kind": "FunctionDef",
+          "line": 259,
+          "methods": []
+        },
+        {
+          "name": "scalar_mapping",
+          "kind": "FunctionDef",
+          "line": 295,
+          "methods": []
+        },
+        {
+          "name": "strict_equal",
+          "kind": "FunctionDef",
+          "line": 315,
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state",
+      "path": "backtrader/_strategy_state/__init__.py",
+      "sha256": "df6d2e024c72be6b89acdf4b2527e0f501b49c2ac50e18efc141d9a85244ce66",
+      "definitions": [
+        {
+          "name": "StrategyStatePort",
+          "kind": "ClassDef",
+          "line": 6,
+          "methods": [
+            {
+              "name": "sequence_for",
+              "line": 7
+            },
+            {
+              "name": "close",
+              "line": 8
+            }
+          ]
+        },
+        {
+          "name": "LocalStrategyState",
+          "kind": "ClassDef",
+          "line": 11,
+          "methods": [
+            {
+              "name": "sequence_for",
+              "line": 14
+            },
+            {
+              "name": "close",
+              "line": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.companions",
+      "path": "backtrader/_strategy_state/companions.py",
+      "sha256": "720683d50bf77b70e6a1068a5a0969f17acf58415f7d7af2f450353081dee6b8",
+      "definitions": [
+        {
+          "name": "initial_pending_state",
+          "kind": "FunctionDef",
+          "line": 10,
+          "methods": []
+        },
+        {
+          "name": "is_pristine_pending",
+          "kind": "FunctionDef",
+          "line": 19,
+          "methods": []
+        },
+        {
+          "name": "initial_waiting_state",
+          "kind": "FunctionDef",
+          "line": 33,
+          "methods": []
+        },
+        {
+          "name": "is_pristine_waiting",
+          "kind": "FunctionDef",
+          "line": 42,
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.windows",
+      "path": "backtrader/_strategy_state/windows.py",
+      "sha256": "1c8d2efa46b4a0f290dda2a3332ba1c8e8b6ca27a470a34b032f25550ac56326",
+      "definitions": [
+        {
+          "name": "Win32SecurityUnavailable",
+          "kind": "ClassDef",
+          "line": 8,
+          "methods": []
+        },
+        {
+          "name": "_owner_only_security_attributes",
+          "kind": "FunctionDef",
+          "line": 12,
+          "methods": []
+        },
+        {
+          "name": "_mkdir_owner_only_windows",
+          "kind": "FunctionDef",
+          "line": 49,
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.atomic",
+      "path": "backtrader/_strategy_state/atomic.py",
+      "sha256": "eff12a42fbad1e555f383e4a2bac8cb7718f6e07d963532e16dbb644a2c68af6",
+      "definitions": [
+        {
+          "name": "LiveStateError",
+          "kind": "ClassDef",
+          "line": 117,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 122
+            },
+            {
+              "name": "__reduce__",
+              "line": 131
+            }
+          ]
+        },
+        {
+          "name": "LiveStateCorrupt",
+          "kind": "ClassDef",
+          "line": 135,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 140
+            },
+            {
+              "name": "__reduce__",
+              "line": 145
+            }
+          ]
+        },
+        {
+          "name": "LiveStateLocked",
+          "kind": "ClassDef",
+          "line": 149,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 154
+            },
+            {
+              "name": "__reduce__",
+              "line": 158
+            }
+          ]
+        },
+        {
+          "name": "LiveStateIdentityMismatch",
+          "kind": "ClassDef",
+          "line": 162,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 171
+            },
+            {
+              "name": "__reduce__",
+              "line": 175
+            }
+          ]
+        },
+        {
+          "name": "LiveStateModeMismatch",
+          "kind": "ClassDef",
+          "line": 179,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 184
+            },
+            {
+              "name": "__reduce__",
+              "line": 187
+            }
+          ]
+        },
+        {
+          "name": "LiveStateNotInitialized",
+          "kind": "ClassDef",
+          "line": 191,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 196
+            },
+            {
+              "name": "__reduce__",
+              "line": 200
+            }
+          ]
+        },
+        {
+          "name": "fsync_directory",
+          "kind": "FunctionDef",
+          "line": 207,
+          "methods": []
+        },
+        {
+          "name": "_replace",
+          "kind": "FunctionDef",
+          "line": 225,
+          "methods": []
+        },
+        {
+          "name": "atomic_write_bytes",
+          "kind": "FunctionDef",
+          "line": 241,
+          "methods": []
+        },
+        {
+          "name": "atomic_write_text",
+          "kind": "FunctionDef",
+          "line": 267,
+          "methods": []
+        },
+        {
+          "name": "dumps_json",
+          "kind": "FunctionDef",
+          "line": 274,
+          "methods": []
+        },
+        {
+          "name": "atomic_write_json",
+          "kind": "FunctionDef",
+          "line": 278,
+          "methods": []
+        },
+        {
+          "name": "_DuplicateKey",
+          "kind": "ClassDef",
+          "line": 283,
+          "methods": []
+        },
+        {
+          "name": "_pairs_no_duplicates",
+          "kind": "FunctionDef",
+          "line": 287,
+          "methods": []
+        },
+        {
+          "name": "_reject_constant",
+          "kind": "FunctionDef",
+          "line": 296,
+          "methods": []
+        },
+        {
+          "name": "read_json",
+          "kind": "FunctionDef",
+          "line": 300,
+          "methods": []
+        },
+        {
+          "name": "read_json_bytes",
+          "kind": "FunctionDef",
+          "line": 310,
+          "methods": []
+        },
+        {
+          "name": "_parse_json_bytes",
+          "kind": "FunctionDef",
+          "line": 318,
+          "methods": []
+        },
+        {
+          "name": "_is_lock_contention",
+          "kind": "FunctionDef",
+          "line": 349,
+          "methods": []
+        },
+        {
+          "name": "_PlatformFileLockBackend",
+          "kind": "ClassDef",
+          "line": 354,
+          "methods": [
+            {
+              "name": "try_lock",
+              "line": 359
+            },
+            {
+              "name": "unlock",
+              "line": 362
+            }
+          ]
+        },
+        {
+          "name": "_Win32FileLockBackend",
+          "kind": "ClassDef",
+          "line": 366,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 371
+            },
+            {
+              "name": "try_lock",
+              "line": 374
+            },
+            {
+              "name": "unlock",
+              "line": 384
+            }
+          ]
+        },
+        {
+          "name": "_PosixFileLockBackend",
+          "kind": "ClassDef",
+          "line": 389,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 394
+            },
+            {
+              "name": "try_lock",
+              "line": 397
+            },
+            {
+              "name": "unlock",
+              "line": 406
+            }
+          ]
+        },
+        {
+          "name": "_select_platform_lock_backend",
+          "kind": "FunctionDef",
+          "line": 410,
+          "methods": []
+        },
+        {
+          "name": "get_platform_file_lock_backend",
+          "kind": "FunctionDef",
+          "line": 429,
+          "methods": []
+        },
+        {
+          "name": "try_lock_fd",
+          "kind": "FunctionDef",
+          "line": 434,
+          "methods": []
+        },
+        {
+          "name": "unlock_fd",
+          "kind": "FunctionDef",
+          "line": 439,
+          "methods": []
+        },
+        {
+          "name": "_try_lock",
+          "kind": "FunctionDef",
+          "line": 444,
+          "methods": []
+        },
+        {
+          "name": "_unlock",
+          "kind": "FunctionDef",
+          "line": 448,
+          "methods": []
+        },
+        {
+          "name": "FileLock",
+          "kind": "ClassDef",
+          "line": 452,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 460
+            },
+            {
+              "name": "held",
+              "line": 471
+            },
+            {
+              "name": "_open",
+              "line": 474
+            },
+            {
+              "name": "try_acquire",
+              "line": 480
+            },
+            {
+              "name": "acquire",
+              "line": 496
+            },
+            {
+              "name": "release",
+              "line": 507
+            },
+            {
+              "name": "__enter__",
+              "line": 517
+            },
+            {
+              "name": "__exit__",
+              "line": 522
+            },
+            {
+              "name": "__del__",
+              "line": 525
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.identity",
+      "path": "backtrader/_strategy_state/identity.py",
+      "sha256": "3724e6346a16c601ec2c3aee1c7745841913156cfda271b751308e446484c02d",
+      "definitions": [
+        {
+          "name": "hash_account_id",
+          "kind": "FunctionDef",
+          "line": 87,
+          "methods": []
+        },
+        {
+          "name": "normalize_account_binding",
+          "kind": "FunctionDef",
+          "line": 98,
+          "methods": []
+        },
+        {
+          "name": "StrategyIdentity",
+          "kind": "ClassDef",
+          "line": 126,
+          "methods": [
+            {
+              "name": "__post_init__",
+              "line": 137
+            },
+            {
+              "name": "to_dict",
+              "line": 163
+            },
+            {
+              "name": "from_dict",
+              "line": 179
+            }
+          ]
+        },
+        {
+          "name": "_identity_from_file",
+          "kind": "FunctionDef",
+          "line": 210,
+          "methods": []
+        },
+        {
+          "name": "_check_host_path",
+          "kind": "FunctionDef",
+          "line": 228,
+          "methods": []
+        },
+        {
+          "name": "_check_pending_mode_compatibility",
+          "kind": "FunctionDef",
+          "line": 235,
+          "methods": []
+        },
+        {
+          "name": "load_identity",
+          "kind": "FunctionDef",
+          "line": 248,
+          "methods": []
+        },
+        {
+          "name": "_companions",
+          "kind": "FunctionDef",
+          "line": 281,
+          "methods": []
+        },
+        {
+          "name": "_create_exclusive",
+          "kind": "FunctionDef",
+          "line": 297,
+          "methods": []
+        },
+        {
+          "name": "_initialize_locked",
+          "kind": "FunctionDef",
+          "line": 313,
+          "methods": []
+        },
+        {
+          "name": "_audit_best_effort",
+          "kind": "FunctionDef",
+          "line": 351,
+          "methods": []
+        },
+        {
+          "name": "_create_state_dir",
+          "kind": "FunctionDef",
+          "line": 361,
+          "methods": []
+        },
+        {
+          "name": "initialize_identity",
+          "kind": "FunctionDef",
+          "line": 383,
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "backtrader._strategy_state.coordination",
+      "path": "backtrader/_strategy_state/coordination.py",
+      "sha256": "e00b43f2e3b6a852db7300c1dcca0c9a1cc651cacee09a7c1b8f36315cb1197e",
+      "definitions": [
+        {
+          "name": "_depths",
+          "kind": "FunctionDef",
+          "line": 38,
+          "methods": []
+        },
+        {
+          "name": "coordinated",
+          "kind": "FunctionDef",
+          "line": 46,
+          "methods": []
+        },
+        {
+          "name": "CoordinatedFileLock",
+          "kind": "ClassDef",
+          "line": 67,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 75
+            },
+            {
+              "name": "path",
+              "line": 82
+            },
+            {
+              "name": "held",
+              "line": 86
+            },
+            {
+              "name": "__enter__",
+              "line": 89
+            },
+            {
+              "name": "__exit__",
+              "line": 100
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "external_evidence": [
+    "/Users/yunjinqi/Documents/new_projects/bt_api_run_contracts/src/bt_api_run_contracts/identity.py:48",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_runtime/runtime/src/bt_api_runtime/supervision/first_init.py:298",
+    "tests/unit/test_iter77_strategy_state_port.py",
+    "tests/unit/brokers/direct/test_direct_shared_sequence.py",
+    "tests/iter77/tools/i77_import_probe.py"
+  ],
+  "syntax_errors": [],
+  "files_changed_during_scan": [],
+  "limitations": [
+    "仅扫描 Backtrader Python 源码的可解析静态导入及简单动态字面量；不扫描 run_control",
+    "调用类型/错误需要继续沿类绑定与异常映射验证；文档及仓外未知调用者不完整",
+    "源码事实与推荐最小端口并非已实现；未运行测试或触碰真实账户/配置"
+  ]
+}

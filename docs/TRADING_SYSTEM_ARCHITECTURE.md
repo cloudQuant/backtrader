@@ -1,6 +1,6 @@
 ﻿# 交易系统架构与项目职责
 
-> 迭代 77（2026-11-30）运行保障追加拆分：Cerebro 拥有公开停止请求与运行状态；Broker 拥有框架事实、Feed 状态和停止参数投影；可选 `bt_api_runtime.run_control` 拥有进程身份、信号、停止文件、心跳、写锁与摘要。应用可在策略进程显式加载 Runtime，独立监督端仍不得写策略状态。BT 核心与基础 Direct 不隐式依赖 Runtime。全部开发完成后另行统一验收。
+> 迭代 77（2026-11-30）运行保障追加拆分：Cerebro 拥有公开停止请求与运行状态；Broker 拥有框架事实、Feed 状态和停止参数投影；可选 `bt_api_runtime.run_control` 拥有进程身份、信号、停止文件、心跳、写锁与摘要。应用可在策略进程显式加载 Runtime，独立监督端仍不得写策略状态。BT 回测核心不依赖 Runtime；本轮策略状态迁移后 Direct/Gateway 启动显式要求 Runtime 0.4.0（STATE_API_VERSION=1），状态基础统一在 Runtime.strategy_state。旧 BT _strategy_state 已删除，身份 DTO 仅归 Contracts 0.3.0；BT 2.2.0 保留交易状态投影和 Order.ref 同步。源码、FAKE 与 PACKAGE 本地验证已完成，记录见[本轮验收](_internal/opts/requirements/迭代77-实盘代码分层收敛/策略状态迁移实施与验收-2026-11-30.md)；Windows/SimNow 未运行。
 
 本文记录 Backtrader、`bt_api_py` 及其子项目的职责建议和当前实现边界，供用户选择部署方式和项目维护者整理代码时参考。调研基线为 2026-10-30 的 Backtrader `dev` `64f3d5f0` 与 `bt_api_py` `dev` `fa8af9b5`；子项目的基线版本由后者记录的 21 个 gitlink 指定，本轮各子项目后续提交仅修改 README。Gateway 工作区另有原有未提交的源码和测试修改，未纳入本轮提交，不能将其未提交状态当作已验收基线。**目标架构是设计方向，不代表所有链路已经实现、部署或通过真实账户验收。**
 
@@ -15,7 +15,7 @@ Backtrader：策略、因子、Cerebro、Feed、Broker、回测和框架投影
                    |
 bt_api_py：统一 SDK、交易所插件加载、服务客户端和服务组合
                    |
-                   +-- bt_api_runtime   可选预检和生命周期编排（规划）
+                   +-- bt_api_runtime   实盘本地策略状态、显式会话与生命周期编排
                    +-- bt_api_gateway   可选账户/行情会话与读取
                    +-- bt_api_risk      可选风控许可和预留
                    +-- bt_api_execution 可选信号聚合、拆单、算法执行与对账（目标）
@@ -87,13 +87,14 @@ SDK 是集成框架，不是 Backtrader 的第二套策略引擎。插件加载�
 | 风险许可、预留与冻结 | `bt_api_risk` | 执行路径按合同验证许可；从可信来源获得账户、持仓及行情事实 |
 | 账户/行情共享读模型 | `bt_api_gateway` 的本地状态，来源绑定 provider | 它不自动代表交易所原子快照或完整账户 |
 | Backtrader Order/Position/Observer 投影 | Backtrader | 框架 session projection journal 记录该运行实例如何消费事实，与 Execution 的订单日志不同 |
+| 策略本地身份、持久序号、锁、审计与原子文件 | `bt_api_runtime.strategy_state` | BT 实盘适配保存交易状态语义并恢复 Order.ref；回测不访问策略目录，监督者仅只读策略身份。 |
 | 运行健康和观测事件 | `bt_api_monitor` 和拟议 runtime 分别输出 | runtime 已有受限候选实现；心跳不证明订单完成、账户齐全或可交易 |
 
 一个事实可以有多份用途不同的记录，但必须标明来源和权威。重启应分别处理策略预热、执行 journal 与 provider 对账；不能仅重跑策略或将 transport timeout 当作订单未发送。风险、监控和执行服务的可信组合需要逐路径验证，不假定跨进程、跨数据库的操作天然原子。
 
 ## 7. 当前迁移边界
 
-2026-11-08：迭代 53 已废弃，当前按用户授权推进[迭代 63](_internal/opts/requirements/迭代63-Gateway统一转发与多策略共享会话/迭代计划.md)。Gateway 独立进程持有账户会话，策略通过 config.yaml 连接；基础两阶段命令与 SDK 组合已有离线切片，完整 owner、远端 provider、BT 接线、账本、控制与账户验收尚未完成。历史源码描述以当前分轮记录核对。目标是：只安装并选择 Backtrader、bt_api_py 与所需交易所适配时，可走受支持的 direct 下单/撤单路径；Gateway、Risk、Execution、Monitor 和 Runtime 是显式选用的增强组件。所选插件失败时不得静默退回 direct。当前源码中，Store 保留 BT Order、状态机和通知，SDK 定义中立关联订单合同；各 provider 的 direct 订单实现及注册仍待完成，尚不能宣称 CTP 或其他场所的 direct 下单/撤单路径已恢复。真实账户证据另需验收。
+2026-11-08：迭代 53 已废弃，当前按用户授权推进[迭代 63](_internal/opts/requirements/迭代63-Gateway统一转发与多策略共享会话/迭代计划.md)。Gateway 独立进程持有账户会话，策略通过 config.yaml 连接；基础两阶段命令与 SDK 组合已有离线切片，完整 owner、远端 provider、BT 接线、账本、控制与账户验收尚未完成。历史源码描述以当前分轮记录核对。目标是：只安装并选择 Backtrader、bt_api_py 与所需交易所适配时，可走受支持的 direct 下单/撤单路径；Gateway、Risk、Execution、Monitor 是显式选用的增强组件；迭代 77 的 BT 实盘状态路径另要求匹配 Runtime，取代此历史段落原有的 Runtime 全面可选口径。所选插件失败时不得静默退回 direct。当前源码中，Store 保留 BT Order、状态机和通知，SDK 定义中立关联订单合同；各 provider 的 direct 订单实现及注册仍待完成，尚不能宣称 CTP 或其他场所的 direct 下单/撤单路径已恢复。真实账户证据另需验收。
 
 各项目统一采用四种交易模式：`replay`、`shadow`、`paper`（外部模拟账户）和 `live`（生产账户）。定义、权限边界及迭代 52 范围见[交易运行模式标准](source/advanced/architecture/trading-modes_zh.md)；模式名称本身不授予账户写权限。
 

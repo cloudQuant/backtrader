@@ -1,0 +1,224 @@
+{
+  "scope": "iteration77 strategy-state migration",
+  "status": "LOCAL_VERIFIED; WINDOWS_AND_SIMNOW_NOT_RUN; NOT_WHOLE_ITERATION_SIGNOFF",
+  "date": "2026-11-30",
+  "versions": {
+    "backtrader": "2.2.0",
+    "runtime": "0.4.0",
+    "contracts": "0.3.0"
+  },
+  "implementation_commits": {
+    "backtrader": "4b96a95a8611b2727f6ae39b722efe01d2bd8d72",
+    "runtime": "81014276cbb0913c77b92528ba71f5e615378d8c",
+    "contracts": "cb147ee98c098352b40bcfa5fdce7ddf66102f57",
+    "sdk": "1877b39737e0f9ca2e3ec219aada72d04f906143"
+  },
+  "source_passed": 7369,
+  "package_passed": 224,
+  "results": {
+    "backtrader_fast": {
+      "passed": 5162,
+      "skipped": 7,
+      "failures": 0,
+      "junit": "/tmp/iter77-state-fast-final.xml",
+      "sha256": "6ff7636df3e8ef18b04810c7881e37b8cf4d39bec244318ff54fa992a930f201",
+      "skip_details": [
+        {
+          "test": "tests.unit.core.test_core_unit_coverage.TestExactBarsModes.test_runonce_true_with_indicator_chain",
+          "reason": "abs() of indicator chain in runonce=True crashes worker via infinite recursion in LineOwnOperation.once()"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization.test_windows_verify_does_not_swallow_programming_error",
+          "reason": "Windows Win32 security verification vector"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization.test_windows_missing_marker_raises_finite_error",
+          "reason": "Windows Win32 marker disappearance vector"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization.test_windows_modified_reservation_size_is_rejected",
+          "reason": "Windows Win32 reservation mutation vector"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization.test_windows_state_dir_created_owner_only",
+          "reason": "Windows Win32 owner-only state_dir vector"
+        },
+        {
+          "test": "tests.unit.notifications.test_session_channels.test_anchor_in_place_update_is_visible_through_old_handle",
+          "reason": "Windows same-handle update contract"
+        },
+        {
+          "test": "tests.unit.test_007_ctp_gateway_market_only_cli.test_global_lease_serializes_and_uncertain_marker_blocks_later_process",
+          "reason": "the production lease deliberately fails closed outside Windows"
+        }
+      ]
+    },
+    "backtrader_strategies": {
+      "passed": 1278,
+      "skipped": 0,
+      "failures": 0,
+      "junit": "/tmp/iter77-state-strategies-final.xml",
+      "sha256": "43e245c73cdba55b7c5f0ec6f09a7f0fb9971a4c026ac901a17d06dc7d6d9d3a",
+      "skip_details": []
+    },
+    "runtime": {
+      "passed": 745,
+      "skipped": 1,
+      "failures": 0,
+      "junit": "/tmp/iter77-state-verification.XXaT0J/runtime.xml",
+      "sha256": "d12eff18d78febf1d7e168b49c4136051943c1aed32a1e5b6670e48e1f396a74",
+      "skip_details": [
+        {
+          "test": "tests.test_wire_distribution.test_runtime_installed_distribution_and_wire_codec",
+          "reason": "installed-wheel check requires BT_RUNTIME_PACKAGE_TEST=1 in the package venv"
+        }
+      ]
+    },
+    "contracts": {
+      "passed": 118,
+      "skipped": 0,
+      "failures": 0,
+      "junit": "/tmp/iter77-state-verification.XXaT0J/contracts.xml",
+      "sha256": "c80a4a9dcb2336651b17c22a16f7f9280aa3b76bb965f6bb4360f705c1c729f3",
+      "skip_details": []
+    },
+    "sdk_consumers": {
+      "passed": 66,
+      "skipped": 1,
+      "failures": 0,
+      "junit": "/tmp/iter77-state-sdk-final.xml",
+      "sha256": "1b5570f90ed57dd0a7b6eb238322c63e670f74d676bc093ec21ff766be7699f6",
+      "skip_details": [
+        {
+          "test": "tests.integration.test_runtime_operator_windows_lifecycle.test_sop_cli_windows_owner_runs_one_synthetic_unit_and_preserves_unknown",
+          "reason": "Windows Runtime owner lifecycle proof"
+        }
+      ]
+    },
+    "package_core_default": {
+      "passed": 34,
+      "skipped": 0,
+      "failures": 0,
+      "junit": "/tmp/i77-state-sealed-mwEDHe/core-tests-default.xml",
+      "sha256": "2f44e773b1fad77b645d9d0bf287f0b0bb500ecd60ddcb8406fc260111a44977",
+      "skip_details": []
+    },
+    "package_core_light": {
+      "passed": 34,
+      "skipped": 0,
+      "failures": 0,
+      "junit": "/tmp/i77-state-sealed-mwEDHe/core-tests-light.xml",
+      "sha256": "27fed8979df7279c2f49e2d8e8d0e4981f8e13070d9ddbd2a0a79a273abd26ec",
+      "skip_details": []
+    },
+    "package_sdk_default": {
+      "passed": 78,
+      "skipped": 1,
+      "failures": 0,
+      "junit": "/tmp/i77-state-sealed-mwEDHe/packaged-fake-tests-default.xml",
+      "sha256": "bcf1c7f0ce0ecd832b52c5ebf4f29dda2f9895725172768084fd916291e48d3e",
+      "skip_details": [
+        {
+          "test": "tests.unit.brokers.direct.test_direct_shared_sequence.test_old_sequence_allocator_reads_and_continues_new_written_format",
+          "reason": "historical baseline sources unavailable for isolated rollback rehearsal"
+        }
+      ]
+    },
+    "package_sdk_light": {
+      "passed": 78,
+      "skipped": 1,
+      "failures": 0,
+      "junit": "/tmp/i77-state-sealed-mwEDHe/packaged-fake-tests-light.xml",
+      "sha256": "6772c85b92d675c866adb751bbcf353cffcfea9b8852bdd656d70e262a8adb37",
+      "skip_details": [
+        {
+          "test": "tests.unit.brokers.direct.test_direct_shared_sequence.test_old_sequence_allocator_reads_and_continues_new_written_format",
+          "reason": "historical baseline sources unavailable for isolated rollback rehearsal"
+        }
+      ]
+    }
+  },
+  "package_probes": {
+    "core-default": "PASS",
+    "core-light": "PASS",
+    "sdk-default": "PASS",
+    "sdk-light": "PASS"
+  },
+  "package_evidence_root": "/tmp/i77-state-sealed-mwEDHe",
+  "wheel_sdist_comparison": {
+    "bt-sdist-wheel": {
+      "different_contents": [],
+      "direct_only": [],
+      "members": 755,
+      "rebuilt_only": []
+    },
+    "contracts-sdist-wheel": {
+      "different_contents": [],
+      "direct_only": [],
+      "members": 14,
+      "rebuilt_only": []
+    },
+    "runtime-sdist-wheel": {
+      "different_contents": [],
+      "direct_only": [],
+      "members": 54,
+      "rebuilt_only": []
+    }
+  },
+  "source_tree_hashes": {
+    "/Users/yunjinqi/Documents/new_projects/backtrader": "cc5fa92948c58a9af80b9c1c96db799ca7a1cab64376231691ec0fe7e545006e",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_run_contracts": "489d834baf7acf2fb8b908b51376cc8beb5a6661e72dad93fa6650469f72bf37",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_runtime": "16d169c780b578f160a67ada693101b42cdee04bdc7c63fcf93ca0af84dc37f2"
+  },
+  "static": {
+    "old_imports": [],
+    "runtime_state_bt_imports": [],
+    "unique_definitions": {
+      "SequenceAllocator": [
+        "/Users/yunjinqi/Documents/new_projects/bt_api_runtime/runtime/src/bt_api_runtime/strategy_state/sequence.py"
+      ],
+      "IdentityRead": [
+        "/Users/yunjinqi/Documents/new_projects/bt_api_run_contracts/src/bt_api_run_contracts/identity.py"
+      ],
+      "UnitIdentity": [
+        "/Users/yunjinqi/Documents/new_projects/bt_api_run_contracts/src/bt_api_run_contracts/identity.py"
+      ],
+      "IdentityState": [
+        "/Users/yunjinqi/Documents/new_projects/bt_api_run_contracts/src/bt_api_run_contracts/states.py"
+      ]
+    },
+    "old_directory_exists": false
+  },
+  "mypy": {
+    "baseline_log": "/tmp/iter77-run-control-mypy-final.log",
+    "candidate_log": "/tmp/iter77-state-mypy-final.log",
+    "same_errors": true,
+    "baseline_count": 26,
+    "candidate_count": 26,
+    "new_errors": []
+  },
+  "limits": [
+    "No real strategy directory or retained host operation",
+    "Windows ACL/PowerShell 5.1/process checks NOT_RUN",
+    "SimNow 30001/30011 NOT_RUN",
+    "Minimum-Python and platform matrix NOT_RUN",
+    "Full global type-check remains failed by 26 baseline errors",
+    "Only specified old/new package versions and synthetic state formats proved readable; no arbitrary rollback promise"
+  ],
+  "python_command_prefix": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python",
+  "source_selection": {
+    "backtrader_fast": "tests/unit tests/functional tests/iter77 --ignore=tests/functional/strategies -m 'not slow and not performance and not live and not trading and not websocket' --timeout=300 -n 2 -q",
+    "backtrader_strategies": "tests/functional/strategies -m 'not performance and not live and not trading and not websocket' --timeout=300 -n 4 -q",
+    "runtime": "runtime/tests, -p no:timeout",
+    "contracts": "tests, -p no:timeout",
+    "sdk_consumers": [
+      "tests/integration/test_iter63_gateway_qualified_order_process.py",
+      "tests/integration/test_iter63_gateway_strategy_client.py",
+      "tests/integration/test_runtime_operator_windows_lifecycle.py",
+      "tests/integration/test_runtime_service_composition.py",
+      "tests/unit/test_iter63_gateway_strategy_config.py",
+      "tests/unit/test_iter65_legacy_session_constructor_retirement.py",
+      "tests/unit/test_iter65_legacy_session_retirement.py"
+    ]
+  }
+}
