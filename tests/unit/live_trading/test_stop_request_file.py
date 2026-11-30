@@ -21,7 +21,9 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.run_control import STOP_REQUEST_FILE_SCHEMA, STOP_REQUEST_SOURCE, StopRequestFileSource, stop_on_terminate
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control import STOP_REQUEST_FILE_SCHEMA, STOP_REQUEST_SOURCE, StopRequestFileSource, stop_on_terminate
 
 RUN_ID = str(uuid.uuid4())
 STRATEGY_UUID = str(uuid.uuid4())
@@ -216,8 +218,12 @@ class _FakeCerebro:
         self._run_active = active
         self.stops = 0
 
-    def runstop(self):
+    def request_stop(self):
         self.stops += 1
+        return True
+
+    def create_stop_request(self):
+        return self.request_stop
 
 
 def _wait_stops(cerebro, timeout=3.0):
@@ -287,7 +293,5 @@ def test_a_request_before_the_run_opens_is_latched_like_a_signal(tmp_path):
         stop_request_strategy_uuid=STRATEGY_UUID,
         stop_request_run_id=RUN_ID,
     ):
-        time.sleep(0.5)
-        assert cerebro.stops == 0  # runstop() before the scope would be lost
-        cerebro._run_active = True
+        # request_stop is a public latch and can be delivered before run().
         assert _wait_stops(cerebro) == 1

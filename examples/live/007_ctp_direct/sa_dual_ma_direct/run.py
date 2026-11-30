@@ -36,7 +36,12 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import backtrader as bt
-from backtrader.run_control import DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, stop_on_terminate
+from bt_api_runtime.run_control import (
+    DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, compute_stop_budget, stop_on_terminate,
+)
+from backtrader.brokers.btapibroker.run_status import (
+    get_run_data_state, get_run_facts, get_run_stop_parameters,
+)
 from backtrader.brokers.btapi_state import LiveStateError, load_identity
 import yaml
 
@@ -402,13 +407,13 @@ def run_with_timeout(cerebro, seconds, termination):
     """Run until ``seconds`` pass (0: no limit) or a SIGTERM arrives; both stop gracefully.
 
     ``termination`` (``stop_on_terminate``) turns SIGTERM, and SIGBREAK on Windows,
-    into ``cerebro.runstop()`` while the run lasts, so the Broker's stop path runs
+    into ``cerebro.request_stop()`` while the run lasts, so the Broker's stop path runs
     (README, "停止"). SIGINT (Ctrl+C) is unchanged.
     """
     with termination:
         if float(seconds) <= 0:
             return cerebro.run()
-        timer = threading.Timer(float(seconds), cerebro.runstop)
+        timer = threading.Timer(float(seconds), cerebro.create_stop_request())
         timer.daemon = True
         timer.start()
         try:
@@ -564,8 +569,9 @@ def main(argv=None):
             if args.heartbeat_interval is None
             else args.heartbeat_interval
         ),
-        broker=broker,
-        feeds=feeds,
+        facts_provider=lambda: get_run_facts(broker),
+        data_state_provider=lambda: get_run_data_state(feeds),
+        stop_budget=compute_stop_budget(**get_run_stop_parameters(broker)),
         stop_request_provider=termination.request_state,
     )
     contract.start()

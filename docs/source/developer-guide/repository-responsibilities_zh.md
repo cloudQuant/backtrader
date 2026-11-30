@@ -1,5 +1,9 @@
 ﻿# 仓库目录与文件职责规范
 
+> **2026-11-30 新目标（计划中）**：回测不使用策略持久状态；现有 `_strategy_state` 拟迁入 `bt_api_runtime`，使用该状态的实盘路径显式装配 Runtime。下方现状记录仍描述当前源码，迁移未实施、未验收。具体见[策略状态迁移 Runtime 方案](../../_internal/opts/requirements/迭代77-实盘代码分层收敛/策略状态迁移Runtime方案.md)。
+
+> 2026-11-30 用户追加决定：`backtrader/run_control` 拆入 Cerebro（公开停止与运行状态）、Broker（事实、Feed 状态和停止参数投影）以及可选 Runtime（信号、停止文件、心跳、进程身份、写锁及摘要）。策略进程可显式加载 Runtime 运行保障；默认回测和基础 Direct 保持无隐式 Runtime。此项开发中，旧路径将删除，全部开发完成后统一验收；下方同日较早记录为历史基线。
+
 > 2026-11-30 迭代 77 整体重构：旧 `execution/`、`factor_execution/`、`live_state/`、`live_trading/`、`service/` 包退役；Broker/Store/Feed 直接持有实际适配。通用目录状态在 `_strategy_state/`，实盘本地状态在 `brokers/btapi_state/`，因子适配在 `brokers/btapi_factor/`，通知 journal 在 `brokers/btapibroker/`，运行保障在公共 `run_control/`。两类 Session 实现迁入可选 Runtime `backtrader_sessions`，BT `brokers.btapi_sessions` 提供公开端口与框架校验。此为进行中的实际开发，统一验收尚未完成；下方带日期记录保留历史路径。详见[整体迁移方案](../../_internal/opts/requirements/迭代77-实盘代码分层收敛/多组件迁移方案.md)。
 
 > 2026-11-30 迭代 77 本轮：通用策略目录身份、序号、原子写入、锁与审计的唯一实现归 `backtrader/_strategy_state`（L0）；`live_state` 保留交易绑定、未决状态和恢复生命周期。`backtrader/account_book.py` 持有框架消费端口、规范异常与财务不可用投影，SDK 继续拥有账户快照事实与估值工作流。账户视图绑定按具体 run/session 所有权解除，不关闭借入 reader 或未确认释放的资源。用户已批准函数化设计与破坏式 API/MRO 迁移；开发与测试进度见[实施与验收记录](../../_internal/opts/requirements/迭代77-实盘代码分层收敛/实施与验收记录-2026-11-30.md)，局部验证不代表整期或账户签收。

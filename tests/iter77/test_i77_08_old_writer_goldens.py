@@ -26,8 +26,10 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.run_control.run_status import STATUS_KEYS, STATUS_SCHEMA, SUMMARY_SCHEMA, read_run_status
-from backtrader.run_control.stop_request_file import STOP_REQUEST_FILE_SCHEMA
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control.run_status import STATUS_KEYS, STATUS_SCHEMA, SUMMARY_SCHEMA, read_run_status
+from bt_api_runtime.run_control.stop_request_file import STOP_REQUEST_FILE_SCHEMA
 
 GOLDENS = Path(__file__).resolve().parent / "goldens" / "v1"
 
@@ -138,7 +140,7 @@ def test_mutated_schema_fails_closed_on_current_reader(tmp_path: Path) -> None:
     document["schema"] = "bt_api_run_status/v999"
     path = tmp_path / "run_status.json"
     path.write_text(json.dumps(document), encoding="utf-8")
-    from backtrader.run_control.run_status import RunStatusError, read_run_status
+    from bt_api_runtime.run_control.run_status import RunStatusError, read_run_status
 
     with pytest.raises(RunStatusError):
         read_run_status(path)

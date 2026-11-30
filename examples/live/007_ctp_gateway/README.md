@@ -1,5 +1,7 @@
 ﻿# 007 — CTP SimNow 实盘示例（Gateway 模式）
 
+> 迭代 77：这些模板显式启用 `bt_api_runtime.run_control` 运行保障，要求 Runtime 0.3.0 与 Backtrader >=2.1.0,<3。心跳、停止文件和信号接收归 Runtime；Broker 提供只读快照，Cerebro 提供 `request_stop()`。基础 Direct 自身仍无 Runtime 强制依赖；模板启用保障后缺包应明确失败。旧 `backtrader.run_control` 已退役，无兼容入口。
+
 原 `examples/live/007_ctp` 中的 **Gateway 模式**实盘策略（11 个 `*_gateway/` 文件夹），已按迭代 62 拆分计划与 Direct 直连版本拆分为独立目录：
 
 - 回测版本：[`examples/backtest/007_ctp`](../../backtest/007_ctp/README.md)

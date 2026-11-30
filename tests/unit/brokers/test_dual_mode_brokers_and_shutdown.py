@@ -33,7 +33,6 @@ from backtrader.feeds import (
 )
 from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
-from backtrader.run_control.run_status import EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS, EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, exit_code_for
 from backtrader.stores import (
     BaseBtApiStore,
     BtApiStore,
@@ -328,25 +327,25 @@ def test_s03a_s03b_pass_and_algo_parent_dispatch_preconditions(tmp_path, order_k
             {"status": "PASS", "gateway_working_orders": {"unresolved_working_orders": 0}},
             "gateway",
             "STOPPED",
-            EXIT_STOPPED,
+            0,
         ),
         (
             {"status": "PASS", "gateway_working_orders": {"unresolved_working_orders": 2}},
             "gateway",
             "STOPPED_WITH_WORKING_ORDERS",
-            EXIT_STOPPED_WITH_WORKING_ORDERS,
+            3,
         ),
         (
             {"status": "INCOMPLETE", "gateway_working_orders": {"unresolved_working_orders": 0}},
             "gateway",
             "UNKNOWN",
-            EXIT_UNEXPECTED,
+            1,
         ),
         (
             {"status": "FAIL", "gateway_working_orders": {"unresolved_working_orders": 0}},
             "gateway",
             "UNKNOWN",
-            EXIT_UNEXPECTED,
+            1,
         ),
         (
             {
@@ -357,7 +356,7 @@ def test_s03a_s03b_pass_and_algo_parent_dispatch_preconditions(tmp_path, order_k
             },
             "gateway",
             "STOPPED",
-            EXIT_STOPPED,
+            0,
         ),
         (
             {
@@ -368,49 +367,52 @@ def test_s03a_s03b_pass_and_algo_parent_dispatch_preconditions(tmp_path, order_k
             },
             "gateway",
             "UNKNOWN",
-            EXIT_UNEXPECTED,
+            1,
         ),
         (
             {"status": "STOPPED_WITH_WRITE_IN_FLIGHT", "write_in_flight": True},
             "gateway",
             "STOPPED_WITH_WRITE_IN_FLIGHT",
-            EXIT_STOPPED_WITH_WRITE_IN_FLIGHT,
+            4,
         ),
         (
             {"status": "STOPPED"},
             "direct",
             "STOPPED",
-            EXIT_STOPPED,
+            0,
         ),
         (
             {"status": "STOPPED_WITH_WORKING_ORDERS", "unresolved_working_orders": 1},
             "direct",
             "STOPPED_WITH_WORKING_ORDERS",
-            EXIT_STOPPED_WITH_WORKING_ORDERS,
+            3,
         ),
         (
             {"status": "STOPPED_WITH_WRITE_IN_FLIGHT"},
             "direct",
             "STOPPED_WITH_WRITE_IN_FLIGHT",
-            EXIT_STOPPED_WITH_WRITE_IN_FLIGHT,
+            4,
         ),
         (
             {"status": "BLOCKED"},
             "direct",
             "BLOCKED",
-            EXIT_BLOCKED,
+            2,
         ),
         (
             {"status": "UNPROVEN_STATE"},
             "direct",
             "UNKNOWN",
-            EXIT_UNEXPECTED,
+            1,
         ),
     ],
 )
 def test_s10_unified_shutdown_summary_and_exit_codes(
     raw_summary, mode, expected_status, expected_exit
 ):
+    pytest.importorskip("bt_api_runtime.run_control")
+    from bt_api_runtime.run_control import exit_code_for
+
     normalized = normalize_shutdown_summary(raw_summary, mode=mode)
     assert normalized is not None
     assert normalized["status"] == expected_status

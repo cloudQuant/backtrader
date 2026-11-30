@@ -1,0 +1,31 @@
+{
+  "status": "LOCAL_VERIFIED_REVIEW_PENDING",
+  "date": "2026-11-30",
+  "candidate": {
+    "backtrader": "2.1.0",
+    "bt_api_runtime": "0.3.0"
+  },
+  "compatibility": "旧 Python run_control 路径退役；持久文件 schema 不变",
+  "modules": {
+    "backtrader.run_control.graceful_stop": "bt_api_runtime.run_control.graceful_stop",
+    "backtrader.run_control.stop_request_file": "bt_api_runtime.run_control.stop_request_file",
+    "backtrader.run_control.run_status": "bt_api_runtime.run_control.run_status（通用部分）；Broker 部分见下面符号映射",
+    "backtrader.run_control": "bt_api_runtime.run_control（通用公开导出）；旧包彻底删除"
+  },
+  "symbols": {
+    "RunStatusWriter": "bt_api_runtime.run_control.RunStatusWriter；broker/feeds 改为纯数据回调",
+    "RunFacts / RunConclusion / RunStatusError": "bt_api_runtime.run_control",
+    "compute_stop_budget / derive_outcome / exit_code_for / read_run_status": "bt_api_runtime.run_control",
+    "direct_run_facts / gateway_run_facts": "backtrader.brokers.btapibroker.run_status；返回只读 Mapping",
+    "broker_run_facts": "backtrader.brokers.btapibroker.run_status.get_run_facts",
+    "direct_stop_budget": "compute_stop_budget(**get_run_stop_parameters(broker))；旧组合函数删除",
+    "_feed_data_state / _data_document 的 BT 读取": "backtrader.brokers.btapibroker.run_status.get_run_data_state",
+    "_deliver_pending / _run_active 轮询": "删除；Cerebro.request_stop / create_stop_request / is_running 持有运行状态与锁存",
+    "read_process_identity": "Runtime 复用 supervision POSIX/Windows adapter；不复制 OS 身份逻辑",
+    "FileLock / atomic_write_json / read_json": "Runtime run_control._file_io；复用 shared atomic，writer 显式启用 Windows 有界重试"
+  },
+  "deferred_limits": [
+    "多进程优化不传播停止位或取消已提交 Pool 任务",
+    "实际 Windows 与 SimNow 尚未验收"
+  ]
+}

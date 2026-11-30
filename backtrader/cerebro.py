@@ -481,11 +481,13 @@ class Cerebro(
         self._exactbars = 0
         # ``runstop`` may be called by a Timer or another thread while the
         # engine is running.  The event publishes that request safely; the
-        # lock defines the start/end boundary so stop requests made between
-        # runs cannot leak into a later run.
+        # lock defines the start/end boundary. Legacy runstop is active-only;
+        # request_stop can explicitly latch a request for the next run.
         self._event_stop = _RunStopEvent()
         self._runstop_lock = threading.RLock()
         self._run_active = False
+        self._pending_stop = False
+        self._public_stop_requested = False
         self._run_scope_token = 0
         self._run_scope_owner = None
         self._external_channel_token = None
@@ -713,6 +715,9 @@ class Cerebro(
         """
         token = self._open_run_scope()
         try:
+            with self._runstop_lock:
+                if self._public_stop_requested:
+                    return []
             predata = self.p.optdatas and self._dopreload and self._dorunonce
             return self.runstrategies(iterstrat, predata=predata)
         finally:
@@ -725,7 +730,11 @@ class Cerebro(
         from being pickled to subprocesses
         """
 
-        rv = vars(self).copy()
+        with self._runstop_lock:
+            rv = vars(self).copy()
+            # An active run's stop belongs to this process only. An idle
+            # request is part of the copied object's next-run contract.
+            rv["_pending_stop"] = False if self._run_active else self._pending_stop
         if "runstrats" in rv:
             del rv["runstrats"]
         # ``threading.Event`` and ``RLock`` are intentionally process-local.
@@ -733,6 +742,7 @@ class Cerebro(
         rv.pop("_event_stop", None)
         rv.pop("_runstop_lock", None)
         rv["_run_active"] = False
+        rv["_public_stop_requested"] = False
         rv["_run_scope_owner"] = None
         rv.pop("_external_channel_token", None)
         rv.pop("_external_channel_runstrats", None)
@@ -753,6 +763,8 @@ class Cerebro(
         self._event_stop = _RunStopEvent()
         self._runstop_lock = threading.RLock()
         self._run_active = False
+        self._pending_stop = bool(state.get("_pending_stop", False))
+        self._public_stop_requested = False
         self._run_scope_token = 0
         self._run_scope_owner = None
         self._external_channel_token = None
@@ -854,6 +866,9 @@ class Cerebro(
             if self._live_bar_cohort is not None:
                 raise ValueError("live bar cohort has no Cerebro feeds")
             return []  # nothing can be run
+        with self._runstop_lock:
+            if self._public_stop_requested:
+                return []
         # Override standard parameters with passed kwargs
         pkeys = self.params._getkeys()
         for key, val in kwargs.items():
@@ -922,6 +937,15 @@ class Cerebro(
             # let's skip process "spawning"
             # Iterate through strategies
             for iterstrat in iterstrats:
+                # Stop before starting another sequential optimization group.
+                # Preserve legacy runstop's startup behavior for the first
+                # group; the public request may skip that group entirely.
+                with self._runstop_lock:
+                    stopped = self._event_stop and (
+                        bool(self.runstrats) or self._public_stop_requested
+                    )
+                if stopped:
+                    break
                 # Run strategy
                 runstrat = self.runstrategies(iterstrat)
                 # Add running strategy to running strategy list
@@ -964,7 +988,7 @@ class Cerebro(
         # If not optimization parameters
         if not self._dooptimize:
             # avoid a list of list for regular cases
-            return self.runstrats[0]
+            return self.runstrats[0] if self.runstrats else []
 
         return self.runstrats
 

@@ -12,11 +12,22 @@ _MODE_EXPORTS = {
     "DirectBtApiBroker": "..direct_btapi_broker",
     "GatewayBtApiBroker": "..gateway_btapi_broker",
 }
+_OBSERVATION_EXPORTS = frozenset(
+    {
+        "direct_run_facts",
+        "gateway_run_facts",
+        "get_run_facts",
+        "get_run_stop_parameters",
+        "get_run_data_state",
+    }
+)
 
 
 def __getattr__(name):
     """Avoid a concrete-mode/package cycle during an independent module import."""
     module_name = _MODE_EXPORTS.get(name)
+    if name in _OBSERVATION_EXPORTS:
+        module_name = ".run_status"
     if module_name is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     value = getattr(_import_module(module_name, __name__), name)
@@ -25,7 +36,7 @@ def __getattr__(name):
 
 
 def __dir__():
-    return sorted(set(globals()) | set(_MODE_EXPORTS))
+    return sorted(set(globals()) | set(_MODE_EXPORTS) | _OBSERVATION_EXPORTS)
 
 
-__all__ = ["BaseBtApiBroker", "BtApiBroker", *_MODE_EXPORTS]
+__all__ = ["BaseBtApiBroker", "BtApiBroker", *_MODE_EXPORTS, *sorted(_OBSERVATION_EXPORTS)]

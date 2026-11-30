@@ -1,5 +1,7 @@
 ﻿# 007 — CTP SimNow 实盘示例（direct 直连）
 
+> 迭代 77：这些模板显式启用 `bt_api_runtime.run_control` 运行保障，要求 Runtime 0.3.0 与 Backtrader >=2.1.0,<3。心跳、停止文件和信号接收归 Runtime；Broker 提供只读快照，Cerebro 提供 `request_stop()`。基础 Direct 自身仍无 Runtime 强制依赖；模板启用保障后缺包应明确失败。旧 `backtrader.run_control` 已退役，无兼容入口。
+
 原 `examples/unified/007_ctp` 的实盘部分，回测部分在
 [`examples/backtest/007_ctp`](../../backtest/007_ctp/README.md)。每个策略一个文件夹，里面有
 `README.md`、`config.yaml`、`<name>_strategy.py` 和 `run.py`，不依赖其他目录的脚本，可以单独复制使用。
@@ -381,7 +383,7 @@ Gateway 示例同样声明 `calendars.root`：未声明时 live 启动在解析�
 
 - runtime 在 `run.py` 的登记参数之外传入 `--run-id <UUID>`，每次启动一个新的 run_id，与持久的策略 UUID 不同；
   缺省时 `run.py` 自己生成（手工启动时在 `state/run_status.json` 查看）。`--run-id` 不是 UUID 时按参数错误退出（2）。
-- `run.py` 在 Broker 建成后、`cerebro.run()` 之前启动 `backtrader.live_trading.RunStatusWriter`：
+- `run.py` 在 Broker 建成后、`cerebro.run()` 之前启动 `bt_api_runtime.run_control.RunStatusWriter`：
   独立心跳线程每 1 秒原子写一次 `state/run_status.json`；主循环每根 bar 只更新内存中的推进时间
   （`RunProgress` analyzer），逐 bar 路径不写文件。示例把阶段从 `INITIALIZING` 推进到 `LIVE`
   （策略循环开始），停止时写 `STOPPED` 并写最终摘要，进程按退出码结束。

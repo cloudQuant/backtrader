@@ -141,11 +141,56 @@ def test_registered_modules_are_classified(module):
     assert probe.is_live_module(module)
 
 
-def test_core_run_control_is_reported_separately():
-    assert not probe.is_live_module("backtrader.run_control.run_status")
-    assert probe.core_run_control_modules(["backtrader.run_control.run_status"]) == [
-        "backtrader.run_control.run_status"
+def test_explicit_runtime_run_control_is_reported_separately():
+    assert probe.is_live_module("bt_api_runtime.run_control.run_status")
+    assert probe.runtime_control_modules(["bt_api_runtime.run_control.run_status"]) == [
+        "bt_api_runtime.run_control.run_status"
     ]
+
+
+def test_runtime_is_optional_for_backtrader_and_direct_broker():
+    script = """
+import importlib.abc, sys
+class MissingRuntime(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == 'bt_api_runtime' or fullname.startswith('bt_api_runtime.'):
+            raise ModuleNotFoundError('runtime deliberately unavailable', name=fullname)
+sys.meta_path.insert(0, MissingRuntime())
+import backtrader
+from backtrader.brokers.direct_btapi_broker import DirectBtApiBroker
+assert DirectBtApiBroker() is not None
+assert not any(name == 'bt_api_runtime' or name.startswith('bt_api_runtime.') for name in sys.modules)
+try:
+    import bt_api_runtime.run_control
+except ModuleNotFoundError as exc:
+    assert exc.name == 'bt_api_runtime'
+else:
+    raise AssertionError('explicit optional Runtime unexpectedly available')
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script], cwd=REPO,
+        env=dict(os.environ, PYTHONPATH=str(REPO)), capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_retired_backtrader_run_control_is_not_importable():
+    assert not (REPO / "backtrader/run_control").exists()
+    script = """
+import importlib.util
+assert importlib.util.find_spec('backtrader.run_control') is None
+try:
+    import backtrader.run_control
+except ModuleNotFoundError as exc:
+    assert exc.name == 'backtrader.run_control'
+else:
+    raise AssertionError('retired run_control unexpectedly importable')
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script], cwd=REPO,
+        env=dict(os.environ, PYTHONPATH=str(REPO)), capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 @pytest.mark.parametrize("scenario", probe.SCENARIOS)

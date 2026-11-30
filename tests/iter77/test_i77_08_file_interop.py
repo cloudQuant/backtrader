@@ -14,8 +14,10 @@ from types import SimpleNamespace
 
 import pytest
 
-import backtrader.run_control.run_status as current_rs
-import backtrader.run_control.stop_request_file as current_stop
+pytest.importorskip("bt_api_runtime.run_control")
+
+import bt_api_runtime.run_control.run_status as current_rs
+import bt_api_runtime.run_control.stop_request_file as current_stop
 
 pytest.importorskip("bt_api_runtime")
 import bt_api_run_contracts as contracts

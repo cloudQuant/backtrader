@@ -42,9 +42,9 @@ LIVE_PREFIXES = (
     "backtrader.research.live_cohort",
     "backtrader.research.live_capacity",
 )
-# Framework-local run controls are reported separately, not classified as
-# SDK/live imports merely because they provide lifecycle utilities.
-CORE_RUN_CONTROL_PREFIXES = ("backtrader.run_control",)
+# Explicit Runtime run controls remain visible separately; Runtime modules
+# also count as live/SDK imports for the implicit-import gate.
+RUNTIME_CONTROL_PREFIXES = ("bt_api_runtime.run_control",)
 SCENARIOS = (
     "import",
     "empty_run",
@@ -68,9 +68,9 @@ def live_modules(modules):
     return sorted(name for name in modules if is_live_module(name))
 
 
-def core_run_control_modules(modules):
+def runtime_control_modules(modules):
     return sorted(name for name in modules if any(
-        name == prefix or name.startswith(prefix + ".") for prefix in CORE_RUN_CONTROL_PREFIXES
+        name == prefix or name.startswith(prefix + ".") for prefix in RUNTIME_CONTROL_PREFIXES
     ))
 
 
@@ -196,7 +196,7 @@ def main():
         ),
         "baseline_hits": baseline_hits,
         "new_hits": new_hits,
-        "core_run_control_hits": core_run_control_modules(sys.modules),
+        "runtime_control_hits": runtime_control_modules(sys.modules),
         "hits": sorted(set(baseline_hits) | set(new_hits)),
         "error": error,
     }

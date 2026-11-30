@@ -17,7 +17,9 @@ import time
 
 import pytest
 
-from backtrader.run_control import stop_on_terminate
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control import stop_on_terminate
 
 
 class _FakeCerebro:
@@ -25,8 +27,19 @@ class _FakeCerebro:
         self._run_active = active
         self.stops = 0
 
-    def runstop(self):
+    def request_stop(self):
         self.stops += 1
+        return True
+
+    def create_stop_request(self):
+        return self.request_stop
+
+
+def _wait_for(predicate, timeout=2.0):
+    deadline = time.monotonic() + timeout
+    while not predicate() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert predicate()
 
 
 def test_request_state_is_empty_before_any_request():
@@ -39,6 +52,7 @@ def test_a_non_signal_request_stops_an_active_run_and_records_its_source():
     cerebro = _FakeCerebro()
     with stop_on_terminate(cerebro) as termination:
         termination.request("stop_file")
+        _wait_for(lambda: cerebro.stops == 1)
         assert cerebro.stops == 1
         source, at = termination.request_state()
         assert source == "stop_file"
@@ -49,23 +63,19 @@ def test_only_the_first_request_is_recorded():
     cerebro = _FakeCerebro()
     with stop_on_terminate(cerebro) as termination:
         termination.request("stop_file", signal=False)
+        _wait_for(lambda: cerebro.stops == 1)
         first = termination.request_state()
-        time.sleep(0.01)
         termination.request("internal")
+        _wait_for(lambda: cerebro.stops == 2)
         assert termination.request_state() == first
         assert cerebro.stops == 2  # the later request still repeats the request
 
 
-def test_a_request_before_the_run_opens_is_delivered_when_it_opens():
+def test_a_request_before_the_run_opens_is_latched():
     cerebro = _FakeCerebro(active=False)
     with stop_on_terminate(cerebro) as termination:
         termination.request("stop_file")
-        time.sleep(0.15)
-        assert cerebro.stops == 0  # runstop() before the run scope would be lost
-        cerebro._run_active = True
-        deadline = time.monotonic() + 2.0
-        while cerebro.stops == 0 and time.monotonic() < deadline:
-            time.sleep(0.01)
+        _wait_for(lambda: cerebro.stops == 1)
         assert cerebro.stops == 1
         assert termination.request_state()[0] == "stop_file"
 
@@ -73,6 +83,7 @@ def test_a_request_before_the_run_opens_is_delivered_when_it_opens():
 def test_an_unknown_source_collapses_to_a_finite_code():
     with stop_on_terminate(_FakeCerebro()) as termination:
         termination.request("0 123456 password")
+        _wait_for(lambda: termination.source is not None)
         assert termination.request_state()[0] == "internal"
 
 
@@ -82,13 +93,14 @@ def test_a_signal_records_its_name_and_time():
     cerebro = _FakeCerebro()
     with stop_on_terminate(cerebro) as termination:
         signal.raise_signal(signal.SIGTERM)
+        _wait_for(lambda: termination.count == 1)
         assert termination.count == 1 and termination.received == "SIGTERM"
         source, at = termination.request_state()
         assert source == "SIGTERM" and at.endswith("+00:00")
 
 
 def test_the_status_writer_reads_the_request_through_the_provider(tmp_path):
-    from backtrader.run_control import RunStatusWriter, read_run_status
+    from bt_api_runtime.run_control import RunStatusWriter, read_run_status
     import uuid
 
     directory = tmp_path / "strategy"
@@ -104,10 +116,12 @@ def test_the_status_writer_reads_the_request_through_the_provider(tmp_path):
     )
     writer.start()
     try:
-        termination.request("stop_file")
-        writer._write_status()
-        document = read_run_status(writer.path)
-        assert document["stop_source"] == "stop_file"
-        assert document["stop_requested_at_utc"] == termination.requested_at_utc
+        with termination:
+            termination.request("stop_file")
+            _wait_for(lambda: termination.source is not None)
+            writer._write_status()
+            document = read_run_status(writer.path)
+            assert document["stop_source"] == "stop_file"
+            assert document["stop_requested_at_utc"] == termination.requested_at_utc
     finally:
         writer.stop_heartbeat()

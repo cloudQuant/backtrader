@@ -74,9 +74,10 @@ def test_default_backtest_runs_without_importing_runtime(tmp_path):
     "failure,expected,exit_code", [(False, "STOPPED", 0), (True, "CRASHED", 1)]
 )
 def test_child_heartbeat_and_finish(tmp_path, failure, expected, exit_code):
+    pytest.importorskip("bt_api_runtime.run_control")
     result = _child(
         tmp_path,
-        "\n        import json, sys, time, uuid\n        from pathlib import Path\n        from backtrader.run_control import RunStatusWriter, read_run_status\n        root, fail = Path(sys.argv[1]), sys.argv[2] == 'True'\n        writer = RunStatusWriter(root, run_id=str(uuid.uuid4()), strategy_uuid=str(uuid.uuid4()),\n                                 heartbeat_interval_s=0.05)\n        writer.start()\n        first = read_run_status(writer.path)['heartbeat_sequence']\n        deadline = time.monotonic() + 5\n        while time.monotonic() < deadline:\n            if read_run_status(writer.path)['heartbeat_sequence'] > first: break\n            time.sleep(.01)\n        else: raise AssertionError('heartbeat did not advance')\n        error = None\n        try:\n            if fail: raise ValueError('test failure')\n        except ValueError as exc:\n            error = exc\n        finally:\n            conclusion = writer.finish(broker_summary={'status': 'STOPPED'}, exception=error)\n        print(json.dumps({'outcome': conclusion.outcome, 'exit_code': conclusion.exit_code,\n                          'summary_written': conclusion.summary_written}))\n    ",
+        "\n        import json, sys, time, uuid\n        from pathlib import Path\n        from bt_api_runtime.run_control import RunStatusWriter, read_run_status\n        root, fail = Path(sys.argv[1]), sys.argv[2] == 'True'\n        writer = RunStatusWriter(root, run_id=str(uuid.uuid4()), strategy_uuid=str(uuid.uuid4()),\n                                 heartbeat_interval_s=0.05)\n        writer.start()\n        first = read_run_status(writer.path)['heartbeat_sequence']\n        deadline = time.monotonic() + 5\n        while time.monotonic() < deadline:\n            if read_run_status(writer.path)['heartbeat_sequence'] > first: break\n            time.sleep(.01)\n        else: raise AssertionError('heartbeat did not advance')\n        error = None\n        try:\n            if fail: raise ValueError('test failure')\n        except ValueError as exc:\n            error = exc\n        finally:\n            conclusion = writer.finish(broker_summary={'status': 'STOPPED'}, exception=error)\n        print(json.dumps({'outcome': conclusion.outcome, 'exit_code': conclusion.exit_code,\n                          'summary_written': conclusion.summary_written}))\n    ",
         tmp_path,
         failure,
     )
@@ -97,9 +98,25 @@ def test_child_heartbeat_and_finish(tmp_path, failure, expected, exit_code):
 
 @pytest.mark.skipif(os.name != "posix", reason="requires a catchable POSIX SIGTERM")
 def test_signal_before_run_active_is_latched_in_child(tmp_path):
+    pytest.importorskip("bt_api_runtime.run_control")
     result = _child(
         tmp_path,
-        "\n        import os, signal, time\n        from backtrader.run_control import stop_on_terminate\n        class Run:\n            _run_active = False\n            stops = 0\n            def runstop(self): self.stops += 1\n        run = Run()\n        with stop_on_terminate(run) as stop:\n            os.kill(os.getpid(), signal.SIGTERM)\n            assert stop.source == 'SIGTERM' and run.stops == 0\n            run._run_active = True\n            deadline = time.monotonic() + 3\n            while not run.stops and time.monotonic() < deadline: time.sleep(.01)\n            assert run.stops == 1 and stop.count == 1\n    ",
+        """
+        import os, signal, time
+        from bt_api_runtime.run_control import stop_on_terminate
+        class Run:
+            stops = 0
+            def request_stop(self):
+                self.stops += 1
+                return True
+            def create_stop_request(self): return self.request_stop
+        run = Run()
+        with stop_on_terminate(run) as stop:
+            os.kill(os.getpid(), signal.SIGTERM)
+            deadline = time.monotonic() + 3
+            while not run.stops and time.monotonic() < deadline: time.sleep(.01)
+            assert stop.source == 'SIGTERM' and run.stops == 1 and stop.count == 1
+        """,
     )
     assert result.returncode == 0, result.stderr
 
@@ -118,9 +135,38 @@ def test_live_state_run_lock_rejects_second_process(tmp_path):
     assert result.stdout.strip() == "live_run_active"
 
 
+def test_fake_direct_lifecycle_does_not_implicitly_import_runtime(tmp_path):
+    pytest.importorskip("bt_api_py")
+    result = _child(
+        tmp_path,
+        """
+        import importlib.abc, sys
+        class RuntimeForbidden(importlib.abc.MetaPathFinder):
+            def find_spec(self, fullname, path=None, target=None):
+                if fullname == 'bt_api_runtime' or fullname.startswith('bt_api_runtime.'):
+                    raise RuntimeError('unexpected Runtime import: ' + fullname)
+        sys.meta_path.insert(0, RuntimeForbidden())
+        import backtrader as bt
+        from pathlib import Path
+        from tests.unit.brokers.direct._fakes import Env
+        env = Env(Path(sys.argv[1]))
+        broker = env.start(first_init=True)
+        broker.buy(env.strategy, env.feed, 1, price=3500.0,
+                   exectype=bt.Order.Limit, offset='open')
+        assert len(env.api.place_calls) == 1
+        broker.stop()
+        env.close()
+        assert not any(k == 'bt_api_runtime' or k.startswith('bt_api_runtime.') for k in sys.modules)
+    """,
+        tmp_path,
+    )
+    assert result.returncode == 0, result.stderr
+
+
 @pytest.mark.skipif(os.name != "posix", reason="requires a catchable POSIX SIGTERM")
-def test_fake_direct_child_lifecycle_forbids_runtime_import(tmp_path):
-    """Reuse the real Cerebro/direct-Broker fake fixture with a Runtime import guard."""
+def test_fake_direct_child_lifecycle_with_explicit_runtime(tmp_path):
+    """The process explicitly opts into Runtime's writer and termination adapter."""
+    pytest.importorskip("bt_api_runtime.run_control")
     import queue
     import signal
     import threading
@@ -130,15 +176,7 @@ def test_fake_direct_child_lifecycle_forbids_runtime_import(tmp_path):
     from tests.unit.live_trading.test_run_contract_process import _CHILD
 
     script = tmp_path / "direct_child.py"
-    guard = textwrap.dedent("""
-        import importlib.abc, sys
-        class RuntimeForbidden(importlib.abc.MetaPathFinder):
-            def find_spec(self, fullname, path=None, target=None):
-                if fullname == 'bt_api_runtime' or fullname.startswith('bt_api_runtime.'):
-                    raise RuntimeError('unexpected Runtime import: ' + fullname)
-        sys.meta_path.insert(0, RuntimeForbidden())
-    """)
-    script.write_text(guard + _CHILD, encoding="utf-8")
+    script.write_text(_CHILD, encoding="utf-8")
     run_dir = tmp_path / "run"
     run_dir.mkdir()
     env = dict(os.environ)

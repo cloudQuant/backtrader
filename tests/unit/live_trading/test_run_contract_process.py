@@ -28,7 +28,9 @@ import threading
 
 import pytest
 
-from backtrader.run_control import read_run_status
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control import read_run_status
 
 pytestmark = pytest.mark.skipif(
     sys.platform == "win32" or not hasattr(signal, "SIGTERM"),
@@ -45,7 +47,8 @@ _CHILD = textwrap.dedent("""
     from pathlib import Path
 
     import backtrader as bt
-    from backtrader.run_control import RunStatusWriter, stop_on_terminate
+    from bt_api_runtime.run_control import RunStatusWriter, compute_stop_budget, stop_on_terminate
+    from backtrader.brokers.btapibroker.run_status import get_run_facts, get_run_stop_parameters
     from tests.unit.brokers.direct._fakes import Env, order_event
 
     run_dir = Path(sys.argv[1])
@@ -110,7 +113,8 @@ _CHILD = textwrap.dedent("""
     contract = RunStatusWriter(
         env.strategy_dir,
         run_id=str(uuid.uuid4()),
-        broker=broker,
+        facts_provider=lambda: get_run_facts(broker),
+        stop_budget=compute_stop_budget(**get_run_stop_parameters(broker)),
         stop_request_provider=termination.request_state,
     )
     contract.start()

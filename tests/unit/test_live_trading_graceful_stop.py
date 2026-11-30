@@ -26,7 +26,9 @@ import time
 
 import pytest
 
-from backtrader.run_control import TerminateStop, stop_on_terminate
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control import TerminateStop, stop_on_terminate
 
 pytestmark = pytest.mark.skipif(
     sys.platform == "win32" or not hasattr(signal, "SIGTERM"),
@@ -41,8 +43,19 @@ class _FakeCerebro:
         self._run_active = active
         self.stops = 0
 
-    def runstop(self):
+    def request_stop(self):
         self.stops += 1
+        return True
+
+    def create_stop_request(self):
+        return self.request_stop
+
+
+def _wait_for(predicate, timeout=2.0):
+    deadline = time.monotonic() + timeout
+    while not predicate() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert predicate()
 
 
 @pytest.fixture
@@ -67,8 +80,10 @@ def test_sigterm_requests_runstop_and_the_previous_handler_is_restored(sentinel_
         assert "SIGTERM" in termination.installed
         assert signal.getsignal(signal.SIGINT) is sigint  # SIGINT untouched
         signal.raise_signal(signal.SIGTERM)
+        _wait_for(lambda: cerebro.stops == 1 and termination.count == 1)
         assert (cerebro.stops, termination.received, termination.count) == (1, "SIGTERM", 1)
         signal.raise_signal(signal.SIGTERM)  # a second one only repeats the request
+        _wait_for(lambda: cerebro.stops == 2 and termination.count == 2)
         assert (cerebro.stops, termination.count) == (2, 2)
     assert signal.getsignal(signal.SIGTERM) is handler
     assert calls == []
@@ -91,30 +106,23 @@ def test_nothing_is_installed_off_the_main_thread(sentinel_handler):
     assert result == {"installed": (), "handler": handler}
 
 
-def test_a_signal_before_the_run_opens_is_delivered_when_it_opens(sentinel_handler):
+def test_a_signal_before_the_run_opens_requests_a_latched_stop(sentinel_handler):
     cerebro = _FakeCerebro(active=False)
     with stop_on_terminate(cerebro) as termination:
         signal.raise_signal(signal.SIGTERM)
-        time.sleep(0.2)
-        assert cerebro.stops == 0  # runstop() would be ignored before the run
-        cerebro._run_active = True
-        deadline = time.monotonic() + 2.0
-        while cerebro.stops == 0 and time.monotonic() < deadline:
-            time.sleep(0.01)
+        _wait_for(lambda: cerebro.stops == 1)
         assert cerebro.stops == 1
         assert termination.received == "SIGTERM"
 
 
-def test_a_latched_signal_is_dropped_when_the_context_closes_first(sentinel_handler):
+def test_a_signal_is_delivered_when_the_context_closes(sentinel_handler):
     cerebro = _FakeCerebro(active=False)
     with stop_on_terminate(cerebro):
         signal.raise_signal(signal.SIGTERM)
-    cerebro._run_active = True
-    time.sleep(0.2)
-    assert cerebro.stops == 0
+    assert cerebro.stops == 1
 
 
-def test_an_object_without_runstop_is_refused():
+def test_an_object_without_request_stop_is_refused():
     with pytest.raises(TypeError):
         TerminateStop(object())
 
@@ -122,7 +130,7 @@ def test_an_object_without_runstop_is_refused():
 _CHILD = textwrap.dedent("""
     import datetime, json, signal, time
     import backtrader as bt
-    from backtrader.run_control import stop_on_terminate
+    from bt_api_runtime.run_control import stop_on_terminate
 
     class LiveFeed(bt.feeds.DataBase):
         def islive(self):

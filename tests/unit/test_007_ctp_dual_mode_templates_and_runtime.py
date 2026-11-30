@@ -5,6 +5,7 @@ Evidence level: UNIT + STATIC + CLI_DRY_RUN (zero network calls, zero real accou
 
 from __future__ import annotations
 
+import ast
 import importlib.util
 import json
 import os
@@ -16,7 +17,6 @@ import pytest
 import yaml
 
 from backtrader.brokers.btapibroker.base_btapi_broker import normalize_shutdown_summary
-from backtrader.run_control.run_status import EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS, EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, exit_code_for
 from backtrader.stores import LiveCompositionError, validate_live_config
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +31,31 @@ def _load_gateway_runner_module():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+@pytest.mark.parametrize(
+    "runner_path",
+    sorted(EXAMPLES_007_DIRECT.glob("*/run.py"))
+    + [EXAMPLES_007_GATEWAY / "gateway_client_runner.py"],
+)
+def test_run_timer_captures_run_scoped_stop_callback(runner_path):
+    tree = ast.parse(runner_path.read_text(encoding="utf-8"))
+    timers = [
+        node for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "threading"
+        and node.func.attr == "Timer"
+    ]
+    assert len(timers) == 1
+    callback = timers[0].args[1]
+    assert isinstance(callback, ast.Call)
+    assert not callback.args and not callback.keywords
+    assert isinstance(callback.func, ast.Attribute)
+    assert isinstance(callback.func.value, ast.Name)
+    assert callback.func.value.id == "cerebro"
+    assert callback.func.attr == "create_stop_request"
 
 
 def test_s12_all_22_007_ctp_templates_declare_explicit_mode_and_validate():
@@ -116,6 +141,11 @@ def test_s12_gateway_runner_rejects_missing_mode_and_delegates_shutdown_summary(
 
 
 def test_s12_direct_and_gateway_dry_run_cli_and_runtime_supervision_contract(tmp_path):
+    pytest.importorskip("bt_api_runtime.run_control")
+    from bt_api_runtime.run_control.run_status import (
+        EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS,
+        EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, exit_code_for,
+    )
     sub_env = {**os.environ, "PYTHONPATH": str(REPO_ROOT)}
     # 1. Gateway runner --dry-run succeeds offline with exit code 0
     gw_res = subprocess.run(

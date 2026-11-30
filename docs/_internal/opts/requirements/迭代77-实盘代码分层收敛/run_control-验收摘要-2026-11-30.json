@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-30",
+  "scope": "run_control 拆分至 Cerebro、Broker、Runtime",
+  "status": "LOCAL_VERIFIED_REVIEW_PENDING",
+  "versions": {
+    "backtrader": "2.1.0",
+    "runtime": "0.3.0",
+    "contracts": "0.2.0"
+  },
+  "checks": {
+    "bt_fast": {
+      "tests": 5135,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7,
+      "passed": 5128,
+      "xml": "/tmp/iter77-run-control-fast-final.xml"
+    },
+    "strategies": {
+      "tests": 1278,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1278,
+      "xml": "/tmp/iter77-run-control-strategies-final.xml"
+    },
+    "runtime": {
+      "tests": 726,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 725,
+      "xml": "/tmp/iter77-run-control-runtime-final.xml"
+    },
+    "sdk": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 66,
+      "xml": "/tmp/iter77-run-control-sdk-final.xml"
+    },
+    "package-core-default": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 16,
+      "xml": "/tmp/i77-final-sealed-MONusT/installed-core-default.xml"
+    },
+    "package-core-light": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 16,
+      "xml": "/tmp/i77-final-sealed-MONusT/installed-core-light.xml"
+    },
+    "package-sdk-default": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 106,
+      "xml": "/tmp/i77-final-sealed-MONusT/installed-sdk-default.xml"
+    },
+    "package-sdk-light": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 106,
+      "xml": "/tmp/i77-final-sealed-MONusT/installed-sdk-light.xml"
+    }
+  },
+  "artifacts": {
+    "bt-sdist-wheel/back_trader_python-2.1.0-py3-none-any.whl": "71647d5a7e184666ae696c2ba4d8c07f7dcaafd74c4bb9179e2f2a685499e5a2",
+    "runtime-final-sdist-wheel/bt_api_runtime-0.3.0-py3-none-any.whl": "ff6b3d8f67c5675ebcfd165732deea12155acf45eb8f9ebfedc2ea555b6fdd90",
+    "runtime-final/bt_api_runtime-0.3.0-py3-none-any.whl": "9928fc190de38f1cccea06667afd5f2ab757a6e89eb8051f9605ec6d3ceb2b2d",
+    "runtime-final/bt_api_runtime-0.3.0.tar.gz": "776542f7bb9d0e914af8c2985efb308e4e4a700bb20c6804b848aedb04e0a959",
+    "wheelhouse/back_trader_python-2.1.0-py3-none-any.whl": "918636f79d59dd9cce933568e0233e3f4f3a54ff998f3f5bb9c3e2e694a58c18",
+    "wheelhouse/back_trader_python-2.1.0.tar.gz": "8af437e84b4ef687f038aac0611591e1dde54db9d3fe48cfb1628862bbcde9f0",
+    "wheelhouse/bt_api_base-0.16.0.dev64-py3-none-any.whl": "87022c7cef6f4183f4a2ea320ec54994630b7e617eee1e774d6af97e427a38e5",
+    "wheelhouse/bt_api_py-0.16.0.dev64-py3-none-any.whl": "641d4ae6c903e6fae220562bdea98416c30cacc5198b539c9820e65e7eb33dec",
+    "wheelhouse/bt_api_run_contracts-0.2.0-py3-none-any.whl": "ebba6bc9dad7c7183564acd1cc43cf56e5a5b9ead678af249731ca252e812a71"
+  },
+  "limits": [
+    "Windows ACL/PowerShell 5.1 NOT_RUN",
+    "SimNow 30001/30011 NOT_RUN",
+    "最低Python矩阵 NOT_RUN",
+    "多进程优化不跨worker传播停止，也不取消已提交Pool任务",
+    "SDK另两项财务夹具 CAPABILITY_PLAN_MISMATCH 仍为外部未闭合项"
+  ],
+  "quality": {
+    "ruff": "PASS",
+    "target_black": "14 files PASS",
+    "mypy": "26 existing errors in 10 files, baseline-equivalent"
+  },
+  "commits": {
+    "backtrader": "PENDING",
+    "runtime": "278d2cc",
+    "sdk": "1877b397"
+  }
+}

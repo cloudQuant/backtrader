@@ -17,7 +17,7 @@ import pytest
 pytest.importorskip("bt_api_py", reason="direct mode needs the bt_api_py SDK DTOs")
 
 import backtrader as bt
-from backtrader.run_control import direct_run_facts
+from backtrader.brokers.btapibroker.run_status import direct_run_facts
 
 from ._fakes import SYMBOL, order_event
 
@@ -37,15 +37,15 @@ def test_publishable_facts_of_a_running_direct_broker(env):
     broker = env.start(first_init=True)
     _accepted(env, broker, "7301")
     facts = direct_run_facts(broker)
-    assert facts.active_order_count == 1
-    assert facts.write_block_reasons == ()  # proven: nothing blocks writes
-    assert facts.unknown_unresolved_count == 0
-    assert facts.last_error_code is None
+    assert facts["active_order_count"] == 1
+    assert facts["write_block_reasons"] == ()  # proven: nothing blocks writes
+    assert facts["unknown_unresolved_count"] == 0
+    assert facts["last_error_code"] is None
 
     broker._direct_global_block = "settlement_unconfirmed"
     blocked = direct_run_facts(broker)
-    assert blocked.write_block_reasons == ("settlement_unconfirmed",)
-    assert blocked.active_order_count == 1
+    assert blocked["write_block_reasons"] == ("settlement_unconfirmed",)
+    assert blocked["active_order_count"] == 1
 
 
 def test_a_contended_lock_yields_unknown_not_a_zero(env):
@@ -64,19 +64,19 @@ def test_a_contended_lock_yields_unknown_not_a_zero(env):
     try:
         assert holding.wait(5.0)
         facts = direct_run_facts(broker)
-        assert facts.active_order_count is None
-        assert facts.unknown_unresolved_count is None
-        assert facts.write_block_reasons is None
+        assert facts["active_order_count"] is None
+        assert facts["unknown_unresolved_count"] is None
+        assert facts["write_block_reasons"] is None
     finally:
         release.set()
         thread.join(5.0)
-    assert direct_run_facts(broker).active_order_count == 1
+    assert direct_run_facts(broker)["active_order_count"] == 1
 
 
 def test_a_broker_that_is_not_running_yields_unknown(env):
     broker = env.broker()
     facts = direct_run_facts(broker)
-    assert facts.active_order_count is None and facts.write_block_reasons is None
+    assert facts["active_order_count"] is None and facts["write_block_reasons"] is None
 
 
 def test_unresolved_states_are_counted(env):
@@ -92,5 +92,5 @@ def test_unresolved_states_are_counted(env):
     broker._direct_fill_gaps["marker-x"] = {"state": "unknown", "symbol": SYMBOL}
     broker._direct_settlement = {"status": "manual_required", "trading_day": "20261105"}
     facts = direct_run_facts(broker)
-    assert facts.unknown_unresolved_count == 3
-    assert facts.active_order_count == 1
+    assert facts["unknown_unresolved_count"] == 3
+    assert facts["active_order_count"] == 1

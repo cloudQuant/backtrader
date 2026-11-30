@@ -10,6 +10,7 @@ external channel scope retention and runstop publication.
 import threading
 from contextlib import contextmanager
 from contextvars import ContextVar
+from typing import Callable
 
 from ..utils.log_message import get_logger
 
@@ -67,6 +68,10 @@ class RunLifecycleMixin:
             if self._run_active:
                 raise RuntimeError("Cerebro is already running")
             self._event_stop.clear()
+            self._public_stop_requested = self._pending_stop
+            self._pending_stop = False
+            if self._public_stop_requested:
+                self._event_stop.set()
             if self._live_bar_cohort_winddown_timeout_seconds > 0:
                 self._live_bar_cohort_winddown_status = "NOT_REACHED"
                 self._live_bar_cohort_winddown_reason = "final_batch_not_reached"
@@ -134,6 +139,7 @@ class RunLifecycleMixin:
         self._run_active = False
         self._run_scope_owner = None
         self._event_stop.clear()
+        self._public_stop_requested = False
 
     def _end_run(self, token):
         """Retire only this caller's run-stop scope.
@@ -150,8 +156,6 @@ class RunLifecycleMixin:
             ):
                 return
             self._retire_run_scope_locked()
-
-
 
     def wake_live_bar_cohort(self):
         """Wake an active cohort run without requesting that it stop.
@@ -183,8 +187,67 @@ class RunLifecycleMixin:
         """
         with self._runstop_lock:
             if self._run_active:
-                self._event_stop.set()
-                self._record_live_bar_cohort_winddown("STOPPED", "runstop_requested")
-                cohort_waker = getattr(self, "_live_bar_cohort_waker", None)
-                if cohort_waker is not None:
-                    cohort_waker.notify()
+                self._publish_active_stop_locked()
+
+    def _publish_active_stop_locked(self, *, public=False):
+        """Publish a stop for the active scope while the run lock is held."""
+        if public:
+            self._public_stop_requested = True
+        self._event_stop.set()
+        self._record_live_bar_cohort_winddown("STOPPED", "runstop_requested")
+        cohort_waker = getattr(self, "_live_bar_cohort_waker", None)
+        if cohort_waker is not None:
+            cohort_waker.notify()
+
+    def _request_stop_locked(self):
+        """Request the current or next scope while the run lock is held."""
+        if self._run_active:
+            self._publish_active_stop_locked(public=True)
+        else:
+            self._pending_stop = True
+
+    def request_stop(self) -> None:
+        """Request an active stop, or latch one for the next run scope.
+
+        Repeated requests for the same active or pending run are idempotent.
+        A pending request is consumed when the next scope opens, even if that
+        run has no data or later fails. A request after that scope retires
+        applies to the next run. Unlike ``runstop()``, idle calls are latched.
+        This method is thread-safe; callers handling OS signals should delegate
+        the call to a normal thread rather than acquire this lock in a handler.
+        Stop is cooperative in this process. It is not propagated to parallel
+        optimization workers and does not cancel already submitted Pool tasks.
+        """
+        with self._runstop_lock:
+            self._request_stop_locked()
+
+    def create_stop_request(self) -> Callable[[], bool]:
+        """Return a stop callback bound to the current or next run scope.
+
+        When idle, the callback targets the next scope, including a no-data
+        or failed scope. When running, it targets only the active scope.
+        The callback returns ``True`` when the request is accepted for its
+        scope, and ``False`` when that scope has ended or been superseded.
+        Repeated accepted calls are idempotent. It never retargets a later run.
+        As with ``request_stop()``, parallel optimization workers and already
+        submitted Pool tasks are not stopped by this callback.
+        """
+        with self._runstop_lock:
+            token = self._run_scope_token + (0 if self._run_active else 1)
+
+        def request_bound_stop() -> bool:
+            with self._runstop_lock:
+                if self._run_active:
+                    if self._run_scope_token != token:
+                        return False
+                elif self._run_scope_token + 1 != token:
+                    return False
+                self._request_stop_locked()
+                return True
+
+        return request_bound_stop
+
+    def is_running(self) -> bool:
+        """Return a synchronized snapshot of whether a run scope is active."""
+        with self._runstop_lock:
+            return self._run_active

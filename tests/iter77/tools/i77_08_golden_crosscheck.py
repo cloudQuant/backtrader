@@ -5,7 +5,7 @@ Loads the frozen OLD writer source (commit 65909aee6 for run_status and
 package, writes the four v1 artifacts with it, then reads each artifact with
 the CURRENT readers:
 
-  * BT-side: backtrader.live_trading.run_status readers / stop_request_file
+  * Runtime run_control readers for run status and stop requests
   * runtime-side: bt_api_runtime.supervision.status.RunStatusFileSource,
     bt_api_runtime.supervision.summary.JsonSummarySource,
     bt_api_runtime.supervision.stop_file.StopFileChannel (as new writer) /
@@ -22,6 +22,7 @@ import os
 import sys
 import tempfile
 import time
+import types
 import uuid as uuidmod
 from pathlib import Path
 from types import SimpleNamespace
@@ -33,8 +34,8 @@ OLD_RUN_STATUS = sys.argv[1] if len(sys.argv) > 1 else "/tmp/old_run_status.py"
 OLD_STOP_REQUEST = sys.argv[2] if len(sys.argv) > 2 else "/tmp/old_stop_request.py"
 
 import backtrader  # noqa: E402
-import backtrader.run_control.run_status as new_rs  # noqa: E402
-import backtrader.run_control.stop_request_file as new_srf  # noqa: E402
+import bt_api_runtime.run_control.run_status as new_rs  # noqa: E402
+import bt_api_runtime.run_control.stop_request_file as new_srf  # noqa: E402
 
 
 def _load_old_module(name: str, path: str):
@@ -45,10 +46,23 @@ def _load_old_module(name: str, path: str):
     return mod
 
 
-old_rs = _load_old_module(
-    'backtrader.run_control._i77_old_run_status', OLD_RUN_STATUS)
-old_srf = _load_old_module(
-    'backtrader.run_control._i77_old_stop_request', OLD_STOP_REQUEST)
+# Isolate the historical source's old relative imports inside this test tool;
+# the frozen source itself and the installed Backtrader API are not modified.
+from backtrader.brokers import btapi_state as _state
+
+_historical_package = types.ModuleType("backtrader._i77_history")
+_historical_package.__path__ = []
+sys.modules[_historical_package.__name__] = _historical_package
+_prior_live_state = sys.modules.get("backtrader.live_state")
+sys.modules["backtrader.live_state"] = _state
+try:
+    old_rs = _load_old_module("backtrader._i77_history.old_run_status", OLD_RUN_STATUS)
+    old_srf = _load_old_module("backtrader._i77_history.old_stop_request", OLD_STOP_REQUEST)
+finally:
+    if _prior_live_state is None:
+        sys.modules.pop("backtrader.live_state", None)
+    else:
+        sys.modules["backtrader.live_state"] = _prior_live_state
 
 # runtime readers
 try:
@@ -79,7 +93,7 @@ def main() -> int:
 
     # ------------------------------------------------------------------
     # 1) run_status.json / last_run.json / last_run_details.json:
-    #    OLD RunStatusWriter -> new BT reader + new runtime readers
+    #    OLD RunStatusWriter -> current Runtime readers
     # ------------------------------------------------------------------
     sid = str(uuidmod.uuid4())
     run_id = str(uuidmod.uuid4())
@@ -105,11 +119,11 @@ def main() -> int:
         ", ".join(artifacts),
     )
 
-    # BT-side current reader: the parser functions themselves
+    # Current Runtime run_control reader: the parser functions themselves
     doc = json.loads((state / "run_status.json").read_text())
     parsed = new_rs.read_run_status(state / "run_status.json")
     check(
-        "new BT reader accepts the old-written run_status",
+        "Runtime run_control reader accepts the old-written run_status",
         parsed is not None and parsed["phase"] == "STOPPED",
         f"phase={parsed['phase'] if parsed else None}",
     )

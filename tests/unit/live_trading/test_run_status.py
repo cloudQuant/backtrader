@@ -17,8 +17,10 @@ import uuid
 import pytest
 
 from backtrader.brokers import btapi_state as ls
-from backtrader.run_control import EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS, EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, RunFacts, RunStatusError, RunStatusWriter, compute_stop_budget, derive_outcome, exit_code_for, read_run_status
-from backtrader.run_control import run_status as status
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control import EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS, EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, RunFacts, RunStatusError, RunStatusWriter, compute_stop_budget, derive_outcome, exit_code_for, read_run_status
+from bt_api_runtime.run_control import run_status as status
 
 
 def _uuid() -> str:
@@ -66,7 +68,7 @@ def test_status_document_never_contains_symbol_names_or_secrets(strategy_dir):
 
     writer = _writer(
         strategy_dir,
-        feeds=[Feed(), Feed()],
+        data_state_provider=lambda: [{"index": 0, "state": "LIVE"}, {"index": 1, "state": "LIVE"}],
         facts_provider=lambda: RunFacts(
             write_block_reasons=("account_password_123", "settlement_unconfirmed"),
             unknown_unresolved_count=2,
@@ -174,25 +176,26 @@ def test_phase_and_data_state_are_validated(strategy_dir):
 def test_an_injected_crash_before_the_rename_leaves_the_previous_document(
     strategy_dir, monkeypatch
 ):
-    from backtrader._strategy_state import atomic as atomic_module
+    from bt_api_runtime.supervision import persistence as atomic_module
 
     writer = _writer(strategy_dir, heartbeat_interval_s=300.0)
     writer.start()
     try:
         raw_before = open(writer.path, "rb").read()
+        files_before = set(os.listdir(writer.state_dir))
         calls = {"n": 0}
 
         def fail_once(src, dst):
             calls["n"] += 1
             raise OSError("injected crash before the rename")
 
-        monkeypatch.setattr(atomic_module, "_replace", fail_once)
+        monkeypatch.setattr(atomic_module.os, "replace", fail_once)
         assert writer._write_status() is False
         assert calls["n"] == 1
         # The previous document is intact and parseable, no half file remains.
         assert open(writer.path, "rb").read() == raw_before
         assert read_run_status(writer.path)["heartbeat_sequence"] >= 1
-        assert [name for name in os.listdir(writer.state_dir) if name.endswith(".tmp")] == []
+        assert set(os.listdir(writer.state_dir)) == files_before
         assert writer._document()["last_error_code"] == "status_write_failed"
     finally:
         writer.stop_heartbeat()
@@ -201,12 +204,13 @@ def test_an_injected_crash_before_the_rename_leaves_the_previous_document(
 def test_an_injected_crash_during_the_temp_write_leaves_the_previous_document(
     strategy_dir, monkeypatch
 ):
-    from backtrader._strategy_state import atomic as atomic_module
+    from bt_api_runtime.supervision import persistence as atomic_module
 
     writer = _writer(strategy_dir, heartbeat_interval_s=300.0)
     writer.start()
     try:
         raw_before = open(writer.path, "rb").read()
+        files_before = set(os.listdir(writer.state_dir))
         real_fsync = atomic_module.os.fsync
         state = {"failed": False}
 
@@ -220,7 +224,7 @@ def test_an_injected_crash_during_the_temp_write_leaves_the_previous_document(
         assert writer._write_status() is False
         assert state["failed"] is True
         assert open(writer.path, "rb").read() == raw_before
-        assert [name for name in os.listdir(writer.state_dir) if name.endswith(".tmp")] == []
+        assert set(os.listdir(writer.state_dir)) == files_before
         assert writer._write_status() is True  # the next tick recovers
     finally:
         writer.stop_heartbeat()
@@ -573,12 +577,15 @@ def test_direct_stop_budget_reads_the_broker_parameters():
     class Broker:
         p = Params()
 
-    budget = status.direct_stop_budget(Broker())
+    from backtrader.brokers.btapibroker.run_status import get_run_stop_parameters
+
+    budget = compute_stop_budget(**get_run_stop_parameters(Broker()))
     assert budget["components"]["cancel_wait_s"] == 10.0
     assert budget["components"]["committed_write_wait_s"] == 35.0
     assert budget["unproven_phases"] == ["cancel_request", "start_in_progress", "tail"]
-    proven = status.direct_stop_budget(
-        Broker(), start_in_progress_bound_s=1.0, cancel_request_bound_s=1.0, tail_bound_s=1.0
+    proven = compute_stop_budget(
+        **get_run_stop_parameters(Broker()),
+        start_in_progress_bound_s=1.0, cancel_request_bound_s=1.0, tail_bound_s=1.0
     )
     assert proven["proven"] is True and proven["total_seconds"] == 48.0
 

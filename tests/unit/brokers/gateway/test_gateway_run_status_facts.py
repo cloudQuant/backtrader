@@ -12,7 +12,9 @@ from __future__ import annotations
 import uuid
 from types import SimpleNamespace
 
-from backtrader.run_control import RunStatusWriter, broker_run_facts, gateway_run_facts, read_run_status
+import pytest
+
+from backtrader.brokers.btapibroker.run_status import gateway_run_facts, get_run_facts
 
 
 class _FakeOrder:
@@ -84,30 +86,30 @@ def _make_gateway_broker(
 def test_gateway_run_facts_healthy_active_broker():
     broker = _make_gateway_broker()
     facts = gateway_run_facts(broker)
-    assert facts.write_block_reasons == ()
-    assert facts.active_order_count == 0
-    assert facts.unknown_unresolved_count == 0
-    assert facts.last_error_code is None
-    assert broker_run_facts(broker) == facts
+    assert facts["write_block_reasons"] == ()
+    assert facts["active_order_count"] == 0
+    assert facts["unknown_unresolved_count"] == 0
+    assert facts["last_error_code"] is None
+    assert get_run_facts(broker) == facts
 
 
 def test_gateway_run_facts_unstarted_and_closed_stay_unknown():
     unstarted = _make_gateway_broker(started=False)
-    assert gateway_run_facts(unstarted).write_block_reasons is None
-    assert gateway_run_facts(unstarted).active_order_count is None
-    assert gateway_run_facts(unstarted).unknown_unresolved_count is None
+    assert gateway_run_facts(unstarted)["write_block_reasons"] is None
+    assert gateway_run_facts(unstarted)["active_order_count"] is None
+    assert gateway_run_facts(unstarted)["unknown_unresolved_count"] is None
 
     closed = _make_gateway_broker(closed=True)
-    assert gateway_run_facts(closed).write_block_reasons is None
-    assert gateway_run_facts(closed).active_order_count is None
+    assert gateway_run_facts(closed)["write_block_reasons"] is None
+    assert gateway_run_facts(closed)["active_order_count"] is None
 
 
 def test_gateway_run_facts_reports_real_block_reasons():
     waiting = _make_gateway_broker(stream_state=None, waiting_feed=True)
-    assert gateway_run_facts(waiting).write_block_reasons == ("waiting_feed",)
+    assert gateway_run_facts(waiting)["write_block_reasons"] == ("waiting_feed",)
 
     unbound = _make_gateway_broker(stream_state=None, waiting_feed=False)
-    assert gateway_run_facts(unbound).write_block_reasons == ("stream_unbound",)
+    assert gateway_run_facts(unbound)["write_block_reasons"] == ("stream_unbound",)
 
     degraded = _make_gateway_broker(
         connected=False,
@@ -118,7 +120,7 @@ def test_gateway_run_facts_reports_real_block_reasons():
         monitor_stop_new=True,
         stream_state="RISK_RECOVERY_PENDING",
     )
-    assert gateway_run_facts(degraded).write_block_reasons == (
+    assert gateway_run_facts(degraded)["write_block_reasons"] == (
         "execution_unavailable",
         "gateway_composition_uncertain",
         "gateway_unavailable",
@@ -139,12 +141,15 @@ def test_gateway_run_facts_counts_active_and_unknown_orders():
         reserve_unknown={"req-1": 123.0},
     )
     facts = gateway_run_facts(broker)
-    assert facts.write_block_reasons == ()
-    assert facts.active_order_count == 2
-    assert facts.unknown_unresolved_count == 3
+    assert facts["write_block_reasons"] == ()
+    assert facts["active_order_count"] == 2
+    assert facts["unknown_unresolved_count"] == 3
 
 
 def test_run_status_writer_publishes_empty_list_for_healthy_gateway_broker(tmp_path):
+    pytest.importorskip("bt_api_runtime.run_control")
+    from bt_api_runtime.run_control import RunStatusWriter, read_run_status
+
     strategy_dir = tmp_path / "gw_strategy"
     strategy_dir.mkdir()
     broker = _make_gateway_broker()
@@ -153,7 +158,7 @@ def test_run_status_writer_publishes_empty_list_for_healthy_gateway_broker(tmp_p
         run_id=str(uuid.uuid4()),
         strategy_uuid=str(uuid.uuid4()),
         heartbeat_interval_s=0.05,
-        broker=broker,
+        facts_provider=lambda: gateway_run_facts(broker),
     )
     writer.start()
     try:

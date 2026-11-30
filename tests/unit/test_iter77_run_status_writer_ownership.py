@@ -9,8 +9,10 @@ import uuid
 
 import pytest
 
-from backtrader.run_control import RunStatusError, RunStatusWriter
-from backtrader.run_control import run_status
+pytest.importorskip("bt_api_runtime.run_control")
+
+from bt_api_runtime.run_control import RunStatusError, RunStatusWriter
+from bt_api_runtime.run_control import run_status
 
 
 def writer(path, **kwargs):
@@ -59,7 +61,7 @@ def test_other_process_is_refused_until_owner_finished(tmp_path):
     env = dict(os.environ)
     root = str(Path(__file__).resolve().parents[2])
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (root, env.get("PYTHONPATH", ""))))
-    code = "import sys, uuid\nfrom backtrader.run_control import RunStatusWriter, RunStatusError\nw=RunStatusWriter(sys.argv[1],strategy_uuid=str(uuid.uuid4()))\ntry: w.start()\nexcept RunStatusError as exc: print(exc.code)\nelse:\n print('acquired')\n w.finish(broker_summary={'status':'STOPPED'})\n"
+    code = "import sys, uuid\nfrom bt_api_runtime.run_control import RunStatusWriter, RunStatusError\nw=RunStatusWriter(sys.argv[1],strategy_uuid=str(uuid.uuid4()))\ntry: w.start()\nexcept RunStatusError as exc: print(exc.code)\nelse:\n print('acquired')\n w.finish(broker_summary={'status':'STOPPED'})\n"
 
     def child():
         return subprocess.run(

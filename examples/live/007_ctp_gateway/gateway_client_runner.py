@@ -346,7 +346,12 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
     try:
         try:
             import backtrader as bt
-            from backtrader.run_control import DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, stop_on_terminate
+            from bt_api_runtime.run_control import (
+                DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, compute_stop_budget, stop_on_terminate,
+            )
+            from backtrader.brokers.btapibroker.run_status import (
+                get_run_data_state, get_run_facts, get_run_stop_parameters,
+            )
             from backtrader.brokers.btapi_state import load_identity
             from backtrader.stores.btapistore.btapi_composition import create_gateway_store
 
@@ -440,7 +445,10 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
                 run_dir, run_id=run_id,
                 heartbeat_interval_s=(DEFAULT_HEARTBEAT_INTERVAL_S
                     if args.heartbeat_interval is None else args.heartbeat_interval),
-                broker=broker, feeds=feeds, stop_request_provider=termination.request_state,
+                facts_provider=lambda: get_run_facts(broker),
+                data_state_provider=lambda: get_run_data_state(feeds),
+                stop_budget=compute_stop_budget(**get_run_stop_parameters(broker)),
+                stop_request_provider=termination.request_state,
             )
             lifecycle.contract = contract
             contract.start()
@@ -468,7 +476,7 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
             with termination:
                 lifecycle.deliver_guarded_stop()
                 if seconds:
-                    lifecycle.timer = threading.Timer(seconds, cerebro.runstop)
+                    lifecycle.timer = threading.Timer(seconds, cerebro.create_stop_request())
                     lifecycle.timer.daemon = True
                     lifecycle.timer.start()
                 cerebro.run()
