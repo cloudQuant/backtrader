@@ -22,7 +22,15 @@ except ImportError:  # pragma: no cover - covered by feature flag above
 
 logger = get_logger(__name__)
 
-_KNOWN_PLOTTER_KWARGS = {"style", "scheme", "use_default_tabs", "filter", "filename"}
+_KNOWN_PLOTTER_KWARGS = {
+    "style",
+    "scheme",
+    "use_default_tabs",
+    "filter",
+    "filename",
+    "candle_fallback_width_ms",
+    "candle_max_inferred_gap_ms",
+}
 
 
 class BokehPlot:

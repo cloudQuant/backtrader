@@ -6,6 +6,7 @@ Provides integration between Backtrader and Bokeh
 """
 
 from collections import OrderedDict
+import math
 from typing import Any
 
 from backtrader.parameters import make_legacy_parameter_accessor
@@ -76,7 +77,7 @@ class FigurePage:
             return
 
         if self.cds is None:
-            self.cds = ColumnDataSource(df)
+            self.cds = ColumnDataSource(df.to_dict("list"))
         else:
             self.cds.data = df.to_dict("list")
 
@@ -102,7 +103,13 @@ class FigurePage:
         Returns:
             tuple: (patch_data, stream_data)
         """
-        return {}, {}
+        if self.cds is None or "index" not in self.cds.data:
+            return {}, {}
+        try:
+            pos = list(self.cds.data["index"]).index(series["index"])
+        except ValueError:
+            return {}, {}
+        return {key: [(pos, series[key])] for key in self.cds.data if key in series}, {}
 
 
 class Figure:
@@ -120,6 +127,27 @@ class Figure:
         self.scheme = scheme
         self.figure = None
         self.cds = None
+        self.buy_cds = None
+        self.sell_cds = None
+
+    def sync_signal_sources(self, df):
+        """Project each execution once and only within this visible time window."""
+        if self.buy_cds is None or self.sell_cds is None:
+            return
+        sources = {
+            "buy_fills": {"datetime": [], "price": []},
+            "sell_fills": {"datetime": [], "price": []},
+        }
+        if df is not None and len(df):
+            begin, end = df["datetime"].iloc[0], df["datetime"].iloc[-1]
+            for column, target in sources.items():
+                for executions in df[column]:
+                    for dt, price in executions:
+                        if begin <= dt <= end:
+                            target["datetime"].append(dt)
+                            target["price"].append(price)
+        self.buy_cds.data = sources["buy_fills"]
+        self.sell_cds.data = sources["sell_fills"]
 
     def get_cds_streamdata_from_df(self, df):
         """Get stream data from DataFrame."""
@@ -128,8 +156,14 @@ class Figure:
         return df.to_dict("list")
 
     def get_cds_patchdata_from_series(self, series, fill_nan=None):
-        """Get patch data from Series."""
-        return {}, {}
+        """Patch an existing bar by its stable data index."""
+        if self.cds is None or "index" not in self.cds.data:
+            return {}, {}
+        try:
+            pos = list(self.cds.data["index"]).index(series["index"])
+        except ValueError:
+            return {}, {}
+        return {key: [(pos, series[key])] for key in self.cds.data if key in series}, {}
 
     def fill_nan(self):
         """Return columns that need NaN filling."""
@@ -149,6 +183,8 @@ class BacktraderBokeh:
         scheme: Theme instance
         use_default_tabs: Whether to use default tabs
         filter: Data filter configuration
+    candle_fallback_width_ms: Candle width for data with no usable interval (default 60000 ms)
+    candle_max_inferred_gap_ms: Maximum gap considered for inferring a period (default 3600000 ms)
 
     Example:
         app = BacktraderBokeh(style='candle', scheme=Blackly())
@@ -161,6 +197,8 @@ class BacktraderBokeh:
         ("scheme", None),
         ("use_default_tabs", True),
         ("filter", None),
+        ("candle_fallback_width_ms", 60000.0),
+        ("candle_max_inferred_gap_ms", 3600000.0),
     )
 
     def __init__(self, **kwargs):
@@ -179,6 +217,16 @@ class BacktraderBokeh:
             values={name: kwargs[name] for name, _default in self.params if name in kwargs},
             name=f"{self.__class__.__name__}Params",
         )
+
+        for name in ("candle_fallback_width_ms", "candle_max_inferred_gap_ms"):
+            value = getattr(self.p, name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value <= 0
+            ):
+                raise ValueError(f"{name} must be a positive finite number of milliseconds")
 
         # Set theme
         self.scheme = self.p.scheme
@@ -269,20 +317,20 @@ class BacktraderBokeh:
         if strategy is None or not hasattr(strategy, "datas") or not strategy.datas:
             return
 
-        # Get the first data source
-        data = strategy.datas[0]
+        data = self._select_data(strategy, getattr(figurepage, "_filter", self._filter))
+        if data is None:
+            return
 
         # Create DataFrame
-        df_data = self._create_dataframe(
-            data, strategy, start=start, end=end, preserveidx=preserveidx
-        )
+        df_data = self._create_dataframe(data, strategy, preserveidx=True)
 
         if df_data is not None:
             # Add trade signal data
-            df_data = self._add_trade_signals(df_data, strategy)
+            df_data = self._add_trade_signals(df_data, strategy, data=data)
+            df_data = self._slice_dataframe(df_data, start=start, end=end, preserveidx=preserveidx)
 
             figurepage._data = df_data
-            figurepage.cds = ColumnDataSource(df_data)
+            figurepage.cds = ColumnDataSource(df_data.to_dict("list"))
 
             # Create main figure (price + trade signals)
             main_figure = self._create_main_figure(df_data, strategy)
@@ -341,6 +389,9 @@ class BacktraderBokeh:
                     df_dict[name] = [0] * length
 
         df = pd.DataFrame(df_dict)
+        df.attrs["bt_timezone"] = getattr(data.datetime, "_tz", None)
+        df.attrs["bt_timeframe"] = getattr(data, "_timeframe", None)
+        df.attrs["bt_compression"] = getattr(data, "_compression", None)
         return self._slice_dataframe(df, start=start, end=end, preserveidx=preserveidx)
 
     def _slice_dataframe(self, df, start=None, end=None, preserveidx=False):
@@ -395,7 +446,7 @@ class BacktraderBokeh:
 
         return df
 
-    def _add_trade_signals(self, df, strategy):
+    def _add_trade_signals(self, df, strategy, data=None):
         """Add trade signal data to DataFrame.
 
         Args:
@@ -411,82 +462,163 @@ class BacktraderBokeh:
         df["sell_signal"] = None
         df["buy_price"] = None
         df["sell_price"] = None
+        df["buy_fills"] = [[] for _ in range(len(df))]
+        df["sell_fills"] = [[] for _ in range(len(df))]
+        if "close" in df and "open" in df:
+            is_up = [close >= op for op, close in zip(df["open"], df["close"], strict=True)]
+            df["candle_color"] = [self.scheme.barup if up else self.scheme.bardown for up in is_up]
+            df["candle_wick_color"] = [
+                self.scheme.barup_wick if up else self.scheme.bardown_wick for up in is_up
+            ]
+            df["candle_outline_color"] = [
+                self.scheme.barup_outline if up else self.scheme.bardown_outline for up in is_up
+            ]
+            df["candle_width"] = self._candle_widths(df)
 
-        # Extract trade records from strategy
-        if not hasattr(strategy, "_trades") and not hasattr(strategy, "trades"):
-            # Try to get trade info from analyzer
-            trade_analyzer = None
-            for analyzer in getattr(strategy, "analyzers", []):
-                if analyzer.__class__.__name__ == "TradeAnalyzer":
-                    trade_analyzer = analyzer
-                    break
+        # Notification clones may carry the same history.  A bit is identified
+        # by order ref and its index in that order's append-only execution deque.
+        # Only p2 bits existed when each notification was cloned.
+        from bisect import bisect_right
+        from ..utils.date import num2date
 
-            if trade_analyzer is None:
-                return df
-
-        # Extract trade signals from order history
-        try:
-            orders = getattr(strategy, "_orders", []) or getattr(strategy, "orders", [])
-            for order in orders:
-                if order.status == order.Completed:
-                    exec_dt = order.executed.dt
-                    exec_price = order.executed.price
-
-                    # Convert backtrader date to datetime
-                    from ..utils.date import num2date
-
-                    try:
-                        dt = num2date(exec_dt)
-                    except Exception:
-                        # Skip orders whose executed datetime cannot be decoded
-                        # (e.g. uninitialised/NaN). Plot-only path, so log at
-                        # debug and move on without aborting the plot.
-                        logger.debug("skip order: bad executed dt %r", exec_dt, exc_info=True)
-                        continue
-
-                    # Find the corresponding DataFrame row
-                    mask = df["datetime"] == dt
-                    if mask.any():
-                        idx = df[mask].index[0]
-                        if order.isbuy():
-                            df.loc[idx, "buy_signal"] = True
-                            df.loc[idx, "buy_price"] = exec_price
-                        else:
-                            df.loc[idx, "sell_signal"] = True
-                            df.loc[idx, "sell_price"] = exec_price
-        except Exception as e:
-            logger.debug("Failed to add trade signals: %s", e)
+        orders = list(getattr(strategy, "_orders", ()))
+        orders += list(getattr(strategy, "_orderspending", ()))
+        seen = set()
+        timestamps = list(df["datetime"])
+        feed_tz = getattr(getattr(data, "datetime", None), "_tz", None)
+        for order in orders:
+            if getattr(order, "owner", None) is not strategy or (
+                data is not None and order.data is not data
+            ):
+                continue
+            executed = getattr(order, "executed", None)
+            bits = getattr(executed, "exbits", ())
+            count = getattr(executed, "p2", len(bits))
+            ref = getattr(order, "ref", None)
+            if ref is None:
+                continue
+            for bit_idx, bit in enumerate(list(bits)[:count]):
+                key = (ref, bit_idx)
+                if key in seen or not bit.size:
+                    continue
+                seen.add(key)
+                try:
+                    dt = num2date(bit.dt, tz=feed_tz)
+                    index = bisect_right(timestamps, dt) - 1
+                except (TypeError, ValueError, OverflowError):
+                    logger.debug("skip execution with invalid time", exc_info=True)
+                    continue
+                if index < 0:
+                    continue
+                row_label = df.index[index]
+                side = "buy" if bit.size > 0 else "sell"
+                df.at[row_label, side + "_fills"].append((dt, bit.price))
+                df.at[row_label, side + "_signal"] = True
+                df.at[row_label, side + "_price"] = bit.price
 
         # Add equity curve data
         df = self._add_equity_data(df, strategy)
 
         return df
 
-    def _equity_from_broker_observer(self, strategy, length):
-        """Equity values from the Broker observer's value line (or all-None)."""
-        equity_values = [None] * length
-        if hasattr(strategy, "observers"):
-            for obs in strategy.observers:
-                if obs.__class__.__name__ == "Broker":
-                    if hasattr(obs.lines, "value"):
-                        value_line = obs.lines.value
-                        obs_len = len(value_line)
-                        for i in range(min(length, obs_len)):
-                            idx = 1 - obs_len + i
-                            try:
-                                equity_values[i] = value_line[idx]
-                            except Exception as e:
-                                logger.debug("Failed to get equity value at idx %d: %s", idx, e)
-                    break
-        return equity_values
+    def _candle_widths(self, df):
+        """Return causal Bokeh datetime widths in milliseconds.
+
+        Declared fixed periods take priority. When the period is unknown, use
+        only repeated positive gaps no greater than the configured cap. A
+        single sparse gap cannot establish a sampling interval. Bars before
+        confirmation use the explicit width fallback; a weekend/session break
+        cannot widen subsequent candles.
+        """
+        import datetime
+        from ..dataseries import TimeFrame
+
+        period_ms = {
+            TimeFrame.MicroSeconds: 0.001,
+            TimeFrame.Seconds: 1000.0,
+            TimeFrame.Minutes: 60000.0,
+            TimeFrame.Days: 86400000.0,
+            TimeFrame.Weeks: 7 * 86400000.0,
+            TimeFrame.Months: 28 * 86400000.0,
+            TimeFrame.Years: 365 * 86400000.0,
+        }.get(df.attrs.get("bt_timeframe"))
+        compression = df.attrs.get("bt_compression")
+        if (
+            period_ms is not None
+            and not isinstance(compression, bool)
+            and isinstance(compression, (int, float))
+            and math.isfinite(compression)
+            and compression > 0
+        ):
+            return [0.7 * period_ms * compression] * len(df)
+
+        fallback = float(self.p.candle_fallback_width_ms)
+        cap = float(self.p.candle_max_inferred_gap_ms)
+        widths = []
+        candidate = None
+        repetitions = 0
+        confirmed = None
+        previous = None
+        for current in df["datetime"]:
+            if isinstance(current, (datetime.datetime, pd.Timestamp)) and not pd.isna(current):
+                if previous is not None:
+                    try:
+                        gap = (current - previous).total_seconds() * 1000
+                    except (TypeError, ValueError, OverflowError):
+                        gap = 0
+                    if 0 < gap <= cap:
+                        # A shorter observed gap is already sufficient to cap
+                        # a previously confirmed width without future overlap.
+                        if confirmed is not None and gap < confirmed:
+                            confirmed = gap
+                        if candidate is None or gap < candidate * 0.99:
+                            candidate, repetitions = gap, 1
+                        elif abs(gap - candidate) <= candidate * 0.01:
+                            repetitions += 1
+                        if repetitions >= 2:
+                            confirmed = (
+                                candidate if confirmed is None else min(confirmed, candidate)
+                            )
+                previous = current
+            widths.append(0.7 * confirmed if confirmed is not None else fallback)
+        return widths
+
+    def _equity_from_broker_observer(self, strategy, df):
+        """Align observer values by the strategy clock, including sparse feeds."""
+        values = [None] * len(df)
+        for obs in getattr(strategy, "observers", []):
+            if obs.__class__.__name__ != "Broker" or not hasattr(obs.lines, "value"):
+                continue
+            line = obs.lines.value
+            length = len(line)
+            try:
+                clock = list(strategy.lines.datetime.plot())
+                if len(clock) < length:
+                    return values
+                from ..utils.date import num2date
+
+                by_time = {
+                    num2date(dt): value
+                    for dt, value in zip(clock[-length:], line.plotrange(0, length), strict=True)
+                }
+                return [
+                    by_time.get(dt.to_pydatetime() if hasattr(dt, "to_pydatetime") else dt)
+                    for dt in df["datetime"]
+                ]
+            except (AttributeError, IndexError, TypeError, ValueError):
+                logger.warning("Cannot align Broker observer to strategy clock", exc_info=True)
+                return values
+        return values
 
     def _equity_from_timereturn(self, df, strategy, equity_values):
         """Fill equity_values in-place from a TimeReturn analyzer (fallback)."""
         time_return = None
+        return_timeframe = None
         for analyzer in getattr(strategy, "analyzers", []):
             if analyzer.__class__.__name__ == "TimeReturn":
                 try:
                     time_return = analyzer.get_analysis()
+                    return_timeframe = getattr(analyzer, "timeframe", None)
                 except Exception as e:
                     logger.debug("Failed to get TimeReturn analysis: %s", e)
                 break
@@ -494,23 +626,69 @@ class BacktraderBokeh:
         if not time_return:
             return
 
-        start_cash = 100000  # Default starting capital
-        if hasattr(strategy, "broker"):
-            try:
-                start_cash = strategy.broker.startingcash
-            except Exception as e:
-                logger.debug("Failed to get starting cash: %s", e)
+        # Daily and coarser TimeReturn keys are period labels, not proof of
+        # their completion time on an intraday feed. Suppress the projection
+        # until that availability is explicitly supplied.
+        from ..dataseries import TimeFrame
+
+        feed_timeframe = df.attrs.get("bt_timeframe")
+        if (
+            return_timeframe is not None
+            and return_timeframe >= TimeFrame.Days
+            and feed_timeframe is not None
+            and feed_timeframe < TimeFrame.Days
+        ):
+            return
+
+        try:
+            start_cash = getattr(getattr(strategy, "broker", None), "startingcash", None)
+        except Exception:
+            logger.warning("Cannot read starting cash for Bokeh equity", exc_info=True)
+            return
+        if not isinstance(start_cash, (int, float)) or not math.isfinite(start_cash):
+            return
+        if any(
+            not isinstance(ret, (int, float)) or not math.isfinite(ret)
+            for ret in time_return.values()
+        ):
+            return
+
+        # Date-only keys do not establish intraday availability. Never treat a
+        # daily label as if the end-of-day return were known at midnight.
+        import datetime
+
+        try:
+            feed_timezone = df.attrs.get("bt_timezone")
+            strategy_timezone = getattr(getattr(strategy, "datetime", None), "_tz", None)
+
+            def normalized(value, timezone):
+                if isinstance(value, datetime.date) and not isinstance(value, datetime.datetime):
+                    raise ValueError("date-only return key has no availability time")
+                stamp = pd.Timestamp(value)
+                if pd.isna(stamp):
+                    raise ValueError("invalid timestamp")
+                if stamp.tzinfo is None and timezone is not None:
+                    stamp = stamp.tz_localize(timezone)
+                return stamp
+
+            rows = [normalized(dt, feed_timezone) for dt in df["datetime"]]
+            returns = sorted(
+                (normalized(dt, strategy_timezone), ret) for dt, ret in time_return.items()
+            )
+            awareness = {stamp.tzinfo is not None for stamp in rows}
+            awareness.update(stamp.tzinfo is not None for stamp, _ in returns)
+            if len(awareness) > 1:
+                raise ValueError("cannot compare aware and naive timestamps without timezone")
+        except Exception:
+            logger.warning("Cannot align TimeReturn timestamps with the data clock", exc_info=True)
+            return
 
         cumulative = start_cash
-        sorted_returns = sorted(time_return.items())
         ret_idx = 0
-
-        for i, row in df.iterrows():
-            if ret_idx < len(sorted_returns):
-                dt, ret = sorted_returns[ret_idx]
-                if row["datetime"].date() >= dt.date() if hasattr(dt, "date") else True:
-                    cumulative = cumulative * (1 + ret)
-                    ret_idx += 1
+        for i, row_time in enumerate(rows):
+            while ret_idx < len(returns) and returns[ret_idx][0] <= row_time:
+                cumulative *= 1 + returns[ret_idx][1]
+                ret_idx += 1
             equity_values[i] = cumulative
 
     @staticmethod
@@ -527,8 +705,8 @@ class BacktraderBokeh:
                 if max_equity > 0:
                     dd = max_equity - eq
                     dd_pct = (dd / max_equity) * 100
-                    df.loc[i, "drawdown"] = dd
-                    df.loc[i, "drawdown_pct"] = dd_pct
+                    df.loc[df.index[i], "drawdown"] = dd
+                    df.loc[df.index[i], "drawdown_pct"] = dd_pct
 
     def _add_equity_data(self, df, strategy):
         """Add equity curve data.
@@ -540,10 +718,8 @@ class BacktraderBokeh:
         Returns:
             DataFrame
         """
-        length = len(df)
-
         # Get equity data from Broker observer
-        equity_values = self._equity_from_broker_observer(strategy, length)
+        equity_values = self._equity_from_broker_observer(strategy, df)
 
         # If no Broker observer, try to calculate from TimeReturn analyzer
         if all(v is None for v in equity_values):
@@ -553,7 +729,7 @@ class BacktraderBokeh:
 
         # Calculate drawdown
         self._compute_drawdown(df, equity_values)
-
+        df["drawdown_plot"] = -pd.to_numeric(df["drawdown_pct"], errors="coerce")
         return df
 
     def _create_main_figure(self, df, strategy=None):
@@ -584,6 +760,8 @@ class BacktraderBokeh:
         # Apply theme style
         self._apply_scheme_to_figure(fig.figure)
 
+        fig.cds = ColumnDataSource(df.to_dict("list"))
+
         # Plot price data
         if self.p.style == "candle" and all(
             col in df.columns for col in ["open", "high", "low", "close"]
@@ -613,9 +791,6 @@ class BacktraderBokeh:
         )
         fig.figure.add_tools(hover)
 
-        # Create data source
-        fig.cds = ColumnDataSource(df)
-
         return fig
 
     def _plot_trade_signals(self, fig, df):
@@ -625,49 +800,29 @@ class BacktraderBokeh:
             fig: Figure instance
             df: DataFrame
         """
-        x_col = "datetime" if "datetime" in df.columns else "index"
-
-        # Plot buy signals (green up triangle)
-        if "buy_signal" in df.columns:
-            buy_signal = df["buy_signal"].fillna(False).astype(bool)
-            buy_df = df[buy_signal]
-        else:
-            buy_df = df.iloc[0:0]
-
-        if len(buy_df) > 0:
-            fig.figure.triangle(
-                buy_df[x_col],
-                buy_df["buy_price"] if "buy_price" in buy_df.columns else buy_df["low"] * 0.98,
-                size=12,
-                color="#00ff00",
-                alpha=0.8,
-                legend_label="Buy",
-            )
-
-        # Plot sell signals (red down triangle)
-        if "sell_signal" in df.columns:
-            sell_signal = df["sell_signal"].fillna(False).astype(bool)
-            sell_df = df[sell_signal]
-        else:
-            sell_df = df.iloc[0:0]
-        if len(sell_df) > 0:
-            fig.figure.inverted_triangle(
-                sell_df[x_col],
-                (
-                    sell_df["sell_price"]
-                    if "sell_price" in sell_df.columns
-                    else sell_df["high"] * 1.02
-                ),
-                size=12,
-                color="#ff0000",
-                alpha=0.8,
-                legend_label="Sell",
-            )
-
-        # Configure legend
-        if len(buy_df) > 0 or len(sell_df) > 0:
-            fig.figure.legend.location = "top_left"
-            fig.figure.legend.click_policy = "hide"
+        fig.buy_cds = ColumnDataSource({"datetime": [], "price": []})
+        fig.sell_cds = ColumnDataSource({"datetime": [], "price": []})
+        fig.sync_signal_sources(df)
+        fig.figure.triangle(
+            x="datetime",
+            y="price",
+            source=fig.buy_cds,
+            size=12,
+            color="#00ff00",
+            alpha=0.8,
+            legend_label="Buy",
+        )
+        fig.figure.inverted_triangle(
+            x="datetime",
+            y="price",
+            source=fig.sell_cds,
+            size=12,
+            color="#ff0000",
+            alpha=0.8,
+            legend_label="Sell",
+        )
+        fig.figure.legend.location = "top_left"
+        fig.figure.legend.click_policy = "hide"
 
     def _create_equity_figure(self, df, strategy):
         """Create equity curve figure.
@@ -702,16 +857,15 @@ class BacktraderBokeh:
 
         x_col = "datetime" if "datetime" in df.columns else "index"
 
-        # Plot equity curve
-        equity_df = df[df["equity"].notna()]
-        if len(equity_df) > 0:
-            fig.figure.line(
-                equity_df[x_col],
-                equity_df["equity"],
-                line_width=2,
-                color="#2196F3",
-                legend_label="Equity",
-            )
+        fig.cds = ColumnDataSource(df.to_dict("list"))
+        fig.figure.line(
+            x=x_col,
+            y="equity",
+            source=fig.cds,
+            line_width=2,
+            color="#2196F3",
+            legend_label="Equity",
+        )
 
         # Add crosshair
         crosshair = CrosshairTool(line_color=self.scheme.crosshair_line_color)
@@ -754,20 +908,17 @@ class BacktraderBokeh:
 
         x_col = "datetime" if "datetime" in df.columns else "index"
 
-        # Plot drawdown curve
-        dd_df = df[df["drawdown_pct"].notna()]
-        if len(dd_df) > 0:
-            # Use negative values to display as decline on chart
-            fig.figure.varea(
-                x=dd_df[x_col],
-                y1=0,
-                y2=-dd_df["drawdown_pct"],
-                fill_color="#f44336",
-                fill_alpha=0.5,
-                legend_label="Drawdown",
-            )
-
-            fig.figure.line(dd_df[x_col], -dd_df["drawdown_pct"], line_width=1, color="#d32f2f")
+        fig.cds = ColumnDataSource(df.to_dict("list"))
+        fig.figure.varea(
+            x=x_col,
+            y1=0,
+            y2="drawdown_plot",
+            source=fig.cds,
+            fill_color="#f44336",
+            fill_alpha=0.5,
+            legend_label="Drawdown",
+        )
+        fig.figure.line(x=x_col, y="drawdown_plot", source=fig.cds, line_width=1, color="#d32f2f")
 
         # Add crosshair
         crosshair = CrosshairTool(line_color=self.scheme.crosshair_line_color)
@@ -811,48 +962,24 @@ class BacktraderBokeh:
         if "datetime" not in df.columns:
             return
 
-        # Calculate up/down
-        df = df.copy()
-        df["is_up"] = df["close"] >= df["open"]
-
-        # Separate up and down data
-        up = df[df["is_up"]]
-        down = df[~df["is_up"]]
-
-        # Calculate candle width
-        width = 0.5 * 24 * 60 * 60 * 1000  # Half day in milliseconds
-
-        # Plot up candles
-        if len(up) > 0:
-            fig.figure.segment(
-                up["datetime"], up["high"], up["datetime"], up["low"], color=self.scheme.barup_wick
-            )
-            fig.figure.vbar(
-                up["datetime"],
-                width,
-                up["open"],
-                up["close"],
-                fill_color=self.scheme.barup,
-                line_color=self.scheme.barup_outline,
-            )
-
-        # Plot down candles
-        if len(down) > 0:
-            fig.figure.segment(
-                down["datetime"],
-                down["high"],
-                down["datetime"],
-                down["low"],
-                color=self.scheme.bardown_wick,
-            )
-            fig.figure.vbar(
-                down["datetime"],
-                width,
-                down["open"],
-                down["close"],
-                fill_color=self.scheme.bardown,
-                line_color=self.scheme.bardown_outline,
-            )
+        # Both directions use per-row fields on the same live-updated source.
+        fig.figure.segment(
+            x0="datetime",
+            y0="high",
+            x1="datetime",
+            y1="low",
+            source=fig.cds,
+            color="candle_wick_color",
+        )
+        fig.figure.vbar(
+            x="datetime",
+            width="candle_width",
+            top="open",
+            bottom="close",
+            source=fig.cds,
+            fill_color="candle_color",
+            line_color="candle_outline_color",
+        )
 
     def _plot_line(self, fig, df):
         """Plot line chart.
@@ -865,7 +992,11 @@ class BacktraderBokeh:
 
         if "close" in df.columns:
             fig.figure.line(
-                df[x_col], df["close"], line_width=self.scheme.line_width, color=self.scheme.barup
+                x=x_col,
+                y="close",
+                source=fig.cds,
+                line_width=self.scheme.line_width,
+                color=self.scheme.barup,
             )
 
     def get_figurepage(self, figid):
@@ -879,6 +1010,31 @@ class BacktraderBokeh:
         """
         return self._figurepages.get(figid)
 
+    @staticmethod
+    def _select_data(strategy, filter_config):
+        if strategy is None or not strategy.datas:
+            return None
+        name = (filter_config or {}).get("dataname")
+        if name is None:
+            return strategy.datas[0]
+        return next(
+            (
+                data
+                for i, data in enumerate(strategy.datas)
+                if (getattr(data, "_name", "") or f"Data{i}") == name
+            ),
+            None,
+        )
+
+    def _refresh_live_data(self, figurepage):
+        strategy = figurepage.strategy
+        data = self._select_data(strategy, getattr(figurepage, "_filter", None))
+        if data is None:
+            return
+        df = self._create_dataframe(data, strategy, preserveidx=True)
+        if df is not None:
+            figurepage._data = self._add_trade_signals(df, strategy, data=data)
+
     def get_last_idx(self, figid):
         """Get last data index of figure page.
 
@@ -889,6 +1045,8 @@ class BacktraderBokeh:
             int: Last index
         """
         figurepage = self.get_figurepage(figid)
+        if figurepage is not None and getattr(figurepage, "_live", False):
+            self._refresh_live_data(figurepage)
         if figurepage is None or figurepage._data is None:
             return -1
 
@@ -917,6 +1075,8 @@ class BacktraderBokeh:
 
         figurepage = self.get_figurepage(figid) if figid is not None else None
 
+        if figurepage is not None and getattr(figurepage, "_live", False):
+            self._refresh_live_data(figurepage)
         if figurepage is None or figurepage._data is None:
             return pd.DataFrame()
 

@@ -43,14 +43,6 @@ if not hasattr(np, "unicode_"):
     np.unicode_ = np.str_  # noqa: E402
 
 import pandas as pd
-import plotly.figure_factory as ff
-import plotly.graph_objs as go
-import plotly.offline as py
-from dash import html
-from pyecharts import options as opts
-from pyecharts.charts import Bar, EffectScatter, Grid, Kline, Line
-from pyecharts.commons.utils import JsCode
-from pyecharts.globals import SymbolType
 
 from .. import AutoInfoClass, analyzers, date2num
 from ..dataseries import TimeFrame
@@ -92,7 +84,9 @@ def split_data(df) -> dict:
     Returns:
         Dictionary with keys: datas, times, vols, macds, difs, deas
     """
-    datas = list(zip(df["open"], df["close"], df["low"], df["high"], df["volume"], df["up_bar"]))
+    datas = list(
+        zip(df["open"], df["close"], df["low"], df["high"], df["volume"], df["up_bar"], strict=True)
+    )
     times = list(df.index)
     vols = list(df["volume"])
     macds = list(df["macd"])
@@ -267,6 +261,11 @@ def draw_chart(data, df, bk_list, bp_list, sk_list, sp_list):
     Returns:
         None (renders chart to HTML file)
     """
+    from pyecharts import options as opts
+    from pyecharts.charts import Bar, EffectScatter, Grid, Kline, Line
+    from pyecharts.commons.utils import JsCode
+    from pyecharts.globals import SymbolType
+
     kline = (
         Kline()
         .add_xaxis(xaxis_data=data["times"])
@@ -390,7 +389,7 @@ def draw_chart(data, df, bk_list, bp_list, sk_list, sp_list):
     overlap_kline_line = overlap_kline_line.overlap(es_dn)
 
     # Try to add some support lines to the support
-    for d1, d2 in zip(valid_dn_point_list[:-1], valid_dn_point_list[1:]):
+    for d1, d2 in zip(valid_dn_point_list[:-1], valid_dn_point_list[1:], strict=False):
         dn_line = (
             Line()
             .add_xaxis(xaxis_data=[d1[0], d2[0]])
@@ -421,7 +420,7 @@ def draw_chart(data, df, bk_list, bp_list, sk_list, sp_list):
         )
         overlap_kline_line = kline.overlap(dn_line)
 
-    for d1, d2 in zip(valid_up_point_list[:-1], valid_up_point_list[1:]):
+    for d1, d2 in zip(valid_up_point_list[:-1], valid_up_point_list[1:], strict=False):
         dn_line = (
             Line()
             .add_xaxis(xaxis_data=[d1[0], d2[0]])
@@ -480,7 +479,7 @@ def draw_chart(data, df, bk_list, bp_list, sk_list, sp_list):
     )
     overlap_kline_line = kline.overlap(bp_c)
     # Long position line segment
-    for bk, bp in zip([str(i[0]) for i in bk_list], [str(i[0]) for i in bp_list]):
+    for bk, bp in zip([str(i[0]) for i in bk_list], [str(i[0]) for i in bp_list], strict=False):
         try:
             bk_df = df[df.index >= bk]
             bk_price = list(bk_df["open"])[1]
@@ -549,7 +548,7 @@ def draw_chart(data, df, bk_list, bp_list, sk_list, sp_list):
     overlap_kline_line = kline.overlap(sp_c)
 
     # Short position line segment
-    for sk, sp in zip([str(i[0]) for i in sk_list], [str(i[0]) for i in sp_list]):
+    for sk, sp in zip([str(i[0]) for i in sk_list], [str(i[0]) for i in sp_list], strict=False):
         try:
             sk_df = df[df.index >= sk]
             sk = list(sk_df.index)[1]
@@ -1012,20 +1011,13 @@ class Plot_OldSync(ParameterizedBase):
                 if not data.plotinfo.plot:
                     continue
 
-                self.pinf.xdata = self.pinf.x
-                xd = data.datetime.plotrange(self.pinf.xstart, self.pinf.xend)
-                if len(xd) < self.pinf.xlen:
-                    self.pinf.xdata = xdata = []
-                    xreal = self.pinf.xreal
-                    dts = data.datetime.plot()
-                    xtemp = []
-                    for dt in (x for x in dts if dt0 <= x <= dt1):
-                        dtidx = bisect.bisect_left(xreal, dt)
-                        xdata.append(dtidx)
-                        xtemp.append(dt)
-
-                    self.pinf.xstart = bisect.bisect_left(dts, xtemp[0])
-                    self.pinf.xend = bisect.bisect_right(dts, xtemp[-1])
+                dts = list(data.datetime.plot())
+                self.pinf.xstart = bisect.bisect_left(dts, dt0)
+                self.pinf.xend = bisect.bisect_right(dts, dt1)
+                selected = dts[self.pinf.xstart : self.pinf.xend]
+                if not selected:
+                    continue
+                self.pinf.xdata = [bisect.bisect_left(self.pinf.xreal, dt) for dt in selected]
 
                 for ind in self.dplotsup[data]:
                     self.plotind(
@@ -1462,6 +1454,7 @@ class Plot_OldSync(ParameterizedBase):
                         shadow=False,
                         fancybox=False,
                         prop=self.pinf.prop,
+                        handler_map=getattr(ax, "_bt_legend_handlers", {}),
                     )
 
                     # Matplotlib legend box defaults to center alignment; override to left
@@ -1549,6 +1542,7 @@ class Plot_OldSync(ParameterizedBase):
                         shadow=False,
                         fancybox=False,
                         prop=self.pinf.prop,
+                        handler_map=getattr(ax, "_bt_legend_handlers", {}),
                     )
 
             locator = mticker.MaxNLocator(nbins=nbins, prune=prune)
@@ -1749,6 +1743,11 @@ class Plot_OldSync(ParameterizedBase):
                 prop=self.pinf.prop,
                 numpoints=1,
                 ncol=1,
+                handler_map={
+                    handle: handler
+                    for axis in axlegend.figure.axes
+                    for handle, handler in getattr(axis, "_bt_legend_handlers", {}).items()
+                },
             )
 
             # Matplotlib legend box defaults to center alignment; override to left
@@ -1861,6 +1860,9 @@ class Plot_OldSync(ParameterizedBase):
 
 def plot_results(results, file_name):
     """write by myself to plot the result, and I will update this function"""
+    import plotly.graph_objs as go
+    import plotly.offline as py
+
     # Total leverage
     df1 = pd.DataFrame([results[0].analyzers._GrossLeverage.get_analysis()]).T
     df1.columns = ["GrossLeverage"]
@@ -1916,6 +1918,7 @@ def create_table(df, max_rows=18):
     Returns:
         Dash HTML table object
     """
+    from dash import html
 
     table = html.Table(
         # Header
@@ -2035,6 +2038,10 @@ def run_cerebro_and_plot(
     Returns:
         None (saves results to CSV files)
     """
+    import plotly.figure_factory as ff
+    import plotly.graph_objs as go
+    import plotly.offline as py
+
     strategy_name = strategy.__name__
     params_str = ""
     for key in params:

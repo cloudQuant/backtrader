@@ -566,19 +566,19 @@ class PlotlyPlot(ParameterizedBase):
             if not data.plotinfo.plot:
                 continue
 
-            # Get OHLCV data
-            opens = list(data.open.plotrange(pstart, pend))
-            highs = list(data.high.plotrange(pstart, pend))
-            lows = list(data.low.plotrange(pstart, pend))
-            closes = list(data.close.plotrange(pstart, pend))
-            volumes = list(data.volume.plotrange(pstart, pend))
-
-            # Align x data if needed
-            data_xdata = xdata
-            dts = data.datetime.plot()
-            if len(dts) < len(st_dtime):
-                # This data has fewer bars, need to align
-                data_xdata = [self._num2date(x) for x in data.datetime.plotrange(pstart, pend)]
+            # Slice each feed using the selected strategy-clock boundaries.
+            dts = list(data.datetime.plot())
+            data_start = bisect.bisect_left(dts, st_dtime[pstart])
+            data_end = bisect.bisect_right(dts, st_dtime[pend - 1])
+            data_xdata = [self._num2date(x) for x in dts[data_start:data_end]]
+            opens = list(data.open.plotrange(data_start, data_end))
+            highs = list(data.high.plotrange(data_start, data_end))
+            lows = list(data.low.plotrange(data_start, data_end))
+            closes = list(data.close.plotrange(data_start, data_end))
+            volumes = list(data.volume.plotrange(data_start, data_end))
+            if not data_xdata:
+                current_row += 2 if self.p.scheme.volume and not self.p.scheme.voloverlay else 1
+                continue
 
             # Skip indicators above data (disabled for cleaner chart)
             # for ind in self.dplotsup.get(data, []):
@@ -587,12 +587,23 @@ class PlotlyPlot(ParameterizedBase):
             #     )
 
             # Plot main price chart
+            price_row = current_row
             current_row = self._plot_data(
-                fig, data, data_xdata, opens, highs, lows, closes, volumes, current_row
+                fig,
+                data,
+                data_xdata,
+                opens,
+                highs,
+                lows,
+                closes,
+                volumes,
+                current_row,
+                data_start=data_start,
+                data_end=data_end,
             )
 
             # Plot buy/sell signals with price offset
-            self._plot_buysell_markers(fig, data, data_xdata, lows, highs, current_row - 1)
+            self._plot_buysell_markers(fig, data, data_xdata, lows, highs, price_row)
 
             # Skip indicators below data (user requested removal)
             # for ind in self.dplotsdown.get(data, []):
@@ -656,7 +667,20 @@ class PlotlyPlot(ParameterizedBase):
 
         return n_rows, row_specs, row_heights
 
-    def _plot_data(self, fig, data, xdata, opens, highs, lows, closes, volumes, row):
+    def _plot_data(
+        self,
+        fig,
+        data,
+        xdata,
+        opens,
+        highs,
+        lows,
+        closes,
+        volumes,
+        row,
+        data_start=0,
+        data_end=None,
+    ):
         """Plot OHLCV data."""
         datalabel = getattr(data, "_name", "") or "Data"
 
@@ -708,10 +732,10 @@ class PlotlyPlot(ParameterizedBase):
             )
 
         # Plot volume
-        if self.p.scheme.volume and max(volumes) > 0:
+        if self.p.scheme.volume and volumes and max(volumes) > 0:
             colors = [
                 self.p.scheme.volup if c >= o else self.p.scheme.voldown
-                for o, c in zip(opens, closes)
+                for o, c in zip(opens, closes, strict=False)
             ]
             colors = [self._to_plotly_color(c) for c in colors]
 
@@ -756,11 +780,13 @@ class PlotlyPlot(ParameterizedBase):
                 )
                 row_inc = 2
         else:
-            row_inc = 1
+            row_inc = 2 if self.p.scheme.volume and not self.p.scheme.voloverlay else 1
 
         # Plot overlaid indicators
         for ind in self.dplotsover.get(data, []):
-            self._plot_indicator_on_ax(fig, ind, xdata, row, is_overlay=True)
+            self._plot_indicator_on_ax(
+                fig, ind, xdata, row, is_overlay=True, pstart=data_start, pend=data_end
+            )
 
         return row + row_inc
 
@@ -889,14 +915,14 @@ class PlotlyPlot(ParameterizedBase):
 
         return row + 1
 
-    def _plot_indicator_on_ax(self, fig, ind, xdata, row, is_overlay=False):
+    def _plot_indicator_on_ax(self, fig, ind, xdata, row, is_overlay=False, pstart=0, pend=None):
         """Plot an indicator overlaid on existing subplot."""
         indlabel = ind.plotlabel()
         # Ensure indlabel is a string
         if not isinstance(indlabel, str):
             indlabel = str(ind.__class__.__name__)
-        pstart = 0
-        pend = len(xdata)
+        if pend is None:
+            pend = pstart + len(xdata)
 
         for lineidx in range(ind.size()):
             line = ind.lines[lineidx]
@@ -1115,9 +1141,9 @@ class PlotlyPlot(ParameterizedBase):
         """
         self.buysell_markers = []
 
-        if self._buysell_from_transactions(strategy):
-            return
         if self._buysell_from_broker_orders(strategy):
+            return
+        if self._buysell_from_transactions(strategy):
             return
         if self._buysell_from_strategy_attr(strategy):
             return
@@ -1139,6 +1165,13 @@ class PlotlyPlot(ParameterizedBase):
                                     "datetime": dt,
                                     "price": price,
                                     "type": "buy" if size > 0 else "sell",
+                                    "data": (
+                                        strategy.datas[trade[2]]
+                                        if len(trade) > 2
+                                        and isinstance(trade[2], int)
+                                        and 0 <= trade[2] < len(strategy.datas)
+                                        else None
+                                    ),
                                 }
                             )
                     if self.buysell_markers:
@@ -1149,14 +1182,19 @@ class PlotlyPlot(ParameterizedBase):
         """Method 2: broker order history. Returns True if found."""
         if hasattr(strategy, "broker") and hasattr(strategy.broker, "orders"):
             for order in strategy.broker.orders:
-                if order.status == order.Completed:
-                    # Get execution datetime and price
-                    exec_dt = num2date(order.executed.dt)
+                if getattr(order, "owner", None) is not strategy:
+                    continue
+                # The original order keeps every execution bit, including partial
+                # fills followed by cancellation; never infer fills from status.
+                for bit in getattr(order.executed, "exbits", ()):
+                    if not bit.size:
+                        continue
                     self.buysell_markers.append(
                         {
-                            "datetime": exec_dt,
-                            "price": order.executed.price,
-                            "type": "buy" if order.isbuy() else "sell",
+                            "datetime": num2date(bit.dt),
+                            "price": bit.price,
+                            "type": "buy" if bit.size > 0 else "sell",
+                            "data": order.data,
                         }
                     )
             if self.buysell_markers:
@@ -1166,12 +1204,17 @@ class PlotlyPlot(ParameterizedBase):
     def _buysell_from_strategy_attr(self, strategy):
         """Method 3: user-defined ``_buysell`` attribute. Returns True if found."""
         if hasattr(strategy, "_buysell") and strategy._buysell:
-            self.buysell_markers = strategy._buysell
+            self.buysell_markers = [dict(marker) for marker in strategy._buysell]
+            if len(strategy.datas) == 1:
+                for marker in self.buysell_markers:
+                    marker.setdefault("data", strategy.datas[0])
             return True
         return False
 
     def _buysell_from_observer(self, strategy):
         """Method 4: BuySell observer buy/sell lines."""
+        if len(strategy.datas) != 1:
+            return
         for obs in strategy.observers:
             if obs.__class__.__name__ == "BuySell":
                 buy_line = obs.lines.buy
@@ -1180,14 +1223,24 @@ class PlotlyPlot(ParameterizedBase):
                 sell_vals = list(sell_line.plotrange(0, len(strategy)))
 
                 st_dtime = strategy.lines.datetime.plot()
-                for i, (bv, sv) in enumerate(zip(buy_vals, sell_vals)):
+                for i, (bv, sv) in enumerate(zip(buy_vals, sell_vals, strict=False)):
                     if not math.isnan(bv):
                         self.buysell_markers.append(
-                            {"datetime": self._num2date(st_dtime[i]), "price": bv, "type": "buy"}
+                            {
+                                "datetime": self._num2date(st_dtime[i]),
+                                "price": bv,
+                                "type": "buy",
+                                "data": strategy.datas[0],
+                            }
                         )
                     if not math.isnan(sv):
                         self.buysell_markers.append(
-                            {"datetime": self._num2date(st_dtime[i]), "price": sv, "type": "sell"}
+                            {
+                                "datetime": self._num2date(st_dtime[i]),
+                                "price": sv,
+                                "type": "sell",
+                                "data": strategy.datas[0],
+                            }
                         )
                 break
 
@@ -1207,18 +1260,19 @@ class PlotlyPlot(ParameterizedBase):
         sell_x, sell_y, sell_prices = [], [], []
 
         for marker in self.buysell_markers:
+            # Unbound markers cannot be attributed to a particular feed.
+            if marker.get("data") is not data:
+                continue
             marker_dt = marker["datetime"]
             price = marker["price"]
 
             # Find the closest datetime in xdata
             idx = dt_to_idx.get(marker_dt)
             if idx is None:
-                # Try to find closest match
-                for i, dt in enumerate(xdata):
-                    if hasattr(dt, "date") and hasattr(marker_dt, "date"):
-                        if dt.date() == marker_dt.date():
-                            idx = i
-                            break
+                # Never align an execution to a future price bar.
+                candidate = bisect.bisect_right(xdata, marker_dt) - 1
+                if candidate >= 0 and xdata[candidate].date() == marker_dt.date():
+                    idx = candidate
 
             if idx is not None and idx < len(lows) and idx < len(highs):
                 if marker["type"] == "buy":
@@ -1304,11 +1358,13 @@ class PlotlyPlot(ParameterizedBase):
         plot_equity = equity_values
 
         # Filter NaN values
-        valid_data = [(x, v) for x, v in zip(plot_xdata, plot_equity) if not math.isnan(v)]
+        valid_data = [
+            (x, v) for x, v in zip(plot_xdata, plot_equity, strict=False) if not math.isnan(v)
+        ]
         if not valid_data:
             return row
 
-        plot_xdata, plot_equity = zip(*valid_data)
+        plot_xdata, plot_equity = zip(*valid_data, strict=False)
         plot_xdata = list(plot_xdata)
         plot_equity = list(plot_equity)
 

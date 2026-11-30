@@ -8,7 +8,6 @@ plots using matplotlib.
 
 import matplotlib.collections as mcol
 import matplotlib.colors as mcolors
-import matplotlib.legend as mlegend
 import matplotlib.lines as mlines
 
 from ..utils.py3 import range, zip
@@ -149,7 +148,7 @@ class CandlestickPlotHandler:
         ax.autoscale_view()
 
         # Add self as legend handler for this object
-        mlegend.Legend.update_default_handler_map({self.barcol: self})
+        ax.__dict__.setdefault("_bt_legend_handlers", {})[self.barcol] = self
 
     def legend_artist(self, legend, orig_handle, fontsize, handlebox):
         """Create a custom legend artist for candlestick plots.
@@ -481,7 +480,7 @@ class VolumePlotHandler:
         ax.add_collection(self.barcol)
 
         # Add a legend handler for this object
-        mlegend.Legend.update_default_handler_map({self.barcol: self})
+        ax.__dict__.setdefault("_bt_legend_handlers", {})[self.barcol] = self
 
     def legend_artist(self, legend, orig_handle, fontsize, handlebox):
         """Create a custom legend artist for volume plots.
@@ -711,7 +710,7 @@ class OHLCPlotHandler:
         ax.autoscale_view()
 
         # Add self as legend handler for this object
-        mlegend.Legend.update_default_handler_map({self.barcol: self})
+        ax.__dict__.setdefault("_bt_legend_handlers", {})[self.barcol] = self
 
     def legend_artist(self, legend, orig_handle, fontsize, handlebox):
         """Create a custom legend artist for OHLC plots.
@@ -942,7 +941,7 @@ class LineOnClosePlotHandler:
         ax.autoscale_view()
 
         # Add self as legend handler for this object
-        mlegend.Legend.update_default_handler_map({self.loc: self})
+        ax.__dict__.setdefault("_bt_legend_handlers", {})[self.loc] = self
 
     def legend_artist(self, legend, orig_handle, fontsize, handlebox):
         """Create a custom legend artist for line-on-close plots.

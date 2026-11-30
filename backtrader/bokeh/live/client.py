@@ -53,6 +53,7 @@ class LiveClient:
         self._refresh_fnc = None
         self._datahandler = None
         self._figurepage = None
+        self._rebuild_pending = False
         self._paused = False
         self._filter = ""
 
@@ -80,7 +81,10 @@ class LiveClient:
                 self.plotgroup = self._app.p.filter["group"]
 
         # create figurepage
-        self._figid, self._figurepage = self._app.create_figurepage(self._strategy, filldata=False)
+        self._figid, self._figurepage = self._app.create_figurepage(
+            self._strategy, filldata=False, preserveidx=True
+        )
+        self._figurepage._live = True
 
         # create model
         self.model, self._refresh_fnc = self._createmodel()
@@ -231,11 +235,20 @@ class LiveClient:
 
         self.doc.hold()
         try:
-            # update figurepage with filter
-            self._app.update_figurepage(filter=self._get_filter())
+            # Rebuild the page for the selected data, preserving ownership per client.
+            if self._datahandler is not None:
+                self._datahandler.stop()
+                self._datahandler = None
+            selected_filter = self._get_filter()
+            self._app.update_figurepage(filter=selected_filter)
+            self._figurepage._filter = selected_filter
+            self._figurepage.figures.clear()
+            self._figurepage.cds = None
+            self._figurepage._data = None
+            self._app._fill_figurepage(self._figurepage, self._strategy, preserveidx=True)
 
             # generate panels
-            panels = self._app.generate_model_panels()
+            panels = self._app.generate_model_panels([(self._figid, self._figurepage)])
 
             # add tab panels
             for t in self._app.tabs:
@@ -332,16 +345,7 @@ class LiveClient:
         if self.model is None:
             return None
 
-        # Find component named 'tabs'
-        for child in self.model.children:
-            if hasattr(child, "__iter__"):
-                for item in child:
-                    if hasattr(item, "name") and item.name == "tabs":
-                        return item
-                    if isinstance(item, Tabs):
-                        return item
-
-        return None
+        return self.model.select_one({"name": "tabs", "type": Tabs})
 
     def next(self):
         """Receive new data and update.
@@ -349,7 +353,18 @@ class LiveClient:
         Called by LivePlotAnalyzer.next()
         """
         if not self._paused and self._datahandler is not None:
-            self._datahandler.update()
+            if not self._figurepage.figures and not self._rebuild_pending:
+                data = self._app._select_data(self._strategy, self._get_filter())
+                if data is not None and len(data):
+                    self._rebuild_pending = True
+
+                    def rebuild():
+                        self._rebuild_pending = False
+                        self.updatemodel()
+
+                    self.doc.add_next_tick_callback(rebuild)
+            else:
+                self._datahandler.update()
 
         if self._refresh_fnc is not None:
             self._refresh_fnc()

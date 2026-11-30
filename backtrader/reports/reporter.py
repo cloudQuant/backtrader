@@ -299,7 +299,7 @@ DEFAULT_TEMPLATE = """<!DOCTYPE html>
 <div class="section charts-page">
     <h2>Performance Charts</h2>
     <div class="charts">
-        {% if equity_curve_img %}<img src="{{ equity_curve_img }}" alt="Equity Curve">{% endif %}
+        {% if equity_curve_img %}<img src="{{ equity_curve_img }}" alt="Equity Curve">{% elif not equity_curve_available %}<p>Strategy equity history unavailable: add a Broker observer or TimeReturn analyzer.</p>{% endif %}
         {% if return_bars_img %}<img src="{{ return_bars_img }}" alt="Return Bars">{% endif %}
         {% if drawdown_img %}<img src="{{ drawdown_img }}" alt="Drawdown">{% endif %}
     </div>
@@ -551,6 +551,7 @@ class ReportGenerator:
             "memo": memo,
             "report_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             # Charts
+            "equity_curve_available": bool(dates and values),
             "equity_curve_img": equity_curve_img,
             "return_bars_img": return_bars_img,
             "drawdown_img": drawdown_img,

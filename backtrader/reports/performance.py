@@ -320,9 +320,11 @@ class PerformanceCalculator:
                         value_line = obs.lines.value
                         length = len(value_line)
 
-                        # Get dates
-                        if hasattr(self.strategy, "data"):
-                            data = self.strategy.data
+                        # Observer lines follow the strategy clock, not data0.
+                        if hasattr(self.strategy, "lines") and hasattr(
+                            self.strategy.lines, "datetime"
+                        ):
+                            data = self.strategy.lines
                             from ..utils.date import num2date
 
                             # Correct indexing: from 1-length to 0
@@ -330,43 +332,36 @@ class PerformanceCalculator:
                                 idx = 1 - length + i
                                 try:
                                     dt_num = data.datetime[idx]
-                                    dates.append(num2date(dt_num))
-                                    values.append(value_line[idx])
+                                    dt = num2date(dt_num)
+                                    value = value_line[idx]
+                                    dates.append(dt)
+                                    values.append(value)
                                 except (AttributeError, IndexError, TypeError, ValueError) as e:
                                     logger.warning(
                                         "Failed to get equity data at idx %d: %s", idx, e
                                     )
+                                    dates.clear()
+                                    values.clear()
+                                    break
                         break
 
         if not values:
             # Try to get from TimeReturn analyzer and calculate cumulative equity
             time_return = self._get_analyzer_result("timereturn")
             if time_return:
-                start_cash = self._resolve_start_cash(self._get_start_cash())
+                start_cash = self._get_start_cash()
+                if not isinstance(start_cash, (int, float)) or not math.isfinite(start_cash):
+                    logger.warning("Strategy equity unavailable: starting cash is unknown")
+                    return [], []
                 cumulative_value = start_cash
                 for dt, ret in sorted(time_return.items()):
                     if not isinstance(ret, (int, float)) or not math.isfinite(ret):
-                        logger.debug(
-                            "Skipping invalid timereturn value in equity curve: %s at %s",
-                            ret,
-                            dt,
-                        )
-                        dates.append(dt)
-                        values.append(cumulative_value)
-                        continue
+                        logger.warning("Strategy equity unavailable: invalid return at %s", dt)
+                        return [], []
 
                     cumulative_value = cumulative_value * (1 + ret)
                     dates.append(dt)
                     values.append(cumulative_value)
-
-        if not values:
-            # If still no data, calculate buy-and-hold equity curve from data source as fallback
-            benchmark_dates, benchmark_values = self.get_buynhold_curve()
-            if benchmark_dates and benchmark_values:
-                start_cash = self._resolve_start_cash(self._get_start_cash())
-                dates = benchmark_dates
-                # Convert normalized values to actual equity values
-                values = [start_cash * v / 100 for v in benchmark_values]
 
         return dates, values
 

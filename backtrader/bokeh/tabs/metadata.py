@@ -58,11 +58,8 @@ class MetadataTab(BokehTab):
             if hasattr(data, "datetime") and len(data) > 0:
                 try:
                     # Get start and end dates
-                    start_dt = data.datetime.date(0)
-                    if hasattr(data.datetime, "date"):
-                        end_dt = data.datetime.date(-1) if len(data) > 1 else start_dt
-                    else:
-                        end_dt = start_dt
+                    start_dt = data.datetime.date(1 - len(data))
+                    end_dt = data.datetime.date(0)
                     metadata["Start Date"] = str(start_dt)
                     metadata["End Date"] = str(end_dt)
                     metadata["Total Bars"] = len(data)

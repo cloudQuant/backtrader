@@ -110,6 +110,13 @@ class LiveDataHandler:
         # Initialize CDS columns
         if self._figurepage is not None and hasattr(self._figurepage, "set_cds_columns_from_df"):
             self._figurepage.set_cds_columns_from_df(self._datastore)
+            for fig in self._figurepage.figures:
+                if fig.cds is not None:
+                    fig.cds.data = self._datastore.to_dict("list")
+                if hasattr(fig, "sync_signal_sources"):
+                    fig.sync_signal_sources(self._datastore)
+            if len(self._datastore) and "index" in self._datastore:
+                self._last_idx = self._datastore["index"].iloc[-1]
 
     def _set_data(self, data, idx=None):
         """Set or append data.
@@ -188,6 +195,10 @@ class LiveDataHandler:
                     data = f.get_cds_streamdata_from_df(update_df)
                     if data:
                         f.cds.stream(data, stream_length)
+                    with self._lock:
+                        snapshot = self._datastore.copy()
+                    if hasattr(f, "sync_signal_sources"):
+                        f.sync_signal_sources(snapshot)
 
     def _cb_push_patches(self):
         """Push patch data to ColumnDataSources."""
@@ -228,6 +239,11 @@ class LiveDataHandler:
                         f.cds.patch(p_data)
                     if len(s_data) > 0:
                         f.cds.stream(s_data, self._get_data_stream_length())
+            with self._lock:
+                snapshot = self._datastore.copy()
+            for f in fp.figures:
+                if hasattr(f, "sync_signal_sources"):
+                    f.sync_signal_sources(snapshot)
 
     def _push_adds(self):
         """Trigger new data push."""
@@ -273,9 +289,7 @@ class LiveDataHandler:
         # datastore and marks it externally aliased in one critical section.
         with self._lock:
             datastore = self._datastore
-            datastore_may_be_aliased = getattr(
-                self, "_datastore_may_be_aliased", False
-            )
+            datastore_may_be_aliased = getattr(self, "_datastore_may_be_aliased", False)
 
         if datastore_may_be_aliased:
             self._process_rows_slow(rows.iterrows())
@@ -295,9 +309,8 @@ class LiveDataHandler:
             row_iterator = iter(rows.iterrows())
             for idx, row in row_iterator:
                 with self._lock:
-                    if (
-                        self._datastore is not expected_datastore
-                        or getattr(self, "_datastore_may_be_aliased", False)
+                    if self._datastore is not expected_datastore or getattr(
+                        self, "_datastore_may_be_aliased", False
                     ):
                         store_changed = True
                     else:
@@ -331,7 +344,7 @@ class LiveDataHandler:
 
         index_to_label = {}
         row_ids: Deque[int] = deque()
-        for label, value in zip(datastore.index, datastore["index"].array):
+        for label, value in zip(datastore.index, datastore["index"].array, strict=True):
             label_key = self._integer_index_key(label)
             value_key = self._integer_index_key(value)
             if label_key is None or value_key is None or label_key != value_key:
@@ -347,7 +360,7 @@ class LiveDataHandler:
         # generated Bokeh frames. This also rejects exotic equality/hash cases
         # before any row is applied, allowing the exact legacy path to handle
         # them without partial processing.
-        for label, value in zip(rows.index, rows["index"].array):
+        for label, value in zip(rows.index, rows["index"].array, strict=True):
             label_key = self._integer_index_key(label)
             value_key = self._integer_index_key(value)
             if label_key is None or value_key is None or label_key != value_key:
@@ -358,9 +371,8 @@ class LiveDataHandler:
         row_iterator = iter(rows.iterrows())
         for idx, row in row_iterator:
             with self._lock:
-                if (
-                    self._datastore is not expected_datastore
-                    or getattr(self, "_datastore_may_be_aliased", False)
+                if self._datastore is not expected_datastore or getattr(
+                    self, "_datastore_may_be_aliased", False
                 ):
                     store_changed = True
                     size_mismatch = False
@@ -432,7 +444,7 @@ class LiveDataHandler:
             return False
 
         try:
-            for label, value in zip(rows.index, rows["index"].array):
+            for label, value in zip(rows.index, rows["index"].array, strict=True):
                 if self._integer_index_key(label) != self._integer_index_key(value):
                     return False
 
@@ -497,7 +509,7 @@ class LiveDataHandler:
                     # Otherwise load from last index
                     data = self._app.generate_data(
                         figid=self._figid,
-                        start=last_idx,
+                        start=last_idx - 1,
                         preserveidx=True,
                         fill_gaps=self._fill_gaps,
                     )
@@ -541,7 +553,21 @@ class LiveDataHandler:
             df: New DataFrame
         """
         self._set_data(df)
-        self._push_adds()
+        with self._lock:
+            snapshot = self._datastore.copy()
+            self._last_idx = snapshot["index"].iloc[-1] if len(snapshot) else -1
+
+        def replace_sources():
+            data = snapshot.to_dict("list")
+            if self._figurepage.cds is not None:
+                self._figurepage.cds.data = data
+            for figure in self._figurepage.figures:
+                if figure.cds is not None:
+                    figure.cds.data = data
+                if hasattr(figure, "sync_signal_sources"):
+                    figure.sync_signal_sources(snapshot)
+
+        self._doc.add_next_tick_callback(replace_sources)
 
     def update(self):
         """Notify that new data is available."""
@@ -569,7 +595,7 @@ class LiveDataHandler:
 
         # Wait for thread to finish
         if self._thread.is_alive():
-            self._thread.join(timeout=0.5)
+            self._thread.join(timeout=max(0.5, self._timeout + 0.5))
             if self._thread.is_alive():
                 # Keep the handler/thread reachable so a caller can retry
                 # stop; returning here would falsely report a closed client.

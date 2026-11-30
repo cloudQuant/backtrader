@@ -9,7 +9,6 @@ import sys
 import traceback
 
 from ..utils.log_message import get_logger
-from .plot_plotly import PlotlyPlot
 from .scheme import PlotScheme
 
 logger = get_logger(__name__)
@@ -44,6 +43,12 @@ def __getattr__(name):
     - `Plot` and `Plot_OldSync` require matplotlib.
     - `PlotlyPlot` and `PlotScheme` are independent of matplotlib.
     """
+    if name == "PlotlyPlot":
+        try:
+            from .plot_plotly import PlotlyPlot
+        except ImportError as exc:
+            raise ImportError("Plotly plotting requires the plotly package") from exc
+        return PlotlyPlot
     if name == "Plot":
         return _load_matplotlib_plotter().Plot
     if name == "Plot_OldSync":

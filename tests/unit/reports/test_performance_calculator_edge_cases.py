@@ -91,10 +91,11 @@ class TestStartCashZero:
         dates, values = calc.get_equity_curve()
 
         # With start_cash=0.0, all cumulative values should be 0.0
-        assert all(v == 0.0 for v in values)
+        assert dates == [1, 2, 3]
+        assert values == [0.0, 0.0, 0.0]
 
     def test_get_equity_curve_timereturn_with_none_cash(self):
-        """When _get_start_cash returns None, should fall back to 100000."""
+        """Unknown starting cash makes absolute strategy equity unavailable."""
         time_return_data = {1: 0.1}
         analyzer = _make_analyzer("TimeReturn", time_return_data)
         strategy = _make_strategy(analyzers=[analyzer], starting_cash=None)
@@ -102,23 +103,20 @@ class TestStartCashZero:
         calc = PerformanceCalculator(strategy)
         dates, values = calc.get_equity_curve()
 
-        # Should use fallback 100000 * 1.1 = 110000
-        assert len(values) == 1
-        assert values[0] == pytest.approx(110000.0)
+        assert dates == values == []
 
     def test_get_equity_curve_timereturn_with_non_finite_cash(self):
-        """Non-finite start cash should also fall back to the default 100000 base."""
+        """Non-finite starting cash cannot establish an equity base."""
         time_return_data = {1: 0.1}
         analyzer = _make_analyzer("TimeReturn", time_return_data)
         strategy = _make_strategy(analyzers=[analyzer], starting_cash=float("nan"))
         calc = PerformanceCalculator(strategy)
         dates, values = calc.get_equity_curve()
 
-        assert dates == [1]
-        assert values == pytest.approx([110000.0])
+        assert dates == values == []
 
     def test_get_equity_curve_skips_invalid_timereturn_values(self):
-        """Invalid TimeReturn values should not poison the cumulative equity curve."""
+        """Invalid returns prevent reconstructing the subsequent absolute equity."""
         time_return_data = {
             1: 0.10,
             2: float("nan"),
@@ -135,12 +133,7 @@ class TestStartCashZero:
         calc = PerformanceCalculator(strategy)
         dates, values = calc.get_equity_curve()
 
-        assert dates == [1, 2, 3, 4, 5]
-        assert values[0] == pytest.approx(110000.0)
-        assert values[1] == pytest.approx(110000.0)
-        assert values[2] == pytest.approx(110000.0)
-        assert values[3] == pytest.approx(110000.0)
-        assert values[4] == pytest.approx(104500.0)
+        assert dates == values == []
 
 
 # ===========================================================================
@@ -243,7 +236,8 @@ def test_json_report_calmar_preserves_return_sign_and_zero_drawdown(
         assert annual_return == pytest.approx(0.0)
         assert risk["max_drawdown_pct"] == pytest.approx(0.0)
         assert risk["calmar_ratio"] is None
-        assert analyzer_calmar == pytest.approx(0.0)
+        # A zero drawdown denominator makes the Calmar ratio undefined.
+        assert math.isnan(analyzer_calmar)
         return
 
     assert annual_return * expected_sign > 0
@@ -593,7 +587,7 @@ class TestBrokerAccessFailures:
         )
 
     def test_get_equity_curve_handles_startingcash_access_failure(self, bt_caplog):
-        """Starting cash access failure should fall back to the default curve base."""
+        """Starting cash access failure makes the strategy curve unavailable."""
         analyzer = _make_analyzer("TimeReturn", {1: 0.1})
 
         class BrokenBroker:
@@ -615,8 +609,7 @@ class TestBrokerAccessFailures:
         with bt_caplog.at_level("DEBUG"):
             dates, values = calc.get_equity_curve()
 
-        assert dates == [1]
-        assert values == pytest.approx([110000.0])
+        assert dates == values == []
         assert any("Failed to get starting cash" in record.message for record in bt_caplog.records)
 
 
