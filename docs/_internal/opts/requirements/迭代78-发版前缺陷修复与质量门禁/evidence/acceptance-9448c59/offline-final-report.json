@@ -1,0 +1,69 @@
+{
+  "candidate": "9448c59d9ffd19218cd1f07f549170fcf9be800b",
+  "head_before": "9448c59d9ffd19218cd1f07f549170fcf9be800b",
+  "head_after": "9448c59d9ffd19218cd1f07f549170fcf9be800b",
+  "tracked_hash_count": 8294,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "pre_hash_manifest": "offline-final-before-hashes.json",
+  "pre_hash_manifest_sha256": "3191450cb7b3b74fa3ff3561bfb2882d83733f47be657b439b91921d12b91c35",
+  "post_hash_manifest": "offline-final-after-hashes.json",
+  "post_hash_manifest_sha256": "f0abbd731d0e5d646a439825d8b315b55527db821f31eb673b2cd9072d68075b",
+  "command_script": "offline-final-command.sh",
+  "command_script_sha256": "471085e07d971c8335787378f05f97da7df6e86a5963bef11c65a224c4f51137",
+  "exit_code": 0,
+  "passed": 7551,
+  "failed": 0,
+  "skipped": 7,
+  "deselected": "NOT_REPORTED by xdist -q and JUnit; do not infer a count",
+  "failures": [],
+  "skip_reasons": [
+    {
+      "classname": "tests.test_windows_anchor",
+      "name": "test_native_windows_anchor_acl_update_old_handle_and_reparse_rejection",
+      "reason": "native Windows handle and DACL contract"
+    },
+    {
+      "classname": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_verify_does_not_swallow_programming_error",
+      "reason": "Windows Win32 security verification vector"
+    },
+    {
+      "classname": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_missing_marker_raises_finite_error",
+      "reason": "Windows Win32 marker disappearance vector"
+    },
+    {
+      "classname": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_modified_reservation_size_is_rejected",
+      "reason": "Windows Win32 reservation mutation vector"
+    },
+    {
+      "classname": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_state_dir_created_owner_only",
+      "reason": "Windows Win32 owner-only state_dir vector"
+    },
+    {
+      "classname": "tests.unit.notifications.test_session_channels",
+      "name": "test_anchor_in_place_update_is_visible_through_old_handle",
+      "reason": "Windows same-handle update contract"
+    },
+    {
+      "classname": "tests.unit.test_007_ctp_gateway_market_only_cli",
+      "name": "test_global_lease_serializes_and_uncertain_marker_blocks_later_process",
+      "reason": "the production lease deliberately fails closed outside Windows"
+    }
+  ],
+  "log": "offline-final.log",
+  "log_sha256": "7b5d3fcc898d0b6a6becb9c0657bac93c2151c3ab5ce87045a0207cfc9054f30",
+  "junit": "offline-final.xml",
+  "junit_sha256": "5b511ea970b33ac11af483516d08ab864a0cd6ba7ff0ec8e977d881d52dabdda",
+  "duration_seconds": 1028.26,
+  "scope": "tests except tests/integration and full test_parameter_performance.py; markers not performance/trading/live/integration/websocket/simnow_serial; four workers",
+  "limitations": [
+    "Performance, tests/integration, six excluded markers and Windows-specific skipped tests not run.",
+    "Python/source/resources hash includes tracked files only; ignored inputs excluded.",
+    "New candidate required after V2 binding fix, this 9448 evidence cannot be transferred.",
+    "This run is local source evidence, not package/SimNow/remote CI."
+  ]
+}

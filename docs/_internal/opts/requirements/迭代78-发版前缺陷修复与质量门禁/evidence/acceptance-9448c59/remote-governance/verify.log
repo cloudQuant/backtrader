@@ -1,0 +1,5 @@
+[FAIL] dev: no ruleset covers refs/heads/dev
+[FAIL] development: no ruleset covers refs/heads/development
+[FAIL] master: no ruleset covers refs/heads/master
+
+[exit_code=1]

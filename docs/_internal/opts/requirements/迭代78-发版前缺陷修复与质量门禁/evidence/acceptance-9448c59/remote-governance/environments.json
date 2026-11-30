@@ -1,0 +1,16 @@
+[
+  {
+    "name": "github-pages",
+    "protection_rules": [
+      {
+        "id": 46047752,
+        "node_id": "GA_kwDONgDFi84CvqII",
+        "type": "branch_policy"
+      }
+    ],
+    "deployment_branch_policy": {
+      "protected_branches": false,
+      "custom_branch_policies": true
+    }
+  }
+]

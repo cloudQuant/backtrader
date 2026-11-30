@@ -1,0 +1,72 @@
+* Getting build dependencies for wheel...
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running egg_info
+creating src/bt_api_run_contracts.egg-info
+writing src/bt_api_run_contracts.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_run_contracts.egg-info/dependency_links.txt
+writing requirements to src/bt_api_run_contracts.egg-info/requires.txt
+writing top-level names to src/bt_api_run_contracts.egg-info/top_level.txt
+writing manifest file 'src/bt_api_run_contracts.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_run_contracts.egg-info/SOURCES.txt'
+writing manifest file 'src/bt_api_run_contracts.egg-info/SOURCES.txt'
+* Building wheel...
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/runtime_config.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/registry.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/control.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/__init__.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/parser.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/_validate.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/errors.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/states.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/identity.py -> build/lib/bt_api_run_contracts
+copying src/bt_api_run_contracts/commands.py -> build/lib/bt_api_run_contracts
+running egg_info
+writing src/bt_api_run_contracts.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_run_contracts.egg-info/dependency_links.txt
+writing requirements to src/bt_api_run_contracts.egg-info/requires.txt
+writing top-level names to src/bt_api_run_contracts.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_run_contracts.egg-info/SOURCES.txt'
+writing manifest file 'src/bt_api_run_contracts.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/runtime_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/registry.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/parser.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/_validate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/errors.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/states.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/identity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+copying build/lib/bt_api_run_contracts/commands.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts
+running install_egg_info
+Copying src/bt_api_run_contracts.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_run_contracts-0.3.0-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_run_contracts-0.3.0.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/final-9448c59/wheels/.tmp-zhu5f4sn/bt_api_run_contracts-0.3.0-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_run_contracts/__init__.py'
+adding 'bt_api_run_contracts/_validate.py'
+adding 'bt_api_run_contracts/commands.py'
+adding 'bt_api_run_contracts/control.py'
+adding 'bt_api_run_contracts/errors.py'
+adding 'bt_api_run_contracts/identity.py'
+adding 'bt_api_run_contracts/parser.py'
+adding 'bt_api_run_contracts/registry.py'
+adding 'bt_api_run_contracts/runtime_config.py'
+adding 'bt_api_run_contracts/states.py'
+adding 'bt_api_run_contracts-0.3.0.dist-info/METADATA'
+adding 'bt_api_run_contracts-0.3.0.dist-info/WHEEL'
+adding 'bt_api_run_contracts-0.3.0.dist-info/top_level.txt'
+adding 'bt_api_run_contracts-0.3.0.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_run_contracts-0.3.0-py3-none-any.whl

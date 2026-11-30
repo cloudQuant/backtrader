@@ -1,0 +1,12 @@
+{
+  "rulesets": {
+    "exit_code": 0
+  },
+  "codeowners": {
+    "exit_code": 0
+  },
+  "environments": {
+    "exit_code": 0
+  },
+  "evidence": "read-only current remote settings; not proof of unpublished candidate CI"
+}

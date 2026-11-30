@@ -1,0 +1,200 @@
+* Getting build dependencies for wheel...
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running egg_info
+creating src/bt_api_runtime.egg-info
+writing src/bt_api_runtime.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_runtime.egg-info/dependency_links.txt
+writing entry points to src/bt_api_runtime.egg-info/entry_points.txt
+writing requirements to src/bt_api_runtime.egg-info/requires.txt
+writing top-level names to src/bt_api_runtime.egg-info/top_level.txt
+writing manifest file 'src/bt_api_runtime.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_runtime.egg-info/SOURCES.txt'
+writing manifest file 'src/bt_api_runtime.egg-info/SOURCES.txt'
+* Building wheel...
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_runtime
+copying src/bt_api_runtime/control_auth.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/control_service.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/gateway_control.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/telemetry_relay.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/events.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/sdk_readonly.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/__init__.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/control_ledger.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/cli.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/assembly.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/control_http.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/paper_composition.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/__main__.py -> build/lib/bt_api_runtime
+copying src/bt_api_runtime/direct_backtrader.py -> build/lib/bt_api_runtime
+creating build/lib/bt_api_runtime/run_control
+copying src/bt_api_runtime/run_control/run_status.py -> build/lib/bt_api_runtime/run_control
+copying src/bt_api_runtime/run_control/stop_request_file.py -> build/lib/bt_api_runtime/run_control
+copying src/bt_api_runtime/run_control/__init__.py -> build/lib/bt_api_runtime/run_control
+copying src/bt_api_runtime/run_control/graceful_stop.py -> build/lib/bt_api_runtime/run_control
+creating build/lib/bt_api_runtime/backtrader_sessions
+copying src/bt_api_runtime/backtrader_sessions/execution.py -> build/lib/bt_api_runtime/backtrader_sessions
+copying src/bt_api_runtime/backtrader_sessions/__init__.py -> build/lib/bt_api_runtime/backtrader_sessions
+copying src/bt_api_runtime/backtrader_sessions/managed.py -> build/lib/bt_api_runtime/backtrader_sessions
+creating build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/store.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/persistence.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/windows_b_contract.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/stop_file.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/first_init.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/supervisor.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/clock.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/__init__.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/history_probe.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/summary.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/restart.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/logs.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/process.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/posix.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/errors.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/windows.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/identity.py -> build/lib/bt_api_runtime/supervision
+copying src/bt_api_runtime/supervision/status.py -> build/lib/bt_api_runtime/supervision
+creating build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/identity_port.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/audit.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/sequence.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/_common.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/__init__.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/companions.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/windows.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/atomic.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/identity.py -> build/lib/bt_api_runtime/strategy_state
+copying src/bt_api_runtime/strategy_state/coordination.py -> build/lib/bt_api_runtime/strategy_state
+running egg_info
+writing src/bt_api_runtime.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_runtime.egg-info/dependency_links.txt
+writing entry points to src/bt_api_runtime.egg-info/entry_points.txt
+writing requirements to src/bt_api_runtime.egg-info/requires.txt
+writing top-level names to src/bt_api_runtime.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_runtime.egg-info/SOURCES.txt'
+writing manifest file 'src/bt_api_runtime.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_runtime
+copying build/lib/bt_api_runtime/control_auth.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/control_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/gateway_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/telemetry_relay.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_runtime/run_control
+copying build/lib/bt_api_runtime/run_control/run_status.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/run_control
+copying build/lib/bt_api_runtime/run_control/stop_request_file.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/run_control
+copying build/lib/bt_api_runtime/run_control/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/run_control
+copying build/lib/bt_api_runtime/run_control/graceful_stop.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/run_control
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_runtime/backtrader_sessions
+copying build/lib/bt_api_runtime/backtrader_sessions/execution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/backtrader_sessions
+copying build/lib/bt_api_runtime/backtrader_sessions/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/backtrader_sessions
+copying build/lib/bt_api_runtime/backtrader_sessions/managed.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/backtrader_sessions
+copying build/lib/bt_api_runtime/events.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/sdk_readonly.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/control_ledger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/cli.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/assembly.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/control_http.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/store.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/persistence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/windows_b_contract.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/stop_file.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/first_init.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/supervisor.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/clock.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/history_probe.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/summary.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/restart.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/logs.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/process.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/posix.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/errors.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/windows.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/identity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+copying build/lib/bt_api_runtime/supervision/status.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/supervision
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/identity_port.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/audit.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/sequence.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/_common.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/companions.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/windows.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/atomic.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/identity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/strategy_state/coordination.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime/strategy_state
+copying build/lib/bt_api_runtime/paper_composition.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+copying build/lib/bt_api_runtime/direct_backtrader.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime
+running install_egg_info
+Copying src/bt_api_runtime.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_runtime-0.4.0-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_runtime-0.4.0.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/final-9448c59/wheels/.tmp-o3vagvpe/bt_api_runtime-0.4.0-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_runtime/__init__.py'
+adding 'bt_api_runtime/__main__.py'
+adding 'bt_api_runtime/assembly.py'
+adding 'bt_api_runtime/cli.py'
+adding 'bt_api_runtime/control_auth.py'
+adding 'bt_api_runtime/control_http.py'
+adding 'bt_api_runtime/control_ledger.py'
+adding 'bt_api_runtime/control_service.py'
+adding 'bt_api_runtime/direct_backtrader.py'
+adding 'bt_api_runtime/events.py'
+adding 'bt_api_runtime/gateway_control.py'
+adding 'bt_api_runtime/paper_composition.py'
+adding 'bt_api_runtime/sdk_readonly.py'
+adding 'bt_api_runtime/telemetry_relay.py'
+adding 'bt_api_runtime/backtrader_sessions/__init__.py'
+adding 'bt_api_runtime/backtrader_sessions/execution.py'
+adding 'bt_api_runtime/backtrader_sessions/managed.py'
+adding 'bt_api_runtime/run_control/__init__.py'
+adding 'bt_api_runtime/run_control/graceful_stop.py'
+adding 'bt_api_runtime/run_control/run_status.py'
+adding 'bt_api_runtime/run_control/stop_request_file.py'
+adding 'bt_api_runtime/strategy_state/__init__.py'
+adding 'bt_api_runtime/strategy_state/_common.py'
+adding 'bt_api_runtime/strategy_state/atomic.py'
+adding 'bt_api_runtime/strategy_state/audit.py'
+adding 'bt_api_runtime/strategy_state/companions.py'
+adding 'bt_api_runtime/strategy_state/coordination.py'
+adding 'bt_api_runtime/strategy_state/identity.py'
+adding 'bt_api_runtime/strategy_state/identity_port.py'
+adding 'bt_api_runtime/strategy_state/sequence.py'
+adding 'bt_api_runtime/strategy_state/windows.py'
+adding 'bt_api_runtime/supervision/__init__.py'
+adding 'bt_api_runtime/supervision/clock.py'
+adding 'bt_api_runtime/supervision/errors.py'
+adding 'bt_api_runtime/supervision/first_init.py'
+adding 'bt_api_runtime/supervision/history_probe.py'
+adding 'bt_api_runtime/supervision/identity.py'
+adding 'bt_api_runtime/supervision/logs.py'
+adding 'bt_api_runtime/supervision/persistence.py'
+adding 'bt_api_runtime/supervision/posix.py'
+adding 'bt_api_runtime/supervision/process.py'
+adding 'bt_api_runtime/supervision/restart.py'
+adding 'bt_api_runtime/supervision/status.py'
+adding 'bt_api_runtime/supervision/stop_file.py'
+adding 'bt_api_runtime/supervision/store.py'
+adding 'bt_api_runtime/supervision/summary.py'
+adding 'bt_api_runtime/supervision/supervisor.py'
+adding 'bt_api_runtime/supervision/windows.py'
+adding 'bt_api_runtime/supervision/windows_b_contract.py'
+adding 'bt_api_runtime-0.4.0.dist-info/METADATA'
+adding 'bt_api_runtime-0.4.0.dist-info/WHEEL'
+adding 'bt_api_runtime-0.4.0.dist-info/entry_points.txt'
+adding 'bt_api_runtime-0.4.0.dist-info/top_level.txt'
+adding 'bt_api_runtime-0.4.0.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_runtime-0.4.0-py3-none-any.whl

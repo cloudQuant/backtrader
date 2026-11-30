@@ -1,0 +1,121 @@
+{
+  "wrapper_exit_code": 0,
+  "source_commits": [
+    "backtrader 9448c59d9ffd19218cd1f07f549170fcf9be800b",
+    "sdk cbc26db33bd8455687e5bbedbff4a286d6a03b04",
+    "base c350f9f7f0e09e78a0d3b1a1b88d119a4552529e",
+    "runtime 300ac385f942ac3512a4ee9fb1645e4426843416",
+    "contracts cb147ee98c098352b40bcfa5fdce7ddf66102f57",
+    "ctp 86d3fcdc4b132b52b8d167c0cee01fec025381d8",
+    "okx 6670a600fa4cfcd8e9c49c3e0d955e581160280d",
+    "binance e34b22e21e3e37502f87240aa203c1685efacdd6"
+  ],
+  "toolchain": {
+    "python": "3.11.8 | packaged by conda-forge | (main, Feb 16 2024, 20:49:36) [Clang 16.0.6 ]",
+    "executable": "/Users/yunjinqi/opt/anaconda3/bin/python",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "tools": {
+      "build": "1.4.3",
+      "setuptools": "84.0.0",
+      "wheel": "0.41.2",
+      "pip": "26.1.1",
+      "packaging": "26.3"
+    }
+  },
+  "artifacts_sha256": {
+    "back_trader_python-2.2.0-py3-none-any.whl": "609bdec2a9c9f198fa988ee5d24291511c52619c5b8b3cdc769f343feff6f393",
+    "back_trader_python-2.2.0.tar.gz": "8eb6354b82e703860616f4d59288e522db579ca0c39b4c530a5c0e525a2f3d0a",
+    "bt_api_base-0.16.0.dev64-py3-none-any.whl": "e9015a620798614f21f4b79712d581b2115086895fdd161ecc573138d2b9c72d",
+    "bt_api_binance-2.1.0.dev63-py3-none-any.whl": "ed34bcabfac06d097dcb811579d09f77d24094d194bdcd9e797dcc8bb42fb138",
+    "bt_api_ctp-2.1.0.dev64-cp311-cp311-macosx_11_0_arm64.whl": "03e807d1a71c7085c7b5ce4e63bcbea89cc96a9189081a5e174722c43a01dadd",
+    "bt_api_okx-0.16.0.dev63-py3-none-any.whl": "511410095f12247c69a2b00931cc06b57a226f65a7ccfdcdb2f727c1f2cf889d",
+    "bt_api_py-0.16.0.dev65-py3-none-any.whl": "eb11d17ffcaf0eb42e536851c22a618ff58787ea97b36384d33c080d6821f8d2",
+    "bt_api_run_contracts-0.3.0-py3-none-any.whl": "98271426c5e232e81d610b0d309f6b77447bb0f3f81c2f73eaf7e05ea69842be",
+    "bt_api_runtime-0.4.0-py3-none-any.whl": "a3cebb11e060d2476649f0e2cf4c01d47d09a303a64fd1d939f24731b64d4a2e"
+  },
+  "sdist_rebuilt_sha256": {
+    "/private/tmp/iteration78-implementation/final-9448c59/consumer/rebuilt/back_trader_python-2.2.0-py3-none-any.whl": "1373be227e092d615414c8f2d60f8a0a5e84e30c3ab19dc0b06469f75b149c37"
+  },
+  "wheelhouse_members": 60,
+  "consumer_exit_lines": {
+    "core-install.log": "[exit_code=0]",
+    "core-pip-check.log": "[exit_code=0]",
+    "core-probe.log": "[exit_code=0]",
+    "core-wheel.log": "[exit_code=0]",
+    "ctp-install.log": "[exit_code=0]",
+    "ctp-pip-check.log": "[exit_code=0]",
+    "ctp-probe.log": "[exit_code=0]",
+    "live-freeze.log": "[exit_code=0]",
+    "live-install.log": "[exit_code=0]",
+    "live-pip-check.log": "[exit_code=0]",
+    "live-probe.log": "[exit_code=0]",
+    "sdist-build.log": "[exit_code=0]",
+    "sdist-install.log": "[exit_code=0]",
+    "sdist-pip-check.log": "[exit_code=0]",
+    "sdist-probe.log": "[exit_code=0]",
+    "sdist-wheel.log": "[exit_code=0]"
+  },
+  "wheel_round_trip": [
+    {
+      "runonce": true,
+      "bars": 8,
+      "fills": [
+        101.0,
+        104.0
+      ],
+      "value": 10003.0
+    },
+    {
+      "runonce": false,
+      "bars": 8,
+      "fills": [
+        101.0,
+        104.0
+      ],
+      "value": 10003.0
+    }
+  ],
+  "sdist_round_trip": [
+    {
+      "runonce": true,
+      "bars": 8,
+      "fills": [
+        101.0,
+        104.0
+      ],
+      "value": 10003.0
+    },
+    {
+      "runonce": false,
+      "bars": 8,
+      "fills": [
+        101.0,
+        104.0
+      ],
+      "value": 10003.0
+    }
+  ],
+  "provider_candidate": {
+    "okx": "plugin loaded",
+    "binance": "plugin loaded",
+    "OKX___SWAP": "synthetic readiness refused",
+    "OKX___SPOT": "readiness unavailable",
+    "BINANCE___SWAP": "synthetic readiness refused",
+    "BINANCE___SPOT": "readiness unavailable"
+  },
+  "provider_pip_check": "No broken requirements found.",
+  "live_payload_file_counts": {
+    "bt_api_py-0.16.0.dev65-py3-none-any.whl": 532,
+    "bt_api_base-0.16.0.dev64-py3-none-any.whl": 183,
+    "bt_api_runtime-0.4.0-py3-none-any.whl": 49,
+    "bt_api_run_contracts-0.3.0-py3-none-any.whl": 10,
+    "bt_api_ctp-2.1.0.dev64-cp311-cp311-macosx_11_0_arm64.whl": 249
+  },
+  "scope": "offline local build, package, fake lifecycle/readiness; not public availability/remote CI/Windows/SimNow/actual account",
+  "not_run": [
+    "complete remote sources and pip resolution",
+    "live venue/account/writes",
+    "windows",
+    "all 9 CI OS/Python combinations"
+  ]
+}

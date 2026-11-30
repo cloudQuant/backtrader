@@ -1,0 +1,17 @@
+{
+  "dev": {
+    "exit_code": 1,
+    "http_status": "404",
+    "meaning": "No accessible protection record; 404 does not distinguish missing protection from denied access."
+  },
+  "development": {
+    "exit_code": 1,
+    "http_status": "404",
+    "meaning": "No accessible protection record; 404 does not distinguish missing protection from denied access."
+  },
+  "master": {
+    "exit_code": 1,
+    "http_status": "404",
+    "meaning": "No accessible protection record; 404 does not distinguish missing protection from denied access."
+  }
+}

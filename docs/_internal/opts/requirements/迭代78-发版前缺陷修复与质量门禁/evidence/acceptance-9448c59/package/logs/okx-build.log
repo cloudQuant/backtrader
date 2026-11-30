@@ -1,0 +1,391 @@
+* Getting build dependencies for wheel...
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running egg_info
+creating src/bt_api_okx.egg-info
+writing src/bt_api_okx.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_okx.egg-info/dependency_links.txt
+writing entry points to src/bt_api_okx.egg-info/entry_points.txt
+writing requirements to src/bt_api_okx.egg-info/requires.txt
+writing top-level names to src/bt_api_okx.egg-info/top_level.txt
+writing manifest file 'src/bt_api_okx.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_okx.egg-info/SOURCES.txt'
+writing manifest file 'src/bt_api_okx.egg-info/SOURCES.txt'
+* Building wheel...
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_okx
+copying src/bt_api_okx/normalization_policy.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/order_request_mapping.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/account_session_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/market_stream_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/market_tick_stream.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/provider_configuration_registration.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/position_mode_projection.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/account_config_projection.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/market_history_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/query_registration.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/account_session_registration.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/__init__.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/direct_write_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/order_quantity_units.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/managed_runtime_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/account_read_state.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/gateway_execution_observations.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/gateway_account_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/execution_configuration_policy.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/execution_identity_assurance_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/order_identity_projection.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/order_readiness_service.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/environment.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/plugin.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/error_classification.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/query_service.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/instrument_rules_projection.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/_credential_binding.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/fee_projection.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/market_provider.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/registry_registration.py -> build/lib/bt_api_okx
+copying src/bt_api_okx/order_side_projection.py -> build/lib/bt_api_okx
+creating build/lib/bt_api_okx/exchange_data
+copying src/bt_api_okx/exchange_data/__init__.py -> build/lib/bt_api_okx/exchange_data
+copying src/bt_api_okx/exchange_data/okx_exchange_data.py -> build/lib/bt_api_okx/exchange_data
+creating build/lib/bt_api_okx/feeds
+copying src/bt_api_okx/feeds/__init__.py -> build/lib/bt_api_okx/feeds
+creating build/lib/bt_api_okx/containers
+copying src/bt_api_okx/containers/__init__.py -> build/lib/bt_api_okx/containers
+creating build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/account_wss_base.py -> build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/swap.py -> build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/market_wss_base.py -> build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/__init__.py -> build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/futures.py -> build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/spot.py -> build/lib/bt_api_okx/feeds/live_okx
+copying src/bt_api_okx/feeds/live_okx/request_base.py -> build/lib/bt_api_okx/feeds/live_okx
+creating build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/status_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/sub_account_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/grid_trading_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/convert_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/copy_trading_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/trading_account_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/funding_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/normalizers.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/__init__.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/trade_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/statistics_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/spread_trading_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/rfq_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/batch_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/rest_call_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/market_data_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/misc_trade_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/index_candles_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/algo_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+copying src/bt_api_okx/feeds/live_okx/mixins/account_mixin.py -> build/lib/bt_api_okx/feeds/live_okx/mixins
+creating build/lib/bt_api_okx/containers/exchanges
+copying src/bt_api_okx/containers/exchanges/__init__.py -> build/lib/bt_api_okx/containers/exchanges
+creating build/lib/bt_api_okx/containers/pricelimits
+copying src/bt_api_okx/containers/pricelimits/__init__.py -> build/lib/bt_api_okx/containers/pricelimits
+copying src/bt_api_okx/containers/pricelimits/okx_price_limit.py -> build/lib/bt_api_okx/containers/pricelimits
+creating build/lib/bt_api_okx/containers/trades
+copying src/bt_api_okx/containers/trades/okx_market_trade.py -> build/lib/bt_api_okx/containers/trades
+copying src/bt_api_okx/containers/trades/__init__.py -> build/lib/bt_api_okx/containers/trades
+copying src/bt_api_okx/containers/trades/okx_trade.py -> build/lib/bt_api_okx/containers/trades
+creating build/lib/bt_api_okx/containers/markprices
+copying src/bt_api_okx/containers/markprices/okx_mark_price.py -> build/lib/bt_api_okx/containers/markprices
+copying src/bt_api_okx/containers/markprices/__init__.py -> build/lib/bt_api_okx/containers/markprices
+creating build/lib/bt_api_okx/containers/liquidations
+copying src/bt_api_okx/containers/liquidations/okx_liquidation_order.py -> build/lib/bt_api_okx/containers/liquidations
+copying src/bt_api_okx/containers/liquidations/okx_liquidation_warning.py -> build/lib/bt_api_okx/containers/liquidations
+copying src/bt_api_okx/containers/liquidations/__init__.py -> build/lib/bt_api_okx/containers/liquidations
+creating build/lib/bt_api_okx/containers/orderbooks
+copying src/bt_api_okx/containers/orderbooks/okx_l2_orderbook.py -> build/lib/bt_api_okx/containers/orderbooks
+copying src/bt_api_okx/containers/orderbooks/okx_orderbook.py -> build/lib/bt_api_okx/containers/orderbooks
+copying src/bt_api_okx/containers/orderbooks/__init__.py -> build/lib/bt_api_okx/containers/orderbooks
+creating build/lib/bt_api_okx/containers/openinterests
+copying src/bt_api_okx/containers/openinterests/__init__.py -> build/lib/bt_api_okx/containers/openinterests
+copying src/bt_api_okx/containers/openinterests/okx_open_interest.py -> build/lib/bt_api_okx/containers/openinterests
+creating build/lib/bt_api_okx/containers/tickers
+copying src/bt_api_okx/containers/tickers/okx_ticker.py -> build/lib/bt_api_okx/containers/tickers
+copying src/bt_api_okx/containers/tickers/__init__.py -> build/lib/bt_api_okx/containers/tickers
+creating build/lib/bt_api_okx/containers/bars
+copying src/bt_api_okx/containers/bars/__init__.py -> build/lib/bt_api_okx/containers/bars
+copying src/bt_api_okx/containers/bars/okx_bar.py -> build/lib/bt_api_okx/containers/bars
+creating build/lib/bt_api_okx/containers/accounts
+copying src/bt_api_okx/containers/accounts/__init__.py -> build/lib/bt_api_okx/containers/accounts
+copying src/bt_api_okx/containers/accounts/okx_account.py -> build/lib/bt_api_okx/containers/accounts
+creating build/lib/bt_api_okx/containers/greeks
+copying src/bt_api_okx/containers/greeks/okx_account_greeks.py -> build/lib/bt_api_okx/containers/greeks
+copying src/bt_api_okx/containers/greeks/__init__.py -> build/lib/bt_api_okx/containers/greeks
+creating build/lib/bt_api_okx/containers/balances
+copying src/bt_api_okx/containers/balances/__init__.py -> build/lib/bt_api_okx/containers/balances
+copying src/bt_api_okx/containers/balances/okx_balance.py -> build/lib/bt_api_okx/containers/balances
+creating build/lib/bt_api_okx/containers/symbols
+copying src/bt_api_okx/containers/symbols/__init__.py -> build/lib/bt_api_okx/containers/symbols
+copying src/bt_api_okx/containers/symbols/okx_symbol.py -> build/lib/bt_api_okx/containers/symbols
+creating build/lib/bt_api_okx/containers/positions
+copying src/bt_api_okx/containers/positions/okx_position.py -> build/lib/bt_api_okx/containers/positions
+copying src/bt_api_okx/containers/positions/__init__.py -> build/lib/bt_api_okx/containers/positions
+creating build/lib/bt_api_okx/containers/orders
+copying src/bt_api_okx/containers/orders/__init__.py -> build/lib/bt_api_okx/containers/orders
+copying src/bt_api_okx/containers/orders/okx_order.py -> build/lib/bt_api_okx/containers/orders
+creating build/lib/bt_api_okx/containers/assets
+copying src/bt_api_okx/containers/assets/__init__.py -> build/lib/bt_api_okx/containers/assets
+copying src/bt_api_okx/containers/assets/okx_asset.py -> build/lib/bt_api_okx/containers/assets
+creating build/lib/bt_api_okx/containers/fundingrates
+copying src/bt_api_okx/containers/fundingrates/__init__.py -> build/lib/bt_api_okx/containers/fundingrates
+copying src/bt_api_okx/containers/fundingrates/okx_funding_rate.py -> build/lib/bt_api_okx/containers/fundingrates
+running egg_info
+writing src/bt_api_okx.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_okx.egg-info/dependency_links.txt
+writing entry points to src/bt_api_okx.egg-info/entry_points.txt
+writing requirements to src/bt_api_okx.egg-info/requires.txt
+writing top-level names to src/bt_api_okx.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_okx.egg-info/SOURCES.txt'
+writing manifest file 'src/bt_api_okx.egg-info/SOURCES.txt'
+creating build/lib/bt_api_okx/configs
+copying src/bt_api_okx/configs/okx.yaml -> build/lib/bt_api_okx/configs
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx
+copying build/lib/bt_api_okx/normalization_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/order_request_mapping.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/account_session_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/market_stream_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/exchange_data
+copying build/lib/bt_api_okx/exchange_data/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/exchange_data
+copying build/lib/bt_api_okx/exchange_data/okx_exchange_data.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/exchange_data
+copying build/lib/bt_api_okx/market_tick_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/provider_configuration_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/position_mode_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/account_config_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/market_history_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/query_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/account_session_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/direct_write_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/order_quantity_units.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/managed_runtime_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/account_read_state.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/gateway_execution_observations.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/feeds
+copying build/lib/bt_api_okx/feeds/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/feeds/live_okx
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/status_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/sub_account_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/grid_trading_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/convert_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/copy_trading_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/trading_account_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/funding_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/normalizers.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/trade_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/statistics_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/spread_trading_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/rfq_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/batch_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/rest_call_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/market_data_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/misc_trade_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/index_candles_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/algo_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/mixins/account_mixin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx/mixins
+copying build/lib/bt_api_okx/feeds/live_okx/account_wss_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/feeds/live_okx/swap.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/feeds/live_okx/market_wss_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/feeds/live_okx/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/feeds/live_okx/futures.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/feeds/live_okx/spot.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/feeds/live_okx/request_base.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/feeds/live_okx
+copying build/lib/bt_api_okx/gateway_account_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/execution_configuration_policy.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/execution_identity_assurance_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/order_identity_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/configs
+copying build/lib/bt_api_okx/configs/okx.yaml -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/configs
+copying build/lib/bt_api_okx/order_readiness_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/environment.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/plugin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/error_classification.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/query_service.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/instrument_rules_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/exchanges
+copying build/lib/bt_api_okx/containers/exchanges/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/exchanges
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/pricelimits
+copying build/lib/bt_api_okx/containers/pricelimits/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/pricelimits
+copying build/lib/bt_api_okx/containers/pricelimits/okx_price_limit.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/pricelimits
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/trades
+copying build/lib/bt_api_okx/containers/trades/okx_market_trade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/trades
+copying build/lib/bt_api_okx/containers/trades/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/trades
+copying build/lib/bt_api_okx/containers/trades/okx_trade.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/trades
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/markprices
+copying build/lib/bt_api_okx/containers/markprices/okx_mark_price.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/markprices
+copying build/lib/bt_api_okx/containers/markprices/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/markprices
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/liquidations
+copying build/lib/bt_api_okx/containers/liquidations/okx_liquidation_order.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/liquidations
+copying build/lib/bt_api_okx/containers/liquidations/okx_liquidation_warning.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/liquidations
+copying build/lib/bt_api_okx/containers/liquidations/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/liquidations
+copying build/lib/bt_api_okx/containers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/orderbooks
+copying build/lib/bt_api_okx/containers/orderbooks/okx_l2_orderbook.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/orderbooks
+copying build/lib/bt_api_okx/containers/orderbooks/okx_orderbook.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/orderbooks
+copying build/lib/bt_api_okx/containers/orderbooks/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/orderbooks
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/openinterests
+copying build/lib/bt_api_okx/containers/openinterests/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/openinterests
+copying build/lib/bt_api_okx/containers/openinterests/okx_open_interest.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/openinterests
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/tickers
+copying build/lib/bt_api_okx/containers/tickers/okx_ticker.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/tickers
+copying build/lib/bt_api_okx/containers/tickers/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/tickers
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/bars
+copying build/lib/bt_api_okx/containers/bars/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/bars
+copying build/lib/bt_api_okx/containers/bars/okx_bar.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/bars
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/accounts
+copying build/lib/bt_api_okx/containers/accounts/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/accounts
+copying build/lib/bt_api_okx/containers/accounts/okx_account.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/accounts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/greeks
+copying build/lib/bt_api_okx/containers/greeks/okx_account_greeks.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/greeks
+copying build/lib/bt_api_okx/containers/greeks/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/greeks
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/balances
+copying build/lib/bt_api_okx/containers/balances/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/balances
+copying build/lib/bt_api_okx/containers/balances/okx_balance.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/balances
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/symbols
+copying build/lib/bt_api_okx/containers/symbols/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/symbols
+copying build/lib/bt_api_okx/containers/symbols/okx_symbol.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/symbols
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/positions
+copying build/lib/bt_api_okx/containers/positions/okx_position.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/positions
+copying build/lib/bt_api_okx/containers/positions/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/positions
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/orders
+copying build/lib/bt_api_okx/containers/orders/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/orders
+copying build/lib/bt_api_okx/containers/orders/okx_order.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/orders
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/assets
+copying build/lib/bt_api_okx/containers/assets/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/assets
+copying build/lib/bt_api_okx/containers/assets/okx_asset.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/assets
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx/containers/fundingrates
+copying build/lib/bt_api_okx/containers/fundingrates/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/fundingrates
+copying build/lib/bt_api_okx/containers/fundingrates/okx_funding_rate.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx/containers/fundingrates
+copying build/lib/bt_api_okx/_credential_binding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/fee_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/market_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/registry_registration.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+copying build/lib/bt_api_okx/order_side_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx
+running install_egg_info
+Copying src/bt_api_okx.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_okx-0.16.0.dev63-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_okx-0.16.0.dev63.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/final-9448c59/wheels/.tmp-pqu4l0ao/bt_api_okx-0.16.0.dev63-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_okx/__init__.py'
+adding 'bt_api_okx/_credential_binding.py'
+adding 'bt_api_okx/account_config_projection.py'
+adding 'bt_api_okx/account_read_state.py'
+adding 'bt_api_okx/account_session_provider.py'
+adding 'bt_api_okx/account_session_registration.py'
+adding 'bt_api_okx/direct_write_provider.py'
+adding 'bt_api_okx/environment.py'
+adding 'bt_api_okx/error_classification.py'
+adding 'bt_api_okx/execution_configuration_policy.py'
+adding 'bt_api_okx/execution_identity_assurance_provider.py'
+adding 'bt_api_okx/fee_projection.py'
+adding 'bt_api_okx/gateway_account_provider.py'
+adding 'bt_api_okx/gateway_execution_observations.py'
+adding 'bt_api_okx/instrument_rules_projection.py'
+adding 'bt_api_okx/managed_runtime_provider.py'
+adding 'bt_api_okx/market_history_provider.py'
+adding 'bt_api_okx/market_provider.py'
+adding 'bt_api_okx/market_stream_provider.py'
+adding 'bt_api_okx/market_tick_stream.py'
+adding 'bt_api_okx/normalization_policy.py'
+adding 'bt_api_okx/order_identity_projection.py'
+adding 'bt_api_okx/order_quantity_units.py'
+adding 'bt_api_okx/order_readiness_service.py'
+adding 'bt_api_okx/order_request_mapping.py'
+adding 'bt_api_okx/order_side_projection.py'
+adding 'bt_api_okx/plugin.py'
+adding 'bt_api_okx/position_mode_projection.py'
+adding 'bt_api_okx/provider_configuration_registration.py'
+adding 'bt_api_okx/query_registration.py'
+adding 'bt_api_okx/query_service.py'
+adding 'bt_api_okx/registry_registration.py'
+adding 'bt_api_okx/configs/okx.yaml'
+adding 'bt_api_okx/containers/__init__.py'
+adding 'bt_api_okx/containers/accounts/__init__.py'
+adding 'bt_api_okx/containers/accounts/okx_account.py'
+adding 'bt_api_okx/containers/assets/__init__.py'
+adding 'bt_api_okx/containers/assets/okx_asset.py'
+adding 'bt_api_okx/containers/balances/__init__.py'
+adding 'bt_api_okx/containers/balances/okx_balance.py'
+adding 'bt_api_okx/containers/bars/__init__.py'
+adding 'bt_api_okx/containers/bars/okx_bar.py'
+adding 'bt_api_okx/containers/exchanges/__init__.py'
+adding 'bt_api_okx/containers/fundingrates/__init__.py'
+adding 'bt_api_okx/containers/fundingrates/okx_funding_rate.py'
+adding 'bt_api_okx/containers/greeks/__init__.py'
+adding 'bt_api_okx/containers/greeks/okx_account_greeks.py'
+adding 'bt_api_okx/containers/liquidations/__init__.py'
+adding 'bt_api_okx/containers/liquidations/okx_liquidation_order.py'
+adding 'bt_api_okx/containers/liquidations/okx_liquidation_warning.py'
+adding 'bt_api_okx/containers/markprices/__init__.py'
+adding 'bt_api_okx/containers/markprices/okx_mark_price.py'
+adding 'bt_api_okx/containers/openinterests/__init__.py'
+adding 'bt_api_okx/containers/openinterests/okx_open_interest.py'
+adding 'bt_api_okx/containers/orderbooks/__init__.py'
+adding 'bt_api_okx/containers/orderbooks/okx_l2_orderbook.py'
+adding 'bt_api_okx/containers/orderbooks/okx_orderbook.py'
+adding 'bt_api_okx/containers/orders/__init__.py'
+adding 'bt_api_okx/containers/orders/okx_order.py'
+adding 'bt_api_okx/containers/positions/__init__.py'
+adding 'bt_api_okx/containers/positions/okx_position.py'
+adding 'bt_api_okx/containers/pricelimits/__init__.py'
+adding 'bt_api_okx/containers/pricelimits/okx_price_limit.py'
+adding 'bt_api_okx/containers/symbols/__init__.py'
+adding 'bt_api_okx/containers/symbols/okx_symbol.py'
+adding 'bt_api_okx/containers/tickers/__init__.py'
+adding 'bt_api_okx/containers/tickers/okx_ticker.py'
+adding 'bt_api_okx/containers/trades/__init__.py'
+adding 'bt_api_okx/containers/trades/okx_market_trade.py'
+adding 'bt_api_okx/containers/trades/okx_trade.py'
+adding 'bt_api_okx/exchange_data/__init__.py'
+adding 'bt_api_okx/exchange_data/okx_exchange_data.py'
+adding 'bt_api_okx/feeds/__init__.py'
+adding 'bt_api_okx/feeds/live_okx/__init__.py'
+adding 'bt_api_okx/feeds/live_okx/account_wss_base.py'
+adding 'bt_api_okx/feeds/live_okx/futures.py'
+adding 'bt_api_okx/feeds/live_okx/market_wss_base.py'
+adding 'bt_api_okx/feeds/live_okx/request_base.py'
+adding 'bt_api_okx/feeds/live_okx/spot.py'
+adding 'bt_api_okx/feeds/live_okx/swap.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/__init__.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/account_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/algo_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/batch_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/convert_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/copy_trading_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/funding_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/grid_trading_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/index_candles_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/market_data_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/misc_trade_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/normalizers.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/rest_call_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/rfq_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/spread_trading_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/statistics_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/status_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/sub_account_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/trade_mixin.py'
+adding 'bt_api_okx/feeds/live_okx/mixins/trading_account_mixin.py'
+adding 'bt_api_okx-0.16.0.dev63.dist-info/METADATA'
+adding 'bt_api_okx-0.16.0.dev63.dist-info/WHEEL'
+adding 'bt_api_okx-0.16.0.dev63.dist-info/entry_points.txt'
+adding 'bt_api_okx-0.16.0.dev63.dist-info/top_level.txt'
+adding 'bt_api_okx-0.16.0.dev63.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_okx-0.16.0.dev63-py3-none-any.whl

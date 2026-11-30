@@ -1,0 +1,12 @@
+{
+  "python": "3.11.8 | packaged by conda-forge | (main, Feb 16 2024, 20:49:36) [Clang 16.0.6 ]",
+  "executable": "/Users/yunjinqi/opt/anaconda3/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "tools": {
+    "build": "1.4.3",
+    "setuptools": "84.0.0",
+    "wheel": "0.41.2",
+    "pip": "26.1.1",
+    "packaging": "26.3"
+  }
+}
