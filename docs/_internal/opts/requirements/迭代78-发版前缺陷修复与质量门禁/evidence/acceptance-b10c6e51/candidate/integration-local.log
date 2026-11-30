@@ -1,0 +1,10 @@
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/pytest_benchmark/logger.py:39: PytestBenchmarkWarning: Benchmarks are automatically disabled because xdist plugin is active.Benchmarks cannot be performed reliably in a parallelized environment.
+  warner(PytestBenchmarkWarning(text))
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+...............................                                          [100%]
+- generated xml file: /tmp/iteration78-implementation/candidate-b10c6e51/integration-local.xml -
+175 passed in 26.49s

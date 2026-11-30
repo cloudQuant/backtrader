@@ -717,6 +717,19 @@ contains **1,271 inlined regression tests** spanning 22 strategy categories
 (trend following, mean reversion, asset allocation, machine learning, options,
 pairs trading, etc.).
 
+The complete test collection includes optional SDK integration modules. Install
+the development and pinned SDK test profile before running the full test tiers:
+
+```bash
+python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
+```
+
+The pinned candidates must be available from your approved package source.
+Missing candidates fail installation; a sibling SDK checkout is not release
+installation evidence. Core/backtest consumers can still install the base
+package without SDK extras. The dedicated core compatibility CI job verifies
+that dependency boundary.
+
 ### Test Tiers (Fast / Slow / Full)
 
 The strategy regression suite is large (~10 min for the full run), so tests are
@@ -1400,6 +1413,15 @@ Backtrader (BtApiFeed / BtApiStore / BtApiBroker)
 仓库自带 **3,200+ 个测试**，覆盖单元、功能、集成和性能四个层级。仅
 `tests/functional/strategies/` 这一目录就有 **1,271 个内联回归测试**，分布在
 22 个策略类别下（趋势跟踪、均值回归、资产配置、机器学习、期权、配对交易等）。
+
+完整测试集合包含可选 SDK 的集成模块，运行以下测试档位前需要安装开发依赖和固定 SDK 测试组合：
+
+```bash
+python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
+```
+
+固定候选须能从已批准的包源获取；缺失时安装会失败，不能以本机相邻 SDK checkout 代替发行安装证据。
+核心/回测消费者仍可只安装基础包，无须 SDK；独立的核心兼容性 CI 保留这项验证。
 
 ### 分级测试（快速 / 慢速 / 全量）
 

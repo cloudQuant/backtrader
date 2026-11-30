@@ -1,0 +1,17 @@
+{
+  "bt_api_py": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_py/__init__.py",
+  "bt_api_base": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_base/__init__.py",
+  "bt_api_runtime": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_runtime/__init__.py",
+  "bt_api_run_contracts": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_run_contracts/__init__.py",
+  "bt_api_execution": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_execution/__init__.py",
+  "bt_api_ctp": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_ctp/__init__.py",
+  "bt_api_okx": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_okx/__init__.py",
+  "bt_api_binance": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_binance/__init__.py",
+  "bt_api_gateway": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_gateway/__init__.py",
+  "bt_api_transport_zmq": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/bt_api_transport_zmq/__init__.py",
+  "spdlog": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/spdlog.cpython-311-darwin.so",
+  "zmq": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/zmq/__init__.py",
+  "nacl": "/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/nacl/__init__.py"
+}
+
+[exit_code=0]

@@ -165,7 +165,7 @@ jobs:
           python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
 
       - name: Require pinned SDK acceptance dependencies
-        run: python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, spdlog; print('All required SDK adapters present')"
+        run: python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, bt_api_gateway, bt_api_transport_zmq, zmq, spdlog; print('All required SDK adapters present')"
 
       - name: Debug environment
         shell: bash
@@ -251,7 +251,7 @@ jobs:
         env:
           PYTEST_ADDOPTS: ''
         run: |
-          python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, spdlog; print('All required SDK adapters present')"
+          python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, bt_api_gateway, bt_api_transport_zmq, zmq, spdlog; print('All required SDK adapters present')"
           # ``-n auto`` varies with runner CPU exposure.  Eight workers are
           # the release-validated SDK-contract profile and keep this job bounded.
           python -m pytest tests -m 'not performance' -n 8 --tb=short --timeout=300 -q

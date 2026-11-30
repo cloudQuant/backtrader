@@ -1,0 +1,6 @@
+Collecting spdlog==2.0.6
+  Using cached spdlog-2.0.6.tar.gz (203 kB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Saved /private/tmp/iteration78-implementation/clean-ci-next/deps/spdlog/spdlog-2.0.6.tar.gz
+Successfully downloaded spdlog

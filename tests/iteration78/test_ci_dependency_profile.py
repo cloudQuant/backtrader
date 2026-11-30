@@ -17,7 +17,8 @@ REQUIREMENTS = ROOT / "requirements-ci-sdk.txt"
 FULL_JOBS = ("test", "sdk", "performance", "coverage")
 PREFLIGHT_IMPORTS = {
     "bt_api_py", "bt_api_base", "bt_api_binance", "bt_api_okx", "bt_api_ctp",
-    "bt_api_runtime", "bt_api_run_contracts", "bt_api_execution", "spdlog",
+    "bt_api_runtime", "bt_api_run_contracts", "bt_api_execution", "bt_api_gateway",
+    "bt_api_transport_zmq", "zmq", "spdlog",
 }
 
 
@@ -32,7 +33,8 @@ def _assert_profile(workflow, requirements):
             r'python\s+-m\s+pip\s+install\s+-e\s+["\']\.\[dev\]["\']\s+-r\s+requirements-ci-sdk\.txt',
             commands,
         ), f"{name} lacks the pinned acceptance profile"
-    assert "bt-api-execution==0.2.0" in requirements.splitlines()
+    for pin in ("bt-api-execution==0.2.0", "bt-api-gateway==0.2.0.dev64", "bt-api-transport-zmq==0.1.0"):
+        assert pin in requirements.splitlines()
     for name in ("cpython311-core-compatibility", "wheel-consumer"):
         assert not re.search(r"-r\s+requirements-ci-sdk\.txt", _run_commands(workflow["jobs"][name]))
 
@@ -77,10 +79,11 @@ def test_profile_contract_rejects_missing_job_profile(job):
         _assert_profile(workflow, requirements)
 
 
-def test_profile_contract_rejects_missing_execution_pin():
+def test_profile_contract_rejects_missing_required_sdk_pin():
     workflow, requirements = _load()
-    with pytest.raises(AssertionError):
-        _assert_profile(workflow, requirements.replace("bt-api-execution==0.2.0\n", ""))
+    for pin in ("bt-api-execution==0.2.0", "bt-api-gateway==0.2.0.dev64", "bt-api-transport-zmq==0.1.0"):
+        with pytest.raises(AssertionError):
+            _assert_profile(workflow, requirements.replace(pin + "\n", ""))
 
 
 def test_matrix_and_mandatory_summary_are_preserved():

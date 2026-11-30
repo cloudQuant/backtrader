@@ -1,0 +1,5 @@
+Collecting pybind11>=2.2
+  Downloading pybind11-3.1.0-py3-none-any.whl.metadata (10 kB)
+Downloading pybind11-3.1.0-py3-none-any.whl (319 kB)
+Saved /private/tmp/iteration78-implementation/clean-ci-next/deps/pybind11/pybind11-3.1.0-py3-none-any.whl
+Successfully downloaded pybind11

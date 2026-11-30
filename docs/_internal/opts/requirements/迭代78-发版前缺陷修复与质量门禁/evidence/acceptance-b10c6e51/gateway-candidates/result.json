@@ -1,0 +1,19 @@
+{
+  "candidate": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "status": "FAIL",
+  "dependency_origin": "LOCAL_SOURCE_EQUIVALENT, not public installation",
+  "gateway_commit": "ac00567b5de62c27fa07f39f91d5f36ebff4bcc6",
+  "transport_commit": "eb953cffc1081099f30ad00c8743ac3a6c1153a0",
+  "gateway_wheel_sha256": "b819472724328f13364328ef37d56fb6d8af8cc93009af451e850650cb50424d",
+  "transport_wheel_sha256": "5bccc77566a486a27defe972575afdfad83b4b0e4212ebdcdb3bf4e0dfa15fd9",
+  "steps": {
+    "build-tools": 0,
+    "install": 0,
+    "pip-check": 0,
+    "freeze": 0,
+    "import-provenance": 0,
+    "gateway-71": 1
+  },
+  "network_guard_sha256": "dee8cfc1460791c010addef50315c8821203fdab789b99f0607c6ce081f5a2fa",
+  "error": "gateway tests failed"
+}

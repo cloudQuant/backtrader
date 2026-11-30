@@ -1,0 +1,40 @@
+{
+  "bt_api_py": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_py/__init__.py",
+    "version": "0.16.0.dev65"
+  },
+  "bt_api_base": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_base/__init__.py",
+    "version": "0.16.0.dev64"
+  },
+  "bt_api_runtime": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_runtime/__init__.py",
+    "version": "0.4.0"
+  },
+  "bt_api_run_contracts": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_run_contracts/__init__.py",
+    "version": "0.3.0"
+  },
+  "bt_api_execution": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_execution/__init__.py",
+    "version": "0.2.0"
+  },
+  "bt_api_ctp": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_ctp/__init__.py",
+    "version": "2.1.0.dev64"
+  },
+  "bt_api_okx": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_okx/__init__.py",
+    "version": "0.16.0.dev63"
+  },
+  "bt_api_binance": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/bt_api_binance/__init__.py",
+    "version": "2.1.0.dev63"
+  },
+  "spdlog": {
+    "path": "/private/tmp/iteration78-implementation/clean-ci-next/venv/lib/python3.11/site-packages/spdlog.cpython-311-darwin.so",
+    "version": "2.0.6"
+  }
+}
+
+[exit_code=0]

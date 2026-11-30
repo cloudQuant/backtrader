@@ -1,0 +1,292 @@
+* Getting build dependencies for wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running egg_info
+creating src/bt_api_gateway.egg-info
+writing src/bt_api_gateway.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_gateway.egg-info/dependency_links.txt
+writing requirements to src/bt_api_gateway.egg-info/requires.txt
+writing top-level names to src/bt_api_gateway.egg-info/top_level.txt
+writing manifest file 'src/bt_api_gateway.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_gateway.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_gateway.egg-info/SOURCES.txt'
+* Building wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_gateway
+copying src/bt_api_gateway/recovery_observation_event.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/control_intent_continuity.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_delegation.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/risk_v2_first_reserve_coordinator.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_cancel_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/strategy_position_ledger.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_cancel_attempt_stream.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/service_component.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_observation_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_parent_authority.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/recovery_observation_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_certification.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/calendar_config.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/event_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/journal_state_digest.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_event_consumer_ownership.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/readiness_proof.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/_direct_journal_schema.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_execution_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/control_intent_continuity_wire.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_strategy_origin.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_place_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/recovery_observation_clock.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_dispatch.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/session_guard.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/observed_order_source.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/__init__.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_session_worker.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_control.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/unknown_order_scope.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/wire_mapping.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/instrument_status_forwarding.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_instrument_binding.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/external_position_ledger.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/control_wire.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/control_intent_wire.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/market_hub.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_view_projection.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/execution_event_publisher.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/quota_admission.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/monitor_heartbeat_wire.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/session_owner.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_observer.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_command_journal.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/incremental_state_digest.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/router.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/reconciliation_authority.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_process.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/_parent_transfer_pending.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/active_order_cutpoint.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/delegate_actor_stream.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/strategy_financial_ledger.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/resolution.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/writer_authority.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_cancel_dispatch.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/direct_control_cancel.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/database_identity.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_read_model.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/control_intent_history.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_fact_compaction.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_position_snapshot.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/risk_v2_binding.py -> build/lib/bt_api_gateway
+copying src/bt_api_gateway/account_fact_consumer_ownership.py -> build/lib/bt_api_gateway
+creating build/lib/bt_api_gateway/web
+copying src/bt_api_gateway/web/__init__.py -> build/lib/bt_api_gateway/web
+copying src/bt_api_gateway/web/app.py -> build/lib/bt_api_gateway/web
+running egg_info
+writing src/bt_api_gateway.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_gateway.egg-info/dependency_links.txt
+writing requirements to src/bt_api_gateway.egg-info/requires.txt
+writing top-level names to src/bt_api_gateway.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_gateway.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_gateway.egg-info/SOURCES.txt'
+copying src/bt_api_gateway/py.typed -> build/lib/bt_api_gateway
+creating build/lib/bt_api_gateway/web/static
+copying src/bt_api_gateway/web/static/index.html -> build/lib/bt_api_gateway/web/static
+copying src/bt_api_gateway/web/static/THIRD_PARTY_MODULES.json -> build/lib/bt_api_gateway/web/static
+copying src/bt_api_gateway/web/static/THIRD_PARTY_NOTICES.txt -> build/lib/bt_api_gateway/web/static
+creating build/lib/bt_api_gateway/web/static/assets
+copying src/bt_api_gateway/web/static/assets/index-BVpP7-nB.js -> build/lib/bt_api_gateway/web/static/assets
+copying src/bt_api_gateway/web/static/assets/index-N3A79NSY.css -> build/lib/bt_api_gateway/web/static/assets
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_gateway
+copying build/lib/bt_api_gateway/recovery_observation_event.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/control_intent_continuity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_delegation.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/risk_v2_first_reserve_coordinator.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_cancel_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/strategy_position_ledger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_cancel_attempt_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/service_component.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_observation_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_parent_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/recovery_observation_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_certification.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/calendar_config.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/event_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/journal_state_digest.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_event_consumer_ownership.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/readiness_proof.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/_direct_journal_schema.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_execution_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/control_intent_continuity_wire.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_strategy_origin.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_place_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_gateway/web
+copying build/lib/bt_api_gateway/web/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_gateway/web/static
+copying build/lib/bt_api_gateway/web/static/index.html -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web/static
+copying build/lib/bt_api_gateway/web/static/THIRD_PARTY_MODULES.json -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web/static
+copying build/lib/bt_api_gateway/web/static/THIRD_PARTY_NOTICES.txt -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web/static
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_gateway/web/static/assets
+copying build/lib/bt_api_gateway/web/static/assets/index-BVpP7-nB.js -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web/static/assets
+copying build/lib/bt_api_gateway/web/static/assets/index-N3A79NSY.css -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web/static/assets
+copying build/lib/bt_api_gateway/web/app.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway/web
+copying build/lib/bt_api_gateway/recovery_observation_clock.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_dispatch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/session_guard.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/observed_order_source.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_session_worker.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_control.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/unknown_order_scope.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/wire_mapping.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/instrument_status_forwarding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_instrument_binding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/external_position_ledger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/control_wire.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/control_intent_wire.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/market_hub.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_view_projection.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/execution_event_publisher.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/quota_admission.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/monitor_heartbeat_wire.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/session_owner.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_observer.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_command_journal.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/py.typed -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/incremental_state_digest.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/router.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/reconciliation_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_process.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/_parent_transfer_pending.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/active_order_cutpoint.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/delegate_actor_stream.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/strategy_financial_ledger.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/resolution.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/writer_authority.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_cancel_dispatch.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/direct_control_cancel.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/database_identity.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_read_model.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/control_intent_history.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_fact_compaction.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_position_snapshot.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/risk_v2_binding.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+copying build/lib/bt_api_gateway/account_fact_consumer_ownership.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway
+running install_egg_info
+Copying src/bt_api_gateway.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_gateway-0.2.0.dev64-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_gateway-0.2.0.dev64.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/wheels/.tmp-zkq5zolt/bt_api_gateway-0.2.0.dev64-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_gateway/__init__.py'
+adding 'bt_api_gateway/_direct_journal_schema.py'
+adding 'bt_api_gateway/_parent_transfer_pending.py'
+adding 'bt_api_gateway/account_cancel_attempt_stream.py'
+adding 'bt_api_gateway/account_certification.py'
+adding 'bt_api_gateway/account_event_consumer_ownership.py'
+adding 'bt_api_gateway/account_fact_compaction.py'
+adding 'bt_api_gateway/account_fact_consumer_ownership.py'
+adding 'bt_api_gateway/account_observation_journal.py'
+adding 'bt_api_gateway/account_observer.py'
+adding 'bt_api_gateway/account_position_snapshot.py'
+adding 'bt_api_gateway/account_process.py'
+adding 'bt_api_gateway/account_read_model.py'
+adding 'bt_api_gateway/account_session_worker.py'
+adding 'bt_api_gateway/account_view_projection.py'
+adding 'bt_api_gateway/active_order_cutpoint.py'
+adding 'bt_api_gateway/calendar_config.py'
+adding 'bt_api_gateway/control_intent_continuity.py'
+adding 'bt_api_gateway/control_intent_continuity_wire.py'
+adding 'bt_api_gateway/control_intent_history.py'
+adding 'bt_api_gateway/control_intent_wire.py'
+adding 'bt_api_gateway/control_wire.py'
+adding 'bt_api_gateway/database_identity.py'
+adding 'bt_api_gateway/delegate_actor_stream.py'
+adding 'bt_api_gateway/direct_cancel_dispatch.py'
+adding 'bt_api_gateway/direct_cancel_journal.py'
+adding 'bt_api_gateway/direct_command_journal.py'
+adding 'bt_api_gateway/direct_control.py'
+adding 'bt_api_gateway/direct_control_cancel.py'
+adding 'bt_api_gateway/direct_delegation.py'
+adding 'bt_api_gateway/direct_dispatch.py'
+adding 'bt_api_gateway/direct_execution_journal.py'
+adding 'bt_api_gateway/direct_instrument_binding.py'
+adding 'bt_api_gateway/direct_parent_authority.py'
+adding 'bt_api_gateway/direct_place_journal.py'
+adding 'bt_api_gateway/direct_strategy_origin.py'
+adding 'bt_api_gateway/event_journal.py'
+adding 'bt_api_gateway/execution_event_publisher.py'
+adding 'bt_api_gateway/external_position_ledger.py'
+adding 'bt_api_gateway/incremental_state_digest.py'
+adding 'bt_api_gateway/instrument_status_forwarding.py'
+adding 'bt_api_gateway/journal_state_digest.py'
+adding 'bt_api_gateway/market_hub.py'
+adding 'bt_api_gateway/monitor_heartbeat_wire.py'
+adding 'bt_api_gateway/observed_order_source.py'
+adding 'bt_api_gateway/py.typed'
+adding 'bt_api_gateway/quota_admission.py'
+adding 'bt_api_gateway/readiness_proof.py'
+adding 'bt_api_gateway/reconciliation_authority.py'
+adding 'bt_api_gateway/recovery_observation_clock.py'
+adding 'bt_api_gateway/recovery_observation_event.py'
+adding 'bt_api_gateway/recovery_observation_journal.py'
+adding 'bt_api_gateway/resolution.py'
+adding 'bt_api_gateway/risk_v2_binding.py'
+adding 'bt_api_gateway/risk_v2_first_reserve_coordinator.py'
+adding 'bt_api_gateway/router.py'
+adding 'bt_api_gateway/service_component.py'
+adding 'bt_api_gateway/session_guard.py'
+adding 'bt_api_gateway/session_owner.py'
+adding 'bt_api_gateway/strategy_financial_ledger.py'
+adding 'bt_api_gateway/strategy_position_ledger.py'
+adding 'bt_api_gateway/unknown_order_scope.py'
+adding 'bt_api_gateway/wire_mapping.py'
+adding 'bt_api_gateway/writer_authority.py'
+adding 'bt_api_gateway/web/__init__.py'
+adding 'bt_api_gateway/web/app.py'
+adding 'bt_api_gateway/web/static/THIRD_PARTY_MODULES.json'
+adding 'bt_api_gateway/web/static/THIRD_PARTY_NOTICES.txt'
+adding 'bt_api_gateway/web/static/index.html'
+adding 'bt_api_gateway/web/static/assets/index-BVpP7-nB.js'
+adding 'bt_api_gateway/web/static/assets/index-N3A79NSY.css'
+adding 'bt_api_gateway-0.2.0.dev64.dist-info/licenses/LICENSE'
+adding 'bt_api_gateway-0.2.0.dev64.dist-info/METADATA'
+adding 'bt_api_gateway-0.2.0.dev64.dist-info/WHEEL'
+adding 'bt_api_gateway-0.2.0.dev64.dist-info/top_level.txt'
+adding 'bt_api_gateway-0.2.0.dev64.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_gateway-0.2.0.dev64-py3-none-any.whl

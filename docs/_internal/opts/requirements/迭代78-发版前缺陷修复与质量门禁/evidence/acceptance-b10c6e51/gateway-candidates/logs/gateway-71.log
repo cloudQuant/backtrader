@@ -1,0 +1,2579 @@
+.....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE  [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_store_and_feed_preserve_detached_observation_and_negative_proofs[CURRENT] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12a987210>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_store_and_feed_preserve_detached_observation_and_negative_proofs[STALE] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acd1510>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_store_and_feed_preserve_detached_observation_and_negative_proofs[UNKNOWN] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aaf5f50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_store_and_feed_preserve_detached_observation_and_negative_proofs[ABSENT] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab72b90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_sdk_unavailable_code_preserved[SCOPE_DENIED] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b71b4d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+____ ERROR at setup of test_sdk_unavailable_code_preserved[INVALID_REQUEST] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa90510>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_sdk_unavailable_code_preserved[INSTRUMENT_STATUS_UNAVAILABLE] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acd0650>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_unconfigured_operation_and_wrong_route_or_instrument_do_not_query _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab3abd0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+________ ERROR at setup of test_unready_store_never_queries[_api-None] _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aae4ed0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_unready_store_never_queries[_gateway_strategy_config-None] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab78910>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+__ ERROR at setup of test_unready_store_never_queries[_gateway_run_lock-None] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab3ba90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_unready_store_never_queries[_gateway_pid--1] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aacebd0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+___ ERROR at setup of test_unready_store_never_queries[_gateway_closed-True] ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa93790>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_unready_store_never_queries[_connected-False] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac89c90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______ ERROR at setup of test_unready_store_never_queries[_started-False] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa80310>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_unready_store_never_queries[_calendar_status_transitions-1] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acc4b90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_unready_store_never_queries[_calendar_status_stopping-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa815d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+___ ERROR at setup of test_unready_store_never_queries[_gateway_mode-False] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab70f90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_unready_store_never_queries[_service_read_only-True] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa90e50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_api-None] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac93190>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_gateway_strategy_config-None] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aae5d10>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_gateway_run_lock-None] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac55dd0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_gateway_pid--1] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab78390>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_gateway_closed-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac41b10>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_connected-False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa803d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_started-False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab79cd0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_gateway_session_generation-2] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acc1a50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_calendar_status_generation-2] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab826d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_stream_generation-2] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acb9c10>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_calendar_status_transitions-1] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aa83d90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_calendar_status_stopping-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac9d510>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_during_rpc_discards_observation[_sdk_exchanges-value12] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acd2690>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+___ ERROR at setup of test_lost_lock_or_unhealthy_session_after_rpc_discard ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac912d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_lifecycle_change_before_rpc_does_not_call_original_api _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aadf410>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[wrong_type] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acc9850>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[wrong_instrument] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12a99c510>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+__ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[decision] ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acce610>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[continuity] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac9ce90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+__ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[authority] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab62e90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+___ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[mapping] ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac56ad0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[projection_authority] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac882d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[projection_scope] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12adc6090>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[projection_state] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac8b290>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+__ ERROR at setup of test_forged_or_wrong_sdk_results_are_rejected[bad_code] ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12accab90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______ ERROR at setup of test_invalid_timeout_is_explicit_and_no_query[0] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12a1f3c50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_invalid_timeout_is_explicit_and_no_query[-1] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac9fc90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_invalid_timeout_is_explicit_and_no_query[nan] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acc7750>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_invalid_timeout_is_explicit_and_no_query[inf] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acc3790>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+____ ERROR at setup of test_invalid_timeout_is_explicit_and_no_query[True] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12a1e8e50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______ ERROR at setup of test_invalid_timeout_is_explicit_and_no_query[1] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12aeb2310>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+___ ERROR at setup of test_exception_and_elapsed_timeout_return_unavailable ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab82110>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______ ERROR at setup of test_feed_binding_change_discards_result[store] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac9f490>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_feed_binding_change_discards_result[adapter] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acbe2d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_____ ERROR at setup of test_feed_binding_change_discards_result[session] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12accf950>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______ ERROR at setup of test_feed_binding_change_discards_result[symbol] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12a1eb450>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______ ERROR at setup of test_feed_binding_change_discards_result[claim] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12accc710>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+___ ERROR at setup of test_unbound_feed_never_infers_instrument_from_symbol ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab2ee10>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+__________ ERROR at setup of test_invalid_input_cannot_reach_gateway ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab63dd0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_all_instrument_dimensions_are_required_for_scope[provider] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab71c50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_all_instrument_dimensions_are_required_for_scope[venue] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ac8ae90>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_all_instrument_dimensions_are_required_for_scope[environment] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab823d0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_all_instrument_dimensions_are_required_for_scope[product_type] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acba350>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_all_instrument_dimensions_are_required_for_scope[instrument_id] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12a1fbd10>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_all_instrument_dimensions_are_required_for_scope[native_symbol] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acb9dd0>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_query_does_not_hold_lifecycle_lock_or_use_order_ports _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ab2e790>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ ERROR at setup of test_gateway_api_without_enabled_status_client_is_unavailable _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12acd3d50>
+
+    @pytest.fixture
+    def rig(monkeypatch):
+        import bt_api_py
+    
+        rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
+        root = Path(__file__).resolve().parents[4] / "bt_api_py"
+        if not (root / rel_yaml).exists():
+            root = Path(bt_api_py.__file__).resolve().parents[1]
+        raw = yaml.safe_load(
+>           (root / rel_yaml).read_text(encoding="utf-8")
+        )
+
+tests/unit/stores/test_gateway_instrument_status_observation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages/examples/services/gateway-strategy-client.example.yaml'
+
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/pathlib.py:1044: FileNotFoundError
+5 passed, 66 errors in 7.15s
+
+[exit_code=1]

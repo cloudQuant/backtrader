@@ -1,0 +1,15 @@
+verify-commit exit 0
+build-tools exit 0
+profile-install exit 0
+pip-check exit 0
+freeze exit 0
+sdk-imports exit 0
+plugin-autoload-collect exit 0
+offline-collect exit 2
+result FAIL evidence SHA 0ab3c27a1d1a3aefab6d4b62e07f999e11d7caf5cc097e859a88b62a38c4c403
+Traceback (most recent call last):
+  File "/tmp/iteration78-implementation/clean-ci-next/run_clean_ci.py", line 41, in <module>
+    if run('offline-collect',guard+selection,timeout=900):raise RuntimeError('offline collection failed')
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: offline collection failed
+ERROR conda.cli.main_run:execute(125): `conda run python /tmp/iteration78-implementation/clean-ci-next/run_clean_ci.py` failed. (See above for error)

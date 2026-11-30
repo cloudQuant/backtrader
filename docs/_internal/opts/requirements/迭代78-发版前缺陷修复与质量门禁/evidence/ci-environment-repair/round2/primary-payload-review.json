@@ -1,0 +1,15 @@
+{
+  "bt_api_gateway": {
+    "source_commit": "ac00567b5de62c27fa07f39f91d5f36ebff4bcc6",
+    "wheel_sha256": "b819472724328f13364328ef37d56fb6d8af8cc93009af451e850650cb50424d",
+    "all_payload_members_equal_git": 71,
+    "record_checked": true
+  },
+  "bt_api_transport_zmq": {
+    "source_commit": "eb953cffc1081099f30ad00c8743ac3a6c1153a0",
+    "wheel_sha256": "5bccc77566a486a27defe972575afdfad83b4b0e4212ebdcdb3bf4e0dfa15fd9",
+    "all_payload_members_equal_git": 7,
+    "record_checked": true
+  },
+  "fixture_sha256": "017ab4bb982a8ddfddcde477be4df4d8517a9d2e0fbe63d860f74fa1dbbaf479"
+}

@@ -1,0 +1,10 @@
+source-sha exit 0
+source-extract exit 0
+bt-build exit 0
+bt-version exit 0
+consumer exit 0
+provider-install exit 0
+provider-pip-check exit 0
+provider-candidate exit 0
+v2-installed exit 0
+result PASS_LOCAL_REUSED_DEPENDENCIES_ONLY evidence_manifest /private/tmp/iteration78-implementation/clean-ci-next/package-b10/evidence-manifest.json sha256 6acc98860787e66c84a6cf5c5a79e2997c8cec20ed96b6313fa19a92f30cc6fc

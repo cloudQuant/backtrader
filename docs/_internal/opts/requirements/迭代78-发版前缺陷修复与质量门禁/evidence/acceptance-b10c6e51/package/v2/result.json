@@ -1,0 +1,71 @@
+{
+  "status": "PASS_LOCAL_V2_INSTALLED",
+  "bt_sha": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "execution_sha": "acf4911aeaa79e093d74a01514eec44575adc410",
+  "wheels": {
+    "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/wheels/back_trader_python-2.2.0-py3-none-any.whl": "f3f3342e2db2e150c93f03faec35354fe6e103c4a91fd8682bbbf5fe4461c3a9",
+    "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/wheels/bt_api_py-0.16.0.dev65-py3-none-any.whl": "469cb47ad3cdb9a4e93eec20b4814dee10ad9334e338087a67066cca28f8b1c2",
+    "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/wheels/bt_api_base-0.16.0.dev64-py3-none-any.whl": "75a686d1efa4ff8335389a7ddf7ad964427dab8281cc6adae2297e5e161a23d6",
+    "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/wheels/bt_api_run_contracts-0.3.0-py3-none-any.whl": "352e29cb9de0db560e41663ba96219f62a05b4bcc4eca234a7465c09dbd91a74",
+    "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/wheels/bt_api_runtime-0.4.0-py3-none-any.whl": "1abdeb4168cc9ac570b030a482ae9d4365c01c2d86c943ca70e57fffc1587ad8",
+    "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/wheels/bt_api_execution-0.2.0-py3-none-any.whl": "86e524681c177a0407ba27954b31070f195cc86e653ae1189433db5361d93c8e"
+  },
+  "test_sha": "9d66687b3bc38658fb35db715892327578af376052ff146b4cf2223b172665e1",
+  "module_provenance": {
+    "backtrader": {
+      "path": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/backtrader/__init__.py",
+      "version": "2.2.0"
+    },
+    "bt_api_py": {
+      "path": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_py/__init__.py",
+      "version": "0.16.0.dev65"
+    },
+    "bt_api_base": {
+      "path": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_base/__init__.py",
+      "version": "0.16.0.dev64"
+    },
+    "bt_api_execution": {
+      "path": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_execution/__init__.py",
+      "version": "0.2.0"
+    },
+    "bt_api_runtime": {
+      "path": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_runtime/__init__.py",
+      "version": "0.4.0"
+    },
+    "bt_api_run_contracts": {
+      "path": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_run_contracts/__init__.py",
+      "version": "0.3.0"
+    }
+  },
+  "installed_record_counts": {
+    "back-trader-python": {
+      "hashed_records": 761,
+      "unhashed_records": 752
+    },
+    "bt-api-py": {
+      "hashed_records": 547,
+      "unhashed_records": 515
+    },
+    "bt-api-base": {
+      "hashed_records": 190,
+      "unhashed_records": 184
+    },
+    "bt-api-execution": {
+      "hashed_records": 90,
+      "unhashed_records": 83
+    },
+    "bt-api-runtime": {
+      "hashed_records": 57,
+      "unhashed_records": 50
+    },
+    "bt-api-run-contracts": {
+      "hashed_records": 16,
+      "unhashed_records": 11
+    }
+  },
+  "child_imports": {
+    "BT_IMPORT": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/backtrader/__init__.py",
+    "SDK_IMPORT": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_py/__init__.py",
+    "EXECUTION_IMPORT": "/private/tmp/iteration78-implementation/clean-ci-next/package-b10/v2/venv/lib/python3.11/site-packages/bt_api_execution/__init__.py"
+  }
+}

@@ -1,4 +1,4 @@
-# Contributing to Backtrader
+﻿# Contributing to Backtrader
 
 感谢你对 Backtrader 的贡献兴趣！本文档说明如何参与项目开发。
 
@@ -18,16 +18,19 @@ cd backtrader
 # 2. 切到目标分支（见下方「分支策略」选择正确的目标分支）
 git checkout dev
 
-# 3. 安装依赖
-pip install -r requirements.txt
+# 3. 安装基础依赖
+python -m pip install -r requirements.txt
 
-# 4. 安装开发模式（纯 Python，无独立 Cython 编译步骤）
-pip install -e .
+# 4. 安装开发模式及完整测试需要的固定 SDK 组合
+# 这些候选须已存在于获准使用的包源中；依赖不可用时保留安装失败。
+python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
 
 # 5. 验证安装
 python -c "import backtrader as bt; print(bt.__version__)"
 make test-fast        # 快速回归（约 3.5 分钟）
 ```
+
+完整测试集合包含可选 SDK 集成；基础回测安装仍可不带 SDK。仅验证无 SDK 核心时使用独立核心兼容性检查，不将相邻 checkout 的导入成功当作发行验证。
 
 ### 开发命令速查
 

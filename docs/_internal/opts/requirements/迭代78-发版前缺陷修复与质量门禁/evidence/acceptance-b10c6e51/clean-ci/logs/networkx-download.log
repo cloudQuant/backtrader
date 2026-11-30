@@ -1,0 +1,6 @@
+Collecting networkx
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 6.8 MB/s  0:00:00
+Saved /private/tmp/iteration78-implementation/clean-ci-next/deps/networkx/networkx-3.6.1-py3-none-any.whl
+Successfully downloaded networkx

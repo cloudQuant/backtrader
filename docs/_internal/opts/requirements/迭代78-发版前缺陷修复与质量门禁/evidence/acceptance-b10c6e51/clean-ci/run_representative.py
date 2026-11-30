@@ -1,0 +1,6 @@
+import os,subprocess
+from pathlib import Path
+p=Path('/tmp/iteration78-implementation/clean-ci-next');src=p/'checkout';py=p/'venv/bin/python';env={k:v for k,v in os.environ.items() if not k.startswith('PIP_') and k not in ('PYTHONPATH','PYTHONHOME','PYTHONOPTIMIZE','VIRTUAL_ENV','PYTEST_ADDOPTS','PYTEST_DISABLE_PLUGIN_AUTOLOAD','PYTEST_PLUGINS','PYTEST_TIMEOUT','BT_TEST_TIMEOUT')};env.update(PIP_CONFIG_FILE=os.devnull,PIP_NO_INDEX='1',PYTHONNOUSERSITE='1',PYTHON_DOTENV_DISABLED='1',BT_SKIP_PYTEST_TMP_CLEANUP='1')
+selected=['tests/iteration78/test_ci_dependency_profile.py','tests/iteration78/test_pytest_timeout_profile.py','tests/iteration78/test_gateway_regressions.py','tests/iteration78/test_state_repairs.py','tests/iteration78/test_store_integration.py','tests/iteration78/test_tools_regressions.py','tests/unit/test_stock_minute_daily_aggregation.py','tests/iteration78/test_recovery_v2_integration.py']
+cmd=[str(py),'-I',str(p/'collect_guard.py'),*selected,'-q','-o','addopts=','--timeout=300','--basetemp',str(p/'representative-temp')]
+r=subprocess.run(cmd,cwd=src,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=900);(p/'logs/representative-tests.log').write_text(r.stdout+'\n[exit_code='+str(r.returncode)+']\n');print('representative tests exit',r.returncode,flush=True);raise SystemExit(r.returncode)

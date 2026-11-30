@@ -1,0 +1,17 @@
+{
+  "source_candidate": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "previous_quality_candidate": "ffeb01f9d57ebd48652a64227fdbfe5f2e233d57",
+  "backtrader_tree_identical": true,
+  "tracked_package_members": 752,
+  "python_source_members": 751,
+  "quality_evidence": "docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/evidence/acceptance-ffeb01f9/quality/report.json",
+  "binding_scope": "Unchanged product sources only. CI/configuration/global test harness and package metadata are changed and revalidated separately.",
+  "changed_paths_since_ffeb": [
+    ".github/workflows/test.yml",
+    "conftest.py",
+    "requirements-ci-sdk.txt",
+    "setup.py",
+    "tests/iteration78/test_ci_dependency_profile.py",
+    "tests/iteration78/test_pytest_timeout_profile.py"
+  ]
+}

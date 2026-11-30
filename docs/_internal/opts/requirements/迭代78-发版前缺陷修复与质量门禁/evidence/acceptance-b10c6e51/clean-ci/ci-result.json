@@ -1,0 +1,111 @@
+{
+  "status": "FAIL",
+  "candidate": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "source_checkout": "/tmp/iteration78-implementation/clean-ci-next/checkout",
+  "wheelhouse_manifest_sha256": "de5b472c5c98070d0bd42d61046229a8f4d434ec4ed3d511e19d69e2dee201a5",
+  "dependency_origin": "LOCAL_SOURCE_EQUIVALENT, not remote URL/PyPI verification",
+  "commands": {
+    "verify-commit": [
+      "git",
+      "-C",
+      "/tmp/iteration78-implementation/clean-ci-next/checkout",
+      "rev-parse",
+      "HEAD"
+    ],
+    "build-tools": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--only-binary=:all:",
+      "--find-links",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse",
+      "setuptools",
+      "wheel"
+    ],
+    "profile-install": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--no-build-isolation",
+      "--find-links",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse",
+      "-e",
+      "/tmp/iteration78-implementation/clean-ci-next/checkout[dev]",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_base-0.16.0.dev64-py3-none-any.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_binance-2.1.0.dev63-py3-none-any.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_ctp-2.1.0.dev64-cp311-cp311-macosx_11_0_arm64.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_execution-0.2.0-py3-none-any.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_okx-0.16.0.dev63-py3-none-any.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_py-0.16.0.dev65-py3-none-any.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_run_contracts-0.3.0-py3-none-any.whl",
+      "/tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_runtime-0.4.0-py3-none-any.whl",
+      "spdlog==2.0.6"
+    ],
+    "pip-check": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "freeze": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "-m",
+      "pip",
+      "freeze"
+    ],
+    "sdk-imports": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "-c",
+      "import importlib,importlib.metadata,json,sys\nfrom pathlib import Path\nroot=Path(sys.prefix).resolve(); result={}\nfor n in (\"bt_api_py\",\"bt_api_base\",\"bt_api_runtime\",\"bt_api_run_contracts\",\"bt_api_execution\",\"bt_api_ctp\",\"bt_api_okx\",\"bt_api_binance\",\"spdlog\"):\n m=importlib.import_module(n); p=Path(m.__file__).resolve(); assert p.is_relative_to(root),(n,p); result[n]={\"path\":str(p),\"version\":importlib.metadata.version(n)}\nprint(json.dumps(result,indent=2))"
+    ],
+    "plugin-autoload-collect": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "/tmp/iteration78-implementation/clean-ci-next/collect_guard.py",
+      "tests/iteration78/test_ci_dependency_profile.py",
+      "--collect-only",
+      "-q",
+      "-o",
+      "addopts=",
+      "--timeout=300"
+    ],
+    "offline-collect": [
+      "/tmp/iteration78-implementation/clean-ci-next/venv/bin/python",
+      "-I",
+      "/tmp/iteration78-implementation/clean-ci-next/collect_guard.py",
+      "tests",
+      "-m",
+      "not performance and not trading and not live and not integration and not websocket and not simnow_serial",
+      "--ignore=tests/integration",
+      "--ignore=tests/unit/core/test_parameter_performance.py",
+      "--collect-only",
+      "-rs",
+      "-q",
+      "-o",
+      "addopts=",
+      "--timeout=300"
+    ]
+  },
+  "steps": {
+    "verify-commit": 0,
+    "build-tools": 0,
+    "profile-install": 0,
+    "pip-check": 0,
+    "freeze": 0,
+    "sdk-imports": 0,
+    "plugin-autoload-collect": 0,
+    "offline-collect": 2
+  },
+  "error": "offline collection failed"
+}

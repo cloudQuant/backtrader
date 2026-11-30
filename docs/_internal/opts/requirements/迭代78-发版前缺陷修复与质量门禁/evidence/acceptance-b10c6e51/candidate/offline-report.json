@@ -1,0 +1,70 @@
+{
+  "candidate": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "head_before": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "head_after": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "tracked_hash_count": 8297,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "hash_before": "offline-final-before-hashes.json",
+  "hash_before_sha256": "390ced64dee459967d8c49b0b4417b91e9856b221b1c6d031a9e7d38dd7f394d",
+  "hash_after": "offline-final-after-hashes.json",
+  "hash_after_sha256": "21bd41ea1e7084d9c737f2a787e5fcea84f22ad01bdddd995abf9d677106a72e",
+  "command": "offline-command.sh",
+  "command_sha256": "38a070c96ae7a1a4c4c608ac974a6d68beb2a7c3478af0dfd66d988c0a6b20b0",
+  "pytest_plugins": "normal automatic discovery; PYTEST_DISABLE_PLUGIN_AUTOLOAD, PYTEST_ADDOPTS and PYTEST_PLUGINS unset",
+  "exit_code": 0,
+  "passed": 7577,
+  "failed": 0,
+  "skipped": 7,
+  "deselected": "NOT_REPORTED by xdist -q and JUnit; no inferred count",
+  "failures": [],
+  "skips": [
+    {
+      "class": "tests.test_windows_anchor",
+      "name": "test_native_windows_anchor_acl_update_old_handle_and_reparse_rejection",
+      "reason": "native Windows handle and DACL contract"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_verify_does_not_swallow_programming_error",
+      "reason": "Windows Win32 security verification vector"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_missing_marker_raises_finite_error",
+      "reason": "Windows Win32 marker disappearance vector"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_modified_reservation_size_is_rejected",
+      "reason": "Windows Win32 reservation mutation vector"
+    },
+    {
+      "class": "tests.unit.live_state.test_gateway_initialization",
+      "name": "test_windows_state_dir_created_owner_only",
+      "reason": "Windows Win32 owner-only state_dir vector"
+    },
+    {
+      "class": "tests.unit.notifications.test_session_channels",
+      "name": "test_anchor_in_place_update_is_visible_through_old_handle",
+      "reason": "Windows same-handle update contract"
+    },
+    {
+      "class": "tests.unit.test_007_ctp_gateway_market_only_cli",
+      "name": "test_global_lease_serializes_and_uncertain_marker_blocks_later_process",
+      "reason": "the production lease deliberately fails closed outside Windows"
+    }
+  ],
+  "summary": "7577 passed, 7 skipped in 644.82s (0:10:44)",
+  "log": "offline-final.log",
+  "log_sha256": "e8458d8b36ad987ffd7b44d60e3002567dd905e96e1e20baca3bc7fda55164e8",
+  "junit": "offline-final.xml",
+  "junit_sha256": "88830e61cb3cb95125e61513bee3d7f1a6426a795ebefc541edd4b96f0767a7f",
+  "selection": "tests with tests/integration and test_parameter_performance.py ignored; not performance/trading/live/integration/websocket/simnow_serial; four workers",
+  "limitations": [
+    "Performance and tests/integration not included in this run; local integration separately run.",
+    "Windows-specific cases not run.",
+    "Tracked inputs only; ignored private inputs not read.",
+    "Local source evidence, not package/SimNow/remote CI."
+  ]
+}

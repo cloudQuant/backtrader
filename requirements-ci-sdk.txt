@@ -1,6 +1,8 @@
-# Optional SDK acceptance environment (Python 3.11+).
+# Full functional-test environment (Python 3.11+), including optional SDK integrations.
+# The core product can still be installed without these SDK dependencies.
 # These exact candidate versions must be available from the CI package source;
-# local builds are not evidence of publication.  Until then CI fails closed.
+# local builds are not evidence of publication. CI must fail closed if unavailable;
+# do not fall back to adjacent local checkouts.
 bt_api_py==0.16.0.dev65
 # These candidate commits passed only isolated SWAP contract checks; SPOT
 # readiness remains unavailable and anonymous remote availability is unproven.
@@ -11,4 +13,6 @@ bt_api_ctp==2.1.0.dev64
 bt-api-runtime==0.4.0
 bt-api-run-contracts==0.3.0
 bt-api-execution==0.2.0
+bt-api-gateway==0.2.0.dev64
+bt-api-transport-zmq==0.1.0
 spdlog==2.0.6

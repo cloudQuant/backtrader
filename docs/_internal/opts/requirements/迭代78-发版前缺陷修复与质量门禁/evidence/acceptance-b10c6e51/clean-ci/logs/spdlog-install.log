@@ -1,0 +1,7 @@
+Looking in links: /tmp/iteration78-implementation/clean-ci-next/wheelhouse
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/spdlog-2.0.6-cp311-cp311-macosx_11_0_arm64.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pybind11-3.1.0-py3-none-any.whl (from spdlog==2.0.6)
+Installing collected packages: pybind11, spdlog
+Successfully installed pybind11-3.1.0 spdlog-2.0.6
+
+[exit_code=0]

@@ -1,0 +1,32 @@
+{
+  "candidate": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "head_before": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "head_after": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "tracked_hash_count": 8297,
+  "tracked_hash_changes": [],
+  "status_before_after_equal": true,
+  "hash_before": "integration-local-before-hashes.json",
+  "hash_before_sha256": "390ced64dee459967d8c49b0b4417b91e9856b221b1c6d031a9e7d38dd7f394d",
+  "hash_after": "integration-local-after-hashes.json",
+  "hash_after_sha256": "b2a60014e20e7885a090ffae5ea308af69bd0f75388cfe5c89c7ed717b474a9c",
+  "command": "integration-local-command.sh",
+  "command_sha256": "11cc523bcc0acf10ce701ecbbef25871a189749f0ea541d2939a4fd531bb7c59",
+  "pytest_plugins": "normal automatic discovery; PYTEST_DISABLE_PLUGIN_AUTOLOAD, PYTEST_ADDOPTS and PYTEST_PLUGINS unset",
+  "exit_code": 0,
+  "passed": 175,
+  "failed": 0,
+  "skipped": 0,
+  "deselected": "NOT_REPORTED by xdist -q and JUnit",
+  "failures": [],
+  "skips": [],
+  "elapsed_seconds": 26.49,
+  "log": "integration-local.log",
+  "log_sha256": "f250b8370e23561c5985b81f6ffe928afbf4f745c2f43545bb13c487db3d76a8",
+  "junit": "integration-local.xml",
+  "junit_sha256": "010e914f8d99841b158386c06287acd9e399950692df00bbced66b0951b85771",
+  "selection": "22 locally classified files; integration marker intentionally retained; exclusions in /tmp/iteration78-implementation/offline-coverage-selection.json",
+  "limitations": [
+    "Pinned SDK historic fixture, Windows and installed-wheel acceptance not included",
+    "Local fake SDK/synthetic data only; not real account or venue proof"
+  ]
+}

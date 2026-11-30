@@ -1,0 +1,94 @@
+* Getting build dependencies for wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running egg_info
+creating src/bt_api_transport_zmq.egg-info
+writing src/bt_api_transport_zmq.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_transport_zmq.egg-info/dependency_links.txt
+writing requirements to src/bt_api_transport_zmq.egg-info/requires.txt
+writing top-level names to src/bt_api_transport_zmq.egg-info/top_level.txt
+writing manifest file 'src/bt_api_transport_zmq.egg-info/SOURCES.txt'
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_transport_zmq.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_transport_zmq.egg-info/SOURCES.txt'
+* Building wheel...
+/Users/yunjinqi/opt/anaconda3/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+ModuleNotFoundError while trying to load entry-point bdist_conda: No module named 'conda.auxlib.packaging'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/market_v2.py -> build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/server.py -> build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/events.py -> build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/client.py -> build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/__init__.py -> build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/wire.py -> build/lib/bt_api_transport_zmq
+copying src/bt_api_transport_zmq/service_v2.py -> build/lib/bt_api_transport_zmq
+running egg_info
+writing src/bt_api_transport_zmq.egg-info/PKG-INFO
+writing dependency_links to src/bt_api_transport_zmq.egg-info/dependency_links.txt
+writing requirements to src/bt_api_transport_zmq.egg-info/requires.txt
+writing top-level names to src/bt_api_transport_zmq.egg-info/top_level.txt
+listing git files failed - pretending there aren't any
+reading manifest file 'src/bt_api_transport_zmq.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/bt_api_transport_zmq.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/market_v2.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/server.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/events.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/client.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/wire.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+copying build/lib/bt_api_transport_zmq/service_v2.py -> build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq
+running install_egg_info
+Copying src/bt_api_transport_zmq.egg-info to build/bdist.macosx-11.0-arm64/wheel/./bt_api_transport_zmq-0.1.0-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/bt_api_transport_zmq-0.1.0.dist-info/WHEEL
+creating '/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/wheels/.tmp-qrjfd5cn/bt_api_transport_zmq-0.1.0-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'bt_api_transport_zmq/__init__.py'
+adding 'bt_api_transport_zmq/client.py'
+adding 'bt_api_transport_zmq/events.py'
+adding 'bt_api_transport_zmq/market_v2.py'
+adding 'bt_api_transport_zmq/server.py'
+adding 'bt_api_transport_zmq/service_v2.py'
+adding 'bt_api_transport_zmq/wire.py'
+adding 'bt_api_transport_zmq-0.1.0.dist-info/licenses/LICENSE'
+adding 'bt_api_transport_zmq-0.1.0.dist-info/METADATA'
+adding 'bt_api_transport_zmq-0.1.0.dist-info/WHEEL'
+adding 'bt_api_transport_zmq-0.1.0.dist-info/top_level.txt'
+adding 'bt_api_transport_zmq-0.1.0.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built bt_api_transport_zmq-0.1.0-py3-none-any.whl

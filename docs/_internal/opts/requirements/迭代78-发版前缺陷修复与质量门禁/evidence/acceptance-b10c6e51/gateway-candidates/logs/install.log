@@ -1,0 +1,138 @@
+Looking in links: /tmp/iteration78-implementation/clean-ci-next/wheelhouse, /tmp/iteration78-implementation/clean-ci-next/gateway-candidates/public-wheels
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_base-0.16.0.dev64-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_binance-2.1.0.dev63-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_ctp-2.1.0.dev64-cp311-cp311-macosx_11_0_arm64.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_execution-0.2.0-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_okx-0.16.0.dev63-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_py-0.16.0.dev65-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_run_contracts-0.3.0-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bt_api_runtime-0.4.0-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/gateway-candidates/wheels/bt_api_gateway-0.2.0.dev64-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/gateway-candidates/wheels/bt_api_transport_zmq-0.1.0-py3-none-any.whl
+Obtaining file:///tmp/iteration78-implementation/clean-ci-next/checkout
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/spdlog-2.0.6-cp311-cp311-macosx_11_0_arm64.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pybind11-3.1.0-py3-none-any.whl (from spdlog==2.0.6)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/numpy-1.26.4-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/python_dotenv-1.2.4-py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/requests-2.34.2-py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/websocket_client-1.9.2-py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pyyaml-6.0.4-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pandas-3.0.6-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pyarrow-25.0.1-cp311-cp311-macosx_12_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/aiohttp-3.14.5-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Requirement already satisfied: packaging>=24.0 in /tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages (from bt-api-base==0.16.0.dev64) (26.4)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytz-2026.6-py2.py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/python_rapidjson-1.26-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/httpx-0.29.0-py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pydantic-2.14.4-py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/websockets-17.4-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/typing_extensions-4.16.0-py3-none-any.whl (from bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/tzdata-2026.6-py2.py3-none-any.whl (from bt-api-ctp==2.1.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/msgpack-1.2.4-cp311-cp311-macosx_11_0_arm64.whl (from bt-api-gateway==0.2.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/gateway-candidates/public-wheels/pyzmq-27.3.0-cp311-cp311-macosx_10_15_universal2.whl (from bt-api-transport-zmq==0.1.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/gateway-candidates/public-wheels/pynacl-1.6.2-cp38-abi3-macosx_10_10_universal2.whl (from bt-api-transport-zmq==0.1.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/matplotlib-3.11.2-cp311-cp311-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/statsmodels-0.15.0-cp311-cp311-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest-8.4.2-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest_cov-7.1.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest_xdist-3.8.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest_html-4.2.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest_timeout-2.4.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest_asyncio-0.26.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/ruff-0.17.6-py3-none-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/black-26.10.1-cp311-cp311-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/isort-9.0.2-cp311-cp311-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/plotly-7.2.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/seaborn-0.13.2-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/dash-4.5.2-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/bokeh-3.9.2-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pyecharts-2.1.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/scikit_learn-1.9.1-cp311-cp311-macosx_12_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/networkx-3.6.1-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/hmmlearn-0.3.3-cp311-cp311-macosx_10_9_universal2.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/mysql_connector_python-26.10.0-cp311-cp311-macosx_14_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/python_docx-1.2.0-py3-none-any.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl (from back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/aiohappyeyeballs-2.7.1-py3-none-any.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/aiosignal-1.4.0-py3-none-any.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/attrs-26.1.0-py3-none-any.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/frozenlist-1.8.0-cp311-cp311-macosx_11_0_arm64.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/multidict-7.2.1-cp311-cp311-macosx_11_0_arm64.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/propcache-0.5.4-cp311-cp311-macosx_11_0_arm64.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/yarl-1.25.1-cp311-cp311-macosx_11_0_arm64.whl (from aiohttp>=3.9.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/cffi-2.1.1-cp311-cp311-macosx_11_0_arm64.whl (from cryptography>=3.4->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/anyio-4.16.0-py3-none-any.whl (from httpx>=0.27.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/certifi-2026.11.20-py3-none-any.whl (from httpx>=0.27.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/httpcore-1.0.9-py3-none-any.whl (from httpx>=0.27.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/idna-3.20-py3-none-any.whl (from httpx>=0.27.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/h11-0.16.0-py3-none-any.whl (from httpcore==1.*->httpx>=0.27.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/cycler-0.12.1-py3-none-any.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/fonttools-4.69.1-cp311-cp311-macosx_10_9_universal2.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/kiwisolver-1.5.1-cp311-cp311-macosx_11_0_arm64.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pyparsing-3.3.3-py3-none-any.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/python_dateutil-4.0.0-py3-none-any.whl (from matplotlib>=3.3.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/annotated_types-0.8.0-py3-none-any.whl (from pydantic>=2.0.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pydantic_core-2.50.5-cp311-cp311-macosx_11_0_arm64.whl (from pydantic>=2.0.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/typing_inspection-0.4.5-py3-none-any.whl (from pydantic>=2.0.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/iniconfig-2.3.1-py3-none-any.whl (from pytest<9,>=8.2->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pluggy-1.7.0-py3-none-any.whl (from pytest<9,>=8.2->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pygments-2.21.0-py3-none-any.whl (from pytest<9,>=8.2->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/lxml-6.2.1-cp311-cp311-macosx_10_9_universal2.whl (from python-docx>=0.8.11->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/charset_normalizer-3.5.3-cp311-cp311-macosx_10_9_universal2.whl (from requests>=2.31.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/urllib3-2.8.0-py3-none-any.whl (from requests>=2.31.0->bt-api-base==0.16.0.dev64)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/joblib-1.6.0-py3-none-any.whl (from scikit-learn->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/narwhals-2.29.0-py3-none-any.whl (from scikit-learn->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/threadpoolctl-3.8.0-py3-none-any.whl (from scikit-learn->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/patsy-1.0.3-py2.py3-none-any.whl (from statsmodels>=0.12.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/formulaic-1.2.2-py3-none-any.whl (from statsmodels>=0.12.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/click-8.5.1-py3-none-any.whl (from black->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/mypy_extensions-1.2.0-py3-none-any.whl (from black->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pathspec-1.1.1-py3-none-any.whl (from black->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/platformdirs-4.14.9-py3-none-any.whl (from black->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytokens-0.4.1-cp311-cp311-macosx_11_0_arm64.whl (from black->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/jinja2-3.1.6-py3-none-any.whl (from bokeh->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl (from bokeh->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/xyzservices-2026.9.1-py3-none-any.whl (from bokeh->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/flask-3.1.3-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/werkzeug-3.1.9-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/importlib_metadata-10.2.0-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/retrying-1.4.2-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/nest_asyncio-1.6.0-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Requirement already satisfied: setuptools in /tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages (from dash->back-trader-python==2.2.0) (65.5.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/janus-2.1.1-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/comm-0.2.3-py3-none-any.whl (from dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/prettytable-3.19.0-py3-none-any.whl (from pyecharts->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/simplejson-4.3.0-cp311-cp311-macosx_11_0_arm64.whl (from pyecharts->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/coverage-7.18.0-cp311-cp311-macosx_11_0_arm64.whl (from coverage[toml]>=7.10.6->pytest-cov->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pytest_metadata-3.1.1-py3-none-any.whl (from pytest-html->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/execnet-2.1.2-py3-none-any.whl (from pytest-xdist->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/pycparser-3.12-py3-none-any.whl (from cffi>=2.0.0->cryptography>=3.4->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/blinker-1.9.0-py3-none-any.whl (from Flask<3.2,>=1.0.4->dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/itsdangerous-2.2.0-py3-none-any.whl (from Flask<3.2,>=1.0.4->dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/markupsafe-3.0.4-cp311-cp311-macosx_11_0_arm64.whl (from Flask<3.2,>=1.0.4->dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/interface_meta-2.0.1-py3-none-any.whl (from formulaic>=1.1.0->statsmodels>=0.12.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/wrapt-2.5.2-cp311-cp311-macosx_11_0_arm64.whl (from formulaic>=1.1.0->statsmodels>=0.12.0->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/cloudpickle-3.1.3-py3-none-any.whl (from joblib>=1.4.0->scikit-learn->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/zipp-4.1.2-py3-none-any.whl (from importlib-metadata->dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/lazy_importer-0.1.0-py3-none-any.whl (from importlib-metadata->dash->back-trader-python==2.2.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl (from prettytable->pyecharts->back-trader-python==2.2.0)
+Checking if build backend supports build_editable: started
+Checking if build backend supports build_editable: finished with status 'done'
+Building wheels for collected packages: back-trader-python
+  Building editable for back-trader-python (pyproject.toml): started
+  Building editable for back-trader-python (pyproject.toml): finished with status 'done'
+  Created wheel for back-trader-python: filename=back_trader_python-2.2.0-0.editable-py3-none-any.whl size=49167 sha256=75ea16b13d852ee2c7a3660d72d341ed492776faa63630be205de77cdc1fbbac
+  Stored in directory: /private/var/folders/7d/hnmknylj1w91h3cvq6mh3thm0000gn/T/pip-ephem-wheel-cache-w0j2h2oa/wheels/3d/7e/d5/457918f90a58fc0e9402a3d61302e62e078983ce80eed07266
+Successfully built back-trader-python
+Installing collected packages: pytz, zipp, xyzservices, wrapt, websockets, websocket-client, wcwidth, urllib3, tzdata, typing-extensions, tornado, threadpoolctl, simplejson, ruff, retrying, pyzmq, pyyaml, pytokens, python-rapidjson, python-dotenv, pyparsing, pygments, pycparser, pybind11, pyarrow, psutil, propcache, pluggy, platformdirs, pillow, pathspec, numpy, networkx, nest-asyncio, narwhals, mysql-connector-python, mypy-extensions, multidict, msgpack, markupsafe, lxml, lazy-importer, kiwisolver, janus, itsdangerous, interface-meta, iniconfig, idna, h11, frozenlist, fonttools, execnet, cycler, coverage, comm, cloudpickle, click, charset_normalizer, certifi, blinker, attrs, annotated-types, aiohappyeyeballs, yarl, Werkzeug, typing-inspection, spdlog, scipy, requests, python-docx, python-dateutil, pytest, pydantic-core, prettytable, plotly, patsy, joblib, Jinja2, isort, importlib-metadata, httpcore, contourpy, cffi, bt-api-run-contracts, black, anyio, aiosignal, scikit-learn, pytest-xdist, pytest-timeout, pytest-metadata, pytest-cov, pytest-asyncio, PyNaCl, pyecharts, pydantic, pandas, matplotlib, httpx, Flask, cryptography, bokeh, aiohttp, seaborn, pytest-html, hmmlearn, formulaic, dash, bt-api-base, statsmodels, bt-api-transport-zmq, bt-api-py, bt-api-okx, bt-api-gateway, bt-api-execution, bt-api-ctp, bt-api-binance, back-trader-python, bt-api-runtime
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 PyNaCl-1.6.2 Werkzeug-3.1.9 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 back-trader-python-2.2.0 black-26.10.1 blinker-1.9.0 bokeh-3.9.2 bt-api-base-0.16.0.dev64 bt-api-binance-2.1.0.dev63 bt-api-ctp-2.1.0.dev64 bt-api-execution-0.2.0 bt-api-gateway-0.2.0.dev64 bt-api-okx-0.16.0.dev63 bt-api-py-0.16.0.dev65 bt-api-run-contracts-0.3.0 bt-api-runtime-0.4.0 bt-api-transport-zmq-0.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 comm-0.2.3 contourpy-1.3.3 coverage-7.18.0 cryptography-50.0.2 cycler-0.12.1 dash-4.5.2 execnet-2.1.2 fonttools-4.69.1 formulaic-1.2.2 frozenlist-1.8.0 h11-0.16.0 hmmlearn-0.3.3 httpcore-1.0.9 httpx-0.29.0 idna-3.20 importlib-metadata-10.2.0 iniconfig-2.3.1 interface-meta-2.0.1 isort-9.0.2 itsdangerous-2.2.0 janus-2.1.1 joblib-1.6.0 kiwisolver-1.5.1 lazy-importer-0.1.0 lxml-6.2.1 markupsafe-3.0.4 matplotlib-3.11.2 msgpack-1.2.4 multidict-7.2.1 mypy-extensions-1.2.0 mysql-connector-python-26.10.0 narwhals-2.29.0 nest-asyncio-1.6.0 networkx-3.6.1 numpy-1.26.4 pandas-3.0.6 pathspec-1.1.1 patsy-1.0.3 pillow-13.0.0 platformdirs-4.14.9 plotly-7.2.0 pluggy-1.7.0 prettytable-3.19.0 propcache-0.5.4 psutil-7.2.2 pyarrow-25.0.1 pybind11-3.1.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyecharts-2.1.0 pygments-2.21.0 pyparsing-3.3.3 pytest-8.4.2 pytest-asyncio-0.26.0 pytest-cov-7.1.0 pytest-html-4.2.0 pytest-metadata-3.1.1 pytest-timeout-2.4.0 pytest-xdist-3.8.0 python-dateutil-4.0.0 python-docx-1.2.0 python-dotenv-1.2.4 python-rapidjson-1.26 pytokens-0.4.1 pytz-2026.6 pyyaml-6.0.4 pyzmq-27.3.0 requests-2.34.2 retrying-1.4.2 ruff-0.17.6 scikit-learn-1.9.1 scipy-1.17.1 seaborn-0.13.2 simplejson-4.3.0 spdlog-2.0.6 statsmodels-0.15.0 threadpoolctl-3.8.0 tornado-6.6.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 wcwidth-0.9.5 websocket-client-1.9.2 websockets-17.4 wrapt-2.5.2 xyzservices-2026.9.1 yarl-1.25.1 zipp-4.1.2
+
+[exit_code=0]

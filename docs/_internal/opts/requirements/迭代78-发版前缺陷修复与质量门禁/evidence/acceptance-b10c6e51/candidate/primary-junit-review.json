@@ -1,0 +1,18 @@
+{
+  "offline-final": {
+    "cases": 7584,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 7577,
+    "sha256": "88830e61cb3cb95125e61513bee3d7f1a6426a795ebefc541edd4b96f0767a7f"
+  },
+  "integration-local": {
+    "cases": 175,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 175,
+    "sha256": "010e914f8d99841b158386c06287acd9e399950692df00bbced66b0951b85771"
+  }
+}

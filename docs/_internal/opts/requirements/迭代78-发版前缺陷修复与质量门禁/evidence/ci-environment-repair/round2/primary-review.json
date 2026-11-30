@@ -1,0 +1,23 @@
+{
+  "status": "LOCAL_REVIEWED_CLEAN_CANDIDATE_RECHECK_PENDING",
+  "base_candidate": "b10c6e514eb124aeb76d80572bdfcab40d3a810b",
+  "review": "Exact Gateway and Transport pins plus module preflight; no reduced test scope. Public fixture equals fixed SDK Git blob, all 66 business test bodies and trade-operation guards unchanged. Documentation describes full test installation profile.",
+  "files_sha256": {
+    ".github/workflows/test.yml": "4a58de0531af59c53252b70cd7faaf20da807476b9852d9cf06f0430d7531f3b",
+    "requirements-ci-sdk.txt": "a3d4b45d0406defd457181b5ef280a53d1dad8d345505cc6ee22ef9264665342",
+    "tests/iteration78/test_ci_dependency_profile.py": "6fb9734b42d96d0d7d97327c3383a2659105f16305bb2446796e4708d27f11e3",
+    "tests/unit/stores/test_gateway_instrument_status_observation.py": "7fb6dc2d16048045cd8e546e2ae6e1a04dc63cd6f915e7999f3d4f6ab91734d1",
+    "tests/fixtures/gateway_strategy_client.example.yaml": "017ab4bb982a8ddfddcde477be4df4d8517a9d2e0fbe63d860f74fa1dbbaf479",
+    "README.md": "d618caac66f1fa7e725154b5734b34909a1549eee766c01a06b5099f7d5aaa9a",
+    "CONTRIBUTING.md": "74344b86180989582269ffea2bef5635660ee9c94521581dbb2a40e4acf4a8fd"
+  },
+  "primary_test_command": "env -u PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTHON_DOTENV_DISABLED=1 BT_SKIP_PYTEST_TMP_CLEANUP=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest tests/iteration78/test_ci_dependency_profile.py tests/unit/stores/test_gateway_instrument_status_observation.py --timeout=300 -n 0 -q -o addopts= --junitxml=/tmp/iteration78-implementation/primary-ci-round2.xml",
+  "passed": 74,
+  "failed": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "limitations": [
+    "Clean complete collection and installed Gateway 71 pending new candidate.",
+    "Public Gateway and Transport versions returned 404, not published by this task."
+  ]
+}

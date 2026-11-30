@@ -1,0 +1,8 @@
+Looking in links: /tmp/iteration78-implementation/clean-ci-next/wheelhouse
+Requirement already satisfied: setuptools in /tmp/iteration78-implementation/clean-ci-next/gateway-venv/lib/python3.11/site-packages (65.5.0)
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/wheel-0.48.0-py3-none-any.whl
+Processing /tmp/iteration78-implementation/clean-ci-next/wheelhouse/packaging-26.4-py3-none-any.whl (from wheel)
+Installing collected packages: packaging, wheel
+Successfully installed packaging-26.4 wheel-0.48.0
+
+[exit_code=0]

@@ -1,0 +1,10 @@
+Processing /tmp/iteration78-implementation/clean-ci-next/deps/spdlog/spdlog-2.0.6.tar.gz
+  File was already downloaded /private/tmp/iteration78-implementation/clean-ci-next/deps/spdlog/spdlog-2.0.6.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: spdlog
+  Building wheel for spdlog (pyproject.toml): started
+  Building wheel for spdlog (pyproject.toml): finished with status 'done'
+  Created wheel for spdlog: filename=spdlog-2.0.6-cp311-cp311-macosx_11_0_arm64.whl size=556010 sha256=4db22196d6df1e039dff0565cb7a19427d7fa1107dc428bdac767a2898e3019c
+  Stored in directory: /Users/yunjinqi/Library/Caches/pip/wheels/5f/0e/af/af9b8ae0dd884d53095caca0c40ddbf05b2abbe5d1d0d6357e
+Successfully built spdlog

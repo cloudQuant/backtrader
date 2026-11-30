@@ -1,0 +1,13 @@
+build-tools exit 0
+install exit 0
+pip-check exit 0
+freeze exit 0
+import-provenance exit 0
+gateway-71 exit 1
+result FAIL evidence 7253c0a67ed5fd6ff196337921822815853175c3d77359cbba4bb7942360c6b0
+Traceback (most recent call last):
+  File "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/run_gateway71.py", line 27, in <module>
+    if run('gateway-71',cmd):raise RuntimeError('gateway tests failed')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: gateway tests failed
+ERROR conda.cli.main_run:execute(125): `conda run python /tmp/iteration78-implementation/clean-ci-next/gateway-candidates/run_gateway71.py` failed. (See above for error)

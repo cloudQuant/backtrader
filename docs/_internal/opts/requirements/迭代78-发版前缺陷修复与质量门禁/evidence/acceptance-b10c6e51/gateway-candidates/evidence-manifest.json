@@ -1,0 +1,14 @@
+{
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/result.json": "7c19580e4a3119b414d0495fda4040b9c6acea09c14df3bff62493a2774f4907",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/build-evidence.json": "168090921aa774cd877319a72375ce2e513d8bf95202ed097a9d67a5f684d555",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/run_gateway71.py": "cb92cbeabf51a895c251222cd412c71798fa4cd7cc2d06e27dc840e02c344bbb",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/build-tools.log": "7a31df2f3e9c4786b4ea227b909b94d5fd9a1f9cc977dd52e83e0d2a2e257e4c",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/transport-build.log": "724a26c90edd2a1283efe5e48e0aee060b4a4c3902ed57cc5660e588f1852bcc",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/freeze.log": "d522167438eb20ddc919b4aaa2da9dd0eb85acae0a992db9ab305c2c44c96e99",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/gateway-build.log": "741eaaf9bb53ae22616dcfd953731eb53feac59d1dab01b7fafca4f805322cdb",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/pip-check.log": "e8565b05153ed7105b767504464fecb6eb6e0ffb701e5f148c2928eece688508",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/public-download.log": "3cebb48bbb15bb62f37cef08ef519098177cb23f27d5c2f26efce091ba9f565e",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/gateway-71.log": "be41b3b1c2590cb3ec7e1b2dd83184157e859ca4a6316faecf87025cb49088e5",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/install.log": "1adc866e92760e6bb2ba1cecaf3739276752d59081e62b01828a6468c1b63a4a",
+  "/tmp/iteration78-implementation/clean-ci-next/gateway-candidates/logs/import-provenance.log": "533ed447e243d01501d904c1bcfacf185ff2d212bb3538ba092ee98d7270244a"
+}

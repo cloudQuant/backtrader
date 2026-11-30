@@ -1,0 +1,9 @@
+{
+  "primary-payload-review.json": "9949a24cfa0fb072ebda6d20c576157663ae2517665974c75f5afb24c649750a",
+  "primary-review.json": "87ed06099ff8c2318f4790888dc8d8991ef1c53537b3d29e61f2ac254f84028e",
+  "primary-ci-round2.log": "3010d6330abcfde2991cc07f06e05a8b62c4bbe9eefa7579fa8a14d3d4c2d107",
+  "ci-profile-round2.patch": "d212af47b5f335561212d0f78461721ecb933825002863d968d380e63fe57c9b",
+  "fixture-worker.log": "e3c7885a2d89d1ca3d62f12f58d449f7582e8ef56e1cf7182737cca21c30db13",
+  "primary-ci-round2.xml": "f758a7fe6f158ebc46338ad242e2f59a7edaf955193bd6ae4e594a3a61e35a12",
+  "public-gateway-transport-versions.json": "643061d5c9885af13a89c03209a5b7379ed11fdb49045ab798ba759548bd858c"
+}

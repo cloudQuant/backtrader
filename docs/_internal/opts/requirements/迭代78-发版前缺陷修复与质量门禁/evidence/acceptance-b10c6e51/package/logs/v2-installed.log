@@ -1,0 +1,9 @@
+install exit 0
+pip-check exit 0
+freeze exit 0
+import-provenance exit 0
+installed-record-check exit 0
+pytest exit 0
+exercise exit 0
+
+[exit_code=0]

@@ -1,4 +1,10 @@
-"""Gateway instrument diagnostics: synthetic DTOs, no network or order actions."""
+"""Gateway instrument diagnostics: synthetic DTOs, no network or order actions.
+
+The public synthetic YAML fixture is copied byte-for-byte from bt_api_py
+``examples/services/gateway-strategy-client.example.yaml`` at commit
+``cbc26db33bd8455687e5bbedbff4a286d6a03b04``; SHA-256:
+``017ab4bb982a8ddfddcde477be4df4d8517a9d2e0fbe63d860f74fa1dbbaf479``.
+"""
 
 from dataclasses import replace
 import os
@@ -23,15 +29,8 @@ _SDK_QUERY = GatewayBtApi.query_instrument_status
 
 @pytest.fixture
 def rig(monkeypatch):
-    import bt_api_py
-
-    rel_yaml = "examples/services/gateway-strategy-client.example.yaml"
-    root = Path(__file__).resolve().parents[4] / "bt_api_py"
-    if not (root / rel_yaml).exists():
-        root = Path(bt_api_py.__file__).resolve().parents[1]
-    raw = yaml.safe_load(
-        (root / rel_yaml).read_text(encoding="utf-8")
-    )
+    fixture = Path(__file__).resolve().parents[2] / "fixtures/gateway_strategy_client.example.yaml"
+    raw = yaml.safe_load(fixture.read_text(encoding="utf-8"))
     raw["requested_operations"].append("direct.instrument_status")
     config = parse_gateway_strategy_config(raw)
     key = next(iter(config.instruments_by_ref.values()))

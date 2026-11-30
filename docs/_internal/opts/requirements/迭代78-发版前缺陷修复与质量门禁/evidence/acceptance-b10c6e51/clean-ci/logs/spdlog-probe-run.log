@@ -1,0 +1,7 @@
+install exit 1
+Traceback (most recent call last):
+  File "/tmp/iteration78-implementation/clean-ci-next/spdlog_probe.py", line 5, in <module>
+    r=subprocess.run(cmd,cwd=p,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(p/'logs'/('spdlog-'+name+'.log')).write_text(r.stdout+'\n[exit_code='+str(r.returncode)+']\n');print(name,'exit',r.returncode);assert not r.returncode
+                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+ERROR conda.cli.main_run:execute(125): `conda run python /tmp/iteration78-implementation/clean-ci-next/spdlog_probe.py` failed. (See above for error)

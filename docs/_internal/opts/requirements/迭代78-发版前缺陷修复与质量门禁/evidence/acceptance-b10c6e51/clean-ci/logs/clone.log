@@ -1,0 +1,3 @@
+Cloning into '/tmp/iteration78-implementation/clean-ci-next/checkout'...
+done.
+HEAD is now at b10c6e514 fix: make full CI dependencies and pytest timeout ownership explicit

@@ -1,0 +1,77 @@
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -165,7 +165,7 @@
+           python -m pip install -e ".[dev]" -r requirements-ci-sdk.txt
+ 
+       - name: Require pinned SDK acceptance dependencies
+-        run: python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, spdlog; print('All required SDK adapters present')"
++        run: python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, bt_api_gateway, bt_api_transport_zmq, zmq, spdlog; print('All required SDK adapters present')"
+ 
+       - name: Debug environment
+         shell: bash
+@@ -251,7 +251,7 @@
+         env:
+           PYTEST_ADDOPTS: ''
+         run: |
+-          python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, spdlog; print('All required SDK adapters present')"
++          python -c "import bt_api_py, bt_api_base, bt_api_binance, bt_api_okx, bt_api_ctp, bt_api_runtime, bt_api_run_contracts, bt_api_execution, bt_api_gateway, bt_api_transport_zmq, zmq, spdlog; print('All required SDK adapters present')"
+           # ``-n auto`` varies with runner CPU exposure.  Eight workers are
+           # the release-validated SDK-contract profile and keep this job bounded.
+           python -m pytest tests -m 'not performance' -n 8 --tb=short --timeout=300 -q
+--- a/requirements-ci-sdk.txt
++++ b/requirements-ci-sdk.txt
+@@ -1,6 +1,8 @@
+-# Optional SDK acceptance environment (Python 3.11+).
++# Full functional-test environment (Python 3.11+), including optional SDK integrations.
++# The core product can still be installed without these SDK dependencies.
+ # These exact candidate versions must be available from the CI package source;
+-# local builds are not evidence of publication.  Until then CI fails closed.
++# local builds are not evidence of publication. CI must fail closed if unavailable;
++# do not fall back to adjacent local checkouts.
+ bt_api_py==0.16.0.dev65
+ # These candidate commits passed only isolated SWAP contract checks; SPOT
+ # readiness remains unavailable and anonymous remote availability is unproven.
+@@ -11,4 +13,6 @@
+ bt-api-runtime==0.4.0
+ bt-api-run-contracts==0.3.0
+ bt-api-execution==0.2.0
++bt-api-gateway==0.2.0.dev64
++bt-api-transport-zmq==0.1.0
+ spdlog==2.0.6
+--- a/tests/iteration78/test_ci_dependency_profile.py
++++ b/tests/iteration78/test_ci_dependency_profile.py
+@@ -17,7 +17,8 @@
+ FULL_JOBS = ("test", "sdk", "performance", "coverage")
+ PREFLIGHT_IMPORTS = {
+     "bt_api_py", "bt_api_base", "bt_api_binance", "bt_api_okx", "bt_api_ctp",
+-    "bt_api_runtime", "bt_api_run_contracts", "bt_api_execution", "spdlog",
++    "bt_api_runtime", "bt_api_run_contracts", "bt_api_execution", "bt_api_gateway",
++    "bt_api_transport_zmq", "zmq", "spdlog",
+ }
+ 
+ 
+@@ -32,7 +33,8 @@
+             r'python\s+-m\s+pip\s+install\s+-e\s+["\']\.\[dev\]["\']\s+-r\s+requirements-ci-sdk\.txt',
+             commands,
+         ), f"{name} lacks the pinned acceptance profile"
+-    assert "bt-api-execution==0.2.0" in requirements.splitlines()
++    for pin in ("bt-api-execution==0.2.0", "bt-api-gateway==0.2.0.dev64", "bt-api-transport-zmq==0.1.0"):
++        assert pin in requirements.splitlines()
+     for name in ("cpython311-core-compatibility", "wheel-consumer"):
+         assert not re.search(r"-r\s+requirements-ci-sdk\.txt", _run_commands(workflow["jobs"][name]))
+ 
+@@ -77,10 +79,11 @@
+         _assert_profile(workflow, requirements)
+ 
+ 
+-def test_profile_contract_rejects_missing_execution_pin():
++def test_profile_contract_rejects_missing_required_sdk_pin():
+     workflow, requirements = _load()
+-    with pytest.raises(AssertionError):
+-        _assert_profile(workflow, requirements.replace("bt-api-execution==0.2.0\n", ""))
++    for pin in ("bt-api-execution==0.2.0", "bt-api-gateway==0.2.0.dev64", "bt-api-transport-zmq==0.1.0"):
++        with pytest.raises(AssertionError):
++            _assert_profile(workflow, requirements.replace(pin + "\n", ""))
+ 
+ 
+ def test_matrix_and_mandatory_summary_are_preserved():
