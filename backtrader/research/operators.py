@@ -1337,6 +1337,7 @@ class _OperatorIndicator(Indicator):
         # Preserve the original _init_args and feed the native LineIterator
         # only the identity-unique real dependencies.  Literal operands remain
         # Python numbers and never become both datas and child indicators.
+        self._scalar_clock_required = not line_inputs
         super().__init__(*line_inputs)
         self._operand_args = raw_args
         self.lines.value._factor_research_reason_line = self.lines.reason
@@ -1346,6 +1347,32 @@ class _OperatorIndicator(Indicator):
 
     def _operand(self, index: int) -> Any:
         return self._operand_args[index]
+
+    def _bind_scalar_clock(self) -> None:
+        if not self._scalar_clock_required:
+            return
+        # The parent owner is attached after this indicator's __init__.  Bind
+        # at scheduling time so constant-only expressions inherit the actual
+        # owner feed rather than the zero-length LineNum made for a literal.
+        owner = getattr(self, "_owner", None)
+        owner_datas = getattr(owner, "datas", ()) if owner is not None else ()
+        if not owner_datas or owner_datas[0] is None:
+            raise OperatorInputError("all-scalar operator requires an owner data clock")
+        clock = owner_datas[0]
+        if self._clock is clock and len(self.datas) == 1 and self.datas[0] is clock:
+            return
+        self._clock = clock
+        self.datas = [clock]
+        self.ddatas = {clock: None}
+        self.data = clock
+
+    def _once(self, *args: Any, **kwargs: Any) -> None:
+        self._bind_scalar_clock()
+        super()._once(*args, **kwargs)
+
+    def _next(self) -> None:
+        self._bind_scalar_clock()
+        super()._next()
 
     def qbuffer(self, savemem=0):
         """Retain reason cells for every value cell kept by this operator."""

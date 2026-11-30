@@ -103,6 +103,23 @@ def test_missing_or_mismatched_owner_view_fails_closed():
         _sizer(book=_Book(), currency=None).getsizing(_Data(), True)
 
 
+def test_currency_is_only_required_for_buy_sizing():
+    book = _Book(position=Decimal("1.25"))
+    sizer = _sizer(book=book, currency=None)
+
+    assert sizer.getsizing(_Data(), False) == pytest.approx(1.25)
+    assert book.cash_reads == []
+    with pytest.raises(ValueError, match="explicit account-book cash currency"):
+        sizer.getsizing(_Data(), True)
+    assert book.cash_reads == []
+
+
+@pytest.mark.parametrize("currency", ["", " USDT", "USDT "])
+def test_invalid_explicit_currency_is_rejected(currency):
+    with pytest.raises(ValueError, match="currency"):
+        _sizer(book=_Book(), currency=currency)
+
+
 def test_zero_cash_and_nonpositive_price_do_not_create_size():
     book = _Book(cash=Decimal("0"))
     assert _sizer(book=book).getsizing(_Data(), True) == 0

@@ -257,11 +257,13 @@ def test_repeated_expected_line_protocol_probes_stay_silent(monkeypatch, level):
             getattr(populated_lines, "missing")
 
         data_alias = object.__new__(lineseries_module.LineSeries)
-        assert isinstance(getattr(data_alias, "data0"), lineseries_module.MinimalData)
+        with pytest.raises(AttributeError, match="data0"):
+            getattr(data_alias, "data0")
 
         owner_alias = object.__new__(lineseries_module.LineSeries)
         object.__setattr__(owner_alias, "_owner", object())
-        assert isinstance(getattr(owner_alias, "data0"), lineseries_module.MinimalData)
+        with pytest.raises(AttributeError, match="data0"):
+            getattr(owner_alias, "data0")
 
         with_lines = object.__new__(lineseries_module.LineSeries)
         object.__setattr__(with_lines, "lines", object())

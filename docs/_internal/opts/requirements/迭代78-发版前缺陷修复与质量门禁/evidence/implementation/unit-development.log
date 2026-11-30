@@ -1,0 +1,611 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................FF.............. [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................s............... [ 57%]
+........................................................................ [ 59%]
+.........................................F.............................. [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+.......................s................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+....................................ssss................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+..............................................................F......... [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+......................F................................................. [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_repeated_expected_line_protocol_probes_stay_silent[10] __________
+[gw1] darwin -- Python 3.11.8 /Users/yunjinqi/opt/anaconda3/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x176ea91d0>
+level = 10
+
+    @pytest.mark.parametrize("level", [logging.DEBUG, logging.INFO])
+    def test_repeated_expected_line_protocol_probes_stay_silent(monkeypatch, level):
+        """Expected EAFP probes never create diagnostic records at DEBUG or INFO."""
+        iterator_handler = _install_logger(monkeypatch, lineiterator_module, level)
+        root_handler = _install_logger(monkeypatch, lineroot_module, level)
+        series_handler = _install_logger(monkeypatch, lineseries_module, level)
+    
+        for _ in range(250):
+            assert lineiterator_module._lineaction_source_clock(_ActionWithoutDependencies()) is None
+            assert lineiterator_module.LineIterator._clk_update(_ClockProbe()) == 0
+            assert lineiterator_module.LineIterator._clk_update(_ClockProbeWithOwner()) == 0
+    
+            next_probe = _NextProbe()
+            lineiterator_module.LineIterator._next(next_probe)
+            assert next_probe.phase == "prenext"
+    
+            iterator = object.__new__(lineiterator_module.LineIterator)
+            line = _LineWithoutLengthCount()
+            object.__setattr__(iterator, "_cached_first_line", line)
+            object.__setattr__(iterator, "lines", SimpleNamespace(lines=[line]))
+            assert lineiterator_module.LineIterator.__len__(iterator) == 1
+    
+            unsized_iterator = object.__new__(lineiterator_module.LineIterator)
+            object.__setattr__(unsized_iterator, "lines", SimpleNamespace(lines=_UntruthyLines()))
+            assert lineiterator_module.LineIterator.__len__(unsized_iterator) == 0
+    
+            empty_lines = object.__new__(lineseries_module.Lines)
+            assert lineseries_module.Lines.__getattr__(empty_lines, "_clock") is None
+            with pytest.raises(AttributeError):
+                getattr(empty_lines, "missing")
+    
+            descriptor_lines = object.__new__(_DescriptorLines)
+            with pytest.raises(AttributeError):
+                getattr(descriptor_lines, "exploding")
+    
+            populated_lines = object.__new__(lineseries_module.Lines)
+            object.__setattr__(populated_lines, "lines", object())
+            with pytest.raises(AttributeError):
+                getattr(populated_lines, "missing")
+    
+            data_alias = object.__new__(lineseries_module.LineSeries)
+>           assert isinstance(getattr(data_alias, "data0"), lineseries_module.MinimalData)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/core/test_linesystem_logging_recovery.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backtrader.lineseries.LineSeries object at 0x15007df50>, name = 'data0'
+
+    def __getattr__(self, name):
+        """
+        High-frequency attribute resolution optimized for performance.
+    
+        OPTIMIZATION NOTES:
+        - Results are cached in __dict__ to avoid repeated lookups
+        - Removed recursion guard overhead (rely on Python's natural recursion limit)
+        - Use direct __dict__ access instead of getattr() to avoid triggering __getattr__
+        - Use index check (name[0]) instead of startswith() for speed
+        """
+        # Fast fail: These attributes should never exist
+        if name == "_value":
+            raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{name}'")
+    
+        # OPTIMIZATION: Use object.__setattr__ for caching (alias for speed)
+        setattr_obj = object.__setattr__
+    
+        # Resolve dataN and the documented dataN_line/data_line aliases from
+        # the actual input list. Never manufacture a feed for a missing index.
+        suffix = name[4:] if name.startswith("data") else ""
+        feed_part, separator, line_part = suffix.partition("_")
+        is_feed_alias = feed_part.isdecimal() and not separator
+        is_line_alias = bool(separator and line_part and (not feed_part or feed_part.isdecimal()))
+        if is_feed_alias or is_line_alias:
+            data_index = int(feed_part) if feed_part else 0
+            try:
+                datas = object.__getattribute__(self, "datas")
+            except AttributeError:
+                # Objects not yet assigned their own data may inherit an owner.
+                try:
+                    owner = object.__getattribute__(self, "_owner")
+                    datas = object.__getattribute__(owner, "datas")
+                except AttributeError:
+                    datas = ()
+            if datas is not None and data_index < len(datas):
+                data = datas[data_index]
+                if is_line_alias:
+                    try:
+                        lines = data.lines
+                        if line_part.isdecimal():
+                            index = int(line_part)
+                            if index >= len(lines):
+                                raise AttributeError(name)
+                            result = lines[index]
+                        else:
+                            # Require a declared line name; a permissive
+                            # __getattr__ on the input must not fabricate one.
+                            aliases = lines.getlinealiases()
+                            if line_part not in aliases:
+                                raise AttributeError(name)
+                            result = lines[aliases.index(line_part)]
+                    except (AttributeError, IndexError, TypeError):
+                        raise AttributeError(
+                            f"'{self.__class__.__name__}' has no configured '{name}'"
+                        ) from None
+                else:
+                    result = data
+                setattr_obj(self, name, result)
+                return result
+>           raise AttributeError(f"'{self.__class__.__name__}' has no configured '{name}'")
+E           AttributeError: 'LineSeries' has no configured 'data0'
+
+backtrader/lineseries.py:2021: AttributeError
+_________ test_repeated_expected_line_protocol_probes_stay_silent[20] __________
+[gw1] darwin -- Python 3.11.8 /Users/yunjinqi/opt/anaconda3/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x176e1a0d0>
+level = 20
+
+    @pytest.mark.parametrize("level", [logging.DEBUG, logging.INFO])
+    def test_repeated_expected_line_protocol_probes_stay_silent(monkeypatch, level):
+        """Expected EAFP probes never create diagnostic records at DEBUG or INFO."""
+        iterator_handler = _install_logger(monkeypatch, lineiterator_module, level)
+        root_handler = _install_logger(monkeypatch, lineroot_module, level)
+        series_handler = _install_logger(monkeypatch, lineseries_module, level)
+    
+        for _ in range(250):
+            assert lineiterator_module._lineaction_source_clock(_ActionWithoutDependencies()) is None
+            assert lineiterator_module.LineIterator._clk_update(_ClockProbe()) == 0
+            assert lineiterator_module.LineIterator._clk_update(_ClockProbeWithOwner()) == 0
+    
+            next_probe = _NextProbe()
+            lineiterator_module.LineIterator._next(next_probe)
+            assert next_probe.phase == "prenext"
+    
+            iterator = object.__new__(lineiterator_module.LineIterator)
+            line = _LineWithoutLengthCount()
+            object.__setattr__(iterator, "_cached_first_line", line)
+            object.__setattr__(iterator, "lines", SimpleNamespace(lines=[line]))
+            assert lineiterator_module.LineIterator.__len__(iterator) == 1
+    
+            unsized_iterator = object.__new__(lineiterator_module.LineIterator)
+            object.__setattr__(unsized_iterator, "lines", SimpleNamespace(lines=_UntruthyLines()))
+            assert lineiterator_module.LineIterator.__len__(unsized_iterator) == 0
+    
+            empty_lines = object.__new__(lineseries_module.Lines)
+            assert lineseries_module.Lines.__getattr__(empty_lines, "_clock") is None
+            with pytest.raises(AttributeError):
+                getattr(empty_lines, "missing")
+    
+            descriptor_lines = object.__new__(_DescriptorLines)
+            with pytest.raises(AttributeError):
+                getattr(descriptor_lines, "exploding")
+    
+            populated_lines = object.__new__(lineseries_module.Lines)
+            object.__setattr__(populated_lines, "lines", object())
+            with pytest.raises(AttributeError):
+                getattr(populated_lines, "missing")
+    
+            data_alias = object.__new__(lineseries_module.LineSeries)
+>           assert isinstance(getattr(data_alias, "data0"), lineseries_module.MinimalData)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/core/test_linesystem_logging_recovery.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backtrader.lineseries.LineSeries object at 0x176cc5250>, name = 'data0'
+
+    def __getattr__(self, name):
+        """
+        High-frequency attribute resolution optimized for performance.
+    
+        OPTIMIZATION NOTES:
+        - Results are cached in __dict__ to avoid repeated lookups
+        - Removed recursion guard overhead (rely on Python's natural recursion limit)
+        - Use direct __dict__ access instead of getattr() to avoid triggering __getattr__
+        - Use index check (name[0]) instead of startswith() for speed
+        """
+        # Fast fail: These attributes should never exist
+        if name == "_value":
+            raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{name}'")
+    
+        # OPTIMIZATION: Use object.__setattr__ for caching (alias for speed)
+        setattr_obj = object.__setattr__
+    
+        # Resolve dataN and the documented dataN_line/data_line aliases from
+        # the actual input list. Never manufacture a feed for a missing index.
+        suffix = name[4:] if name.startswith("data") else ""
+        feed_part, separator, line_part = suffix.partition("_")
+        is_feed_alias = feed_part.isdecimal() and not separator
+        is_line_alias = bool(separator and line_part and (not feed_part or feed_part.isdecimal()))
+        if is_feed_alias or is_line_alias:
+            data_index = int(feed_part) if feed_part else 0
+            try:
+                datas = object.__getattribute__(self, "datas")
+            except AttributeError:
+                # Objects not yet assigned their own data may inherit an owner.
+                try:
+                    owner = object.__getattribute__(self, "_owner")
+                    datas = object.__getattribute__(owner, "datas")
+                except AttributeError:
+                    datas = ()
+            if datas is not None and data_index < len(datas):
+                data = datas[data_index]
+                if is_line_alias:
+                    try:
+                        lines = data.lines
+                        if line_part.isdecimal():
+                            index = int(line_part)
+                            if index >= len(lines):
+                                raise AttributeError(name)
+                            result = lines[index]
+                        else:
+                            # Require a declared line name; a permissive
+                            # __getattr__ on the input must not fabricate one.
+                            aliases = lines.getlinealiases()
+                            if line_part not in aliases:
+                                raise AttributeError(name)
+                            result = lines[aliases.index(line_part)]
+                    except (AttributeError, IndexError, TypeError):
+                        raise AttributeError(
+                            f"'{self.__class__.__name__}' has no configured '{name}'"
+                        ) from None
+                else:
+                    result = data
+                setattr_obj(self, name, result)
+                return result
+>           raise AttributeError(f"'{self.__class__.__name__}' has no configured '{name}'")
+E           AttributeError: 'LineSeries' has no configured 'data0'
+
+backtrader/lineseries.py:2021: AttributeError
+_____ test_ci_workflow_requires_core_compatibility_and_release_wheel_jobs ______
+[gw2] darwin -- Python 3.11.8 /Users/yunjinqi/opt/anaconda3/bin/python
+
+    def test_ci_workflow_requires_core_compatibility_and_release_wheel_jobs() -> None:
+        workflow = (ROOT / ".github" / "workflows" / "test.yml").read_text(encoding="utf-8")
+        job_start = workflow.index("  cpython311-core-compatibility:")
+        job_end = workflow.index("\n  sdk:", job_start)
+        job = workflow[job_start:job_end]
+    
+        assert "name: Backtrader Core Compatibility CPython 3.11" in job
+        assert "runs-on: ubuntu-22.04" in job
+        assert "python-version: '3.11'" in job
+        assert "sys.version_info[:2] == (3, 11)" in job
+        assert "run_minimum_python_core.py" in job
+        assert "python -m pip install -e ." in job
+        assert "cpython311-core-compatibility.json" in job
+>       assert (
+            "needs: [test, cpython311-core-compatibility, sdk, performance, wheel-consumer]"
+            in workflow
+        )
+E       assert 'needs: [test, cpython311-core-compatibility, sdk, performance, wheel-consumer]' in 'name: Tests\n\non:\n  push:\n    branches:\n      - dev\n      - development\n      - master\n    paths-ignore:\n    ...    exit 0\n          fi\n          echo "Branch-specific validation did not pass: $TARGET_RESULT"\n          exit 1\n'
+
+tests/unit/scripts/test_run_minimum_python_core.py:149: AssertionError
+___ test_pointwise_math_boolean_truth_table_and_where_branch_isolation[True] ___
+[gw1] darwin -- Python 3.11.8 /Users/yunjinqi/opt/anaconda3/bin/python
+
+runonce = True
+
+    @pytest.mark.parametrize("runonce", [False, True])
+    def test_pointwise_math_boolean_truth_table_and_where_branch_isolation(runonce):
+        # One row per case allows real Indicator nodes to exercise 0, NaN and
+        # unselected branch behavior without using their own output as expected.
+        rows = [
+            (2.0, 3.0),
+            (0.0, 0.0),
+            (float("nan"), 1.0),
+            (-4.0, 2.0),
+        ]
+    
+        class Probe(bt.Strategy):
+            def __init__(self):
+                x, y = self.data.close, self.data.open
+                self.less = LessThan(x, y)
+                self.greater = GreaterThan(x, y)
+                known_false = LessThan(y, y)
+                known_true = EqualTo(y, y)
+                self.and_ = LogicalAnd(self.less.value, known_false.value)
+                self.or_ = LogicalOr(self.less.value, known_true.value)
+                self.not_ = LogicalNot(self.less.value)
+                # For row 0 the condition is true, so the zero denominator in the
+                # unselected right branch must not invalidate the selected x value.
+                zero = Subtract(y, y)
+                self.quotient = Divide(1.0, zero)
+                self.where = Where(self.less.value, x, self.quotient.value)
+                self.boolean_add = Add(self.less.value, 1.0)
+                self.boolean_sum = RollingSum(self.less.value, period=2)
+                self.boolean_decay = DecayLinear(self.less.value, period=2)
+                self.power = Power(x, 2.0)
+                self.fractional_power = Power(x, 0.5)
+                self.constant_power = Power(0.0, 0.0)
+                self.zero_negative_signed = SignedPower(0.0, -1.0)
+                self.add_constant = Add(x, 0.001)
+                self.signed = SignedPower(x, 0.5)
+                self.add = Add(x, y)
+                self.sub = Subtract(x, y)
+                self.mul = Multiply(x, y)
+                self.div = Divide(x, y)
+                self.min = Minimum(x, y)
+                self.max = Maximum(x, y)
+                self.abs = Abs(x)
+                self.sign = Sign(x)
+                self.log = Log(x)
+                self.sqrt = Sqrt(x)
+                self.negate = Negate(x)
+                self.less_equal = LessEqual(x, y)
+                self.greater_equal = GreaterEqual(x, y)
+                self.equal = EqualTo(x, y)
+                self.not_equal = NotEqualTo(x, y)
+                self.rows = []
+    
+            def next(self):
+                nodes = (
+                    self.less,
+                    self.greater,
+                    self.and_,
+                    self.or_,
+                    self.not_,
+                    self.quotient,
+                    self.where,
+                    self.boolean_add,
+                    self.boolean_sum,
+                    self.boolean_decay,
+                    self.power,
+                    self.fractional_power,
+                    self.constant_power,
+                    self.zero_negative_signed,
+                    self.add_constant,
+                    self.signed,
+                    self.add,
+                    self.sub,
+                    self.mul,
+                    self.div,
+                    self.min,
+                    self.max,
+                    self.abs,
+                    self.sign,
+                    self.log,
+                    self.sqrt,
+                    self.negate,
+                    self.less_equal,
+                    self.greater_equal,
+                    self.equal,
+                    self.not_equal,
+                )
+                self.rows.append([(node.value[0], int(node.reason[0])) for node in nodes])
+    
+            def prenext(self):
+                self.next()
+    
+            def nextstart(self):
+                self.next()
+    
+        frame = _frame([item[0] for item in rows], opens=[item[1] for item in rows])
+>       result = _run(Probe, [("asset", frame)], runonce=runonce)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_factor_research_operators.py:933: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_factor_research_operators.py:135: in _run
+    return cerebro.run()[0]
+           ^^^^^^^^^^^^^
+backtrader/cerebro.py:108: in _wrapped
+    return run_method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backtrader/cerebro.py:954: in run
+    runstrat = self.runstrategies(iterstrat)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backtrader/_cerebro/execution.py:704: in runstrategies
+    raise run_exception
+backtrader/_cerebro/execution.py:599: in runstrategies
+    self._runonce(runstrats)
+backtrader/_cerebro/runonce.py:138: in _runonce
+    strat._oncepost(dt0)
+backtrader/strategy.py:1474: in _oncepost
+    self.prenext()
+tests/unit/test_factor_research_operators.py:927: in prenext
+    self.next()
+tests/unit/test_factor_research_operators.py:924: in next
+    self.rows.append([(node.value[0], int(node.reason[0])) for node in nodes])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <tuple_iterator object at 0x150671f30>
+
+>   self.rows.append([(node.value[0], int(node.reason[0])) for node in nodes])
+                                      ^^^^^^^^^^^^^^^^^^^
+E   ValueError: cannot convert float NaN to integer
+
+tests/unit/test_factor_research_operators.py:924: ValueError
+______________ test_missing_or_mismatched_owner_view_fails_closed ______________
+[gw1] darwin -- Python 3.11.8 /Users/yunjinqi/opt/anaconda3/bin/python
+
+self = StrategyAccountBookPercentSizer(parameters=3)
+descriptors = {'currency': <backtrader.parameters.ParameterDescriptor object at 0x1105dedd0>, 'percents': <backtrader.parameters.ParameterDescriptor object at 0x1105dee50>, 'retint': <backtrader.parameters.ParameterDescriptor object at 0x1105dee90>}
+overrides = {'percents': 50, 'retint': False}
+
+    def _validate_parameter_defaults(self, descriptors, overrides):
+        """Validate and normalize missing defaults after overrides are applied."""
+        for name, descriptor in descriptors.items():
+            if name not in overrides:
+                try:
+>                   value = descriptor.normalize(self._param_manager.get(name))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backtrader/parameters.py:1696: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backtrader.parameters.ParameterDescriptor object at 0x1105dedd0>
+value = None
+
+    def normalize(self, value):
+        """Convert and validate a value consistently for every write path."""
+        if self.required and value is None:
+            raise ValueError(f"Parameter '{self.name}' is required")
+        if self.type_ is not None and value is not None:
+            if not isinstance(value, self.type_):
+                # Only a single concrete type can be used to coerce the value;
+                # a tuple of types (used for isinstance checks like
+                # (list, type(None))) is not callable, so skip conversion.
+                if isinstance(self.type_, tuple):
+                    type_names = ", ".join(getattr(t, "__name__", str(t)) for t in self.type_)
+                    raise TypeError(
+                        f"Parameter '{self.name}' expects one of ({type_names}), "
+                        f"got {type(value).__name__}."
+                    )
+                try:
+                    if self.type_ is bool:
+                        if value in (0, "False", "false"):
+                            value = False
+                        elif value in (1, "True", "true"):
+                            value = True
+                        else:
+                            raise ValueError("expected True, False, 1 or 0")
+                    else:
+                        value = self.type_(value)
+                except (ValueError, TypeError) as e:
+                    logger.error("parameters:125 re-raising ValueError,TypeError", exc_info=True)
+                    raise TypeError(
+                        f"Parameter '{self.name}' expects {self.type_.__name__}, "
+                        f"got {type(value).__name__}. Conversion failed: {e}"
+                    ) from e
+    
+        # Value validation
+        if self.validator is not None:
+            if not self.validator(value):
+>               raise ValueError(f"Invalid value for parameter '{self.name}': {value}")
+E               ValueError: Invalid value for parameter 'currency': None
+
+backtrader/parameters.py:184: ValueError
+
+The above exception was the direct cause of the following exception:
+
+    def test_missing_or_mismatched_owner_view_fails_closed():
+        with pytest.raises(ValueError, match="strategy-owned account book"):
+            _sizer().getsizing(_Data(), True)
+    
+        book = _Book()
+        sizer = _sizer(book=book, strategy_ref="strategy.beta")
+        with pytest.raises(ValueError, match="strategy-owned account book"):
+            sizer.getsizing(_Data(), True)
+    
+        with pytest.raises(ValueError, match="explicit account-book cash currency"):
+>           _sizer(book=_Book(), currency=None).getsizing(_Data(), True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_sizer_strategy_account_book.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_sizer_strategy_account_book.py:59: in _sizer
+    sizer = StrategyAccountBookPercentSizer(**options)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backtrader/sizer.py:59: in __init__
+    super().__init__(**kwargs)
+backtrader/parameters.py:1565: in __init__
+    self._init_with_new_system(descriptors, kwargs)
+backtrader/parameters.py:1686: in _init_with_new_system
+    self._validate_parameter_defaults(descriptors, param_kwargs)
+backtrader/parameters.py:1699: in _validate_parameter_defaults
+    self._handle_initialization_error(e)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = StrategyAccountBookPercentSizer(parameters=3)
+error = ValueError("Invalid value for parameter 'currency': None")
+
+    def _handle_initialization_error(self, error: Exception):
+        """
+        Handle initialization errors with enhanced error messages.
+    
+        Args:
+            error: The original exception
+        """
+        error_msg = f"Parameter initialization failed for {self.__class__.__name__}: {error}"
+    
+        # Add helpful information about available parameters
+        if hasattr(self, "_param_manager"):
+            available_params = list(self._param_manager.keys())
+            if available_params:
+                error_msg += f". Available parameters: {available_params}"
+    
+        # Re-raise with enhanced message
+        if isinstance(error, (ValueError, TypeError)):
+>           raise type(error)(error_msg) from error
+E           ValueError: Parameter initialization failed for StrategyAccountBookPercentSizer: Invalid value for parameter 'currency': None. Available parameters: ['currency', 'percents', 'retint']
+
+backtrader/parameters.py:1718: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_missing_or_mismatched_owner_view_fails_closed():
+        with pytest.raises(ValueError, match="strategy-owned account book"):
+            _sizer().getsizing(_Data(), True)
+    
+        book = _Book()
+        sizer = _sizer(book=book, strategy_ref="strategy.beta")
+        with pytest.raises(ValueError, match="strategy-owned account book"):
+            sizer.getsizing(_Data(), True)
+    
+>       with pytest.raises(ValueError, match="explicit account-book cash currency"):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'explicit account-book cash currency'
+E        Input: "Parameter initialization failed for StrategyAccountBookPercentSizer: Invalid value for parameter 'currency': None. Available parameters: ['currency', 'percents', 'retint']"
+
+tests/unit/test_sizer_strategy_account_book.py:102: AssertionError
+--- generated xml file: /tmp/iteration78-implementation/unit-development.xml ---
+=========================== short test summary info ============================
+FAILED tests/unit/core/test_linesystem_logging_recovery.py::test_repeated_expected_line_protocol_probes_stay_silent[10]
+FAILED tests/unit/core/test_linesystem_logging_recovery.py::test_repeated_expected_line_protocol_probes_stay_silent[20]
+FAILED tests/unit/scripts/test_run_minimum_python_core.py::test_ci_workflow_requires_core_compatibility_and_release_wheel_jobs
+FAILED tests/unit/test_factor_research_operators.py::test_pointwise_math_boolean_truth_table_and_where_branch_isolation[True]
+FAILED tests/unit/test_sizer_strategy_account_book.py::test_missing_or_mismatched_owner_view_fails_closed
+5 failed, 4975 passed, 6 skipped in 194.16s (0:03:14)
+ERROR conda.cli.main_run:execute(125): `conda run python -m pytest -p xdist.plugin -p pytest_asyncio.plugin -p pytest_mock.plugin tests/unit -m not performance and not trading and not live and not integration and not websocket and not simnow_serial --ignore=tests/unit/core/test_parameter_performance.py --ignore=tests/unit/test_007_ctp_dual_mode_templates_and_runtime.py --ignore=tests/unit/feeds/test_btapi_feed_dual_mode_parity.py --ignore=tests/unit/feeds/test_btapi_feed_event_profile.py --ignore=tests/unit/stores/test_btapi_mode_composition_negative.py --ignore=tests/unit/brokers/gateway/test_five_component_fault_matrix.py --ignore=tests/unit/brokers/test_dual_mode_brokers_and_shutdown.py --timeout=300 --basetemp=/tmp/backtrader-i78-unit-tZ4LeV -n 4 -q -o addopts= --junitxml=/tmp/iteration78-implementation/unit-development.xml` failed. (See above for error)

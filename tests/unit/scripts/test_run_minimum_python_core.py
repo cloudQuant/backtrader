@@ -4,14 +4,44 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "scripts" / "ci" / "run_minimum_python_core.py"
 WINDOWS_SMOKE_SCRIPT = ROOT / "scripts" / "ci" / "run_iteration41_ctp_private_windows_smoke.py"
+
+REQUIRED_SUMMARY_RESULTS = {
+    "lint": ("LINT_RESULT", "${{ needs.lint.result }}"),
+    "test": ("TEST_RESULT", "${{ needs.test.result }}"),
+    "cpython311-core-compatibility": (
+        "CORE_RESULT",
+        "${{ needs['cpython311-core-compatibility'].result }}",
+    ),
+    "sdk": ("SDK_RESULT", "${{ needs.sdk.result }}"),
+    "performance": ("PERFORMANCE_RESULT", "${{ needs.performance.result }}"),
+    "wheel-consumer": ("WHEEL_RESULT", "${{ needs['wheel-consumer'].result }}"),
+}
+
+
+def _assert_required_summary_gates(workflow: dict) -> None:
+    """Every required job must run and have its result checked by the summary."""
+    summary = workflow["jobs"]["test-summary"]
+    assert set(REQUIRED_SUMMARY_RESULTS) <= set(summary["needs"])
+    assert summary["if"] == "always()"
+    step = summary["steps"][0]
+    match = re.search(r"for result in\s+(.*?);\s*do", step["run"], re.DOTALL)
+    assert match is not None
+    for variable, expression in REQUIRED_SUMMARY_RESULTS.values():
+        assert step["env"].get(variable) == expression
+        assert f'"${variable}"' in match.group(1)
+    assert '[ "$result" != "success" ]' in step["run"]
+    assert "exit 1" in step["run"]
 
 
 def _load_harness():
@@ -146,13 +176,31 @@ def test_ci_workflow_requires_core_compatibility_and_release_wheel_jobs() -> Non
     assert "run_minimum_python_core.py" in job
     assert "python -m pip install -e ." in job
     assert "cpython311-core-compatibility.json" in job
-    assert (
-        "needs: [test, cpython311-core-compatibility, sdk, performance, wheel-consumer]"
-        in workflow
-    )
+    _assert_required_summary_gates(yaml.safe_load(workflow))
     assert "needs['cpython311-core-compatibility'].result" in workflow
     assert "needs['wheel-consumer'].result" in workflow
     assert "verify_release_wheel.py" in workflow
+
+
+@pytest.mark.parametrize("required_job", REQUIRED_SUMMARY_RESULTS)
+@pytest.mark.parametrize("missing_part", ["dependency", "result", "result_check"])
+def test_ci_summary_contract_rejects_missing_required_gate(required_job, missing_part):
+    workflow = yaml.safe_load(
+        (ROOT / ".github" / "workflows" / "test.yml").read_text(encoding="utf-8")
+    )
+    workflow = deepcopy(workflow)
+    summary = workflow["jobs"]["test-summary"]
+    variable, _ = REQUIRED_SUMMARY_RESULTS[required_job]
+    if missing_part == "dependency":
+        summary["needs"].remove(required_job)
+    elif missing_part == "result":
+        del summary["steps"][0]["env"][variable]
+    else:
+        summary["steps"][0]["run"] = summary["steps"][0]["run"].replace(
+            f'"${variable}"', '"$UNRELATED_RESULT"'
+        )
+    with pytest.raises(AssertionError):
+        _assert_required_summary_gates(workflow)
 
 
 def test_ci_workflow_has_no_archived_runtime_collectors() -> None:

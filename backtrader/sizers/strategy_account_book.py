@@ -33,7 +33,8 @@ class StrategyAccountBookPercentSizer(Sizer):
     currency = ParameterDescriptor(
         default=None,
         type_=str,
-        validator=lambda value: type(value) is str and bool(value) and value == value.strip(),
+        validator=lambda value: value is None
+        or (type(value) is str and bool(value) and value == value.strip()),
         doc="Exact quote currency used by the strategy account book",
     )
     percents = ParameterDescriptor(
