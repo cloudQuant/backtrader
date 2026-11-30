@@ -15,7 +15,7 @@ Example:
 """
 
 # backtrader version number
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 # backtrader version number, tuple format
 __btversion__ = tuple(int(x) for x in __version__.split("."))

@@ -4,7 +4,7 @@ import os
 import pytest
 
 from backtrader.brokers.btapi_state import ERROR_CODES, FileLock, LiveStateCorrupt, LiveStateError, LiveStateIdentityMismatch, LiveStateLocked, atomic_write_json, atomic_write_text, read_json
-from backtrader._strategy_state import atomic as atomic_module
+from bt_api_runtime.strategy_state import atomic as atomic_module
 
 from ._helpers import temp_files
 

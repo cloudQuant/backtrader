@@ -53,6 +53,9 @@ class DirectModeError(RuntimeError):
 
 def _direct_start(broker) -> None:
     from backtrader.brokers import btapi_state as ls
+    from backtrader.brokers.btapi_state.order_ref import restore_sequence_ref_basis
+
+    ls._require_runtime_state()
 
     if broker._direct_on:
         return
@@ -155,7 +158,7 @@ def _direct_start(broker) -> None:
             ls.bind_account(state.strategy_dir, binding)
         except ls.LiveStateIdentityMismatch as exc:
             raise DirectModeError("account_binding_mismatch", getattr(exc, "code", "")) from None
-        state.sequence.restore_ref_basis()
+        restore_sequence_ref_basis(state.sequence)
         if first:
             broker._direct_write_snapshot()
         broker._direct_reconcile(facts)

@@ -1,6 +1,6 @@
 ﻿# 007 — CTP SimNow 实盘示例（direct 直连）
 
-> 迭代 77：这些模板显式启用 `bt_api_runtime.run_control` 运行保障，要求 Runtime 0.3.0 与 Backtrader >=2.1.0,<3。心跳、停止文件和信号接收归 Runtime；Broker 提供只读快照，Cerebro 提供 `request_stop()`。基础 Direct 自身仍无 Runtime 强制依赖；模板启用保障后缺包应明确失败。旧 `backtrader.run_control` 已退役，无兼容入口。
+> 迭代 77：这些模板显式启用 `bt_api_runtime.run_control` 运行保障，要求 Runtime 0.4.0、Contracts >=0.3.0 与 Backtrader >=2.2.0,<3。心跳、停止文件和信号接收归 Runtime；Broker 提供只读快照，Cerebro 提供 `request_stop()`。Direct/Gateway 启动和策略状态使用 Runtime.strategy_state；缺包或状态 API 不匹配时，在连接/状态写入前明确失败。回测不依赖 Runtime，也不再共享本地持久序号。旧 `backtrader.run_control` 已退役，无兼容入口。
 
 原 `examples/unified/007_ctp` 的实盘部分，回测部分在
 [`examples/backtest/007_ctp`](../../backtest/007_ctp/README.md)。每个策略一个文件夹，里面有

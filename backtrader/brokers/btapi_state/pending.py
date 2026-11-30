@@ -45,12 +45,12 @@ import os
 import threading
 from typing import Any, Iterable, List, Mapping, Optional, Union
 
-from ..._strategy_state.companions import (
+from bt_api_runtime.strategy_state.companions import (
     PENDING_VERSION,
     initial_pending_state as initial_pending_state,
     is_pristine_pending as is_pristine_pending,
 )
-from ..._strategy_state._common import (
+from bt_api_runtime.strategy_state._common import (
     StatePaths,
     ensure_no_secret_keys,
     get_logger,
@@ -63,7 +63,7 @@ from ..._strategy_state._common import (
     strict_equal,
     utc_now_iso,
 )
-from ..._strategy_state.atomic import (
+from bt_api_runtime.strategy_state.atomic import (
     LiveStateCorrupt,
     LiveStateError,
     LiveStateIdentityMismatch,
@@ -71,7 +71,7 @@ from ..._strategy_state.atomic import (
     atomic_write_json,
     read_json_bytes,
 )
-from ..._strategy_state.audit import append_audit
+from bt_api_runtime.strategy_state.audit import append_audit
 
 __all__ = (
     "ACTIVE_STATUSES",
@@ -551,7 +551,7 @@ class PendingCommandStore:
         return self.paths.pending
 
     def _lock(self):
-        from ..._strategy_state.coordination import CoordinatedFileLock
+        from bt_api_runtime.strategy_state.coordination import CoordinatedFileLock
 
         return CoordinatedFileLock(self.paths, self.paths.pending_lock, timeout=self.lock_timeout)
 

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from ..._strategy_state._common import StatePaths
-from ..._strategy_state.atomic import FileLock, LiveStateLocked
-from ..._strategy_state.audit import AuditLog
+from bt_api_runtime.strategy_state._common import StatePaths
+from bt_api_runtime.strategy_state.atomic import FileLock, LiveStateLocked
+from bt_api_runtime.strategy_state.audit import AuditLog
 from .identity import StrategyIdentity, initialize_identity, load_identity
 from .pending import PendingCommandStore
-from ..._strategy_state.sequence import SequenceAllocator
+from bt_api_runtime.strategy_state.sequence import SequenceAllocator
 from .snapshot import PositionSnapshotStore
 from .waiting import WaitingOrderStore
 
@@ -46,7 +46,7 @@ class StrategyStateDir:
     """Identity, sequence, pending markers, snapshot, waiting orders and audit.
 
     Construction loads the identity (``check_host_path`` as in
-    :func:`~backtrader._strategy_state.identity.load_identity`) and therefore raises
+    :func:`~bt_api_runtime.strategy_state.identity.load_identity`) and therefore raises
     :class:`LiveStateNotInitialized`, :class:`LiveStateCorrupt` or
     :class:`LiveStateIdentityMismatch` instead of creating anything.  Use
     :meth:`initialize` for the explicit first start.
@@ -105,8 +105,8 @@ class StrategyStateDir:
         :class:`LiveStateLocked` if another live run (any process, or another
         holder in this process) owns it.
         """
-        from ..._strategy_state.atomic import LiveStateIdentityMismatch
-        from ..._strategy_state.coordination import coordinated
+        from bt_api_runtime.strategy_state.atomic import LiveStateIdentityMismatch
+        from bt_api_runtime.strategy_state.coordination import coordinated
         from .identity import load_identity
 
         # Under the coordination lock (E020) the run lock still never waits,

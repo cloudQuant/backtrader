@@ -132,7 +132,8 @@ def bind_gateway_execution_stream(
     from bt_api_py.gateway_execution_time import GatewayExecutionTimePolicy
     from bt_api_base.market_protocol import MarketInstrumentKey
     from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
-    from backtrader._strategy_state.sequence import SequenceAllocator
+    from backtrader.brokers.btapi_state.order_ref import restore_sequence_ref_basis
+    from bt_api_runtime.strategy_state.sequence import SequenceAllocator
 
     if broker.__dict__.get("_gateway_stream_binding") is not None:
         _fail("ALREADY_BOUND")
@@ -163,7 +164,7 @@ def bind_gateway_execution_stream(
             or sequence.paths.strategy_dir != host._store.paths.strategy_dir
         ):
             _fail("SEQUENCE_SCOPE")
-        sequence.restore_ref_basis()
+        restore_sequence_ref_basis(sequence)
         host.upgrade_for_local_notifications()
         if getattr(api, "risk_selected", False) is True:
             # Pending state v7 (delegated command records) only with Risk.

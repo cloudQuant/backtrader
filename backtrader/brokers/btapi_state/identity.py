@@ -6,7 +6,7 @@ import dataclasses
 import os
 from typing import Any, Mapping
 
-from ..._strategy_state.identity import (
+from bt_api_runtime.strategy_state.identity import (
     IDENTITY_MODES,
     IDENTITY_MODE_VERSION,
     IDENTITY_VERSION,
@@ -21,14 +21,14 @@ from ..._strategy_state.identity import (
     _create_state_dir,
     _initialize_locked,
 )
-from ..._strategy_state._common import (
+from bt_api_runtime.strategy_state._common import (
     StatePaths,
     current_hostname,
     is_text,
     same_directory,
     utc_compact,
 )
-from ..._strategy_state.atomic import (
+from bt_api_runtime.strategy_state.atomic import (
     FileLock,
     LiveStateError,
     LiveStateIdentityMismatch,
@@ -38,7 +38,7 @@ from ..._strategy_state.atomic import (
     atomic_write_json,
     fsync_directory,
 )
-from ..._strategy_state.audit import append_audit
+from bt_api_runtime.strategy_state.audit import append_audit
 
 __all__ = (
     "IDENTITY_MODES",
@@ -71,7 +71,7 @@ def stamp_identity_mode(
     if not is_text(reason, max_len=2000):
         raise LiveStateError("reason_required")
     paths = StatePaths(strategy_dir)
-    from ..._strategy_state.coordination import coordinated
+    from bt_api_runtime.strategy_state.coordination import coordinated
 
     with coordinated(paths):
         run_lock = FileLock(paths.run_lock, timeout=0)
@@ -124,7 +124,7 @@ def bind_account(strategy_dir: Any, account_binding: Mapping[str, str]) -> Strat
     if binding is None:
         raise LiveStateError("account_binding_invalid", "none")
     paths = StatePaths(strategy_dir)
-    from ..._strategy_state.coordination import coordinated
+    from bt_api_runtime.strategy_state.coordination import coordinated
 
     with coordinated(paths), FileLock(paths.identity_lock):
         identity = load_identity(paths.strategy_dir, check_host_path=True)
@@ -202,7 +202,7 @@ def rebind_identity(
     root = paths.strategy_dir
     if not os.path.isdir(paths.state_dir):
         raise LiveStateNotInitialized(paths.state_dir, "state_dir_missing")
-    from ..._strategy_state.coordination import coordinated
+    from bt_api_runtime.strategy_state.coordination import coordinated
 
     # E020: the whole check-archive-reinitialize sequence holds the strategy-
     # root coordination lock, so no cooperating writer can commit between the

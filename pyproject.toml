@@ -249,7 +249,6 @@ disable_error_code = [
 [[tool.mypy.overrides]]
 module = [
     "backtrader.brokers.btapi_state.*",
-    "backtrader._strategy_state.*",
 ]
 disable_error_code = [
     "no-any-return",

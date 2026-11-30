@@ -72,13 +72,13 @@ import hashlib
 import os
 from typing import Any, Callable, List, Mapping, Optional, Sequence
 
-from ..._strategy_state.companions import (
+from bt_api_runtime.strategy_state.companions import (
     LEGACY_WAITING_VERSIONS,
     WAITING_VERSION,
     initial_waiting_state as initial_waiting_state,
     is_pristine_waiting as is_pristine_waiting,
 )
-from ..._strategy_state._common import (
+from bt_api_runtime.strategy_state._common import (
     StatePaths,
     ensure_no_secret_keys,
     get_logger,
@@ -94,7 +94,7 @@ from ..._strategy_state._common import (
     utc_compact,
     utc_now_iso,
 )
-from ..._strategy_state.atomic import (
+from bt_api_runtime.strategy_state.atomic import (
     LiveStateCorrupt,
     LiveStateError,
     LiveStateIdentityMismatch,
@@ -106,7 +106,7 @@ from ..._strategy_state.atomic import (
     read_json,
     read_json_bytes,
 )
-from ..._strategy_state.audit import append_audit
+from bt_api_runtime.strategy_state.audit import append_audit
 from .waiting_notify import (
     PAUSE_NOTIFICATION_STATUSES,
     build_pause_event,
@@ -502,7 +502,7 @@ class WaitingOrderStore:
         return os.path.join(self.backups_dir, MIGRATION_MARKER_FILE)
 
     def _lock(self):
-        from ..._strategy_state.coordination import CoordinatedFileLock
+        from bt_api_runtime.strategy_state.coordination import CoordinatedFileLock
 
         return CoordinatedFileLock(self.paths, self.paths.waiting_lock, timeout=self.lock_timeout)
 

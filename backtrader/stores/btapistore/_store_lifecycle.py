@@ -62,6 +62,10 @@ def _unbind_live_bar_event_notifier(store):
 
 def start(store, data=None, broker=None):
     """Start the Store and attach framework objects through its lifecycle bridge."""
+    if getattr(store, "direct_write_mode", False):
+        from backtrader.brokers.btapi_state import _require_runtime_state
+
+        _require_runtime_state()
     owns_start_slot = False
     if store._sdk_mode or store._service_read_only:
         with store._sdk_start_state_lock:

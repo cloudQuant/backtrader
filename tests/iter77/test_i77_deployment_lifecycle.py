@@ -128,34 +128,37 @@ def test_live_state_run_lock_rejects_second_process(tmp_path):
     with state.acquire_run_lock():
         result = _child(
             tmp_path,
-            "\n            import sys\n            from backtrader.brokers.btapi_state import StrategyStateDir\n            from backtrader._strategy_state.atomic import LiveStateLocked\n            try:\n                StrategyStateDir(sys.argv[1]).acquire_run_lock()\n            except LiveStateLocked:\n                print('live_run_active')\n            else:\n                raise AssertionError('second live run lock acquired')\n        ",
+            "\n            import sys\n            from backtrader.brokers.btapi_state import StrategyStateDir\n            from bt_api_runtime.strategy_state.atomic import LiveStateLocked\n            try:\n                StrategyStateDir(sys.argv[1]).acquire_run_lock()\n            except LiveStateLocked:\n                print('live_run_active')\n            else:\n                raise AssertionError('second live run lock acquired')\n        ",
             tmp_path,
         )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "live_run_active"
 
 
-def test_fake_direct_lifecycle_does_not_implicitly_import_runtime(tmp_path):
+def test_fake_direct_start_requires_runtime_before_store_side_effects(tmp_path):
     pytest.importorskip("bt_api_py")
     result = _child(
         tmp_path,
         """
         import importlib.abc, sys
+        from types import SimpleNamespace
         class RuntimeForbidden(importlib.abc.MetaPathFinder):
             def find_spec(self, fullname, path=None, target=None):
                 if fullname == 'bt_api_runtime' or fullname.startswith('bt_api_runtime.'):
-                    raise RuntimeError('unexpected Runtime import: ' + fullname)
+                    raise ModuleNotFoundError('runtime deliberately unavailable', name=fullname)
         sys.meta_path.insert(0, RuntimeForbidden())
-        import backtrader as bt
-        from pathlib import Path
-        from tests.unit.brokers.direct._fakes import Env
-        env = Env(Path(sys.argv[1]))
-        broker = env.start(first_init=True)
-        broker.buy(env.strategy, env.feed, 1, price=3500.0,
-                   exectype=bt.Order.Limit, offset='open')
-        assert len(env.api.place_calls) == 1
-        broker.stop()
-        env.close()
+        from backtrader.brokers.direct_btapi_broker import DirectBtApiBroker
+        calls = []
+        store = SimpleNamespace(direct_write_mode=True,
+                                start=lambda **kwargs: calls.append('start'))
+        broker = DirectBtApiBroker(store=store, strategy_dir=sys.argv[1], first_init=True)
+        try:
+            broker.start()
+        except ImportError as exc:
+            assert getattr(exc, 'code', None) == 'strategy_state_runtime_unavailable'
+        else:
+            raise AssertionError('Direct broker started without Runtime')
+        assert calls == []
         assert not any(k == 'bt_api_runtime' or k.startswith('bt_api_runtime.') for k in sys.modules)
     """,
         tmp_path,

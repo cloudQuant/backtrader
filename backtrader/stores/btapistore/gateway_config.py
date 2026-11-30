@@ -206,7 +206,7 @@ def _close_gateway_execution_db(store):
 
 def _gateway_execution_parent_routes(store):
     """Read durable parent bindings without mixing different host snapshots."""
-    from backtrader._strategy_state.atomic import read_json
+    from bt_api_runtime.strategy_state.atomic import read_json
 
     host = store._gateway_host
     path = store._gateway_state.pending.path
@@ -226,7 +226,7 @@ def _verify_gateway_execution_parents(store, api):
     if getattr(store._gateway_strategy_config, "execution_selection", None) is None:
         return
     from bt_api_py.execution_routing import ExecutionPreparedRoute
-    from backtrader._strategy_state.atomic import read_json
+    from bt_api_runtime.strategy_state.atomic import read_json
 
     path = store._gateway_state.pending.path
     before = read_json(path)
@@ -398,7 +398,7 @@ def _gateway_facade_cleanup_confirmed(api):
 
 def _check_gateway_sequence_consistency(host, state, error_type, *, execution_selection=None):
     """Reject state that cannot preserve request, sequence and BT ref identity."""
-    from backtrader._strategy_state.atomic import read_json
+    from bt_api_runtime.strategy_state.atomic import read_json
     from backtrader.brokers.btapi_state.pending import validate_pending_state
 
     path = state.pending.path
@@ -464,6 +464,9 @@ def _check_gateway_sequence_consistency(host, state, error_type, *, execution_se
 
 
 def start_gateway_store(store, *, data, broker, error_type):
+    from backtrader.brokers.btapi_state import _require_runtime_state
+
+    _require_runtime_state()
     if store._gateway_pid != os.getpid():
         raise error_type("GATEWAY_WRONG_PROCESS")
     if data is not None:
@@ -511,7 +514,8 @@ def start_gateway_store(store, *, data, broker, error_type):
         )
         # Before any Strategy is created, restore the framework's existing
         # global ref basis from this strategy's durable high-water mark.
-        store._gateway_state.sequence.restore_ref_basis()
+        from backtrader.brokers.btapi_state.order_ref import restore_sequence_ref_basis
+        restore_sequence_ref_basis(store._gateway_state.sequence)
     except BaseException:
         _release_owned_gateway_lock(store)
         raise

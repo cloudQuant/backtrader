@@ -21,7 +21,7 @@ from bt_api_base.gateway_execution_stream_protocol import (
 )
 from bt_api_py.gateway_direct_client import gateway_intent_from_mapping
 
-from ..._strategy_state._common import (
+from bt_api_runtime.strategy_state._common import (
     ensure_no_secret_keys,
     is_sha256_hex,
     is_strict_int,

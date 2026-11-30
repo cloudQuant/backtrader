@@ -7,7 +7,7 @@ import os
 import stat
 from pathlib import Path
 
-from ..._strategy_state._common import StatePaths
+from bt_api_runtime.strategy_state._common import StatePaths
 from .state_dir import StrategyStateDir
 
 __all__ = ("prepare_gateway_state", "verify_gateway_preparation")
@@ -192,10 +192,10 @@ _WIN_ERROR_ALREADY_EXISTS = 183
 
 
 def _owner_only_security_attributes(*, inherit=False):
-    from ..._strategy_state.windows import (
+    from bt_api_runtime.strategy_state.windows import (
         Win32SecurityUnavailable as LocalSecurityError,
     )
-    from ..._strategy_state.windows import _owner_only_security_attributes as create
+    from bt_api_runtime.strategy_state.windows import _owner_only_security_attributes as create
     from bt_api_py._win32_security import Win32SecurityUnavailable
 
     try:
@@ -249,10 +249,10 @@ def _flush_dir_windows(path) -> bool:
 
 
 def _mkdir_owner_only_windows(path):
-    from ..._strategy_state.windows import (
+    from bt_api_runtime.strategy_state.windows import (
         Win32SecurityUnavailable as LocalSecurityError,
     )
-    from ..._strategy_state.windows import _mkdir_owner_only_windows as create
+    from bt_api_runtime.strategy_state.windows import _mkdir_owner_only_windows as create
     from bt_api_py._win32_security import Win32SecurityUnavailable
 
     try:

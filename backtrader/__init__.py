@@ -202,8 +202,7 @@ def __getattr__(name):
     pulling an optional analytical dependency into every process, while
     preserving ``bt.talib`` and ``from backtrader import talib``.
 
-    ``ServiceReadProxy`` and ``read_strategy_identity`` are the sanctioned
-    read-only framework entries (iteration 77 D1). They are resolved lazily so
+    ``ServiceReadProxy`` is a sanctioned read-only framework entry. It resolves lazily so
     a bare ``import backtrader`` does not load the service/store execution stack.
     """
     if name == "talib":
@@ -214,13 +213,9 @@ def __getattr__(name):
         module = _import_module(".stores.btapistore.service_read_proxy", __name__)
         globals()[name] = module.ServiceReadProxy
         return module.ServiceReadProxy
-    if name == "read_strategy_identity":
-        module = _import_module('._strategy_state.identity_port', __name__)
-        globals()[name] = module.read_strategy_identity
-        return module.read_strategy_identity
     raise AttributeError("module %r has no attribute %r" % (__name__, name))
 
 
 def __dir__():
     """Include lazily provided public attributes in interactive discovery."""
-    return sorted(set(globals()) | {"talib", "ServiceReadProxy", "read_strategy_identity"})
+    return sorted(set(globals()) | {"talib", "ServiceReadProxy"})

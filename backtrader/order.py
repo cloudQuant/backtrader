@@ -18,12 +18,67 @@ The order system supports:
 import collections
 import datetime
 import itertools
+import os
+import threading
 from copy import copy
 from numbers import Real
 from typing import Optional
 
 from .utils import AutoOrderedDict, TIME_MAX
 from .utils.py3 import iteritems, range
+
+
+_ORDER_REF_LOCK = threading.Lock()
+
+
+def _reset_order_ref_lock_after_fork():
+    """Keep a child from inheriting a lock held by a vanished thread."""
+    global _ORDER_REF_LOCK
+    _ORDER_REF_LOCK = threading.Lock()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_reset_order_ref_lock_after_fork)
+
+
+class OrderRefError(ValueError):
+    """A finite diagnostic for an unsafe order-reference restoration."""
+
+    def __init__(self, code: str, detail: str = "") -> None:
+        self.code = code
+        self.detail = detail
+        super().__init__(code if not detail else f"{code}: {detail}")
+
+
+def restore_order_ref_basis(high_water: int) -> int:
+    """Advance the process-local order counter past a persisted high-water.
+
+    The caller must provide a trusted nonnegative integer. Restoration and
+    ordinary order construction share one process lock, so a concurrent order
+    is allocated entirely before or after this operation. One counter value
+    may be skipped when inspecting the current next ref. The returned value is
+    the next ref available at restoration time; it has not yet been allocated.
+    The function does not provide cross-process or persistent coordination.
+    Direct counter mutation and concurrent subclass definitions or mutations
+    do not take this lock and must not race with construction or restoration.
+    """
+    if type(high_water) is not int or high_water < 0:
+        raise OrderRefError("invalid_ref_high_water")
+    with _ORDER_REF_LOCK:
+        pending = list(OrderBase.__subclasses__())
+        seen = set()
+        while pending:
+            klass = pending.pop()
+            if klass in seen:
+                continue
+            seen.add(klass)
+            if "refbasis" in vars(klass):
+                raise OrderRefError("ref_basis_shadowed", klass.__name__)
+            pending.extend(klass.__subclasses__())
+        current_next = next(OrderBase.refbasis)
+        start = max(current_next, high_water + 1)
+        OrderBase.refbasis = itertools.count(start)
+        return start
 
 
 # Store order execution related information. This information does not determine if the order is fully or partially executed, it only stores the information
@@ -558,7 +613,8 @@ class OrderBase:
 
         # Increment a number each time an instance is created
         self.plen = None
-        self.ref = next(self.refbasis)
+        with _ORDER_REF_LOCK:
+            self.ref = next(self.refbasis)
         # broker defaults to None
         self.broker = None
         # order info information

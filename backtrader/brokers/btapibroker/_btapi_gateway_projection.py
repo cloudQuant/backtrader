@@ -42,7 +42,6 @@ from backtrader.order import BuyOrder, OrderData, OrderExecutionBit, SellOrder
 from backtrader.position import Position
 from backtrader.trade import Trade, TradeHistory
 from backtrader.utils.autodict import AutoDict, AutoOrderedDict
-from backtrader._strategy_state._common import ensure_no_secret_keys
 
 _MAX_OBJECTS = 10_000
 _MAX_BYTES = 16 * 1024 * 1024
@@ -937,6 +936,10 @@ def _numbers(value, names):
 
 
 def _bounded(snapshot):
+    from backtrader.brokers.btapi_state import _require_runtime_state
+    from bt_api_runtime.strategy_state._common import ensure_no_secret_keys
+
+    _require_runtime_state()
     count = 0
     seen = set()
     stack = [(snapshot, 0)]

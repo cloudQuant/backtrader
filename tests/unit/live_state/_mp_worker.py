@@ -14,8 +14,8 @@ def allocate_many(strategy_dir, strategy_uuid, count, barrier, results):
 
 def hold_coordination(strategy_dir, held, release, crash):
     """E020: hold the strategy-root coordination lock from another process."""
-    from backtrader._strategy_state._common import StatePaths
-    from backtrader._strategy_state.coordination import coordinated
+    from bt_api_runtime.strategy_state._common import StatePaths
+    from bt_api_runtime.strategy_state.coordination import coordinated
 
     with coordinated(StatePaths(strategy_dir), timeout=30.0):
         held.set()

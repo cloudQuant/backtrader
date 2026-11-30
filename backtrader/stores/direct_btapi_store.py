@@ -31,6 +31,12 @@ __all__ = ["DirectBtApiStore"]
 class DirectBtApiStore(BtApiStore):
     """Concrete Direct-mode live Store (no Gateway / service passthrough surface)."""
 
+    def start(self, data=None, broker=None):
+        from ..brokers.btapi_state import _require_runtime_state
+
+        _require_runtime_state()
+        return super().start(data=data, broker=broker)
+
     def __init__(
         self,
         provider: str = "btapi",
@@ -56,6 +62,10 @@ class DirectBtApiStore(BtApiStore):
         run_binding: Optional[LiveRunBinding] = None,
         **kwargs: Any,
     ) -> None:
+        if autostart:
+            from ..brokers.btapi_state import _require_runtime_state
+
+            _require_runtime_state()
         if _is_service_read_proxy_instance(api):
             raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="service_read_proxy")
 

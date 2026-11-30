@@ -64,6 +64,9 @@ class BackBroker(BrokerBase):
     for each iteration of ``cerebro`` and keeping the current position on
     different datas.
 
+    ``strategy_dir`` is not a supported parameter. A dynamically added
+    ``p.strategy_dir`` field has no broker behavior and does not enable state.
+
     *cash* is adjusted on each iteration for instruments like ``futures`` for
      which a price change implies in real brokers the addition/subtraction of
      cash.
@@ -340,15 +343,6 @@ class BackBroker(BrokerBase):
     )
 
     position_mode = ParameterDescriptor(default="net", doc="net | dual_side")
-    strategy_dir = ParameterDescriptor(
-        default=None,
-        doc=(
-            "Optional strategy instance directory (iteration 62, D62-04b2): every "
-            "submitted order draws the strategy-local sequence shared with live "
-            "direct runs of the same directory (info local_seq). None keeps the "
-            "plain backtest; it never touches live snapshots or pending markers."
-        ),
-    )
 
     fundstartval = ParameterDescriptor(
         default=100.0,
@@ -367,6 +361,8 @@ class BackBroker(BrokerBase):
         Args:
             **kwargs: Keyword arguments for parameter initialization
         """
+        if "strategy_dir" in kwargs:
+            raise TypeError("BackBroker() got an unexpected keyword argument 'strategy_dir'")
         super().__init__(**kwargs)
         # Used to save order history records
         self._cash_addition: collections.deque = collections.deque()
@@ -374,9 +370,6 @@ class BackBroker(BrokerBase):
         self._fundshares = 0.0
         self._fundval = None
         self._ocos = {}
-        self._local_sequence = None
-        self._strategy_state_port = None
-        self._strategy_state_active = False
         self._pchildren = collections.defaultdict(collections.deque)
         self.submitted: collections.deque = collections.deque()
         self.notifs: collections.deque = collections.deque()
@@ -483,52 +476,6 @@ class BackBroker(BrokerBase):
         """
         super().start()
         self._freeze_position_mode("start()")
-        strategy_dir = self.get_param("strategy_dir")
-        if self._strategy_state_port is None:
-            from .._strategy_state import LocalStrategyState
-
-            self._strategy_state_port = LocalStrategyState()
-        try:
-            self._local_sequence = self._strategy_state_port.sequence_for(strategy_dir)
-        except BaseException:
-            try:
-                self._strategy_state_port.close()
-            except Exception:
-                pass
-            finally:
-                self._strategy_state_port = None
-            raise
-        self._strategy_state_active = True
-
-    def set_strategy_state_port(self, port):
-        """Bind a state port to this broker before starting it."""
-        if self._strategy_state_active:
-            raise RuntimeError("strategy state is already active")
-        if self._strategy_state_port is not None and self._strategy_state_port is not port:
-            self._strategy_state_port.close()
-        self._strategy_state_port = port
-
-    def stop(self):
-        try:
-            if self._strategy_state_port is not None:
-                self._strategy_state_port.close()
-        finally:
-            self._strategy_state_port = None
-            self._local_sequence = None
-            self._strategy_state_active = False
-            super().stop()
-
-    @staticmethod
-    def _open_local_sequence(strategy_dir):
-        """Shared strategy-local order sequence of ``strategy_dir`` (D62-04b2).
-
-        The directory's identity is created on first use (no account binding);
-        a live direct run of the same directory later binds its account and
-        still needs its own explicit first initialization.
-        """
-        from .._strategy_state import LocalStrategyState
-
-        return LocalStrategyState().sequence_for(strategy_dir)
 
     def set_param(self, name, value, validate=True):
         """Override :meth:`BrokerBase.set_param` to guard ``position_mode`` changes.
@@ -557,6 +504,8 @@ class BackBroker(BrokerBase):
             ValueError: If ``name == "position_mode"`` and the parameter
                 has already been frozen by :meth:`start`.
         """
+        if name == "strategy_dir":
+            raise TypeError("BackBroker does not support the 'strategy_dir' parameter")
         if name == "position_mode":
             self._ensure_position_mode_mutable()
             value = normalize_position_mode(value)
@@ -1390,9 +1339,6 @@ class BackBroker(BrokerBase):
             Order: The submitted order or parent order if part of bracket
         """
         self._freeze_position_mode("first order submission")
-        if self._local_sequence is not None and order.info.get("local_seq") is None:
-            # D62-04b1/b2: reserved for every order, including local rejections.
-            order.addinfo(local_seq=self._local_sequence.allocate(order.ref))
         # Get parent order ID of order or its own ID, if this ID is None, return order itself
         pref = self._take_children(order)
         if pref is None:  # order has not been taken

@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from backtrader._strategy_state.atomic import FileLock, atomic_write_bytes, fsync_directory
+from bt_api_runtime.strategy_state.atomic import FileLock, atomic_write_bytes, fsync_directory
 
 
 class MarketOnlyResourceError(RuntimeError):

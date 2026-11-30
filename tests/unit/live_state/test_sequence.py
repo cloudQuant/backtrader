@@ -8,13 +8,14 @@ import pytest
 
 import backtrader as bt
 from backtrader.brokers.btapi_state import LiveStateCorrupt, LiveStateError, LiveStateIdentityMismatch, LiveStateNotInitialized, SequenceAllocator
-from backtrader._strategy_state import atomic as atomic_module
-from backtrader.order import OrderBase
+from bt_api_runtime.strategy_state import atomic as atomic_module
+from backtrader.order import OrderBase, OrderRefError, restore_order_ref_basis
 
 from ._mp_worker import allocate_many
 
 
 def test_allocate_is_strictly_increasing_and_persisted(state):
+    assert not hasattr(state.sequence, "restore_ref_basis")
     numbers = [state.sequence.allocate() for _ in range(5)]
     assert numbers == [1, 2, 3, 4, 5]
     fresh = SequenceAllocator(state.strategy_dir, state.strategy_uuid)
@@ -46,7 +47,7 @@ def test_failed_write_does_not_return_a_number(state, monkeypatch):
     def broken(path, obj):
         raise OSError("disk full")
 
-    from backtrader._strategy_state import sequence as sequence_module
+    from bt_api_runtime.strategy_state import sequence as sequence_module
 
     monkeypatch.setattr(sequence_module, "atomic_write_json", broken)
     with pytest.raises(OSError):
@@ -145,7 +146,7 @@ def _new_order():
 def test_restore_ref_basis_moves_next_order_ref_past_high_water(state, restore_refbasis):
     OrderBase.refbasis = itertools.count(5)
     state.sequence.observe_ref(200)
-    start = state.sequence.restore_ref_basis()
+    start = restore_order_ref_basis(state.sequence.ref_high_water)
     assert start == 201
     assert _new_order().ref == 201
     assert _new_order().ref == 202
@@ -154,7 +155,7 @@ def test_restore_ref_basis_moves_next_order_ref_past_high_water(state, restore_r
 def test_restore_ref_basis_never_moves_refs_backwards(state, restore_refbasis):
     OrderBase.refbasis = itertools.count(500)
     state.sequence.observe_ref(10)
-    assert state.sequence.restore_ref_basis() == 500
+    assert restore_order_ref_basis(state.sequence.ref_high_water) == 500
     assert _new_order().ref == 500
 
 
@@ -163,8 +164,8 @@ def test_restore_ref_basis_refuses_shadowed_counter(state, restore_refbasis):
         refbasis = itertools.count(1)
 
     try:
-        with pytest.raises(LiveStateError) as info:
-            state.sequence.restore_ref_basis()
+        with pytest.raises(OrderRefError) as info:
+            restore_order_ref_basis(state.sequence.ref_high_water)
         assert info.value.code == "ref_basis_shadowed"
     finally:
         del Shadow.refbasis

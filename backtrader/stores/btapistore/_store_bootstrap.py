@@ -434,6 +434,9 @@ def __init__(
         except Exception:
             raise BtApiStoreError("calendar_configuration_invalid") from None
         if candidate.root_kind == "package_seed":
+            from backtrader.brokers.btapi_state import _require_runtime_state
+
+            _require_runtime_state()
             seed_root = store._install_package_calendar_seed(calendar_config_file)
             route_roots = {route: str(seed_root) for route in calendar_ctp_routes}
         if candidate.root_kind in ("directory", "package_seed"):

@@ -6,7 +6,7 @@ import uuid
 import pytest
 
 from backtrader.brokers.btapi_state import LiveStateCorrupt, LiveStateError, LiveStateIdentityMismatch, LiveStateLocked, LiveStateNotInitialized, PendingCommandStore, StrategyStateDir, WaitingOrderStore, bind_account, hash_account_id, initialize_identity, load_identity, read_audit, rebind_identity
-from backtrader._strategy_state import _common
+from bt_api_runtime.strategy_state import _common
 
 from ._helpers import ACCOUNT_HASH, OTHER_HASH, place_record, waiting_order
 
@@ -81,7 +81,7 @@ def test_initialize_refuses_used_companion_even_without_audit_log(state, name):
 
 
 def test_initialize_recovers_from_crash_with_only_pristine_files(strategy_dir, monkeypatch):
-    from backtrader._strategy_state import identity as identity_module
+    from bt_api_runtime.strategy_state import identity as identity_module
 
     def crash(path, text):
         raise OSError("crash before identity commit")

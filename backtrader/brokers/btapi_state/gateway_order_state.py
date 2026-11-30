@@ -23,7 +23,7 @@ from bt_api_py.gateway_direct_client import (
     gateway_intent_to_mapping,
 )
 
-from ..._strategy_state._common import is_strict_int
+from bt_api_runtime.strategy_state._common import is_strict_int
 from .gateway_execution_state import _json_bytes, _projection
 
 _MAX_BYTES = 64 * 1024 * 1024

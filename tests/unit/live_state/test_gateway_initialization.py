@@ -192,7 +192,11 @@ class Block(importlib.abc.MetaPathFinder):
             "backtrader.strategies", "bt_api_ctp", "bt_api_okx", "bt_api_binance",
             "bt_api_gateway", "bt_api_risk", "bt_api_execution", "bt_api_monitor",
         )
-        if fullname.startswith(blocked):
+        # Runtime owns local state; its neutral Contracts DTOs are also required.
+        allowed = any(fullname == name or fullname.startswith(name + ".") for name in (
+            "bt_api_runtime", "bt_api_run_contracts",
+        ))
+        if not allowed and fullname.startswith(blocked):
             attempts.append(fullname)
             raise AssertionError("forbidden import")
 sys.meta_path.insert(0, Block())

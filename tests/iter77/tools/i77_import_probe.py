@@ -138,8 +138,14 @@ def run_scenario(bt, scenario):
     cerebro.addstrategy(Exercise)
     if scenario == "strategy_dir":
         with tempfile.TemporaryDirectory(prefix="i77_probe_") as directory:
-            cerebro.broker = bt.brokers.BackBroker(strategy_dir=directory)
+            try:
+                bt.brokers.BackBroker(strategy_dir=directory)
+            except TypeError as exc:
+                assert "strategy_dir" in str(exc)
+            else:
+                raise AssertionError("BackBroker accepted retired strategy_dir")
             cerebro.run()
+            assert not os.listdir(directory)
     else:
         strategies = cerebro.run()
         if scenario == "orders":
