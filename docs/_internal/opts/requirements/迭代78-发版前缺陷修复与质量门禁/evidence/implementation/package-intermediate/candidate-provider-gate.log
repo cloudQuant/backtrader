@@ -1,0 +1,10 @@
+{
+  "okx": "plugin loaded",
+  "binance": "plugin loaded",
+  "OKX___SWAP": "synthetic readiness refused",
+  "OKX___SPOT": "readiness unavailable",
+  "BINANCE___SWAP": "synthetic readiness refused",
+  "BINANCE___SPOT": "readiness unavailable"
+}
+
+exit=0

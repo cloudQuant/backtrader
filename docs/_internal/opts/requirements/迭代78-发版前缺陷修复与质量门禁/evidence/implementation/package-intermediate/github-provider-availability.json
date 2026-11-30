@@ -1,0 +1,22 @@
+[
+  {
+    "repository": "bt_api_okx",
+    "commit": "6670a600fa4cfcd8e9c49c3e0d955e581160280d",
+    "http_status": 404
+  },
+  {
+    "repository": "bt_api_binance",
+    "commit": "e34b22e21e3e37502f87240aa203c1685efacdd6",
+    "http_status": 404
+  },
+  {
+    "repository": "bt_api_okx",
+    "commit": "d407ba69f40f775f4d6aa4d07c9a96f94ddb5263",
+    "http_status": 404
+  },
+  {
+    "repository": "bt_api_binance",
+    "commit": "9985d13d32ce4080d8d1c2da36f404800f9a6675",
+    "http_status": 404
+  }
+]

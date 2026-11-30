@@ -1,0 +1,10 @@
+{
+  "okx": "legacy plugin rejected: missing bt_api_base.gateway",
+  "binance": "legacy plugin rejected: missing bt_api_base.gateway",
+  "OKX___SWAP": "readiness unavailable",
+  "OKX___SPOT": "readiness unavailable",
+  "BINANCE___SWAP": "readiness unavailable",
+  "BINANCE___SPOT": "readiness unavailable"
+}
+
+exit=0

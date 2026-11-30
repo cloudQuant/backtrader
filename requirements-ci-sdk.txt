@@ -1,9 +1,13 @@
 # Optional SDK acceptance environment (Python 3.11+).
-# Install released SDKs from PyPI; the remaining unpublished adapters stay
-# pinned to public immutable commits, never local wheels.
-bt_api_py==0.15.3
-bt_api_okx @ https://github.com/cloudQuant/bt_api_okx/archive/d407ba69f40f775f4d6aa4d07c9a96f94ddb5263.tar.gz
-bt_api_base==0.15.4
-bt_api_binance @ https://github.com/cloudQuant/bt_api_binance/archive/9985d13d32ce4080d8d1c2da36f404800f9a6675.tar.gz
-bt_api_ctp==2.0.2
+# These exact candidate versions must be available from the CI package source;
+# local builds are not evidence of publication.  Until then CI fails closed.
+bt_api_py==0.16.0.dev65
+# These candidate commits passed only isolated SWAP contract checks; SPOT
+# readiness remains unavailable and anonymous remote availability is unproven.
+bt_api_okx @ https://github.com/cloudQuant/bt_api_okx/archive/6670a600fa4cfcd8e9c49c3e0d955e581160280d.tar.gz
+bt_api_base==0.16.0.dev64
+bt_api_binance @ https://github.com/cloudQuant/bt_api_binance/archive/e34b22e21e3e37502f87240aa203c1685efacdd6.tar.gz
+bt_api_ctp==2.1.0.dev64
+bt-api-runtime==0.4.0
+bt-api-run-contracts==0.3.0
 spdlog==2.0.6

@@ -27,5 +27,37 @@
     "Real wheel using older supported setuptools (legacy flat license paths covered by synthetic wheel)",
     "Final same-candidate end-to-end gates and remote governance",
     "Failure/cancellation checks execute extracted workflow shell locally; GitHub needs/cancellation and reusable workflow semantics are not simulated end-to-end"
-  ]
+  ],
+  "iteration78_followup": {
+    "files": [
+      "setup.py",
+      "requirements-ci-sdk.txt",
+      "scripts/ci/verify_release_combination.py",
+      "tests/iteration78/test_release_combination.py",
+      "docs/source/user-guide/data-feeds/btapi_calendar_ranges.md",
+      "/Users/yunjinqi/Documents/new_projects/bt_api_py/pyproject.toml",
+      "scripts/ci/verify_release_providers.py"
+    ],
+    "intermediate_candidate": "BT af34ea476 archive plus setup.py overlay; SDK 97bcf3cc archive plus dev65 pyproject overlay; Base c350f9f, Runtime 300ac385, Contracts cb147ee, CTP 86d3fcdc",
+    "run": "/tmp/iteration78-implementation/package-snapshot/run03/result.json",
+    "stability": "/tmp/iteration78-implementation/package-snapshot/run03/stability.json",
+    "provider_legacy": "/tmp/iteration78-implementation/package-snapshot/provider-check/provider-probe.log",
+    "provider_matched": "/tmp/iteration78-implementation/package-snapshot/matched-provider-check/probe.log",
+    "public_pypi": "/tmp/iteration78-implementation/package-snapshot/pypi-candidate-availability.json",
+    "public_github": "/tmp/iteration78-implementation/package-snapshot/github-provider-availability.json",
+    "checks": "67 targeted tests passed; black and ruff on two new scripts passed; no end-to-end release validation; both provider negative-control and candidate scripts passed locally; Black 26.1 and Ruff 0.16.2 clean",
+    "gaps": [
+      "All five candidate PyPI version API endpoints 404",
+      "Both candidate provider commit lookups anonymous Github API 404, as did old pins; cause unproven",
+      "Matching provider only SWAP readiness fake checked; SPOT readiness unsupported",
+      "Run03 source root intermediate; final BT candidate and exact install rerun pending",
+      "Windows/SimNow/remote CI not run"
+    ],
+    "provider_legacy_gate": "/tmp/iteration78-implementation/package-snapshot/legacy-provider-gate.log",
+    "provider_candidate_gate": "/tmp/iteration78-implementation/package-snapshot/candidate-provider-gate.log",
+    "provider_matched_wheel_sha256": {
+      "bt_api_binance-2.1.0.dev63-py3-none-any.whl": "b9a26f5d4964e073a4adf4eaa6fe2120543d9649e1e2b3b9b800429b5b42a3ba",
+      "bt_api_okx-0.16.0.dev63-py3-none-any.whl": "926d29c5d8fd59a6f6311995c0ccf13711b49c9dd5090b89b1c474c3c92b7381"
+    }
+  }
 }
