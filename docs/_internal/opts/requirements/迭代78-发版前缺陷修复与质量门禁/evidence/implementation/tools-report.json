@@ -1,0 +1,48 @@
+{
+  "group": "tools",
+  "findings": {
+    "F78-149": "scanner counts module missing and displays it in per-file report",
+    "F78-150": "scanner distinguishes module-level sync/async functions from class and nested scopes, counts async methods",
+    "F78-151": "locale merger preserves and reports conflicts, removes byte-identical duplicates, safely moves unique files; rejects symlink conflicts",
+    "F78-153": "Python 3 metaclass keyword resolved through import aliases, captured as dependency and metaprogramming risk",
+    "F78-154": "platform.system used and unused memory_profiler dependency removed",
+    "F78-155": "strategy instances taken from cerebro.run, benchmark failures propagate before summary/save",
+    "F78-156": "three timing repetitions per thread count, compare means with measured one-thread baseline",
+    "F78-157": "same selected manifest/calendar/assets hash verified before and after every ordinary and mode-pair run and at end; failures invalidate result",
+    "F78-158": "recursive current tree discovery with unique deterministic IDs, class methods, pytest fixture and parameter execution, no candidates/failures exit nonzero"
+  },
+  "changed_files": [
+    "tools/doc_coverage_scanner.py",
+    "tools/deep_reorganize_docs.py",
+    "tools/dependency_analyzer.py",
+    "tools/performance_benchmark.py",
+    "tools/performance_bottleneck_analyzer.py",
+    "scripts/benchmark_factor_research_pair.py",
+    "scripts/profile_performance.py",
+    "tests/iteration78/test_tools_regressions.py"
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_tools_regressions.py",
+      "result": "14 passed, 1 warning",
+      "log": "/tmp/iteration78-implementation/tools-test.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python scripts/profile_performance.py --list",
+      "result": "exit 0, 1153 test files with AST-discoverable test cases of 1154 files; remaining file contains no top-level pytest function/class test method",
+      "log": "/tmp/iteration78-implementation/tools-profiler-list.log"
+    },
+    {
+      "command": "git diff --check on owned product files",
+      "result": "exit 0"
+    }
+  ],
+  "limitations": [
+    "No whole project or packaging/Windows acceptance; developer-tools-only synthetic tests.",
+    "Input identity uses snapshots before/after each child, so a malicious or concurrent change that is perfectly restored within one child execution cannot be detected without immutable input copies.",
+    "Profiler selects the first discovered pytest entry per file (all parameter instances of that entry run); dynamically generated tests are not discovered by static AST.",
+    "The input-drift test stubs expensive benchmark workers and report validation; a full formal real dataset pair was not run.",
+    "The profiler fixture test uses an isolated synthetic subprocess and disables plugin autoload; actual suite may require explicit optional plugins.",
+    "The old IBStore contention tool dependencies are not fully exercised; deterministic injected timing tests cover comparison logic only."
+  ]
+}

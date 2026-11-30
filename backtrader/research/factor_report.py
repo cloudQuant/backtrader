@@ -7,7 +7,6 @@ from typing import Any, Optional, Sequence, cast
 
 from ..errors import DependencyError, ResearchConfigError
 
-
 _REPORT_LABELS = ("next_open_to_open", "close_to_close")
 
 
@@ -49,6 +48,10 @@ def write_factor_report(
         ) from exc
 
     factor = panel.factor_values(factor_name).mul(panel.directions[factor_name]).rename("factor")
+    # Mask observations at the factor timestamp, but keep the full price grid:
+    # forward-return labels may need prices after an asset leaves the universe.
+    membership = panel.universe.stack().reindex(factor.index)
+    factor = factor.where(membership.fillna(False).astype(bool))
     if label == "next_open_to_open":
         prices = panel.prices_open
         next_open = True

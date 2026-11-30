@@ -1,0 +1,42 @@
+{
+  "findings": [
+    "F78-25",
+    "F78-26",
+    "F78-27",
+    "F78-28",
+    "F78-141",
+    "F78-142",
+    "F78-143",
+    "F78-144",
+    "F78-145",
+    "F78-146",
+    "F78-147",
+    "F78-148",
+    "F78-152"
+  ],
+  "changed_files": [
+    "scripts/sync_and_test.py",
+    "scripts/run_test_with_log.py",
+    "scripts/run_tests_with_timeout.py",
+    "scripts/run_tests.sh",
+    "scripts/run_tests.bat",
+    "scripts/release.sh",
+    "scripts/clean_a_stock_daily_columns.py",
+    "scripts/refresh_strategy_durations.py",
+    "scripts/clean_markdown.py",
+    "scripts/run_strategy_branch_compare.py",
+    "scripts/inline_regression_tests.py",
+    "tests/iteration78/test_scripts.py"
+  ],
+  "checks": [
+    "14 synthetic regression tests passed (pytest plugin autoload disabled; one asyncio config warning)",
+    "bash -n run_tests.sh release.sh passed",
+    "py_compile 8 modified Python scripts passed"
+  ],
+  "limitations": [
+    "Windows BAT: source-level checks only, no real Windows execution",
+    "Duration snapshot full actual collection and complete real strategy run not executed; fail closed if collection/plugin setup fails",
+    "Release worktree test and no publishing were only exercised with isolated command stubs; same-SHA release gates require separate integration",
+    "Markdown cleaner conservatively skips ambiguous Markdown blocks; see source diff for narrower supported formatting"
+  ]
+}

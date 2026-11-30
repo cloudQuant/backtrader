@@ -1,0 +1,30 @@
+{
+  "group": "misc",
+  "finding_results": {
+    "F78-182": "Separate definitely-unsent handoff from in-flight; serialize drain calls, preserve unknown in-flight and queued work on timeout or abnormal worker exit, cap inline request timeout.",
+    "F78-183": "WeCom application send requires JSON object with integer errcode; missing, boolean, malformed or nonzero not success.",
+    "F78-184": "Immutable tzinfo wrapper with __reduce__; pickle roundtrip and real multiprocess optimization regression preserve timezone and DST.",
+    "F78-185": "Parse nonempty programmatic string with shlex.split; existing list and default sys.argv semantics retained.",
+    "F78-186": "CSV writer quotes separator, quote, CR and LF, retains LF line endings; file streams opened with newline disabled."
+  },
+  "files": [
+    "backtrader/notifications/core.py",
+    "backtrader/notifications/adapters.py",
+    "backtrader/notifications/config.py",
+    "backtrader/utils/dateintern.py",
+    "backtrader/btrun/btrun.py",
+    "backtrader/writer.py",
+    "tests/iteration78/test_misc_iteration78.py"
+  ],
+  "checks": {
+    "targeted_and_existing": "56 passed, 1 warning, see misc-recheck.log",
+    "cross_worker_integration": "56 passed, 1 failed: test_writer currently blocked by concurrent metabase observer signature change; informed fix_params. See misc-test.log",
+    "black": "formatted touched files; recheck pending",
+    "diff_check": "pass prior to followup"
+  },
+  "limitations": [
+    "No network, real notification or SimNow calls.",
+    "A transport that ignores request timeout can still block an inline send; no thread can safely cancel an in-flight operation. Timed-out live-worker sends remain unresolved, and queue remains reachable until a later drain.",
+    "Await primary diff review and unified acceptance."
+  ]
+}

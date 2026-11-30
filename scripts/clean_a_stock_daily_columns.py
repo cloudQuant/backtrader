@@ -8,8 +8,10 @@ import csv
 import hashlib
 import io
 import json
+import os
 import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import List, Sequence, Tuple
@@ -33,6 +35,39 @@ SOURCE_COLUMNS = (
 KEEP_COLUMNS = ("trade_time", "open", "high", "low", "close", "volume", "amount")
 DROPPED_COLUMNS = tuple(column for column in SOURCE_COLUMNS if column not in KEEP_COLUMNS)
 _QUOTE_CHARS = ',"\r\n'
+
+
+def _publish_without_replace(staging: Path, target: Path) -> None:
+    """Atomically publish the directory only if no target exists, including symlinks."""
+    if os.name == "nt":
+        # On Windows os.rename fails if the destination already exists.
+        os.rename(staging, target)
+        return
+
+    import ctypes
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    if sys.platform == "darwin":
+        # Darwin renamex_np(..., RENAME_EXCL), /usr/include/sys/stdio.h.
+        rename = getattr(libc, "renamex_np", None)
+        if rename is None:
+            raise OSError("exclusive directory rename is unavailable")
+        rename.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        rename.restype = ctypes.c_int
+        result = rename(os.fsencode(staging), os.fsencode(target), 0x00000004)
+    elif sys.platform.startswith("linux"):
+        # Linux renameat2(..., RENAME_NOREPLACE).
+        rename = getattr(libc, "renameat2", None)
+        if rename is None:
+            raise OSError("exclusive directory rename is unavailable")
+        rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        rename.restype = ctypes.c_int
+        result = rename(-100, os.fsencode(staging), -100, os.fsencode(target), 1)
+    else:
+        raise OSError("exclusive directory rename is unsupported on this platform")
+    if result:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(target))
 
 
 def _sha256(payload: bytes) -> str:
@@ -96,11 +131,13 @@ def main() -> int:
     parser.add_argument("--target", default="tests/datas/a_stocks_clean", type=Path)
     args = parser.parse_args()
 
+    if os.path.lexists(args.target):
+        raise SystemExit("target already exists: %s" % args.target)
     source_root = args.source.resolve()
     target_root = args.target.resolve()
-    if source_root == target_root:
-        raise SystemExit("source and target must differ")
-    if target_root.exists():
+    if source_root == target_root or source_root in target_root.parents or target_root in source_root.parents:
+        raise SystemExit("source and target must not overlap")
+    if os.path.lexists(target_root):
         raise SystemExit("target already exists: %s" % target_root)
 
     manifest_path = source_root / "_metadata" / "manifest.json"
@@ -111,10 +148,8 @@ def main() -> int:
         raise SystemExit("source manifest csv_file_count mismatch")
 
     keep_indices = [SOURCE_COLUMNS.index(column) for column in KEEP_COLUMNS]
-    staging = target_root.with_name(target_root.name + ".tmp")
-    if staging.exists():
-        shutil.rmtree(staging)
-    staging.mkdir(parents=True)
+    target_root.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f".{target_root.name}.", suffix=".tmp", dir=target_root.parent))
     metadata_dir = staging / "_metadata"
     metadata_dir.mkdir()
 
@@ -174,7 +209,7 @@ def main() -> int:
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
         ).encode("utf-8")
         (metadata_dir / "manifest.json").write_bytes(manifest_payload)
-        staging.replace(target_root)
+        _publish_without_replace(staging, target_root)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
         raise

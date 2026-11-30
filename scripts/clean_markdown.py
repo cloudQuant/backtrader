@@ -27,298 +27,90 @@ class MarkdownCleaner:
         self.files_processed = 0
 
     def clean_file(self, file_path: Path) -> Tuple[bool, List[str]]:
-        """Clean a single Markdown file.
+        """Apply conservative prose formatting without altering Markdown syntax.
 
-        Args:
-            file_path: Path to the Markdown file to clean.
-
-        Returns:
-            A tuple of (has_changes, fixes_applied) where:
-                - has_changes: True if the file was modified
-                - fixes_applied: List of fix descriptions applied
+        Fenced and indented code, inline code, link/reference lines, URLs and
+        HTML are kept byte-for-byte, including their line endings. Ambiguous
+        lines are skipped instead of guessing their Markdown semantics.
         """
+        import os
+        import tempfile
+
+        original = file_path.read_bytes()
         try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                content = f.read()
+            text = original.decode("utf-8")
+            encoding = "utf-8"
         except UnicodeDecodeError:
             try:
-                with open(file_path, 'r', encoding='gbk') as f:
-                    content = f.read()
+                text = original.decode("gbk")
+                encoding = "gbk"
             except UnicodeDecodeError:
                 return False, [f"Unable to read file encoding: {file_path}"]
 
-        original_content = content
-        fixes = []
+        lines = text.splitlines(keepends=True)
+        # A link target or code span may cross a line boundary. Protect its
+        # entire paragraph, rather than only the line containing punctuation.
+        protected = set()
+        paragraph = []
 
-        # 1. Fix trailing whitespace
-        if re.search(r' +$', content, re.MULTILINE):
-            content = re.sub(r' +$', '', content, flags=re.MULTILINE)
-            fixes.append("Remove trailing whitespace")
+        def protect_paragraph():
+            if any(re.search(r"[`\[\]<>]|https?://|www\.", lines[i]) for i in paragraph):
+                protected.update(paragraph)
+            paragraph.clear()
 
-        # 2. Fix excessive blank lines (more than 2 consecutive blank lines)
-        if re.search(r'\n{4,}', content):
-            content = re.sub(r'\n{3,}', '\n\n', content)
-            fixes.append("Fix excessive blank lines")
-
-        # 3. Fix heading format
-        # 3a. Ensure space after #
-        if re.search(r'^#{1,6}[^ #\n]', content, re.MULTILINE):
-            content = re.sub(r'^(#{1,6})([^ #\n])', r'\1 \2', content, flags=re.MULTILINE)
-            fixes.append("Fix heading spacing")
-
-        # 3b. Fix blank lines around headings (MD022)
-        # Heading needs blank line before (unless at document start)
-        if re.search(r'[^\n]\n(#{1,6} )', content):
-            content = re.sub(r'([^\n])\n(#{1,6} )', r'\1\n\n\2', content)
-            fixes.append("Fix blank line before heading")
-
-        # Heading needs blank line after (unless followed by another heading or end of document)
-        if re.search(r'(#{1,6} [^\n]*)\n([^#\n])', content):
-            content = re.sub(r'(#{1,6} [^\n]*)\n([^#\n\s])', r'\1\n\n\2', content)
-            fixes.append("Fix blank line after heading")
-
-        # 4. Fix list format
-        # 4a. Ensure space after - * +
-        if re.search(r'^( *)[-*+][^ \n]', content, re.MULTILINE):
-            content = re.sub(r'^( *)([-*+])([^ \n])', r'\1\2 \3', content, flags=re.MULTILINE)
-            fixes.append("Fix list item spacing")
-
-        # 4b. Unify list style to dash (MD004)
-        if re.search(r'^( *)\*( )', content, re.MULTILINE):
-            content = re.sub(r'^( *)\*( )', r'\1-\2', content, flags=re.MULTILINE)
-            fixes.append("Unify list style to dash")
-
-        if re.search(r'^( *)\+( )', content, re.MULTILINE):
-            content = re.sub(r'^( *)\+( )', r'\1-\2', content, flags=re.MULTILINE)
-            fixes.append("Unify list style to dash")
-
-        # Fix special case: * *text** format
-        if re.search(r'^\* \*([^*]+)\*\*', content, re.MULTILINE):
-            content = re.sub(r'^\* \*([^*]+)\*\*', r'**\1**', content, flags=re.MULTILINE)
-            fixes.append("Fix incorrect emphasis format")
-
-        # 4c. Fix blank lines around lists (MD032)
-        # More precise list detection and fix, supports unordered and ordered lists
-        lines = content.split('\n')
-        new_lines = []
-        i = 0
-
-        while i < len(lines):
-            line = lines[i]
-
-            # Check if current line is a list item (unordered or ordered)
-            is_unordered_list = re.match(r'^( *)-[ \t]', line)
-            is_ordered_list = re.match(r'^( *)\d+\.[ \t]', line)
-            is_list_item = is_unordered_list or is_ordered_list
-
-            if is_list_item:
-                # Check if previous line needs blank line
-                if (i > 0 and
-                    new_lines and
-                    new_lines[-1].strip() != '' and
-                    not re.match(r'^( *)-[ \t]', new_lines[-1]) and
-                    not re.match(r'^( *)\d+\.[ \t]', new_lines[-1]) and
-                    not re.match(r'^#{1,6} ', new_lines[-1])):
-                    new_lines.append('')
-                    fixes.append("Fix blank line before list")
-
-                # Add current list item
-                new_lines.append(line)
-
-                # Find end of list
-                j = i + 1
-                while j < len(lines):
-                    next_line = lines[j]
-                    if (re.match(r'^( *)-[ \t]', next_line) or
-                        re.match(r'^( *)\d+\.[ \t]', next_line)):
-                        # Still a list item, continue
-                        new_lines.append(next_line)
-                        j += 1
-                    elif next_line.strip() == '':
-                        # Blank line, continue
-                        new_lines.append(next_line)
-                        j += 1
-                    else:
-                        # Non-list item, list ends
-                        break
-
-                # Check if blank line needed after list
-                if (j < len(lines) and
-                    lines[j].strip() != '' and
-                    not re.match(r'^#{1,6} ', lines[j]) and
-                    (not new_lines or new_lines[-1].strip() != '')):
-                    new_lines.append('')
-                    fixes.append("Fix blank line after list")
-
-                i = j
+        for i, line in enumerate(lines):
+            if not line.strip() or re.match(r"^ {0,3}(?:`{3,}|~{3,})", line):
+                protect_paragraph()
             else:
-                new_lines.append(line)
-                i += 1
+                paragraph.append(i)
+        protect_paragraph()
+        changed = []
+        fence_char = None
+        fence_length = 0
+        frontmatter = bool(lines and lines[0].lstrip("\ufeff").strip() == "---")
+        for index, line in enumerate(lines):
+            if frontmatter:
+                changed.append(line)
+                if index and line.strip() in ("---", "..."):
+                    frontmatter = False
+                continue
+            fence = re.match(r"^ {0,3}(`{3,}|~{3,})([^\r\n]*)", line)
+            if fence_char:
+                changed.append(line)
+                if fence and fence.group(1)[0] == fence_char and len(fence.group(1)) >= fence_length and not fence.group(2).strip():
+                    fence_char = None
+                continue
+            if fence:
+                fence_char, fence_length = fence.group(1)[0], len(fence.group(1))
+                changed.append(line)
+                continue
+            if index in protected or line.startswith(("    ", "\t")):
+                changed.append(line)
+                continue
+            # Preserve explicit Markdown hard-break spaces and all newlines.
+            cleaned = re.sub(r"^(#{1,6})([^ #\r\n])", r"\1 \2", line)
+            cleaned = re.sub(r"([\u4e00-\u9fff])([A-Za-z0-9])", r"\1 \2", cleaned)
+            cleaned = re.sub(r"([A-Za-z0-9])([\u4e00-\u9fff])", r"\1 \2", cleaned)
+            changed.append(cleaned)
 
-        new_content = '\n'.join(new_lines)
-        if new_content != content:
-            content = new_content
-
-        # 5. Fix code block format (ensure blank lines before and after)
-        # Fix missing blank line before code block
-        if re.search(r'[^\n]\n```', content):
-            content = re.sub(r'([^\n])\n(```)', r'\1\n\n\2', content)
-            fixes.append("Fix blank line before code block")
-
-        # Fix missing blank line after code block
-        if re.search(r'```\n[^\n]', content):
-            content = re.sub(r'(```)\n([^\n])', r'\1\n\n\2', content)
-            fixes.append("Fix blank line after code block")
-
-        # 6. Fix link format (remove extra spaces)
-        if re.search(r'\[ +([^\]]+) +\]', content):
-            content = re.sub(r'\[ +([^\]]+) +\]', r'[\1]', content)
-            fixes.append("Fix link format")
-
-        # 7. Fix table format
-        # Ensure blank lines before and after tables
-        if re.search(r'[^\n]\n\|', content):
-            content = re.sub(r'([^\n])\n(\|)', r'\1\n\n\2', content)
-            fixes.append("Fix blank line before table")
-
-        if re.search(r'\|[^\n]*\n[^\n|]', content):
-            content = re.sub(r'(\|[^\n]*)\n([^\n|])', r'\1\n\n\2', content)
-            fixes.append("Fix blank line after table")
-
-        # 8. Fix file ending (ensure single newline at end)
-        if not content.endswith('\n'):
-            content += '\n'
-            fixes.append("Add file ending newline")
-        elif content.endswith('\n\n'):
-            content = content.rstrip('\n') + '\n'
-            fixes.append("Fix excessive file ending newlines")
-
-        # 9. Fix Chinese-English mixed text (add space between Chinese and English)
-        # Chinese followed by English/numbers
-        if re.search(r'[\u4e00-\u9fff][a-zA-Z0-9]', content):
-            content = re.sub(r'([\u4e00-\u9fff])([a-zA-Z0-9])', r'\1 \2', content)
-            fixes.append("Fix Chinese-English spacing (after Chinese)")
-
-        # English/numbers followed by Chinese
-        if re.search(r'[a-zA-Z0-9][\u4e00-\u9fff]', content):
-            content = re.sub(r'([a-zA-Z0-9])([\u4e00-\u9fff])', r'\1 \2', content)
-            fixes.append("Fix Chinese-English spacing (after English)")
-
-        # 10. Fix emphasis format (**text** and *text*)
-        # Ensure emphasis symbols are tight to content
-        if re.search(r'\*\* +([^*]+) +\*\*', content):
-            content = re.sub(r'\*\* +([^*]+) +\*\*', r'**\1**', content)
-            fixes.append("Fix bold format")
-
-        if re.search(r'(?<!\*)\* +([^*]+) +\*(?!\*)', content):
-            content = re.sub(r'(?<!\*)\* +([^*]+) +\*(?!\*)', r'*\1*', content)
-            fixes.append("Fix italic format")
-
-        # 11. Fix other markdownlint rules
-        # MD009: Trailing spaces (handled in step 1)
-        # MD010: Hard tabs
-        if '\t' in content:
-            content = content.replace('\t', '    ')
-            fixes.append("Replace tabs with spaces")
-
-        # MD012: Multiple consecutive blank lines (enhanced check)
-        if re.search(r'\n\s*\n\s*\n\s*\n', content):
-            content = re.sub(r'\n\s*\n\s*\n\s*\n+', '\n\n', content)
-            fixes.append("Fix multiple consecutive blank lines")
-
-        # MD018: No space after hash (handled in step 3)
-        # MD019: Multiple spaces after hash
-        if re.search(r'^#{1,6}  +', content, re.MULTILINE):
-            content = re.sub(r'^(#{1,6})  +', r'\1 ', content, flags=re.MULTILINE)
-            fixes.append("Fix excessive heading spaces")
-
-        # MD023: Heading indentation
-        if re.search(r'^ +#{1,6}', content, re.MULTILINE):
-            content = re.sub(r'^ +(#{1,6})', r'\1', content, flags=re.MULTILINE)
-            fixes.append("Fix heading indentation")
-
-        # MD029: Ordered list item number
-        # Fix ordered list numbering, use incremental numbering 1. 2. 3. format
-        lines = content.split('\n')
-        i = 0
-
-        while i < len(lines):
-            line = lines[i]
-
-            # Check if it's an ordered list item
-            match = re.match(r'^( *)\d+\. (.+)', line)
-            if match:
-                indent = match.group(1)
-
-                # Collect continuous same-level ordered list items
-                list_items = []
-                j = i
-
-                while j < len(lines):
-                    current_line = lines[j]
-                    current_match = re.match(r'^( *)\d+\. (.+)', current_line)
-
-                    if current_match and current_match.group(1) == indent:
-                        # Same level list item
-                        list_items.append((j, current_match.group(2)))
-                    elif current_line.strip() == '':
-                        # Blank line, may be separator between list items, continue
-                        pass
-                    elif current_match and len(current_match.group(1)) > len(indent):
-                        # Deeper nested list, skip
-                        pass
-                    else:
-                        # Non-list content or shallower level, end current list
-                        break
-
-                    j += 1
-
-                # Renumber same-level list items
-                has_changes = False
-                for idx, (line_idx, text) in enumerate(list_items, 1):
-                    new_line = f"{indent}{idx}. {text}"
-                    if lines[line_idx] != new_line:
-                        lines[line_idx] = new_line
-                        has_changes = True
-
-                if has_changes:
-                    fixes.append("Fix ordered list numbering")
-
-                # Move to next unprocessed line
-                if list_items:
-                    # Skip to after last processed list item
-                    i = list_items[-1][0] + 1
-                else:
-                    i += 1
-            else:
-                i += 1
-
-        new_content = '\n'.join(lines)
-        if new_content != content:
-            content = new_content
-
-        # MD034: Bare URL
-        # Wrap bare URLs in <>
-        if re.search(r'(?<!<)https?://[^\s<>]+(?!>)', content):
-            content = re.sub(r'(?<!<)(https?://[^\s<>]+)(?!>)', r'<\1>', content)
-            fixes.append("Fix bare URL format")
-
-        # MD040: Code block language identifier
-        # Add language identifier to code blocks without one
-        if re.search(r'^```\s*$', content, re.MULTILINE):
-            content = re.sub(r'^```\s*$', '```bash', content, flags=re.MULTILINE)
-            fixes.append("Add code block language identifier")
-
-        # Check if changes were made
-        has_changes = content != original_content
-
-        if has_changes:
-            # Write back to file
-            with open(file_path, 'w', encoding='utf-8') as f:
-                f.write(content)
-            self.fixes_applied += len(fixes)
-
-        return has_changes, fixes
+        payload = "".join(changed).encode(encoding)
+        if payload == original:
+            return False, []
+        temp_name = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=file_path.parent, prefix=".markdown-clean-", delete=False) as temp:
+                temp_name = temp.name
+                temp.write(payload)
+                temp.flush()
+                os.fsync(temp.fileno())
+            os.chmod(temp_name, file_path.stat().st_mode & 0o7777)
+            os.replace(temp_name, file_path)
+            temp_name = None
+        finally:
+            if temp_name is not None:
+                os.unlink(temp_name)
+        self.fixes_applied += 1
+        return True, ["Format safe prose and headings"]
 
     def find_markdown_files(self, directory: Path,
                            exclude_patterns: List[str] = None) -> List[Path]:

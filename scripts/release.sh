@@ -63,39 +63,24 @@ if [ "$CURRENT_VERSION" != "$VERSION" ]; then
 fi
 echo -e "  Version updated to $CURRENT_VERSION"
 
-# Step 2: Run tests (optional)
+# A release must run the complete required tests against the source tree that
+# will be built and committed. A failed or empty collection is fatal.
 echo -e "${GREEN}[2/6] Running tests...${NC}"
-read -p "Run tests before release? (y/n) " -n 1 -r
-echo
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    if command -v pytest &> /dev/null; then
-        pytest "$PROJECT_ROOT/backtrader/tests" -x -q --tb=short || {
-            echo -e "${RED}Tests failed. Abort release? (y/n)${NC}"
-            read -p "" -n 1 -r
-            echo
-            if [[ $REPLY =~ ^[Yy]$ ]]; then
-                git checkout "$VERSION_FILE"
-                exit 1
-            fi
-        }
-    else
-        echo -e "${YELLOW}pytest not found, skipping tests${NC}"
-    fi
-else
-    echo "  Skipping tests"
+PYTHON_BIN="${PYTHON:-python}"
+if ! "$PYTHON_BIN" -m pytest "$PROJECT_ROOT/tests" -x -q --tb=short; then
+    echo -e "${RED}Tests failed or were not collected; release stopped.${NC}" >&2
+    exit 1
 fi
 
 # Step 3: Build package
 echo -e "${GREEN}[3/6] Building package...${NC}"
-if command -v python &> /dev/null; then
+if command -v "$PYTHON_BIN" &> /dev/null; then
     # Clean old builds
     rm -rf "$PROJECT_ROOT/dist" "$PROJECT_ROOT/build" "$PROJECT_ROOT"/*.egg-info
     
     # Install build tools if needed
-    pip install --quiet build twine 2>/dev/null || true
-    
     # Build
-    python -m build "$PROJECT_ROOT" --outdir "$PROJECT_ROOT/dist"
+    "$PYTHON_BIN" -m build "$PROJECT_ROOT" --outdir "$PROJECT_ROOT/dist"
     
     echo -e "  Built packages:"
     ls -la "$PROJECT_ROOT/dist/"

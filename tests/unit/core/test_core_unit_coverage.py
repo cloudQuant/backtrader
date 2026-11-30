@@ -902,9 +902,6 @@ class TestExactBarsModes:
         results = cerebro.run(exactbars=-2)
         assert results[0].count > 0
 
-    @pytest.mark.skip(
-        reason="abs() of indicator chain in runonce=True crashes worker via infinite recursion in LineOwnOperation.once()"
-    )
     def test_runonce_true_with_indicator_chain(self):
         """runonce=True with indicator chain exercises once() paths."""
 

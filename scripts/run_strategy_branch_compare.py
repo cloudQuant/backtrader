@@ -842,7 +842,9 @@ def run_branch(
         strategy_dir / "trade_logger_logs",
     ]
     before_logs = snapshot_candidate_files(log_candidates)
-    original_result = snapshot_result(result_path)
+    backup_dir = None
+    backup_path = None
+    result_was_removed = False
     try:
         if not skip_install:
             install_code, install_output, install_seconds = run_command(
@@ -859,6 +861,15 @@ def run_branch(
                 return result
         else:
             result.install_returncode = None
+        # Ensure a stale pre-run result cannot be mistaken for this run's output.
+        # Retain its contents for restoration even if launching the run fails.
+        if result_path.is_symlink():
+            raise ValueError("refusing to replace a symlinked result file")
+        if result_path.exists():
+            backup_dir = Path(tempfile.mkdtemp(prefix=".result-backup-", dir=strategy_dir))
+            backup_path = backup_dir / "backtest_result.json"
+            os.replace(result_path, backup_path)
+        result_was_removed = True
         run_code, run_output, run_seconds = run_command(
             [python_exe, "-u", run_file.name, *run_args],
             cwd=strategy_dir,
@@ -868,20 +879,33 @@ def run_branch(
         result.run_returncode = run_code
         result.run_seconds = round(run_seconds, 3)
         (output_dir / "run.log").write_text(run_output, encoding="utf-8", errors="replace")
-        if result_path.exists():
+        if run_code == 0 and result_path.is_file() and not result_path.is_symlink():
             copied_result = output_dir / "backtest_result.json"
             shutil.copy2(result_path, copied_result)
             result.result_json = str(copied_result)
             result.result_hash = sha256_bytes(copied_result.read_bytes())
         if run_code != 0:
             result.error = f"run.py failed with return code {run_code}"
+        elif not result.result_json:
+            result.error = "run.py did not create backtest_result.json"
         changed = collect_changed_files(log_candidates, before_logs, output_dir)
         result.copied_logs = copy_changed_logs(changed, source_root, strategy_dir, output_dir)
         result.normalized_log_hashes = normalize_hash_copied_logs(output_dir, result.copied_logs)
         return result
     finally:
-        if source_root == main_root and not keep_result:
-            restore_result(result_path, original_result)
+        if result_was_removed:
+            restore = not keep_result or result.error or result.run_returncode != 0
+            if restore:
+                # Preserve the original inode, mode, and metadata on restoration.
+                if result_path.is_symlink() or result_path.is_file():
+                    result_path.unlink()
+                if backup_path is not None:
+                    os.replace(backup_path, result_path)
+            if backup_dir is not None:
+                # If restoration fails, leave the backup directory for recovery.
+                if backup_path.exists() and not restore:
+                    backup_path.unlink()
+                backup_dir.rmdir()
 
 
 def compare_results(results: list[BranchRunResult]) -> dict[str, Any]:

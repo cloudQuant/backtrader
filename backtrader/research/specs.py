@@ -325,7 +325,9 @@ class FactorSpec:
                 raise ResearchConfigError(
                     "field binding %s is not declared in formula_fields" % alias
                 )
-        missing = set(declared_fields) - set(frozen_fields)
+        from ._field_dependencies import active_formula_fields
+
+        missing = set(active_formula_fields(indicator, frozen_fields)) - set(frozen_fields)
         if missing:
             raise DatasetError(
                 "factor is missing explicit field bindings: %s" % sorted(missing),
@@ -378,6 +380,38 @@ class FactorSpec:
                     raise ResearchConfigError(
                         "vwap_volume derivation requires vwap/volume bindings"
                     )
+
+        # Validate the actual alias graph, not just the names of the usual
+        # vwap/volume fields. The strategy traverses this graph before the
+        # indicator is initialized, so a cycle must be rejected here.
+        visited_fields: set[str] = set()
+        visiting_fields: set[str] = set()
+
+        def validate_field_graph(alias: str) -> None:
+            if alias in visiting_fields:
+                raise ResearchConfigError("cyclic factor field binding: %s" % alias)
+            if alias in visited_fields:
+                return
+            visiting_fields.add(alias)
+            binding = frozen_fields[alias]
+            sources: tuple[Any, ...]
+            if isinstance(binding, Mapping) and binding.get("derive") == "adv":
+                sources = (binding.get("source"),)
+            elif isinstance(binding, Mapping) and binding.get("derive") == "vwap_volume":
+                sources = (binding.get("vwap"), binding.get("volume"))
+            else:
+                sources = ()
+            for source in sources:
+                if not isinstance(source, str) or source not in frozen_fields:
+                    raise ResearchConfigError(
+                        "derived field %s has no explicit source binding" % alias
+                    )
+                validate_field_graph(source)
+            visiting_fields.remove(alias)
+            visited_fields.add(alias)
+
+        for alias in frozen_fields:
+            validate_field_graph(alias)
 
         for alias, binding in frozen_fields.items():
             field_policy = frozen_policies.get(alias)
@@ -573,7 +607,7 @@ def _grid_sha256(grid: Any) -> str:
     digest = hashlib.sha256()
     digest.update(b"[")
     first = True
-    for close_time, open_time in zip(grid.index, grid["open_time"]):
+    for close_time, open_time in zip(grid.index, grid["open_time"], strict=False):
         if not first:
             digest.update(b",")
         first = False
@@ -656,7 +690,10 @@ class ResearchSpec:
         if open_times.isna().any() or open_times.tz is None:
             raise ResearchConfigError("grid open_time values must be timezone-aware UTC datetimes")
         open_times_utc = _utc_index(open_times, "grid open_time", pd)
-        if any(open_time > close_time for open_time, close_time in zip(open_times_utc, index)):
+        if any(
+            open_time > close_time
+            for open_time, close_time in zip(open_times_utc, index, strict=False)
+        ):
             raise ResearchConfigError("grid open_time must not follow its close_time")
         grid_copy["open_time"] = open_times_utc
 

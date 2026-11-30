@@ -10,7 +10,7 @@ Options:
     --processes N       Number of parallel processes (default: 7)
     --strategies LIST   Comma-separated strategy numbers or 'all' (default: all)
     --verbose          Show detailed output for each strategy
-    --discover         Auto-discover all strategies from tests/strategies folder
+    --discover         Auto-discover all strategies from tests/functional/strategies
 """
 
 import argparse
@@ -51,10 +51,14 @@ def discover_test_functions(file_path: str) -> List[str]:
         with open(file_path, "r", encoding="utf-8") as f:
             tree = ast.parse(f.read(), filename=file_path)
         
-        for node in ast.walk(tree):
-            if isinstance(node, ast.FunctionDef):
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 if node.name.startswith("test_"):
                     test_functions.append(node.name)
+            elif isinstance(node, ast.ClassDef) and node.name.startswith("Test"):
+                for method in node.body:
+                    if isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)) and method.name.startswith("test_"):
+                        test_functions.append(f"{node.name}::{method.name}")
     except Exception as e:
         print(f"Warning: Could not parse {file_path}: {e}")
     
@@ -72,35 +76,20 @@ def discover_strategies(strategies_dir: str = None) -> Dict[int, Tuple[str, str]
         Dictionary mapping strategy ID to (module_path, test_function_name)
     """
     if strategies_dir is None:
-        strategies_dir = os.path.join(PROJECT_ROOT, "tests", "strategies")
-    
+        strategies_dir = os.path.join(PROJECT_ROOT, "tests", "functional", "strategies")
+
     configs = {}
-    
-    # Find all test_*.py files
-    pattern = os.path.join(strategies_dir, "test_*.py")
-    test_files = sorted(glob.glob(pattern))
-    
-    for file_path in test_files:
-        filename = os.path.basename(file_path)
-        
-        # Extract strategy number from filename (e.g., test_01_xxx.py -> 1)
-        match = re.match(r"test_(\d+)_.*\.py", filename)
-        if not match:
-            continue
-        
-        strategy_id = int(match.group(1))
-        
-        # Convert file path to module path
-        rel_path = os.path.relpath(file_path, PROJECT_ROOT)
-        module_path = rel_path.replace(os.sep, ".").replace(".py", "")
-        
-        # Discover test functions in this file
+    pattern = os.path.join(strategies_dir, "**", "test_*.py")
+    for file_path in sorted(glob.glob(pattern, recursive=True)):
         test_functions = discover_test_functions(file_path)
-        
         if test_functions:
-            # Use the first test function found
-            configs[strategy_id] = (module_path, test_functions[0])
-    
+            # Sequential IDs remain unique even when categories reuse filenames.
+            # Keep a file path rather than a dotted module name to avoid import
+            # collisions in independently named strategy directories.
+            strategy_id = len(configs) + 1
+            rel_path = os.path.relpath(file_path, PROJECT_ROOT)
+            configs[strategy_id] = (rel_path, test_functions[0])
+
     return configs
 
 
@@ -152,27 +141,36 @@ def profile_single_strategy(args: Tuple[int, str, str]) -> Tuple[int, Optional[D
     start_time = time.time()
     
     try:
-        # Convert module path to file path and load directly
-        file_path = os.path.join(project_root, module_path.replace('.', os.sep) + '.py')
-        
-        # Load module from file path
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(module_path, file_path)
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[module_path] = module
-        spec.loader.exec_module(module)
-        
-        test_func = getattr(module, func_name)
-        
-        # Run with profiling
-        profiler.enable()
-        try:
-            # Try to call with main=False first (for original tests)
-            test_func(main=False)
-        except TypeError:
-            # If that fails, call without arguments
-            test_func()
-        profiler.disable()
+        # pytest handles fixtures and expands parametrized cases; calling the
+        # Python function directly bypasses both and can misreport success.
+        import pytest
+
+        file_path = os.path.join(project_root, module_path)
+        class ProfileCalls:
+            def __init__(self):
+                self.passed_calls = 0
+
+            def pytest_runtest_logreport(self, report):
+                if report.when == "call" and report.passed:
+                    self.passed_calls += 1
+
+            @pytest.hookimpl(wrapper=True)
+            def pytest_runtest_call(self, item):
+                profiler.enable()
+                try:
+                    return (yield)
+                finally:
+                    profiler.disable()
+
+        profile_calls = ProfileCalls()
+        result = pytest.main(
+            [f"{file_path}::{func_name}", "-q", "--rootdir", project_root],
+            plugins=[profile_calls],
+        )
+        if result != pytest.ExitCode.OK:
+            raise RuntimeError(f"pytest returned exit code {int(result)}")
+        if not profile_calls.passed_calls:
+            raise RuntimeError("no test cases ran successfully")
         
         end_time = time.time()
         execution_time = end_time - start_time
@@ -508,10 +506,14 @@ def main():
     print("=" * 70)
     
     # Auto-discover strategies
-    print("\nDiscovering strategies from tests/strategies/...")
+    print("\nDiscovering strategies from tests/functional/strategies/...")
     STRATEGY_CONFIGS = discover_strategies()
     print(f"Found {len(STRATEGY_CONFIGS)} strategy test files")
     
+    if not STRATEGY_CONFIGS:
+        print("Error: no strategy test files discovered", file=sys.stderr)
+        return 1
+
     # List mode - just show discovered strategies and exit
     if args.list:
         print("\nDiscovered Strategies:")
@@ -618,7 +620,7 @@ def main():
         traceback.print_exc()
         return 1
     
-    return 0
+    return 1 if aggregated['failed'] else 0
 
 
 if __name__ == "__main__":

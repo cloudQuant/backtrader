@@ -1,0 +1,64 @@
+{
+  "group": "research",
+  "files": [
+    "backtrader/research/_field_dependencies.py",
+    "backtrader/research/alpha101/_metadata.py",
+    "backtrader/research/factor_indicator.py",
+    "backtrader/research/factor_report.py",
+    "backtrader/research/live_cohort.py",
+    "backtrader/research/panel.py",
+    "backtrader/research/specs.py",
+    "backtrader/strategies/factor_strategy.py",
+    "tests/iteration78/test_research.py",
+    "tests/iteration78/test_research_adv_matrix.py"
+  ],
+  "findings": {
+    "F78-30": "Validate exact universe matrix keys and boolean values before pivot; explicit invalid/missing/duplicate errors.",
+    "F78-31": "Select source fields based on chosen ADV derivation; reject missing/cyclic derivation graph at FactorSpec construction. All 45 factors run direct vs derived in native and build, but workspace not frozen.",
+    "F78-139": "Mask factor at universe time; keep entire prices for labels; tested against actual fincore prepared data with independent pool filtering.",
+    "F78-140": "Add availability to same-role signature for both pending and already delivered duplicate; preserve history/live role overlap semantics."
+  },
+  "checks": [
+    {
+      "log": "/tmp/iteration78-implementation/research-new.log",
+      "result": "23 passed",
+      "scope": "new focused tests after implementation, before test-only black formatting"
+    },
+    {
+      "log": "/tmp/iteration78-implementation/research-tests.log",
+      "result": "88 passed",
+      "scope": "new tests at earlier 19-test revision + existing CSV/report/live cohort tests"
+    },
+    {
+      "log": "/tmp/iteration78-implementation/research-compat.log",
+      "result": "101 passed",
+      "scope": "factor build expression, research inputs, contracts, alpha dependency registry and formula membership"
+    },
+    {
+      "log": "/tmp/iteration78-implementation/research-graph-tests.log",
+      "result": "34 passed",
+      "scope": "new research regressions plus existing live factor PIT slice; unknown derivation and cycles rejected at FactorSpec construction"
+    },
+    {
+      "log": "/tmp/iteration78-implementation/research-adv-matrix.log",
+      "result": "18 passed",
+      "scope": "45 Alpha101 ADV factors, native and build, direct precomputed versus derived source, no dollar_volume column in direct run; not a frozen candidate while other workers modify alpha files"
+    },
+    {
+      "log": "/tmp/iteration78-implementation/research-mypy.log",
+      "result": "0 errors in two files",
+      "scope": "_field_dependencies and specs with follow-imports=silent"
+    },
+    {
+      "log": "/tmp/iteration78-implementation/research-mypy-full.log",
+      "result": "FAIL: 23 errors in 7 other modules",
+      "scope": "full import graph, reported to quality owner"
+    }
+  ],
+  "limitations": [
+    "pytest plugin autoload disabled; emitted unknown asyncio_default_fixture_loop_scope warning; tests do not require asyncio.",
+    "Lookback remains declared conservative upper bound for direct ADV and may suppress early otherwise computable values after missing direct inputs; no formula-wide per-source minimum contract established.",
+    "No live provider, Windows, published wheel or candidate-wide acceptance performed.",
+    "45-factor parity is a non-frozen working-tree run; repeat on final candidate. Only Alpha028 has separate independent numeric oracle; parity test addresses binding changes, not validation of all Alpha101 formulas."
+  ]
+}

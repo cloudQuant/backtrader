@@ -314,9 +314,12 @@ class ClassDependencyAnalyzer(ast.NodeVisitor):
 
         # Parse metaclass
         metaclass = None
-        if hasattr(node, "metaclass") and node.metaclass:
-            metaclass = self._get_name(node.metaclass)
+        meta_value = next((kw.value for kw in node.keywords if kw.arg == "metaclass"), None)
+        if meta_value is not None:
+            metaclass = self._get_name(meta_value)
             if metaclass:
+                head, sep, tail = metaclass.partition(".")
+                metaclass = self.imports.get(head, head) + (sep + tail if sep else "")
                 self.dependencies.append(
                     DependencyEdge(
                         source=class_name,
@@ -331,7 +334,7 @@ class ClassDependencyAnalyzer(ast.NodeVisitor):
         has_metaprogramming = False
         metaprogramming_types = []
 
-        if metaclass and metaclass in self.known_metaclasses:
+        if metaclass:
             has_metaprogramming = True
             metaprogramming_types.append(f"metaclass:{metaclass}")
 

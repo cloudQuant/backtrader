@@ -264,19 +264,42 @@ class DeepDocsReorganizer:
         zh_cn_path = self.docs_root / 'source/locales/zh_CN'
         
         if zh_path.exists() and zh_cn_path.exists():
-            # Merge zh → zh_CN
-            for item in zh_path.rglob('*'):
-                if item.is_file():
-                    rel_path = item.relative_to(zh_path)
-                    dest_file = zh_cn_path / rel_path
-                    if not dest_file.exists():
-                        dest_file.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.move(str(item), str(dest_file))
-            
-            # Remove zh
-            shutil.rmtree(str(zh_path))
-            print(f"✓ Merged: source/locales/zh → source/locales/zh_CN")
-    
+            # Preserve conflicting paths and report failure without discarding any
+            # files. Identical duplicates may safely be removed after comparison.
+            conflicts = []
+            for item in sorted(zh_path.rglob('*')):
+                if item.is_symlink():
+                    conflicts.append(item)
+                    continue
+                if not item.is_file():
+                    continue
+                rel_path = item.relative_to(zh_path)
+                dest_file = zh_cn_path / rel_path
+                if any((zh_cn_path / parent).is_symlink() for parent in rel_path.parents):
+                    conflicts.append(item)
+                    continue
+                if dest_file.exists() or dest_file.is_symlink():
+                    if dest_file.is_symlink() or not dest_file.is_file():
+                        conflicts.append(item)
+                    elif item.read_bytes() == dest_file.read_bytes():
+                        item.unlink()
+                    else:
+                        conflicts.append(item)
+                    continue
+                dest_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(item), str(dest_file))
+
+            for directory in sorted((p for p in zh_path.rglob('*') if p.is_dir() and not p.is_symlink()), key=lambda p: len(p.parts), reverse=True):
+                try:
+                    directory.rmdir()
+                except OSError:
+                    pass
+            if conflicts:
+                paths = ', '.join(str(p.relative_to(zh_path)) for p in conflicts)
+                raise RuntimeError(f"Translation conflicts preserved in {zh_path}: {paths}")
+            zh_path.rmdir()
+            print("✓ Merged: source/locales/zh → source/locales/zh_CN")
+
     def phase7_final_cleanup(self):
         """Final cleanup of empty directories."""
         print("\n" + "="*60)

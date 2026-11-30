@@ -212,11 +212,13 @@ class _ChannelRuntime:
         )
         self._options = options
         self._lock = threading.Lock()
+        self._shutdown_lock = threading.Lock()
         self._stop = threading.Event()
         self._worker = None
-        # Message currently being sent; lets the shutdown drain re-send it if the
-        # daemon worker froze after dequeueing it.
+        # The current message remains owned by the worker until it has exited.
         self._inflight = None
+        # Distinct from in-flight: dequeued after stop and definitely unsent.
+        self._handoff = None
         self._stats = {
             "sent": 0,
             "failed": 0,
@@ -249,6 +251,15 @@ class _ChannelRuntime:
         Returns:
             int: Number of queued messages discarded.
         """
+        deadline = time.monotonic() + max(0.0, timeout)
+        if not self._shutdown_lock.acquire(timeout=max(0.0, timeout)):
+            return 0
+        try:
+            return self._stop_locked(deadline)
+        finally:
+            self._shutdown_lock.release()
+
+    def _stop_locked(self, deadline):
         discarded = self.drain()
         self._stop.set()
         try:
@@ -256,10 +267,13 @@ class _ChannelRuntime:
         except queue.Full:  # pragma: no cover - drain() just emptied the queue
             pass
         if self._worker is not None:
-            self._worker.join(timeout)
+            self._worker.join(max(0.0, deadline - time.monotonic()))
+            if self._worker.is_alive():
+                # The transport may still complete; its result is not a drop.
+                return discarded
             self._worker = None
-        inflight, self._inflight = self._inflight, None
-        if inflight is not None:
+        handoff, self._handoff = self._handoff, None
+        if handoff is not None:
             self.count("dropped")
             discarded += 1
         return discarded
@@ -296,7 +310,7 @@ class _ChannelRuntime:
                     # drain (or for stop(), which counts it as dropped); returning
                     # here would lose it silently.
                     if item is not None:
-                        self._inflight = item
+                        self._handoff = item
                     return
                 self._log_outcome(self._process(item))
             finally:
@@ -305,10 +319,8 @@ class _ChannelRuntime:
     def _process(self, notification, timeout=None):
         """Deliver one message, absorbing every failure.
 
-        The notification is published as "in flight" while being sent so the
-        interpreter-shutdown drain can re-send it: a daemon worker may already
-        have dequeued a message and then be frozen by interpreter finalization,
-        which would otherwise lose that one message even though the queue drained.
+        The in-flight message belongs exclusively to this sender until it
+        completes; a shutdown drain cannot infer that it was not delivered.
 
         Args:
             notification: Message to deliver.
@@ -573,9 +585,9 @@ class _ChannelRuntime:
     def deliver_pending(self, deadline):
         """Send still-queued messages inline, skipping waits (shutdown path).
 
-        Sets the stop flag first so rate-limit and retry waits return
-        immediately: at interpreter exit nothing may block, and the daemon
-        worker is already unable to run.
+        The worker retains ownership of any in-flight delivery until it exits.
+        If it cannot be joined before the deadline, leave both the in-flight
+        and queued messages untouched rather than delivering them concurrently.
 
         Args:
             deadline: ``time.monotonic()`` value after which sending stops.
@@ -583,22 +595,40 @@ class _ChannelRuntime:
         Returns:
             int: Number of messages sent.
         """
+        if not self._shutdown_lock.acquire(timeout=max(0.0, deadline - time.monotonic())):
+            return 0
+        try:
+            return self._deliver_pending_locked(deadline)
+        finally:
+            self._shutdown_lock.release()
+
+    def _deliver_pending_locked(self, deadline):
         self._stop.set()
         try:
             self.queue.put_nowait(_SENTINEL)
         except queue.Full:  # pragma: no cover - drain below reclaims room
             pass
-        worker, self._worker = self._worker, None
+        worker = self._worker
         if worker is not None:
-            # Retire the worker before sending inline: two senders racing on one
-            # queue would otherwise duplicate or strand messages.
-            worker.join(max(0.0, min(1.0, deadline - time.monotonic())))
+            worker.join(max(0.0, deadline - time.monotonic()))
+            if worker.is_alive():
+                return 0
+            self._worker = None
+        # An abnormal dead worker may leave an indeterminate send. Never
+        # overwrite its ownership marker or continue delivery as if it failed.
+        if self._inflight is not None:
+            return 0
         sent = 0
-        inflight = self._inflight
-        self._inflight = None
-        if inflight is not None:
-            self._log_outcome(self._process(inflight))
+        handoff = self._handoff
+        self._handoff = None
+        if handoff is not None and time.monotonic() < deadline:
+            remaining = max(0.0, deadline - time.monotonic())
+            self._log_outcome(
+                self._process(handoff, timeout=min(self._options["request_timeout"], remaining))
+            )
             sent += 1
+        elif handoff is not None:
+            self._handoff = handoff
         while time.monotonic() < deadline:
             try:
                 item = self.queue.get_nowait()
@@ -607,7 +637,10 @@ class _ChannelRuntime:
             self.queue.task_done()
             if item is _SENTINEL:
                 continue
-            self._log_outcome(self._process(item))
+            remaining = max(0.0, deadline - time.monotonic())
+            self._log_outcome(
+                self._process(item, timeout=min(self._options["request_timeout"], remaining))
+            )
             sent += 1
         return sent
 
@@ -788,9 +821,7 @@ class Notifier:
                 # must not reserve a key for a message it did not accept.
                 with self._lock:
                     checked_at = time.monotonic()
-                    if self._is_deduped(
-                        runtime, notification, record=False, now=checked_at
-                    ):
+                    if self._is_deduped(runtime, notification, record=False, now=checked_at):
                         outcome = ChannelOutcome(
                             channel=runtime.name,
                             ok=False,
@@ -904,15 +935,14 @@ class Notifier:
     def drain_and_deliver(self, timeout=5.0):
         """Deliver whatever is still queued, on the calling thread.
 
-        Used by the interpreter-shutdown hook: CPython stops daemon worker
-        threads before ``atexit`` callbacks run, so waiting for the workers
-        (``flush``) would idle until the timeout and then drop the messages.
-        Sending inline is the only thing that can still deliver at shutdown.
-        Rate-limit and retry waits are skipped, so a throttled channel cannot
-        hang process exit.
+        Used by the interpreter-shutdown hook. A message whose send is still
+        in flight remains with its worker, since delivery may have succeeded.
+        Once the worker exits, known unsent queued messages are sent inline.
+        Rate-limit and retry waits are skipped.
 
         Args:
-            timeout: Total seconds available for the inline sends.
+            timeout: Total seconds available to wait for workers and begin
+                inline sends. A transport must honor its own request timeout.
 
         Returns:
             int: Number of messages sent inline.

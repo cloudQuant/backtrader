@@ -83,8 +83,7 @@ class _FactorGroupInstances:
             ),
             "full_trace_captured": bool(by_group)
             and all(
-                item["diagnostic_kind"] == "captured_offline_trace"
-                for item in by_group.values()
+                item["diagnostic_kind"] == "captured_offline_trace" for item in by_group.values()
             ),
             "samples_complete": not any(truncation_summary.values()),
             "call_count": sum(item["call_count"] for item in by_group.values()),
@@ -133,8 +132,7 @@ class _FactorGroupInstances:
                 item["expected_coverage_count"] for item in by_group.values()
             ),
             "expected_coverage_times_sample": tuple(
-                (group, item["expected_coverage_times_sample"])
-                for group, item in by_group.items()
+                (group, item["expected_coverage_times_sample"]) for group, item in by_group.items()
             ),
             "expected_coverage_times_sample_source": "per_group_validated_grid_samples",
             "group_diagnostics": by_group,
@@ -195,7 +193,7 @@ class FactorStrategy(Strategy):
         if len(set(self._data_names)) != len(self._data_names):
             raise ResearchConfigError("FactorStrategy feed names must be unique")
         self._validate_clocks()
-        target_data = dict(zip(self._data_names, self.datas))
+        target_data = dict(zip(self._data_names, self.datas, strict=False))
         missing = set(self._research.targets) - set(target_data)
         if missing:
             raise DatasetError(
@@ -205,7 +203,8 @@ class FactorStrategy(Strategy):
             )
         self._target_datas = tuple(target_data[name] for name in self._research.targets)
         self._asset_by_target_data_id = {
-            id(data): asset for asset, data in zip(self._research.targets, self._target_datas)
+            id(data): asset
+            for asset, data in zip(self._research.targets, self._target_datas, strict=False)
         }
 
         self._factor_specs_by_name: Mapping[str, FactorSpec] = normalize_factor_specs(
@@ -401,7 +400,12 @@ class FactorStrategy(Strategy):
             )
 
     def _validate_bindings(self, spec: FactorSpec) -> None:
+        from ..research._field_dependencies import active_formula_fields
+
+        active = set(active_formula_fields(spec.indicator, spec.field_bindings))
         for alias, binding in spec.field_bindings.items():
+            if alias not in active:
+                continue
             if isinstance(binding, str):
                 source = binding
             elif isinstance(binding, Mapping):
@@ -476,7 +480,7 @@ class FactorStrategy(Strategy):
         research = self._research
         in_research = research.start.to_pydatetime() <= current <= research.end.to_pydatetime()
         use_numeric_date_hint = type(self) is FactorStrategy
-        for asset, data in zip(research.targets, self._target_datas):
+        for asset, data in zip(research.targets, self._target_datas, strict=False):
             present = self._feed_present(data, self._grid_cursor)
             if use_numeric_date_hint:
                 feed_time = self._current_feed_time(data, current_num, current)
@@ -517,6 +521,10 @@ class FactorStrategy(Strategy):
         present bar whose declared input value is non-finite does the same.
         Per-field cumulative presence counts answer each query in constant
         time without rebuilding the deleted per-cell availability table.
+
+        The declared factor lookback is a conservative bound for every
+        selected source. Supplying a precomputed ADV does not shorten this
+        bound, even when its mathematical minimum input history is shorter.
         """
         lookback = spec.lookback_h
         if cursor < lookback:
@@ -706,7 +714,7 @@ class FactorStrategy(Strategy):
         opens: Dict[str, Any] = {}
         closes: Dict[str, Any] = {}
         complete = True
-        for asset, data in zip(targets, self._target_datas):
+        for asset, data in zip(targets, self._target_datas, strict=False):
             metadata = _alignment_metadata(data)
             values = metadata.get("prices_open") if isinstance(metadata, Mapping) else None
             if values is None or len(values) != len(grid):
@@ -851,9 +859,7 @@ class FactorStrategy(Strategy):
         graphs: Dict[int, Tuple[Tuple[FactorIndicator, ...], Tuple[Tuple[Any, Any], ...]]] = {}
         expected_parents: Dict[int, int] = {}
         nested_ids = set()
-        parent_children: Dict[
-            int, Tuple[Any, Dict[int, Tuple[Any, int]], int]
-        ] = {}
+        parent_children: Dict[int, Tuple[Any, Dict[int, Tuple[Any, int]], int]] = {}
         objects: Dict[int, Tuple[Any, bool]] = {}
         duplicate_parent = False
 
@@ -925,10 +931,12 @@ class FactorStrategy(Strategy):
                 for root in instances:
                     root_count += 1
                     root_id = id(root)
-                    if (
-                        self._factor_validation_root_by_id.get(root_id) is not root
-                        or self._factor_graphs.get(root_id)
-                        is not self._factor_validation_graphs.get(root_id)
+                    if self._factor_validation_root_by_id.get(
+                        root_id
+                    ) is not root or self._factor_graphs.get(
+                        root_id
+                    ) is not self._factor_validation_graphs.get(
+                        root_id
                     ):
                         raise RuntimeError("research factor graph changed during collection")
                     root_occurrences = host_counts.get(root_id, 0) + 1
@@ -1006,7 +1014,9 @@ class FactorStrategy(Strategy):
                     if parent_id in visited:
                         continue
                     visited.add(parent_id)
-                    for children in getattr(parent, "_lineiterators", _EMPTY_LINEITERATORS).values():
+                    for children in getattr(
+                        parent, "_lineiterators", _EMPTY_LINEITERATORS
+                    ).values():
                         for child in children:
                             child_id = id(child)
                             if child_id in expected_parents:
@@ -1026,7 +1036,9 @@ class FactorStrategy(Strategy):
                     if parent_id in visited:
                         continue
                     visited.add(parent_id)
-                    for children in getattr(parent, "_lineiterators", _EMPTY_LINEITERATORS).values():
+                    for children in getattr(
+                        parent, "_lineiterators", _EMPTY_LINEITERATORS
+                    ).values():
                         for child in children:
                             child_id = id(child)
                             if child_id in expected_parents:
@@ -1088,7 +1100,9 @@ def _input_sources(spec: FactorSpec) -> Tuple[Tuple[str, str], ...]:
     """Map declared formula fields to their qualified feed and column."""
     bindings = spec.field_bindings
     sources: List[Tuple[str, str]] = []
-    for alias in tuple(getattr(spec.indicator, "formula_fields", ())):
+    from ..research._field_dependencies import active_formula_fields
+
+    for alias in active_formula_fields(spec.indicator, bindings):
         binding = bindings.get(alias)
         sources.extend(_source_aliases(alias, binding, bindings))
     return tuple(dict.fromkeys(sources))

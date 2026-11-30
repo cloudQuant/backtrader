@@ -30,6 +30,7 @@ TEST_PATH="tests"
 TEST_PATH_SPECIFIED=0
 VERBOSE=""
 FILTER=""
+FILTER_ARGS=()
 IGNORE_ARGS=()
 
 # Parse command line arguments
@@ -38,7 +39,7 @@ while getopts "n:t:p:k:vh" opt; do
         n) WORKERS="$OPTARG" ;;
         t) TIMEOUT="$OPTARG" ;;
         p) TEST_PATH="$OPTARG"; TEST_PATH_SPECIFIED=1 ;;
-        k) FILTER="-k $OPTARG" ;;
+        k) FILTER="$OPTARG"; FILTER_ARGS=(-k "$OPTARG") ;;
         v) VERBOSE="-v" ;;
         h)
             head -15 "$0" | tail -12
@@ -84,7 +85,7 @@ START_TIME=$(date +%s)
     -q \
     "${IGNORE_ARGS[@]}" \
     $VERBOSE \
-    $FILTER 2>&1 | tee "$TEMP_OUTPUT"
+    "${FILTER_ARGS[@]}" 2>&1 | tee "$TEMP_OUTPUT"
 
 EXIT_CODE=${PIPESTATUS[0]}
 END_TIME=$(date +%s)

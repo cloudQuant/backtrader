@@ -394,9 +394,9 @@ class FactorPanel:
             universe.rename(columns={"close_time": "time"}).to_csv(
                 staging / "universe.csv", index=False
             )
-            pd.DataFrame(
-                {"asset": list(self.groups), "group": list(self.groups.values())}
-            ).to_csv(staging / "groups.csv", index=False)
+            pd.DataFrame({"asset": list(self.groups), "group": list(self.groups.values())}).to_csv(
+                staging / "groups.csv", index=False
+            )
             os.rename(staging, target)
         except BaseException:
             shutil.rmtree(staging, ignore_errors=True)
@@ -440,9 +440,7 @@ class FactorPanel:
         grid_frame = grid_frame.set_index("close_time")
         grid_frame.index.name = "close_time"
 
-        long = pd.read_csv(
-            root / "factors.csv", dtype={"asset": str}, float_precision="round_trip"
-        )
+        long = pd.read_csv(root / "factors.csv", dtype={"asset": str}, float_precision="round_trip")
         required = {"time", "asset", "factor", "value"}
         if not required.issubset(long.columns):
             raise DatasetError("factors.csv requires time/asset/factor/value columns")
@@ -486,7 +484,7 @@ class FactorPanel:
             grid=grid_frame,
             prices_open=_read_wide(root / "prices_open.csv", targets, pd),
             prices_close=_read_wide(root / "prices_close.csv", targets, pd),
-            universe=_read_universe(root / "universe.csv", targets, pd),
+            universe=_read_universe(root / "universe.csv", targets, study_index, pd),
             groups=groups if groups is not None else _read_groups(root / "groups.csv", pd),
             start=start,
             end=end,
@@ -496,15 +494,12 @@ class FactorPanel:
         )
 
     def __repr__(self) -> str:  # pragma: no cover - diagnostics helper
-        return (
-            "FactorPanel(factors=%d, targets=%d, grid=%d, start=%s, end=%s)"
-            % (
-                len(self.factor_order),
-                len(self.target_order),
-                len(self.grid),
-                self.start,
-                self.end,
-            )
+        return "FactorPanel(factors=%d, targets=%d, grid=%d, start=%s, end=%s)" % (
+            len(self.factor_order),
+            len(self.target_order),
+            len(self.grid),
+            self.start,
+            self.end,
         )
 
 
@@ -527,19 +522,29 @@ def _read_wide(path: Path, columns: Sequence[str], pd: Any) -> Any:
     return frame.loc[:, list(columns)].astype("float64")
 
 
-def _read_universe(path: Path, columns: Sequence[str], pd: Any) -> Any:
-    frame = pd.read_csv(path, dtype={"asset": str}, float_precision="round_trip")
+def _read_universe(path: Path, columns: Sequence[str], index: Any, pd: Any) -> Any:
+    frame = pd.read_csv(path, dtype={"asset": str, "universe": str})
     required = {"time", "asset", "universe"}
     if not required.issubset(frame.columns):
         raise DatasetError("universe.csv requires time/asset/universe columns")
     frame["time"] = pd.to_datetime(frame["time"], utc=True)
+    if frame.duplicated(["time", "asset"]).any():
+        raise DatasetError("universe.csv contains duplicate (time, asset) keys")
+    expected = pd.MultiIndex.from_product([index, list(columns)], names=("time", "asset"))
+    keys = pd.MultiIndex.from_frame(frame[["time", "asset"]])
+    if len(keys) != len(expected) or set(keys) != set(expected):
+        raise DatasetError("universe.csv must cover exactly the study window x targets")
+    values = frame["universe"].str.strip().str.lower().map({"true": True, "false": False})
+    if values.isna().any():
+        raise DatasetError("universe.csv must contain non-missing boolean values")
+    frame["universe"] = values.astype(bool)
     wide = frame.pivot(index="time", columns="asset", values="universe")
     wide.index.name = "close_time"
     wide.columns.name = None
     missing = [name for name in columns if name not in wide.columns]
     if missing:
         raise DatasetError("universe.csv is missing target columns")
-    return wide.loc[:, list(columns)].astype(bool)
+    return wide.reindex(index=index, columns=list(columns)).astype(bool)
 
 
 def _read_groups(path: Path, pd: Any) -> Dict[str, str]:

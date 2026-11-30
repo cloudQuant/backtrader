@@ -190,30 +190,50 @@ def tzparse(tz):
 
 
 def Localizer(tz):
-    """Add a localize method to a timezone object.
+    """Provide a localize method without mutating the timezone object.
 
-    This function adds a localize method to tz objects that don't
-    have one, allowing consistent timezone localization across
-    different timezone implementations.
+    A wrapper provides a localize method when the timezone does not have one,
+    allowing consistent localization across timezone implementations.
 
     Args:
-        tz: Timezone object to add localize method to.
+        tz: Timezone object to adapt.
 
     Returns:
-        The same timezone object with a localize method added.
+        The original timezone if it supports localization, otherwise a wrapper.
     """
-    # This function adds a localize method to tz, this localize method adds timezone info to dt
-    # tzparse and Localizer are mainly for handling different timezones during live trading
-    import types
+    if tz is None or hasattr(tz, "localize"):
+        return tz
+    return _Localizer(tz)
+
+
+class _Localizer(datetime.tzinfo):
+    """Adapt standard ``tzinfo`` implementations to the pytz-style API."""
+
+    def __init__(self, tz):
+        self._tz = tz
+
+    def __reduce__(self):
+        return type(self), (self._tz,)
 
     def localize(self, dt):
-        return dt.replace(tzinfo=self)
+        return dt.replace(tzinfo=self._tz)
 
-    if tz is not None and not hasattr(tz, "localize"):
-        # patch the tz instance with a bound method
-        tz.localize = types.MethodType(localize, tz)
+    def _delegate(self, dt):
+        return None if dt is None else dt.replace(tzinfo=self._tz)
 
-    return tz
+    def utcoffset(self, dt):
+        return self._tz.utcoffset(self._delegate(dt))
+
+    def dst(self, dt):
+        return self._tz.dst(self._delegate(dt))
+
+    def tzname(self, dt):
+        return self._tz.tzname(self._delegate(dt))
+
+    def fromutc(self, dt):
+        if dt.tzinfo is not self:
+            raise ValueError("fromutc: dt.tzinfo is not self")
+        return self._tz.fromutc(dt.replace(tzinfo=self._tz)).replace(tzinfo=self)
 
 
 # A UTC class, same as the one in the Python Docs

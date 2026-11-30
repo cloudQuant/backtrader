@@ -47,6 +47,14 @@ def native_alpha(cls: _FactorClass) -> _FactorClass:
         raise ValueError("native factor must define an operator profile")
 
     formula_fields = _field_tuple(getattr(cls, "formula_fields", None), "formula_fields")
+    # dollar_volume is a source of a derived ADV, not an input to Alpha101's
+    # formula when the caller supplies the precomputed ADV line directly.
+    if (
+        "dollar_volume" in formula_fields
+        and "dollar_volume" not in expression
+        and any(field.startswith("adv") and field[3:].isdigit() for field in formula_fields)
+    ):
+        setattr(cls, "_factor_optional_derivation_fields", ("dollar_volume",))
 
     input_policy = getattr(cls, "input_policy", DEFAULT_INPUT_POLICY)
     if not isinstance(input_policy, str) or not input_policy:

@@ -20,7 +20,6 @@ from ..lineseries import Lines
 from ..utils import num2date
 from ..errors import ResearchConfigError, FactorComputationContext
 
-
 _FACTOR_ONCE_FEED_ADVANCE = AbstractDataBase.advance
 _FACTOR_ONCE_FEED_TICK_NULLIFY = AbstractDataBase._tick_nullify
 _FACTOR_ONCE_FEED_TICK_FILL = AbstractDataBase._tick_fill
@@ -324,7 +323,7 @@ class FactorIndicator(Indicator):
         for index, data in enumerate(output_datas):
             self._factor_target_index_by_id.setdefault(id(data), index)
         self.outputs: Dict[Any, _OutputLines] = {}
-        for data, names in zip(output_datas, output_names):
+        for data, names in zip(output_datas, output_names, strict=True):
             feed_lines: Dict[str, Any] = {}
             for template, alias in names:
                 line = getattr(self.lines, alias)
@@ -372,7 +371,11 @@ class FactorIndicator(Indicator):
 
         # Register every declared input before the engine starts scheduling
         # siblings.
-        for alias in tuple(getattr(self.__class__, "formula_fields", ())):
+        from ._field_dependencies import active_formula_fields
+
+        for alias in active_formula_fields(
+            self.__class__, self._factor_runtime.get("field_bindings", {})
+        ):
             self.field_lines(alias)
 
         if selected_mode == "build":
@@ -470,7 +473,7 @@ class FactorIndicator(Indicator):
             raise NotImplementedError("concrete factor classes must implement next()")
         self._record_factor_call()
         template = self._factor_template_names()[0]
-        for data, result in zip(self._factor_target_datas, self._result_lines):
+        for data, result in zip(self._factor_target_datas, self._result_lines, strict=False):
             self.outputs[data][template][0] = result[0]
 
     def _initialize_expression(self) -> None:
@@ -584,6 +587,10 @@ class FactorIndicator(Indicator):
         native_field_bindings = {
             alias: "feed:target:%s" % alias for alias in tuple(getattr(cls, "formula_fields", ()))
         }
+        from ._field_dependencies import active_formula_fields
+
+        active = active_formula_fields(cls, native_field_bindings)
+        native_field_bindings = {alias: native_field_bindings[alias] for alias in active}
         return cls._bind_for_research(
             *datas,
             output_datas=datas,
@@ -691,7 +698,7 @@ class FactorIndicator(Indicator):
             for index in range(len(targets))
         )
         concrete_lines = tuple(alias for item in output_names for _, alias in item)
-        asset_by_data_id = {id(data): name for data, name in zip(targets, names)}
+        asset_by_data_id = {id(data): name for data, name in zip(targets, names, strict=False)}
         input_datas = tuple(available_datas) if available_datas is not None else tuple(datas)
         runtime = {
             "asset_names": names,
@@ -751,7 +758,15 @@ class FactorIndicator(Indicator):
             bound_attributes,
         )
         if context is not None:
-            cls._validate_bound_sources(context, input_datas, targets, field_bindings)
+            from ._field_dependencies import active_formula_fields
+
+            active = active_formula_fields(cls, field_bindings)
+            cls._validate_bound_sources(
+                context,
+                input_datas,
+                targets,
+                {alias: field_bindings[alias] for alias in active if alias in field_bindings},
+            )
             previous_phase = context.phase
             context.phase = "init"
         else:
@@ -779,7 +794,7 @@ class FactorIndicator(Indicator):
                 "factor __init__ must call super().__init__() before creating child indicators"
             )
         if len(instance.datas) != len(datas) or any(
-            actual is not expected for actual, expected in zip(instance.datas, datas)
+            actual is not expected for actual, expected in zip(instance.datas, datas, strict=False)
         ):
             raise RuntimeError("Backtrader did not bind the requested factor feeds")
         if set(instance.outputs) != set(targets):
@@ -891,9 +906,7 @@ class FactorIndicator(Indicator):
                 current_grid = node._factor_grid
                 if current_grid is not None and current_grid is not grid:
                     if current_grid != grid:
-                        raise RuntimeError(
-                            "factor grid is already bound to a different sequence"
-                        )
+                        raise RuntimeError("factor grid is already bound to a different sequence")
                 node._factor_grid = grid
 
             for children in getattr(node, "_lineiterators", {}).values():
@@ -979,11 +992,7 @@ class FactorIndicator(Indicator):
             else ()
         )
         expected_coverage_sample = (
-            tuple(
-                grid[
-                    max(0, coverage_count - _FACTOR_DIAGNOSTIC_SAMPLE_LIMIT) : coverage_count
-                ]
-            )
+            tuple(grid[max(0, coverage_count - _FACTOR_DIAGNOSTIC_SAMPLE_LIMIT) : coverage_count])
             if grid is not None
             else ()
         )
@@ -1052,7 +1061,9 @@ class FactorIndicator(Indicator):
                 "validated_grid_sample" if grid is not None else None
             ),
             "coverage_matches": coverage_matches,
-            "coverage_match_basis": "validated_call_and_once_counters" if grid is not None else None,
+            "coverage_match_basis": (
+                "validated_call_and_once_counters" if grid is not None else None
+            ),
         }
 
     @property
@@ -1244,7 +1255,7 @@ class FactorIndicator(Indicator):
                     self._mark_target_local_line(
                         sma_type(line, period=window).lines.sma, target, (line,)
                     )
-                    for target, line in zip(self._factor_target_datas, source_lines)
+                    for target, line in zip(self._factor_target_datas, source_lines, strict=False)
                 )
                 return result
             if kind == "vwap_volume":
@@ -1269,7 +1280,7 @@ class FactorIndicator(Indicator):
                 return tuple(
                     self._mark_target_local_line(vwap * volume, target, (vwap, volume))
                     for target, vwap, volume in zip(
-                        self._factor_target_datas, vwap_lines, volume_lines
+                        self._factor_target_datas, vwap_lines, volume_lines, strict=False
                     )
                 )
             if binding.get("kind") == "direct":

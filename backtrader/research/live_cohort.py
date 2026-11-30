@@ -21,7 +21,6 @@ from decimal import Decimal
 from types import MappingProxyType
 from typing import Any, Deque, Dict, Iterable, Mapping, Optional, Tuple
 
-
 _UTC = _datetime.timezone.utc
 _COHORT_FIELD_MISSING = object()
 _REQUIRED_OHLCV = ("open", "high", "low", "close", "volume")
@@ -248,9 +247,7 @@ def _saved_history_event_sha256(event: Any, member: "LiveCohortMember", source_r
         "timezone_id": member.timezone_id,
         "session_semantics": member.session_semantics,
         "raw_fields": tuple(member.raw_fields),
-        "event": {
-            name: _proof_scalar(_read(event, name, None), name) for name in names
-        },
+        "event": {name: _proof_scalar(_read(event, name, None), name) for name in names},
     }
     encoded = json.dumps(
         payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False
@@ -269,7 +266,10 @@ class _VerifiedSavedHistoryJournalAnchor:
     facts: Mapping[str, Any]
 
     def __post_init__(self) -> None:
-        if not isinstance(self.facts, Mapping) or set(self.facts) != _VERIFIED_HISTORY_ANCHOR_FIELDS:
+        if (
+            not isinstance(self.facts, Mapping)
+            or set(self.facts) != _VERIFIED_HISTORY_ANCHOR_FIELDS
+        ):
             raise LiveCohortValidationError("verified saved-history anchor shape is invalid")
         values = dict(self.facts)
         for name in (
@@ -613,7 +613,9 @@ class LiveCohortJournalHighWater:
             self.slot_index,
         )
         if self.batch_id != expected_batch_id:
-            raise LiveCohortValidationError("high-water batch_id is not its canonical slot identity")
+            raise LiveCohortValidationError(
+                "high-water batch_id is not its canonical slot identity"
+            )
         object.__setattr__(self, "members", MappingProxyType(members))
 
 
@@ -686,8 +688,7 @@ class LiveCohortRestartGap:
             or self.first_live_original_slot_index != self.omitted_end_original_slot_index
             or self.history_highwater_original_slot_index >= self.original_scope_slot_count
             or self.omitted_end_original_slot_index >= self.original_scope_slot_count
-            or self.first_live_cohort_slot_index
-            != self.history_highwater_original_slot_index + 1
+            or self.first_live_cohort_slot_index != self.history_highwater_original_slot_index + 1
             or self.omitted_elapsed_slot_count > self.omitted_slot_count
         ):
             raise LiveCohortValidationError("restart gap slot range is inconsistent or unbounded")
@@ -699,7 +700,9 @@ class LiveCohortRestartGap:
             ):
                 raise LiveCohortValidationError("only the final omitted slot may be partial")
         elif self.omitted_elapsed_slot_count != self.omitted_slot_count:
-            raise LiveCohortValidationError("every omitted slot must be elapsed or one partial slot")
+            raise LiveCohortValidationError(
+                "every omitted slot must be elapsed or one partial slot"
+            )
         startup = _aware_utc(self.startup_time_utc, "startup_time_utc")
         object.__setattr__(self, "startup_time_utc", startup)
         first_start = _aware_utc(self.first_live_bucket_start, "first_live_bucket_start")
@@ -707,8 +710,13 @@ class LiveCohortRestartGap:
         object.__setattr__(self, "first_live_bucket_start", first_start)
         object.__setattr__(self, "first_live_close_time", first_close)
         if first_start < startup or first_close <= first_start:
-            raise LiveCohortValidationError("first live slot must begin at or after restart startup")
-        if not isinstance(self.first_live_member_sessions, Mapping) or not self.first_live_member_sessions:
+            raise LiveCohortValidationError(
+                "first live slot must begin at or after restart startup"
+            )
+        if (
+            not isinstance(self.first_live_member_sessions, Mapping)
+            or not self.first_live_member_sessions
+        ):
             raise LiveCohortValidationError("first live member sessions must be explicit")
         sessions = {}
         for member_id, session in self.first_live_member_sessions.items():
@@ -921,7 +929,9 @@ class LiveCohortCalendar:
                 "restart-gap factory requires an unmodified full finite calendar"
             )
         if type(journal_highwater) is not LiveCohortJournalHighWater:
-            raise LiveCohortValidationError("restart-gap factory requires a typed journal high-water")
+            raise LiveCohortValidationError(
+                "restart-gap factory requires a typed journal high-water"
+            )
         startup = _aware_utc(startup_time_utc, "startup_time_utc")
         first_live_slot_id = _nonempty_text(first_live_slot_id, "first_live_slot_id")
         ids = {slot.slot_id: index for index, slot in enumerate(full_calendar.slots)}
@@ -942,13 +952,17 @@ class LiveCohortCalendar:
             raise LiveCohortCapacityError("restart omission is empty or exceeds its finite bound")
         first_live_slot = full_calendar.slots[first_live_index]
         if first_live_slot.bucket_start < startup:
-            raise LiveCohortValidationError("restart omission cannot skip a current or future live slot")
+            raise LiveCohortValidationError(
+                "restart omission cannot skip a current or future live slot"
+            )
         elapsed_count = 0
         partial_slot_id = None
         for index, slot in enumerate(omitted):
             if slot.close_time <= startup:
                 if partial_slot_id is not None:
-                    raise LiveCohortValidationError("elapsed slots cannot follow a partial omitted slot")
+                    raise LiveCohortValidationError(
+                        "elapsed slots cannot follow a partial omitted slot"
+                    )
                 elapsed_count += 1
             elif slot.bucket_start < startup < slot.close_time:
                 if partial_slot_id is not None or index != len(omitted) - 1:
@@ -1075,9 +1089,7 @@ class LiveSourceOrigin:
                 or partition["source_ref"] != self.source_ref
                 or partition["connection_generation"] != self.connection_generation
             ):
-                raise LiveCohortValidationError(
-                    "source origin partition does not bind its origin"
-                )
+                raise LiveCohortValidationError("source origin partition does not bind its origin")
             object.__setattr__(self, "origin_partition", partition)
 
 
@@ -1239,7 +1251,9 @@ class BarEnvelope:
         object.__setattr__(self, "missing_fields", missing)
         object.__setattr__(self, "quality_flags", tuple(self.quality_flags))
         if self.origin_partition is not None:
-            object.__setattr__(self, "origin_partition", _origin_partition_values(self.origin_partition))
+            object.__setattr__(
+                self, "origin_partition", _origin_partition_values(self.origin_partition)
+            )
 
 
 @dataclass(frozen=True)
@@ -1451,6 +1465,7 @@ class _BarSignature:
     """Bounded duplicate-detection facts without retaining provider objects."""
 
     data: Tuple[Any, ...]
+    available_at: _datetime.datetime
     source_role: str
     connection_generation: Any
     feed_sequence: int
@@ -1808,12 +1823,13 @@ class LiveBarCohort:
                 or facts["origin_partition"] is None
                 or _origin_partition_identity(partition)
                 != _origin_partition_identity(facts["origin_partition"])
-                or partition["connection_generation"]
-                != _read(event, "connection_generation", None)
+                or partition["connection_generation"] != _read(event, "connection_generation", None)
                 or _read(event, _SAVED_HISTORY_ANCHOR_EVENT_KEY, None)
                 != _verified_history_anchor_identity(facts)
             ):
-                raise LiveCohortValidationError("saved history journal anchor does not bind the row")
+                raise LiveCohortValidationError(
+                    "saved history journal anchor does not bind the row"
+                )
             member_receipt = facts["member_receipt"]
             if (
                 member_receipt.get("member_id") != member.member_id
@@ -1860,27 +1876,31 @@ class LiveBarCohort:
                 != _history_receipt_time(_read(event, "available_at", None))
                 or _trading_day_key(member_receipt.get("trading_day"))
                 != _trading_day_key(_read(event, "trading_day", None))
-                or member_receipt.get("session_segment")
-                != _read(event, "session_segment", None)
+                or member_receipt.get("session_segment") != _read(event, "session_segment", None)
                 or member_receipt.get("timezone_id") != member.timezone_id
                 or member_receipt.get("clock_domain_id") != member.clock_domain_id
             ):
-                raise LiveCohortValidationError("saved history receipt member does not bind the row")
+                raise LiveCohortValidationError(
+                    "saved history receipt member does not bind the row"
+                )
             receiver_slot_index = self._slot_index(
                 _aware_utc(_read(event, "bucket_end", None), "saved history close_time")
             )
             if receiver_slot_index is None:
-                raise LiveCohortValidationError("saved history row is outside the receiver calendar")
+                raise LiveCohortValidationError(
+                    "saved history row is outside the receiver calendar"
+                )
             receiver_slot = self._calendar.slots[receiver_slot_index]
             if (
                 receiver_slot.bucket_start
                 != _aware_utc(_read(event, "bucket_start", None), "saved history bucket_start")
                 or _trading_day_key(receiver_slot.trading_day)
                 != _trading_day_key(_read(event, "trading_day", None))
-                or receiver_slot.session_segment
-                != _read(event, "session_segment", None)
+                or receiver_slot.session_segment != _read(event, "session_segment", None)
             ):
-                raise LiveCohortValidationError("saved history row session differs from receiver slot")
+                raise LiveCohortValidationError(
+                    "saved history row session differs from receiver slot"
+                )
             return _VerifiedSavedHistoryOriginProof(
                 owner_token=self._history_proof_owner_token,
                 member_identity=id(member),
@@ -2048,7 +2068,10 @@ class LiveBarCohort:
                     raise LiveCohortFrozenError(
                         "late duplicate came from a different connection generation"
                     )
-                if same_capture and signature.origin_partition != candidate_signature.origin_partition:
+                if (
+                    same_capture
+                    and signature.origin_partition != candidate_signature.origin_partition
+                ):
                     self._freeze("source_origin_partition_changed")
                     raise LiveCohortFrozenError(
                         "late duplicate came from a different source origin partition"
@@ -2098,9 +2121,11 @@ class LiveBarCohort:
             original_identity = (
                 expected.calendar_id,
                 expected.version,
-                None
-                if expected.restart_gap is None
-                else expected.restart_gap.full_original_calendar_fingerprint,
+                (
+                    None
+                    if expected.restart_gap is None
+                    else expected.restart_gap.full_original_calendar_fingerprint
+                ),
             )
             if observed_identity != expected_identity and observed_identity != original_identity:
                 self._freeze("calendar_revision_changed")
@@ -2205,9 +2230,7 @@ class LiveBarCohort:
                     "an older source origin partition must enter as history"
                 )
             if type(proof) is not _VerifiedSavedHistoryOriginProof:
-                raise LiveCohortValidationError(
-                    "saved history requires a verified journal anchor"
-                )
+                raise LiveCohortValidationError("saved history requires a verified journal anchor")
         if (
             origin_partition["member_id"] != member.member_id
             or origin_partition["source_ref"] != member.source_ref
@@ -2625,11 +2648,14 @@ class LiveBarCohort:
             if not _origin_partition_follows(previous_partition, partition):
                 self._freeze("source_origin_partition_order_invalid")
                 raise LiveCohortFrozenError("source origin partition moved backwards or changed")
-            same_partition = (
-                _origin_partition_identity(previous_partition)
-                == _origin_partition_identity(partition)
-            )
-            if same_partition and previous_sequence is not None and envelope.feed_sequence <= previous_sequence:
+            same_partition = _origin_partition_identity(
+                previous_partition
+            ) == _origin_partition_identity(partition)
+            if (
+                same_partition
+                and previous_sequence is not None
+                and envelope.feed_sequence <= previous_sequence
+            ):
                 self._freeze("non_monotone_feed_sequence")
                 raise LiveCohortFrozenError("feed sequence must increase within source partition")
             if role == "live" and envelope.source_role == "live" and not same_partition:
@@ -2681,6 +2707,7 @@ class LiveBarCohort:
     def _signature_for(cls, envelope: BarEnvelope) -> _BarSignature:
         return _BarSignature(
             data=cls._data_signature(envelope),
+            available_at=envelope.available_at,
             source_role=envelope.source_role,
             connection_generation=envelope.connection_generation,
             feed_sequence=envelope.feed_sequence,
@@ -2698,9 +2725,9 @@ class LiveBarCohort:
             return False
         if prior.source_role == candidate.source_role:
             return (
-                prior.origin_partition == candidate.origin_partition
-                and
-                prior.connection_generation == candidate.connection_generation
+                prior.available_at == candidate.available_at
+                and prior.origin_partition == candidate.origin_partition
+                and prior.connection_generation == candidate.connection_generation
                 and prior.feed_sequence == candidate.feed_sequence
                 and prior.bar_id == candidate.bar_id
             )
@@ -2743,9 +2770,7 @@ class LiveBarCohort:
             gap = (
                 "field_expired"
                 if observation.valid_until < decision_time
-                else "field_stale"
-                if age > max_age_seconds
-                else None
+                else "field_stale" if age > max_age_seconds else None
             )
             if gap is not None and field_gaps.get(field_name) not in (
                 "field_missing",
@@ -2822,9 +2847,7 @@ class LiveBarCohort:
                 self._wait_started_ns = None
                 self._wait_missing_member_ids = ()
                 self._delivered.clear()
-                return PrepareResult(
-                    "WAITING", reason="first_partial_bucket_skipped"
-                )
+                return PrepareResult("WAITING", reason="first_partial_bucket_skipped")
             rows = self._pending.get(slot_index, {})
             missing = tuple(member_id for member_id in self._members if member_id not in rows)
             latest_available_at = (
@@ -3406,9 +3429,9 @@ class LiveBarCohort:
                         transition_kind=(
                             "restart_gap_to_live"
                             if self.restart_gap is not None
-                            else "history_to_live"
-                            if history_last is not None
-                            else "live_cold_start"
+                            else (
+                                "history_to_live" if history_last is not None else "live_cold_start"
+                            )
                         ),
                         crossed_live=True,
                         first_live_receipt=first_live,
@@ -3715,7 +3738,8 @@ class LiveBarCohort:
             ):
                 return ()
             if any(
-                right.slot_index != left.slot_index + 1 for left, right in zip(window, window[1:])
+                right.slot_index != left.slot_index + 1
+                for left, right in zip(window, window[1:], strict=False)
             ):
                 return ()
             if any(row.epoch_id != window[0].epoch_id for row in window):
@@ -3760,14 +3784,13 @@ class LiveBarCohort:
                 or row.feed_ref is not feed_ref
                 or row.slot_index < gap.first_live_cohort_slot_index
                 or row.epoch_id != self.epoch_id
-                or row.envelope.connection_generation
-                != window[0].envelope.connection_generation
+                or row.envelope.connection_generation != window[0].envelope.connection_generation
                 for row in window
             ):
                 return ()
             if any(
                 right.feed_sequence <= left.feed_sequence
-                for left, right in zip(window, window[1:])
+                for left, right in zip(window, window[1:], strict=False)
             ):
                 return ()
             return window
@@ -3793,9 +3816,7 @@ class LiveBarCohort:
             transition_kind=(
                 "restart_gap_to_live"
                 if self.restart_gap is not None
-                else "history_to_live"
-                if history_last is not None
-                else "live_cold_start"
+                else "history_to_live" if history_last is not None else "live_cold_start"
             ),
             crossed_live=True,
             first_live_receipt=first_live,

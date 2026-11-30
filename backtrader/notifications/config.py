@@ -612,11 +612,9 @@ if hasattr(os, "register_at_fork"):
 def _atexit_flush():
     """Flush pending notifications when the interpreter shuts down (D32-04 边界 6).
 
-    Worker threads are daemons, and CPython stops them before ``atexit``
-    callbacks run - so this must send inline (``drain_and_deliver``) rather than
-    wait for the queues (``flush``), which would burn the timeout and still drop
-    the messages. Without this hook a script that queues messages and then exits
-    loses them silently - the common "run a backtest, send a summary" case.
+    Once a daemon worker has exited, known-unsent queued messages are sent
+    inline. A send that is still in flight remains with the worker because
+    it may already have reached the remote service.
     """
     notifier = _notifier
     if notifier is None:

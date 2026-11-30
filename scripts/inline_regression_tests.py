@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import tempfile
 import re
 import shutil
 import subprocess
@@ -802,28 +804,31 @@ def inline_one(strategy_dir: Path) -> tuple[bool, str]:
         run_src=run_src,
     )
 
-    # Backup originals before writing.
-    backup = {
-        "test": test_path.read_text(encoding="utf-8"),
-    }
-
-    # Write the new single-file test.
-    test_path.write_text(final, encoding="utf-8")
-
-    # Verify it passes.
-    verify = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-         "--no-header", "--tb=short", str(test_path)],
-        cwd=str(REPO), capture_output=True, text=True, timeout=300,
-    )
-    if verify.returncode != 0:
-        # Restore everything.
-        test_path.write_text(backup["test"], encoding="utf-8")
-        # Save broken content for debugging
-        debug_dir = REPO / "scripts" / "_debug_failed_inlines"
-        debug_dir.mkdir(exist_ok=True)
-        (debug_dir / f"{strategy_dir.parent.parent.name}_{strategy_dir.name}.py").write_text(final, encoding="utf-8")
-        return False, f"verify failed: {verify.stdout[-500:]}{verify.stderr[-200:]}"
+    # Verify an independently named file in the same strategy directory. The
+    # original test is never overwritten before the subprocess succeeds.
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=strategy_dir,
+            prefix="test_inline_candidate_", suffix=".py", delete=False,
+        ) as candidate:
+            temp_path = Path(candidate.name)
+            candidate.write(final)
+            candidate.flush()
+            os.fsync(candidate.fileno())
+        os.chmod(temp_path, test_path.stat().st_mode & 0o7777)
+        verify = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+             "--no-header", "--tb=short", str(temp_path)],
+            cwd=str(REPO), capture_output=True, text=True, timeout=300,
+        )
+        if verify.returncode != 0:
+            return False, f"verify failed: {verify.stdout[-500:]}{verify.stderr[-200:]}"
+        os.replace(temp_path, test_path)
+        temp_path = None
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
 
     # On success, delete config.yaml, expected.json, run.py, strategy_*.py.
     config_path.unlink()

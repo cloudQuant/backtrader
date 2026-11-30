@@ -160,7 +160,7 @@ class DocCoverageScanner:
                     
                     # Scan methods
                     for item in node.body:
-                        if isinstance(item, ast.FunctionDef):
+                        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
                             if self.skip_private and self.is_private(item.name):
                                 continue
                             
@@ -176,22 +176,22 @@ class DocCoverageScanner:
                                     parent_class=node.name
                                 ))
                 
-                elif isinstance(node, ast.FunctionDef):
-                    # Only top-level functions (not methods)
-                    if not any(isinstance(parent, ast.ClassDef) for parent in ast.walk(tree)):
-                        if self.skip_private and self.is_private(node.name):
-                            continue
-                        
-                        file_stats.total_functions += 1
-                        if self.has_docstring(node):
-                            file_stats.documented_functions += 1
-                        else:
-                            self.missing_docs.append(MissingDocItem(
-                                file_path=str(file_path.relative_to(self.root_path.parent)),
-                                line_number=node.lineno,
-                                item_type='function',
-                                item_name=node.name
-                            ))
+            # Module-level functions only: nested functions and methods belong
+            # to a different scope, irrespective of other classes in the file.
+            for node in tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    if self.skip_private and self.is_private(node.name):
+                        continue
+                    file_stats.total_functions += 1
+                    if self.has_docstring(node):
+                        file_stats.documented_functions += 1
+                    else:
+                        self.missing_docs.append(MissingDocItem(
+                            file_path=str(file_path.relative_to(self.root_path.parent)),
+                            line_number=node.lineno,
+                            item_type='function',
+                            item_name=node.name
+                        ))
         
         except Exception as e:
             print(f"Error scanning {file_path}: {e}", file=sys.stderr)
@@ -288,11 +288,11 @@ class DocCoverageScanner:
         report_lines.extend([
             "## Files Needing Most Documentation",
             "",
-            "| File | Classes Missing | Methods Missing | Functions Missing | Total Missing |",
-            "|------|-----------------|-----------------|-------------------|---------------|",
+            "| File | Modules Missing | Classes Missing | Methods Missing | Functions Missing | Total Missing |",
+            "|------|-----------------|-----------------|-----------------|-------------------|---------------|",
         ])
         
-        file_missing_counts = defaultdict(lambda: {'class': 0, 'method': 0, 'function': 0})
+        file_missing_counts = defaultdict(lambda: {'module': 0, 'class': 0, 'method': 0, 'function': 0})
         for item in self.missing_docs:
             file_missing_counts[item.file_path][item.item_type] += 1
         
@@ -305,7 +305,7 @@ class DocCoverageScanner:
         for file_path, counts in sorted_files:
             total = sum(counts.values())
             report_lines.append(
-                f"| `{file_path}` | {counts['class']} | {counts['method']} | {counts['function']} | **{total}** |"
+                f"| `{file_path}` | {counts['module']} | {counts['class']} | {counts['method']} | {counts['function']} | **{total}** |"
             )
         
         report_lines.extend([

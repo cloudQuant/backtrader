@@ -1,0 +1,34 @@
+{
+  "task": "I78-31 / K78-01",
+  "head": "34fa7117281e74a56c16b2552385b045efe0ea39",
+  "python": "3.11.8",
+  "files_sha256": {
+    "backtrader/linebuffer.py": "2fecb1c39e133a9eb84be4fdfa0e94d2524597f21d31017b1e47cd394520f55c",
+    "backtrader/lineroot.py": "6a2790a94a84e18d749b0675e3983c144f367acb93846ea80aa52e7ade769179",
+    "backtrader/lineiterator.py": "c4b4cb849806ee0606cf81a583cdda12694f69b40e2be5ad66c2de82642afe93",
+    "backtrader/indicators/sma.py": "d8db3df6a348b89514f1611481668a0606f1403687a0d61bd233459eb355b830",
+    "backtrader/indicators/ema.py": "ea05b54fc21ad0d0687499e93a9fc61a3159c5256bf8a27164c3898831b382f5",
+    "tests/iteration78/test_abs_chain.py": "5e347433e1e51b53596f166092536236ee3dfb84780e77b4448bde6a9b325a26",
+    "tests/unit/core/test_core_unit_coverage.py": "01ba0b57dbdd0f5aebf3695bdd17b9923214b69ae109a4ce7a529e9abe9aa0b4"
+  },
+  "changes": [
+    "tests/iteration78/test_abs_chain.py",
+    "tests/unit/core/test_core_unit_coverage.py (only remove stale skip)"
+  ],
+  "historical_observation": "Historical function returned normally in an isolated subprocess; prior recursion not reproduced and its historical cause not established. Process group killed on timeout.",
+  "graph": "For four SMA/EMA parameter combinations, LineOwnOperation operand and parent are the LinesOperation; both owned by Strategy, minperiod=max(SMA,EMA), traversal of parent LineActions is acyclic.",
+  "oracle": "Independent SMA windows and EMA seeded by initial SMA and alpha=2/(n+1). Signed zero/positive/negative differences and corresponding absolute values compared per bar, along with prenext/nextstart/next schedule, for runonce true and false.",
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -o addopts='' -q tests/iteration78/test_abs_chain.py tests/unit/core/test_core_unit_coverage.py",
+  "result": "61 passed, 1 warning; exit 0",
+  "log": "/tmp/iteration78-implementation/abs-chain-final.log",
+  "limitations": [
+    "These are local source-level regression results and must be rerun after candidate changes; final platform matrix and release acceptance remain separate.",
+    "Pytest plugin autoload disabled; asyncio_default_fixture_loop_scope is therefore an unknown config warning."
+  ],
+  "matrix_interpreter": "Child executes sys.executable inherited from the current pytest interpreter; avoids overriding CI matrix Python.",
+  "latest_check": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -o addopts='' -q tests/iteration78/test_abs_chain.py",
+    "result": "5 passed, 1 warning",
+    "log": "/tmp/iteration78-implementation/abs-chain-matrix-final.log"
+  }
+}

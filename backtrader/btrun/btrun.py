@@ -22,6 +22,7 @@ import ast
 import datetime
 import inspect
 import random
+import shlex
 import string
 import sys
 
@@ -1207,6 +1208,8 @@ def parse_args(pargs=""):
         ),
     )
 
+    if isinstance(pargs, str) and pargs:
+        pargs = shlex.split(pargs)
     if pargs:
         return parser.parse_args(pargs)
 

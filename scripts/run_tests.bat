@@ -49,7 +49,7 @@ if "%~1"=="-p" (
     goto :parse_args
 )
 if "%~1"=="-k" (
-    set FILTER=-k %~2
+    set FILTER=-k '%~2'
     shift
     shift
     goto :parse_args
@@ -81,15 +81,10 @@ if "%TEST_PATH_SPECIFIED%"=="0" (
     set IGNORE_ARGS=--ignore=tests/functional/strategies_regression
 )
 
-REM Clean up old temp directories that may cause permission issues
-REM Use cmd for cleanup (more reliable on Windows)
-rd /s /q .pytest_tmp 2>nul
-rd /s /q .pytest_cache 2>nul
-rd /s /q "%TEMP%\pytest-of-%USERNAME%" 2>nul
-
-REM Generate unique basetemp directory name to avoid conflicts
-for /f "usebackq tokens=*" %%i in (`powershell -NoProfile -Command "[int](Get-Date -UFormat %%s)"`) do set TIMESTAMP=%%i
-set BASETEMP=.pytest_tmp_%TIMESTAMP%
+REM Use a unique private basetemp. Never remove the shared pytest user root.
+for /f "usebackq tokens=*" %%i in (`powershell -NoProfile -Command "[guid]::NewGuid().ToString('N')"`) do set RUN_ID=%%i
+if not defined RUN_ID exit /b 1
+set BASETEMP=%TEMP%\backtrader-pytest-%RUN_ID%
 
 REM Get start time
 for /f "usebackq tokens=*" %%i in (`powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"`) do set START_TIME=%%i
@@ -116,12 +111,19 @@ echo.
 echo Running tests...
 echo.
 
-python -m pytest %TEST_PATH% -n %WORKERS% --timeout=%TIMEOUT% --timeout-method=thread --tb=short --disable-warnings -q --basetemp=%BASETEMP% %IGNORE_ARGS% %VERBOSE% %FILTER% 2>&1 | powershell -NoProfile -Command "$input | Tee-Object -FilePath '%LOG_FILE%' -Append"
-
-REM Clean up the temp directory after tests
-rd /s /q %BASETEMP% 2>nul
-
+where python >nul 2>&1
+if errorlevel 1 (
+    echo Python interpreter not found.
+    popd >nul
+    exit /b 1
+)
+REM PowerShell runs pytest directly, preserves its native exit code across tee,
+REM and returns it before cleanup can overwrite cmd's errorlevel.
+powershell -NoProfile -Command "& { & python -m pytest '%TEST_PATH%' -n %WORKERS% --timeout=%TIMEOUT% --timeout-method=thread --tb=short --disable-warnings -q '--basetemp=%BASETEMP%' %IGNORE_ARGS% %VERBOSE% %FILTER% 2>&1 | Tee-Object -FilePath '%LOG_FILE%' -Append; exit $LASTEXITCODE }"
 set PYTEST_EXIT_CODE=%errorlevel%
+
+REM Only this run's GUID-named directory is removed.
+rd /s /q "%BASETEMP%" 2>nul
 
 REM Get end time and calculate duration
 for /f "usebackq tokens=*" %%i in (`powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"`) do set END_TIME=%%i

@@ -15,6 +15,7 @@ Example:
     >>> results = cerebro.run()
 """
 
+import csv
 import io
 import itertools
 import sys
@@ -108,7 +109,7 @@ class WriterFile(WriterBase):
             elif isinstance(self.p.out, string_types):
                 self.out = cast(
                     Union[io.TextIOBase, io.TextIOWrapper],
-                    open(self.p.out, "w"),
+                    open(self.p.out, "w", newline=""),
                 )
                 self.close_out = True
             # If self.p.out is neither None nor string format, self.out equals self.p.out
@@ -203,10 +204,13 @@ class WriterFile(WriterBase):
         # If func is not None, apply func to iterable
         if func is not None:
             iterable = map(lambda x: func(x), iterable)
-        # Separate iterable with csv separator to form line
-        line = self.p.csvsep.join(iterable)
-        # Write line to self.out
-        self.writeline(line)
+        if self.out is None:
+            raise RuntimeError("Writer output not initialized; call start() first")
+        # Use CRLF for quoting decisions (including a bare carriage return),
+        # while retaining this writer's historical LF line endings.
+        buffer = io.StringIO(newline="")
+        csv.writer(buffer, delimiter=self.p.csvsep, lineterminator="\r\n").writerow(iterable)
+        self.out.write(buffer.getvalue()[:-2] + "\n")
 
     # Write line to self.out
     def writeline(self, line):

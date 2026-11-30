@@ -28,6 +28,7 @@ from .channels import (
     escape_markdown_v2,
     normalize_level,
     parse_json,
+    parse_json_object,
     retry_after_from_header,
     status_attempt,
 )
@@ -332,8 +333,10 @@ class WecomAppDriver:
         attempt = status_attempt(response)
         if attempt is not None:
             return attempt
-        data = parse_json(response)
-        code = data.get("errcode", 0)
+        data = parse_json_object(response)
+        if data is None or type(data.get("errcode")) is not int:
+            return Attempt(False, "unknown", "invalid WeCom response", truncated=truncated)
+        code = data["errcode"]
         if code == 0:
             return Attempt(True, truncated=truncated)
         if code in _WECOM_EXPIRED_CODES:

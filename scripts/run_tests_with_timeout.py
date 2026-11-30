@@ -120,13 +120,12 @@ def main():
     """
     args = parse_args()
 
-    # Change to script directory
-    script_dir = Path(__file__).parent
-    os.chdir(script_dir)
+    # Resolve test paths from the repository root, independently of the caller.
+    repo_root = Path(__file__).resolve().parent.parent
 
     # Build pytest command
     cmd = [
-        "python",
+        sys.executable,
         "-m",
         "pytest",
         args.path,
@@ -161,7 +160,7 @@ def main():
     start_time = time.time()
 
     try:
-        result = subprocess.run(cmd, check=False)
+        result = subprocess.run(cmd, cwd=repo_root, check=False)
         exit_code = result.returncode
     except KeyboardInterrupt:
         print("\nTest execution interrupted by user.")

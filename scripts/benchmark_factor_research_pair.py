@@ -1958,6 +1958,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "manifest_sha256": _sha256(manifest_path),
             "manifest_size_bytes": manifest_path.stat().st_size,
         }
+        # Both ordinary revision pairs and factor-mode pairs must use the same
+        # selected input before and after every child run.
+        input_before = _selected_input_manifest(data_dir, args.symbols)
+        if input_before["manifest_sha256"] != payload["input"]["manifest_sha256"]:
+            raise RuntimeError("input manifest changed during initialization")
+        payload["input"]["selected_run_input_before"] = input_before
+        mode_data_dir = data_dir
+        mode_input_before = input_before
+
+        def run_checked_case(**kwargs):
+            if _selected_input_manifest(data_dir, args.symbols) != input_before:
+                raise RuntimeError("selected run input changed before benchmark case")
+            try:
+                return _run_case(**kwargs)
+            finally:
+                if _selected_input_manifest(data_dir, args.symbols) != input_before:
+                    raise RuntimeError("selected run input changed during benchmark case")
+
         execution_environment = _dependency_snapshot()
         payload["execution_environment"] = execution_environment
         sides = {
@@ -2108,16 +2126,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     )
 
         if modes is not None:
-            input_before = _selected_input_manifest(data_dir, args.symbols)
-            mode_input_before = input_before
-            payload["input"]["selected_run_input_before"] = input_before
-
             # Pair each complete warmup before beginning measured groups.
             for example in selected_examples:
                 pair_records = {}
                 for side in _alternating_order(EXAMPLES.index(example) + 1):
                     run_dir = _run_dir(output, example, "warmup", side, None)
-                    record = _run_case(
+                    record = run_checked_case(
                         side=side,
                         root=roots[side],
                         example=example,
@@ -2156,7 +2170,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     pair_records = {}
                     for side in _alternating_order(group):
                         run_dir = _run_dir(output, example, "measured", side, group)
-                        record = _run_case(
+                        record = run_checked_case(
                             side=side,
                             root=roots[side],
                             example=example,
@@ -2204,7 +2218,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             for example in selected_examples:
                 for side in _alternating_order(EXAMPLES.index(example) + 1):
                     run_dir = _run_dir(output, example, "warmup", side, None)
-                    record = _run_case(
+                    record = run_checked_case(
                         side=side,
                         root=roots[side],
                         example=example,
@@ -2230,7 +2244,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 for example in selected_examples:
                     for side in _alternating_order(group):
                         run_dir = _run_dir(output, example, "measured", side, group)
-                        record = _run_case(
+                        record = run_checked_case(
                             side=side,
                             root=roots[side],
                             example=example,
@@ -2246,6 +2260,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                             requested_save=requested_save,
                         )
                         payload["runs"].append(record)
+
+        input_after = _selected_input_manifest(data_dir, args.symbols)
+        payload["input"]["selected_run_input_after"] = input_after
+        payload["input"]["selected_run_input_unchanged"] = input_before == input_after
+        if input_before != input_after:
+            raise RuntimeError("selected run input manifest changed during benchmark")
 
         hashes_after = {name: _source_manifest(root) for name, root in roots.items()}
         payload["source_hashes_after"] = hashes_after
@@ -2311,7 +2331,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         payload["status"] = payload["sample_scope"]["run_status"]
     except Exception as exc:
         payload["error"] = "%s: %s" % (type(exc).__name__, exc)
-        if mode_profile_requested:
+        if mode_data_dir is not None:
             if (
                 mode_data_dir is not None
                 and mode_input_before is not None
@@ -2330,7 +2350,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         manifest_exc,
                     )
             if (
-                mode_roots is not None
+                mode_profile_requested
+                and mode_roots is not None
                 and mode_sides is not None
                 and "source_hashes_after" not in payload
             ):

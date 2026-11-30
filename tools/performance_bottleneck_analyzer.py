@@ -43,6 +43,11 @@ from backtrader.mixins import ParameterizedSingletonMixin
 from backtrader.stores.ibstore import IBStore
 
 
+def _has_thread_contention(single_thread_time, elapsed, thread_count):
+    """Compare total time to 1.5 times the measured serial-work baseline."""
+    return thread_count > 1 and elapsed > single_thread_time * thread_count * 1.5
+
+
 class PerformanceBottleneckAnalyzer:
     """Analyze performance bottlenecks in Store system.
 
@@ -235,53 +240,56 @@ class PerformanceBottleneckAnalyzer:
         print("Analyzing thread contention...")
 
         self.reset_environment()
-        contention_times = []
+        failures = []
+        failures_lock = threading.Lock()
 
         def concurrent_access():
-            """Access singleton concurrently - used as thread target."""
-            with patch("backtrader.stores.ibstore.ibopt") as mock_ibopt:
-                mock_ibopt.ibConnection.return_value = Mock()
-                start_time = time.perf_counter()
-                store = IBStore()
-                end_time = time.perf_counter()
-                contention_times.append(end_time - start_time)
+            try:
+                IBStore()
+            except BaseException as exc:
+                # Thread exceptions otherwise only reach threading.excepthook and
+                # the benchmark can incorrectly report a healthy result.
+                with failures_lock:
+                    failures.append(exc)
 
-        # Test with increasing thread counts to find contention threshold
-        for thread_count in [1, 2, 5, 10, 20]:
-            test_times = []
-
-            with self.profile_execution(f"threads_{thread_count}"):
-                threads = []
-                for _ in range(thread_count):
-                    thread = threading.Thread(target=concurrent_access)
-                    threads.append(thread)
-
-                # Start all threads and measure total time
-                start_time = time.perf_counter()
-                for thread in threads:
-                    thread.start()
-                for thread in threads:
-                    thread.join()
-                end_time = time.perf_counter()
-
-                test_times.append(end_time - start_time)
-
-            avg_time = sum(test_times) / len(test_times) if test_times else 0
-            print(f"   {thread_count} threads: {avg_time*1000:.3f}ms total")
-
-            # Detect contention if time scales worse than 1.5x linear
-            if (
-                thread_count > 1
-                and avg_time > (test_times[0] if test_times else 0) * thread_count * 1.5
-            ):
-                self.bottlenecks.append(
-                    {
-                        "type": "thread_contention",
-                        "operation": f"threads_{thread_count}",
-                        "time": avg_time,
-                        "severity": "high" if avg_time > 0.1 else "medium",
-                    }
-                )
+        baseline = None
+        detected = []
+        # The imported ibopt is a process-wide module attribute: patch it once
+        # around all threads so one thread cannot restore another's patch.
+        with patch("backtrader.stores.ibstore.ibopt") as mock_ibopt:
+            mock_ibopt.ibConnection.return_value = Mock()
+            for thread_count in [1, 2, 5, 10, 20]:
+                test_times = []
+                with self.profile_execution(f"threads_{thread_count}"):
+                    for _ in range(3):
+                        threads = [threading.Thread(target=concurrent_access) for _ in range(thread_count)]
+                        started = []
+                        start_time = time.perf_counter()
+                        try:
+                            for thread in threads:
+                                thread.start()
+                                started.append(thread)
+                        finally:
+                            for thread in started:
+                                thread.join()
+                        if failures:
+                            raise RuntimeError("concurrent store access failed") from failures[0]
+                        test_times.append(time.perf_counter() - start_time)
+                avg_time = sum(test_times) / len(test_times)
+                print(f"   {thread_count} threads: {avg_time*1000:.3f}ms total")
+                if baseline is None:
+                    baseline = avg_time
+                elif _has_thread_contention(baseline, avg_time, thread_count):
+                    detected.append(
+                        {
+                            "type": "thread_contention",
+                            "operation": f"threads_{thread_count}",
+                            "time": avg_time,
+                            "baseline": baseline,
+                            "severity": "high" if avg_time > 0.1 else "medium",
+                        }
+                    )
+        self.bottlenecks.extend(detected)
 
     def analyze_method_performance(self):
         """Analyze performance of Store methods.

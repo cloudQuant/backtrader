@@ -37,7 +37,7 @@ DEFAULT_TEST_TIMEOUT_SECONDS = 300
 PROCESS_TIMEOUT_SECONDS = 7200
 DEFAULT_SLOW_PERCENTILE = 35.0
 
-_LINE = re.compile(r"\s*([0-9.]+)s\s+(call|setup|teardown)\s+(\S+)")
+_LINE = re.compile(r"\s*([0-9.]+)s\s+(call|setup|teardown)\s+(.+?)\s*$")
 _ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 _SUMMARY_LINE = re.compile(
     r"^\s*=*\s*(.*?)\s+in\s+(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)s\s*=*\s*$"
@@ -97,10 +97,25 @@ def validate_successful_pytest_log(text: str) -> None:
         raise ValueError("pytest log has no successful test outcome in its final summary")
 
 
-def parse_complete_log(text: str) -> dict[str, float]:
+def parse_complete_log(text: str, expected_nodes: set[str] | None = None) -> dict[str, float]:
     """Parse durations only from a completed successful strategy pytest log."""
     validate_successful_pytest_log(text)
-    data = parse_log(text)
+    if not expected_nodes:
+        raise ValueError("full independent collection is required to validate duration logs")
+    clean = _ANSI_ESCAPE.sub("", text)
+    if re.search(r"\b[1-9][0-9,]*\s+deselected\b", clean):
+        raise ValueError("filtered pytest logs are not complete")
+    observed = {m.group(3) for line in clean.splitlines() if (m := _LINE.match(line))}
+    if not expected_nodes.issubset(observed):
+        missing = len(expected_nodes - observed)
+        raise ValueError(f"pytest log is missing duration entries for {missing} collected tests")
+    summaries = [m.group(1) for line in clean.splitlines() if (m := _SUMMARY_LINE.match(line))]
+    count = sum(int(n.replace(",", "")) for n in re.findall(
+        r"\b([0-9][0-9,]*)\s+(?:passed|skipped|xfailed|xpassed)\b", summaries[-1]
+    ))
+    if count != len(expected_nodes):
+        raise ValueError("pytest summary count does not match full collection")
+    data = parse_log(clean)
     if not data:
         raise ValueError("pytest log contains no strategy duration records")
     return data
@@ -155,9 +170,12 @@ def pytest_command() -> list[str]:
 
 def run_pytest(cmd: list[str], timeout_seconds: float = PROCESS_TIMEOUT_SECONDS):
     """Run pytest with a hard wall-clock bound in addition to per-test timeout."""
+    env = os.environ.copy()
+    for name in ("PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTEST_CURRENT_TEST"):
+        env.pop(name, None)
     return subprocess.run(
         cmd, cwd=str(REPO), capture_output=True, text=True,
-        timeout=timeout_seconds,
+        timeout=timeout_seconds, env=env,
     )
 
 
@@ -167,6 +185,25 @@ def _captured_text(value) -> str:
     if isinstance(value, bytes):
         return value.decode("utf-8", errors="replace")
     return str(value)
+
+
+def collect_strategy_nodes() -> set[str]:
+    """Collect the current full suite independently, without caller filters."""
+    proc = run_pytest([sys.executable, "-m", "pytest", STRAT_REL,
+                       "--collect-only", "-q", "-p", "no:cacheprovider"])
+    if proc.returncode != 0:
+        raise ValueError("full strategy collection failed")
+    clean = _ANSI_ESCAPE.sub("", proc.stdout)
+    if re.search(r"\b[1-9][0-9,]*\s+deselected\b", clean):
+        raise ValueError("full strategy collection was filtered")
+    nodes = {line.strip() for line in clean.splitlines()
+             if line.strip().startswith(STRAT_REL) and "::" in line}
+    if not nodes:
+        raise ValueError("full strategy collection has no test nodes")
+    match = re.search(r"\b([0-9][0-9,]*) tests? collected\b", clean)
+    if not match or int(match.group(1).replace(",", "")) != len(nodes):
+        raise ValueError("could not verify full strategy collection count")
+    return nodes
 
 
 def measure() -> dict[str, float]:
@@ -193,8 +230,8 @@ def measure() -> dict[str, float]:
         print("ERROR: pytest failed; kept the existing durations file.", file=sys.stderr)
         return {}
     try:
-        return parse_complete_log(output)
-    except ValueError as exc:
+        return parse_complete_log(output, collect_strategy_nodes())
+    except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
         print(f"ERROR: {exc}; kept the existing durations file.", file=sys.stderr)
         return {}
 
@@ -244,13 +281,13 @@ def main() -> int:
 
     try:
         if args.from_log is not None:
-            data = parse_complete_log(args.from_log.read_text(encoding="utf-8"))
+            data = parse_complete_log(args.from_log.read_text(encoding="utf-8"), collect_strategy_nodes())
         else:
             data = measure()
         vals = sorted(data.values())
         percentile = configured_percentile()
         threshold = percentile_threshold(vals, percentile)
-    except (OSError, UnicodeError, ValueError) as exc:
+    except (OSError, UnicodeError, ValueError, subprocess.TimeoutExpired) as exc:
         print(f"ERROR: {exc}; kept existing durations file.", file=sys.stderr)
         return 1
 

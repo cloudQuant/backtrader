@@ -24,7 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-import memory_profiler
+import platform
 import psutil
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -436,14 +436,14 @@ class PerformanceBenchmark:
         # Set up cerebro with data and strategy
         cerebro = bt.Cerebro()
         cerebro.adddata(data_feed)
-        strategies = cerebro.addstrategy(DataAccessStrategy)
+        cerebro.addstrategy(DataAccessStrategy)
 
         # Start memory measurement and timing
         self.measure_memory_start()
         start_time = time.time()
 
         # Run backtest to collect access timing data
-        cerebro.run()
+        strategies = cerebro.run()
 
         # Calculate metrics
         end_time = time.time()
@@ -575,8 +575,7 @@ class PerformanceBenchmark:
             4. Parameter access benchmark
 
         Note:
-            If any benchmark raises an exception, the error is caught and
-            printed, but remaining benchmarks continue to execute.
+            Any benchmark error is propagated and prevents saving a complete report.
 
         Example:
             >>> benchmark = PerformanceBenchmark()
@@ -588,28 +587,20 @@ class PerformanceBenchmark:
         print("BACKTRADER PERFORMANCE BENCHMARK")
         print("=" * 60)
         print(f"Python version: {sys.version}")
-        print(f"System: {psutil.Platform}")
+        print(f"System: {platform.system()}")
         print(f"CPU cores: {psutil.cpu_count()}")
         print(f"Memory: {psutil.virtual_memory().total / 1024 / 1024 / 1024:.1f}GB")
         print("=" * 60)
 
-        # Execute all benchmarks in sequence
-        try:
-            self.benchmark_strategy_creation()
-            print()
-            self.benchmark_indicator_calculation()
-            print()
-            self.benchmark_data_access()
-            print()
-            self.benchmark_parameter_access()
-            print()
-
-        # Handle errors gracefully - continue with remaining benchmarks
-        except Exception as e:
-            print(f"Benchmark error: {e}")
-            import traceback
-
-            traceback.print_exc()
+        # Propagate failures: a partial run must not be saved as a complete baseline.
+        self.benchmark_strategy_creation()
+        print()
+        self.benchmark_indicator_calculation()
+        print()
+        self.benchmark_data_access()
+        print()
+        self.benchmark_parameter_access()
+        print()
 
     def save_results(self, filename="performance_baseline.json"):
         """Save benchmark results to a JSON file.
