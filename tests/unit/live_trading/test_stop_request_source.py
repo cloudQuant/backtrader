@@ -17,7 +17,7 @@ import time
 
 import pytest
 
-from backtrader.live_trading import stop_on_terminate
+from backtrader.run_control import stop_on_terminate
 
 
 class _FakeCerebro:
@@ -88,7 +88,7 @@ def test_a_signal_records_its_name_and_time():
 
 
 def test_the_status_writer_reads_the_request_through_the_provider(tmp_path):
-    from backtrader.live_trading import RunStatusWriter, read_run_status
+    from backtrader.run_control import RunStatusWriter, read_run_status
     import uuid
 
     directory = tmp_path / "strategy"

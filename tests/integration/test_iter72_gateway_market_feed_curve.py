@@ -956,7 +956,7 @@ def _run_synthetic_scenario(sdk_root: Path, temp_root: Path) -> None:
             "backtrader.feeds.btapifeed.base_btapi_feed": _BT_SOURCE_BLOBS[
                 "backtrader/feeds/btapifeed/base_btapi_feed.py"
             ],
-            "backtrader.service.gateway_market_adapter": _BT_SOURCE_BLOBS[
+            'backtrader.feeds.btapifeed.gateway_market_adapter': _BT_SOURCE_BLOBS[
                 "backtrader/service/gateway_market_adapter.py"
             ],
             "bt_api_py.clock_verification": _SDK_ROOT_SOURCE_BLOBS[

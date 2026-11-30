@@ -16,22 +16,9 @@ import uuid
 
 import pytest
 
-from backtrader import live_state as ls
-from backtrader.live_trading import (
-    EXIT_BLOCKED,
-    EXIT_STOPPED,
-    EXIT_STOPPED_WITH_WORKING_ORDERS,
-    EXIT_STOPPED_WITH_WRITE_IN_FLIGHT,
-    EXIT_UNEXPECTED,
-    RunFacts,
-    RunStatusError,
-    RunStatusWriter,
-    compute_stop_budget,
-    derive_outcome,
-    exit_code_for,
-    read_run_status,
-)
-from backtrader.live_trading import run_status as status
+from backtrader.brokers import btapi_state as ls
+from backtrader.run_control import EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS, EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, RunFacts, RunStatusError, RunStatusWriter, compute_stop_budget, derive_outcome, exit_code_for, read_run_status
+from backtrader.run_control import run_status as status
 
 
 def _uuid() -> str:
@@ -187,7 +174,7 @@ def test_phase_and_data_state_are_validated(strategy_dir):
 def test_an_injected_crash_before_the_rename_leaves_the_previous_document(
     strategy_dir, monkeypatch
 ):
-    from backtrader.live_state import atomic as atomic_module
+    from backtrader._strategy_state import atomic as atomic_module
 
     writer = _writer(strategy_dir, heartbeat_interval_s=300.0)
     writer.start()
@@ -201,6 +188,7 @@ def test_an_injected_crash_before_the_rename_leaves_the_previous_document(
 
         monkeypatch.setattr(atomic_module, "_replace", fail_once)
         assert writer._write_status() is False
+        assert calls["n"] == 1
         # The previous document is intact and parseable, no half file remains.
         assert open(writer.path, "rb").read() == raw_before
         assert read_run_status(writer.path)["heartbeat_sequence"] >= 1
@@ -213,7 +201,7 @@ def test_an_injected_crash_before_the_rename_leaves_the_previous_document(
 def test_an_injected_crash_during_the_temp_write_leaves_the_previous_document(
     strategy_dir, monkeypatch
 ):
-    from backtrader.live_state import atomic as atomic_module
+    from backtrader._strategy_state import atomic as atomic_module
 
     writer = _writer(strategy_dir, heartbeat_interval_s=300.0)
     writer.start()
@@ -230,6 +218,7 @@ def test_an_injected_crash_during_the_temp_write_leaves_the_previous_document(
 
         monkeypatch.setattr(atomic_module.os, "fsync", fail_fsync)
         assert writer._write_status() is False
+        assert state["failed"] is True
         assert open(writer.path, "rb").read() == raw_before
         assert [name for name in os.listdir(writer.state_dir) if name.endswith(".tmp")] == []
         assert writer._write_status() is True  # the next tick recovers

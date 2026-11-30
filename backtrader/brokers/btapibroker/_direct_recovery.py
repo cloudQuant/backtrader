@@ -52,7 +52,7 @@ class DirectModeError(RuntimeError):
 
 
 def _direct_start(broker) -> None:
-    from ... import live_state as ls
+    from backtrader.brokers import btapi_state as ls
 
     if broker._direct_on:
         return

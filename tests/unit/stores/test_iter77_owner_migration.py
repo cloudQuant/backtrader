@@ -1,4 +1,4 @@
-"""Iteration 77: owner migration preserves imports, identities and patch seams."""
+"""Iteration 77: owner imports, retired paths and remaining patch seams."""
 
 from importlib import import_module
 from types import SimpleNamespace
@@ -66,8 +66,11 @@ import pytest
         ),
     ],
 )
-def test_legacy_and_owner_paths_share_the_same_object(legacy, canonical, symbol):
-    assert getattr(import_module(legacy), symbol) is getattr(import_module(canonical), symbol)
+def test_owner_path_exists_and_legacy_path_is_retired(legacy, canonical, symbol):
+    assert getattr(import_module(canonical), symbol) is not None
+    with pytest.raises(ModuleNotFoundError) as exc:
+        import_module(legacy)
+    assert exc.value.name in {legacy, "backtrader.execution", "backtrader.service"}
 
 
 @pytest.mark.parametrize(
@@ -90,10 +93,11 @@ def test_mode_specific_legacy_modules_preserve_class_identity(package, name):
     assert getattr(module, name) is getattr(parent, name)
 
 
-def test_legacy_gateway_config_is_the_canonical_module_alias():
-    legacy = import_module("backtrader.service.gateway_config")
-    canonical = import_module("backtrader.stores.btapistore.gateway_config")
-    assert legacy is canonical
+def test_gateway_config_uses_owner_and_retires_legacy_path():
+    assert import_module("backtrader.stores.btapistore.gateway_config") is not None
+    with pytest.raises(ModuleNotFoundError) as exc:
+        import_module("backtrader.service.gateway_config")
+    assert exc.value.name in {"backtrader.service", "backtrader.service.gateway_config"}
 
 
 def test_gateway_reconnect_reads_legacy_module_patch(monkeypatch):

@@ -18,17 +18,8 @@ from typing import Any
 from bt_api_py.account_book_contracts import StrategyAccountBookSnapshot as _StrategyAccountBookSnapshot
 from bt_api_py.service_account_book_client import ServiceStrategyAccountBookClient
 
+from ...account_book import ServiceStrategyAccountBookError
 from ...position import Position
-
-
-class ServiceStrategyAccountBookError(RuntimeError):
-    """Finite local or SDK diagnostic for an explicit strategy book view."""
-
-    def __init__(self, code: str) -> None:
-        if type(code) is not str or not code or not code.isascii() or len(code) > 64:
-            code = "ACCOUNT_BOOK_UNAVAILABLE"
-        self.code = code
-        super().__init__(code)
 
 
 class _StrategyAccountBookProjection:
@@ -41,6 +32,10 @@ class _StrategyAccountBookProjection:
     """
 
     __slots__ = ()
+
+    def valuation(self, snapshot, *, marks, multipliers):
+        """Value one snapshot through the existing account-book policy."""
+        return value_strategy_book(snapshot, marks=marks, multipliers=multipliers)
 
     def getposition(self, instrument_or_data: Any) -> Position:
         """Return net quantity and, when complete, the persisted average cost."""

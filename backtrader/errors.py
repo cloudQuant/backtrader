@@ -443,7 +443,7 @@ class LegacyGatewayMigrationRequiredError(BtApiStoreError):
             f"({self.code}); use bt_api_py.service_runtime.ServiceClientRuntime with a typed "
             "ServiceMarketClient, ServiceAccountClient, or ServiceExecutionClient. "
             "For managed Backtrader execution, configure "
-            "backtrader.service.service_execution_session.ServiceExecutionSession(...) "
+            "bt_api_runtime.backtrader_sessions.execution.ServiceExecutionSession(...) "
             "and then call .run(cerebro). "
             "Keep a matching historical release when no service binding exists."
         )

@@ -395,7 +395,7 @@ def _is_supported_api_facade(api: Any) -> Tuple[bool, bool]:
     if api is None:
         return False, False
     try:
-        from ...service.service_read_proxy import ServiceReadProxy
+        from backtrader.stores.btapistore.service_read_proxy import ServiceReadProxy
     except ImportError:
         ServiceReadProxy = None
     if ServiceReadProxy is not None and type(api) is ServiceReadProxy:

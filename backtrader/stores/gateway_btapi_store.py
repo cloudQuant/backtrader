@@ -115,8 +115,8 @@ class GatewayBtApiStore(BtApiStore):
         host_store = getattr(gateway_host, "_store", None)
         host_paths = getattr(host_store, "paths", None)
         if host_paths is not None and getattr(host_paths, "strategy_dir", None):
-            from ..live_state.atomic import LiveStateModeMismatch
-            from ..live_state.identity import load_identity
+            from backtrader._strategy_state.atomic import LiveStateModeMismatch
+            from backtrader.brokers.btapi_state.identity import load_identity
 
             try:
                 load_identity(

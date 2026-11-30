@@ -21,8 +21,8 @@ import yaml
 
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 
-from backtrader.live_state.gateway_pending import GatewayPendingHost
-from backtrader.live_state.state_dir import StrategyStateDir
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 from backtrader.stores import (
     GatewayReadinessProof,
     LiveCompositionError,

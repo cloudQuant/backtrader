@@ -40,17 +40,8 @@ from backtrader.feeds.btapifeed._market_source_port import (
     DirectMarketSourcePort,
     GatewayMarketSourcePort,
 )
-from backtrader.live_state import (
-    IDENTITY_MODE_VERSION,
-    LiveStateError,
-    LiveStateModeMismatch,
-    StrategyStateDir,
-    initialize_identity,
-    load_identity,
-    read_audit,
-    stamp_identity_mode,
-)
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import IDENTITY_MODE_VERSION, LiveStateError, LiveStateModeMismatch, StrategyStateDir, initialize_identity, load_identity, read_audit, stamp_identity_mode
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from backtrader.stores import (
     BaseBtApiStore,
     GatewayReadinessProof,
@@ -328,22 +319,19 @@ def test_service_readonly_store_isolation_and_write_refusal():
             self.started = False
             self.stopped = False
 
-        def start(self):
+        def connect(self):
             self.started = True
 
-        def stop(self):
+        def disconnect(self):
             self.stopped = True
 
-        def get_cash(self):
-            return 12345.5
-
-        def get_value(self):
-            return 12500.0
+        def get_balance(self):
+            return {"cash": 12345.5, "value": 12500.0}
 
         def get_positions(self):
             return [{"instrument": "SA701", "volume": 1}]
 
-    ServiceReadProxy.__module__ = "backtrader.service.service_read_proxy"
+    ServiceReadProxy.__module__ = 'backtrader.stores.btapistore.service_read_proxy'
 
     # Rejects non-proxy input
     with pytest.raises(LiveCompositionError) as exc_bad:

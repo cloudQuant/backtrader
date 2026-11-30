@@ -1001,7 +1001,8 @@ def buy(
     broker._attach_position_meta(order, position_side=position_side, offset=offset, **order_kwargs)
     if oco is not None:
         order.addinfo(oco=oco)
-    broker._direct_tag_order(order, valid, offset)
+    if broker._direct_selected():
+        broker._direct_tag_order(order, valid, offset)
     return broker.submit(order)
 
 
@@ -1044,7 +1045,8 @@ def sell(
     broker._attach_position_meta(order, position_side=position_side, offset=offset, **order_kwargs)
     if oco is not None:
         order.addinfo(oco=oco)
-    broker._direct_tag_order(order, valid, offset)
+    if broker._direct_selected():
+        broker._direct_tag_order(order, valid, offset)
     return broker.submit(order)
 
 

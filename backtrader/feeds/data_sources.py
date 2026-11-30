@@ -174,19 +174,19 @@ def read_bars(path, symbol, **kwargs):
     for lineno, row in _rows(path, ("timestamp", "open", "high", "low", "close", "volume")):
         try:
             ts = float(row["timestamp"])
-            o, h, l, c = (float(row[k]) for k in ("open", "high", "low", "close"))
+            o, h, low, c = (float(row[k]) for k in ("open", "high", "low", "close"))
             v = float(row.get("volume") or 0.0)
             oi = float(row.get("openinterest") or 0.0)
-            if not all(_finite(x) for x in (ts, o, h, l, c, v, oi)):
+            if not all(_finite(x) for x in (ts, o, h, low, c, v, oi)):
                 continue
-            if v < 0 or h < max(o, c) or l > min(o, c):
+            if v < 0 or h < max(o, c) or low > min(o, c):
                 continue
             yield ts, "bar", BarEvent(
                 timestamp=ts,
                 symbol=row.get("symbol") or symbol,
                 open=o,
                 high=h,
-                low=l,
+                low=low,
                 close=c,
                 volume=v,
                 openinterest=oi,

@@ -218,13 +218,13 @@ module = [
 ]
 disable_error_code = ["attr-defined", "misc", "assignment", "arg-type", "union-attr"]
 
-# Service and execution bridge mixins: access host Store/Broker attributes via
-# MRO, wrap optional bt_api_py SDK calls (Any under ignore_missing_imports),
-# and host Gateway/Service/Execution adapters pending future refactoring.
+# Implementations moved from the former service/execution packages. Their
+# pre-existing type-check exceptions follow the implementations only.
 [[tool.mypy.overrides]]
 module = [
-    "backtrader.service.*",
-    "backtrader.execution.*",
+    "backtrader.brokers.btapibroker.journal_ports",
+    "backtrader.brokers.btapibroker.strategy_notification_journal",
+    "backtrader.stores.service_observation",
 ]
 disable_error_code = [
     "attr-defined",
@@ -243,12 +243,13 @@ disable_error_code = [
     "exit-return",
 ]
 
-# Cross-platform live state persistence: dynamic JSON payloads (Any returns and
+# Cross-platform strategy state persistence: dynamic JSON payloads (Any returns and
 # kwargs forwarding), platform-specific OS security stubs (os.O_DIRECTORY /
 # os.geteuid on Windows, msvcrt on Linux), and stateful CLI/pending guards.
 [[tool.mypy.overrides]]
 module = [
-    "backtrader.live_state.*",
+    "backtrader.brokers.btapi_state.*",
+    "backtrader._strategy_state.*",
 ]
 disable_error_code = [
     "no-any-return",

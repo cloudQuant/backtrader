@@ -7,14 +7,8 @@ import queue
 import pytest
 
 import backtrader as bt
-from backtrader.live_state import (
-    LiveStateCorrupt,
-    LiveStateError,
-    LiveStateIdentityMismatch,
-    LiveStateNotInitialized,
-    SequenceAllocator,
-)
-from backtrader.live_state import atomic as atomic_module
+from backtrader.brokers.btapi_state import LiveStateCorrupt, LiveStateError, LiveStateIdentityMismatch, LiveStateNotInitialized, SequenceAllocator
+from backtrader._strategy_state import atomic as atomic_module
 from backtrader.order import OrderBase
 
 from ._mp_worker import allocate_many
@@ -52,7 +46,7 @@ def test_failed_write_does_not_return_a_number(state, monkeypatch):
     def broken(path, obj):
         raise OSError("disk full")
 
-    from backtrader.live_state import sequence as sequence_module
+    from backtrader._strategy_state import sequence as sequence_module
 
     monkeypatch.setattr(sequence_module, "atomic_write_json", broken)
     with pytest.raises(OSError):

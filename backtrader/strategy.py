@@ -3427,9 +3427,7 @@ class Strategy(StrategyBase):
         with lock:
             notification_book = self.__dict__.get("account_book")
             if notification_book is not None:
-                from .service.strategy_financial_notifications import (
-                    strategy_financial_notification,
-                )
+                from .account_book import strategy_financial_notification
 
                 cash, value, fundvalue, fundshares, reasons = strategy_financial_notification()
                 self.__dict__["_strategy_financial_unavailable"] = reasons
@@ -4497,10 +4495,7 @@ class Strategy(StrategyBase):
         terms published by the book. Returns ``(valuation, marks)`` or raises
         ``ValueError`` naming the finite reason; nothing is ordered then.
         """
-        from .service.service_strategy_account_book import (
-            ServiceStrategyAccountBookError,
-            value_strategy_book,
-        )
+        from .account_book import ServiceStrategyAccountBookError
         from .brokers.bbroker import BackBroker
 
         try:
@@ -4564,7 +4559,10 @@ class Strategy(StrategyBase):
             skew = (max(stamps) - min(stamps)) * 86400.0 if stamps else 0.0
             if live_marks is None and skew > max_age:
                 raise ServiceStrategyAccountBookError("STRATEGY_MARK_STALE")
-            valuation = value_strategy_book(snapshot, marks=marks, multipliers=multipliers)
+            value_book = getattr(account_book, "valuation", None)
+            if not callable(value_book):
+                raise ServiceStrategyAccountBookError("STRATEGY_VALUATION_UNAVAILABLE")
+            valuation = value_book(snapshot, marks=marks, multipliers=multipliers)
         except ServiceStrategyAccountBookError as error:
             raise ValueError(f"strategy valuation is unavailable ({error.code})") from None
         return valuation, marks
@@ -4585,7 +4583,7 @@ class Strategy(StrategyBase):
         if not target.is_finite() or target < 0:
             raise ValueError("strategy target value must be a finite non-negative amount")
         if target == 0:
-            possize = self.getposition(data, self.broker).size
+            possize = self._order_helper_position(data).size
             return self.close(data=data, price=price, **kwargs) if possize else None
         comminfo = self.broker.getcommissioninfo(data)
         if not getattr(comminfo, "stocklike", False):
@@ -5356,7 +5354,7 @@ _FINANCIAL_SCOPE_LOCK = None
 def _load_financial_scope_lock():
     """The shared ``analyzers._strategy_scope.FINANCIAL_SCOPE_LOCK`` (lazy, no cycle)."""
     global _FINANCIAL_SCOPE_LOCK
-    from .analyzers._strategy_scope import FINANCIAL_SCOPE_LOCK
+    from backtrader.account_book import FINANCIAL_SCOPE_LOCK
 
     _FINANCIAL_SCOPE_LOCK = FINANCIAL_SCOPE_LOCK
     return FINANCIAL_SCOPE_LOCK
@@ -5364,7 +5362,7 @@ def _load_financial_scope_lock():
 
 def _live_mark_max_age(value):
     """Validated ``strategy_mark_max_age_seconds`` (finite, positive)."""
-    from .service.service_strategy_account_book import ServiceStrategyAccountBookError
+    from .account_book import ServiceStrategyAccountBookError
 
     if type(value) not in (int, float, Decimal):
         raise ServiceStrategyAccountBookError("STRATEGY_MARK_AGE_INVALID")
@@ -5385,7 +5383,7 @@ def _live_valuation_marks(feeds, broker, max_age):
     account/provider route the book reconciles with), or when any mark is
     not eligible under ``max_age`` seconds.
     """
-    from .service.service_strategy_account_book import ServiceStrategyAccountBookError
+    from .account_book import ServiceStrategyAccountBookError
 
     providers = {name: getattr(data, "valuation_mark", None) for name, data in feeds.items()}
     if not any(callable(item) for item in providers.values()):

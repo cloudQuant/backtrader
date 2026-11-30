@@ -242,6 +242,28 @@ def test_cli_uncertain_global_identity_blocks_before_resource_read(tmp_path):
     assert reads == []
 
 
+def test_cli_refuses_unsupported_platform_before_runner(tmp_path, monkeypatch, capsys):
+    class FakeLease:
+        def acquire(self):
+            pass
+
+        def release_unstarted(self):
+            pass
+
+    calls = []
+    monkeypatch.setattr(resources, "_windows_supported", lambda: False)
+    loaded = SimpleNamespace(resource_root=tmp_path)
+    code = cli.main(
+        ["--strategy", "sa_dual_ma_gateway", "--duration-seconds", "30", "--resource-root", str(tmp_path)],
+        resource_loader=lambda _path: loaded,
+        lease_factory=FakeLease,
+        runner=lambda *_args, **_kwargs: calls.append("runner"),
+    )
+    assert code == 2
+    assert "RESOURCE_PLATFORM_UNSUPPORTED" in capsys.readouterr().err
+    assert calls == []
+
+
 def test_cli_wires_one_run_to_global_lease_and_receipt(tmp_path, monkeypatch):
     root = tmp_path / "generation-test"
     root.mkdir()
@@ -280,7 +302,15 @@ def test_cli_wires_one_run_to_global_lease_and_receipt(tmp_path, monkeypatch):
     def fake_runner(strategy_name, **kwargs):
         calls.append((strategy_name, kwargs))
 
-    monkeypatch.setattr(resources, "_secure_windows_directory", lambda *_args, **_kwargs: None)
+    secure_checks = []
+    monkeypatch.setattr(
+        resources, "_secure_windows_directory",
+        lambda path, **_kwargs: secure_checks.append(Path(path)),
+    )
+    monkeypatch.setattr(
+        resources, "_secure_created_windows_directory",
+        lambda path: secure_checks.append(Path(path)),
+    )
     code = cli.main(
         ["--strategy", "sa_dual_ma_gateway", "--duration-seconds", "30", "--resource-root", str(root)],
         resource_loader=lambda path: loaded,
@@ -296,6 +326,7 @@ def test_cli_wires_one_run_to_global_lease_and_receipt(tmp_path, monkeypatch):
     assert kwargs["run_seconds"] == 30
     assert kwargs["generation_id"] == "generation-test"
     assert kwargs["run_identity"].run_root.parent == root / "strategies-market-only"
+    assert secure_checks == [root / "strategies-market-only", kwargs["run_identity"].run_root]
     assert kwargs["identity_guard"].acquired
     assert receipt_instances[0].path.parent == kwargs["run_identity"].run_root
     assert receipt_instances[0].values["connection_json_sha256"] == "a" * 64

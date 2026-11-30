@@ -14,11 +14,7 @@ import time
 
 import pytest
 
-from backtrader.execution.strategy_notification_outbox import (
-    NotificationOutboxError,
-    NotificationScope,
-    StrategyNotificationJournal,
-)
+from backtrader.brokers.btapibroker.strategy_notification_journal import NotificationOutboxError, NotificationScope, StrategyNotificationJournal
 
 SCOPE = NotificationScope("account-a", "direct", "strategy-a", "deployment-a", "generation-1")
 
@@ -127,7 +123,7 @@ def test_tampered_row_or_counter_is_detected(tmp_path):
 
 
 def test_foreign_or_old_outbox_database_is_refused(tmp_path):
-    from backtrader.execution.strategy_notification_outbox import StrategyNotificationOutbox
+    from backtrader.brokers.btapibroker.strategy_notification_journal import StrategyNotificationOutbox
 
     path = tmp_path / "old.sqlite"
     StrategyNotificationOutbox(path, SCOPE).close()
@@ -144,7 +140,7 @@ def test_crash_after_callback_before_ack_redelivers_the_same_id(tmp_path):
     side_effect = tmp_path / "effect.txt"
     code = f"""
 import os, sys
-from backtrader.execution.strategy_notification_outbox import (
+from backtrader.brokers.btapibroker.strategy_notification_journal import (
     NotificationScope, StrategyNotificationJournal)
 j = StrategyNotificationJournal({str(path)!r}, NotificationScope(*{tuple(SCOPE.__dict__.values())!r}))
 j.append("o-1", "order", b'{{"i":1}}')

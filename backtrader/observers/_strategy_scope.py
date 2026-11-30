@@ -1,5 +1,7 @@
 """Lazy access to shared strategy financial-scope checks."""
 
+from ..account_book import ServiceStrategyAccountBookError
+
 
 def observe(observer, field, reader, *args, **kwargs):
     """Expose unavailable scoped data as NaN with its finite reason code.
@@ -16,8 +18,6 @@ def observe(observer, field, reader, *args, **kwargs):
             bound = False
         if not bound:
             raise
-        from ..service.service_strategy_account_book import ServiceStrategyAccountBookError
-
         if not isinstance(error, ServiceStrategyAccountBookError):
             raise
         reasons = getattr(observer, "_strategy_financial_unavailable", None)

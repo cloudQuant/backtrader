@@ -28,7 +28,7 @@ import threading
 
 import pytest
 
-from backtrader.live_trading import read_run_status
+from backtrader.run_control import read_run_status
 
 pytestmark = pytest.mark.skipif(
     sys.platform == "win32" or not hasattr(signal, "SIGTERM"),
@@ -45,7 +45,7 @@ _CHILD = textwrap.dedent("""
     from pathlib import Path
 
     import backtrader as bt
-    from backtrader.live_trading import RunStatusWriter, stop_on_terminate
+    from backtrader.run_control import RunStatusWriter, stop_on_terminate
     from tests.unit.brokers.direct._fakes import Env, order_event
 
     run_dir = Path(sys.argv[1])

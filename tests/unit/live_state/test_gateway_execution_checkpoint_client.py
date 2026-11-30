@@ -27,8 +27,8 @@ from bt_api_gateway.direct_dispatch import GatewayDirectDispatcher, NativeDispat
 from bt_api_gateway.direct_execution_journal import GatewayDirectExecutionLedger
 from bt_api_gateway.session_guard import LocalAccountSessionGuard
 
-from backtrader.live_state import StrategyStateDir
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import StrategyStateDir
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from bt_api_py.direct_write import project_direct_strong_identity_keys
 from bt_api_py.gateway_direct_client import GatewayClientRoute, GatewayDirectClient
 from bt_api_py.gateway_direct_owner import GatewayDirectOwner, GatewayDirectOwnerResources
@@ -309,7 +309,7 @@ def test_sparse_pages_snapshot_ack_loss_and_reopen(gateway, tmp_path, monkeypatc
     assert replayed.stored_sequence == 3
     assert ack_calls == []
 
-    import backtrader.live_state.pending as pending_module
+    import backtrader.brokers.btapi_state.pending as pending_module
     before = Path(state.pending.path).read_bytes()
     with monkeypatch.context() as patch:
         def fail_write(*_args, **_kwargs):

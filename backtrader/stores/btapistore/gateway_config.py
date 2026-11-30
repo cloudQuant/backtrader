@@ -206,7 +206,7 @@ def _close_gateway_execution_db(store):
 
 def _gateway_execution_parent_routes(store):
     """Read durable parent bindings without mixing different host snapshots."""
-    from ..live_state.atomic import read_json
+    from backtrader._strategy_state.atomic import read_json
 
     host = store._gateway_host
     path = store._gateway_state.pending.path
@@ -226,7 +226,7 @@ def _verify_gateway_execution_parents(store, api):
     if getattr(store._gateway_strategy_config, "execution_selection", None) is None:
         return
     from bt_api_py.execution_routing import ExecutionPreparedRoute
-    from ..live_state.atomic import read_json
+    from backtrader._strategy_state.atomic import read_json
 
     path = store._gateway_state.pending.path
     before = read_json(path)
@@ -398,8 +398,8 @@ def _gateway_facade_cleanup_confirmed(api):
 
 def _check_gateway_sequence_consistency(host, state, error_type, *, execution_selection=None):
     """Reject state that cannot preserve request, sequence and BT ref identity."""
-    from ..live_state.atomic import read_json
-    from ..live_state.pending import validate_pending_state
+    from backtrader._strategy_state.atomic import read_json
+    from backtrader.brokers.btapi_state.pending import validate_pending_state
 
     path = state.pending.path
     raw = validate_pending_state(read_json(path), path, state.strategy_uuid)
@@ -469,8 +469,8 @@ def start_gateway_store(store, *, data, broker, error_type):
     if data is not None:
         # The Feed's explicit adapter owns the Gateway subscription; Store
         # must never fall back to its direct MarketStreamPort path.
-        from ..feeds.btapifeed.base_btapi_feed import BaseBtApiFeed
-        from ..feeds.direct_btapi_feed import DirectBtApiFeed
+        from ...feeds.btapifeed import BaseBtApiFeed
+        from ...feeds.direct_btapi_feed import DirectBtApiFeed
         enabled = getattr(data, "_gateway_market_enabled_for_store", None)
         if (not isinstance(data, BaseBtApiFeed) or isinstance(data, DirectBtApiFeed)
                 or not callable(enabled) or enabled(store) is not True):
@@ -501,7 +501,7 @@ def start_gateway_store(store, *, data, broker, error_type):
     try:
         if not store._gateway_run_lock.held:
             raise error_type("GATEWAY_RUN_LOCK_INVALID")
-        from ..live_state.state_dir import StrategyStateDir
+        from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
         current = StrategyStateDir(store._gateway_state.strategy_dir)
         if current.strategy_uuid != store._gateway_host._store.strategy_uuid:
             raise error_type("GATEWAY_HOST_IDENTITY_MISMATCH")

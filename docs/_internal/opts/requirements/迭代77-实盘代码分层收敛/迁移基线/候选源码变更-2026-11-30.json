@@ -1,0 +1,588 @@
+{
+  "/Users/yunjinqi/Documents/new_projects/backtrader": {
+    "head": "adefd2bd9a6418f43d09fb4b17a1ac1bb89ae04b",
+    "changes": [
+      {
+        "path": "backtrader/__init__.py",
+        "sha256": "b0dc396383850acd085674f2723bb0573b07b0c92c3472e6fcc6f16afc298016"
+      },
+      {
+        "path": "backtrader/_cerebro/eventrun.py",
+        "sha256": "5a3ca9a3b4481473e582ae59ea43da5869b0de3e07e7cb307be9e850608910c5"
+      },
+      {
+        "path": "backtrader/_strategy_state/__init__.py",
+        "sha256": "df6d2e024c72be6b89acdf4b2527e0f501b49c2ac50e18efc141d9a85244ce66"
+      },
+      {
+        "path": "backtrader/_strategy_state/_common.py",
+        "sha256": "053bd73b99c76f36b899cfc547c7190fe392a60ee29970711648d649d1da9df3"
+      },
+      {
+        "path": "backtrader/_strategy_state/atomic.py",
+        "sha256": "eff12a42fbad1e555f383e4a2bac8cb7718f6e07d963532e16dbb644a2c68af6"
+      },
+      {
+        "path": "backtrader/_strategy_state/audit.py",
+        "sha256": "3d45ef72fb3549872c737517e5685585948d4a49d0631057301d2e7ce2603417"
+      },
+      {
+        "path": "backtrader/_strategy_state/companions.py",
+        "sha256": "720683d50bf77b70e6a1068a5a0969f17acf58415f7d7af2f450353081dee6b8"
+      },
+      {
+        "path": "backtrader/_strategy_state/coordination.py",
+        "sha256": "e00b43f2e3b6a852db7300c1dcca0c9a1cc651cacee09a7c1b8f36315cb1197e"
+      },
+      {
+        "path": "backtrader/_strategy_state/identity.py",
+        "sha256": "3724e6346a16c601ec2c3aee1c7745841913156cfda271b751308e446484c02d"
+      },
+      {
+        "path": "backtrader/_strategy_state/identity_port.py",
+        "sha256": "dbaa2db4eca066632e59ddfa13088577bc007d098a8294e0b6af044a325046d9"
+      },
+      {
+        "path": "backtrader/_strategy_state/sequence.py",
+        "sha256": "766715a76e5a481c1a5085333c48c12a709e8405b7c9fda5ed94609b1b8a8b14"
+      },
+      {
+        "path": "backtrader/_strategy_state/windows.py",
+        "sha256": "1c8d2efa46b4a0f290dda2a3332ba1c8e8b6ca27a470a34b032f25550ac56326"
+      },
+      {
+        "path": "backtrader/account_book.py",
+        "sha256": "4250251ab51ce39f426bb5f687b308b5034cf2766e9ff3c0b63e8677096623bc"
+      },
+      {
+        "path": "backtrader/analyzer.py",
+        "sha256": "86930362ac501d215bda1e54948b7e97a41999e0bcaf43f08d2fa260792ab440"
+      },
+      {
+        "path": "backtrader/analyzers/_strategy_scope.py",
+        "sha256": "f2b6d9c695924948d4a400e89b3d4f621e4306fc75629de1a59ca3e0f6e3326f"
+      },
+      {
+        "path": "backtrader/brokers/bbroker.py",
+        "sha256": "34534c745fcd4b6f87609eedd95206ed5b38c3b993e30ba93864cdf4fde20807"
+      },
+      {
+        "path": "backtrader/brokers/btapi_factor/__init__.py",
+        "sha256": "365feec7eb288e553ef7f24d6e619d2cd2bd65c1f9738ed3fa2b59c322e0524c"
+      },
+      {
+        "path": "backtrader/brokers/btapi_factor/coordination.py",
+        "sha256": "558a666693f1a6d97562ed4de333713da90c8754c5d77bb1e70a4e3b3a1c3da8"
+      },
+      {
+        "path": "backtrader/brokers/btapi_factor/facts.py",
+        "sha256": "c4fb0e2945a3a87935029a31b0aae53e34a583e26681f0440d7e083145ecf466"
+      },
+      {
+        "path": "backtrader/brokers/btapi_sessions.py",
+        "sha256": "7f189bea55a4059d9b3b3547fc811d71b687ad816cbfb5c850ccafdf28783e86"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/__init__.py",
+        "sha256": "06a56c9764ac3c166b33c6347c46933ef08dd4c469e7c35e6be6a92a716974b8"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/__main__.py",
+        "sha256": "41fbaf83396a3b056c44528ba8747dbeeb5c32a43aa0ca9bb627ae484960cac3"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/cli.py",
+        "sha256": "9399b0fd58e694da970fb6473fa67a2ffb13c1ddefd0114ffffaede003b8d803"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/gateway_execution_route.py",
+        "sha256": "f95928b008cc506e4a79b819dca96211e578ef7697a67aa3261a2d5ddbcc3820"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/gateway_execution_state.py",
+        "sha256": "a8d0f39e398cb3a9fbfb20d90edd3beaa4d97ccc095371514fac0aa4a864d4d6"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+        "sha256": "540e1e8ea4ecc2b0e93ca97be4a15969be38ee37826789cd4e7aa334a743df2f"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/gateway_order_state.py",
+        "sha256": "42cf8c7e9e2f246aca665e40d0af6d68fdf17f524efc4e9ed53d5c88fc225d26"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/gateway_pending.py",
+        "sha256": "0c5bf2b568aa6474e48044912d80e7ae3068ea82d2116158b114bbed0073847c"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/identity.py",
+        "sha256": "b77e06166cdfb84f3df0670e93c445d463bd71953139caa3b857e3b99a453f82"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/legacy_export.py",
+        "sha256": "3b2fa75c98246f6cb8a047ddac824f46e721f05762af3b6cde2dfd50857143a6"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/pending.py",
+        "sha256": "fc35c53f19ac36a1de9f293de060bd0dea2edf3cb9ea8fb4262b9cdbde92f170"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/snapshot.py",
+        "sha256": "fc4893f57debb68ba539d83d28ec6aa899adc3fd60ee16c5b8b7b077a49dc989"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/state_dir.py",
+        "sha256": "644a87aed6223f54cae45f217b730669b03c1ce428b9e4ea018665be00c4dc42"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/waiting.py",
+        "sha256": "dfb8b94a77f46c656362c5522a09203d290a56f71c6aa96b6e654c97ef31045e"
+      },
+      {
+        "path": "backtrader/brokers/btapi_state/waiting_notify.py",
+        "sha256": "42522e2ae007672c625edffac31dbb6fa1aa78171b02f15ea4d83a0803e5aeef"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_broker_account_reads.py",
+        "sha256": "96d05946c57e99ce3a58bd2bd70d23ea2774a701ecf5f70d20ff084492f0403d"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_broker_commands.py",
+        "sha256": "1b87b8f0c22e1ef4fa5576409d09eb184b6c2d2f3c4a6aba8381d39252a9c52f"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_broker_lifecycle.py",
+        "sha256": "6f082ffcc54f67cd9845f9924af13590b51cc1b6f7d671062dd9dec7ca847b17"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+        "sha256": "61797482a594f47034e3d7c76ffe9e45199aa72021d6b38112935d6387f29fd5"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+        "sha256": "cb2439cc2a680a163d3851194494c6de1b493353e58bb6f39a9385b7df996127"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+        "sha256": "a37170ea3c4d8aaf9101d77491caf62377a4a88b30e37329c25b183713802129"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+        "sha256": "bd51dca26b29ba257a20f5f0a09ba1896e48ecdcdc7ec3993ef5b613fe9a6832"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_direct_recovery.py",
+        "sha256": "2e7d5391c7fce9ae5b84459337a9c2354e23259d35c970c44c2952bd7736bb07"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_direct_stop.py",
+        "sha256": "e89bd9c2905324c1c3e7aa4fe1951d3ce67c219782d4429fc02fbc5fca975e36"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/_gateway_workflows.py",
+        "sha256": "ebc90671d92c44116e7a5395f83f2ae013b83b0d028b60459f34f4736fdfe258"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/journal_ports.py",
+        "sha256": "459104fe1a8626cfa5223362f3fe16648c1e3381ab1569eae29015d1c688b09b"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/service_strategy_account_book.py",
+        "sha256": "1af6df3abc44c8036e0d449257232fae4003e66352e0a9b24cfe776b3abe8fa3"
+      },
+      {
+        "path": "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+        "sha256": "89b87187039d2cec75296e12f3197fa2212b244420667c2cf568a0a6af385948"
+      },
+      {
+        "path": "backtrader/errors.py",
+        "sha256": "65bd0c82a1fe33143bbeafedca4a6e0d7c01a09c22b14cb6db0b76e4feb66e86"
+      },
+      {
+        "path": "backtrader/execution/__init__.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/_journal_ports.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/_store_execution_binding_registry.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/account_risk_state.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/command_completion_projection.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/managed_execution.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/order_preflight.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/order_request_projection.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/reconciliation_projection.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/sdk_command_runtime.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/sdk_correlated_order_adapter.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/sdk_execution.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/store_order_projection.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/store_reconciliation_bridge.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/store_route_policy.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/strategy_notification_outbox.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/execution/unverified_order_projection.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/factor_execution/__init__.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/factor_execution/factor_execution.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/factor_execution/factor_execution_facts.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/feeds/__init__.py",
+        "sha256": "306976e7b2c550a2fef10cbee47ff3107ec5a105913c1a910c5dde1c36863278"
+      },
+      {
+        "path": "backtrader/feeds/data_sources.py",
+        "sha256": "9f662f04654e7734ba593aaf65497cf1943564916be972d65519192a80696d9e"
+      },
+      {
+        "path": "backtrader/live_state/__init__.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/__main__.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/_common.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/atomic.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/audit.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/cli.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/coordination.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/gateway_execution_route.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/gateway_execution_state.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/gateway_initialization.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/gateway_order_state.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/gateway_pending.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/identity.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/identity_port.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/legacy_export.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/pending.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/sequence.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/snapshot.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/state_dir.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/waiting.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_state/waiting_notify.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_trading/__init__.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_trading/graceful_stop.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_trading/interface.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_trading/run_status.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/live_trading/stop_request_file.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/observers/__init__.py",
+        "sha256": "acbe346e82cb098be1e511fa5e9cd76e4012817cda99d47d665aa6a618fed4be"
+      },
+      {
+        "path": "backtrader/observers/_strategy_scope.py",
+        "sha256": "c754d47dc7530be220175182f7d46c19650558ccf678de857974c561cdc72323"
+      },
+      {
+        "path": "backtrader/run_control/__init__.py",
+        "sha256": "2cd6e0eda606b7e917663745ede546e416a3d50eac70a3dec29601815a331f8a"
+      },
+      {
+        "path": "backtrader/run_control/graceful_stop.py",
+        "sha256": "0730e831ce9b16f23a49633f55f899c5d84f0a042fc73906546c6dac66a2cbe3"
+      },
+      {
+        "path": "backtrader/run_control/run_status.py",
+        "sha256": "bc9566728fed3d2c9a31a88c334f4ae3d6f4b6948c42f6cb7d850d86cd473df1"
+      },
+      {
+        "path": "backtrader/run_control/stop_request_file.py",
+        "sha256": "80c4db26da355c6150a45a12eee36f1c5e4967ff79df97acedaddb902c0bd1e6"
+      },
+      {
+        "path": "backtrader/service/__init__.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/_service_execution_recovery.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/_store_managed_bridge.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/bounded_metadata_probe.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/gateway_config.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/gateway_instrument_status.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/gateway_market_adapter.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/managed_runtime_host.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/sdk_reconciliation_adapter.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_execution_adapter.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_execution_group.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_execution_session.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_observation.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_read_proxy.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_recovery_attestation.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_refresh_loop.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/service_strategy_account_book.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/store_event_batch.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/store_event_dispatch.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/store_event_notifier.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/store_lifecycle.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/strategy_financial_notifications.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/service/trading_calendar_config.py",
+        "sha256": null
+      },
+      {
+        "path": "backtrader/sizer.py",
+        "sha256": "5916fc00d226a6be0c0ae91a1f9ead3a83bb4ff295c9ef89e472ceae6ced0923"
+      },
+      {
+        "path": "backtrader/stores/btapistore/_store_bootstrap.py",
+        "sha256": "288af7940b4c5d68da4f5ecd31f82a0ff6b4d725dd5b678a0a4cfd62c4214bbe"
+      },
+      {
+        "path": "backtrader/stores/btapistore/_store_helpers.py",
+        "sha256": "8e05b53caf979f354a20489874eba353873e966946570636f6072df97debfe89"
+      },
+      {
+        "path": "backtrader/stores/btapistore/btapi_composition.py",
+        "sha256": "258d8bbfc7c1e026613820c02d20f2da57c2da6ffda3913d9423b00e80e8ba8f"
+      },
+      {
+        "path": "backtrader/stores/btapistore/gateway_config.py",
+        "sha256": "e471dc679dea863ca0de5be687c1d3d0bea8e5aa082c2e06edf2d088515d2f11"
+      },
+      {
+        "path": "backtrader/stores/btapistore/service_readonly_store.py",
+        "sha256": "915c2d5b0eec13c0a089f1d352455fd99a5d928438ef6eaa6863323998e6f033"
+      },
+      {
+        "path": "backtrader/stores/gateway_btapi_store.py",
+        "sha256": "5fb7a0e131075e10fd58c9e63b346354878ae60f6c7a0c22ac852c890c4747d8"
+      },
+      {
+        "path": "backtrader/stores/service_observation.py",
+        "sha256": "dba6279965bfccadee2520e15635acb88e20beb7c03280d59aa52572103e3d29"
+      },
+      {
+        "path": "backtrader/strategy.py",
+        "sha256": "1ca63b2c6438957f9f027795fd132aaa1d2ca7f2557cbecec6fe78f85cf5a0fa"
+      },
+      {
+        "path": "backtrader/version.py",
+        "sha256": "b8c955012dc37d27465bc0bd6dd069ff891b4dbad66b5447fa082113d60753c8"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "8feafdd3e3c86b7865b82bb1d528617734f2cc4760e0d49bbe0b9c1426318c4f"
+      }
+    ]
+  },
+  "/Users/yunjinqi/Documents/new_projects/bt_api_runtime": {
+    "head": "ef620f7991717be3e54a581df0bc341bc1b0fbea",
+    "changes": [
+      {
+        "path": "runtime/pyproject.toml",
+        "sha256": "e081b19178a95ede1126bc783e1ff7339dd9eb029f35f9376d6f9e1523663a2b"
+      },
+      {
+        "path": "runtime/src/bt_api_runtime/assembly.py",
+        "sha256": "5b8352bb173b1f05b1129f16d83aef7a6261218a6b80c5f0d045c7b1326a4805"
+      },
+      {
+        "path": "runtime/src/bt_api_runtime/backtrader_sessions/__init__.py",
+        "sha256": "a6c967be0879c1beb85bd490ab0aef215f2d84c14329cbe76c81c113ce497350"
+      },
+      {
+        "path": "runtime/src/bt_api_runtime/backtrader_sessions/execution.py",
+        "sha256": "a32503f60d90daa77c10de7e3e6b8e2bbb9861bcdfa81c5d419deb46ab30afa2"
+      },
+      {
+        "path": "runtime/src/bt_api_runtime/backtrader_sessions/managed.py",
+        "sha256": "a8dc452a7a57dcf57c8e2aa1cdd4e3aa5f245d6a5300611b8cef1daf7df87cf6"
+      },
+      {
+        "path": "runtime/src/bt_api_runtime/cli.py",
+        "sha256": "0e4fc8c251fa4364dbeb7002fb7c4e9411ba5991b17579a5750192fe8b492df5"
+      },
+      {
+        "path": "runtime/src/bt_api_runtime/supervision/first_init.py",
+        "sha256": "dbdb319c37d3219549e7c0b8f06d707d62bec957a4d46ccdab5e6a1802b63a49"
+      }
+    ]
+  }
+}

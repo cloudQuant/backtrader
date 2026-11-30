@@ -10,10 +10,7 @@ pytest.importorskip("bt_api_py", reason="needs the bt_api_py SDK")  # SDK-free e
 
 from bt_api_py.service_account_book_client import STRATEGY_ACCOUNT_BOOKS_OPERATION
 
-from backtrader.service.service_strategy_account_book import (
-    ServiceStrategyAccountBookError,
-    ServiceStrategyAccountBookView,
-)
+from backtrader.brokers.btapibroker.service_strategy_account_book import ServiceStrategyAccountBookError, ServiceStrategyAccountBookView
 
 _ACCOUNT = "account.synthetic"
 _ACCOUNT_KEY = "execution-account-a"

@@ -131,8 +131,8 @@ def bind_gateway_execution_stream(
     from bt_api_py.gateway_execution_stream_client import GatewayExecutionStreamClient
     from bt_api_py.gateway_execution_time import GatewayExecutionTimePolicy
     from bt_api_base.market_protocol import MarketInstrumentKey
-    from ...live_state.gateway_pending import GatewayPendingHost
-    from ...live_state.sequence import SequenceAllocator
+    from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+    from backtrader._strategy_state.sequence import SequenceAllocator
 
     if broker.__dict__.get("_gateway_stream_binding") is not None:
         _fail("ALREADY_BOUND")

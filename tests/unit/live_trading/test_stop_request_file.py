@@ -21,12 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.live_trading import (
-    STOP_REQUEST_FILE_SCHEMA,
-    STOP_REQUEST_SOURCE,
-    StopRequestFileSource,
-    stop_on_terminate,
-)
+from backtrader.run_control import STOP_REQUEST_FILE_SCHEMA, STOP_REQUEST_SOURCE, StopRequestFileSource, stop_on_terminate
 
 RUN_ID = str(uuid.uuid4())
 STRATEGY_UUID = str(uuid.uuid4())

@@ -26,37 +26,43 @@ Example:
 """
 
 import importlib as _importlib
-import os as _os
 
-_BARRIER_EXPORT_MODULES = dict.fromkeys(("BarBarrierPolicy", "BarBarrierReason", "BarBarrierResult", "BarEvidence", "BarLeg", "ClockMapping", "MinuteDecisionInput", "MultiLegBarBarrier", "QuoteCutoffResult", "validate_quote_against_bar"), ".btapifeed.barrier")
+from .btcsv import *
+from .chainer import Chainer as Chainer
+from .cryptohftdata import CryptoHFTData as CryptoHFTData
+from .csvgeneric import *
+from .influxfeed import *
+from .mixed_channel import MixedChannel as MixedChannel
+from .mixed_channel import build_mixed_channel as build_mixed_channel
+from .event_feed import EventFeed as EventFeed
+from .tickfeed import TickFeed as TickFeed
+from .mixfeed import MixFeed as MixFeed
+from .mt4csv import *
+from .pandafeed import *
+from .quandl import *
+from .rollover import RollOver as RollOver
+from .sierrachart import *
+from .vchart import *
+from .vchartcsv import *
+from .vchartfile import VChartFile as VChartFile
+from .yahoo import *
+
+_BARRIER_EXPORT_MODULES = dict.fromkeys(
+    (
+        "BarBarrierPolicy",
+        "BarBarrierReason",
+        "BarBarrierResult",
+        "BarEvidence",
+        "BarLeg",
+        "ClockMapping",
+        "MinuteDecisionInput",
+        "MultiLegBarBarrier",
+        "QuoteCutoffResult",
+        "validate_quote_against_bar",
+    ),
+    ".btapifeed.barrier",
+)
 _BARRIER_EXPORTS = frozenset(_BARRIER_EXPORT_MODULES)
-if _os.environ.get("BACKTRADER_LIGHT_IMPORT", "").strip().lower() not in {
-    "1",
-    "true",
-    "yes",
-    "on",
-}:
-    from .btcsv import *
-    from .chainer import Chainer as Chainer
-    from .cryptohftdata import CryptoHFTData as CryptoHFTData
-    from .csvgeneric import *
-    from .influxfeed import *
-    from .mixed_channel import MixedChannel as MixedChannel
-    from .mixed_channel import build_mixed_channel as build_mixed_channel
-    from .event_feed import EventFeed as EventFeed
-    from .tickfeed import TickFeed as TickFeed
-    from .mixfeed import MixFeed as MixFeed
-    from .mt4csv import *
-    from .pandafeed import *
-    from .quandl import *
-    from .rollover import RollOver as RollOver
-    from .sierrachart import *
-    from .vchart import *
-    from .vchartcsv import *
-    from .vchartfile import VChartFile as VChartFile
-    from .yahoo import *
-
-
 _MARKET_FACTOR_SOURCE_EXPORTS = frozenset(
     {
         "MarketFactorSourceBinding",
@@ -105,7 +111,7 @@ def __getattr__(name):
     elif name in _MARKET_COHORT_EXPORTS:
         module = _importlib.import_module("bt_api_py.market_cohort")
     elif name in _MARKET_FACTOR_SOURCE_EXPORTS:
-        module = _importlib.import_module(".market_factor_source", __name__)
+        module = _importlib.import_module(".btapifeed.market_factor_source", __name__)
     else:
         raise AttributeError("module {!r} has no attribute {!r}".format(__name__, name))
     value = getattr(module, name)

@@ -18,7 +18,7 @@ from types import SimpleNamespace
 from typing import Any, Dict, List, Optional
 
 import backtrader as bt
-from backtrader import live_state as ls
+from backtrader.brokers import btapi_state as ls
 from backtrader.brokers.btapibroker import DirectBtApiBroker as BtApiBroker
 from bt_api_base.direct_write_protocol import (
     DirectAccountFacts,

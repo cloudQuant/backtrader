@@ -258,8 +258,8 @@ def __init__(
         store._gateway_readiness_proof = gateway_readiness_proof
     if store._gateway_mode:
         from bt_api_py.gateway_strategy_config import parse_gateway_strategy_config
-        from ...live_state.gateway_pending import GatewayPendingHost
-        from ...live_state.state_dir import StrategyStateDir
+        from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+        from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 
         if (store.provider != "btapi" or backend not in (None, "") or api is not None
                 or api_cls is not None or managed_execution_adapter is not None

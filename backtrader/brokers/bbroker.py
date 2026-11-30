@@ -375,6 +375,8 @@ class BackBroker(BrokerBase):
         self._fundval = None
         self._ocos = {}
         self._local_sequence = None
+        self._strategy_state_port = None
+        self._strategy_state_active = False
         self._pchildren = collections.defaultdict(collections.deque)
         self.submitted: collections.deque = collections.deque()
         self.notifs: collections.deque = collections.deque()
@@ -481,7 +483,40 @@ class BackBroker(BrokerBase):
         """
         super().start()
         self._freeze_position_mode("start()")
-        self._local_sequence = self._open_local_sequence(self.get_param("strategy_dir"))
+        strategy_dir = self.get_param("strategy_dir")
+        if self._strategy_state_port is None:
+            from .._strategy_state import LocalStrategyState
+
+            self._strategy_state_port = LocalStrategyState()
+        try:
+            self._local_sequence = self._strategy_state_port.sequence_for(strategy_dir)
+        except BaseException:
+            try:
+                self._strategy_state_port.close()
+            except Exception:
+                pass
+            finally:
+                self._strategy_state_port = None
+            raise
+        self._strategy_state_active = True
+
+    def set_strategy_state_port(self, port):
+        """Bind a state port to this broker before starting it."""
+        if self._strategy_state_active:
+            raise RuntimeError("strategy state is already active")
+        if self._strategy_state_port is not None and self._strategy_state_port is not port:
+            self._strategy_state_port.close()
+        self._strategy_state_port = port
+
+    def stop(self):
+        try:
+            if self._strategy_state_port is not None:
+                self._strategy_state_port.close()
+        finally:
+            self._strategy_state_port = None
+            self._local_sequence = None
+            self._strategy_state_active = False
+            super().stop()
 
     @staticmethod
     def _open_local_sequence(strategy_dir):
@@ -491,22 +526,9 @@ class BackBroker(BrokerBase):
         a live direct run of the same directory later binds its account and
         still needs its own explicit first initialization.
         """
-        if not strategy_dir:
-            return None
-        from ..live_state import (
-            LiveStateNotInitialized,
-            SequenceAllocator,
-            initialize_identity,
-            load_identity,
-        )
+        from .._strategy_state import LocalStrategyState
 
-        try:
-            identity = load_identity(strategy_dir)
-        except LiveStateNotInitialized:
-            identity = initialize_identity(strategy_dir)
-        allocator = SequenceAllocator(strategy_dir, identity.strategy_uuid)
-        allocator.restore_ref_basis()
-        return allocator
+        return LocalStrategyState().sequence_for(strategy_dir)
 
     def set_param(self, name, value, validate=True):
         """Override :meth:`BrokerBase.set_param` to guard ``position_mode`` changes.

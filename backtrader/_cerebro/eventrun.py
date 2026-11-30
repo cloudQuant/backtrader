@@ -31,7 +31,6 @@ Feed pull protocol
 from datetime import timezone
 
 from .. import errors
-from ..channel import Event
 from ..utils.log_message import get_logger
 
 UTC = timezone.utc
@@ -99,10 +98,10 @@ class EventRunMixin:
             return DataSubscription.ALL
         try:
             mask = int(declared)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError) as exc:
             raise errors.BacktraderError(
                 "invalid subscribe mask on strategy %s: %r" % (type(strat).__name__, declared)
-            )
+            ) from exc
         known = int(DataSubscription.ALL)
         if mask == 0 or mask & ~known:
             raise errors.BacktraderError(

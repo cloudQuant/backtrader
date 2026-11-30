@@ -1,6 +1,6 @@
 ﻿# 可选执行服务运行入口
 
-> 迭代 53 迁移状态（2026-11-01）：当前候选实现路径为 `backtrader.service.service_execution_session`。
+> 迭代 77 整体迁移（2026-11-30）：当前实现路径为 `bt_api_runtime.backtrader_sessions.execution`。
 > 目录迁移尚未完成结构、导入、发行包或行为验收；既往本机合成生命周期记录不等于迁移后验证或真实账户验收。
 > 当前入口仍限于普通 bar 模式和单一明确执行/查询范围；channel 与优化模式拒绝，服务账户/行情读取与执行写入尚未统一到一个 Store。
 
@@ -68,7 +68,7 @@ communication:
 ```python
 from bt_api_py.service_config import parse_client_config
 from bt_api_py.service_runtime import ServiceClientRuntime
-from backtrader.service.service_execution_session import ServiceExecutionSession
+from bt_api_runtime.backtrader_sessions.execution import ServiceExecutionSession
 
 runtime = ServiceClientRuntime(
     parse_client_config(raw_client_config),

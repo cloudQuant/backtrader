@@ -4,12 +4,8 @@ from typing import Any, Mapping
 
 import pytest
 
-from backtrader.live_state import (
-    LiveStateError,
-    PendingCommandStore,
-    read_audit,
-)
-from backtrader.live_state import pending as pending_module
+from backtrader.brokers.btapi_state import LiveStateError, PendingCommandStore, read_audit
+from backtrader.brokers.btapi_state import pending as pending_module
 
 from ._helpers import place_record
 
@@ -118,7 +114,7 @@ def test_commit_returns_none_and_stores_nothing_on_io_error(state, monkeypatch):
 
 
 def test_commit_returns_none_when_lock_is_held(state):
-    from backtrader.live_state import FileLock
+    from backtrader.brokers.btapi_state import FileLock
 
     store = PendingCommandStore(state.strategy_dir, state.strategy_uuid, lock_timeout=0.05)
     with FileLock(store.paths.pending_lock):
@@ -371,7 +367,7 @@ def test_resolve_manually_changes_nothing_if_audit_fails(state, monkeypatch):
 def test_store_rejects_pending_file_of_other_strategy(state):
     other = PendingCommandStore(state.strategy_dir, "1b4e28ba-2fa1-4d3b-a3f5-ef19b5a7633b")
     assert other.commit(place_record("1b4e28ba-2fa1-4d3b-a3f5-ef19b5a7633b")) is None
-    from backtrader.live_state import LiveStateIdentityMismatch
+    from backtrader.brokers.btapi_state import LiveStateIdentityMismatch
 
     with pytest.raises(LiveStateIdentityMismatch):
         other.active()

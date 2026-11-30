@@ -10,10 +10,7 @@ import stat
 import struct
 from pathlib import Path
 
-from backtrader.live_state.gateway_initialization import (
-    prepare_gateway_state,
-    verify_gateway_preparation,
-)
+from backtrader.brokers.btapi_state.gateway_initialization import prepare_gateway_state, verify_gateway_preparation
 
 
 class ResourceSetupRequired(RuntimeError):
@@ -308,10 +305,10 @@ def load_local_resources(config, *, strategy_dir, first_init, upgrade_state, sec
         # copied into the public route/binding before any session can be used.
         raise ResourceSetupRequired("LOCAL_STATE_INITIALIZED_CONFIGURE_IDENTITY")
     from bt_api_base.gateway_execution_stream_protocol import gateway_execution_consumer_ref
-    from backtrader.live_state.atomic import read_json
-    from backtrader.live_state.gateway_pending import GatewayPendingHost
-    from backtrader.live_state.pending import validate_pending_state
-    from backtrader.live_state.state_dir import StrategyStateDir
+    from backtrader._strategy_state.atomic import read_json
+    from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+    from backtrader.brokers.btapi_state.pending import validate_pending_state
+    from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 
     state = StrategyStateDir(strategy_dir)
     if state.strategy_uuid != config.binding.strategy_scope:

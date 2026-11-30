@@ -71,6 +71,16 @@ def _direct_stop(broker) -> Dict[str, Any]:
         # Nothing held is applied after stop: still unmatched fills are
         # reported (a restart books ours from the day's trade query).
         broker._direct_expire_buffered_trades(reason="stopped")
+        # Startup may have been unable to reconstruct an order at all.  The
+        # recovery report is historical, so only count markers still active
+        # in the durable store at stop time.
+        recovery_unknown = set((broker._direct_report or {}).get("unknown_markers", ()))
+        unresolved_recovery = 0
+        if recovery_unknown:
+            unresolved_recovery = sum(
+                marker["marker_id"] in recovery_unknown
+                for marker in broker._direct_state.pending.active()
+            )
     in_flight = broker._direct_stop_poller_write(started)
     broker._direct_on = False
     broker._startup_ready = False
@@ -81,6 +91,9 @@ def _direct_stop(broker) -> Dict[str, Any]:
         "unresolved_working_orders": len(unresolved),
         "waiting_orders_kept": len(broker._direct_state.waiting.waiting()),
     }
+    if unresolved_recovery:
+        summary["status"] = "UNKNOWN"
+        summary["unresolved_recovery_markers"] = unresolved_recovery
     if refused:
         summary["cancel_refused"] = dict(collections.Counter(refused.values()))
     if routed_unresolved:

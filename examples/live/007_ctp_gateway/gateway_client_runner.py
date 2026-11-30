@@ -346,10 +346,8 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
     try:
         try:
             import backtrader as bt
-            from backtrader.live_trading import (
-                DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, stop_on_terminate,
-            )
-            from backtrader.live_state import load_identity
+            from backtrader.run_control import DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, stop_on_terminate
+            from backtrader.brokers.btapi_state import load_identity
             from backtrader.stores.btapistore.btapi_composition import create_gateway_store
 
             instruments = {key.native_symbol: key for key in parsed.instruments_by_ref.values()}

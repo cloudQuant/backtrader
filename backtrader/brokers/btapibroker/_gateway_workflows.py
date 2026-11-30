@@ -492,8 +492,8 @@ def _gateway_host_pass_snapshot(host):
     Falls back to individual host methods if any of them was overridden on
     the instance or class (for example by test doubles).
     """
-    from ...live_state.gateway_execution_route import GatewayExecutionRoute
-    from ...live_state.gateway_pending import GatewayPendingHost
+    from backtrader.brokers.btapi_state.gateway_execution_route import GatewayExecutionRoute
+    from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 
     if type(host) is not GatewayPendingHost:
         return None
@@ -529,7 +529,7 @@ def _gateway_host_pass_snapshot(host):
 
 
 def _gateway_snapshot_record(host, pass_snapshot, key):
-    from ...live_state.gateway_pending import _record
+    from backtrader.brokers.btapi_state.gateway_pending import _record
 
     entry = pass_snapshot["entries"].get(key)
     return (
@@ -540,7 +540,7 @@ def _gateway_snapshot_record(host, pass_snapshot, key):
 
 
 def _gateway_snapshot_context(pass_snapshot, key):
-    from ...live_state.gateway_pending import GatewayPendingContext
+    from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingContext
 
     entry = pass_snapshot["entries"].get(key)
     if entry is None:
@@ -553,7 +553,7 @@ def _resolve_execution_parent_child_key(binding, notice, request_key):
         return None
     if type(request_key) is not str or not request_key.startswith("exec-child-"):
         return None
-    from ...live_state.gateway_execution_state import _execution_parent_child_key
+    from backtrader.brokers.btapi_state.gateway_execution_state import _execution_parent_child_key
 
     for parent_key in notice.orders:
         route = binding.host.load_execution_route(parent_key)
@@ -569,7 +569,7 @@ def _resolve_execution_parent_child_key(binding, notice, request_key):
 
 
 def _gateway_execution_parent_event_binding(broker, binding, event, order, parent_key):
-    from ...live_state.gateway_execution_state import _expected_execution_parent_child_digest
+    from backtrader.brokers.btapi_state.gateway_execution_state import _expected_execution_parent_child_digest
 
     intent, _, request = broker._gateway_stream_order(
         binding, parent_key, order, allow_unreserved=True
@@ -600,9 +600,9 @@ def _gateway_execution_parent_event_binding(broker, binding, event, order, paren
 
 def _gateway_stream_event_binding(broker, binding, event, order):
     from bt_api_base.direct_write_protocol import DirectExecutionEventKind
-    from ...live_state.gateway_execution_state import verify_gateway_trade_attribution
+    from backtrader.brokers.btapi_state.gateway_execution_state import verify_gateway_trade_attribution
 
-    from ...live_state.gateway_order_state import GatewayDelegatedCommandRecord
+    from backtrader.brokers.btapi_state.gateway_order_state import GatewayDelegatedCommandRecord
 
     intent, record, request = broker._gateway_stream_order(binding, event.request_key, order)
     obs = event.observation

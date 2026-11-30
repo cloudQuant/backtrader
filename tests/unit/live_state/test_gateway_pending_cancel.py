@@ -9,9 +9,9 @@ from bt_api_base.direct_write_protocol import NativeOrderIdentity
 from bt_api_base.gateway_cancel_protocol import GatewayCancelRecord
 from bt_api_py.gateway_direct_client import GatewayCancelPlan
 
-from backtrader.live_state import LiveStateCorrupt, LiveStateError, rebind_identity
-from backtrader.live_state import pending as pending_module
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import LiveStateCorrupt, LiveStateError, rebind_identity
+from backtrader.brokers.btapi_state import pending as pending_module
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from tests.unit.live_state.test_gateway_pending import data, host, observe
 from tests.unit.live_state.test_gateway_pending import inputs as inputs
 
@@ -131,7 +131,7 @@ def checked(name, *args, **kwargs):
         raise AssertionError('v1 imported optional SDK')
     return old_import(name, *args, **kwargs)
 builtins.__import__ = checked
-from backtrader.live_state.pending import initial_pending_state, validate_pending_state
+from backtrader.brokers.btapi_state.pending import initial_pending_state, validate_pending_state
 uuid = '1b4e28ba-2fa1-4d3b-a3f5-ef19b5a7633b'
 assert validate_pending_state(initial_pending_state(uuid), 'synthetic', uuid)['version'] == 1
 """

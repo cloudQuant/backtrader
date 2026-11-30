@@ -1,0 +1,180 @@
+{
+  "status": "OVERALL_REFACTOR_IMPLEMENTED_LOCAL_VERIFIED_ITERATION_REVIEW_PENDING",
+  "runs": [
+    {
+      "label": "bt_fast",
+      "artifact": "/tmp/iter77-whole-fast-fixed.xml",
+      "sha256": "712baa0c076fab221c7f73a20753ca9996253a7471b461d59c8785e9b3407286",
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "7",
+        "tests": "5569",
+        "time": "320.206",
+        "timestamp": "2026-11-30T12:29:38.062775+08:00",
+        "hostname": "MacBook-Air-3.local"
+      },
+      "skips": [
+        {
+          "test": "tests.unit.core.test_core_unit_coverage.TestExactBarsModes::test_runonce_true_with_indicator_chain",
+          "reason": "abs() of indicator chain in runonce=True crashes worker via infinite recursion in LineOwnOperation.once()"
+        },
+        {
+          "test": "tests.unit.notifications.test_session_channels::test_anchor_in_place_update_is_visible_through_old_handle",
+          "reason": "Windows same-handle update contract"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization::test_windows_verify_does_not_swallow_programming_error",
+          "reason": "Windows Win32 security verification vector"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization::test_windows_missing_marker_raises_finite_error",
+          "reason": "Windows Win32 marker disappearance vector"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization::test_windows_modified_reservation_size_is_rejected",
+          "reason": "Windows Win32 reservation mutation vector"
+        },
+        {
+          "test": "tests.unit.live_state.test_gateway_initialization::test_windows_state_dir_created_owner_only",
+          "reason": "Windows Win32 owner-only state_dir vector"
+        },
+        {
+          "test": "tests.unit.test_007_ctp_gateway_market_only_cli::test_global_lease_serializes_and_uncertain_marker_blocks_later_process",
+          "reason": "the production lease deliberately fails closed outside Windows"
+        }
+      ]
+    },
+    {
+      "label": "bt_strategies",
+      "artifact": "/tmp/iter77-whole-strategies.xml",
+      "sha256": "5deb09f6d7bf13c405b52b9adc37b8d6b1405a6313fc3ee3af724610d5c24bb8",
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1278",
+        "time": "677.646",
+        "timestamp": "2026-11-30T12:21:39.945766+08:00",
+        "hostname": "MacBook-Air-3.local"
+      },
+      "skips": []
+    },
+    {
+      "label": "runtime",
+      "artifact": "/tmp/iter77-runtime-final-candidate.xml",
+      "sha256": "6315e3bf04803d95b574f383b54c1bd6f6e7a86dead529a94b82921533550920",
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "1",
+        "tests": "689",
+        "time": "41.065",
+        "timestamp": "2026-11-30T12:33:50.923445+08:00",
+        "hostname": "MacBook-Air-3.local"
+      },
+      "skips": [
+        {
+          "test": "tests.test_wire_distribution::test_runtime_installed_distribution_and_wire_codec",
+          "reason": "installed-wheel check requires BT_RUNTIME_PACKAGE_TEST=1 in the package venv"
+        }
+      ]
+    },
+    {
+      "label": "sdk_selected",
+      "artifact": "/tmp/iter77-sdk-final-candidate.xml",
+      "sha256": "893272cc7aa2bfcb84a187aca69c3d876224563f5d07c836db7d567a81b9267e",
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "1",
+        "tests": "67",
+        "time": "15.297",
+        "timestamp": "2026-11-30T12:35:11.167146+08:00",
+        "hostname": "MacBook-Air-3.local"
+      },
+      "skips": [
+        {
+          "test": "tests.integration.test_runtime_operator_windows_lifecycle::test_sop_cli_windows_owner_runs_one_synthetic_unit_and_preserves_unknown",
+          "reason": "Windows Runtime owner lifecycle proof"
+        }
+      ]
+    }
+  ],
+  "installed_cases_latest_result": {
+    "total_unique": 187,
+    "passed": 187,
+    "failed": 0,
+    "artifact": "/tmp/i77-candidate-ready-EaP2AT/installed-final.xml",
+    "sha256": "e98d063c876c4b6f3b087c0cf1b043967c08d07e518b4af17fc069ad284b92f2",
+    "counts": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "187",
+      "time": "13.027",
+      "timestamp": "2026-11-30T12:38:48.551990+08:00",
+      "hostname": "MacBook-Air-3.local"
+    },
+    "note": "Final formatted wheels reinstalled; one complete isolated run, all product origins asserted under venv."
+  },
+  "wheel_artifacts": [
+    {
+      "file": "back_trader_python-2.0.0-py3-none-any.whl",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/back_trader_python-2.0.0-py3-none-any.whl",
+      "sha256": "c01527280d6164185a21322c8bb88ad473289dbb3febbda5f3dfdae3d15394b8"
+    },
+    {
+      "file": "back_trader_python-2.0.0.tar.gz",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/back_trader_python-2.0.0.tar.gz",
+      "sha256": "727e0be84cbfde6725ae60dd49cf08bab5152a0bcd926d807f08fe2ec1dfde10"
+    },
+    {
+      "file": "bt_api_base-0.16.0.dev64-py3-none-any.whl",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/bt_api_base-0.16.0.dev64-py3-none-any.whl",
+      "sha256": "87022c7cef6f4183f4a2ea320ec54994630b7e617eee1e774d6af97e427a38e5"
+    },
+    {
+      "file": "bt_api_py-0.16.0.dev64-py3-none-any.whl",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/bt_api_py-0.16.0.dev64-py3-none-any.whl",
+      "sha256": "641d4ae6c903e6fae220562bdea98416c30cacc5198b539c9820e65e7eb33dec"
+    },
+    {
+      "file": "bt_api_run_contracts-0.2.0-py3-none-any.whl",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/bt_api_run_contracts-0.2.0-py3-none-any.whl",
+      "sha256": "ebba6bc9dad7c7183564acd1cc43cf56e5a5b9ead678af249731ca252e812a71"
+    },
+    {
+      "file": "bt_api_runtime-0.2.0-py3-none-any.whl",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/bt_api_runtime-0.2.0-py3-none-any.whl",
+      "sha256": "68711ee9556d1d2522fb6e2354e74b16f9b2e3a6b9b48e3ed16f8ad8ccc44da5"
+    },
+    {
+      "file": "bt_api_runtime-0.2.0.tar.gz",
+      "path": "/tmp/i77-candidate-formatted-A7d0IB/wheelhouse/bt_api_runtime-0.2.0.tar.gz",
+      "sha256": "6723bb29161cf03261c11ef27dee048f3d43ce3fdfceaffe67b9f6cfe349bf1e"
+    }
+  ],
+  "unverified": [
+    "Two SDK financial integration fixtures fail before BT construction with CAPABILITY_PLAN_MISMATCH; not declared passed.",
+    "Windows ACL and PowerShell 5.1 not run on this macOS host.",
+    "SIMNOW not run; no account operation.",
+    "Python minimum-version matrix not run."
+  ],
+  "quality": {
+    "mypy": "26 existing errors in 10 files; no new errors compared to initial baseline",
+    "ruff": "passed",
+    "black": "41 migrated implementation files pass with explicit per-repository configs; AST unchanged by final formatting; repository-wide legacy differences remain."
+  },
+  "format_only_followup": "Source regressions preceded the final format-only pass; 41 ASTs and both wheel product payloads verified equivalent. Final installed 187-case suite and four probes rerun after reinstall.",
+  "commits": {
+    "bt_api_runtime": "7ab7e11",
+    "bt_api_py": "56c11647",
+    "backtrader": "recorded in final commit ledger"
+  }
+}

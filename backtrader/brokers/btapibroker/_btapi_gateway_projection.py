@@ -42,7 +42,7 @@ from backtrader.order import BuyOrder, OrderData, OrderExecutionBit, SellOrder
 from backtrader.position import Position
 from backtrader.trade import Trade, TradeHistory
 from backtrader.utils.autodict import AutoDict, AutoOrderedDict
-from backtrader.live_state._common import ensure_no_secret_keys
+from backtrader._strategy_state._common import ensure_no_secret_keys
 
 _MAX_OBJECTS = 10_000
 _MAX_BYTES = 16 * 1024 * 1024

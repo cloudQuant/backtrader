@@ -242,8 +242,8 @@ def test_real_v8_host_persists_and_reloads_execution_parent_rejection_with_risk_
     from bt_api_py.execution_routing import ExecutionPreparedRoute
     from bt_api_py.gateway_direct_client import GatewayClientRoute, build_gateway_order_intent
 
-    from backtrader.live_state import StrategyStateDir
-    from backtrader.live_state.gateway_pending import GatewayPendingHost
+    from backtrader.brokers.btapi_state import StrategyStateDir
+    from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 
     strat_dir = tmp_path / "strat"
     strat_dir.mkdir()

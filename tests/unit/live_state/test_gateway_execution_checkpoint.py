@@ -15,9 +15,9 @@ from bt_api_base.gateway_execution_stream_protocol import (
 )
 from bt_api_base.market_protocol import MarketInstrumentKey
 
-from backtrader.live_state import LiveStateError, rebind_identity
-from backtrader.live_state import pending as pending_module
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import LiveStateError, rebind_identity
+from backtrader.brokers.btapi_state import pending as pending_module
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from tests.unit.live_state.test_gateway_pending import data, host, observe
 from tests.unit.live_state.test_gateway_pending import inputs as inputs
 from tests.unit.live_state.test_gateway_pending_cancel import prepare, upgrade
@@ -579,7 +579,7 @@ def test_page_consumer_binding_and_ack_progress_conflicts(state, ready):
 
 
 def test_receipt_corruption_is_rejected_before_any_write(state, ready):
-    from backtrader.live_state import LiveStateCorrupt
+    from backtrader.brokers.btapi_state import LiveStateCorrupt
 
     current, binding, consumer = ready
     current.ingest_execution_page(

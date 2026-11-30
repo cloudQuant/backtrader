@@ -1,87 +1,52 @@
 ﻿# 可选服务读取代理
 
-> 迭代 53 迁移状态（2026-11-01）：当前候选实现路径为 `backtrader.service.service_read_proxy`。
-> 本次只同步结构文档；目录迁移尚未通过结构、导入、发行包或行为验收。
-> 2026-10-14 第 07 轮 B 记录是其所记版本的本机合成 provider 证据，不是迁移后复验、交易所账户或写入验收。
-> 代理仍为只读，Broker 必须设置 `market_data_only=True`，关闭后不自动重连；完整 BT01/BT02 和真实账户仍需独立验收。
+> 迭代 77（2026-11-30）：公开代理入口是 `backtrader.ServiceReadProxy`，独立只读 Store 是 `backtrader.stores.ServiceReadOnlyStore`。完整候选验证见迭代 77 实施记录；下方历史记录不代表新候选验收。
 
-`ServiceReadProxy` 将 SDK 的账户与行情 facade 接入现有 `BtApiStore`、
-`BtApiBroker` 和 `BtApiFeed`。策略进程只使用客户端；账户会话、行情连接和
-历史查询由独立 Gateway 服务持有。不配置或不注入代理时沿用现有 Store 路径。
+`ServiceReadProxy` 将 SDK 账户和行情 facade 投影到框架。`ServiceReadOnlyStore` 管理代理的连接、关闭、历史/实时行情和账户读取，拒绝订单写入以及 live Broker 绑定。它不继承或伪装为 Direct/Gateway Store。
 
-## 使用方式
+## 装配与读取
 
-先按部署配置启动 `ServiceClientRuntime`，构造账户和行情 facade，再显式注入
-`BtApiStore(api=proxy)`。账户 facade 必须配置 `require_open_orders=True`，
-并绑定明确的账户及资源覆盖范围；每个 feed 使用独立的行情 facade。
-当前接入使用 `bt_api_base>=0.15.8` 的合同及 SDK 的
-`ServiceAccountClient`、`ServiceMarketClient`；这不是已发布 wheel 的安装声明。
-bar 行情授权需包含订阅、快照、重放、head 和 `market.history`。服务端必须提供
-实际历史 provider，才能声明和授予历史读取能力。当前服务代理提供中立 bar 和
-订单簿绑定；provider tick 接入尚不可用，不能把来源时间当作已验证的时钟证明。
+部署方先按明确路由构造账户和行情 facade。账户 facade 要求完整开放订单事实及明确账户/资源覆盖，每个 Feed 使用独立消费流；身份、权限、时钟与来源由 SDK/provider 的合同校验，代理不建立交易授权。
 
-下面假设 `runtime` 已启动，`account_client`、`market_client`、`resource`
-已按同一部署图构造。原文引用的合成服务集成测试路径
-`tests/test_service_read_proxy_integration.py` 当前工作区不存在；下文代码仅说明装配形状，不能代表迁移后可运行验收。
+下面的 `account_client`、`market_client`、`resource` 已由调用方配置并启动所属客户端运行时；示例只展示框架读取，不创建凭据或连接配置：
 
 ```python
 import backtrader as bt
-from backtrader.stores.btapistore import BtApiStore
-from backtrader.service.service_read_proxy import ServiceReadProxy
+from backtrader.stores import ServiceReadOnlyStore
 from bt_api_py.service_market_bindings import ServiceFeedBinding
 
-proxy = ServiceReadProxy(
+proxy = bt.ServiceReadProxy(
     account_client,
     {"BTC-USD": ServiceFeedBinding(market_client, resource, "unit", "1m")},
     valuation_currency="USD",
     position_mode="net",
 )
-store = BtApiStore(api=proxy)
-broker = store.getbroker(market_data_only=True, position_mode="net")
-cerebro = bt.Cerebro(stdstats=False)
-cerebro.setbroker(broker)
-cerebro.adddata(store.getdata(
-    dataname="BTC-USD", timeframe=bt.TimeFrame.Minutes, compression=1,
-    backfill_start=True, dispatch_ticks=False, dispatch_orderbooks=False,
-))
-cerebro.addstrategy(MyReadOnlyStrategy)
+store = ServiceReadOnlyStore(proxy)
 try:
-    cerebro.run(runonce=False, preload=False)
+    store.start()
+    store.subscribe("BTC-USD")
+    history = store.fetch_history(
+        "BTC-USD", timeframe=bt.TimeFrame.Minutes, compression=1,
+    )
+    bar = store.poll_live("BTC-USD")
+    balance = store.get_balance()
 finally:
-    proxy.disconnect()
-    runtime.close()
+    store.stop()
 ```
 
-示例的 `unit` 必须与账户 provider 的数量单位一致；需要换算时显式提供
-`quantity_multiplier`。`position_mode` 也由部署方明确选择，不根据持仓内容猜测。
-现金与净值取自指定币种的 provider valuation，不把不同币种余额直接相加。
-账户原生订单与持仓不表示策略分配份额，不赋予订单的策略归属。
+默认历史和实时 bar 投影为框架 `datetime` 及浮点 OHLCV；显式 `preserve_raw_bars=True` 返回原字段的深拷贝。未完成的历史或失效的账户基线会报错，不以空历史或零余额替代。
 
-## 读取和生命周期约束
+使用 `store.getdata(...)` 创建 `BtApiFeed` 时，由 Feed 先订阅后读取历史，再投影实时 bar 并去除历史重叠。只读 Store 的 `getbroker()` 及所有写入口均拒绝，不能用它构造 Direct/Gateway 下单链路。账户数据属于原生账户，不能直接当作策略分配余额或持仓。
 
-- Broker 必须处于 `market_data_only=True`。Store 的提交、撤单及入队入口均拒绝
-  写操作；此代理不能用于实盘执行。
-- `supports_bar_history(dataname, *, timeframe, compression=1)` 可在 `connect()` 前
-  由代理所属线程调用，用于预先检查固定周期的 bar 历史能力。它只检查显式
-  `ServiceFeedBinding` 和周期秒数，不调用账户或行情 facade；例如绑定 `60s` 与
-  Backtrader 的 1 分钟周期等价。未知 feed、tick/订单簿绑定、无效周期，以及代理
-  正在关闭或已关闭时均返回 `False`。该结果只说明配置的周期匹配，不保证服务端
-  历史查询一定成功。
-- 未成交订单未知和完整空集合有不同含义。订单事实缺失、不完整、单位错误或
-  合约未映射时拒绝读取；启动后账户失去有效基线时也会传播错误，不返回旧缓存。
-- bar Feed 先建立实时订阅，再分页读取历史。历史和实时重叠的相同闭合 K 线只输出
-  一次；内容冲突、乱序、流代次改变或无法恢复的缺口会报错。服务流的 wire scope、
-  stream epoch 和 sequence 分别校验；这些检查不建立 provider 原生时钟证明。
-- 历史页数、行数和去重状态有上限。仅处理固定时长、UTC 对齐的闭合 K 线；
-  bar Feed 不支持 tick、订单簿或带交易日历锚点的周/月/年线。未收盘事件会被拒绝，
-  上游 bar 仍应只发布已收盘事件。
-- facade 与 runtime 的所有操作应在所属线程执行，并持续维护租约。代理关闭
-  自己使用的 facade，调用方负责最后关闭共享 runtime；关闭失败可显式重试。
-  成功关闭是终态，重新运行须创建新 facade 和代理，不自动重连或回退到 direct。
-- 最终账户值应在策略 `stop()` 或最终 writer 报告中读取。Cerebro 在关闭服务
-  facade 前生成最终报告；`run()` 返回后再查询已关闭 Broker 会报错，不返回旧值。
-- 若清理抛错，保留对象并处理未关闭资源；不要把抛错当作已完成关闭。示例中的
-  顺序确保 facade 关闭成功后才关闭 runtime，完整部署需记录和处理清理失败。
+更高层的框架只读会话在 `backtrader.stores.service_observation`，中立客户端装配归 `bt_api_py.service_observation_assembly`。Runtime 可显式组合这些能力；普通 Direct 不依赖 Runtime。
+
+## 生命周期与来源边界
+
+- facade、代理与客户端运行时遵守所属线程。成功关闭是终态，重新运行须创建新的代理/客户端；不自动重连或回落到 Direct。
+- `store.stop()` 负责断开代理，调用方最后关闭自己拥有的共享客户端运行时。清理未确认时保留原对象与资源，不能把异常视为关闭成功。
+- bar 历史/实时重叠、顺序、stream epoch 与 sequence 的检查继续由 SDK/代理执行。周期必须匹配；不把来源时间当作时钟资格或交易授权。
+- 数量单位、倍数和 valuation currency 明确配置，不猜测持仓模式或混合币种求和。余额/持仓不表示策略分配或 provider 可交易。
+- 账户与服务实际可用性须单独验证；合成账户、行情与本地测试只说明该适配链路。
 
 ## 第07轮 B 验收记录（2026-10-14）
 

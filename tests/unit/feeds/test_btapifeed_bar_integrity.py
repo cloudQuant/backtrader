@@ -168,7 +168,7 @@ def test_history_projection_preserves_completion_and_unknown():
 
 def test_service_history_projection_keeps_typed_bar_completion():
     from bt_api_base.market_history_protocol import MarketBar
-    from backtrader.service.service_read_proxy import _bar_to_dict
+    from backtrader.stores.btapistore.service_read_proxy import _bar_to_dict
 
     typed = MarketBar(
         open_time_utc="2026-11-03T09:00:00Z", close_time_utc="2026-11-03T09:01:00Z",

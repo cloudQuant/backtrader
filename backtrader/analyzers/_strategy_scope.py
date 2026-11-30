@@ -4,28 +4,12 @@ Broker getters and fund notifications are account-scoped.  A strategy with a
 bound account book must not consume them as its own financial data.
 """
 
-import threading
-
-#: Serializes a strategy account-book binding with the delivery of one
-#: financial callback tree (``Analyzer._notify_cashvalue`` / ``_notify_fund``),
-#: so a binding made by another thread can never land between a scope check
-#: and the callback it guards (iteration 60, G4). Reentrant: a callback tree
-#: on the delivering thread may nest. Binders hold it only for the check and
-#: the assignment; a financial callback must not wait on another thread that
-#: binds an account book.
-FINANCIAL_SCOPE_LOCK = threading.RLock()
-
-
-def bind_account_book(strategy, view, *, check=None):
-    """Bind ``view`` as ``strategy.account_book`` under the scope lock.
-
-    ``check(existing)`` runs under the same lock first and may raise to
-    refuse the binding; the assignment happens only if it returns.
-    """
-    with FINANCIAL_SCOPE_LOCK:
-        if check is not None:
-            check(getattr(strategy, "account_book", None))
-        strategy.account_book = view
+from ..account_book import (
+    FINANCIAL_SCOPE_LOCK as FINANCIAL_SCOPE_LOCK,
+    ServiceStrategyAccountBookError,
+    bind_account_book as bind_account_book,
+    unbind_account_book as unbind_account_book,
+)
 
 
 def notification_context_matches(strategy):
@@ -65,8 +49,6 @@ def _book(strategy):
 
 
 def _unavailable(code):
-    from ..service.service_strategy_account_book import ServiceStrategyAccountBookError
-
     raise ServiceStrategyAccountBookError(code)
 
 

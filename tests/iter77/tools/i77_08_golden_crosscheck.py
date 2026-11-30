@@ -33,8 +33,8 @@ OLD_RUN_STATUS = sys.argv[1] if len(sys.argv) > 1 else "/tmp/old_run_status.py"
 OLD_STOP_REQUEST = sys.argv[2] if len(sys.argv) > 2 else "/tmp/old_stop_request.py"
 
 import backtrader  # noqa: E402
-import backtrader.live_trading.run_status as new_rs  # noqa: E402
-import backtrader.live_trading.stop_request_file as new_srf  # noqa: E402
+import backtrader.run_control.run_status as new_rs  # noqa: E402
+import backtrader.run_control.stop_request_file as new_srf  # noqa: E402
 
 
 def _load_old_module(name: str, path: str):
@@ -46,9 +46,9 @@ def _load_old_module(name: str, path: str):
 
 
 old_rs = _load_old_module(
-    "backtrader.live_trading._i77_old_run_status", OLD_RUN_STATUS)
+    'backtrader.run_control._i77_old_run_status', OLD_RUN_STATUS)
 old_srf = _load_old_module(
-    "backtrader.live_trading._i77_old_stop_request", OLD_STOP_REQUEST)
+    'backtrader.run_control._i77_old_stop_request', OLD_STOP_REQUEST)
 
 # runtime readers
 try:
@@ -93,7 +93,7 @@ def main() -> int:
     w.start()
     time.sleep(0.1)
     w.note_stop_request("stop_file", "2026-11-29T00:00:00+00:00")
-    w.finish(broker_summary={"orders": 0})
+    w.finish(broker_summary={"status": "STOPPED", "orders": 0})
     w.stop_heartbeat()
 
     state = tmp / "state"
@@ -123,7 +123,11 @@ def main() -> int:
     old_summary_keys = set(json.loads((state / "last_run.json").read_text()).keys())
     check(
         "old-written summary key set equals the new writer's frozen 12 fields",
-        old_summary_keys == set(new_rs.STATUS_KEYS) or len(old_summary_keys) == 12,
+        old_summary_keys == {
+            "schema", "strategy_uuid", "run_id", "process", "outcome", "stop_source",
+            "stop_requested_at_utc", "working_orders_unresolved", "write_in_flight_unresolved",
+            "unknown_unresolved", "startup_rejected", "rejection_code",
+        },
         f"{len(old_summary_keys)} fields",
     )
 
@@ -153,7 +157,7 @@ def main() -> int:
         )
         check(
             "new runtime JsonSummarySource reads old-written last_run",
-            sm is not None and getattr(sm, "outcome", None) is not None,
+            sm is not None and sm.outcome.value == "STOPPED",
             f"outcome={getattr(sm, 'outcome', None)}",
         )
     else:
@@ -207,7 +211,7 @@ def main() -> int:
         again = old_reader.poll()
         check(
             "old reader duplicate read returns the same state (idempotent)",
-            again is not None and again[0] == "stop_file" or again is None,
+            again == first,
             f"again={again}",
         )
 

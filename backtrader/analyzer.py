@@ -41,7 +41,7 @@ from .observer import Observer
 from .parameters import ParameterizedBase
 from .strategy import Strategy
 from .utils.py3 import MAXINT
-from .analyzers._strategy_scope import FINANCIAL_SCOPE_LOCK as _FINANCIAL_SCOPE_LOCK
+from backtrader.account_book import FINANCIAL_SCOPE_LOCK as _FINANCIAL_SCOPE_LOCK
 from .analyzers._strategy_scope import (
     notification_context_matches as _notification_context_matches,
 )

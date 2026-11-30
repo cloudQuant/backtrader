@@ -9,9 +9,9 @@ import json
 
 import pytest
 
-from backtrader.live_state import LiveStateError, WaitingOrderStore, read_audit
-from backtrader.live_state import waiting as waiting_module
-from backtrader.live_state import waiting_notify
+from backtrader.brokers.btapi_state import LiveStateError, WaitingOrderStore, read_audit
+from backtrader.brokers.btapi_state import waiting as waiting_module
+from backtrader.brokers.btapi_state import waiting_notify
 
 from ._helpers import waiting_order
 
@@ -402,7 +402,7 @@ def test_a_clear_is_durable_across_a_restart(state):
 
 
 def _cli(capsys, argv):
-    from backtrader.live_state import cli
+    from backtrader.brokers.btapi_state import cli
 
     code = cli.main(argv)
     return code, json.loads(capsys.readouterr().out)

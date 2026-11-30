@@ -15,8 +15,8 @@ from backtrader.feeds.btapifeed._market_source_port import (
     DirectMarketSourcePort,
     GatewayMarketSourcePort,
 )
-from backtrader.live_state import StrategyStateDir, initialize_identity
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import StrategyStateDir, initialize_identity
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from backtrader.stores import (
     GatewayReadinessProof,
     ProcessModeFence,

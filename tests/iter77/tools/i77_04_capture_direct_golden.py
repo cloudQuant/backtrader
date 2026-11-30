@@ -85,12 +85,72 @@ def _scenario_cancel(env):
 
 
 def _scenario_unknown_and_stop(env):
+    """Historical replay only: the queued outcome was never consumed.
+
+    The original name is retained to reproduce the frozen snapshot. This
+    scenario neither injected an UNKNOWN send nor called stop().
+    """
     broker = env.start(first_init=True)
     order = _order(broker, env.strategy, env.feed, size=1, offset="open")
-    # an unproven send leaves the order Submitted (UNKNOWN), never resends
     env.api.outcomes.append({"sent": False, "error_code": None})
     broker.next()
     return broker, [order]
+
+
+def capture_unknown_send_recovery_and_stop(env):
+    """Capture a new UNKNOWN path without changing the historical goldens.
+
+    Recovery uses an intentionally incomplete fake order query; an empty but
+    complete query could instead resolve the marker as absent at the venue.
+    """
+    from dataclasses import replace
+
+    broker = env.start(first_init=True)
+    env.api.outcomes.append({"sent": None, "error_code": "injected_unknown"})
+    order = _order(broker, env.strategy, env.feed, size=1, offset="open")
+    call = env.api.place_calls[-1]
+
+    def observe(active):
+        marker = env.state().pending.get(call.marker_id)
+        return {
+            "queued_outcomes": len(env.api.outcomes),
+            "place_calls": len(env.api.place_calls),
+            "cancel_calls": len(env.api.cancel_calls),
+            "blocked": active.direct_writes_blocked(),
+            "marker_status": marker["status"],
+            "send_outcome": marker.get("facts", {}).get("send_outcome"),
+        }
+
+    sent = observe(broker)
+    sent["order_status"] = bt.Order.Status[order.status]
+    sent["outcome_unknown"] = order.info.get("outcome_unknown")
+    sent["durable_before_send"] = call.durable_before_send
+    second = _order(broker, env.strategy, env.feed, size=1, offset="open")
+    blocked = observe(broker)
+    blocked["second_status"] = bt.Order.Status[second.status]
+    blocked["second_error"] = second.info.get("error_code")
+    broker.stop()
+    stopped = observe(broker)
+    stopped["summary"] = broker.get_shutdown_summary()
+
+    read_facts = env.api.direct_account_facts
+
+    def incomplete_order_query(exchange_name, **sections):
+        return replace(read_facts(exchange_name, **sections), orders=None)
+
+    env.api.direct_account_facts = incomplete_order_query
+    restarted = env.start()
+    recovered = observe(restarted)
+    recovered["unknown_markers"] = restarted.get_direct_reconcile_report()["unknown_markers"]
+    recovered["marker_id"] = call.marker_id
+    third = _order(restarted, env.strategy, env.feed, size=1, offset="open")
+    recovered["third_error"] = third.info.get("error_code")
+    recovered["place_calls_after_retry"] = len(env.api.place_calls)
+    restarted.stop()
+    final = observe(restarted)
+    final["summary"] = restarted.get_shutdown_summary()
+    return {"sent": sent, "blocked": blocked, "stopped": stopped,
+            "recovered": recovered, "final": final}
 
 
 def _scenario_stop_and_summary(env):

@@ -16,14 +16,7 @@ import pytest
 import yaml
 
 from backtrader.brokers.btapibroker.base_btapi_broker import normalize_shutdown_summary
-from backtrader.live_trading.run_status import (
-    EXIT_BLOCKED,
-    EXIT_STOPPED,
-    EXIT_STOPPED_WITH_WORKING_ORDERS,
-    EXIT_STOPPED_WITH_WRITE_IN_FLIGHT,
-    EXIT_UNEXPECTED,
-    exit_code_for,
-)
+from backtrader.run_control.run_status import EXIT_BLOCKED, EXIT_STOPPED, EXIT_STOPPED_WITH_WORKING_ORDERS, EXIT_STOPPED_WITH_WRITE_IN_FLIGHT, EXIT_UNEXPECTED, exit_code_for
 from backtrader.stores import LiveCompositionError, validate_live_config
 
 REPO_ROOT = Path(__file__).resolve().parents[2]

@@ -26,15 +26,8 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.live_trading.run_status import (
-    STATUS_KEYS,
-    STATUS_SCHEMA,
-    SUMMARY_SCHEMA,
-    read_run_status,
-)
-from backtrader.live_trading.stop_request_file import (
-    STOP_REQUEST_FILE_SCHEMA,
-)
+from backtrader.run_control.run_status import STATUS_KEYS, STATUS_SCHEMA, SUMMARY_SCHEMA, read_run_status
+from backtrader.run_control.stop_request_file import STOP_REQUEST_FILE_SCHEMA
 
 GOLDENS = Path(__file__).resolve().parent / "goldens" / "v1"
 
@@ -117,10 +110,27 @@ def test_golden_run_status_is_accepted_by_current_runtime_reader(
 
 
 def test_golden_details_schema_remains_the_frozen_v1() -> None:
+    from types import SimpleNamespace
+
+    from bt_api_run_contracts import ProcessIdentityRef
+    from bt_api_runtime.supervision.summary import RunSummaryFileSource
+
     details = _golden("last_run_details.json")
     assert details["schema"] == "backtrader.run_details/v1"
     assert details["exit_code"] == 0
     assert details["reason"] == "stopped_clean"
+    identity = ProcessIdentityRef(
+        pid=_PID, create_time="2026-01-01T00:00:00+00:00",
+        boot_id="boot-golden", command_digest="digest-golden",
+    )
+    result = RunSummaryFileSource(
+        path=str(GOLDENS / "last_run.json"),
+        details_path=str(GOLDENS / "last_run_details.json"),
+    ).read_with_details(SimpleNamespace(strategy_dir=str(GOLDENS)), _RUN_ID, _PID,
+                        strategy_uuid=_STRATEGY_UUID, process_identity=identity)
+    assert result.summary_state == "present" and result.details_state == "present"
+    assert result.details.reason == "stopped_clean"
+    assert result.details.budget_proven is False and result.details.stop_budget_s is None
 
 
 def test_mutated_schema_fails_closed_on_current_reader(tmp_path: Path) -> None:
@@ -128,7 +138,7 @@ def test_mutated_schema_fails_closed_on_current_reader(tmp_path: Path) -> None:
     document["schema"] = "bt_api_run_status/v999"
     path = tmp_path / "run_status.json"
     path.write_text(json.dumps(document), encoding="utf-8")
-    from backtrader.live_trading.run_status import RunStatusError, read_run_status
+    from backtrader.run_control.run_status import RunStatusError, read_run_status
 
     with pytest.raises(RunStatusError):
         read_run_status(path)

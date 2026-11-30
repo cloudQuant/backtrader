@@ -34,7 +34,7 @@ from bt_api_py.service_runtime import (
 )
 
 from backtrader.stores.btapistore import BtApiStore
-from backtrader.service.service_execution_session import run_configured_cerebro
+from bt_api_runtime.backtrader_sessions.execution import run_configured_cerebro
 
 
 _DOMAIN = "paper:backtrader-local-synthetic"

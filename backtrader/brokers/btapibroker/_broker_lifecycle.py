@@ -19,9 +19,9 @@ def attach_service_execution_session(broker, session):
     """Attach one explicit managed-execution owner before startup."""
     if broker.__dict__.get("_gateway_notification_bindings"):
         raise ValueError("GATEWAY_NOTIFICATION_MODE_CONFLICT")
-    from ...service.service_execution_session import ServiceExecutionSession
+    from ..btapi_sessions import ServiceExecutionSessionPort
 
-    if not isinstance(session, ServiceExecutionSession):
+    if not isinstance(session, ServiceExecutionSessionPort):
         raise TypeError("session must be a ServiceExecutionSession")
     if broker._managed_runtime_session is not None:
         raise RuntimeError("managed runtime session is already attached")
@@ -45,9 +45,9 @@ def attach_managed_runtime_session(broker, session):
     """Attach the generic SDK host before Store/Broker startup."""
     if broker.__dict__.get("_gateway_notification_bindings"):
         raise ValueError("GATEWAY_NOTIFICATION_MODE_CONFLICT")
-    from ...service.managed_runtime_host import ManagedRuntimeCerebroSession
+    from ..btapi_sessions import ManagedRuntimeSessionPort
 
-    if not isinstance(session, ManagedRuntimeCerebroSession):
+    if not isinstance(session, ManagedRuntimeSessionPort):
         raise TypeError("session must be a ManagedRuntimeCerebroSession")
     if broker._service_execution_session is not None:
         raise RuntimeError("managed runtime and service execution sessions are exclusive")
@@ -108,6 +108,29 @@ def _store_shutdown_reserve(store, shutdown_timeout):
 
 def stop(broker):
     """Run the existing shutdown path and report its result to an owner."""
+    from ._broker_account_reads import (
+        capture_direct_strategy_book_claims,
+        release_direct_strategy_book_claims,
+    )
+
+    claims = capture_direct_strategy_book_claims(broker)
+    try:
+        result = _stop_with_account_books(broker)
+    except BaseException:
+        try:
+            release_direct_strategy_book_claims(broker, claims)
+        except BaseException:
+            try:
+                _safe_log("warning", "strategy account-book cleanup failed during Broker stop")
+            except BaseException:
+                pass
+        raise
+    else:
+        release_direct_strategy_book_claims(broker, claims)
+        return result
+
+
+def _stop_with_account_books(broker):
     if broker._is_market_data_only():
         return broker._stop_registered_session()
     if broker._direct_owns_stop():

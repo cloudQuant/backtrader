@@ -4,6 +4,7 @@ from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 import runpy
+from types import SimpleNamespace
 
 import pytest
 
@@ -16,10 +17,7 @@ from bt_api_base.account_book_protocol import (
     StrategyPositionCost,
     parse_strategy_account_book_reply,
 )
-from backtrader.service.service_strategy_account_book import (
-    ServiceStrategyAccountBookError,
-    value_strategy_book,
-)
+from backtrader.brokers.btapibroker.service_strategy_account_book import ServiceStrategyAccountBookError, value_strategy_book
 
 
 ACCOUNT = "account-test"
@@ -93,6 +91,40 @@ def test_direct_same_transaction_cut_is_valued():
     value = _value(_direct_snapshot())
     assert value.equity == Decimal("124")
     assert value.values[INSTRUMENT] == Decimal("24")
+
+
+def test_strategy_valuation_uses_the_bound_direct_view_port():
+    from backtrader.brokers.bbroker import BackBroker
+    from backtrader.brokers.btapibroker.service_strategy_account_book import DirectStrategyAccountBookView
+    from backtrader.strategy import Strategy
+
+    snapshot = _direct_snapshot()
+    reader = SimpleNamespace(strategy_ref=snapshot.strategy_ref, account_ref=ACCOUNT,
+                             snapshot=lambda: snapshot)
+    book = DirectStrategyAccountBookView(reader)
+
+    class Data:
+        _name = INSTRUMENT
+        close = [12]
+        datetime = [1.0]
+
+        def __len__(self):
+            return 1
+
+        def islive(self):
+            return False
+
+    data = Data()
+    strategy = SimpleNamespace(
+        broker=BackBroker(), cerebro=SimpleNamespace(_dolive=False),
+        getdatabyname=lambda name: data,
+        strategy_mark_max_age=5, strategy_mark_max_age_seconds=5,
+    )
+    value, marks = Strategy._strategy_valuation(strategy, book, data)
+    assert value.equity == Decimal("124")
+    assert marks == {INSTRUMENT: Decimal("12")}
+    with pytest.raises(ValueError, match="STRATEGY_VALUATION_UNAVAILABLE"):
+        Strategy._strategy_valuation(strategy, SimpleNamespace(snapshot=lambda: snapshot), data)
 
 
 @pytest.mark.parametrize(

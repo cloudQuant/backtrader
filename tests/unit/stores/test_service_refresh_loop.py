@@ -8,8 +8,8 @@ pytest.importorskip("bt_api_py", reason="needs the bt_api_py SDK")  # SDK-free e
 
 from bt_api_py.managed_order_refresh import RefreshLoopError
 
-from backtrader.service.service_refresh_loop import ManagedOrderRefreshLoop
-from backtrader.service.service_execution_adapter import ServiceExecutionReadError
+from backtrader.brokers.btapibroker.service_refresh_loop import ManagedOrderRefreshLoop
+from backtrader.brokers.btapibroker.service_execution_adapter import ServiceExecutionReadError
 
 
 class _Clock:

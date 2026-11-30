@@ -26,7 +26,7 @@ import time
 
 import pytest
 
-from backtrader.live_trading import TerminateStop, stop_on_terminate
+from backtrader.run_control import TerminateStop, stop_on_terminate
 
 pytestmark = pytest.mark.skipif(
     sys.platform == "win32" or not hasattr(signal, "SIGTERM"),
@@ -122,7 +122,7 @@ def test_an_object_without_runstop_is_refused():
 _CHILD = textwrap.dedent("""
     import datetime, json, signal, time
     import backtrader as bt
-    from backtrader.live_trading import stop_on_terminate
+    from backtrader.run_control import stop_on_terminate
 
     class LiveFeed(bt.feeds.DataBase):
         def islive(self):

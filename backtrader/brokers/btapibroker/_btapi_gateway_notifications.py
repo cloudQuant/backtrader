@@ -204,7 +204,7 @@ def _gateway_check_live_scope(broker, binding):
 
 
 def bind_gateway_notification_state(broker, strategy, *, host, data_by_ref, orders_by_key):
-    from ...live_state.gateway_pending import GatewayPendingHost
+    from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
     from ...strategy import Strategy
 
     if (
@@ -309,7 +309,7 @@ def _resolve_notification_order_key(binding, raw_key, candidate_keys=None):
     if type(raw_key) is str and raw_key.startswith("exec-child-"):
         load_route = getattr(binding.host, "load_execution_route", None)
         if callable(load_route):
-            from ...live_state.gateway_execution_state import _execution_parent_child_key
+            from backtrader.brokers.btapi_state.gateway_execution_state import _execution_parent_child_key
 
             for key in keys:
                 try:

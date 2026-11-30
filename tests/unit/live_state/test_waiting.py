@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from backtrader.live_state import LiveStateError, WaitingOrderStore
+from backtrader.brokers.btapi_state import LiveStateError, WaitingOrderStore
 
 from ._helpers import waiting_order
 
@@ -259,7 +259,7 @@ def test_version_one_is_upgraded_on_the_next_durable_write(state):
 
 
 def test_takeover_record_never_raises(state, monkeypatch):
-    from backtrader.live_state import waiting as waiting_module
+    from backtrader.brokers.btapi_state import waiting as waiting_module
 
     store = state.waiting
     rejected = store.add(waiting_order())

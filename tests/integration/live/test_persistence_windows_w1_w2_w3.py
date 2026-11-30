@@ -28,13 +28,8 @@ from bt_api_py.execution_routing import (
 )
 from bt_api_py.gateway_direct_client import GatewayClientRoute, build_gateway_order_intent
 
-from backtrader.live_state import (
-    STATUS_PREPARED,
-    STATUS_UNKNOWN,
-    PendingCommandStore,
-    StrategyStateDir,
-)
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import STATUS_PREPARED, STATUS_UNKNOWN, PendingCommandStore, StrategyStateDir
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 
 
 @pytest.fixture(autouse=True)

@@ -11,7 +11,7 @@ import pytest
 
 yaml = pytest.importorskip("yaml")
 
-from backtrader import live_state as ls
+from backtrader.brokers import btapi_state as ls
 from backtrader.observers.trade_logger import TradeLogger
 
 STAMP = "2026-11-05 10:00:00"

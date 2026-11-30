@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 from backtrader.feeds.btapifeed.base_btapi_feed import BtApiFeed
-from backtrader.service.gateway_market_adapter import GatewayMarketAdapter
+from backtrader.feeds.btapifeed.gateway_market_adapter import GatewayMarketAdapter
 from backtrader.stores.btapistore import BtApiStore
 from bt_api_gateway.instrument_status_forwarding import GatewayInstrumentStatusProjection
 from bt_api_py.gateway_api import GatewayBtApi

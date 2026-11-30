@@ -20,7 +20,7 @@ from bt_api_gateway.direct_command_journal import GatewayDirectCommandJournal
 from bt_api_gateway.direct_dispatch import GatewayDirectDispatcher, NativeDispatchOutcome
 from bt_api_gateway.session_guard import LocalAccountSessionGuard
 
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from bt_api_py._contracts.models import OrderRequest, OrderType, Side
 from bt_api_py.gateway_direct_client import (
     GatewayClientRoute,
@@ -345,7 +345,7 @@ def test_gateway_client_with_bt_pending_host_recovery(tmp_path, state, monkeypat
     """Reply loss and failed local writes retain durable original identities."""
     import json
 
-    import backtrader.live_state.pending as pending_module
+    import backtrader.brokers.btapi_state.pending as pending_module
 
     with _gateway(tmp_path) as (binding, connect, sends, dropped):
         host = GatewayPendingHost.upgrade_for_gateway(

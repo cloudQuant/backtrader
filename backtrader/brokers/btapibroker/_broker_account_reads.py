@@ -319,29 +319,55 @@ def bind_direct_strategy_account_book(broker, strategy, reader):
         or getattr(params, "account_ref", None) != view.account_ref
     ):
         raise ValueError("strategy identity does not match the account-book reader")
-    existing = getattr(strategy, "account_book", None)
-    if existing is not None:
-        raise ValueError("strategy already has an account book")
-    bound = getattr(broker, "_direct_strategy_books", None)
-    if bound is None:
-        bound = {}
-        broker._direct_strategy_books = bound
     key = (view.strategy_ref, view.account_ref)
-    owner = bound.get(key)
-    if owner is not None and owner is not strategy:
-        raise ValueError("strategy account book is already bound to another strategy")
-
-    def _refuse_rebinding(current):
-        if current is not None:
-            raise ValueError("strategy already has an account book")
 
     # Iteration 60 G4: bind under the financial scope lock, so the bind
     # cannot interleave with an Analyzer financial callback tree.
-    from ...analyzers._strategy_scope import bind_account_book
+    from backtrader.account_book import FINANCIAL_SCOPE_LOCK, bind_account_book
 
-    bind_account_book(strategy, view, check=_refuse_rebinding)
-    bound[key] = strategy
+    namespace = object.__getattribute__(broker, "__dict__")
+    with FINANCIAL_SCOPE_LOCK:
+        bound = namespace.setdefault("_direct_strategy_books", {})
+        owner = bound.get(key)
+        if owner is not None and owner is not strategy:
+            raise ValueError("strategy account book is already bound to another strategy")
+        token = object()
+        try:
+            bind_account_book(strategy, view, require_empty=True, owner=token)
+        except RuntimeError as error:
+            if str(error) == "STRATEGY_ACCOUNT_BOOK_ALREADY_BOUND":
+                raise ValueError("strategy already has an account book") from None
+            raise
+        bound[key] = strategy
+        namespace.setdefault("_direct_strategy_book_claims", {})[key] = (strategy, view, token)
     return view
+
+
+def capture_direct_strategy_book_claims(broker):
+    """Capture this stop's claims so it cannot release a later binding."""
+    from backtrader.account_book import FINANCIAL_SCOPE_LOCK
+
+    namespace = object.__getattribute__(broker, "__dict__")
+    with FINANCIAL_SCOPE_LOCK:
+        return tuple((namespace.get("_direct_strategy_book_claims") or {}).items())
+
+
+def release_direct_strategy_book_claims(broker, claims):
+    """Remove only the captured views; the reader itself remains borrowed."""
+    from backtrader.account_book import FINANCIAL_SCOPE_LOCK, unbind_account_book
+
+    namespace = object.__getattribute__(broker, "__dict__")
+    with FINANCIAL_SCOPE_LOCK:
+        current = namespace.get("_direct_strategy_book_claims") or {}
+        bound = namespace.get("_direct_strategy_books") or {}
+        for key, claim in claims:
+            if current.get(key) is not claim:
+                continue
+            strategy, view, token = claim
+            unbind_account_book(strategy, view, owner=token)
+            current.pop(key, None)
+            if bound.get(key) is strategy:
+                bound.pop(key, None)
 
 
 def bind_strategy_execution_group(broker, strategy):
@@ -553,7 +579,7 @@ def _gateway_strategy_financial(broker, strategy, currency, field):
 def execution_position_snapshot(broker, data):
     """Return the Broker's cached position without a provider refresh."""
 
-    from ...factor_execution.factor_execution import execution_position_snapshot
+    from backtrader.brokers.btapi_factor.coordination import execution_position_snapshot
 
     return execution_position_snapshot(broker, data)
 
@@ -561,7 +587,7 @@ def execution_position_snapshot(broker, data):
 def execution_order_snapshot(broker):
     """Return alive local orders without querying the Store or provider."""
 
-    from ...factor_execution.factor_execution import execution_order_snapshot
+    from backtrader.brokers.btapi_factor.coordination import execution_order_snapshot
 
     return execution_order_snapshot(broker)
 

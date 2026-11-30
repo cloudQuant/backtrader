@@ -10,14 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-import backtrader.execution.strategy_notification_outbox as outbox_module
-from backtrader.execution.strategy_notification_outbox import (
-    NotificationOutboxError,
-    NotificationScope,
-    NotificationSnapshot,
-    ProjectionCheckpoint,
-    StrategyNotificationOutbox,
-)
+import backtrader.brokers.btapibroker.strategy_notification_journal as outbox_module
+from backtrader.brokers.btapibroker.strategy_notification_journal import NotificationOutboxError, NotificationScope, NotificationSnapshot, ProjectionCheckpoint, StrategyNotificationOutbox
 
 
 SCOPE = NotificationScope("account-a", "route-a", "strategy-a", "run-a", "epoch-a")
@@ -253,7 +247,7 @@ def test_process_exit_after_side_effect_before_ack_redelivers_same_id(tmp_path):
     store.close()
     code = """
 import os, sys
-from backtrader.execution.strategy_notification_outbox import NotificationScope, StrategyNotificationOutbox
+from backtrader.brokers.btapibroker.strategy_notification_journal import NotificationScope, StrategyNotificationOutbox
 s = StrategyNotificationOutbox(sys.argv[1], NotificationScope("account-a", "route-a", "strategy-a", "run-a", "epoch-a"))
 def callback(e):
     with open(sys.argv[2], "a", encoding="utf-8") as f:
@@ -430,7 +424,7 @@ def test_existing_fifo_is_rejected_without_blocking(tmp_path):
     os.mkfifo(path)
     code = """
 import sys
-from backtrader.execution.strategy_notification_outbox import (
+from backtrader.brokers.btapibroker.strategy_notification_journal import (
     NotificationOutboxError, NotificationScope, StrategyNotificationOutbox,
 )
 try:
@@ -483,7 +477,7 @@ def test_concurrent_process_create_does_not_reset_or_overwrite(tmp_path, _trial)
     gate = tmp_path / "go"
     code = """
 import pathlib, sys, time
-from backtrader.execution.strategy_notification_outbox import (
+from backtrader.brokers.btapibroker.strategy_notification_journal import (
     NotificationOutboxError, NotificationScope, NotificationSnapshot,
     ProjectionCheckpoint, StrategyNotificationOutbox,
 )

@@ -11,12 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.live_state.gateway_initialization import (
-    _write_new_identity_marker,
-    prepare_gateway_state,
-    verify_gateway_preparation,
-)
-from backtrader.live_state.state_dir import StrategyStateDir
+from backtrader.brokers.btapi_state.gateway_initialization import _write_new_identity_marker, prepare_gateway_state, verify_gateway_preparation
+from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 
 ROOT = Path(__file__).resolve().parents[3]
 RUNNER_DIR = ROOT / 'examples/live/007_ctp_gateway'
@@ -82,7 +78,7 @@ def test_pristine_companion_without_identity_is_not_replaced(tmp_path):
 
 @pytest.mark.parametrize('point', ['before_identity', 'before_marker'])
 def test_partial_failure_never_rebuilds_identity(tmp_path, monkeypatch, point):
-    import backtrader.live_state.gateway_initialization as init
+    import backtrader.brokers.btapi_state.gateway_initialization as init
     if point == 'before_identity':
         monkeypatch.setattr(init.StrategyStateDir, 'initialize', lambda *_: (_ for _ in ()).throw(RuntimeError('private detail')))
     else:
@@ -131,7 +127,7 @@ def test_symlink_state_directory_is_not_followed(tmp_path):
 
 
 def cli(directory, *extra):
-    return subprocess.run([sys.executable, '-m', 'backtrader.live_state', 'gateway-init', str(directory), *extra],
+    return subprocess.run([sys.executable, '-m', 'backtrader.brokers.btapi_state', 'gateway-init', str(directory), *extra],
                           cwd=ROOT, capture_output=True, text=True, timeout=30)
 
 
@@ -154,7 +150,7 @@ def test_cli_subprocess_success_and_repeat_are_bounded(tmp_path):
 
 
 def test_concurrent_cli_initialization_has_exactly_one_winner(tmp_path):
-    command = [sys.executable, '-m', 'backtrader.live_state', 'gateway-init', str(tmp_path)]
+    command = [sys.executable, '-m', 'backtrader.brokers.btapi_state', 'gateway-init', str(tmp_path)]
     children = [subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 for _ in range(2)]
     outcomes = [(child.returncode, out, err)
@@ -218,9 +214,9 @@ def no_run(*args, **kwargs):
 backtrader.Cerebro.run = no_run
 root, kind = sys.argv[1:3]
 if kind == "cli":
-    sys.argv = ["backtrader.live_state", "gateway-init", root]
+    sys.argv = ["backtrader.brokers.btapi_state", "gateway-init", root]
     try:
-        runpy.run_module("backtrader.live_state", run_name="__main__")
+        runpy.run_module("backtrader.brokers.btapi_state", run_name="__main__")
     except SystemExit:
         assert not attempts, attempts
         raise
@@ -247,7 +243,7 @@ else:
 
 @pytest.mark.parametrize('point', ['before_marker', 'after_marker'])
 def test_directory_replacement_is_detected_and_original_evidence_retained(tmp_path, monkeypatch, point):
-    import backtrader.live_state.gateway_initialization as init
+    import backtrader.brokers.btapi_state.gateway_initialization as init
     def swap():
         (tmp_path / 'state').rename(tmp_path / 'detached')
         _mkdir_owner_only(tmp_path / 'state')
@@ -282,7 +278,7 @@ def test_directory_replacement_is_detected_and_original_evidence_retained(tmp_pa
 
 @pytest.mark.parametrize('location', ['state/gateway_example_init.reserve', '.gateway_example_init.reserve'])
 def test_replaced_reservation_is_detected_and_identity_not_rebuilt(tmp_path, monkeypatch, location):
-    import backtrader.live_state.gateway_initialization as init
+    import backtrader.brokers.btapi_state.gateway_initialization as init
     original = init.StrategyStateDir.initialize
     def initialize(*args):
         state = original(*args)
@@ -301,7 +297,7 @@ def test_replaced_reservation_is_detected_and_identity_not_rebuilt(tmp_path, mon
 
 
 def test_failure_before_state_creation_preserves_root_reservation(tmp_path, monkeypatch):
-    import backtrader.live_state.gateway_initialization as init
+    import backtrader.brokers.btapi_state.gateway_initialization as init
     def fail_mkdir(*args, **kwargs):
         raise OSError('synthetic failure')
     if os.name == 'nt' and hasattr(init, '_mkdir_owner_only_windows'):
@@ -320,7 +316,7 @@ def test_failure_before_state_creation_preserves_root_reservation(tmp_path, monk
 
 
 def test_prepare_calls_verify_gateway_preparation_before_returning(tmp_path, monkeypatch):
-    import backtrader.live_state.gateway_initialization as init
+    import backtrader.brokers.btapi_state.gateway_initialization as init
     called = []
 
     def failing_verify(state):
@@ -358,7 +354,7 @@ def test_windows_missing_marker_raises_finite_error(tmp_path):
 
 @pytest.mark.skipif(os.name != 'nt', reason='Windows Win32 reservation mutation vector')
 def test_windows_modified_reservation_size_is_rejected(tmp_path, monkeypatch):
-    import backtrader.live_state.gateway_initialization as init
+    import backtrader.brokers.btapi_state.gateway_initialization as init
 
     original = init.StrategyStateDir.initialize
 

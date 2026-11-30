@@ -874,8 +874,7 @@ def _is_service_read_proxy_instance(api: Any) -> bool:
         return False
     cls = type(api)
     if cls.__name__ == "ServiceReadProxy" and (
-        cls.__module__.startswith("backtrader.service.")
-        or cls.__module__.startswith("backtrader.stores.")
+        cls.__module__.startswith("backtrader.stores.")
         or cls.__module__.startswith("bt_api_py.")
     ):
         return True

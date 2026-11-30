@@ -11,9 +11,9 @@ from bt_api_base.service_protocol import WireIdentity, WireRole, WireScope
 from bt_api_py._contracts.models import OrderRequest, OrderType, Side
 from bt_api_py.gateway_direct_client import GatewayClientRoute, GatewayReleasePlan, build_gateway_order_intent
 
-from backtrader.live_state import LiveStateError, PendingCommandStore, rebind_identity
-from backtrader.live_state import pending as pending_module
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import LiveStateError, PendingCommandStore, rebind_identity
+from backtrader.brokers.btapi_state import pending as pending_module
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from ._helpers import place_record
 
 

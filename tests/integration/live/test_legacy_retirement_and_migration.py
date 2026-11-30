@@ -24,16 +24,7 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.live_state import (
-    APPROVAL_AUTHORITY,
-    GATEWAY_EXECUTION_ROUTING_DB_FILENAME,
-    LEGACY_EXECUTION_ROUTING_DB_FILENAME,
-    LiveStateModeMismatch,
-    StrategyStateDir,
-    export_legacy_execution_routing,
-    read_audit,
-    verify_mode_migration_preconditions,
-)
+from backtrader.brokers.btapi_state import APPROVAL_AUTHORITY, GATEWAY_EXECUTION_ROUTING_DB_FILENAME, LEGACY_EXECUTION_ROUTING_DB_FILENAME, LiveStateModeMismatch, StrategyStateDir, export_legacy_execution_routing, read_audit, verify_mode_migration_preconditions
 from backtrader.stores import (
     BtApiStore,
     DirectBtApiStore,
@@ -111,7 +102,7 @@ def test_s08_readonly_legacy_sqlite_export_cli_preserves_bytes_and_leaves_gatewa
         [
             sys.executable,
             "-m",
-            "backtrader.live_state",
+            'backtrader.brokers.btapi_state',
             "export-legacy-execution-routing",
             str(sdir),
             "--output",

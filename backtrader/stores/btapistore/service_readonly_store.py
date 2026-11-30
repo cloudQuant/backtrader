@@ -12,7 +12,9 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 from ...store import Store
-from ...errors import LiveCompositionError
+from ...errors import BtApiStoreError, LiveCompositionError
+from ...utils.bar_projection import normalize_bar
+from ._bar_history_cache import StoreBarHistoryCache
 from .btapi_composition import _is_service_read_proxy_instance
 from ..livestore import LiveStoreBase
 
@@ -24,6 +26,7 @@ class ServiceReadOnlyStore(LiveStoreBase):
 
     read_only = True
     service_read_only = True
+    _service_read_only = True
 
     def __init__(
         self,
@@ -35,10 +38,15 @@ class ServiceReadOnlyStore(LiveStoreBase):
     ) -> None:
         super().__init__()
         if not _is_service_read_proxy_instance(read_proxy):
-            raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="service_read_proxy_required")
+            raise LiveCompositionError(
+                "NON_LIVE_TOOL_CONFLICT", detail="service_read_proxy_required"
+            )
         self._read_proxy = read_proxy
         self.provider = provider
         self._preserve_raw_bars = bool(preserve_raw_bars)
+        self._history_cache = StoreBarHistoryCache(
+            preserve_raw_bars=self._preserve_raw_bars, normalize_bar=normalize_bar
+        )
         self._contract_metadata = dict(contract_metadata or {})
         self._connected = False
         self._stopped = False
@@ -53,20 +61,20 @@ class ServiceReadOnlyStore(LiveStoreBase):
 
     def start(self, data: Any = None, broker: Any = None) -> None:
         if broker is not None:
-            raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="readonly_store_forbids_broker")
+            raise LiveCompositionError(
+                "NON_LIVE_TOOL_CONFLICT", detail="readonly_store_forbids_broker"
+            )
         Store.start(self, data=data, broker=None)
-        starter = getattr(self._read_proxy, "start", None)
-        if callable(starter):
-            starter()
+        self._read_proxy.connect()
         self._connected = True
         self._stopped = False
 
     def stop(self) -> None:
+        if self._stopped:
+            return
         self._connected = False
+        self._read_proxy.disconnect()
         self._stopped = True
-        stopper = getattr(self._read_proxy, "stop", None)
-        if callable(stopper):
-            stopper()
 
     def getbroker(self, *args: Any, **kwargs: Any) -> Any:
         raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="readonly_store_forbids_broker")
@@ -82,42 +90,45 @@ class ServiceReadOnlyStore(LiveStoreBase):
         return data
 
     def get_cash(self) -> float:
-        getter = getattr(self._read_proxy, "get_cash", None)
-        if callable(getter):
-            return float(getter())
-        return 0.0
+        return float(self._read_proxy.get_balance()["cash"])
 
     def get_value(self) -> float:
-        getter = getattr(self._read_proxy, "get_value", None)
-        if callable(getter):
-            return float(getter())
-        return 0.0
+        return float(self._read_proxy.get_balance()["value"])
 
     def get_balance(self) -> Any:
-        getter = getattr(self._read_proxy, "get_balance", None)
-        return getter() if callable(getter) else None
+        return self._read_proxy.get_balance()
 
     def get_positions(self) -> List[Dict[str, Any]]:
-        getter = getattr(self._read_proxy, "get_positions", None)
-        return list(getter()) if callable(getter) else []
+        return list(self._read_proxy.get_positions())
 
-    def fetch_history(self, dataname: str, **kwargs: Any) -> Any:
-        fetcher = getattr(self._read_proxy, "fetch_history", None)
-        if callable(fetcher):
-            return fetcher(dataname, **kwargs)
-        return ()
+    def fetch_history(
+        self,
+        dataname: str,
+        timeframe: Any = None,
+        compression: int = 1,
+        since: Any = None,
+        limit: Optional[int] = None,
+    ) -> Any:
+        bars = self._read_proxy.fetch_bars(
+            dataname,
+            timeframe=timeframe,
+            compression=compression,
+            since=since,
+            limit=limit,
+        )
+        if type(bars) is not list:
+            raise BtApiStoreError("read-only service history is incomplete")
+        return [self._history_cache.copy_or_normalize_bar(bar) for bar in bars]
 
-    def subscribe(self, dataname: str, **kwargs: Any) -> Any:
-        sub = getattr(self._read_proxy, "subscribe", None)
-        return sub(dataname, **kwargs) if callable(sub) else None
+    def subscribe(self, dataname: str, *, channels: Any = None, orderbook_depth: Any = None) -> Any:
+        return self._read_proxy.subscribe(dataname)
 
     def poll_live(self, dataname: str) -> Any:
-        poller = getattr(self._read_proxy, "poll_live", None)
-        return poller(dataname) if callable(poller) else None
+        bar = self._read_proxy.poll_bar(dataname)
+        return None if bar is None else self._history_cache.copy_or_normalize_bar(bar)
 
-    def poll_orderbook(self, dataname: str, **kwargs: Any) -> Any:
-        poller = getattr(self._read_proxy, "poll_orderbook", None)
-        return poller(dataname, **kwargs) if callable(poller) else None
+    def poll_orderbook(self, dataname: str, *, depth: Any = None) -> Any:
+        return self._read_proxy.poll_orderbook(dataname)
 
     # Explicitly refuse all write entrypoints
     def make_order(self, *args: Any, **kwargs: Any) -> Any:

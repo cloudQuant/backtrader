@@ -18,8 +18,8 @@ import yaml
 
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 
-from backtrader.live_state.gateway_pending import GatewayPendingHost
-from backtrader.live_state.state_dir import StrategyStateDir
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 from backtrader.stores import (
     BaseBtApiStore,
     BtApiStore,
@@ -617,7 +617,7 @@ def test_non_live_tools_rejected_by_live_composition_root():
     class ServiceReadProxy:
         pass
 
-    ServiceReadProxy.__module__ = "backtrader.service.service_read_proxy"
+    ServiceReadProxy.__module__ = 'backtrader.stores.btapistore.service_read_proxy'
     with pytest.raises(LiveCompositionError) as exc_proxy:
         create_direct_store(config={"mode": "direct"}, api=ServiceReadProxy())
     assert exc_proxy.value.code == "NON_LIVE_TOOL_CONFLICT"

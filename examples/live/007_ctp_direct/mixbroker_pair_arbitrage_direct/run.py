@@ -36,12 +36,8 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import backtrader as bt
-from backtrader.live_trading import (
-    DEFAULT_HEARTBEAT_INTERVAL_S,
-    RunStatusWriter,
-    stop_on_terminate,
-)
-from backtrader.live_state import LiveStateError, load_identity
+from backtrader.run_control import DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, stop_on_terminate
+from backtrader.brokers.btapi_state import LiveStateError, load_identity
 import yaml
 
 from pair_mix_arbitrage_strategy import PairMixArbitrageStrategy

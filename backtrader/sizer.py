@@ -83,6 +83,15 @@ class Sizer(ParameterizedBase):
         strategy = getattr(self, "strategy", None)
         scoped = getattr(strategy, "_strategy_account_book", None)
         account_book = scoped(self.broker) if callable(scoped) else None
+        try:
+            bound = vars(strategy).get("account_book") is not None
+        except TypeError:
+            bound = False
+        if self.uses_account_cash and bound and account_book is None:
+            raise ValueError(
+                f"{type(self).__name__}: strategy cash is unavailable "
+                "(STRATEGY_ACCOUNT_BOOK_UNAVAILABLE)"
+            )
         if self.uses_account_cash and getattr(getattr(self.broker, "store", None), "_gateway_mode", False):
             try:
                 cash = self.strategy.get_strategy_cash(broker=self.broker)
@@ -96,6 +105,8 @@ class Sizer(ParameterizedBase):
             return self._getsizing(
                 comminfo, _strategy_cash(account_book, comminfo, type(self).__name__), data, isbuy
             )
+        if not self.uses_account_cash and bound:
+            return self._getsizing(comminfo, float("nan"), data, isbuy)
         return self._getsizing(comminfo, self.broker.getcash(), data, isbuy)
 
     def _getsizing(self, comminfo, cash, data, isbuy):
@@ -161,7 +172,7 @@ def _strategy_cash(account_book, comminfo, sizer_name):
         raise ValueError(
             f"{sizer_name}: strategy cash sizing is unavailable for futures-like instruments"
         )
-    from .service.service_strategy_account_book import ServiceStrategyAccountBookError
+    from .account_book import ServiceStrategyAccountBookError
 
     try:
         snapshot = account_book.snapshot()

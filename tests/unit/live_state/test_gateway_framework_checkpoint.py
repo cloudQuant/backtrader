@@ -18,7 +18,7 @@ import pandas as pd
 import pytest
 
 import backtrader as bt
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from backtrader.metabase import OwnerContext
 from backtrader.position import trade_key_from_order
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
@@ -232,7 +232,7 @@ def test_real_framework_snapshot_atomic_recovery_and_late_fill(
         capture_framework_state,
         restore_framework_state,
     )
-    import backtrader.live_state.pending as pending_module
+    import backtrader.brokers.btapi_state.pending as pending_module
 
     binding, host, stored, events = _checkpoint(state, inputs)
     (

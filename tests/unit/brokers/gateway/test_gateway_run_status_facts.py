@@ -12,12 +12,7 @@ from __future__ import annotations
 import uuid
 from types import SimpleNamespace
 
-from backtrader.live_trading import (
-    RunStatusWriter,
-    broker_run_facts,
-    gateway_run_facts,
-    read_run_status,
-)
+from backtrader.run_control import RunStatusWriter, broker_run_facts, gateway_run_facts, read_run_status
 
 
 class _FakeOrder:

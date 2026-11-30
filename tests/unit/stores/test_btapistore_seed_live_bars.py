@@ -18,7 +18,7 @@ from backtrader.errors import (
     BtApiStoreError,
 )
 from backtrader.stores.btapistore import _store_lifecycle as store_module
-from backtrader.service import service_read_proxy as proxy_module
+from backtrader.stores.btapistore import service_read_proxy as proxy_module
 
 
 def _store(**kwargs):

@@ -28,8 +28,8 @@ pytest.importorskip("bt_api_base", reason="gateway mode needs the SDK DTOs")
 
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding  # noqa: E402
 
-from backtrader.live_state.gateway_pending import GatewayPendingHost  # noqa: E402
-from backtrader.live_state.state_dir import StrategyStateDir  # noqa: E402
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost  # noqa: E402
+from backtrader.brokers.btapi_state.state_dir import StrategyStateDir  # noqa: E402
 from backtrader.stores import (  # noqa: E402
     GatewayReadinessProof,
     LiveCompositionError,

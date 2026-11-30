@@ -8,8 +8,8 @@ from dataclasses import FrozenInstanceError, replace
 
 import pytest
 
-from backtrader.live_state import LiveStateCorrupt, LiveStateIdentityMismatch
-from backtrader.live_state.gateway_pending import GatewayPendingHost
+from backtrader.brokers.btapi_state import LiveStateCorrupt, LiveStateIdentityMismatch
+from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
 from tests.unit.live_state.test_gateway_pending import data
 from tests.unit.live_state.test_gateway_pending import inputs as inputs
 from tests.unit.live_state.test_gateway_pending_cancel import plan, prepare, upgrade

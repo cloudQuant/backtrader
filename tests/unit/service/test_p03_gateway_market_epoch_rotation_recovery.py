@@ -15,7 +15,7 @@ from bt_api_py.service_market import MarketReceiveReceipt
 from backtrader.brokers.btapibroker import _btapi_gateway_stream as gateway_stream
 from backtrader.brokers.gateway_btapi_broker import GatewayBtApiBroker
 from backtrader.brokers.btapibroker._btapi_gateway_stream import _StreamBinding
-from backtrader.service.gateway_market_adapter import GatewayMarketAdapter
+from backtrader.feeds.btapifeed.gateway_market_adapter import GatewayMarketAdapter
 
 
 class _OwnerOpError(RuntimeError):
@@ -236,9 +236,7 @@ def test_gateway_market_adapter_retires_lease_on_terminated_non_strict_session()
     from bt_api_base.service_protocol import WireIdentity, WireRole
     from bt_api_py.service_runtime_thread import RuntimeSnapshot, ThreadedRuntimeError
 
-    from backtrader.service.gateway_market_adapter import (
-        _session_runtime_terminated_after_failure,
-    )
+    from backtrader.feeds.btapifeed.gateway_market_adapter import _session_runtime_terminated_after_failure
 
     ident = WireIdentity(WireRole.STRATEGY_CLIENT, "strat-p", "strat-1")
 
@@ -361,7 +359,7 @@ def test_gateway_market_adapter_retires_lease_on_terminated_non_strict_session()
 def test_gateway_reconnect_timeout_covers_configured_rpc_timeout_and_skips_dead_tcp(monkeypatch):
     import socket
 
-    from backtrader.service import gateway_config as gc
+    from backtrader.stores.btapistore import gateway_config as gc
 
     class _Cfg:
         def __init__(self, port: int, timeout_ms: int):

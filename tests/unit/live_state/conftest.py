@@ -1,6 +1,6 @@
 import pytest
 
-from backtrader.live_state import StrategyStateDir
+from backtrader.brokers.btapi_state import StrategyStateDir
 
 
 @pytest.fixture

@@ -6,16 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.live_state import (
-    LiveStateLocked,
-    LiveStateNotInitialized,
-    StrategyStateDir,
-    append_audit,
-    load_identity,
-    read_audit,
-)
-from backtrader.live_state import LiveStateError
-from backtrader.live_state.cli import main
+from backtrader.brokers.btapi_state import LiveStateLocked, LiveStateNotInitialized, StrategyStateDir, append_audit, load_identity, read_audit
+from backtrader.brokers.btapi_state import LiveStateError
+from backtrader.brokers.btapi_state.cli import main
 
 from ._helpers import ACCOUNT_HASH, place_record, waiting_order
 
@@ -142,7 +135,7 @@ def test_cli_show_subprocess_smoke(state):
     env["PYTHONPATH"] = str(REPO_ROOT) + os.pathsep + env.get("PYTHONPATH", "")
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     completed = subprocess.run(
-        [sys.executable, "-m", "backtrader.live_state", "show", state.strategy_dir],
+        [sys.executable, "-m", 'backtrader.brokers.btapi_state', "show", state.strategy_dir],
         cwd=str(REPO_ROOT),
         env=env,
         capture_output=True,

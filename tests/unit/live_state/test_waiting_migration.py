@@ -12,13 +12,8 @@ import os
 
 import pytest
 
-from backtrader.live_state import (
-    LiveStateCorrupt,
-    LiveStateError,
-    WaitingOrderStore,
-    read_audit,
-)
-from backtrader.live_state import waiting as waiting_module
+from backtrader.brokers.btapi_state import LiveStateCorrupt, LiveStateError, WaitingOrderStore, read_audit
+from backtrader.brokers.btapi_state import waiting as waiting_module
 
 from ._helpers import waiting_order
 

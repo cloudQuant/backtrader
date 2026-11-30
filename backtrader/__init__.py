@@ -211,11 +211,11 @@ def __getattr__(name):
         globals()[name] = module
         return module
     if name == "ServiceReadProxy":
-        module = _import_module(".service.service_read_proxy", __name__)
+        module = _import_module(".stores.btapistore.service_read_proxy", __name__)
         globals()[name] = module.ServiceReadProxy
         return module.ServiceReadProxy
     if name == "read_strategy_identity":
-        module = _import_module(".live_state.identity_port", __name__)
+        module = _import_module('._strategy_state.identity_port', __name__)
         globals()[name] = module.read_strategy_identity
         return module.read_strategy_identity
     raise AttributeError("module %r has no attribute %r" % (__name__, name))

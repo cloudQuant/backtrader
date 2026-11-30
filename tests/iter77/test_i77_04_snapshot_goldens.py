@@ -8,6 +8,8 @@ frozen snapshots: any unapproved difference (order status/notification sequence,
 positions, error codes, shutdown summaries, state files) fails here.
 
 Evidence level: UNIT/FAKE. No provider, network or account is involved.
+The historical ``unknown_send_and_stop`` replay did not inject UNKNOWN before
+dispatch or call stop; it only preserves that old snapshot for comparison.
 """
 
 from __future__ import annotations
@@ -64,8 +66,10 @@ def _capture_direct(scenario_name: str):
         "env = Env(tmp);"
         "broker, orders = scenario(env);"
         "snap = cap.capture(env, broker, orders);"
+        "from backtrader.brokers.btapibroker.base_btapi_broker import BaseBtApiBroker;"
+        "raw = BaseBtApiBroker.get_shutdown_summary(broker);"
         "env.close();"
-        "print(json.dumps(snap, sort_keys=True))"
+        "print(json.dumps({'snapshot': snap, 'raw_summary': raw}, sort_keys=True))"
     )
     result = subprocess.run(
         [_sys.executable, "-c", code],
@@ -107,15 +111,14 @@ def _capture_gateway(scenario_name: str):
 )
 def test_direct_golden_matches_current_behavior(scenario: str) -> None:
     golden = _normalize(_load("direct", scenario))
-    current = _normalize(_capture_direct(scenario))
-    # The frozen capture used the generic BtApiBroker name. Its explicit Direct
-    # subclass adds this existing public identity field; compare that documented
-    # class-contract projection without changing the frozen capture bytes.
-    expected = dict(golden)
-    summary = expected.get("shutdown_summary")
-    if isinstance(summary, dict):
-        expected["shutdown_summary"] = {**summary, "mode": "direct"}
-    assert current == expected, (
+    captured = _normalize(_capture_direct(scenario))
+    current = captured["snapshot"]
+    # Check the original raw summary against the frozen bytes before checking
+    # the actual Direct subclass projection, including all other fields.
+    assert captured["raw_summary"] == golden["shutdown_summary"]
+    assert current["shutdown_summary"] == {**captured["raw_summary"], "mode": "direct"}
+    current["shutdown_summary"] = captured["raw_summary"]
+    assert current == golden, (
         f"Direct scenario {scenario!r} diverged from the frozen golden; "
         "an unapproved behavior change must not pass silently"
     )

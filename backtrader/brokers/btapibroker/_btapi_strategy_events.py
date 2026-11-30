@@ -564,7 +564,7 @@ class _NotificationRecovery:
             self.journal.update_index(self._order_index(order, identity, record, fills))
 
     def _order_index(self, order, identity, record, fills):
-        from ...execution.strategy_notification_outbox import JournalIndexUpdate
+        from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
 
         return JournalIndexUpdate(
             orders=((identity, _canonical(_order_index_record(order, record))),),
@@ -608,7 +608,7 @@ class _NotificationRecovery:
         identity = _order_identity(order, self.nonce)
         if not _durable(identity):
             return None, None
-        from ...execution.strategy_notification_outbox import JournalIndexUpdate
+        from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
 
         trade_key = f"{self.nonce}:{int(trade.ref)}"
         record = _canonical(_trade_record(trade))
@@ -725,7 +725,7 @@ class _NotificationRecovery:
         Then one journal transaction stores the correction, the corrected
         order notification and the index update.
         """
-        from ...execution.strategy_notification_outbox import JournalIndexUpdate
+        from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
 
         order_bytes, trade_key, trade_bytes = self.journal.indexed_order(order_key)
         if order_bytes is None:
@@ -746,7 +746,7 @@ class _NotificationRecovery:
             unattributed[currency] = unattributed[currency] - consumed
             delta -= consumed
         if not delta:
-            from ...execution.strategy_notification_outbox import JournalIndexUpdate
+            from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
 
             self.journal.update_index(
                 JournalIndexUpdate(
@@ -867,7 +867,7 @@ class _NotificationRecovery:
         journal write that follows rewrites that state without them. A crash
         in between leaves them for :meth:`reconcile_ledger_fees`.
         """
-        from ...execution.strategy_notification_outbox import JournalIndexUpdate
+        from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
 
         order_bytes, _trade_key, _trade_bytes = self.journal.indexed_order(order_key)
         if order_bytes is None:
@@ -900,7 +900,7 @@ class _NotificationRecovery:
         later per-fill re-report of it is neither booked nor notified twice.
         Returns ``(deliveries, fence reasons)``.
         """
-        from ...execution.strategy_notification_outbox import JournalIndexUpdate
+        from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
 
         deliveries, fences = [], []
         for order_key in self.journal.indexed_order_keys():
@@ -1194,11 +1194,7 @@ def bind_strategy_notification_recovery(
     a restart).
     """
 
-    from ...execution.strategy_notification_outbox import (
-        NotificationOutboxError,
-        NotificationScope,
-        StrategyNotificationJournal,
-    )
+    from backtrader.brokers.btapibroker.strategy_notification_journal import NotificationOutboxError, NotificationScope, StrategyNotificationJournal
 
     ledger = getattr(broker, "_direct_strategy_ledger", None)
     strategy_ref = broker._bound_strategy_ref(strategy) if ledger is not None else None

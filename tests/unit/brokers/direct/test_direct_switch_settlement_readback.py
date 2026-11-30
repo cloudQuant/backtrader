@@ -26,7 +26,7 @@ import pytest
 pytest.importorskip("bt_api_py", reason="direct mode needs the bt_api_py SDK DTOs")
 
 import backtrader as bt
-from backtrader.live_state import read_audit
+from backtrader.brokers.btapi_state import read_audit
 from bt_api_base.direct_write_protocol import SettlementStatus
 
 from ._fakes import EXCHANGE, TOMORROW, quiet, run_day_switch
