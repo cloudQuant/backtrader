@@ -1,0 +1,29 @@
+{
+  "group": "gateway",
+  "findings": {
+    "F78-92": "Implemented atomic strict rejection consuming SDK NO_MATCH one-shot proof and local first-send opportunity; persist rejection route and notification before mutating broker order; failures leave pending/unknown.",
+    "F78-93": "Order-index upserts refresh SQLite rowid; compaction keeps exact latest N by notification seq and rowid, deleting associated fills/links/unreferenced trades.",
+    "F78-94": "Persist and compare full order-observation instrument identity plus side and quantity unit; prevalidate all deferred fills before link/application; validate price/quantity, preserve fail-closed cursor behavior.",
+    "F78-187": "Enforce explicit or supplied readiness proof at real Gateway broker submit/cancel and recheck immediately before route/reserve/dispatch, retaining close/cancel exceptions."
+  },
+  "files": [
+    "backtrader/brokers/btapi_state/gateway_execution_route.py",
+    "backtrader/brokers/btapi_state/gateway_pending.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_events.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+    "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+    "backtrader/brokers/gateway_btapi_broker.py",
+    "tests/iteration78/test_gateway_regressions.py"
+  ],
+  "checks": [
+    {"command":"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -o addopts='' -q tests/iteration78/test_gateway_regressions.py tests/unit/brokers/test_p02_gateway_execution_parent_rejected_unblocks.py", "result":"22 passed, one unknown pytest asyncio config warning; exit 0; no timeout plugin"},
+    {"command":"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -o addopts='' -q tests/unit/execution/test_strategy_notification_journal.py tests/unit/execution/test_iter77_notification_journal_recovery.py", "result":"20 passed, one unknown pytest asyncio config warning; exit 0; no timeout plugin"},
+    {"command":"git --no-pager diff --check -- [six owned product files]", "result":"passed"}
+  ],
+  "limits": [
+    "UNIT/FAKE only: SDK ExecutionOrderRouter and GatewayPendingHost use isolated local SQLite; fake API wraps the real router. Real gateway, transport, SimNow and full unified acceptance not run.",
+    "Legacy external-order identities and old deferred rows lack full instrument evidence: now fail closed until a trustworthy order observation or administrative recovery; never infer identity. Existing journal seq ties lack historical update timestamps, therefore old ties are deterministically ordered by existing SQLite rowid; new writes refresh rowid.",
+    "Readiness test exercises real Broker buy/cancel entry with fake downstream, and DIRECT_PATH test exercises actual submit stream and real router/host with fake SDK facade. SDK and Risk remain independently responsible for their own checks.",
+    "Other workers are concurrently editing checkout; no commit or full integrated regression run."
+  ]
+}

@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 from ...order import Order
 from ...position import Position
 from ...utils.log_message import get_logger
+from ._direct_fills_gaps import _direct_invalid_trade_fence, _direct_trade_contract
 from ._direct_helpers import (
     _leg_fact,
     _num,
@@ -287,6 +288,10 @@ def _direct_reconcile(broker, facts: Any) -> None:
         broker._direct_account_hash, broker._direct_exchange, strategy_uuid=broker._direct_uuid
     )
     snapshot = snapshot or {}
+    broker._direct_active_graph_guards = set()
+    broker._direct_projection_fences = dict(snapshot.get("projection_fences") or {})
+    for fence in broker._direct_projection_fences.values():
+        broker._direct_blocked[fence["symbol"]] = "projection_reconciliation_required"
     local_positions = dict(snapshot.get("positions") or {})
     broker._direct_applied = {}
     broker._direct_applied_truncated = set()
@@ -319,6 +324,15 @@ def _direct_reconcile(broker, facts: Any) -> None:
         "restored_orders": 0,
         "applied_missing_trades": 0,
         "foreign_working_orders": 0,
+        "projection_fences": [
+            {
+                "fence_id": key,
+                "kind": fence["kind"],
+                "symbol": fence["symbol"],
+                "phase": fence["phase"],
+            }
+            for key, fence in sorted(broker._direct_projection_fences.items())
+        ],
     }
     broker._direct_report = report  # sections added while reconciling (fill gaps) land here
     broker._direct_load_local(local_positions, prices, snapshot_day, facts.trading_day)
@@ -358,6 +372,17 @@ def _direct_reconcile(broker, facts: Any) -> None:
         marker_day = fields.get("trading_day") or marker.get("trading_day")
         symbol = str(marker.get("symbol"))
         unknown = marker.get("status") == "UNKNOWN"
+        if any(fence["symbol"] == symbol for fence in broker._direct_projection_fences.values()):
+            # A complete venue query cannot decide which local projection
+            # stages completed; preserve the marker until local reconciliation.
+            report["unknown_markers"].append(marker["marker_id"])
+            continue
+        if unknown and (marker.get("facts") or {}).get("reason") == "trade_projection_unknown":
+            # An order query cannot determine whether the local order,
+            # position, snapshot and strategy notification committed together.
+            report["unknown_markers"].append(marker["marker_id"])
+            broker._direct_blocked[symbol] = "trade_projection_unknown"
+            continue
         # D63-38 c: a same-day UNKNOWN marker is resolved by the complete
         # order query of its own day when its identity is strong (CTP
         # session triple or ExchangeID+OrderSysID); client-order-id routes
@@ -379,6 +404,18 @@ def _direct_reconcile(broker, facts: Any) -> None:
             broker._direct_blocked[symbol] = "pending_unknown"
             continue
         order_event = next((orders_by_key[k] for k in keys if k in orders_by_key), None)
+        # A DISPATCHED marker can still carry an unknown send outcome.  An
+        # empty query keyed only by client id cannot prove non-submission.
+        if (
+            not unknown
+            and order_event is None
+            and (marker.get("facts") or {}).get("send_outcome") == "unknown"
+            and not _strong_identity(keys)
+        ):
+            state.pending.mark(marker["marker_id"], "UNKNOWN", reason="send_outcome_unverified")
+            report["unknown_markers"].append(marker["marker_id"])
+            broker._direct_blocked[symbol] = "pending_unknown"
+            continue
         if order_event is None and getattr(facts, "orders", None) is None:
             # Without the complete same-day order list the absence of this
             # identity proves nothing: keep the marker and block the symbol.
@@ -388,6 +425,66 @@ def _direct_reconcile(broker, facts: Any) -> None:
         live_event = None
         if order_event is not None:
             live_event = next((working[k] for k in keys if k in working), None)
+        if (
+            not unknown
+            and order_event is not None
+            and live_event is None
+            and (marker.get("facts") or {}).get("send_outcome") == "unknown"
+            and not _strong_identity(keys)
+        ):
+            # A terminal fact does not itself rebuild the framework Order,
+            # its fills, or the strategy notification. Keep the outcome
+            # available for reconciliation instead of silently losing it.
+            state.pending.mark(
+                marker["marker_id"], "UNKNOWN", reason="terminal_projection_unavailable"
+            )
+            report["unknown_markers"].append(marker["marker_id"])
+            broker._direct_blocked[symbol] = "pending_unknown"
+            continue
+        checked_trades = []
+        if order_event is not None and order_event.exchange_order_id:
+            sys_key = ("o", str(order_event.symbol), str(order_event.exchange_order_id).strip())
+            marker_trades = trades_by_order.get(sys_key, ())
+            summary = marker.get("request_summary") or {}
+            invalid_trade = None
+            for trade in marker_trades:
+                try:
+                    checked = _direct_trade_contract(
+                        trade,
+                        summary.get("side"),
+                        summary.get("offset"),
+                        require_bound=broker._direct_require_offset,
+                    )
+                except ValueError as exc:
+                    invalid_trade = (trade, exc)
+                    break
+                checked_trades.append((trade, checked))
+            if invalid_trade is not None:
+                trade, exc = invalid_trade
+                trade_key = broker._direct_trade_key(trade)
+                try:
+                    _direct_invalid_trade_fence(
+                        broker,
+                        trade,
+                        trade_key,
+                        marker["marker_id"],
+                        exc,
+                        order_contract={
+                            "side": summary.get("side"),
+                            "offset": summary.get("offset"),
+                        },
+                    )
+                finally:
+                    state.pending.mark(
+                        marker["marker_id"],
+                        "UNKNOWN",
+                        reason="trade_projection_unknown",
+                        trade_key=trade_key,
+                    )
+                    broker._direct_blocked[symbol] = "trade_projection_unknown"
+                report["unknown_markers"].append(marker["marker_id"])
+                claimed.update(k for k in keys if k in working)
+                continue
         if unknown and not broker._direct_resolve_unknown_marker(
             marker, order_event, live_event, facts.trading_day
         ):
@@ -417,13 +514,8 @@ def _direct_reconcile(broker, facts: Any) -> None:
         listed: Dict[str, float] = {}  # the order's fills the complete trade list proves
         unverified_truncated = False
         if order_event.exchange_order_id:
-            sys_key = (
-                "o",
-                str(order_event.symbol),
-                str(order_event.exchange_order_id).strip(),
-            )
             day_truncated = broker._direct_is_applied_truncated(facts.trading_day)
-            for trade in trades_by_order.get(sys_key, ()):
+            for trade, checked in checked_trades:
                 trade_key = broker._direct_trade_key(trade)
                 if trade_key not in broker._direct_applied_set():
                     if day_truncated:
@@ -432,7 +524,7 @@ def _direct_reconcile(broker, facts: Any) -> None:
                         # the fill was not already booked into local positions.
                         unverified_truncated = True
                         continue
-                    broker._direct_apply_trade_to_legs(trade)
+                    broker._direct_apply_trade_to_legs(checked)
                     broker._direct_remember_trade(trade)
                     report["applied_missing_trades"] += 1
                 listed[trade_key] = abs(_num(trade.trade_qty))
@@ -547,12 +639,43 @@ def _direct_reconcile(broker, facts: Any) -> None:
                     broker._direct_blocked[symbol] = "startup_today_split_mismatch"
                     continue
             # Totals agree: the venue split is authoritative (D62-22).
+            if any(
+                fence["symbol"] == symbol for fence in broker._direct_projection_fences.values()
+            ):
+                continue  # preserve the uncertain local projection for review
             split["today"][side] = fact.today
             split["yesterday"][side] = fact.yesterday
+    for fence in broker._direct_projection_fences.values():
+        broker._direct_blocked[fence["symbol"]] = "projection_reconciliation_required"
     for symbol in list(broker.long_positions):
         broker._direct_sync_net(symbol)
     broker._direct_report = report
     broker._direct_write_snapshot()
+    # Cerebro forwards Store notifications to each strategy.  Keep the
+    # durable marker as authority and make each still-unknown startup
+    # condition visible without fabricating an Order status or fill.
+    notify = getattr(broker.store, "put_notification", None)
+    if callable(notify) and report["unknown_markers"]:
+        active_by_id = {item["marker_id"]: item for item in state.pending.active()}
+        for marker_id in report["unknown_markers"]:
+            marker = active_by_id.get(marker_id)
+            if marker is None:
+                continue
+            try:
+                notify(
+                    "direct_reconciliation_unknown",
+                    marker_id=marker_id,
+                    symbol=marker.get("symbol"),
+                    reason=broker._direct_blocked.get(str(marker.get("symbol")), "pending_unknown"),
+                )
+            except Exception:
+                _log.exception("direct reconciliation diagnostic notification failed")
+    if callable(notify):
+        for fence in report["projection_fences"]:
+            try:
+                notify("direct_projection_recovery_required", **fence)
+            except Exception:
+                _log.exception("direct projection diagnostic notification failed")
     if report["mismatches"] or report["unknown_markers"]:
         _log.warning(
             "direct reconciliation blocked writes: mismatches=%d unknown=%d",

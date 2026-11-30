@@ -549,13 +549,15 @@ def test_a_limit_only_rule_leaves_a_market_order_on_the_existing_path(env, broke
     assert env.port.submit_calls == []
 
 
-def test_a_foreign_reply_is_a_finite_local_refusal(env, broker):
+def test_a_foreign_reply_leaves_the_dispatch_outcome_unknown(env, broker):
     env.api.foreign_replies.append(SimpleNamespace(sent=True, marker_id="x"))
 
     order = place(env, broker)
 
-    assert order.status == bt.Order.Rejected
-    assert "execution_reply_invalid" in str(order.info.get("error_code"))
+    assert order.status == bt.Order.Submitted
+    assert order.info["outcome_unknown"] is True
+    assert order.info["error_code"] == "invalid_dispatch_result"
+    assert broker.direct_writes_blocked()[SYMBOL] == "pending_unknown"
     assert env.port.submit_calls == []
     assert env.api.place_calls == []
     assert broker._direct_meta[order.ref]["marker_id"] is None

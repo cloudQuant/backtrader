@@ -329,6 +329,21 @@ def _apply_repeated_fill_fee(broker, trade_key, update):
             freeze("fill_fee_correction_unprojectable")
         broker.notify(order)
         return "fee_fenced"
+    if broker._order_info_get(order, "execution_commission_unavailable", False):
+        # The correction is denominated in the native fee currency. It can
+        # update that currency's evidence but not the account scalar or Trade
+        # economics without an independently proved conversion.
+        broker._record_provider_fee(order, update, reported - booked)
+        broker.__dict__["_applied_fill_fees"][trade_key] = (
+            order,
+            quantity,
+            price,
+            reported,
+            currency,
+        )
+        broker._stash_durable_fill(trade_key, order, quantity, price, reported, currency, update)
+        broker.notify(order)
+        return "fee_corrected"
     broker._book_fee_correction(order, reported - booked, reported, currency)
     broker.__dict__["_applied_fill_fees"][trade_key] = (order, quantity, price, reported, currency)
     broker._stash_durable_fill(trade_key, order, quantity, price, reported, currency, update)
@@ -425,7 +440,10 @@ def _apply_dual_side_trade_update(broker, order, update, fill_qty, fill_price):
         fill_price,
         opened_qty=abs(opened),
         closed_qty=abs(closed),
-        actual_commission=actual_commission,
+        # The native fee is retained per currency below. Until an account
+        # conversion is proved, zero here is only the framework's arithmetic
+        # placeholder and is explicitly marked unavailable on the order.
+        actual_commission=actual_commission if allow_local_estimate else None,
         allow_local_estimate=allow_local_estimate,
     )
     closed_value = broker._execution_value(comminfo, closed, pprice_orig or fill_price)
@@ -444,6 +462,8 @@ def _apply_dual_side_trade_update(broker, order, update, fill_qty, fill_price):
                 else commission_error or "sdk_fee_unavailable"
             ),
             pnl_status="PNL_INCOMPLETE",
+            execution_commission_unavailable=True,
+            execution_pnl_unavailable=True,
             observed_fee_amount=broker._extract_update_value(update, "fee"),
             observed_fee_currency=broker._extract_update_value(update, "fee_currency"),
             observed_fee_unit=broker._extract_update_value(update, "fee_unit"),
@@ -652,7 +672,7 @@ def _order_info_get(order, key, default=None):
 
 
 def _trade_update_is_buy(broker, update, order=None):
-    side_present, is_buy = _explicit_trade_side(update)
+    side_present, is_buy = _explicit_trade_side(broker, update)
     if not side_present or is_buy is None:
         return bool(order.isbuy()) if order is not None else True
     return is_buy

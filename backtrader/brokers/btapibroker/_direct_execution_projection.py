@@ -15,6 +15,22 @@ from typing import Any, Dict, List, Optional, Tuple
 from ...order import Order
 from ...utils.log_message import get_logger, throttled_warning
 from ._direct_helpers import _exact_execution, _exact_leg_update, _qty_sum
+from ._direct_fills_gaps import (
+    _projection_begin,
+    _projection_binding,
+    _projection_end,
+    _projection_fence_blocks,
+    _projection_prepare_notification,
+    _projection_update,
+    _queued_projection_notice,
+    _remember_applied_key,
+    _routed_delta_key,
+    _order_execution_view,
+    _order_binding_view,
+    _symbol_view,
+    _target_order_view,
+    _target_symbol_view,
+)
 
 _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
 _SPLIT_VENUES = frozenset(("SHFE", "INE"))
@@ -287,6 +303,8 @@ def _direct_projected_fact(broker, record: Any, fact: Any, code: Any) -> bool:
     order = record.order
     if order is None:
         return False
+    if fact is not None and not fact.unknown and not fact.frozen:
+        _resolve_dispatch_fence(broker, record)
     details = {
         "request_id": record.request_id,
         "parent_ref": record.parent_ref,
@@ -368,7 +386,327 @@ def _direct_projected_notification(
         broker.notify(order)
 
 
+def _resolve_dispatch_fence(broker, record: Any) -> None:
+    """A validated parent fact or fill can resolve the matching SDK intent."""
+    request_key = record.request_key
+    if not request_key:
+        return
+    fences = getattr(broker, "_direct_projection_fences", {})
+    matches = [
+        (key, value)
+        for key, value in fences.items()
+        if value["kind"] == "dispatch_unknown"
+        and value["identity"].get("request_key") == request_key
+    ]
+    for key, entry in matches:
+        _projection_end(broker, key)
+        symbol = entry["symbol"]
+        other_fences = any(
+            item["symbol"] == symbol and _projection_fence_blocks(broker, name, item)
+            for name, item in fences.items()
+        )
+        other_unknown = any(
+            meta.get("unknown") and meta.get("symbol") == symbol and ref != record.order.ref
+            for ref, meta in broker._direct_meta.items()
+        )
+        mismatched = any(
+            item.get("symbol") == symbol
+            for item in (broker._direct_report or {}).get("mismatches", ())
+        )
+        if (
+            not other_fences
+            and not other_unknown
+            and not mismatched
+            and broker._direct_blocked.get(symbol)
+            in ("pending_unknown", "projection_reconciliation_required")
+        ):
+            broker._direct_blocked.pop(symbol, None)
+        elif mismatched:
+            broker._direct_blocked[symbol] = "startup_position_mismatch"
+    if matches and record.order is not None:
+        meta = broker._direct_meta.get(record.order.ref)
+        if meta is not None:
+            meta["unknown"] = False
+
+
 def _direct_projected_delta(broker, record: Any, delta: Any) -> None:
+    order = record.order
+    if order is None:
+        return
+    # A restored Execution application may attach an order reconstructed by
+    # its caller before it has a Direct metadata entry.
+    meta = broker._direct_meta.setdefault(order.ref, {})
+    if meta.get("execution_projection_failed"):
+        raise RuntimeError("projected fill requires reconciliation")
+    _resolve_dispatch_fence(broker, record)
+    symbol = meta.get("symbol") or broker._direct_symbol(order.data)
+    if any(
+        fence["symbol"] == symbol and _projection_fence_blocks(broker, name, fence)
+        for name, fence in getattr(broker, "_direct_projection_fences", {}).items()
+    ):
+        raise RuntimeError("projected fill requires reconciliation")
+    applied_key = _routed_delta_key(delta)
+    if applied_key in broker._direct_applied_set():
+        if applied_key in meta.get("execution_projection_applied", ()):
+            return
+        # The position snapshot proves the delta was booked, but a newly
+        # attached BT Order may not contain its corresponding execution or
+        # notification.  Do not silently consume it on that weaker evidence.
+        broker._direct_blocked[symbol] = "execution_projection_reconciliation_required"
+        raise RuntimeError("applied position requires order reconciliation")
+    if broker._direct_is_applied_truncated():
+        broker._direct_blocked[symbol] = "applied_trades_truncated"
+        raise RuntimeError("applied fill history truncated")
+    meta.setdefault(
+        "execution_projection_start_binding", _routed_runtime_binding(broker, order, meta, record)
+    )
+    try:
+        _direct_projected_delta_once(broker, record, delta)
+    except Exception:
+        # The callback may have failed after partially projecting the fill.
+        # Keep the original delta attached and prevent a repeated application.
+        meta["execution_projection_failed"] = delta
+        meta["execution_projection_failure_binding"] = meta["execution_projection_start_binding"]
+        symbol = meta.get("symbol") or broker._direct_symbol(order.data)
+        broker._direct_blocked[symbol] = "execution_projection_unknown"
+        order.addinfo(outcome_unknown=True, execution_projection_error=True)
+        raise
+    else:
+        meta.pop("execution_projection_start_binding", None)
+
+
+def _routed_runtime_binding(broker, order, meta, record):
+    recovery = (getattr(broker, "_strategy_notification_recovery", None) or {}).get(
+        id(getattr(order, "owner", None))
+    )
+    return (
+        order,
+        order.data,
+        order.owner,
+        recovery,
+        getattr(recovery, "generation", None),
+        record,
+        broker._direct_state,
+        meta.get("execution_request_key"),
+        record.request_id,
+    )
+
+
+def _same_routed_runtime_binding(left, right):
+    return (
+        len(left) == len(right) == 9
+        and all(left[i] is right[i] for i in (0, 1, 2, 3, 5, 6))
+        and all(left[i] == right[i] for i in (4, 7, 8))
+    )
+
+
+def recover_direct_routed_projection(broker, order: Order) -> str:
+    """Recover one provable routed fill without issuing a routed request."""
+    with broker._direct_lock:
+        if not broker._direct_on or broker.orders.get(order.ref) is not order:
+            raise RuntimeError("execution_projection_order_binding_changed")
+        meta = broker._direct_meta.get(order.ref)
+        delta = None if meta is None else meta.get("execution_projection_failed")
+        binding = None if meta is None else meta.get("execution_projection_failure_binding")
+        recovery = (getattr(broker, "_strategy_notification_recovery", None) or {}).get(
+            id(getattr(order, "owner", None))
+        )
+        if not binding or delta is None:
+            raise RuntimeError("execution_projection_failure_missing")
+        (
+            saved_order,
+            data,
+            owner,
+            saved_recovery,
+            generation,
+            record,
+            saved_state,
+            request_key,
+            request_id,
+        ) = binding
+        symbol = meta.get("symbol") or broker._direct_symbol(order.data)
+        if (
+            saved_order is not order
+            or data is not order.data
+            or owner is not order.owner
+            or recovery is None
+            or recovery is not saved_recovery
+            or recovery.state != "ACTIVE"
+            or recovery.generation != generation
+            or record.order is not order
+            or broker._direct_state is not saved_state
+            or record.request_id != delta.request_id
+            or record.request_id != request_id
+            or record.request_key != meta.get("execution_request_key")
+            or record.request_key != request_key
+            or broker._direct_data_for_symbol(symbol) is not order.data
+            or (broker._direct_strategy is not None and broker._direct_strategy is not owner)
+        ):
+            raise RuntimeError("execution_projection_binding_unverified")
+        key = _routed_delta_key(delta)
+        fences = {
+            fence_id: fence
+            for fence_id, fence in getattr(broker, "_direct_projection_fences", {}).items()
+            if fence["kind"] == "routed_delta"
+            and fence["symbol"] == symbol
+            and fence["identity"].get("delta", {}).get("delta_key") == delta.delta_key
+        }
+        if len(fences) != 1:
+            raise RuntimeError("execution_projection_phase_unverified")
+        fence_id, fence = next(iter(fences.items()))
+        intent = fence["identity"]
+        if intent.get("binding") != _projection_binding(broker, order, meta) or intent.get(
+            "order_contract"
+        ) != _order_binding_view(order):
+            raise RuntimeError("execution_projection_binding_unverified")
+        symbol_before, order_before = intent.get("symbol_before"), intent.get("order_before")
+        symbol_now, order_now = _symbol_view(broker, symbol), _order_execution_view(order.executed)
+        applied = key in broker._direct_applied_set()
+        if intent.get("stage") == "PREPARED":
+            if (
+                symbol_now != symbol_before
+                or order_now != order_before
+                or order.status != intent["order"]["status"]
+                or applied
+            ):
+                raise RuntimeError("execution_projection_phase_unverified")
+            _direct_projected_delta_once(broker, record, delta, resume_fence=fence_id)
+            meta.pop("execution_projection_failed")
+            meta.pop("execution_projection_failure_binding")
+            meta.pop("execution_projection_start_binding", None)
+            return "NOTIFICATION_PENDING"
+        if intent.get("stage") != "READY":
+            raise RuntimeError("execution_projection_phase_unverified")
+        commission_binding = meta.get("execution_projection_commission_binding")
+        if not commission_binding:
+            raise RuntimeError("execution_projection_commission_unverified")
+        original_commission, prepared_commission = commission_binding
+        if order.comminfo is not original_commission and order.comminfo is not prepared_commission:
+            raise RuntimeError("execution_projection_commission_unverified")
+        if broker.getcommissioninfo(order.data) is not prepared_commission:
+            raise RuntimeError("execution_projection_commission_unverified")
+        if (
+            _symbol_view(broker, symbol) != symbol_now
+            or _order_execution_view(order.executed) != order_now
+            or _order_binding_view(order) != intent["order_contract"]
+        ):
+            raise RuntimeError("execution_projection_phase_unverified")
+        symbol_after, order_after = intent["symbol_after"], intent["order_after"]
+        if symbol_before == symbol_after or order_before == order_after:
+            raise RuntimeError("execution_projection_phase_unverified")
+        if (
+            symbol_now == symbol_after
+            and applied
+            and order_now != order_after
+            and _queued_projection_notice(broker, order, fence_id, recovery, order_after)
+        ):
+            meta.setdefault("execution_projection_applied", set()).add(key)
+            meta.pop("execution_projection_failed")
+            meta.pop("execution_projection_failure_binding")
+            meta.pop("execution_projection_start_binding", None)
+            return "NOTIFICATION_PENDING"
+        if order_now == order_before and order.status != intent["order"]["status"]:
+            raise RuntimeError("execution_projection_phase_unverified")
+        if symbol_now == symbol_before and order_now == order_before and not applied:
+            from ._execution_parent_projection import apply_position_delta
+
+            offset = delta.offset if delta.offset is not None else meta.get("offset")
+            side = (
+                ("long" if delta.side == "buy" else "short")
+                if offset == "open"
+                else ("short" if delta.side == "buy" else "long")
+            )
+            leg = (
+                broker.long_positions[symbol] if side == "long" else broker.short_positions[symbol]
+            )
+            signed_position = broker._make_signed_position(side, leg)
+            before = signed_position.size
+            size = float(Decimal(delta.quantity))
+            _exact_leg_update(
+                signed_position, before, size, apply_position_delta(signed_position, delta)
+            )
+            _apply_routed_position(broker, symbol, side, signed_position, offset, size)
+            symbol_now = _symbol_view(broker, symbol)
+        if symbol_now != symbol_after:
+            raise RuntimeError("execution_projection_phase_unverified")
+        if order.comminfo is None:
+            order.addcomminfo(prepared_commission)
+        if order.comminfo is not prepared_commission:
+            raise RuntimeError("execution_projection_commission_unverified")
+        if order_now == order_before:
+            if applied:
+                raise RuntimeError("execution_projection_phase_unverified")
+            execution = intent["execution"]
+            before = order.executed.size
+            order.execute(
+                *(
+                    execution[name]
+                    for name in (
+                        "dt",
+                        "size",
+                        "price",
+                        "closed",
+                        "closedvalue",
+                        "closedcomm",
+                        "opened",
+                        "openedvalue",
+                        "openedcomm",
+                        "margin",
+                        "pnl",
+                        "psize",
+                        "pprice",
+                    )
+                )
+            )
+            _exact_execution(order, before, execution["size"])
+            order_now = _order_execution_view(order.executed)
+        if order_now != order_after:
+            raise RuntimeError("execution_projection_phase_unverified")
+        if not applied:
+            _remember_applied_key(broker, key)
+        expected_status = Order.Partial if order.executed.remsize else Order.Completed
+        if order.status not in (intent["order"]["status"], expected_status):
+            raise RuntimeError("execution_projection_phase_unverified")
+        if order.executed.remsize:
+            order.partial()
+        else:
+            order.completed()
+        broker._direct_write_snapshot()
+        _projection_prepare_notification(broker, order, fence_id, "routed:" + str(delta.request_id))
+        broker.notify(order)
+        if recovery.state != "ACTIVE":
+            raise RuntimeError("strategy notification journal failed")
+        if not order.executed.remsize:
+            broker._direct_mark(meta, "TERMINAL", final_status="filled")
+        meta.setdefault("execution_projection_applied", set()).add(key)
+        meta.pop("execution_projection_failed")
+        meta.pop("execution_projection_failure_binding")
+        meta.pop("execution_projection_start_binding", None)
+        return "NOTIFICATION_PENDING"
+
+
+def _apply_routed_position(broker, symbol, side, signed_position, offset, signed):
+    leg = broker.long_positions[symbol] if side == "long" else broker.short_positions[symbol]
+    broker._apply_signed_position(side, leg, signed_position)
+    split = broker._direct_split_of(symbol)
+    if offset == "open":
+        if split["today"][side] is not None:
+            split["today"][side] = _qty_sum(split["today"][side], abs(signed))
+    elif offset == "close_today":
+        if split["today"][side] is not None:
+            split["today"][side] = max(_qty_sum(split["today"][side], -abs(signed)), 0.0)
+    elif offset == "close_yesterday" or broker._direct_symbol_venue.get(symbol) in _SPLIT_VENUES:
+        if split["yesterday"][side] is not None:
+            split["yesterday"][side] = max(_qty_sum(split["yesterday"][side], -abs(signed)), 0.0)
+    else:
+        # Which part a plain close consumes is venue specific: unknown
+        # until the next venue observation (never assumed).
+        split["today"][side] = None
+        split["yesterday"][side] = None
+    broker._direct_sync_net(symbol)
+
+
+def _direct_projected_delta_once(broker, record: Any, delta: Any, *, resume_fence=None) -> None:
     """Apply one authoritative fill to the legs, the order and the ledger."""
     order = record.order
     if order is None:
@@ -388,31 +726,38 @@ def _direct_projected_delta(broker, record: Any, delta: Any) -> None:
     buy = delta.side == "buy"
     side = ("long" if buy else "short") if offset == "open" else ("short" if buy else "long")
     leg = broker.long_positions[symbol] if side == "long" else broker.short_positions[symbol]
+    symbol_before = _symbol_view(broker, symbol)
+    order_before = _order_execution_view(order.executed)
+    initial_comminfo = order.comminfo
+    fence_key = resume_fence or _projection_begin(
+        broker,
+        "routed_delta",
+        str(symbol),
+        {
+            "stage": "PREPARED",
+            "delta": delta.payload(),
+            "request_key": record.request_key,
+            "binding": _projection_binding(broker, order, meta),
+            "order_contract": _order_binding_view(order),
+            "order": {
+                "ref": int(order.ref),
+                "size": float(order.size),
+                "executed_before": float(order.executed.size),
+                "remaining_before": float(order.executed.remsize),
+                "status": int(order.status),
+            },
+            "symbol_before": symbol_before,
+            "order_before": order_before,
+        },
+    )
     before_price = leg.price
     signed_position = broker._make_signed_position(side, leg)
     before = signed_position.size
     psize, pprice, opened, closed = _exact_leg_update(
         signed_position, before, signed, apply_position_delta(signed_position, delta)
     )
-    broker._apply_signed_position(side, leg, signed_position)
-    split = broker._direct_split_of(symbol)
-    if offset == "open":
-        if split["today"][side] is not None:
-            split["today"][side] = _qty_sum(split["today"][side], abs(signed))
-    elif offset == "close_today":
-        if split["today"][side] is not None:
-            split["today"][side] = max(_qty_sum(split["today"][side], -abs(signed)), 0.0)
-    elif offset == "close_yesterday" or broker._direct_symbol_venue.get(symbol) in _SPLIT_VENUES:
-        if split["yesterday"][side] is not None:
-            split["yesterday"][side] = max(_qty_sum(split["yesterday"][side], -abs(signed)), 0.0)
-    else:
-        # Which part a plain close consumes is venue specific: unknown
-        # until the next venue observation (never assumed).
-        split["today"][side] = None
-        split["yesterday"][side] = None
-    broker._direct_sync_net(symbol)
-    if getattr(order, "comminfo", None) is None:
-        order.addcomminfo(broker.getcommissioninfo(data))
+    # User-defined commission methods may fail.  Evaluate them before any
+    # real position or order mutation so retry cannot double the position.
     comminfo = broker.getcommissioninfo(data)
     closedvalue = comminfo.getoperationcost(closed, before_price) if closed else 0.0
     closedcomm = comminfo.getcommission(closed, price) if closed else 0.0
@@ -421,6 +766,67 @@ def _direct_projected_delta(broker, record: Any, delta: Any) -> None:
     pnl = comminfo.profitandloss(-closed, before_price, price) if closed else 0.0
     margin = comminfo.getvaluesize(signed, price)
     dt = data.datetime[0] if len(data) else 0.0
+    if order.comminfo is not initial_comminfo or (
+        initial_comminfo is not None and initial_comminfo is not comminfo
+    ):
+        raise RuntimeError("execution_projection_commission_unverified")
+    meta["execution_projection_commission_binding"] = (initial_comminfo, comminfo)
+    execution = {
+        "dt": float(dt),
+        "size": float(signed),
+        "price": float(price),
+        "closed": float(closed),
+        "closedvalue": float(closedvalue),
+        "closedcomm": float(closedcomm),
+        "opened": float(opened),
+        "openedvalue": float(openedvalue),
+        "openedcomm": float(openedcomm),
+        "margin": float(margin),
+        "pnl": float(pnl),
+        "psize": float(psize),
+        "pprice": float(pprice),
+    }
+    if (
+        not _same_routed_runtime_binding(
+            meta["execution_projection_start_binding"],
+            _routed_runtime_binding(broker, order, meta, record),
+        )
+        or _symbol_view(broker, symbol) != symbol_before
+        or _order_execution_view(order.executed) != order_before
+        or order.status
+        != broker._direct_projection_fences[fence_key]["identity"]["order"]["status"]
+        or _order_binding_view(order)
+        != broker._direct_projection_fences[fence_key]["identity"]["order_contract"]
+        or _routed_delta_key(delta) in broker._direct_applied_set()
+    ):
+        raise RuntimeError("execution_projection_prestate_changed")
+    _projection_update(
+        broker,
+        fence_key,
+        stage="READY",
+        execution=execution,
+        symbol_after=_target_symbol_view(
+            broker,
+            symbol,
+            symbol_before,
+            side,
+            signed_position,
+            offset,
+            signed,
+            broker._direct_symbol_venue.get(symbol),
+        ),
+        order_after=_target_order_view(order, execution),
+    )
+    _apply_routed_position(broker, symbol, side, signed_position, offset, signed)
+    if (
+        _symbol_view(broker, symbol)
+        != broker._direct_projection_fences[fence_key]["identity"]["symbol_after"]
+    ):
+        raise RuntimeError("execution_projection_position_changed")
+    if getattr(order, "comminfo", None) is None:
+        order.addcomminfo(comminfo)
+    if order.comminfo is not comminfo:
+        raise RuntimeError("execution_projection_commission_unverified")
     executed_before = order.executed.size
     order.execute(
         dt,
@@ -438,14 +844,30 @@ def _direct_projected_delta(broker, record: Any, delta: Any) -> None:
         pprice,
     )
     _exact_execution(order, executed_before, signed)
+    if (
+        _order_execution_view(order.executed)
+        != broker._direct_projection_fences[fence_key]["identity"]["order_after"]
+    ):
+        raise RuntimeError("execution_projection_order_changed")
+    _remember_applied_key(broker, _routed_delta_key(delta))
     if order.executed.remsize:
         order.partial()
-        broker.notify(order)
     else:
         order.completed()
-        broker.notify(order)
-        broker._direct_mark(meta, "TERMINAL", final_status="filled")
     broker._direct_write_snapshot()
+    held = _projection_prepare_notification(
+        broker, order, fence_key, "routed:" + str(delta.request_id)
+    )
+    broker.notify(order)
+    if held:
+        recovery = broker._strategy_notification_recovery[id(order.owner)]
+        if recovery.state != "ACTIVE":
+            raise RuntimeError("strategy notification journal failed")
+    if not order.executed.remsize:
+        broker._direct_mark(meta, "TERMINAL", final_status="filled")
+    if not held:
+        _projection_end(broker, fence_key)
+    meta.setdefault("execution_projection_applied", set()).add(_routed_delta_key(delta))
 
 
 def execution_projection_snapshot(broker) -> Optional[Dict[str, Any]]:

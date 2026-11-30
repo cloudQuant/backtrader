@@ -36,7 +36,6 @@ from ._service_execution_recovery import (
     _reference,
 )
 
-
 #: Durable states whose provider order identity is confirmed, mapped onto the
 #: status vocabulary the Broker already normalizes.
 _ACCEPTED_STATES = {
@@ -114,9 +113,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
                     recovery_flow_is_usable,
                 )
             except ImportError as error:
-                raise ServiceExecutionAdapterError(
-                    "service recovery SDK unavailable"
-                ) from error
+                raise ServiceExecutionAdapterError("service recovery SDK unavailable") from error
             if not recovery_flow_is_usable(recovery_flow):
                 raise ServiceExecutionAdapterError("invalid recovery flow")
             recovery_manifest_type = ServiceRecoveryManifest
@@ -136,9 +133,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
             ) from error
         if type(recovery_event_version) is not int or recovery_event_version not in {1, 2}:
             raise ServiceExecutionAdapterError("invalid recovery event version")
-        if recovery_event_version == 2 and (
-            recovery_flow is None or not require_recovery_baseline
-        ):
+        if recovery_event_version == 2 and (recovery_flow is None or not require_recovery_baseline):
             raise ServiceExecutionAdapterError(
                 "recovery event version requires a durable owner baseline"
             )
@@ -173,9 +168,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
         self._intent_capacity_reservations: Optional[dict[str, int]] = (
             {} if max_tracked_intents is not None else None
         )
-        self._intent_capacity_slots: Optional[int] = (
-            0 if max_tracked_intents is not None else None
-        )
+        self._intent_capacity_slots: Optional[int] = 0 if max_tracked_intents is not None else None
         #: Intent identities this adapter instance already returned to the
         #: framework.  A durable record proves a provider dispatch; it is not
         #: permission to mutate the current in-memory Broker twice.
@@ -228,8 +221,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
             order,
             default=(
                 "FOK"
-                if self._recovery_flow is not None
-                and self._recovery_event_version == 2
+                if self._recovery_flow is not None and self._recovery_event_version == 2
                 else "GTC"
             ),
         )
@@ -283,9 +275,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
                 )
             if self._recovery_event_version == 2:
                 try:
-                    needs_context = self._workflow.requires_intent_context(
-                        identity["intent_id"]
-                    )
+                    needs_context = self._workflow.requires_intent_context(identity["intent_id"])
                 except Exception as error:  # noqa: BLE001 - recovery read fails closed
                     return _rejection(
                         _error_code(error),
@@ -325,9 +315,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
                         recovery_binding,
                         strategy_position_owner_payload,
                         local_position_key_ref,
-                    ) = self._strategy_position_binding_for_order(
-                        order, identity["intent_id"]
-                    )
+                    ) = self._strategy_position_binding_for_order(order, identity["intent_id"])
                 except Exception as error:  # noqa: BLE001 - identity mapping is a precondition
                     return _rejection(
                         _recovery_error_code(error),
@@ -563,9 +551,7 @@ class ServiceExecutionAdapter(ServiceExecutionRecoveryMixin):
             if retain:
                 retained.add(intent_id)
 
-    def _remember_submitted_intent(
-        self, intent_id: str, revision: Any, has_record: bool
-    ) -> bool:
+    def _remember_submitted_intent(self, intent_id: str, revision: Any, has_record: bool) -> bool:
         if self._max_tracked_intents is None:
             replayed = intent_id in self._returned_intents
             self._returned_intents.add(intent_id)
@@ -827,6 +813,11 @@ def _submission_projection(
         "service_record_revision": getattr(view, "updated_at_ns", None),
         "data_name": data_name,
     }
+    if state in {"FILLED", "CANCELLED"}:
+        projection["terminal_confirmed"] = (
+            getattr(view, "is_terminal", None) is True
+            and getattr(view, "review_required", None) is False
+        )
     if state in _ACCEPTED_STATES:
         provider_order_id = _view_text(view, "provider_order_id")
         if provider_order_id is not None:
@@ -854,8 +845,15 @@ def _submission_projection(
             # A fill the framework cannot size or price exactly must not be
             # reported as one; the order stays accepted and the caller
             # reconciles the record instead of booking a guessed fill.
-            projection["status"] = "accepted"
+            projection["status"] = status
+            if filled is not None:
+                projection["filled"] = filled
+            if price is not None:
+                projection["price"] = price
+                projection["avg_price"] = price
             projection["service_execution_fill_unprojected"] = True
+            if state != "FILLED":
+                projection["execution_unknown"] = True
             return _mark_replay(projection, state) if replayed else projection
         projection["status"] = status
         return _mark_replay(projection, state) if replayed else projection
@@ -873,12 +871,26 @@ def _submission_projection(
         )
         return projection
     if state == "CANCELLED":
-        # A cancelled order record is terminal for the framework order; any
-        # late fill is reconciled from the same durable record. The Broker's
-        # canonical order vocabulary spells it "canceled"; "cancelled" was
-        # read as "unknown", so every cancelled managed order became UNKNOWN
-        # (iteration 62, 62.08).
+        # A terminal cancellation is not evidence that the unfilled part is
+        # the whole order. Preserve the durable cumulative fill separately;
+        # the broker may terminalize only after it has projected that amount.
         projection["status"] = "canceled"
+        provider_order_id = _view_text(view, "provider_order_id")
+        if provider_order_id is not None:
+            projection["external_order_id"] = provider_order_id
+        filled = _decimal_text(getattr(view, "filled_quantity", None))
+        if filled is not None:
+            projection["filled"] = filled
+        price = _decimal_text(getattr(view, "average_price", None))
+        if price is not None:
+            projection["price"] = price
+            projection["avg_price"] = price
+        commission = _decimal_text(getattr(view, "cumulative_commission", None))
+        if commission is not None:
+            projection["cumulative_commission"] = commission
+            currency = _view_text(view, "cumulative_commission_currency")
+            if currency is not None:
+                projection["fee_currency"] = currency
         return _mark_replay(projection, state) if replayed else projection
     projection.update(
         {
@@ -1016,6 +1028,7 @@ def _unknown_submission_projection(
     strategy_position_ref: Optional[str] = None,
 ) -> Mapping[str, Any]:
     from bt_api_py.service_recovery import is_strategy_position_ref
+
     projection = {
         "kind": "service_execution_record",
         "managed_intent_id": intent_id,
@@ -1029,9 +1042,7 @@ def _unknown_submission_projection(
         ),
         "data_name": _data_name(order),
     }
-    if strategy_position_ref is not None and is_strategy_position_ref(
-        strategy_position_ref
-    ):
+    if strategy_position_ref is not None and is_strategy_position_ref(strategy_position_ref):
         projection["strategy_position_ref"] = strategy_position_ref
     return projection
 

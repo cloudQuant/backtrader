@@ -1126,7 +1126,8 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
                 orders += 1
                 db.execute(
                     "INSERT INTO journal_order VALUES (?, ?, ?, ?) ON CONFLICT(order_key) DO "
-                    "UPDATE SET seq=excluded.seq, record=excluded.record, digest=excluded.digest",
+                    "UPDATE SET rowid=(SELECT COALESCE(MAX(rowid), 0) + 1 FROM journal_order), "
+                    "seq=excluded.seq, record=excluded.record, digest=excluded.digest",
                     (key, seq, record, _index_digest(scope, "order", key, record)),
                 )
             elif table == "fill":
@@ -1166,26 +1167,24 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
     def _compact_index(self) -> None:
         """Keep the ``retain_orders`` most recently updated orders, their fills and Trades."""
         db = self._db
-        cut = db.execute(
-            "SELECT seq FROM journal_order ORDER BY seq DESC LIMIT 1 OFFSET ?",
-            (self._retain_orders,),
-        ).fetchone()
-        if cut is not None:
+        # Sequence numbers can tie when multiple index-only updates occur between
+        # notifications. Rowid is refreshed on each upsert and breaks ties by
+        # actual write order without changing the existing on-disk schema.
+        discard = (
+            "SELECT order_key FROM journal_order ORDER BY seq DESC, rowid DESC " "LIMIT -1 OFFSET ?"
+        )
+        for table in ("journal_fill", "journal_link"):
             db.execute(
-                "DELETE FROM journal_fill WHERE order_key IN "
-                "(SELECT order_key FROM journal_order WHERE seq<=?)",
-                (cut[0],),
+                f"DELETE FROM {table} WHERE order_key IN ({discard})",
+                (self._retain_orders,),
             )
-            db.execute(
-                "DELETE FROM journal_link WHERE order_key IN "
-                "(SELECT order_key FROM journal_order WHERE seq<=?)",
-                (cut[0],),
-            )
-            db.execute("DELETE FROM journal_order WHERE seq<=?", (cut[0],))
-            db.execute(
-                "DELETE FROM journal_trade WHERE trade_key NOT IN "
-                "(SELECT trade_key FROM journal_link)"
-            )
+        db.execute(
+            f"DELETE FROM journal_order WHERE order_key IN ({discard})", (self._retain_orders,)
+        )
+        db.execute(
+            "DELETE FROM journal_trade WHERE trade_key NOT IN "
+            "(SELECT trade_key FROM journal_link)"
+        )
         self._orders_since_compaction = 0
 
     def _index_row(self, table: str, key: str, digest_payload: bytes, record, digest) -> bytes:
@@ -1243,7 +1242,9 @@ class StrategyNotificationJournal(_DedicatedSqliteStore):
         """Keys of every indexed order, oldest update first (bounded by ``retain_orders``)."""
         with self._lock, self._transaction():
             self._meta()
-            rows = self._db.execute("SELECT order_key FROM journal_order ORDER BY seq").fetchall()
+            rows = self._db.execute(
+                "SELECT order_key FROM journal_order ORDER BY seq, rowid"
+            ).fetchall()
         keys = tuple(row[0] for row in rows)
         if any(type(key) is not str for key in keys):
             raise NotificationOutboxError("STORE_CORRUPT")

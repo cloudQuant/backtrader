@@ -1,0 +1,94 @@
+{
+  "state": "PREFREEZE_FAIL / NOT_ACCEPTED",
+  "candidate": {
+    "head": "049ff795b1f9bc6bc30d91dd4834c275f149271e",
+    "dirty_product_paths": 41,
+    "source_count": 751,
+    "before_manifest": "quality-prefreeze-before-source-hashes.json",
+    "after_manifest": "quality-prefreeze-after-source-hashes.json",
+    "hash_changes_during_black_mypy": [],
+    "hash_changes_during_ruff_016": [],
+    "hash_changes_between_runs": [
+      "backtrader/indicators/trix.py",
+      "backtrader/reports/performance.py"
+    ]
+  },
+  "versions": {
+    "python": "3.11.8 (Conda base)",
+    "ruff": "0.16.2 standalone binary /tmp/backtrader-ocr-20261130/ruff-0.16.2/bin/ruff",
+    "black": "26.1.0",
+    "mypy": "1.16.1"
+  },
+  "checks": {
+    "ruff": {
+      "command": "RUFF_CACHE_DIR=/tmp/iteration78-implementation/quality-final-ruff-cache /tmp/backtrader-ocr-20261130/ruff-0.16.2/bin/ruff check backtrader/ --output-format=json",
+      "exit": 0,
+      "diagnostics": 0,
+      "log": "quality-prefreeze-final-ruff-016.json",
+      "log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_manifest": "quality-prefreeze-ruff-before-source-hashes.json",
+      "after_manifest": "quality-prefreeze-ruff-after-source-hashes.json"
+    },
+    "black": {
+      "command": "BLACK_CACHE_DIR=/tmp/iteration78-implementation/quality-final-black-cache /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m black --check --line-length 100 backtrader/",
+      "exit": 1,
+      "diagnostics": [
+        "backtrader/indicators/trix.py needs formatting"
+      ],
+      "log": "quality-prefreeze-final-black.log",
+      "log_sha256": "af3122a1f3d1994f87ed4e9c11c108a2c48ed039a7a6dfa72450ca73d098f7be"
+    },
+    "mypy": {
+      "command": "PYTHONPATH=/tmp/backtrader-mypy-1-16-1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m mypy backtrader --config-file=pyproject.toml --cache-dir=/tmp/iteration78-implementation/quality-final-mypy-cache",
+      "exit": 1,
+      "diagnostics": [
+        "backtrader/reports/performance.py:254 comparison-overlap",
+        "backtrader/bokeh/app.py:137 var-annotated"
+      ],
+      "log": "quality-prefreeze-final-mypy.log",
+      "log_sha256": "b8a430f54e0b7af7229e3611b6b85c239c105c1f129210f55bc82c5676bba034"
+    }
+  },
+  "correction": "Previous python -m ruff invocations using PYTHONPATH=/tmp/backtrader-ocr-20261130/ruff-0.16.2 launched Anaconda PATH ruff 0.15.20; those results are superseded for fixed-version acceptance. Log files retained unchanged. The standalone binary is verified ruff 0.16.2.",
+  "unit_command": "unit-final-command.sh",
+  "unit_scope": "tests/unit with six former configuration-reading files now included per primary; excludes whole performance file and performance/trading/live/integration/websocket/simnow_serial markers, no account operations; not yet run",
+  "next": "Owners are changing product; rerun all three against a single frozen hash after primary confirms final changes completed.",
+  "final_frozen_source_gate": {
+    "status": "PASS",
+    "head_before": "799296768bb027dda37875e5fa51fe4b079b1a6d",
+    "head_after": "799296768bb027dda37875e5fa51fe4b079b1a6d",
+    "dirty_product_paths": 43,
+    "source_count": 751,
+    "source_hashes_before": "quality-prefreeze-final-before-source-hashes.json",
+    "source_hashes_before_sha256": "e7bb1e1b6e28c4c7f9e1e4075323eace40291698e004f47566f9513b8b2d74c3",
+    "source_hashes_after": "quality-prefreeze-final-after-source-hashes.json",
+    "source_hashes_after_sha256": "410080d890e92b6f6f499d8d38f8be5436da0b0618d48268a17b7e303e0119fb",
+    "source_changes_during_checks": [],
+    "ruff": {
+      "version": "ruff 0.16.2",
+      "command": "RUFF_CACHE_DIR=/tmp/iteration78-implementation/quality-final-ruff-cache /tmp/backtrader-ocr-20261130/ruff-0.16.2/bin/ruff check backtrader/ --output-format=json",
+      "exit": 0,
+      "diagnostics": 0,
+      "log": "quality-final-gate-ruff.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "black": {
+      "version": "python -m black, 26.1.0 (compiled: yes)\nPython (CPython) 3.11.8",
+      "command": "BLACK_CACHE_DIR=/tmp/iteration78-implementation/quality-final-black-cache /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m black --check --line-length 100 backtrader/",
+      "exit": 0,
+      "log": "quality-final-gate-black.log",
+      "sha256": "2fe0ae73f89c2e5aac218b362666c849293afabd4fcb67f282c4573cb44acbaa"
+    },
+    "mypy": {
+      "version": "mypy 1.16.1 (compiled: yes)",
+      "command": "PYTHONPATH=/tmp/backtrader-mypy-1-16-1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m mypy backtrader --config-file=pyproject.toml --cache-dir=/tmp/iteration78-implementation/quality-final-mypy-cache",
+      "exit": 0,
+      "log": "quality-final-gate-mypy.log",
+      "sha256": "e55ef5d583494d7563b7b3565b77dc1e8f8223eeebe6b8dd073d66fc181b63fa"
+    },
+    "limitations": [
+      "Product source working tree was dirty; hash manifests bind exact contents, not only HEAD.",
+      "Other CI gates, tests, packaging, Windows and SimNow are not established by these checks."
+    ]
+  }
+}

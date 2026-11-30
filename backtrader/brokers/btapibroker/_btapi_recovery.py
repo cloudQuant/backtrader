@@ -3,6 +3,7 @@
 The SDK owns neutral recovery contracts and the durable journal. This mixin
 owns only Broker order/position restoration and notification bindings.
 """
+
 from __future__ import annotations
 
 import datetime as _dt
@@ -14,6 +15,23 @@ from decimal import Decimal, InvalidOperation
 from ...order import BuyOrder, OrderBase, OrderData, SellOrder
 from ...position import Position
 from ...utils.dateintern import date2num
+
+
+def _recovery_local_binding(adapter, binding):
+    """Resolve a durable SDK binding to the verified local BT position key."""
+    if not isinstance(binding, Mapping):
+        raise ValueError("recovery binding is missing")
+    if frozenset(binding) == {"data_name", "tradeid"}:
+        owner = binding
+    else:
+        owner = adapter.recovery_binding_owner(binding)
+    if not isinstance(owner, Mapping):
+        raise ValueError("recovery owner is unavailable")
+    data_name = owner.get("data_name")
+    tradeid = owner.get("tradeid")
+    if type(data_name) is not str or not data_name or type(tradeid) is not int or tradeid < 0:
+        raise ValueError("recovery owner identity is invalid")
+    return {"data_name": data_name, "tradeid": tradeid}
 
 
 def _bind_live_recovery_order(broker, order):
@@ -36,9 +54,7 @@ def _defer_service_execution_recovery_snapshot_notification(broker, order):
     existing = pending.get(intent_id)
     if existing is not None:
         if existing.ref != order.ref:
-            broker._fence_service_execution_recovery(
-                order, "recovery_duplicate_order_binding"
-            )
+            broker._fence_service_execution_recovery(order, "recovery_duplicate_order_binding")
         return
     snapshot = order.clone()
     snapshot.info = copy(order.info)
@@ -91,12 +107,13 @@ def _restore_service_execution_order(broker, order, response):
         )
     try:
         manifest = adapter.recovery_manifest(intent_id)
+        binding = _recovery_local_binding(adapter, manifest.get("recovery_binding"))
     except Exception:
         broker._fence_service_execution_recovery(order, "recovery_order_manifest_unavailable")
     if (
         not isinstance(manifest, Mapping)
         or manifest.get("submit_fingerprint") != row.get("submit_fingerprint")
-        or manifest.get("recovery_binding")
+        or binding
         != {
             "tradeid": getattr(order, "tradeid", None),
             "data_name": broker._position_key(order.data),
@@ -176,10 +193,7 @@ def _set_service_recovery_order_scalars(broker, order, row):
         execution_commission_unavailable=bool(filled and commission is None),
         execution_pnl_unavailable=bool(filled),
         recovery_review_required=row.get("review_required") is True,
-        execution_unknown=(
-            state in ("UNKNOWN", "BLOCKED")
-            or row.get("review_required") is True
-        ),
+        execution_unknown=(state in ("UNKNOWN", "BLOCKED") or row.get("review_required") is True),
         recovery_latest_source_sequence=row.get("latest_source_sequence"),
         recovery_latest_source_event_id=row.get("latest_source_event_id"),
     )
@@ -260,9 +274,7 @@ def _process_service_execution_recovery(broker):
                 filled_quantity=details.get("filled_quantity"),
                 average_price=details.get("average_price"),
                 cumulative_commission=details.get("cumulative_commission"),
-                cumulative_commission_currency=details.get(
-                    "cumulative_commission_currency"
-                ),
+                cumulative_commission_currency=details.get("cumulative_commission_currency"),
                 provider_order_id=details.get("provider_order_id"),
             )
             cumulative_by_intent[intent_id] = facts
@@ -283,9 +295,7 @@ def _process_service_execution_recovery(broker):
             # pending callback outlives its live Strategy Order. Rebuild the
             # durable order identity; the V2 replay branch below remains the
             # only path that projects the already-checkpointed Trade.
-            order = broker._reconstruct_service_execution_recovery_order(
-                intent_id, receipt
-            )
+            order = broker._reconstruct_service_execution_recovery_order(intent_id, receipt)
         if order is None:
             continue
         if broker._order_info_get(order, "managed_intent_id") != intent_id:
@@ -333,9 +343,7 @@ def _process_service_execution_recovery(broker):
                             order, "recovery_v2_ready_fill_missing"
                         )
                     match_time_ns = fill.get("match_time_ns")
-                    match_datenum = date2num(
-                        broker._service_recovery_match_datetime(match_time_ns)
-                    )
+                    match_datenum = date2num(broker._service_recovery_match_datetime(match_time_ns))
                     event_context = projection.get("event_context")
                     if (
                         not isinstance(event_context, Mapping)
@@ -354,9 +362,7 @@ def _process_service_execution_recovery(broker):
                         service_execution_recovery_fill_id=fill.get("fill_id"),
                         service_execution_recovery_match_time_ns=match_time_ns,
                         service_execution_recovery_v2_match_datenum=match_datenum,
-                        service_execution_recovery_v2_trade_bar_index=event_context[
-                            "bar_index"
-                        ],
+                        service_execution_recovery_v2_trade_bar_index=event_context["bar_index"],
                         service_execution_recovery_v2_trade_time_verified=True,
                         execution_time_unavailable=False,
                         execution_pnl_unavailable=False,
@@ -377,9 +383,11 @@ def _process_service_execution_recovery(broker):
             )
             order_cut = max(
                 startup_cursor,
-                snapshot_sequence
-                if type(snapshot_sequence) is int and snapshot_sequence >= 0
-                else 0,
+                (
+                    snapshot_sequence
+                    if type(snapshot_sequence) is int and snapshot_sequence >= 0
+                    else 0
+                ),
             )
             if sequence <= order_cut or receipt_id in broker._recovery_applied_receipts:
                 notification = order.clone()
@@ -401,12 +409,8 @@ def _process_service_execution_recovery(broker):
                 recovery_restore_only=True,
             )
         except Exception:
-            broker._fence_service_execution_recovery(
-                order, "recovery_receipt_projection_failed"
-            )
-    broker._flush_service_execution_recovery_snapshot_notifications(
-        startup_cursor=startup_cursor
-    )
+            broker._fence_service_execution_recovery(order, "recovery_receipt_projection_failed")
+    broker._flush_service_execution_recovery_snapshot_notifications(startup_cursor=startup_cursor)
 
 
 def _reconstruct_service_execution_recovery_order(broker, intent_id, receipt):
@@ -420,36 +424,21 @@ def _reconstruct_service_execution_recovery_order(broker, intent_id, receipt):
 
     adapter = getattr(broker._service_execution_session, "adapter", None)
     binding = receipt.get("binding")
-    if (
-        adapter is None
-        or not isinstance(binding, Mapping)
-        or frozenset(binding) != {"data_name", "tradeid"}
-    ):
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_binding_invalid"
-        )
-    data_name = binding.get("data_name")
-    tradeid = binding.get("tradeid")
-    if (
-        not isinstance(data_name, str)
-        or not data_name
-        or type(tradeid) is not int
-        or tradeid < 0
-    ):
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_binding_invalid"
-        )
+    try:
+        if adapter is None:
+            raise ValueError("recovery adapter unavailable")
+        local_binding = _recovery_local_binding(adapter, binding)
+    except Exception:
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_binding_invalid")
+    data_name = local_binding["data_name"]
+    tradeid = local_binding["tradeid"]
     feed = broker.service_execution_recovery_feed(data_name)
     if feed is None or getattr(feed, "_compensate", None) is not None:
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_feed_unavailable"
-        )
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_feed_unavailable")
     try:
         manifest = adapter.recovery_manifest(intent_id)
     except Exception:
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_manifest_unavailable"
-        )
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_manifest_unavailable")
     payload = manifest.get("submit_payload") if isinstance(manifest, Mapping) else None
     if (
         not isinstance(payload, Mapping)
@@ -463,33 +452,19 @@ def _reconstruct_service_execution_recovery_order(broker, intent_id, receipt):
         or not isinstance(payload.get("instrument"), str)
         or not payload.get("instrument")
     ):
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_manifest_invalid"
-        )
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_manifest_invalid")
     manifest_binding = manifest.get("recovery_binding")
-    if (
-        not isinstance(manifest_binding, Mapping)
-        or manifest_binding.get("data_name") != data_name
-        or manifest_binding.get("tradeid") != tradeid
-    ):
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_binding_mismatch"
-        )
+    if not isinstance(manifest_binding, Mapping) or dict(manifest_binding) != dict(binding):
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_binding_mismatch")
     try:
         quantity = Decimal(str(payload.get("quantity")))
     except (InvalidOperation, TypeError, ValueError):
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_quantity_invalid"
-        )
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_quantity_invalid")
     if not quantity.is_finite() or quantity <= 0:
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_quantity_invalid"
-        )
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_quantity_invalid")
     strategy = broker._service_execution_recovery_strategy
     if strategy is None:
-        broker._fence_service_execution_recovery(
-            None, "recovery_v2_replay_strategy_missing"
-        )
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_strategy_missing")
     is_buy = payload.get("side") == "BUY"
     order_class = BuyOrder if is_buy else SellOrder
     order = order_class(
@@ -518,9 +493,7 @@ def _service_recovery_match_datetime(match_time_ns):
     return value + _dt.timedelta(microseconds=remainder // 1_000)
 
 
-def _apply_service_execution_recovery_v2_event(
-    broker, order, receipt_id, event, projection
-):
+def _apply_service_execution_recovery_v2_event(broker, order, receipt_id, event, projection):
     """Apply one exact managed-paper fill to a Backtrader Order once."""
 
     adapter = broker._service_execution_session.adapter
@@ -540,7 +513,9 @@ def _apply_service_execution_recovery_v2_event(
     intent_context = projection.get("intent_context")
     event_context = projection.get("event_context")
     details = event.get("details")
-    if not all(isinstance(value, Mapping) for value in (fill, intent_context, event_context, details)):
+    if not all(
+        isinstance(value, Mapping) for value in (fill, intent_context, event_context, details)
+    ):
         broker._fence_service_execution_recovery(order, "recovery_v2_source_incomplete")
 
     from bt_api_py.service_recovery import (
@@ -550,9 +525,17 @@ def _apply_service_execution_recovery_v2_event(
     from bt_api_py.service_recovery_quote import recovery_quote_fill_matches
 
     expected_event_context_fields = {
-        "data_name", "instrument", "bar_index", "datetime_hex", "comminfo",
-        "commission_currency", "quote_source_ref", "quote_generation", "quote_cursor",
-        "quote_instrument", "quote_as_of_ns",
+        "data_name",
+        "instrument",
+        "bar_index",
+        "datetime_hex",
+        "comminfo",
+        "commission_currency",
+        "quote_source_ref",
+        "quote_generation",
+        "quote_cursor",
+        "quote_instrument",
+        "quote_as_of_ns",
     }
     if (
         not paper_recovery_fill_shape_matches(fill)
@@ -578,6 +561,10 @@ def _apply_service_execution_recovery_v2_event(
     binding = manifest.get("recovery_binding")
     payload = manifest.get("submit_payload")
     quote_binding = intent_context.get("quote_binding")
+    try:
+        local_binding = _recovery_local_binding(adapter, binding)
+    except Exception:
+        broker._fence_service_execution_recovery(order, "recovery_v2_binding_changed")
     if (
         not isinstance(binding, Mapping)
         or not isinstance(payload, Mapping)
@@ -593,8 +580,8 @@ def _apply_service_execution_recovery_v2_event(
             "bar_index",
             "datetime_hex",
         }
-        or binding.get("data_name") != event_context.get("data_name")
-        or binding.get("tradeid") != order.tradeid
+        or local_binding.get("data_name") != event_context.get("data_name")
+        or local_binding.get("tradeid") != order.tradeid
         or event_context.get("instrument") != payload.get("instrument")
         or event_context.get("quote_instrument") != payload.get("instrument")
         or not recovery_quote_fill_matches(quote_binding, fill)
@@ -617,9 +604,7 @@ def _apply_service_execution_recovery_v2_event(
     price = broker._service_recovery_decimal(fill.get("price"), positive=True)
     commission = broker._service_recovery_decimal(fill.get("commission"))
     requested_quantity = broker._service_recovery_decimal(payload.get("quantity"), positive=True)
-    order_quantity = broker._service_recovery_local_decimal(
-        abs(order.size), positive=True
-    )
+    order_quantity = broker._service_recovery_local_decimal(abs(order.size), positive=True)
     detail_quantity = broker._service_recovery_decimal(
         details.get("filled_quantity"), positive=True
     )
@@ -628,9 +613,7 @@ def _apply_service_execution_recovery_v2_event(
     provider_order_id = details.get("provider_order_id")
     adapter_baseline = adapter.recovery_baseline()
     cash_by_currency = (
-        adapter_baseline.get("cash_by_currency")
-        if isinstance(adapter_baseline, Mapping)
-        else None
+        adapter_baseline.get("cash_by_currency") if isinstance(adapter_baseline, Mapping) else None
     )
     actual_comminfo = broker._service_recovery_comminfo_context(
         getattr(order, "comminfo", None) or broker.getcommissioninfo(order.data)
@@ -657,8 +640,7 @@ def _apply_service_execution_recovery_v2_event(
         or fill.get("commission_currency") not in cash_by_currency
         or event_context.get("comminfo") != actual_comminfo
         or event_context.get("data_name") != broker._position_key(order.data)
-        or event_context.get("instrument")
-        != broker._order_info_get(order, "managed_instrument")
+        or event_context.get("instrument") != broker._order_info_get(order, "managed_instrument")
         or broker._is_dual_side_mode()
         or bool(broker._order_info_get(order, "reduce_only", False))
         or broker._order_info_get(order, "managed_position_effect") != "OPEN"
@@ -696,9 +678,7 @@ def _apply_service_execution_recovery_v2_event(
         # does not book that same owner position a second time.
         position_override = Position()
     elif current_size != 0:
-        broker._fence_service_execution_recovery(
-            order, "recovery_v2_position_snapshot_conflict"
-        )
+        broker._fence_service_execution_recovery(order, "recovery_v2_position_snapshot_conflict")
 
     if getattr(order.executed, "exbits", ()):
         broker._fence_service_execution_recovery(order, "recovery_v2_order_has_execution_bits")
@@ -829,9 +809,7 @@ def _apply_service_execution_recovery_event(broker, order, event):
         order.addinfo(
             service_execution_recovery_state=state,
             execution_unknown=(
-                state == "UNKNOWN"
-                or state == "BLOCKED"
-                or event_type == "manual_review_required"
+                state == "UNKNOWN" or state == "BLOCKED" or event_type == "manual_review_required"
             ),
             recovery_review_required=(event_type == "manual_review_required"),
             error_code=details.get("reason_code"),
@@ -858,16 +836,14 @@ def _apply_service_execution_recovery_event(broker, order, event):
             or not isinstance(currency, str)
             or not currency
         ):
-            broker._fence_service_execution_recovery(
-                order, "recovery_fill_economics_incomplete"
-            )
+            broker._fence_service_execution_recovery(order, "recovery_fill_economics_incomplete")
         adapter = broker._service_execution_session.adapter
         baseline = adapter.recovery_baseline()
-        cash_by_currency = baseline.get("cash_by_currency") if isinstance(baseline, Mapping) else None
+        cash_by_currency = (
+            baseline.get("cash_by_currency") if isinstance(baseline, Mapping) else None
+        )
         if not isinstance(cash_by_currency, Mapping) or currency not in cash_by_currency:
-            broker._fence_service_execution_recovery(
-                order, "recovery_fill_fee_currency_unproven"
-            )
+            broker._fence_service_execution_recovery(order, "recovery_fill_fee_currency_unproven")
         status_by_state = {
             "ACKED": "accepted",
             "PARTIALLY_FILLED": "partial",
@@ -877,9 +853,7 @@ def _apply_service_execution_recovery_event(broker, order, event):
         }
         status = status_by_state.get(state)
         if status not in {"partial", "completed", "canceled"}:
-            broker._fence_service_execution_recovery(
-                order, "recovery_fill_state_incompatible"
-            )
+            broker._fence_service_execution_recovery(order, "recovery_fill_state_incompatible")
         update = {
             "kind": "order",
             "bt_order_ref": order.ref,
@@ -903,9 +877,7 @@ def _apply_service_execution_recovery_event(broker, order, event):
             or bool(broker._order_info_get(order, "ledger_mismatch", False))
             or len(order.executed.exbits) == prior_count
         ):
-            broker._fence_service_execution_recovery(
-                order, "recovery_fill_not_projected"
-            )
+            broker._fence_service_execution_recovery(order, "recovery_fill_not_projected")
         # The v1 SDK does not provide provider execution time. Zero is
         # Backtrader's missing-date sentinel; the strategy is told this
         # receipt is restore-only and no Trade callback is synthesized.
@@ -948,6 +920,8 @@ def _apply_fee_only_correction(broker, order, cumulative_fee, currency):
     unusable value keeps the existing fence. Returns ``"corrected"``,
     ``"unchanged"`` or raises through the fence.
     """
+    if broker._order_info_get(order, "execution_commission_unavailable", False):
+        broker._fence_unprojectable_recovery_fee(order)
     reported = broker._neutral_decimal(cumulative_fee)
     previous = broker._neutral_decimal(order.executed.comm)
     prior_currency = broker._order_info_get(order, "cumulative_commission_currency")
@@ -980,6 +954,8 @@ def _book_fee_correction(broker, order, delta, cumulative, currency):
     grow by ``delta``. ``cumulative`` is the provider's corrected cumulative
     fee of the corrected unit (order or fill).
     """
+    if broker._order_info_get(order, "execution_commission_unavailable", False):
+        broker._fence_unprojectable_recovery_fee(order)
     order.executed.comm = float(Decimal(str(order.executed.comm or 0)) + delta)
     corrections = list(broker._order_info_get(order, "fee_corrections") or ())
     corrections.append(
@@ -1136,9 +1112,7 @@ def _service_recovery_feed_context(broker, data, data_name, instrument):
     }
 
 
-def _service_recovery_quote_binding(
-    cls, data, *, data_name, instrument, bar_index, datetime_hex
-):
+def _service_recovery_quote_binding(cls, data, *, data_name, instrument, bar_index, datetime_hex):
     """Capture the feed's explicit quote cursor for this exact decision bar.
 
     The feed adapter owns the quote-source mapping.  Broker recovery never
@@ -1183,10 +1157,7 @@ def configure_service_execution_recovery_feeds(broker, feeds):
         by_name[data_name] = data
         by_identity[id(data)] = data_name
     if broker._service_execution_recovery_feeds:
-        if (
-            tuple(broker._service_execution_recovery_feeds.items())
-            != tuple(by_name.items())
-        ):
+        if tuple(broker._service_execution_recovery_feeds.items()) != tuple(by_name.items()):
             raise RuntimeError("service execution recovery feeds already bound")
         return
     broker._service_execution_recovery_feeds = by_name
@@ -1236,9 +1207,7 @@ def _service_recovery_local_decimal(value, *, positive=False, nonnegative=False)
         text = format(value, "f")
     else:
         raise ValueError("recovery local number has an unsupported type")
-    return _service_recovery_decimal(
-        text, positive=positive, nonnegative=nonnegative
-    )
+    return _service_recovery_decimal(text, positive=positive, nonnegative=nonnegative)
 
 
 def recovery_intent_context(broker, order):
@@ -1263,7 +1232,9 @@ def recovery_intent_context(broker, order):
         if data_name is None or broker._service_execution_recovery_feeds.get(data_name) is not data:
             raise ValueError("recovery order feed is not the configured feed")
         info = getattr(order, "info", None)
-        instrument = info.get("managed_instrument") if callable(getattr(info, "get", None)) else None
+        instrument = (
+            info.get("managed_instrument") if callable(getattr(info, "get", None)) else None
+        )
         if not isinstance(instrument, str) or not instrument:
             raise ValueError("recovery order instrument is unavailable")
         if (
@@ -1325,7 +1296,8 @@ def resolve_service_execution_recovery_event_context(
             for value in (binding, submit, feed_context, decision, comminfo, quote_binding)
         ):
             raise ValueError("recovery event context binding is incomplete")
-        data_name = binding.get("data_name")
+        adapter = broker._service_execution_session.adapter
+        data_name = _recovery_local_binding(adapter, binding)["data_name"]
         data = broker._service_execution_recovery_feeds.get(data_name)
         if data is None:
             raise ValueError("recovery event feed is not configured")
@@ -1348,9 +1320,7 @@ def resolve_service_execution_recovery_event_context(
         )
         from bt_api_py.service_recovery_quote import recovery_quote_fill_matches
 
-        validate_paper_recovery_fill_binding(
-            namespace, event, submit, details, fill, instrument
-        )
+        validate_paper_recovery_fill_binding(namespace, event, submit, details, fill, instrument)
         if (
             frozenset(quote_binding)
             != {
@@ -1377,14 +1347,15 @@ def resolve_service_execution_recovery_event_context(
         currency = fill.get("commission_currency")
         baseline = broker._service_execution_session.adapter.recovery_baseline()
         cash = baseline.get("cash_by_currency") if isinstance(baseline, Mapping) else None
-        if not isinstance(currency, str) or not currency or not isinstance(cash, Mapping) or currency not in cash:
+        if (
+            not isinstance(currency, str)
+            or not currency
+            or not isinstance(cash, Mapping)
+            or currency not in cash
+        ):
             raise ValueError("managed paper fee currency is not in the owner baseline")
         match_ns = fill.get("match_time_ns")
-        if (
-            type(match_ns) is not int
-            or match_ns <= 0
-            or match_ns < quote_binding["as_of_ns"]
-        ):
+        if type(match_ns) is not int or match_ns <= 0 or match_ns < quote_binding["as_of_ns"]:
             raise ValueError("managed paper match time is invalid")
         return {
             "data_name": data_name,

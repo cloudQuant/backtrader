@@ -218,6 +218,24 @@ class DirectBtApiBroker(BaseBtApiBroker):
     def direct_writes_blocked(self):
         return _direct_impl.direct_writes_blocked(self)
 
+    def recover_direct_trade_projection(self, order):
+        """Recover a verifiable local fill under its original journal binding."""
+        return _direct_impl._direct_fills_gaps.recover_direct_trade_projection(self, order)
+
+    def recover_direct_routed_projection(self, order):
+        """Recover a verifiable routed fill under its original journal binding."""
+        return _direct_impl._direct_execution_projection.recover_direct_routed_projection(
+            self, order
+        )
+
+    def recover_direct_notification_projection(self, order):
+        """Retry one failed Trade journal write against the same in-process objects."""
+        with self._direct_lock:
+            recovery = (self._strategy_notification_recovery or {}).get(id(order.owner))
+            if recovery is None:
+                raise RuntimeError("direct_notification_binding_unavailable")
+            return recovery.recover_direct_notification(order)
+
     def get_direct_refresh_counts(self):
         return _direct_impl.get_direct_refresh_counts(self)
 

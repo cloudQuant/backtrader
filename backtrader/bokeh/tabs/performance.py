@@ -5,6 +5,8 @@ Performance metrics tab.
 Displays key performance metrics of the strategy.
 """
 
+from collections.abc import Mapping
+
 from backtrader.utils.log_message import get_logger
 
 from ..tab import BokehTab
@@ -136,21 +138,53 @@ class PerformanceTab(BokehTab):
                     metrics["total_open"] = total.get("open", 0)
                     metrics["total_closed"] = total.get("closed", 0)
 
+                    incomplete = analysis.get("pnl_status") == "PNL_INCOMPLETE"
+                    metrics["pnl_status"] = analysis.get("pnl_status")
                     won = analysis.get("won", {})
                     lost = analysis.get("lost", {})
-                    metrics["won_trades"] = won.get("total", 0)
-                    metrics["lost_trades"] = lost.get("total", 0)
-
-                    if metrics["total_closed"] > 0:
+                    metrics["won_trades"] = (
+                        won.get("total", 0) if isinstance(won, Mapping) and not incomplete else None
+                    )
+                    metrics["lost_trades"] = (
+                        lost.get("total", 0)
+                        if isinstance(lost, Mapping) and not incomplete
+                        else None
+                    )
+                    metrics["win_rate"] = None
+                    if (
+                        isinstance(metrics["won_trades"], (int, float))
+                        and isinstance(metrics["total_closed"], (int, float))
+                        and metrics["total_closed"] > 0
+                    ):
                         metrics["win_rate"] = metrics["won_trades"] / metrics["total_closed"] * 100
 
-                    pnl = analysis.get("pnl", {})
-                    metrics["gross_pnl"] = pnl.get("gross", {}).get("total", None)
-                    metrics["net_pnl"] = pnl.get("net", {}).get("total", None)
+                    pnl = analysis.get("pnl")
+                    gross = (
+                        pnl.get("gross") if isinstance(pnl, Mapping) and not incomplete else None
+                    )
+                    net = pnl.get("net") if isinstance(pnl, Mapping) and not incomplete else None
+                    metrics["gross_pnl"] = (
+                        gross.get("total") if isinstance(gross, Mapping) else None
+                    )
+                    metrics["net_pnl"] = net.get("total") if isinstance(net, Mapping) else None
 
-                    streak = analysis.get("streak", {})
-                    metrics["max_win_streak"] = streak.get("won", {}).get("longest", 0)
-                    metrics["max_lose_streak"] = streak.get("lost", {}).get("longest", 0)
+                    streak = analysis.get("streak")
+                    win_streak = (
+                        streak.get("won")
+                        if isinstance(streak, Mapping) and not incomplete
+                        else None
+                    )
+                    lose_streak = (
+                        streak.get("lost")
+                        if isinstance(streak, Mapping) and not incomplete
+                        else None
+                    )
+                    metrics["max_win_streak"] = (
+                        win_streak.get("longest", 0) if isinstance(win_streak, Mapping) else None
+                    )
+                    metrics["max_lose_streak"] = (
+                        lose_streak.get("longest", 0) if isinstance(lose_streak, Mapping) else None
+                    )
 
                 elif analyzer_name == "AnnualReturn":
                     if analysis:
@@ -281,8 +315,10 @@ class PerformanceTab(BokehTab):
             data["Total Return"] = f"{metrics['total_return']:+.2f}%"
         if "avg_annual_return" in metrics:
             data["Avg Annual Return"] = f"{metrics['avg_annual_return']:+.2f}%"
-        if "net_pnl" in metrics and metrics["net_pnl"] is not None:
-            data["Net P&L"] = f"${metrics['net_pnl']:,.2f}"
+        if "net_pnl" in metrics:
+            data["Net P&L"] = (
+                f"${metrics['net_pnl']:,.2f}" if metrics["net_pnl"] is not None else "N/A"
+            )
 
         return data
 
@@ -320,15 +356,25 @@ class PerformanceTab(BokehTab):
         if "total_open" in metrics:
             data["Open Trades"] = str(metrics["total_open"])
         if "won_trades" in metrics:
-            data["Winning Trades"] = str(metrics["won_trades"])
+            data["Winning Trades"] = (
+                str(metrics["won_trades"]) if metrics["won_trades"] is not None else "N/A"
+            )
         if "lost_trades" in metrics:
-            data["Losing Trades"] = str(metrics["lost_trades"])
+            data["Losing Trades"] = (
+                str(metrics["lost_trades"]) if metrics["lost_trades"] is not None else "N/A"
+            )
         if "win_rate" in metrics:
-            data["Win Rate"] = f"{metrics['win_rate']:.1f}%"
+            data["Win Rate"] = (
+                f"{metrics['win_rate']:.1f}%" if metrics["win_rate"] is not None else "N/A"
+            )
         if "max_win_streak" in metrics:
-            data["Max Win Streak"] = str(metrics["max_win_streak"])
+            data["Max Win Streak"] = (
+                str(metrics["max_win_streak"]) if metrics["max_win_streak"] is not None else "N/A"
+            )
         if "max_lose_streak" in metrics:
-            data["Max Lose Streak"] = str(metrics["max_lose_streak"])
+            data["Max Lose Streak"] = (
+                str(metrics["max_lose_streak"]) if metrics["max_lose_streak"] is not None else "N/A"
+            )
 
         return data
 

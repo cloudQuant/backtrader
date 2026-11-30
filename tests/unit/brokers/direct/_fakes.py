@@ -564,6 +564,7 @@ class FakeStore:
 
     def stop(self):
         self.stop_calls += 1
+        return {"shutdown_state": "PASS"}
 
 
 # ---------------------------------------------------------------------------

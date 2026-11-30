@@ -500,3 +500,89 @@ def test_live_bokeh_candle_scheme_colors_update_for_new_bar():
         "candle_outline_color": ["#666666", "#555555"],
         "candle_width": [42000, 42000],
     }
+
+
+@pytest.mark.parametrize("unknown", [False, True])
+def test_reports_and_bokeh_consume_real_trade_analyzer_economics(unknown, tmp_path):
+    import json
+    from types import SimpleNamespace
+    from bokeh.document import Document
+    from bokeh.models import ColumnDataSource
+    from backtrader.analyzers.tradeanalyzer import TradeAnalyzer
+    from backtrader.bokeh.app import BacktraderBokeh, FigurePage
+    from backtrader.bokeh.tabs.performance import PerformanceTab
+    from backtrader.reports.performance import PerformanceCalculator
+    from backtrader.reports.reporter import ReportGenerator
+
+    s = run(datas=[feed([10, 20, 30])], stdstats=False)
+    analyzer = TradeAnalyzer()
+    analyzer.notify_trade(SimpleNamespace(justopened=True))
+    fields = {
+        "justopened": False,
+        "status": 2,
+        "Closed": 2,
+        "ref": 1,
+        "long": True,
+        "barlen": 2,
+        "pnl": 6.0,
+        "pnlcomm": 5.0,
+    }
+    if unknown:
+        fields.update(
+            pnl=None,
+            pnlcomm=None,
+            economic_status={"version": 1, "commission_available": False, "pnl_available": False},
+        )
+    analyzer.notify_trade(SimpleNamespace(**fields))
+    analyzer.notify_trade(SimpleNamespace(justopened=True))
+    analyzer.stop()
+    s.analyzers.append(analyzer, name="tradeanalyzer")
+    calc = PerformanceCalculator(s)
+    metrics = calc.get_all_metrics()
+    assert (metrics["total_number_trades"], metrics["trades_open"], metrics["trades_closed"]) == (
+        2,
+        1,
+        1,
+    )
+    assert metrics["trades_won"] == (None if unknown else 1)
+    assert metrics["rpl"] == (None if unknown else 5.0)
+    assert metrics["pct_winning"] == (None if unknown else 100.0)
+
+    generator = ReportGenerator(s)
+    html_path = tmp_path / "report.html"
+    json_path = tmp_path / "report.json"
+    generator.generate_html(str(html_path))
+    generator.generate_json(str(json_path))
+    html = html_path.read_text(encoding="utf-8")
+    report = json.loads(json_path.read_text(encoding="utf-8"))
+    assert report["metrics"]["trades"]["total"] == 2
+    assert report["metrics"]["trades"]["open"] == 1
+    assert report["metrics"]["trades"]["closed"] == 1
+    assert report["metrics"]["trades"]["won"] == (None if unknown else 1)
+    assert report["metrics"]["pnl"]["net_profit"] == (None if unknown else 5.0)
+    assert "Open Trades" in html
+    if unknown:
+        assert "Unavailable" in html and "N/A" in html
+        assert report["metrics"]["trades"]["pnl_status"] == "PNL_INCOMPLETE"
+
+    app = BacktraderBokeh(use_default_tabs=False)
+    tab = PerformanceTab(app, FigurePage(s))
+    bokeh_metrics = tab._collect_metrics(s)
+    assert (
+        bokeh_metrics["total_trades"],
+        bokeh_metrics["total_open"],
+        bokeh_metrics["total_closed"],
+    ) == (2, 1, 1)
+    assert bokeh_metrics["won_trades"] == (None if unknown else 1)
+    assert bokeh_metrics["net_pnl"] == (None if unknown else 5.0)
+    table = tab._get_trade_metrics(bokeh_metrics)
+    returns = tab._get_returns_metrics(bokeh_metrics)
+    assert table["Winning Trades"] == ("N/A" if unknown else "1")
+    assert table["Win Rate"] == ("N/A" if unknown else "100.0%")
+    assert returns["Net P&L"] == ("N/A" if unknown else "$5.00")
+    panel = tab.get_panel()
+    doc = Document()
+    doc.add_root(panel.child)
+    assert doc.to_json()
+    tables = list(panel.child.select({"type": ColumnDataSource}))
+    assert any("Total Trades" in source.data.get("metric", []) for source in tables)

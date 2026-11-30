@@ -189,6 +189,8 @@ class GatewayExecutionProjectionStore:
                     alive INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS external_orders (
                     order_id TEXT PRIMARY KEY, client_order_id TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS external_order_instruments (
+                    order_id TEXT PRIMARY KEY, identity TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS facts (
                     fact_id TEXT PRIMARY KEY, cursor INTEGER NOT NULL, outcome TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS deferred (
@@ -202,9 +204,7 @@ class GatewayExecutionProjectionStore:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT schema, binding FROM meta WHERE id=1").fetchone()
             if row is None:
-                db.execute(
-                    "INSERT INTO meta VALUES (1, ?, ?)", (_STORE_SCHEMA, self._binding)
-                )
+                db.execute("INSERT INTO meta VALUES (1, ?, ?)", (_STORE_SCHEMA, self._binding))
             elif row != (_STORE_SCHEMA, self._binding):
                 raise GatewayExecutionEventsError("PROJECTION_STORE_BINDING_MISMATCH")
             db.execute("COMMIT")
@@ -258,26 +258,52 @@ class GatewayExecutionProjectionStore:
             is not None
         )
 
+    def order_record(self, client_order_id):
+        row = self._db.execute(
+            "SELECT record FROM orders WHERE client_order_id=?", (client_order_id,)
+        ).fetchone()
+        return None if row is None else json.loads(row[0])
+
     def alive_orders(self):
         rows = self._db.execute(
             "SELECT client_order_id, record FROM orders WHERE alive=1 ORDER BY rowid"
         ).fetchall()
         return [(cid, json.loads(record)) for cid, record in rows]
 
-    def link_external(self, order_id, client_order_id):
+    def link_external(self, order_id, client_order_id, instrument, side, quantity_unit):
         current = self.client_for_external(order_id)
+        identity = _execution_identity(instrument, side, quantity_unit)
+        known = self.instrument_for_external(order_id)
         if current not in (None, client_order_id):
             raise GatewayExecutionEventsError("EXTERNAL_ORDER_ID_CONFLICT")
+        if known is not None and known != identity:
+            raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
+        statements = []
         if current is None:
-            self._write(
-                [("INSERT INTO external_orders VALUES (?, ?)", (order_id, client_order_id))]
+            statements.append(
+                ("INSERT INTO external_orders VALUES (?, ?)", (order_id, client_order_id))
             )
+        if known is None:
+            statements.append(
+                (
+                    "INSERT INTO external_order_instruments VALUES (?, ?)",
+                    (order_id, json.dumps(identity, separators=(",", ":"))),
+                )
+            )
+        if statements:
+            self._write(statements)
 
     def client_for_external(self, order_id):
         row = self._db.execute(
             "SELECT client_order_id FROM external_orders WHERE order_id=?", (order_id,)
         ).fetchone()
         return None if row is None else row[0]
+
+    def instrument_for_external(self, order_id):
+        row = self._db.execute(
+            "SELECT identity FROM external_order_instruments WHERE order_id=?", (order_id,)
+        ).fetchone()
+        return None if row is None else json.loads(row[0])
 
     def has_fact(self, fact_id):
         return (
@@ -390,6 +416,8 @@ def _order_record(broker, order, strategy_ref, client_order_id):
                 "commission_source",
                 "actual_commission_known",
                 "pnl_status",
+                "execution_commission_unavailable",
+                "execution_pnl_unavailable",
             )
             if info(order, key) is not None
         },
@@ -409,8 +437,6 @@ class _GatewayExecutionBinding:
         self._persisted_orders = set()
         self.state = "ACTIVE"
         self.counters = {"applied": 0, "skipped": 0, "orphaned": 0, "deferred": 0, "fenced": 0}
-
-
 
 
 __all__ = (
@@ -570,9 +596,7 @@ def _poll_gateway_binding(broker, binding):
         page = binding.consumer.read()
         applied = 0
         for event in page.events:
-            if binding.store.has_fact(event.event_id) or binding.store.is_deferred(
-                event.event_id
-            ):
+            if binding.store.has_fact(event.event_id) or binding.store.is_deferred(event.event_id):
                 binding.counters["skipped"] += 1
                 continue
             applied += broker._apply_gateway_event(binding, event)
@@ -600,6 +624,37 @@ def _fail_gateway_binding(broker, binding, code):
     binding.state = "FAILED"
     broker._trading_enabled = False
     _logger.error("gateway execution projection failed; trading disabled (%s)", code)
+
+
+def _instrument_identity(instrument):
+    # The SDK's MarketInstrumentKey supplies all six fields. Missing optional
+    # fields remain explicit in synthetic event fixtures, never wildcards.
+    fields = ("provider", "venue", "environment", "product_type", "instrument_id", "native_symbol")
+    values = [getattr(instrument, name, None) for name in fields]
+    if any(type(value) is not str or not value for value in values[-2:]):
+        raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
+    return values
+
+
+def _execution_identity(instrument, side, quantity_unit):
+    if side not in ("buy", "sell") or type(quantity_unit) is not str or not quantity_unit:
+        raise GatewayExecutionEventsError("EXECUTION_ORDER_CONTRACT_MISMATCH")
+    return _instrument_identity(instrument) + [side, quantity_unit]
+
+
+def _validate_trade_row(broker, order, row):
+    expected_unit = broker._order_info_get(order, "quantity_unit")
+    if row.get("side") != ("buy" if order.isbuy() else "sell") or (
+        expected_unit is not None and row.get("quantity_unit") != expected_unit
+    ):
+        raise GatewayExecutionEventsError("EXECUTION_ORDER_CONTRACT_MISMATCH")
+    try:
+        quantity = Decimal(str(row.get("quantity")))
+        price = Decimal(str(row.get("price")))
+        if not quantity.is_finite() or quantity <= 0 or not price.is_finite() or price <= 0:
+            raise ValueError
+    except (ValueError, ArithmeticError):
+        raise GatewayExecutionEventsError("EXECUTION_ORDER_CONTRACT_MISMATCH") from None
 
 
 def _gateway_data_name(broker, binding, instrument):
@@ -647,13 +702,19 @@ def _apply_gateway_order(broker, binding, event, observation):
     record = observation.order
     client_order_id = record.client_order_id if record.intent_binding == "verified" else None
     order = binding.live.get(client_order_id) if client_order_id is not None else None
+    deferred = binding.store.deferred_for(record.order_id)
+    identity = _execution_identity(record.instrument, record.side, record.qty_unit)
+    if any(row.get("_gateway_instrument_identity") != identity for _, _, row in deferred):
+        raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
     if order is None:
         # Not an order of this Strategy that this process can project
         # (unknown binding or terminal before a restart): counted only,
         # and so are its fills, now and later.
         if client_order_id is not None:
-            binding.store.link_external(record.order_id, client_order_id)
-        for fact_id, cursor, _row in binding.store.deferred_for(record.order_id):
+            binding.store.link_external(
+                record.order_id, client_order_id, record.instrument, record.side, record.qty_unit
+            )
+        for fact_id, cursor, _row in deferred:
             binding.counters["orphaned"] += 1
             binding.store.record_fact(fact_id, cursor, "orphaned", undefer=fact_id)
         binding.counters["orphaned"] += 1
@@ -662,9 +723,23 @@ def _apply_gateway_order(broker, binding, event, observation):
     data_name = broker._gateway_data_name(binding, record.instrument)
     if data_name is None or data_name != broker._position_key(order.data):
         raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
-    binding.store.link_external(record.order_id, client_order_id)
+    expected_unit = broker._order_info_get(order, "quantity_unit")
+    if record.side != ("buy" if order.isbuy() else "sell") or (
+        expected_unit is not None and record.qty_unit != expected_unit
+    ):
+        raise GatewayExecutionEventsError("EXECUTION_ORDER_CONTRACT_MISMATCH")
+    # Validate every deferred fill before binding the external ID or applying
+    # any of them: a later conflicting row must not partially mutate the order.
+    if any(row.get("data_name") != data_name for _, _, row in deferred):
+        raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
+    for _, _, row in deferred:
+        _validate_trade_row(broker, order, row)
+    binding.store.link_external(
+        record.order_id, client_order_id, record.instrument, record.side, record.qty_unit
+    )
     # Fills reported before this order observation go first (direct parity).
-    for fact_id, cursor, row in binding.store.deferred_for(record.order_id):
+    for fact_id, cursor, row in deferred:
+        row.pop("_gateway_instrument_identity", None)
         row["local_ref"] = order.ref
         broker._apply_broker_update_row(row)
         binding.store.record_fact(
@@ -695,12 +770,20 @@ def _apply_gateway_trade(broker, binding, event, observation):
     if data_name is None:
         raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
     client_order_id = (
-        binding.store.client_for_external(record.order_id)
-        if record.order_id is not None
-        else None
+        binding.store.client_for_external(record.order_id) if record.order_id is not None else None
     )
     order = binding.live.get(client_order_id) if client_order_id is not None else None
+    if client_order_id is not None and (
+        binding.store.instrument_for_external(record.order_id)
+        != _execution_identity(record.instrument, record.side, record.qty_unit)
+    ):
+        # Old records lacking an order-observation identity are unproven.
+        raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
     if order is None:
+        if client_order_id is not None:
+            saved_order = binding.store.order_record(client_order_id)
+            if saved_order is not None and saved_order.get("data_name") != data_name:
+                raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
         if record.order_id is not None and client_order_id is not None:
             # An order of this Strategy that is not rebuilt (terminal before
             # a restart): a fill the journal's applied-fill index knows can
@@ -718,15 +801,17 @@ def _apply_gateway_trade(broker, binding, event, observation):
             binding.counters["orphaned"] += 1
             binding.store.record_fact(event.event_id, event.cursor, "orphaned")
             return 0
-        binding.store.defer(
-            event.event_id,
-            record.order_id,
-            event.cursor,
-            trade_update_row(observation, data_name=data_name),
+        row = trade_update_row(observation, data_name=data_name)
+        row["_gateway_instrument_identity"] = _execution_identity(
+            record.instrument, record.side, record.qty_unit
         )
+        binding.store.defer(event.event_id, record.order_id, event.cursor, row)
         binding.counters["deferred"] += 1
         return 0
+    if data_name != broker._position_key(order.data):
+        raise GatewayExecutionEventsError("EXECUTION_INSTRUMENT_MISMATCH")
     row = trade_update_row(observation, data_name=data_name, local_ref=order.ref)
+    _validate_trade_row(broker, order, row)
     broker._apply_broker_update_row(row)
     binding.store.record_fact(
         event.event_id,

@@ -1294,22 +1294,82 @@ def _batch_cancel_candidates(broker, orders=None):
 
     local_orders = broker.get_orders_open()
     candidates = [("local", order) for order in local_orders]
-    local_remote_ids = {
-        str(value)
-        for order in local_orders
-        for value in (
-            broker._order_info_get(order, "external_order_id"),
-            broker._order_info_get(order, "client_order_id"),
-            getattr(order, "ref", None),
-        )
-        if value not in (None, "")
-    }
+
+    def text(value):
+        return value if type(value) is str and value and value == value.strip() else None
+
+    # A reference alone is not a venue identity. Local deduplication needs
+    # the SDK's explicit local-ref/data-name binding and a consistent ID.
+    local_bindings = {}
+    for order in local_orders:
+        ref = getattr(order, "ref", None)
+        data = getattr(order, "data", None)
+        name = text(broker._position_key(data)) if data is not None else None
+        if type(ref) is int and ref > 0 and name is not None:
+            local_bindings[(ref, name)] = (
+                text(broker._order_info_get(order, "external_order_id")),
+                text(broker._order_info_get(order, "client_order_id")),
+            )
+
+    # Reconciliation identifies an order by instrument_ref and order_id;
+    # data_name binds the Feed to a single Store route. Do not collapse IDs
+    # from other instruments or from rows whose scope is incomplete.
+    seen_external = {}
+    seen_client = {}
 
     remote_orders = broker._sync_remote_open_orders(force=True, raise_errors=False)
     for item in remote_orders:
-        remote_id = broker._remote_order_id(item)
-        if remote_id in (None, "") or str(remote_id) in local_remote_ids:
+        if not isinstance(item, dict):
             continue
+        raw_external = broker._remote_external_order_id(item)
+        raw_client = broker._remote_client_order_id(item)
+        if raw_external in (None, "") and raw_client in (None, ""):
+            continue
+        external_id, client_id = text(raw_external), text(raw_client)
+        name = text(item.get("data_name"))
+        refs = [item.get("local_ref"), item.get("bt_order_ref")]
+        refs = [ref for ref in refs if ref is not None]
+        local = None
+        if refs and all(type(ref) is int and ref > 0 and ref == refs[0] for ref in refs):
+            local = local_bindings.get((refs[0], name))
+        if local is not None:
+            pairs = ((local[0], external_id), (local[1], client_id))
+            conflict = any(
+                left is not None and right is not None and left != right for left, right in pairs
+            )
+            matches = any(left is not None and left == right for left, right in pairs)
+            if matches and not conflict:
+                continue
+
+        instrument_ref, symbol = text(item.get("instrument_ref")), text(item.get("symbol"))
+        scope = (name, instrument_ref, symbol) if name and instrument_ref and symbol else None
+        if scope is None or (external_id is None and client_id is None):
+            candidates.append(("remote", item))
+            continue
+        ext_key = (scope, external_id) if external_id else None
+        client_key = (scope, client_id) if client_id else None
+        ext_seen = ext_key is not None and ext_key in seen_external
+        client_seen = client_key is not None and client_key in seen_client
+        conflict = (
+            ext_seen and client_id is not None and seen_external[ext_key] not in (None, client_id)
+        ) or (
+            client_seen
+            and external_id is not None
+            and seen_client[client_key] not in (None, external_id)
+        )
+        if (ext_seen or client_seen) and not conflict:
+            # A duplicate may supply the other half of the identity. Keep
+            # the completed binding in both indexes so a later conflicting
+            # row cannot be silently collapsed against the earlier partial.
+            if ext_key is not None and client_id is not None:
+                seen_external[ext_key] = client_id
+            if client_key is not None and external_id is not None:
+                seen_client[client_key] = external_id
+            continue
+        if ext_key is not None:
+            seen_external.setdefault(ext_key, client_id)
+        if client_key is not None:
+            seen_client.setdefault(client_key, external_id)
         candidates.append(("remote", item))
     return candidates
 
@@ -1317,7 +1377,7 @@ def _batch_cancel_candidates(broker, orders=None):
 def _remote_order_id(broker, item):
     if not isinstance(item, dict):
         return None
-    return _remote_external_order_id(item) or _remote_client_order_id(item)
+    return _remote_external_order_id(broker, item) or _remote_client_order_id(broker, item)
 
 
 def _remote_external_order_id(broker, update):

@@ -77,7 +77,37 @@ class TradeAnalyzer(Analyzer):
         Closes the results dictionary to prevent further modifications.
         """
         super().stop()
+        if self.__dict__.get("_unknown_trade_economics", 0):
+            self._mask_unknown_economics(self.rets)
         self.rets._close()
+
+    def _mask_unknown_economics(self, result):
+        # Win/loss and PnL aggregates would be incomplete; do not publish
+        # arithmetic placeholders as statistics over all trades.
+        result.pnl = None
+        result.won = None
+        result.lost = None
+        result.long = None
+        result.short = None
+        result.streak = None
+        # Unknown-economics closures bypass all per-trade aggregation,
+        # including duration; a known-subset duration is not an all-trade one.
+        result.len = None
+        result.pnl_status = "PNL_INCOMPLETE"
+        result.unknown_closed_trades = self._unknown_trade_economics
+
+    def get_analysis(self):
+        if not self.__dict__.get("_unknown_trade_economics", 0):
+            return self.rets
+        # Readers during a live run must see the same unavailable status,
+        # while known trades can still update the underlying aggregates.
+        from copy import deepcopy
+
+        result = deepcopy(self.rets)
+        result._open()
+        self._mask_unknown_economics(result)
+        result._close()
+        return result
 
     # Trade notification
     def notify_trade(self, trade):
@@ -96,6 +126,15 @@ class TradeAnalyzer(Analyzer):
             self.rets.total.open += 1
         # If trade is closed
         elif trade.status == trade.Closed:
+            from ..utils.trade_economics import availability
+
+            if not all(availability(trade)) or trade.pnlcomm is None or trade.pnl is None:
+                self.rets.total.open -= 1
+                self.rets.total.closed += 1
+                affected = self.__dict__.setdefault("_unknown_trade_refs", set())
+                affected.add(trade.ref)
+                self._unknown_trade_economics = len(affected)
+                return
             self._on_trade_closed(trade)
 
     def _on_trade_closed(self, trade):
@@ -152,6 +191,15 @@ class TradeAnalyzer(Analyzer):
         trades that are still open need nothing here; they are counted when
         the trade closes with its corrected ``pnlcomm``.
         """
+        if trade is not None:
+            from ..utils.trade_economics import availability
+
+            if not all(availability(trade)) or trade.pnlcomm is None:
+                affected = self.__dict__.setdefault("_unknown_trade_refs", set())
+                if trade.ref not in affected:
+                    affected.add(trade.ref)
+                    self._unknown_trade_economics = len(affected)
+                return
         if trade is None or delta == 0.0:
             return
         bucket = self.__dict__.get("_closed_buckets", {}).get(trade.ref)

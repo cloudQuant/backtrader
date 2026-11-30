@@ -1,0 +1,22 @@
+{
+  "task": "I78-194 trade_logger snapshot ownership",
+  "disposition": "confirmed and fixed",
+  "evidence": [
+    "Cerebro backtrader/_cerebro/execution.py broker.start occurs before strategy._start in normal lifecycle; Direct first init writes snapshot in backtrader/brokers/btapibroker/_direct_recovery.py, later fills rewrite using Runtime atomic replacement.",
+    "Prior TradeLogger cached False for missing/legacy path across run, so a later runtime snapshot could be overwritten; startup_snapshot_file bypassed guard."
+  ],
+  "fix": "Per-write recognize logger legacy, refuse unreadable/unrecognized/symlink files, open with create exclusive or nontruncating existing open, verify and write same inode so atomic runtime pathname replacement cannot cause new file to be clobbered; use same guard for startup.",
+  "files": [
+    "backtrader/observers/trade_logger.py",
+    "tests/iteration78/test_trade_logger_ownership.py"
+  ],
+  "checks": [
+    "Synthetic ownership plus old direct guards: 15 passed, 1 warning",
+    "Integration TradeLogger and observer edge cases: 57 passed, 1 warning",
+    "Ruff targeted paths: passed"
+  ],
+  "limits": [
+    "POSIX synthetic and offline only; Windows inode semantics and runtime concurrent process behavior require platform acceptance.",
+    "A legacy snapshot already present can cause Runtime first init to fail closed unless explicitly migrated/replaced; this is not proof of missing write authority."
+  ]
+}

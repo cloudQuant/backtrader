@@ -6,6 +6,7 @@ Extracts and calculates all performance metrics from strategies and analyzers.
 """
 
 import math
+from collections.abc import Mapping
 
 from ..utils.log_message import get_logger
 
@@ -112,19 +113,32 @@ class PerformanceCalculator:
         """Fill rpl / won-lost / profit_factor / rpl_per_trade into ``metrics``
         from a TradeAnalyzer result dict. Extracted from get_pnl_metrics."""
         pnl = trade_analysis.get("pnl", {})
-        net = pnl.get("net", {})
+        if trade_analysis.get("pnl_status") == "PNL_INCOMPLETE" or pnl is None:
+            # Broker account-value changes are not a substitute for unknown
+            # realized trade economics.
+            metrics["rpl"] = None
+            return
+        net = pnl.get("net", {}) if isinstance(pnl, Mapping) else {}
+        if net is None:
+            metrics["rpl"] = None
+            return
+        if not isinstance(net, Mapping):
+            net = {}
 
         if "total" in net:
             metrics["rpl"] = net["total"]
 
         won = trade_analysis.get("won", {})
         lost = trade_analysis.get("lost", {})
+        won_pnl = won.get("pnl", {}) if isinstance(won, Mapping) else {}
+        lost_pnl = lost.get("pnl", {}) if isinstance(lost, Mapping) else {}
 
-        won_pnl = won.get("pnl", {})
-        lost_pnl = lost.get("pnl", {})
-
-        metrics["result_won_trades"] = won_pnl.get("total")
-        metrics["result_lost_trades"] = lost_pnl.get("total")
+        metrics["result_won_trades"] = (
+            won_pnl.get("total") if isinstance(won_pnl, Mapping) else None
+        )
+        metrics["result_lost_trades"] = (
+            lost_pnl.get("total") if isinstance(lost_pnl, Mapping) else None
+        )
 
         # Calculate profit factor
         result_won_trades = metrics["result_won_trades"]
@@ -213,6 +227,8 @@ class PerformanceCalculator:
         metrics = {
             "total_number_trades": 0,
             "trades_closed": 0,
+            "trades_open": 0,
+            "pnl_status": None,
             "trades_won": 0,
             "trades_lost": 0,
             "pct_winning": None,
@@ -229,12 +245,20 @@ class PerformanceCalculator:
             total = trade_analysis.get("total", {})
             metrics["total_number_trades"] = total.get("total", 0)
             metrics["trades_closed"] = total.get("closed", 0)
+            metrics["trades_open"] = total.get("open", 0)
+            pnl_status = trade_analysis.get("pnl_status")
+            metrics["pnl_status"] = pnl_status
 
             won = trade_analysis.get("won", {})
             lost = trade_analysis.get("lost", {})
 
-            metrics["trades_won"] = won.get("total", 0)
-            metrics["trades_lost"] = lost.get("total", 0)
+            incomplete = pnl_status == "PNL_INCOMPLETE"
+            metrics["trades_won"] = (
+                won.get("total", 0) if isinstance(won, Mapping) and not incomplete else None
+            )
+            metrics["trades_lost"] = (
+                lost.get("total", 0) if isinstance(lost, Mapping) and not incomplete else None
+            )
 
             # Win rate
             trades_closed = metrics["trades_closed"]
@@ -256,17 +280,18 @@ class PerformanceCalculator:
                 )
 
             # Average profit/loss
-            won_pnl = won.get("pnl", {})
-            lost_pnl = lost.get("pnl", {})
-
-            metrics["avg_money_winning"] = won_pnl.get("average")
-            metrics["avg_money_losing"] = lost_pnl.get("average")
-            metrics["best_winning_trade"] = won_pnl.get("max")
-            metrics["worst_losing_trade"] = lost_pnl.get("max")
+            won_pnl = won.get("pnl", {}) if isinstance(won, Mapping) and not incomplete else {}
+            lost_pnl = lost.get("pnl", {}) if isinstance(lost, Mapping) and not incomplete else {}
+            if isinstance(won_pnl, Mapping):
+                metrics["avg_money_winning"] = won_pnl.get("average")
+                metrics["best_winning_trade"] = won_pnl.get("max")
+            if isinstance(lost_pnl, Mapping):
+                metrics["avg_money_losing"] = lost_pnl.get("average")
+                metrics["worst_losing_trade"] = lost_pnl.get("max")
 
             # Average trade duration
             len_info = trade_analysis.get("len", {})
-            if isinstance(len_info, dict):
+            if isinstance(len_info, dict) and not incomplete:
                 metrics["avg_trade_duration"] = len_info.get("average")
 
         return metrics

@@ -1,0 +1,28 @@
+{
+  "group": "state",
+  "findings": {
+    "F78-159": "Finite prices and net checked on read/write; instrument keys validated. Negative finite prices are retained because no universal positive-price contract was found.",
+    "F78-160": "Reject all output destinations resolving into state directory and existing outputs; publish with atomic create-only link.",
+    "F78-161": "Validate stored orders with input contract, timestamps, facts and transitions while preserving unbound v1; defensive constructor is owned by fix_direct.",
+    "F78-162": "Preserve all restart-rejected notices until taken over; retain last history_limit ordinary records.",
+    "F78-163": "Pin unacknowledged marker notices and terminal place markers referenced by active waiting orders, for v1 and v2+; missing waiting file pins place identities; missing-marker no-requeue handling owned by fix_direct."
+  },
+  "additional": "Optional bounded projection_fences schema for fix_direct; independent F78-68 integration pending.",
+  "files": [
+    "backtrader/brokers/btapi_state/snapshot.py",
+    "backtrader/brokers/btapi_state/legacy_export.py",
+    "backtrader/brokers/btapi_state/waiting.py",
+    "backtrader/brokers/btapi_state/pending.py",
+    "tests/iteration78/test_state_repairs.py"
+  ],
+  "checks": [
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q -o addopts= tests/iteration78/test_state_repairs.py tests/unit/live_state/test_snapshot.py tests/unit/live_state/test_waiting.py tests/unit/live_state/test_waiting_migration.py tests/unit/live_state/test_pending.py --disable-warnings --maxfail=3: 152 passed, 1 warning",
+    "previous broader tests/unit/live_state: 346 passed, 4 skipped, 1 warning; prior to final schema/timestamp refinements",
+    "conda run -n base python -m ruff check own paths: passed before last timestamp-only edit"
+  ],
+  "limitations": [
+    "Synthetic local unit tests only; no actual account or Windows filesystem tests.",
+    "F78-161 and F78-163 dependent Direct path changes and integration are owned by fix_direct and not independently verified here.",
+    "Pinned unacknowledged records can exceed normal history limit by design, preserving facts rather than truncating."
+  ]
+}

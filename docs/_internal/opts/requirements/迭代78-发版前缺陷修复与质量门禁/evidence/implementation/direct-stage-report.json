@@ -1,0 +1,81 @@
+{
+  "task": "I78-74 / F78-68",
+  "scope": "same-process recovery under original Order/Feed/owner/ACTIVE journal generation; restart stores intent and stays UNKNOWN, no auto restoration",
+  "matrix": [
+    {
+      "stage": "before any commission",
+      "direct": "PREPARED persisted, original event/identity/binding; repeat after commission fixed",
+      "routed": "PREPARED persisted, neutral delta/binding; repeat after commission fixed",
+      "evidence": "direct-stage-durable.log, direct-stage-matrix4.log"
+    },
+    {
+      "stage": "before legs; direct dedup transiently marked",
+      "direct": "pre-state matched; apply missing legs once",
+      "routed": "pre-state matched; apply missing legs once",
+      "evidence": "direct-stage-matrix.log"
+    },
+    {
+      "stage": "after legs before direct dedup / before routed execute",
+      "direct": "post legs and pre order exact; remember then execute once",
+      "routed": "post legs and pre order exact; bind original comminfo then execute once",
+      "evidence": "direct-stage-matrix.log, direct-stage-comminfo-final.log"
+    },
+    {
+      "stage": "after direct dedup before execute / after routed execute before dedup",
+      "direct": "retain dedup; execute once",
+      "routed": "verify post order and legs; remember once",
+      "evidence": "direct-stage-matrix.log"
+    },
+    {
+      "stage": "after execute / snapshot write failure",
+      "direct": "verify before/target execution bit fingerprint and full symbol state; journal then notify",
+      "routed": "same, preserve original commission binding",
+      "evidence": "direct-stage-comminfo-final.log"
+    },
+    {
+      "stage": "notification before enqueue",
+      "direct": "verified post state, retry notify once",
+      "routed": "verified post state, retry notify once",
+      "evidence": "direct-stage-comminfo-final.log"
+    },
+    {
+      "stage": "notification after enqueue",
+      "direct": "recognize unique exact clone/owner/feed, stable pending journal record; do not clone again",
+      "routed": "same",
+      "evidence": "direct-stage-notify-after.log"
+    },
+    {
+      "stage": "Trade journal append failure",
+      "direct": "same-process retry original Trade journal object with original graph identity; global trading remains disabled",
+      "routed": "same shared journal mechanism",
+      "evidence": "direct-journal-retry.log"
+    },
+    {
+      "stage": "recovery itself interrupted",
+      "direct": "after remember: re-read exact stage and complete once",
+      "routed": "after execute: re-read exact stage and complete once",
+      "evidence": "direct-stage-multiple-retries.log"
+    },
+    {
+      "stage": "unproved or drifted state",
+      "direct": "refuse unchanged, retain UNKNOWN",
+      "routed": "refuse unchanged, retain UNKNOWN",
+      "evidence": "direct-stage-drift.log and direct-stage-notify-after.log"
+    }
+  ],
+  "validation": {
+    "current_combined": "551 passed, 1 asyncio plugin warning: direct-stage-candidate-regression.log; this run started before last test additions",
+    "ruff": "Ruff 0.16.2 zero: direct-stage-candidate-ruff.log",
+    "black": "Black 26.1.0: direct-stage-product-black-check.log, direct-stage-tests-black.log",
+    "sha256": "direct-stage-source-sha256.txt",
+    "supplement": "6 passed, 1 warning: direct-stage-supplement.log (repeated interrupted recovery, existing notification queue, oversized intent)"
+  },
+  "limits": [
+    "No automatic cross-process Order/Trade/Strategy graph reconstruction or restart guard clearing is implemented.",
+    "Successful same-process completion does not resolve remote UNKNOWN marker automatically.",
+    "Unsupported mutation inside arbitrary custom callbacks, size >8192 bytes, unreadable snapshot and ambiguous queue/journal state remain blocked; when storage cannot persist, full intent cannot be guaranteed.",
+    "Store quality, SimNow and Windows acceptance not tested; no real trading.",
+    "Hashing all prior order execution bits and multiple durable snapshots per fill may affect performance; not benchmarked.",
+    "pytest plugin auto-load disabled caused asyncio config warning."
+  ]
+}

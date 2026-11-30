@@ -16,11 +16,6 @@ from . import _direct_helpers
 _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
 
 
-def _bind_time_helpers(monotonic, utc_now, utc_text):
-    global _monotonic, _utc_now, _utc_text
-    _monotonic, _utc_now, _utc_text = monotonic, utc_now, utc_text
-
-
 _parse_utc = _direct_helpers._parse_utc
 _target_calendar_ref = _direct_helpers._target_calendar_ref
 
@@ -257,16 +252,20 @@ def _direct_adopt_waiting(broker, record: Dict[str, Any], data) -> None:
                 reason="restart_marker_found",
             )
             return
-        waiting_store.transition(
-            record["waiting_id"], "DISPATCHING", "WAITING", reason="restart_not_committed"
-        )
-        record = dict(record, status="WAITING", calendar_block=block)
-    else:
-        record = dict(record, calendar_block=block)
+        # An absent marker is not proof of non-dispatch: terminal history may
+        # have been truncated.  Keep the durable state and never resend.
+        broker._direct_blocked[record["symbol"]] = "waiting_dispatch_unverified"
+        _log.warning("waiting order %s has no retained dispatch marker", record["waiting_id"])
+        return
+    record = dict(record, calendar_block=block)
     broker._direct_build_waiting_order(record, data)
 
 
 def _direct_build_waiting_order(broker, record: Dict[str, Any], data) -> None:
+    if record.get("side") not in ("buy", "sell"):
+        from bt_api_runtime.strategy_state.atomic import LiveStateError
+
+        raise LiveStateError("waiting_order_invalid", "side")
     if not len(data):
         # A BT Order needs the feed's current bar; build it on the first
         # broker ``next`` after the feed delivered one.
@@ -584,7 +583,7 @@ def _direct_dispatch_waiting(broker) -> None:
             != store_snapshot
             or any(
                 vars(broker.store).get(name, missing) is not previous
-                for name, previous in zip(store_objects, store_object_snapshot)
+                for name, previous in zip(store_objects, store_object_snapshot, strict=True)
             )
             or vars(broker.store).get("_instrument_status_ports", missing) is not status_ports
             or (

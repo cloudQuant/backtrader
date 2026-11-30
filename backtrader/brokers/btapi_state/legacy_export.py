@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import os
 import sqlite3
+import tempfile
 import urllib.parse
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -22,7 +23,7 @@ from typing import Any, Dict, List, Optional
 
 from ...errors import LiveCompositionError
 from bt_api_runtime.strategy_state._common import StatePaths, is_text, utc_now_iso
-from bt_api_runtime.strategy_state.atomic import LiveStateError, atomic_write_json
+from bt_api_runtime.strategy_state.atomic import LiveStateError, dumps_json, fsync_directory
 from bt_api_runtime.strategy_state.audit import append_audit, read_audit
 from .identity import IDENTITY_MODES, load_identity
 
@@ -59,6 +60,35 @@ def _sqlite_ro_uri(path: Path) -> str:
     return f"file:{encoded}?mode=ro"
 
 
+def _export_output_path(output_path: Any, state_dir: str) -> Path:
+    path = Path(os.fspath(output_path))
+    # Resolve parent symlinks, including aliases to files that do not yet
+    # exist.  Keep exports outside the entire state directory.
+    if path.resolve().is_relative_to(Path(state_dir).resolve()):
+        raise LiveStateError("legacy_routing_export_failed", "output_in_state_directory")
+    if os.path.lexists(path):
+        raise LiveStateError("legacy_routing_export_failed", "output_already_exists")
+    return path
+
+
+def _write_new_export(path: Path, payload: Mapping[str, Any]) -> None:
+    # Link a fully written temporary file into place without replacing any
+    # existing destination, even if one appeared since the initial check.
+    fd, temp = tempfile.mkstemp(prefix=".legacy-export-", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(dumps_json(payload))
+            stream.flush()
+            os.fsync(stream.fileno())
+        try:
+            os.link(temp, path)
+        except FileExistsError:
+            raise LiveStateError("legacy_routing_export_failed", "output_already_exists") from None
+        fsync_directory(path.parent)
+    finally:
+        os.unlink(temp)
+
+
 def _row_is_unresolved(table_name: str, row: Mapping[str, Any]) -> bool:
     if "result" in row:
         val = row["result"]
@@ -84,6 +114,7 @@ def export_legacy_execution_routing(
 ) -> Dict[str, Any]:
     """Read-only export of legacy ``state/execution_routing.sqlite`` with SHA-256 proof."""
     paths = StatePaths(strategy_dir)
+    output = _export_output_path(output_path, paths.state_dir) if output_path is not None else None
     db_path = Path(paths.state_dir) / LEGACY_EXECUTION_ROUTING_DB_FILENAME
     if not db_path.is_file():
         raise LiveStateError("legacy_routing_export_failed", "legacy_db_missing")
@@ -135,9 +166,8 @@ def export_legacy_execution_routing(
         "tables": tables,
     }
 
-    if output_path is not None:
-        out_str = os.fspath(output_path)
-        atomic_write_json(out_str, payload)
+    if output is not None:
+        _write_new_export(output, payload)
 
     if os.path.isdir(paths.state_dir):
         audit_entry: Dict[str, Any] = {

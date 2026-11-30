@@ -122,6 +122,11 @@ class Trades(Observer):
             # If trade is not closed, skip
             if not trade.isclosed:
                 continue
+            from ..utils.trade_economics import availability
+
+            commission_available, pnl_available = availability(trade)
+            if not pnl_available or (self.p.pnlcomm and not commission_available):
+                continue
             # If closed, if trade's net profit exists, pnl equals net profit, otherwise pnl equals profit
             pnl = trade.pnlcomm if self.p.pnlcomm else trade.pnl
             # If pnl > 0, plot on pnlplus line, if < 0, plot on pnlminus line
@@ -326,6 +331,10 @@ class DataTrades(Observer):
                 continue
 
             if not trade.isclosed:
+                continue
+            from ..utils.trade_economics import availability
+
+            if not availability(trade)[1] or trade.pnl is None:
                 continue
 
             # Set pnl by this observer's local feed-to-line binding. The

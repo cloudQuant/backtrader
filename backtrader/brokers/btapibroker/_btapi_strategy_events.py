@@ -50,8 +50,6 @@ class StrategyLedgerEventError(RuntimeError):
         super().__init__(code)
 
 
-
-
 # ---------------------------------------------------------------------------
 # Durable recovery of the standard notify_order / notify_trade (re-verification G3)
 # ---------------------------------------------------------------------------
@@ -186,7 +184,12 @@ def _info_get(obj, key):
 
 def _order_identity(order, nonce):
     """The most durable neutral identity of ``order`` (not a credential)."""
-    for key in ("strategy_ledger_intent_id", "client_order_id", "external_order_id"):
+    for key in (
+        "strategy_ledger_intent_id",
+        "client_order_id",
+        "external_order_id",
+        "direct_projection_identity",
+    ):
         value = _info_get(order, key)
         if value is not None:
             return f"{key}:{value}"
@@ -276,7 +279,7 @@ def _order_record(order, identity):
     original_ref = getattr(getattr(order, "info", None), "get", lambda _key: None)(
         "notification_ref"
     )
-    return {
+    result = {
         "v": _PAYLOAD_VERSION,
         "identity": identity,
         "ref": int(order.ref if type(original_ref) is not int else original_ref),
@@ -298,6 +301,58 @@ def _order_record(order, identity):
         "client_order_id": _info_get(order, "client_order_id"),
         "external_order_id": _info_get(order, "external_order_id"),
     }
+    get = getattr(getattr(order, "info", None), "get", None)
+    commission_available = (
+        not bool(get("execution_commission_unavailable", False)) if callable(get) else True
+    )
+    pnl_available = not bool(get("execution_pnl_unavailable", False)) if callable(get) else True
+    if not commission_available or not pnl_available:
+        result["economic_status"] = {
+            "version": 1,
+            "commission_available": commission_available,
+            "pnl_available": pnl_available,
+        }
+        if not commission_available:
+            result["executed"]["comm"] = None
+    return result
+
+
+def _journal_account_fee_unavailable(order_record, trade_record):
+    """Never promote a native fee into an unavailable account scalar."""
+    for record in (order_record, trade_record):
+        if not isinstance(record, dict) or "economic_status" not in record:
+            continue
+        status = record["economic_status"]
+        if (
+            type(status) is not dict
+            or set(status) != {"version", "commission_available", "pnl_available"}
+            or type(status["version"]) is not int
+            or status["version"] != 1
+            or type(status["commission_available"]) is not bool
+            or type(status["pnl_available"]) is not bool
+            or not status["commission_available"]
+        ):
+            return True
+    return order_record.get("executed", {}).get("comm") is None
+
+
+def _journal_preserve_unavailable_fee(order_record, trade_record):
+    """Keep old native corrections out of account-denominated fields."""
+    order_record["executed"]["comm"] = None
+    order_record["economic_status"] = {
+        "version": 1,
+        "commission_available": False,
+        "pnl_available": False,
+    }
+    if trade_record is not None:
+        trade_record["commission"] = None
+        trade_record["pnl"] = None
+        trade_record["pnlcomm"] = None
+        trade_record["economic_status"] = {
+            "version": 1,
+            "commission_available": False,
+            "pnl_available": False,
+        }
 
 
 def _jsonable_id(value):
@@ -314,7 +369,24 @@ def _trade_record(trade, *, commission_delta=0.0):
     pnl = _finite(trade.pnl)
     if commission is not None:
         commission += commission_delta
-    return {
+    missing = object()
+    status = getattr(trade, "economic_status", missing)
+    if status is not missing:
+        if (
+            type(status) is not dict
+            or set(status) != {"version", "commission_available", "pnl_available"}
+            or type(status["version"]) is not int
+            or status["version"] != 1
+            or type(status["commission_available"]) is not bool
+            or type(status["pnl_available"]) is not bool
+        ):
+            raise ValueError("invalid trade economic_status")
+        status = dict(status)
+        if not status["commission_available"]:
+            commission = None
+        if not status["pnl_available"]:
+            pnl = None
+    result = {
         "v": _PAYLOAD_VERSION,
         "ref": int(trade.ref),
         "status": int(trade.status),
@@ -326,13 +398,20 @@ def _trade_record(trade, *, commission_delta=0.0):
         "commission": commission,
         "pnl": pnl,
         "pnlcomm": (
-            _finite(trade.pnlcomm)
-            if not commission_delta or pnl is None or commission is None
-            else pnl - commission
+            None
+            if status is not missing and (pnl is None or commission is None)
+            else (
+                _finite(trade.pnlcomm)
+                if not commission_delta or pnl is None or commission is None
+                else pnl - commission
+            )
         ),
         "isopen": bool(trade.isopen),
         "isclosed": bool(trade.isclosed),
     }
+    if status is not missing:
+        result["economic_status"] = status
+    return result
 
 
 class RecoveredOrder:
@@ -360,6 +439,7 @@ class RecoveredOrder:
         self.data_name = record["data_name"]
         self._side = record["side"]
         self.executed = _SimpleNamespace(**record["executed"])
+        economics = record.get("economic_status")
         self.info = _MappingProxyType(
             {
                 "recovered": True,
@@ -369,6 +449,12 @@ class RecoveredOrder:
                 "client_order_id": record.get("client_order_id"),
                 "external_order_id": record.get("external_order_id"),
                 "fee_corrections_count": record.get("fee_corrections", 0),
+                "execution_commission_unavailable": bool(
+                    economics is not None and not economics.get("commission_available", False)
+                ),
+                "execution_pnl_unavailable": bool(
+                    economics is not None and not economics.get("pnl_available", False)
+                ),
             }
         )
 
@@ -438,6 +524,7 @@ class _NotificationRecovery:
         # Applied-fill index writes already made by this process (skip repeats).
         self.trade_cache = {}
         self.link_cache = {}
+        self.pending_direct_journals = {}
 
     # -- journal / ack ---------------------------------------------------
 
@@ -519,9 +606,7 @@ class _NotificationRecovery:
                 pending_delta += float(entry["delta"])
                 if sequence <= journaled:
                     continue
-                entries.append(
-                    self._fee_entry(identity, record, entry, trade, pending_delta)
-                )
+                entries.append(self._fee_entry(identity, record, entry, trade, pending_delta))
                 last = max(last, sequence)
         entries.append((event_id, "order", _canonical(record)))
         index = None
@@ -654,6 +739,12 @@ class _NotificationRecovery:
     def addnotification(self, order, quicknotify=False, *args, **kwargs):
         if type(order) is DurableFeeCorrectionDelivery:
             return self.deliver_durable(order)
+        fence_id = getattr(getattr(order, "info", None), "get", lambda *_: None)(
+            "direct_projection_fence"
+        )
+        # Project once without immediate callbacks so the newly created
+        # Trade notifications can join the journal before quick delivery.
+        defer_quick = bool(fence_id and quicknotify)
         strategy = self.strategy
         fee_ids = tuple(getattr(order, "fee_correction_ids", ()) or ())
         try:
@@ -662,7 +753,7 @@ class _NotificationRecovery:
             self.fail(error, "journal")
         pending = strategy._tradespending
         before = len(pending)
-        result = self.original_add(order, quicknotify, *args, **kwargs)
+        result = self.original_add(order, False if defer_quick else quicknotify, *args, **kwargs)
         for event_id in fee_ids:
             self.acknowledge(event_id)
         trades = pending[before:] if strategy._tradespending is pending else []
@@ -672,20 +763,138 @@ class _NotificationRecovery:
             self.fail(error, "journal")
             index = cached = None
         if not trades and index is None:
+            self._finish_direct_projection(order, fence_id)
+            if defer_quick:
+                if self.state != "ACTIVE":
+                    raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_UNAVAILABLE")
+                strategy._notify(qorders=[order], qtrades=[])
             return result
         order_id = getattr(order, "notification_id", None)
         entries = [self._trade_entry(trade, order_id, i) for i, trade in enumerate(trades)]
         try:
             results = self.append_many(entries, index=index)
         except Exception as error:
+            if fence_id:
+                self.pending_direct_journals[fence_id] = {
+                    "order": order,
+                    "trades": tuple(trades),
+                    "entries": tuple(entries),
+                    "index": index,
+                    "cached": cached,
+                    "quick": defer_quick,
+                }
             self.fail(error, "journal")
             return result
-        for trade, (event_id, _kind, _payload), (entry, created) in zip(trades, entries, results):
+        for trade, (event_id, _kind, _payload), (entry, created) in zip(
+            trades, entries, results, strict=True
+        ):
             trade.notification_id = event_id
             trade.replayed = entry.acked or not created
         if cached is not None:
             self.remember_trade_index(cached)
+        self._finish_direct_projection(order, fence_id)
+        if defer_quick:
+            if self.state != "ACTIVE":
+                raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_UNAVAILABLE")
+            strategy._notify(qorders=[order], qtrades=trades)
         return result
+
+    def _finish_direct_projection(self, order, fence_id):
+        """Clear a Direct fence only after its Order/Trade journal writes."""
+        if not fence_id or self.state != "ACTIVE":
+            return
+        if not getattr(order, "notification_id", None):
+            self.fail(RuntimeError("order notification missing"), "journal")
+            return
+        fences = getattr(self.broker, "_direct_projection_fences", {})
+        fence = fences.get(fence_id)
+        if fence is None:
+            return
+        try:
+            from ._direct_fills_gaps import _projection_end, _projection_fence_blocks
+
+            symbol = fence["symbol"]
+            _projection_end(self.broker, fence_id)
+            if self.broker._direct_blocked.get(
+                symbol
+            ) == "projection_notification_pending" and not any(
+                item["symbol"] == symbol and _projection_fence_blocks(self.broker, name, item)
+                for name, item in fences.items()
+            ):
+                unresolved = any(
+                    marker.get("symbol") == symbol and marker.get("status") == "UNKNOWN"
+                    for marker in self.broker._direct_state.pending.active()
+                )
+                if unresolved:
+                    self.broker._direct_blocked[symbol] = "pending_unknown"
+                else:
+                    self.broker._direct_blocked.pop(symbol, None)
+        except Exception as error:
+            self.fail(error, "projection checkpoint")
+
+    def recover_direct_notification(self, order):
+        """Retry a failed Trade journal append without replaying Trade updates."""
+        fence_id = getattr(getattr(order, "info", None), "get", lambda *_: None)(
+            "direct_projection_fence"
+        )
+        pending = self.pending_direct_journals.get(fence_id)
+        if not pending or self.state != "FAILED":
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_RECOVERY_UNAVAILABLE")
+        if fence_id not in getattr(self.broker, "_direct_projection_fences", {}):
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_BINDING_CHANGED")
+        saved = pending["order"]
+        if (
+            getattr(order, "owner", None) is not self.strategy
+            or saved.owner is not self.strategy
+            or order.ref != saved.ref
+            or order.data is not saved.data
+            or _order_record(order, _order_identity(order, self.nonce))
+            != _order_record(saved, _order_identity(saved, self.nonce))
+            or any(
+                not any(item is trade for item in self.strategy._tradespending)
+                for trade in pending["trades"]
+            )
+        ):
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_BINDING_CHANGED")
+        order_id = getattr(saved, "notification_id", None)
+        entries = tuple(
+            self._trade_entry(trade, order_id, i) for i, trade in enumerate(pending["trades"])
+        )
+        if entries != pending["entries"]:
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_STATE_CHANGED")
+        current_index, _cached = self._trade_index(saved)
+        if current_index != pending["index"]:
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_STATE_CHANGED")
+        try:
+            results = self.append_many(entries, index=pending["index"])
+        except Exception as error:
+            self.fail(error, "journal")
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_UNAVAILABLE") from error
+        for trade, (event_id, _kind, _payload), (entry, created) in zip(
+            pending["trades"], entries, results, strict=True
+        ):
+            trade.notification_id = event_id
+            trade.replayed = entry.acked or not created
+        if pending["cached"] is not None:
+            self.remember_trade_index(pending["cached"])
+        self.state = "ACTIVE"
+        self._finish_direct_projection(saved, fence_id)
+        if self.state != "ACTIVE":
+            raise StrategyNotificationRecoveryError("DIRECT_NOTIFICATION_UNAVAILABLE")
+        del self.pending_direct_journals[fence_id]
+        if pending["quick"]:
+            previous = getattr(self.strategy, "_quicknotify", None)
+            self.strategy._quicknotify = True
+            try:
+                self.strategy._notify(qorders=[saved], qtrades=list(pending["trades"]))
+            finally:
+                if previous is None:
+                    del self.strategy._quicknotify
+                else:
+                    self.strategy._quicknotify = previous
+        # An unrelated fence may also have disabled the Broker. Deliberately
+        # leave _trading_enabled unchanged for explicit reconciliation.
+        return "NOTIFICATIONS_JOURNALED"
 
     def deliver_durable(self, delivery):
         """Deliver a fee correction booked without a live order (ACK after each callback)."""
@@ -746,7 +955,9 @@ class _NotificationRecovery:
             unattributed[currency] = unattributed[currency] - consumed
             delta -= consumed
         if not delta:
-            from backtrader.brokers.btapibroker.strategy_notification_journal import JournalIndexUpdate
+            from backtrader.brokers.btapibroker.strategy_notification_journal import (
+                JournalIndexUpdate,
+            )
 
             self.journal.update_index(
                 JournalIndexUpdate(
@@ -755,7 +966,9 @@ class _NotificationRecovery:
                             order_key,
                             _canonical(
                                 {
-                                    **{k: v for k, v in state.items() if k != "pending_ledger_fees"},
+                                    **{
+                                        k: v for k, v in state.items() if k != "pending_ledger_fees"
+                                    },
                                     "unattributed_fees": {
                                         name: str(value)
                                         for name, value in unattributed.items()
@@ -765,9 +978,7 @@ class _NotificationRecovery:
                             ),
                         ),
                     ),
-                    fills=(
-                        (fill_key, order_key, _canonical(dict(fill, fee=str(reported)))),
-                    ),
+                    fills=((fill_key, order_key, _canonical(dict(fill, fee=str(reported)))),),
                 )
             )
             return DurableFeeCorrectionDelivery(self.strategy, ())
@@ -792,13 +1003,18 @@ class _NotificationRecovery:
                 )
                 return "ledger_fee_unavailable"
         totals[currency] = target
-        comm = record["executed"].get("comm") or 0.0
-        record["executed"]["comm"] = float(_Decimal(str(comm)) + delta)
-        sequence = int(record.get("fee_corrections") or 0) + 1
-        record["fee_corrections"] = sequence
         trade = None if trade_bytes is None else dict(_json.loads(trade_bytes))
         if trade is not None:
             trade.pop("order_notification_id", None)
+        unavailable = _journal_account_fee_unavailable(record, trade)
+        if unavailable:
+            _journal_preserve_unavailable_fee(record, trade)
+        else:
+            comm = record["executed"].get("comm") or 0.0
+            record["executed"]["comm"] = float(_Decimal(str(comm)) + delta)
+        sequence = int(record.get("fee_corrections") or 0) + 1
+        record["fee_corrections"] = sequence
+        if trade is not None and not unavailable:
             if trade.get("commission") is not None:
                 trade["commission"] = float(_Decimal(str(trade["commission"])) + delta)
                 if trade.get("pnl") is not None:
@@ -853,7 +1069,9 @@ class _NotificationRecovery:
         entries = [
             (event_id, kind, payload)
             for (event_id, kind, payload), (_entry, created) in zip(
-                ((fee_id, "fee_correction", correction), (order_id, "order", record)), results
+                ((fee_id, "fee_correction", correction), (order_id, "order", record)),
+                results,
+                strict=True,
             )
             if created
         ]
@@ -874,9 +1092,7 @@ class _NotificationRecovery:
             return False
         state = _json.loads(order_bytes)
         state["pending_ledger_fees"] = {str(c): str(_Decimal(str(v))) for c, v in targets.items()}
-        self.journal.update_index(
-            JournalIndexUpdate(orders=((order_key, _canonical(state)),))
-        )
+        self.journal.update_index(JournalIndexUpdate(orders=((order_key, _canonical(state)),)))
         return True
 
     def reconcile_ledger_fees(self, ledger):
@@ -928,16 +1144,16 @@ class _NotificationRecovery:
                 # A fill the journal never saw: outside this window (see the
                 # module notes); fees of this order are not reconciled here.
                 continue
-            totals = {
-                name: _Decimal(total) for name, total in state.get("fee_totals", {}).items()
-            }
+            totals = {name: _Decimal(total) for name, total in state.get("fee_totals", {}).items()}
             unattributed = {
-                name: _Decimal(total)
-                for name, total in state.get("unattributed_fees", {}).items()
+                name: _Decimal(total) for name, total in state.get("unattributed_fees", {}).items()
             }
             trade = None if trade_bytes is None else dict(_json.loads(trade_bytes))
             if trade is not None:
                 trade.pop("order_notification_id", None)
+            unavailable = _journal_account_fee_unavailable(record, trade)
+            if unavailable:
+                _journal_preserve_unavailable_fee(record, trade)
             entries = []
             diverged = False
             for currency in sorted(set(fees) | set(totals) | set(pending)):
@@ -967,11 +1183,12 @@ class _NotificationRecovery:
                 delta = ledger_fee - journal_fee
                 totals[currency] = ledger_fee
                 unattributed[currency] = unattributed.get(currency, _Decimal("0")) + delta
-                comm = record["executed"].get("comm") or 0.0
-                record["executed"]["comm"] = float(_Decimal(str(comm)) + delta)
+                if not unavailable:
+                    comm = record["executed"].get("comm") or 0.0
+                    record["executed"]["comm"] = float(_Decimal(str(comm)) + delta)
                 sequence = int(record.get("fee_corrections") or 0) + 1
                 record["fee_corrections"] = sequence
-                if trade is not None and trade.get("commission") is not None:
+                if not unavailable and trade is not None and trade.get("commission") is not None:
                     trade["commission"] = float(_Decimal(str(trade["commission"])) + delta)
                     if trade.get("pnl") is not None:
                         trade["pnlcomm"] = trade["pnl"] - trade["commission"]
@@ -999,9 +1216,7 @@ class _NotificationRecovery:
                 "fee_totals": {n: str(v) for n, v in totals.items()},
             }
             if any(unattributed.values()):
-                order_state["unattributed_fees"] = {
-                    n: str(v) for n, v in unattributed.items() if v
-                }
+                order_state["unattributed_fees"] = {n: str(v) for n, v in unattributed.items() if v}
             index = JournalIndexUpdate(
                 orders=((order_key, _canonical(order_state)),),
                 trades=() if trade is None or not entries else ((trade_key, _canonical(trade)),),
@@ -1013,14 +1228,16 @@ class _NotificationRecovery:
             entries.append((order_id, "order", record))
             results = self.append_many(
                 [
-                    (event_id, kind, _canonical(payload), True)
-                    if kind == "fee_correction"
-                    else (event_id, kind, _canonical(payload))
+                    (
+                        (event_id, kind, _canonical(payload), True)
+                        if kind == "fee_correction"
+                        else (event_id, kind, _canonical(payload))
+                    )
                     for event_id, kind, payload in entries
                 ],
                 index=index,
             )
-            created = [item for item, (_e, made) in zip(entries, results) if made]
+            created = [item for item, (_e, made) in zip(entries, results, strict=True) if made]
             if created:
                 deliveries.append(DurableFeeCorrectionDelivery(self.strategy, created))
         return deliveries, fences
@@ -1097,8 +1314,6 @@ def _move_aside(path):
             _os.replace(side, target.with_name(target.name + suffix))
     _os.replace(path, target)
     return target
-
-
 
 
 def _bind_strategy_ledger_events(broker, strategy, ledger, strategy_ref, cursor_path):
@@ -1194,7 +1409,11 @@ def bind_strategy_notification_recovery(
     a restart).
     """
 
-    from backtrader.brokers.btapibroker.strategy_notification_journal import NotificationOutboxError, NotificationScope, StrategyNotificationJournal
+    from backtrader.brokers.btapibroker.strategy_notification_journal import (
+        NotificationOutboxError,
+        NotificationScope,
+        StrategyNotificationJournal,
+    )
 
     ledger = getattr(broker, "_direct_strategy_ledger", None)
     strategy_ref = broker._bound_strategy_ref(strategy) if ledger is not None else None

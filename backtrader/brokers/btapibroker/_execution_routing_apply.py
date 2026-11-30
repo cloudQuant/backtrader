@@ -165,7 +165,7 @@ def _normalized_binding(request_id, raw):
     if not isinstance(raw, Mapping):
         return None
     keys = frozenset(raw)
-    if keys < _BINDING_REQUIRED or keys - (_BINDING_REQUIRED | _BINDING_OPTIONAL):
+    if not _BINDING_REQUIRED.issubset(keys) or keys - (_BINDING_REQUIRED | _BINDING_OPTIONAL):
         return None
     declared = raw.get("request_id")
     if declared is not None and declared != request_id:

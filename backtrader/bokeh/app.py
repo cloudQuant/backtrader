@@ -134,7 +134,7 @@ class Figure:
         """Project each execution once and only within this visible time window."""
         if self.buy_cds is None or self.sell_cds is None:
             return
-        sources = {
+        sources: dict[str, dict[str, list[object]]] = {
             "buy_fills": {"datetime": [], "price": []},
             "sell_fills": {"datetime": [], "price": []},
         }

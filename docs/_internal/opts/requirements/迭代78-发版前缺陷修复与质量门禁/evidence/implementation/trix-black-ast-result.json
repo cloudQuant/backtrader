@@ -1,0 +1,8 @@
+{
+  "file": "backtrader/indicators/trix.py",
+  "before_ast_sha256": "e3c8fdf4e706feba3e529573e5da1d0d22f06a0435ef16621dfbbacec3251ba9",
+  "after_ast_sha256": "e3c8fdf4e706feba3e529573e5da1d0d22f06a0435ef16621dfbbacec3251ba9",
+  "after_source_sha256": "1b6ab676e9670fd4d58dad54ff28bec217a2bda1d7cc991028475a231a3c9343",
+  "ast_equal": true,
+  "black_version": "26.1.0"
+}

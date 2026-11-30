@@ -749,7 +749,7 @@ def _parse_binding(request_id, raw):
     if not isinstance(raw, Mapping):
         raise _Refusal("EXECUTION_BINDING_INVALID")
     keys = frozenset(raw)
-    if keys < _BINDING_REQUIRED or keys - (_BINDING_REQUIRED | _BINDING_OPTIONAL):
+    if not _BINDING_REQUIRED.issubset(keys) or keys - (_BINDING_REQUIRED | _BINDING_OPTIONAL):
         raise _Refusal("EXECUTION_BINDING_INVALID")
     declared_request = raw.get("request_id")
     if declared_request is not None and declared_request != request_id:
@@ -787,7 +787,7 @@ def _parse_binding(request_id, raw):
 
 
 def _parse_child(raw):
-    if not isinstance(raw, Mapping) or frozenset(raw) < _CHILD_REQUIRED:
+    if not isinstance(raw, Mapping) or not _CHILD_REQUIRED.issubset(raw):
         raise _FactUnreadable("EXECUTION_STATUS_UNREADABLE")
     child_id = _text(raw["child_id"])
     if child_id is None:
@@ -815,7 +815,7 @@ def _parse_status(request_id, raw):
     """Return ``_Status`` or ``None`` for the committed missing-row shape."""
     if raw is None:
         return None
-    if not isinstance(raw, Mapping) or frozenset(raw) < _STATUS_REQUIRED:
+    if not isinstance(raw, Mapping) or not _STATUS_REQUIRED.issubset(raw):
         raise _FactUnreadable("EXECUTION_STATUS_UNREADABLE")
     if raw["request_id"] != request_id or _text(raw["request_id"]) is None:
         raise _Refusal("EXECUTION_IDENTITY_FOREIGN")
@@ -877,7 +877,7 @@ def _parse_fill(raw):
     if not isinstance(raw, Mapping):
         raise _Refusal("FILL_FACT_INVALID")
     keys = frozenset(raw)
-    if keys < _FILL_REQUIRED or keys - (_FILL_REQUIRED | _FILL_OPTIONAL):
+    if not _FILL_REQUIRED.issubset(keys) or keys - (_FILL_REQUIRED | _FILL_OPTIONAL):
         raise _Refusal("FILL_FACT_INVALID")
     fill_id = _text(raw["fill_id"])
     child_id = _text(raw["child_id"])
@@ -938,7 +938,7 @@ def _parse_cancel(raw):
     if not isinstance(raw, Mapping):
         raise _Refusal("CANCEL_FACT_INVALID")
     keys = frozenset(raw)
-    if keys < _CANCEL_REQUIRED or keys - (_CANCEL_REQUIRED | _CANCEL_OPTIONAL):
+    if not _CANCEL_REQUIRED.issubset(keys) or keys - (_CANCEL_REQUIRED | _CANCEL_OPTIONAL):
         raise _Refusal("CANCEL_FACT_INVALID")
     cancel_id = _text(raw["cancel_id"])
     outcome = raw["outcome"]
@@ -956,7 +956,9 @@ def _parse_completion(raw):
     if not isinstance(raw, Mapping):
         raise _Refusal("COMPLETION_FACT_INVALID")
     keys = frozenset(raw)
-    if keys < _COMPLETION_REQUIRED or keys - (_COMPLETION_REQUIRED | _COMPLETION_OPTIONAL):
+    if not _COMPLETION_REQUIRED.issubset(keys) or keys - (
+        _COMPLETION_REQUIRED | _COMPLETION_OPTIONAL
+    ):
         raise _Refusal("COMPLETION_FACT_INVALID")
     completion_id = _text(raw["completion_id"])
     try:

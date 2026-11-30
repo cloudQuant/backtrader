@@ -267,7 +267,9 @@ def test_restart_does_not_hide_a_fill_missing_from_the_startup_trade_list(env, n
 
 def test_restart_with_every_fill_listed_keeps_the_remaining_size(env):
     env.init_flat()
-    _marker_id, identity = env.seed_marker("000000000702")
+    _marker_id, identity = env.seed_marker(
+        "000000000702", summary={"side": "buy", "offset": "open"}
+    )
     env.api.active_orders = [
         order_event(identity, "partially_filled", sys_id="7102", qty=3, filled=1)
     ]

@@ -79,6 +79,12 @@ class SQN(Analyzer):
             trade: The trade object that was closed.
         """
         if trade.status == trade.Closed:
+            from ..utils.trade_economics import availability
+
+            if not all(availability(trade)) or trade.pnlcomm is None:
+                self.__dict__["_unknown_trade_economics"] = True
+                self.count += 1
+                return
             self.__dict__.setdefault("_closed_index", {})[trade.ref] = len(self.pnl)
             self.pnl.append(trade.pnlcomm)
             self.count += 1
@@ -94,6 +100,11 @@ class SQN(Analyzer):
         """
         if trade is None:
             return
+        from ..utils.trade_economics import availability
+
+        if not all(availability(trade)) or trade.pnlcomm is None:
+            self.__dict__["_unknown_trade_economics"] = True
+            return
         index = self.__dict__.get("_closed_index", {}).get(getattr(trade, "ref", None))
         if index is None:
             return
@@ -108,7 +119,10 @@ class SQN(Analyzer):
         The result is stored in self.rets.sqn along with the number of
         trades in self.rets.trades.
         """
-        if self.count > 1:
+        if self.__dict__.get("_unknown_trade_economics"):
+            sqn = None
+            self.rets.pnl_status = "PNL_INCOMPLETE"
+        elif self.count > 1:
             try:
                 pnl_values = [0.0 if abs(value) <= _PNL_EPSILON else value for value in self.pnl]
                 pnl_av = average(pnl_values)

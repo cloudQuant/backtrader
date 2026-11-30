@@ -495,11 +495,11 @@ def _commission_descriptor(value, broker):
     ):
         _fail()
     params = {
-        key: manager._values[key]
-        if key in manager._values
-        else manager._value_cache[key]
-        if key in manager._value_cache
-        else expected[key].default
+        key: (
+            manager._values[key]
+            if key in manager._values
+            else manager._value_cache[key] if key in manager._value_cache else expected[key].default
+        )
         for key in expected
     }
     caches = {key: getattr(value, key) for key in _COMMISSION_CACHES}
@@ -870,6 +870,7 @@ def capture_framework_state(*, orders, positions, trades, data_by_ref, owner, br
             "history",
             "notification_id",
             "replayed",
+            "economic_status",
         }
         if set(vars(trade)) - known or any(
             type(getattr(trade, n)) is not bool
@@ -908,10 +909,30 @@ def capture_framework_state(*, orders, positions, trades, data_by_ref, owner, br
             "notification_id": trade.notification_id,
             "replayed": trade.replayed,
         }
+        if "economic_status" in vars(trade):
+            trade_out[key]["economic_status"] = _economic_status(trade.economic_status)
+    codec = 2 if any("economic_status" in item for item in trade_out.values()) else 1
+    if codec == 2:
+        # A v2 graph requires an explicit status for every Trade. Removing an
+        # unavailable marker cannot then be misread as a legacy known value.
+        for item in trade_out.values():
+            item.setdefault(
+                "economic_status",
+                {
+                    "version": 1,
+                    "commission_available": True,
+                    "pnl_available": True,
+                },
+            )
+            item["economic_role"] = (
+                "notification"
+                if any(item["numbers"][name] is None for name in ("commission", "pnl", "pnlcomm"))
+                else "internal"
+            )
     snapshot = {
         "schema_version": 1,
         "state": {
-            "codec": 1,
+            "codec": codec,
             "feeds": {k: _feed_desc(v) for k, v in feeds.items()},
             "orders": order_out,
             "positions": position_out,
@@ -927,6 +948,19 @@ def _exact(value, keys):
     if type(value) is not dict or set(value) != set(keys):
         _fail()
     return value
+
+
+def _economic_status(value):
+    """Validate the optional v1 financial-availability extension."""
+    value = _exact(value, ("version", "commission_available", "pnl_available"))
+    if (
+        type(value["version"]) is not int
+        or value["version"] != 1
+        or type(value["commission_available"]) is not bool
+        or type(value["pnl_available"]) is not bool
+    ):
+        _fail()
+    return dict(value)
 
 
 def _numbers(value, names):
@@ -961,9 +995,8 @@ def _bounded(snapshot):
                 stack.append((value, depth + 1))
         elif type(obj) is list:
             stack.extend((item, depth + 1) for item in obj)
-        elif (
-            (obj is not None and type(obj) not in (str, int, bool, float))
-            or (type(obj) is float and not math.isfinite(obj))
+        elif (obj is not None and type(obj) not in (str, int, bool, float)) or (
+            type(obj) is float and not math.isfinite(obj)
         ):
             _fail()
     ensure_no_secret_keys(snapshot, "gateway_framework_projection")
@@ -985,7 +1018,7 @@ def _validate_impl(snapshot, feeds):
     if type(snapshot["schema_version"]) is not int or snapshot["schema_version"] != 1:
         _fail()
     state = _exact(snapshot["state"], ("codec", "feeds", "orders", "positions", "trades", "groups"))
-    if type(state["codec"]) is not int or state["codec"] != 1:
+    if type(state["codec"]) is not int or state["codec"] not in (1, 2):
         _fail()
     for name in ("feeds", "orders", "positions", "trades", "groups"):
         if type(state[name]) is not dict or len(state[name]) > _MAX_OBJECTS:
@@ -1194,32 +1227,49 @@ def _validate_impl(snapshot, feeds):
     trade_longs = {}
     history_timezones = {}
     for item in trades.values():
-        _exact(
-            item,
-            (
-                "ref",
-                "data",
-                "tradeid",
-                "numbers",
-                "status",
-                "justopened",
-                "isopen",
-                "isclosed",
-                "long",
-                "historyon",
-                "history",
-                "notification_id",
-                "replayed",
-            ),
+        trade_fields = (
+            "ref",
+            "data",
+            "tradeid",
+            "numbers",
+            "status",
+            "justopened",
+            "isopen",
+            "isclosed",
+            "long",
+            "historyon",
+            "history",
+            "notification_id",
+            "replayed",
         )
+        expected_trade_fields = set(trade_fields)
+        if state["codec"] == 2:
+            expected_trade_fields.update(("economic_status", "economic_role"))
+        if type(item) is not dict or set(item) != expected_trade_fields:
+            _fail()
+        economics = _economic_status(item["economic_status"]) if "economic_status" in item else None
+        if state["codec"] == 2 and item["economic_role"] not in ("internal", "notification"):
+            _fail()
         ref = _integer(item["ref"], minimum=1)
         if item["data"] not in feeds or item["history"] not in groups["history"]:
             _fail()
         used["history"].add(item["history"])
         _tradeid_decode(item["tradeid"])
         _numbers(item["numbers"], _TRADE_NUMBERS)
-        for number in item["numbers"].values():
-            _number(number, nullable=False)
+        for name, number in item["numbers"].items():
+            allow_unknown = (
+                economics is not None
+                and item["economic_role"] == "notification"
+                and (
+                    (name == "commission" and not economics["commission_available"])
+                    or (name == "pnl" and not economics["pnl_available"])
+                    or (
+                        name == "pnlcomm"
+                        and not (economics["commission_available"] and economics["pnl_available"])
+                    )
+                )
+            )
+            _number(number, nullable=allow_unknown)
         if type(item["status"]) is not int or not 0 <= item["status"] <= 2:
             _fail()
         if any(
@@ -1434,6 +1484,8 @@ def restore_framework_state(snapshot, *, data_by_ref, owner, broker, commission_
             "replayed",
         ):
             setattr(obj, name, item[name])
+        if "economic_status" in item:
+            obj.economic_status = dict(item["economic_status"])
         obj.history = history_groups[item["history"]]
         trades[key] = obj
     return GatewayFrameworkObjects(

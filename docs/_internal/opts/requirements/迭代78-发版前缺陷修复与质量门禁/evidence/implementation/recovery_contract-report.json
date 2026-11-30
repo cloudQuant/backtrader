@@ -1,0 +1,33 @@
+{
+  "scope": "I78-194 SDK strategy position binding / flow bind",
+  "files_backtrader": [
+    "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+    "backtrader/brokers/btapibroker/_btapi_recovery.py",
+    "tests/iteration78/test_recovery_contract.py"
+  ],
+  "files_sdk": [
+    "bt_api_py/service_recovery.py",
+    "tests/unit/test_iteration78_recovery_binding.py"
+  ],
+  "changes": [
+    "SDK create_flow before bind and immutable account/strategy/run identity validation",
+    "SDK-issued local key/reference owner resolution; no inferred trade or provider fact",
+    "BT restore/replay/event context use resolved owner while retaining exact receipt/manifest and quote constraints"
+  ],
+  "verification": [
+    "SDK target 1 passed with real SDK facade/Execution local SQLite and namespace rebind/drift negative controls",
+    "BT target 1 passed with real SDK facade/Execution local SQLite manifest, restart, wrong owner/identity/account, restore, replay order projection using synthetic order, SDK quote validator positive and changed generation negative",
+    "Backtrader target Ruff passed; SDK new test Ruff passed; diff --check passed both",
+    "SDK service_recovery.py Ruff reports unchanged 33 baseline diagnostics (30 UP045,1 UP037,2 B009), no new findings"
+  ],
+  "limitations": [
+    "One SDK + BT combined pytest invocation failed due to conflicting tests package/plugin imports; separate invocations passed",
+    "pytest plugins disabled; asyncio config warning",
+    "No end-to-end V2 journal callback/replay, runtime installation package, full suite, Windows or SimNow acceptance",
+    "Replay Order construction in test uses synthetic stub; ownership/manifest/quote validators use real SDK and local Execution journal"
+  ],
+  "logs": [
+    "/tmp/iteration78-implementation/recovery-sdk-test.log",
+    "/tmp/iteration78-implementation/recovery-contract-test.log"
+  ]
+}

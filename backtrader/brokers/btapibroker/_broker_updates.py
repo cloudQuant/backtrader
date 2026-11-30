@@ -1096,6 +1096,11 @@ def _apply_trade_update_impl(
             broker._seen_trade_ids.add(trade_key)
             broker._remember_applied_fill(trade_key, order, fill_qty, fill_price, update)
             broker._flush_durable_fills(order)  # its notification was journaled already
+        if broker._order_info_get(order, "managed_terminal_target") is not None:
+            previous_status = order.status
+            broker._set_status_after_fill(order)
+            if order.status != previous_status:
+                broker.notify(order)
         return result
 
     signed_fill = fill_quantity if remote_is_buy else -fill_quantity
@@ -1127,7 +1132,10 @@ def _apply_trade_update_impl(
         price,
         opened_qty=abs(opened),
         closed_qty=abs(closed),
-        actual_commission=actual_commission,
+        # A provider-native amount has no proved account-currency conversion
+        # on SDK/async/Gateway routes. Keep it in the per-currency ledger,
+        # not in the framework's account-denominated scalar commission.
+        actual_commission=actual_commission if allow_local_estimate else None,
         allow_local_estimate=allow_local_estimate,
     )
     closed_value = broker._execution_value(comminfo, closed, old_price or price)
@@ -1151,6 +1159,8 @@ def _apply_trade_update_impl(
                 else commission_error or "sdk_fee_unavailable"
             ),
             pnl_status="PNL_INCOMPLETE",
+            execution_commission_unavailable=True,
+            execution_pnl_unavailable=True,
             observed_fee_amount=broker._extract_update_value(update, "fee"),
             observed_fee_currency=broker._extract_update_value(update, "fee_currency"),
             observed_fee_unit=broker._extract_update_value(update, "fee_unit"),
@@ -1185,9 +1195,9 @@ def _apply_trade_update_impl(
     if actual_commission is not None:
         broker._record_provider_fee(order, update, actual_commission)
     broker._cache_order_identifiers(order, update)
-    broker._set_status_after_fill(order)
     if trade_key:
         broker._remember_applied_fill(trade_key, order, fill_qty, fill_price, update)
+    broker._set_status_after_fill(order)
     broker.notify(order)
     if trade_key:
         broker._seen_trade_ids.add(trade_key)
@@ -1268,6 +1278,53 @@ def _trade_position_identity_error(broker, order, update):
     return None
 
 
+def _managed_terminal_evidence_complete(broker, order, target):
+    """Compare a managed terminal target with already-correlated fill facts."""
+    expected = broker._neutral_decimal(target.get("filled"))
+    if expected is None or expected < 0:
+        return False
+    if expected == 0:
+        return abs(float(order.executed.size or 0.0)) <= 1e-12
+    average = broker._neutral_decimal(target.get("average_price"), positive=True)
+    expected_fee = broker._neutral_decimal(target.get("cumulative_commission"))
+    currency = target.get("fee_currency")
+    # Ordinary OrderRecordView has no cumulative commission currency. Its
+    # bare amount cannot be compared to a denominated fee or used to invent
+    # one; each already-correlated fill must have its own validated fee.
+    if average is None or (
+        currency is not None and (type(currency) is not str or not currency or expected_fee is None)
+    ):
+        return False
+    quantity = notional = commission = Decimal("0")
+    currencies = set()
+    for _key, entry in list((broker.__dict__.get("_applied_fill_fees") or {}).items()):
+        recorded_order, fill_qty, fill_price, fill_fee, fill_currency = entry
+        if recorded_order is not order:
+            continue
+        if fill_fee is None or type(fill_currency) is not str or not fill_currency:
+            return False
+        currencies.add(fill_currency)
+        if len(currencies) > 1:
+            order.addinfo(pnl_status="PNL_INCOMPLETE", execution_pnl_unavailable=True)
+            return False
+        if currency is not None and fill_currency != currency:
+            return False
+        quantity += fill_qty
+        notional += fill_qty * fill_price
+        if currency is not None:
+            commission += fill_fee
+    tolerance = Decimal("0.000000000001")
+    return (
+        abs(quantity - expected) <= tolerance
+        and abs(Decimal(str(abs(float(order.executed.size or 0)))) - expected) <= tolerance
+        and abs(notional - expected * average) <= tolerance * max(Decimal("1"), abs(notional))
+        and (
+            currency is None
+            or (abs(commission - expected_fee) <= tolerance * max(Decimal("1"), abs(expected_fee)))
+        )
+    )
+
+
 def _set_status_after_fill(broker, order):
     """Account for late fills without reviving a remotely canceled remainder."""
     expected = float(broker._order_info_get(order, "remote_terminal_filled", 0))
@@ -1279,7 +1336,26 @@ def _set_status_after_fill(broker, order):
         else:
             order.accept(broker)
         return
+    target = broker._order_info_get(order, "managed_terminal_target")
+    if isinstance(target, Mapping) and not _managed_terminal_evidence_complete(
+        broker, order, target
+    ):
+        order.addinfo(
+            execution_pending_trades=True,
+            execution_unknown=True,
+            execution_unknown_from_cancel_only=False,
+            error_code="managed_terminal_fill_evidence_incomplete",
+        )
+        if executed > 0:
+            order.partial()
+        else:
+            order.accept(broker)
+        return
     order.addinfo(execution_pending_trades=False)
+    if isinstance(target, Mapping):
+        order.addinfo(
+            execution_unknown=False, execution_unknown_from_cancel_only=False, error_code=None
+        )
     if broker._order_remaining_qty(order) <= 1e-12:
         order.completed()
     else:

@@ -245,7 +245,7 @@ def test_restored_order_waits_for_its_feed_to_attach(env):
 
 def test_trades_of_a_terminal_marker_are_applied_once_across_restarts(env):
     env.init_flat()
-    marker_id, identity = env.seed_marker("000000000041")
+    marker_id, identity = env.seed_marker("000000000041", summary={"side": "buy", "offset": "open"})
     env.api.orders = [order_event(identity, "filled", sys_id="4001", qty=2, filled=2)]
     env.api.trades = [
         trade_event("T1", sys_id="4001", qty=1, price=3500.0),
@@ -275,7 +275,7 @@ def test_trades_of_a_terminal_marker_are_applied_once_across_restarts(env):
 def test_trades_of_a_working_marker_are_not_reapplied_after_a_second_restart(env):
     """The applied-trade keys in the snapshot de-duplicate across restarts."""
     env.init_flat()
-    marker_id, identity = env.seed_marker("000000000051")
+    marker_id, identity = env.seed_marker("000000000051", summary={"side": "buy", "offset": "open"})
     env.api.active_orders = [
         order_event(identity, "partially_filled", sys_id="5001", qty=2, filled=1)
     ]
@@ -295,7 +295,9 @@ def test_trades_of_a_working_marker_are_not_reapplied_after_a_second_restart(env
 
 def test_restored_partially_filled_order_completes_with_its_remaining_fill(env):
     env.init_flat()
-    _marker_id, identity = env.seed_marker("000000000061")
+    _marker_id, identity = env.seed_marker(
+        "000000000061", summary={"side": "buy", "offset": "open"}
+    )
     env.api.active_orders = [
         order_event(identity, "partially_filled", sys_id="6001", qty=2, filled=1)
     ]
@@ -313,7 +315,9 @@ def test_restored_partially_filled_order_completes_with_its_remaining_fill(env):
 
 def test_restored_partially_filled_order_cancel_counts_only_new_fills(env):
     env.init_flat()
-    _marker_id, identity = env.seed_marker("000000000062")
+    _marker_id, identity = env.seed_marker(
+        "000000000062", summary={"side": "buy", "offset": "open"}
+    )
     env.api.active_orders = [
         order_event(identity, "partially_filled", sys_id="6002", qty=3, filled=1)
     ]
@@ -373,7 +377,9 @@ def test_unknown_cancel_marker_blocks_every_write(env):
 
 def test_trade_venue_is_learned_for_closable_view(env):
     env.init_flat()
-    _marker_id, identity = env.seed_marker("000000000091")
+    _marker_id, identity = env.seed_marker(
+        "000000000091", summary={"side": "buy", "offset": "open"}
+    )
     env.api.orders = [order_event(identity, "filled", sys_id="9101", qty=1, filled=1)]
     env.api.trades = [trade_event("T9", sys_id="9101", qty=1)]
     env.api.positions = [position("long", 1, 1, 0, venue=None)]
@@ -470,7 +476,9 @@ def test_restored_order_after_takeover_is_notified_to_the_bound_strategy(env):
 def test_fractional_fills_are_kept_in_the_snapshot_across_restarts(env):
     """Binance demo 2026-11-06: a 0.002 BTC fill was rounded out of the snapshot."""
     env.init_flat()
-    _marker_id, identity = env.seed_marker("000000000042")
+    _marker_id, identity = env.seed_marker(
+        "000000000042", summary={"side": "buy", "offset": "open"}
+    )
     env.api.orders = [order_event(identity, "filled", sys_id="4002", qty=0.002, filled=0.002)]
     env.api.trades = [trade_event("T9", sys_id="4002", qty=0.002, price=76748.5)]
     env.api.positions = [position("long", 0.002, None, None)]

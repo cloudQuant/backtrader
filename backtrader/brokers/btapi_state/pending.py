@@ -591,7 +591,12 @@ class PendingCommandStore:
         atomically so ``validate_gateway_state`` and ``_unresolved`` invariants
         remain strictly preserved.
         """
-        old = [m for m in state["history"] if "gateway_ref" not in m]
+        waiting_sequences = self._waiting_sequences()
+        old = [
+            m
+            for m in state["history"]
+            if "gateway_ref" not in m and not self._pinned_history(m, waiting_sequences)
+        ]
         remove = {id(m) for m in old[: -self.history_limit]}
 
         gateway = state.get("gateway")
@@ -646,13 +651,47 @@ class PendingCommandStore:
         if remove:
             state["history"][:] = [m for m in state["history"] if id(m) not in remove]
 
+    def _waiting_sequences(self) -> Optional[set]:
+        """Return active waiting sequences, or None if the file is absent.
+
+        The waiting file is atomically replaced, so reading it needs no waiting
+        lock (and cannot invert the two stores' lock order).  If it is missing,
+        no proof exists that a place marker is unreferenced: retain it.
+        """
+        from .waiting import validate_waiting_state
+
+        try:
+            _, waiting = read_json_bytes(self.paths.waiting)
+        except FileNotFoundError:
+            return None
+        waiting = validate_waiting_state(waiting, self.paths.waiting, self.strategy_uuid)
+        return {order["local_seq"] for order in waiting["orders"].values()}
+
+    @staticmethod
+    def _pinned_history(marker: dict, waiting_sequences: Optional[set]) -> bool:
+        facts = marker.get("facts") or {}
+        if (
+            marker.get("operation") == "place"
+            and facts.get("final_status") == "not_found_at_venue"
+            and not facts.get("taken_over_at_utc")
+        ):
+            return True
+        seq = marker.get("local_seq")
+        if marker.get("operation") != "place" or seq is None:
+            return False
+        return waiting_sequences is None or seq in waiting_sequences
+
     def _store(self, state: dict, *, trim_history: bool = True) -> None:
         if not trim_history:
             pass
         elif state["version"] == 1:
-            overflow = len(state["history"]) - self.history_limit
-            if overflow > 0:
-                del state["history"][:overflow]
+            waiting_sequences = self._waiting_sequences()
+            ordinary = [
+                m for m in state["history"] if not self._pinned_history(m, waiting_sequences)
+            ]
+            remove = {id(m) for m in ordinary[: -self.history_limit]}
+            if remove:
+                state["history"][:] = [m for m in state["history"] if id(m) not in remove]
         else:
             self._trim_v2_history(state)
         if state["version"] in (2, 3, 4, 5, 6, 7, 8):

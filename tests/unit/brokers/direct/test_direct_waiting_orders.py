@@ -281,7 +281,7 @@ def test_restart_dispatching_marker_not_found_is_rejected_not_requeued(env, cloc
     assert env.api.place_calls == []
 
 
-def test_restart_dispatching_without_marker_returns_to_waiting(env, clock):
+def test_restart_dispatching_without_marker_stays_blocked(env, clock):
     first = env.start(first_init=True)
     _closed(env)
     order = _buy(env, first)
@@ -291,10 +291,10 @@ def test_restart_dispatching_without_marker_returns_to_waiting(env, clock):
 
     broker = env.start()
     record = env.state().waiting.get(waiting_id)
-    assert record["status"] == "WAITING"
-    assert record["facts"]["reason"] == "restart_not_committed"
-    (restored,) = broker.get_restored_orders()
-    assert restored.info["waiting_id"] == waiting_id
+    assert record["status"] == "DISPATCHING"
+    assert broker.direct_writes_blocked()[order.data._name] == "waiting_dispatch_unverified"
+    assert broker.get_restored_orders() == []
+    assert not env.api.place_calls
 
 
 def test_waiting_record_without_feed_is_adopted_when_the_feed_starts(env, clock):

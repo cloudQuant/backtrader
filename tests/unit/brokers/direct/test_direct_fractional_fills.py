@@ -348,7 +348,9 @@ def test_cancelled_return_waits_while_fills_are_short_of_the_venue_cumulative(en
 def test_restored_order_base_and_remaining_fills_are_exact(env):
     """CTP-style: the base is the listed fills (0.15, not 0.15000000000000002)."""
     env.init_flat()
-    _marker_id, identity = env.seed_marker("000000000801")
+    _marker_id, identity = env.seed_marker(
+        "000000000801", summary={"side": "buy", "offset": "open"}
+    )
     env.api.active_orders = [
         order_event(identity, "partially_filled", sys_id="8301", qty=0.7, filled=0.15)
     ]

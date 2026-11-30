@@ -285,7 +285,35 @@ def _bind_direct(host, request_key, route_kind, direct_decision):
 
 def reject_pre_submit(host, request_key, *, bt_ref, snapshot, code, rejection_decision):
     """Atomically persist a proven local refusal and its framework notice."""
-    from bt_api_py.execution_routing import consume_execution_rejection_decision
+    return _reject_pre_submit(
+        host,
+        request_key,
+        bt_ref=bt_ref,
+        snapshot=snapshot,
+        code=code,
+        decision=rejection_decision,
+        direct=False,
+    )
+
+
+def reject_direct_pre_submit(host, request_key, *, bt_ref, snapshot, code, direct_decision):
+    """Persist strict-Gateway rejection only with a one-shot SDK NO_MATCH proof."""
+    return _reject_pre_submit(
+        host,
+        request_key,
+        bt_ref=bt_ref,
+        snapshot=snapshot,
+        code=code,
+        decision=direct_decision,
+        direct=True,
+    )
+
+
+def _reject_pre_submit(host, request_key, *, bt_ref, snapshot, code, decision, direct):
+    from bt_api_py.execution_routing import (
+        consume_execution_direct_decision,
+        consume_execution_rejection_decision,
+    )
     from .gateway_order_state import (
         _REJECT_CODE,
         _reject_notice_id,
@@ -300,6 +328,7 @@ def reject_pre_submit(host, request_key, *, bt_ref, snapshot, code, rejection_de
             or not is_strict_int(bt_ref, minimum=1)
             or type(code) is not str
             or not _REJECT_CODE(code)
+            or (direct and code != "GATEWAY_DIRECT_PATH_BYPASS_FORBIDDEN")
         ):
             raise ValueError("GATEWAY_LOCAL_NOTIFICATION_INVALID")
         with host._store._lock():
@@ -322,12 +351,14 @@ def reject_pre_submit(host, request_key, *, bt_ref, snapshot, code, rejection_de
             if snap["state"]["orders"][request_key]["status"] != 8:
                 raise ValueError("GATEWAY_LOCAL_NOTIFICATION_INVALID")
             intent = gateway_intent_from_mapping(entry["intent"], expected_binding=host._binding)
-            verified = consume_execution_rejection_decision(
-                rejection_decision,
-                intent=intent,
-                configuration_id=route["configuration_id"],
-                code=code,
-            )
+            if direct:
+                verified = consume_execution_direct_decision(
+                    decision, intent=intent, configuration_id=route["configuration_id"]
+                )
+            else:
+                verified = consume_execution_rejection_decision(
+                    decision, intent=intent, configuration_id=route["configuration_id"], code=code
+                )
             _consume_direct_decision(host, route)
             if not verified:
                 raise ValueError("GATEWAY_EXECUTION_REJECTION_DECISION_UNAVAILABLE")
@@ -346,9 +377,12 @@ def reject_pre_submit(host, request_key, *, bt_ref, snapshot, code, rejection_de
             return copy.deepcopy(notice)
     except BaseException:
         host._execution_route_decisions.pop(request_key, None)
-        consume_execution_rejection_decision(
-            rejection_decision, intent=None, configuration_id=None, code=None
-        )
+        if direct:
+            consume_execution_direct_decision(decision, intent=None, configuration_id=None)
+        else:
+            consume_execution_rejection_decision(
+                decision, intent=None, configuration_id=None, code=None
+            )
         raise
 
 

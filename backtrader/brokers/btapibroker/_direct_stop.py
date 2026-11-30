@@ -14,9 +14,35 @@ from typing import Any, Dict, List, Optional
 from ...order import BuyOrder, Order, SellOrder
 from ...utils.log_message import get_logger
 from ._direct_helpers import _num, _qty_sum, identity_keys
+from ._direct_fills_gaps import _projection_fence_blocks
 
 _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
 _CLOSE_OFFSETS = frozenset(("close", "close_today", "close_yesterday"))
+
+
+def _note_store_stop(broker, summary: Dict[str, Any]) -> None:
+    stop_store = getattr(broker.store, "stop", None)
+    try:
+        if not callable(stop_store):
+            state = None
+        else:
+            result = stop_store()
+            state = (
+                result.get("shutdown_state")
+                if isinstance(result, dict)
+                else getattr(result, "shutdown_state", None)
+            )
+            if state is None:
+                state = getattr(broker.store, "_shutdown_state", None)
+        if state != "PASS":
+            summary["store_shutdown_state"] = state or "UNPROVEN"
+            if summary["status"] in ("STOPPED", "NOT_STARTED"):
+                summary["status"] = "UNKNOWN"
+    except Exception as exc:
+        _log.warning("direct store stop failed: %s", type(exc).__name__)
+        summary["store_shutdown_state"] = "FAIL"
+        if summary["status"] in ("STOPPED", "NOT_STARTED"):
+            summary["status"] = "UNKNOWN"
 
 
 def _direct_stop(broker) -> Dict[str, Any]:
@@ -48,6 +74,14 @@ def _direct_stop(broker) -> Dict[str, Any]:
                 routed_unresolved.append(order)
                 order.addinfo(stop_unresolved="execution_routed_parent")
                 continue
+            if any(
+                fence["symbol"] == meta.get("symbol")
+                and _projection_fence_blocks(broker, key, fence)
+                for key, fence in getattr(broker, "_direct_projection_fences", {}).items()
+            ):
+                refused[ref] = "projection_reconciliation_required"
+                order.addinfo(cancel_error=refused[ref])
+                continue
             if meta.get("identity") is None and not meta.get("day_unknown"):
                 continue  # local waiting orders are kept
             refusal = broker._direct_cancel_refusal(meta)
@@ -75,25 +109,50 @@ def _direct_stop(broker) -> Dict[str, Any]:
         # recovery report is historical, so only count markers still active
         # in the durable store at stop time.
         recovery_unknown = set((broker._direct_report or {}).get("unknown_markers", ()))
-        unresolved_recovery = 0
-        if recovery_unknown:
-            unresolved_recovery = sum(
-                marker["marker_id"] in recovery_unknown
-                for marker in broker._direct_state.pending.active()
-            )
+        active_markers = broker._direct_state.pending.active()
+        unresolved_recovery = sum(
+            marker["marker_id"] in recovery_unknown for marker in active_markers
+        )
+        # Recovery can leave a venue-working order without a BT Order while
+        # its Feed has no bar (or is absent altogether).  Only a terminal
+        # marker removes it from this durable active set.
+        represented = {
+            broker._direct_meta[ref].get("marker_id")
+            for ref in unresolved
+            if ref in broker._direct_meta
+        }
+        unrepresented = {
+            marker["marker_id"]
+            for marker in active_markers
+            if marker.get("operation") == "place"
+            and marker["marker_id"] not in represented
+            and marker["marker_id"] not in recovery_unknown
+        }
     in_flight = broker._direct_stop_poller_write(started)
     broker._direct_on = False
     broker._startup_ready = False
     broker._live_started = False
     summary = {
-        "status": "STOPPED" if not unresolved else "STOPPED_WITH_WORKING_ORDERS",
+        "status": (
+            "STOPPED" if not unresolved and not unrepresented else "STOPPED_WITH_WORKING_ORDERS"
+        ),
         "cancelled_requested": len(working),
-        "unresolved_working_orders": len(unresolved),
+        "unresolved_working_orders": len(unresolved) + len(unrepresented),
         "waiting_orders_kept": len(broker._direct_state.waiting.waiting()),
     }
     if unresolved_recovery:
         summary["status"] = "UNKNOWN"
         summary["unresolved_recovery_markers"] = unresolved_recovery
+    projection_fences = getattr(broker, "_direct_projection_fences", {})
+    unresolved_fences = sum(
+        _projection_fence_blocks(broker, key, fence) for key, fence in projection_fences.items()
+    )
+    if unresolved_fences:
+        summary["status"] = "UNKNOWN"
+        summary["unresolved_projection_fences"] = unresolved_fences
+    graph_guards = len(projection_fences) - unresolved_fences
+    if graph_guards:
+        summary["restart_graph_guards"] = graph_guards
     if refused:
         summary["cancel_refused"] = dict(collections.Counter(refused.values()))
     if routed_unresolved:
@@ -106,19 +165,14 @@ def _direct_stop(broker) -> Dict[str, Any]:
         # stays held until it ends (then the poller records it, F3).
         summary["status"] = "STOPPED_WITH_WRITE_IN_FLIGHT"
         summary["write_in_flight"] = in_flight
-    broker._shutdown_summary = summary
     if unresolved:
         _log.warning(
             "direct stop left %d working orders unresolved (routed parents: %d)",
             len(unresolved),
             len(routed_unresolved),
         )
-    stop_store = getattr(broker.store, "stop", None)
-    if callable(stop_store):
-        try:
-            stop_store()
-        except Exception as exc:
-            _log.warning("direct store stop failed: %s", type(exc).__name__)
+    _note_store_stop(broker, summary)
+    broker._shutdown_summary = summary
     return summary
 
 
@@ -153,12 +207,7 @@ def _direct_stop_after_failed_start(broker) -> Dict[str, Any]:
         broker._startup_ready = False
         if broker._live_started:
             broker._live_started = False
-            stop_store = getattr(broker.store, "stop", None)
-            if callable(stop_store):
-                try:
-                    stop_store()
-                except Exception as exc:
-                    _log.warning("direct store stop failed: %s", type(exc).__name__)
+            _note_store_stop(broker, summary)
         _log.warning(
             "direct start aborted by a stop request after a settlement write "
             "(%s, boundary=%s): marker and run lock kept, writes stay unresolved",
@@ -180,12 +229,7 @@ def _direct_stop_after_failed_start(broker) -> Dict[str, Any]:
     broker._startup_ready = False
     if broker._live_started:
         broker._live_started = False
-        stop_store = getattr(broker.store, "stop", None)
-        if callable(stop_store):
-            try:
-                stop_store()
-            except Exception as exc:
-                _log.warning("direct store stop failed: %s", type(exc).__name__)
+        _note_store_stop(broker, summary)
     return dict(summary)
 
 

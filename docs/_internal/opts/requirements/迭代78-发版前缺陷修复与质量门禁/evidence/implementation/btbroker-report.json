@@ -1,0 +1,102 @@
+{
+  "group": "btbroker",
+  "files": [
+    "backtrader/brokers/btapibroker/_broker_commands.py",
+    "backtrader/brokers/btapibroker/_broker_fills.py",
+    "backtrader/brokers/btapibroker/_broker_managed.py",
+    "backtrader/brokers/btapibroker/_broker_rules.py",
+    "backtrader/brokers/btapibroker/_broker_updates.py",
+    "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+    "backtrader/brokers/btapibroker/_execution_parent_projection.py",
+    "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+    "backtrader/brokers/btapibroker/service_execution_adapter.py",
+    "tests/iteration78/test_btbroker_repairs.py",
+    "backtrader/brokers/btapibroker/_broker_projection.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_events.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+    "backtrader/brokers/btapibroker/_btapi_recovery.py",
+    "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+    "backtrader/analyzers/tradeanalyzer.py",
+    "backtrader/analyzers/sqn.py",
+    "backtrader/observers/trades.py",
+    "backtrader/observers/trade_logger.py",
+    "backtrader/strategy.py",
+    "backtrader/utils/trade_economics.py",
+    "tests/iteration78/test_btbroker_economics.py"
+  ],
+  "findings": {
+    "F78-43": "修复方向访问器缺参；真实 broker 合成 long/short 开平、重复及方向不匹配回归。",
+    "F78-44": "修复远端 ID 访问器缺参。Store 对账投影以 (instrument_ref, order_id) 识别订单，data_name 通过 Store 绑定单一路由；远端去重仅在 data_name、instrument_ref、symbol 均一致且 ID 无冲突时进行。本地关联还要求显式 local_ref/bt_order_ref、data_name 及一致 ID。作用域或绑定缺失、ID 冲突时不推断同单；client ID 单独不足以证明可撤销，保留失败。部分 ID 后续补全时同步更新双向索引。",
+    "F78-45": "修复订单 observation 和 SDK side callback 绑定；两轮非空合成对账、成交/持仓一致及错误关联回归。",
+    "F78-46": "六类必填字段检查用 issubset；register/restore 所有必填缺失及多个记录类型缺失回归。",
+    "F78-47": "普通 managed 状态快照不合成 fill；真实 SDK OrderRecordView 不含累计费用币种，故以有身份逐笔索引验证数量、价格和逐笔的有币种且经解析费用；不把无币种累计金额归到任一币种。有币种目标则核对费用；多币种及缓存缺失保持 UNKNOWN/PNL_INCOMPLETE。",
+    "F78-08": "_broker_rules 调用 None 返回的方法后不再绑定其返回值，目标静态诊断消失；Direct waiting 部分属另一 owner，全仓 mypy 未证明。",
+    "F78-68": "路由队列 _drain 仅回调成功才 pop/applied，异常保留 pending；具体 direct 回调及持久栅栏归 Direct owner。",
+    "account_economics": "SDK/async/Gateway 原币手续费保留逐币事实，未证明账户币种换算时不进入账户标量；版本化可用性状态使 Order/Trade 用户视图与通知 journal 输出 None、TradeAnalyzer/SQN 不把未知当赢利、Observers 跳过未知，Gateway codec2 可恢复；本地估算不变。"
+  },
+  "verification": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/iteration78/test_btbroker_repairs.py -k batch_cancel",
+      "result": "4 passed, 37 deselected, 1 asyncio configuration warning。覆盖跨路由/品种复用 ID、缺作用域、身份冲突及 A→A/B→A/C、B→A/B→C/B 部分身份补全。",
+      "log": "/tmp/iteration78-implementation/btbroker-batch-identity.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python -m black --check / ruff check <batch-cancel owned files>",
+      "result": "两项通过。",
+      "logs": [
+        "/tmp/iteration78-implementation/btbroker-batch-identity-black.log",
+        "/tmp/iteration78-implementation/btbroker-batch-identity-ruff.log"
+      ]
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q <11 targeted modules>",
+      "result": "131 passed, 1 asyncio configuration warning",
+      "log": "/tmp/iteration78-implementation/btbroker-economics-regression.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python -m ruff check <owned files>",
+      "result": "PASS",
+      "log": "/tmp/iteration78-implementation/btbroker-economics-ruff.log"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/iteration78/test_btbroker_repairs.py tests/unit/brokers/direct/test_direct_execution_routing_apply.py",
+      "result": "60 passed, 1 asyncio configuration warning",
+      "log": "/tmp/iteration78-implementation/btbroker-sdk-recheck.log"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/iteration78/test_btbroker_repairs.py tests/unit/brokers/direct/test_direct_execution_routing_apply.py",
+      "result": "57 passed, 1 asyncio config warning",
+      "log": "/tmp/iteration78-implementation/btbroker-rereview.log"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/unit/brokers/test_btapibroker_normalized_validation.py tests/iteration78/test_btbroker_repairs.py",
+      "result": "18 passed, 1 asyncio config warning; existing first file contained no collected tests",
+      "log": "/tmp/iteration78-implementation/btbroker-focused.log"
+    },
+    {
+      "command": "add tests/unit/brokers/direct/test_direct_execution_routing_apply.py to preceding command",
+      "result": "Earlier parallel run 39 passed 1 failed; superseded by current combined rerun 57 passed",
+      "log": "/tmp/iteration78-implementation/btbroker-pytest.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python -m ruff check <owned files and test>",
+      "result": "PASS before final black formatting of test; rerun on final candidate",
+      "log": "/tmp/iteration78-implementation/btbroker-ruff.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python -m mypy backtrader/brokers/btapibroker/_broker_rules.py --config-file=pyproject.toml",
+      "result": "FAIL, 23 recursively imported errors in 7 other files; no original _broker_rules diagnostic. Not a full project pass.",
+      "log": "/tmp/iteration78-implementation/btbroker-mypy.log"
+    }
+  ],
+  "limitations": [
+    "真实 SDK OrderRecordView 构造、合成 Broker/逐笔链通过；未验证真实 SDK service、账户或发行包。",
+    "Gateway 旧桥和 notification journal 均为真实临时 SQLite 本地恢复，非真实 Gateway 或 SimNow。",
+    "混币无法换算时账户佣金/PnL 不可用；各币种事实保留。",
+    "Gateway codec2 / TradeAnalyzer 输出结构变化需主代理审查；全量回归与最终验收另行执行。",
+    "未运行 SimNow/账户操作。",
+    "F78-68 跨重启持久故障注入由 Direct owner 独立报告。",
+    "批量撤单缺失完整作用域或 SDK 明确本地绑定时不推断同单；这些候选不会因 ID 重复被跳过，仍须由后续 SDK 撤单身份校验处理。仅完成合成验证，未执行账户撤单。"
+  ]
+}

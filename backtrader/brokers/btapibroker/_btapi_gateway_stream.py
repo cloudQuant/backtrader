@@ -566,6 +566,9 @@ def _gateway_submit_order(broker, order):
         from bt_api_py.execution_routing import ExecutionRoutingOutcome, ExecutionRoutingResult
 
         try:
+            check_readiness = getattr(broker, "_check_gateway_order_readiness", None)
+            if callable(check_readiness):
+                check_readiness(order)
             routed = binding.api.route_execution_order(
                 binding.policy.route,
                 intent,
@@ -577,12 +580,37 @@ def _gateway_submit_order(broker, order):
                 raise ValueError("EXECUTION_RESULT_INVALID")
             if routed.outcome is ExecutionRoutingOutcome.DIRECT_PATH:
                 if getattr(broker, "_strict_gateway_no_direct_path", False):
-                    # D62S-05 (Scheme A2): strict GatewayBtApiBroker forbids DIRECT_PATH bypass.
+                    # Consume the SDK's single-use NO_MATCH proof and persist
+                    # the rejection and notice atomically before exposing it.
+                    code = "GATEWAY_DIRECT_PATH_BYPASS_FORBIDDEN"
+                    rejected = order.clone()
+                    rejected.info = copy.copy(order.info)
+                    rejected.reject(broker)
+                    rejected.addinfo(
+                        execution_routing_outcome="EXECUTION_REJECTED",
+                        execution_rejection_code=code,
+                    )
+                    rejected_snapshot = capture_framework_state(
+                        orders={request_key: rejected},
+                        positions={},
+                        trades={},
+                        data_by_ref=binding.feeds,
+                        owner=binding.strategy,
+                        broker=broker,
+                    )
+                    local = binding.host.reject_execution_direct_before_submit(
+                        request_key,
+                        bt_ref=order.ref,
+                        snapshot=rejected_snapshot,
+                        code=code,
+                        direct_decision=routed.direct_decision,
+                    )
                     order.reject(broker)
                     order.addinfo(
                         execution_routing_outcome="EXECUTION_REJECTED",
-                        execution_rejection_code="GATEWAY_DIRECT_PATH_BYPASS_FORBIDDEN",
+                        execution_rejection_code=code,
                     )
+                    order.notification_id, order.replayed = local["notification_id"], False
                     broker._gateway_notify_local(binding, order)
                     return order
                 if risk_routed:
@@ -666,6 +694,9 @@ def _gateway_submit_order(broker, order):
             order.addinfo(execution_routing_outcome="EXECUTION_UNKNOWN")
             return order
     try:
+        check_readiness = getattr(broker, "_check_gateway_order_readiness", None)
+        if callable(check_readiness):
+            check_readiness(order)
         binding.reserve_unknown[request_key] = time.monotonic()
         if risk_routed:
             result = risk_reserve(
@@ -713,6 +744,9 @@ def _gateway_submit_order(broker, order):
             and result.record.state == "RESERVED"
         ):
             try:
+                check_readiness = getattr(broker, "_check_gateway_order_readiness", None)
+                if callable(check_readiness):
+                    check_readiness(order)
                 market_ref = broker._gateway_require_trade_qualification(order.data, key)
                 if not isinstance(market_ref, dict):
                     _fail("FEED_NOT_TRADABLE")

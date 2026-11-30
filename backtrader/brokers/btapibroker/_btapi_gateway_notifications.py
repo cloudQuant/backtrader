@@ -1188,6 +1188,14 @@ def restore_gateway_notification_state(broker, strategy):
         group = trade_list(row["items"])
         if duplicate or any(t.data is not data or t.tradeid != tradeid for t in group):
             _error("RESTORE_INVALID")
+        # Group entries become live Strategy._trades objects and can receive
+        # another fill. Notification-only nulls are not valid internal
+        # arithmetic state, even if a snapshot falsely labels them as views.
+        if any(
+            any(value is None for value in (trade.commission, trade.pnl, trade.pnlcomm))
+            for trade in group
+        ):
+            _error("RESTORE_INVALID")
         trade_groups[data][tradeid] = group
     slots = []
     seen_slots = set()
@@ -1229,6 +1237,15 @@ def restore_gateway_notification_state(broker, strategy):
                 target[ref] = row[1]
             else:
                 if type(row[1]) is not str or row[1] not in restored.trades:
+                    _error("RESTORE_INVALID")
+                if any(
+                    value is None
+                    for value in (
+                        restored.trades[row[1]].commission,
+                        restored.trades[row[1]].pnl,
+                        restored.trades[row[1]].pnlcomm,
+                    )
+                ):
                     _error("RESTORE_INVALID")
                 target[ref] = restored.trades[row[1]]
     if any(order.ref in broker.orders for order in originals.values()):

@@ -7,6 +7,11 @@ turn missing returns into proof of a remote outcome.
 
 from __future__ import annotations
 
+import copy
+import hashlib
+import json
+from dataclasses import replace
+from types import SimpleNamespace
 from typing import Any, Dict, List, Optional
 
 from ...order import Order
@@ -26,7 +31,67 @@ from ._direct_helpers import (
 
 _log = get_logger("backtrader.brokers.btapibroker._btapi_direct_mode")
 _CLOSE_OFFSETS = frozenset(("close", "close_today", "close_yesterday"))
+_TRADE_OFFSETS = _CLOSE_OFFSETS | {"open"}
 _SPLIT_VENUES = frozenset(("SHFE", "INE"))
+
+
+def _direct_trade_contract(event, expected_side, bound_offset, *, require_bound):
+    """Validate a fill against its local order and retain its original values."""
+    if (
+        not isinstance(expected_side, str)
+        or expected_side not in ("buy", "sell")
+        or not isinstance(event.side, str)
+        or event.side not in ("buy", "sell")
+    ):
+        raise ValueError("direct_trade_side_unverified")
+    if event.side != expected_side:
+        raise ValueError("direct_trade_side_mismatch")
+    offset = event.offset if event.offset is not None else bound_offset
+    if not isinstance(offset, str) or offset not in _TRADE_OFFSETS:
+        raise ValueError("direct_trade_offset_unverified")
+    if bound_offset is None:
+        if require_bound:
+            raise ValueError("direct_trade_offset_mismatch")
+    elif (
+        not isinstance(bound_offset, str)
+        or bound_offset not in _TRADE_OFFSETS
+        or offset != bound_offset
+    ):
+        raise ValueError("direct_trade_offset_mismatch")
+    return event if event.offset is not None else replace(event, offset=offset)
+
+
+def _direct_invalid_trade_fence(broker, event, key, marker_id, reason, **binding):
+    """Keep the actual return available even when its semantics are invalid."""
+    identity = event.identity
+    return _projection_begin(
+        broker,
+        "direct_trade",
+        str(event.symbol),
+        {
+            "stage": "INVALID_EVENT",
+            "reason": str(reason),
+            "trade_key": key,
+            "marker_id": str(marker_id or ""),
+            "native_identity": identity.to_dict() if identity else None,
+            "event": {
+                "kind": event.kind.value,
+                "exchange_name": event.exchange_name,
+                "symbol": event.symbol,
+                "side": event.side,
+                "offset": event.offset,
+                "trade_id": event.trade_id,
+                "exchange_order_id": event.exchange_order_id,
+                "trade_price": event.trade_price,
+                "trade_qty": event.trade_qty,
+                "trade_time": event.trade_time,
+                "trading_day": event.trading_day,
+                "session_generation": event.session_generation,
+                "sequence": event.sequence,
+            },
+            **binding,
+        },
+    )
 
 
 def _monotonic():
@@ -44,6 +109,356 @@ def _max_buffered_trades():
 _DIRECT_APPLIED_TRADES_CAP = 5000
 _DIRECT_APPLIED_TRADES_TRUNCATED_SENTINEL = "__APPLIED_TRADES_TRUNCATED__"
 _DAY_SWITCH_TERMINAL_BLOCKS = frozenset(("trading_day_regressed", "account_binding_mismatch"))
+
+
+def _projection_begin(broker, kind: str, symbol: str, identity: dict) -> str:
+    """Persist the incomplete local projection before its first mutation."""
+    fences = getattr(broker, "_direct_projection_fences", None)
+    if fences is None:
+        fences = broker._direct_projection_fences = {}
+    if any(
+        entry["symbol"] == symbol and _projection_fence_blocks(broker, key, entry)
+        for key, entry in fences.items()
+    ):
+        raise RuntimeError("projection requires reconciliation")
+    digest = hashlib.sha256(repr((kind, symbol, identity)).encode("utf-8")).hexdigest()
+    key = kind + ":" + digest
+    fences[key] = {"kind": kind, "symbol": symbol, "identity": identity, "phase": "IN_PROGRESS"}
+    try:
+        broker._direct_write_snapshot()
+    except BaseException:
+        fences.pop(key, None)
+        raise
+    return key
+
+
+def _projection_end(broker, key: str) -> None:
+    fences = broker._direct_projection_fences
+    fence = fences.pop(key)
+    try:
+        broker._direct_write_snapshot()
+    except BaseException:
+        fences[key] = fence
+        raise
+
+
+def _projection_update(broker, key: str, **values: Any) -> None:
+    """Durably advance the intent before a mutation; revert on write error."""
+    fence = broker._direct_projection_fences[key]
+    previous = copy.deepcopy(fence["identity"])
+    fence["identity"].update(values)
+    try:
+        broker._direct_write_snapshot()
+    except BaseException:
+        fence["identity"] = previous
+        raise
+
+
+def _position_view(position: Any) -> dict:
+    result = {}
+    for name in (
+        "size",
+        "price",
+        "price_orig",
+        "adjbase",
+        "upopened",
+        "upclosed",
+        "datetime",
+        "updt",
+    ):
+        value = getattr(position, name, None)
+        if value is not None and hasattr(value, "isoformat"):
+            value = value.isoformat()
+        result[name] = value
+    return result
+
+
+def _symbol_view(broker, symbol: str) -> dict:
+    """The complete local legs, split, net and venue used by fill projection."""
+    return {
+        "long": _position_view(broker.long_positions[symbol]),
+        "short": _position_view(broker.short_positions[symbol]),
+        "net": _position_view(broker.positions[symbol]),
+        "split": copy.deepcopy(broker._direct_split_of(symbol)),
+        "venue": broker._direct_symbol_venue.get(symbol),
+    }
+
+
+def _target_symbol_view(broker, symbol, before, side, signed_position, offset, size, venue):
+    """Compute the built-in BT projection on detached objects only."""
+    from ._broker_account_positions import _apply_signed_position
+
+    result = copy.deepcopy(before)
+    leg = (
+        broker.long_positions[symbol] if side == "long" else broker.short_positions[symbol]
+    ).clone()
+    _apply_signed_position(broker, side, leg, signed_position)
+    result[side] = _position_view(leg)
+    split = result["split"]
+    qty = abs(size)
+    if offset == "open":
+        if split["today"][side] is not None:
+            split["today"][side] = _qty_sum(split["today"][side], qty)
+    elif offset == "close_today":
+        if split["today"][side] is not None:
+            split["today"][side] = max(_qty_sum(split["today"][side], -qty), 0.0)
+    elif offset == "close_yesterday" or venue in _SPLIT_VENUES:
+        if split["yesterday"][side] is not None:
+            split["yesterday"][side] = max(_qty_sum(split["yesterday"][side], -qty), 0.0)
+    else:
+        split["today"][side] = split["yesterday"][side] = None
+    if venue and result["venue"] is None:
+        result["venue"] = str(venue)
+    long_size, short_size = abs(result["long"]["size"]), abs(result["short"]["size"])
+    net = _qty_sum(long_size, -short_size) if long_size and short_size else long_size - short_size
+    result["net"]["size"] = net
+    result["net"]["price"] = (
+        result["long"]["price"] if net > 0 else (result["short"]["price"] if net < 0 else 0.0)
+    )
+    return result
+
+
+def _order_execution_view(executed: Any) -> dict:
+    names = (
+        "dt",
+        "size",
+        "remsize",
+        "price",
+        "value",
+        "comm",
+        "pnl",
+        "margin",
+        "psize",
+        "pprice",
+        "p1",
+        "p2",
+    )
+    bit_names = (
+        "dt",
+        "size",
+        "price",
+        "closed",
+        "closedvalue",
+        "closedcomm",
+        "opened",
+        "openedvalue",
+        "openedcomm",
+        "pnl",
+        "psize",
+        "pprice",
+    )
+    bits = [
+        {
+            name: None if getattr(bit, name) is None else float(getattr(bit, name))
+            for name in bit_names
+        }
+        for bit in executed.exbits
+    ]
+    encoded = json.dumps(bits, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return {
+        "values": {name: getattr(executed, name, None) for name in names},
+        "bits_count": len(bits),
+        "bits_sha256": hashlib.sha256(encoded).hexdigest(),
+    }
+
+
+def _order_binding_view(order: Order) -> dict:
+    def value(item):
+        if item is None or type(item) in (str, bool, int, float):
+            return item
+        if type(item) in (tuple, list):
+            return [value(part) for part in item]
+        raise ValueError("unsupported order binding")
+
+    return {
+        "ref": int(order.ref),
+        "size": value(order.size),
+        "side": "buy" if order.isbuy() else "sell",
+        "price": value(order.price),
+        "pricelimit": value(order.pricelimit),
+        "exectype": value(order.exectype),
+        "tradeid": value(order.tradeid),
+    }
+
+
+def _target_order_view(order: Order, execution: dict) -> dict:
+    """Compute standard OrderData execution without changing the live order."""
+    target = copy.deepcopy(order.executed)
+    target.add(
+        *(
+            execution[name]
+            for name in (
+                "dt",
+                "size",
+                "price",
+                "closed",
+                "closedvalue",
+                "closedcomm",
+                "opened",
+                "openedvalue",
+                "openedcomm",
+                "pnl",
+                "psize",
+                "pprice",
+            )
+        )
+    )
+    target.margin = execution["margin"]
+    _exact_execution(
+        SimpleNamespace(executed=target, size=order.size), order.executed.size, execution["size"]
+    )
+    return _order_execution_view(target)
+
+
+def _queued_projection_notice(broker, order, fence_id, recovery, expected_after) -> bool:
+    """Prove a single clone is already queued and journaled; never clone again."""
+    expected_clone = copy.deepcopy(expected_after)
+    expected_clone["values"]["p1"] = expected_after["values"]["p2"]
+    expected_clone["values"]["p2"] = expected_after["bits_count"]
+    if _order_execution_view(order.executed) != expected_clone:
+        return False
+    matches = [
+        item
+        for item in broker.notifs
+        if getattr(getattr(item, "info", None), "get", lambda *_: None)("direct_projection_fence")
+        == fence_id
+    ]
+    if len(matches) != 1:
+        return False
+    notice = matches[0]
+    if (
+        getattr(notice, "owner", None) is not order.owner
+        or getattr(notice, "data", None) is not order.data
+        or getattr(notice, "ref", None) != order.ref
+        or _order_execution_view(notice.executed) != expected_clone
+    ):
+        return False
+    event_id = getattr(notice, "notification_id", None)
+    if not isinstance(event_id, str) or not event_id:
+        return False
+    from ._btapi_strategy_events import _order_identity, _order_record
+
+    identity = _order_identity(notice, recovery.nonce)
+    expected_record = _order_record(notice, identity)
+    if recovery.order_event_id(recovery.generation, identity, expected_record) != event_id:
+        return False
+    entries = [
+        entry for entry in recovery.journal.pending(limit=4096) if entry.event_id == event_id
+    ]
+    return (
+        len(entries) == 1
+        and entries[0].kind == "order"
+        and json.loads(entries[0].payload) == expected_record
+    )
+
+
+def _routed_delta_key(delta: Any) -> str:
+    return "routed:" + hashlib.sha256(str(delta.delta_key).encode("utf-8")).hexdigest()
+
+
+def _projection_fence_blocks(broker, key: str, fence: dict) -> bool:
+    return not (
+        fence["kind"] == "strategy_graph_guard"
+        and key in getattr(broker, "_direct_active_graph_guards", ())
+    )
+
+
+def _projection_binding(broker, order, meta) -> dict:
+    recovery = (getattr(broker, "_strategy_notification_recovery", None) or {}).get(
+        id(getattr(order, "owner", None))
+    )
+    feed_name = getattr(order.data, "_name", None)
+    return {
+        "strategy_uuid": broker._direct_uuid,
+        "exchange_name": broker._direct_exchange,
+        "journal_generation": getattr(recovery, "generation", None),
+        "feed_name": feed_name if type(feed_name) is str else None,
+        "local_seq": meta.get("local_seq"),
+    }
+
+
+def _direct_runtime_binding(broker, order, meta):
+    recovery = (getattr(broker, "_strategy_notification_recovery", None) or {}).get(
+        id(getattr(order, "owner", None))
+    )
+    return (
+        order,
+        order.data,
+        order.owner,
+        recovery,
+        getattr(recovery, "generation", None),
+        meta.get("marker_id"),
+        meta.get("identity"),
+        broker._direct_state,
+    )
+
+
+def _same_direct_runtime_binding(left, right):
+    return (
+        len(left) == len(right) == 8
+        and all(left[i] is right[i] for i in (0, 1, 2, 3, 6, 7))
+        and left[4] == right[4]
+        and left[5] == right[5]
+    )
+
+
+def _projection_prepare_notification(broker, order: Order, key: str, stable_id: str) -> bool:
+    """Bind an explicitly configured durable strategy journal to the fence."""
+    recoveries = getattr(broker, "_strategy_notification_recovery", None) or {}
+    owner = getattr(order, "owner", None)
+    recovery = recoveries.get(id(owner)) if owner is not None else None
+    if recovery is None:
+        return False
+    if recovery.state != "ACTIVE":
+        raise RuntimeError("strategy notification recovery is unavailable")
+    # A notification journal recovers callbacks, not the running Strategy's
+    # Trade graph. Keep a durable per-symbol restart guard until a separate
+    # graph restoration contract can prove the graph was rebuilt.
+    symbol = broker._direct_projection_fences[key]["symbol"]
+    identity = {"strategy_uuid": broker._direct_uuid, "generation": recovery.generation}
+    guard_key = (
+        "strategy_graph:" + hashlib.sha256(repr((symbol, identity)).encode("utf-8")).hexdigest()
+    )
+    fences = broker._direct_projection_fences
+    existing = fences.get(guard_key)
+    guard = {
+        "kind": "strategy_graph_guard",
+        "symbol": symbol,
+        "identity": identity,
+        "phase": "IN_PROGRESS",
+    }
+    if existing is not None and existing != guard:
+        raise RuntimeError("strategy_graph_guard_conflict")
+    fences[guard_key] = guard
+    try:
+        broker._direct_write_snapshot()
+    except BaseException:
+        if existing is None:
+            fences.pop(guard_key, None)
+        raise
+    active = getattr(broker, "_direct_active_graph_guards", None)
+    if active is None:
+        active = broker._direct_active_graph_guards = set()
+    active.add(guard_key)
+    order.addinfo(
+        direct_projection_fence=key,
+        direct_projection_identity=stable_id,
+    )
+    broker._direct_blocked[broker._direct_projection_fences[key]["symbol"]] = (
+        "projection_notification_pending"
+    )
+    return True
+
+
+def _remember_applied_key(broker, key: str) -> None:
+    day = broker._direct_trading_day or ""
+    keys = broker._direct_applied.setdefault(day, [])
+    if key not in keys:
+        keys.append(key)
+    cap = max(int(getattr(broker, "_direct_applied_trades_cap", _DIRECT_APPLIED_TRADES_CAP)), 1)
+    if len(keys) > cap:
+        del keys[: len(keys) - cap]
+        broker._direct_applied_truncated.add(day)
 
 
 def _direct_trade_buffer_stats(broker) -> Dict[str, Any]:
@@ -229,11 +644,17 @@ def _direct_remember_trade(broker, event: Any) -> None:
 
 def _direct_apply_trade_to_legs(broker, event: Any):
     """Apply one venue trade to the long/short legs; return BT execution facts."""
+    if (
+        event.side not in ("buy", "sell")
+        or not isinstance(event.offset, str)
+        or event.offset not in _TRADE_OFFSETS
+    ):
+        raise ValueError("direct_trade_contract_unverified")
     symbol = event.symbol
     qty = abs(_num(event.trade_qty))
     price = _num(event.trade_price)
     buy = event.side == "buy"
-    offset = event.offset or "open"
+    offset = event.offset
     side = ("long" if buy else "short") if offset == "open" else ("short" if buy else "long")
     leg = broker.long_positions[symbol] if side == "long" else broker.short_positions[symbol]
     before_price = leg.price
@@ -267,15 +688,320 @@ def _direct_apply_trade_to_legs(broker, event: Any):
 
 
 def _direct_apply_trade(broker, order: Order, meta: Dict[str, Any], event: Any) -> None:
+    """Freeze a failed projection and retain its event; do not blind-replay it."""
     key = broker._direct_trade_key(event)
+    failed = meta.setdefault("projection_failures", {})
+    if key in failed:
+        return
+    start = meta.setdefault("projection_start_bindings", {})
+    start.setdefault(key, _direct_runtime_binding(broker, order, meta))
+    try:
+        _direct_apply_trade_once(broker, order, meta, event)
+    except Exception:
+        failed[key] = event
+        meta.setdefault("projection_failure_bindings", {})[key] = start[key]
+        broker._direct_blocked[meta["symbol"]] = "trade_projection_unknown"
+        order.addinfo(outcome_unknown=True, trade_projection_error=True)
+        marker_id = meta.get("marker_id")
+        if marker_id:
+            broker._direct_state.pending.mark(
+                marker_id, "UNKNOWN", reason="trade_projection_unknown", trade_key=key
+            )
+        raise
+    else:
+        start.pop(key, None)
+
+
+def recover_direct_trade_projection(broker, order: Order) -> str:
+    """Recover a verifiable failed fill under its original bound journal.
+
+    A pre-mutation failure can be retried. An already-projected order can
+    have its durable notification retried only when the saved economics,
+    execution bit and current position all agree. Ambiguous phases are refused.
+    No SDK write is issued and no UNKNOWN marker is resolved here.
+    """
+    with broker._direct_lock:
+        if not broker._direct_on or broker.orders.get(order.ref) is not order:
+            raise RuntimeError("direct_projection_order_binding_changed")
+        meta = broker._direct_meta.get(order.ref)
+        failures = {} if meta is None else meta.get("projection_failures", {})
+        if len(failures) != 1:
+            raise RuntimeError("direct_projection_failure_not_unique")
+        key, event = next(iter(failures.items()))
+        binding = meta.get("projection_failure_bindings", {}).get(key)
+        recovery = (getattr(broker, "_strategy_notification_recovery", None) or {}).get(
+            id(order.owner)
+        )
+        if not binding:
+            raise RuntimeError("direct_projection_binding_unverified")
+        saved_order, data, owner, saved_recovery, generation, marker_id, identity, saved_state = (
+            binding
+        )
+        if (
+            saved_order is not order
+            or data is not order.data
+            or owner is not order.owner
+            or recovery is None
+            or recovery is not saved_recovery
+            or recovery.state != "ACTIVE"
+            or recovery.generation != generation
+            or meta.get("marker_id") != marker_id
+            or meta.get("identity") is not identity
+            or broker._direct_state is not saved_state
+            or broker._direct_data_for_symbol(meta["symbol"]) is not order.data
+            or broker._direct_symbol(order.data) != event.symbol
+            or broker._direct_order_for_event(event) is not order
+            or (broker._direct_strategy is not None and broker._direct_strategy is not order.owner)
+        ):
+            raise RuntimeError("direct_projection_binding_unverified")
+        marker = broker._direct_state.pending.get(marker_id) if marker_id else None
+        if (
+            not marker
+            or marker.get("status") != "UNKNOWN"
+            or (marker.get("facts") or {}).get("reason") != "trade_projection_unknown"
+        ):
+            raise RuntimeError("direct_projection_marker_unverified")
+        fences = {
+            fence_id: fence
+            for fence_id, fence in getattr(broker, "_direct_projection_fences", {}).items()
+            if fence["kind"] == "direct_trade"
+            and fence["symbol"] == meta["symbol"]
+            and fence["identity"].get("trade_key") == key
+        }
+        if len(fences) != 1:
+            raise RuntimeError("direct_projection_phase_unverified")
+        fence_id, fence = next(iter(fences.items()))
+        intent = fence["identity"]
+        if intent.get("binding") != _projection_binding(broker, order, meta) or intent.get(
+            "order_contract"
+        ) != _order_binding_view(order):
+            raise RuntimeError("direct_projection_binding_unverified")
+        if intent.get("stage") not in ("PREPARED", "READY"):
+            raise RuntimeError("direct_projection_phase_unverified")
+        effective_event = _direct_trade_contract(
+            event,
+            "buy" if order.isbuy() else "sell",
+            meta.get("offset"),
+            require_bound=broker._direct_require_offset,
+        )
+        symbol_before = intent.get("symbol_before")
+        order_before = intent.get("order_before")
+        symbol_now = _symbol_view(broker, event.symbol)
+        order_now = _order_execution_view(order.executed)
+        applied = key in broker._direct_applied_set()
+        in_order = key in meta.get("trade_keys", ())
+        if intent.get("stage") == "PREPARED":
+            if (
+                symbol_now != symbol_before
+                or order_now != order_before
+                or order.status != intent["order"]["status"]
+                or applied
+                or in_order
+            ):
+                raise RuntimeError("direct_projection_phase_unverified")
+            _direct_apply_trade_once(broker, order, meta, event, resume_fence=fence_id)
+            failures.pop(key)
+            meta["projection_failure_bindings"].pop(key, None)
+            meta.get("projection_start_bindings", {}).pop(key, None)
+            return "NOTIFICATION_PENDING"
+        if intent.get("stage") != "READY":
+            raise RuntimeError("direct_projection_phase_unverified")
+        commission_binding = meta.get("direct_projection_commission_binding")
+        if not commission_binding:
+            raise RuntimeError("direct_projection_commission_unverified")
+        original_commission, prepared_commission = commission_binding
+        if order.comminfo is not original_commission and order.comminfo is not prepared_commission:
+            raise RuntimeError("direct_projection_commission_unverified")
+        if broker.getcommissioninfo(order.data) is not prepared_commission:
+            raise RuntimeError("direct_projection_commission_unverified")
+        if (
+            _symbol_view(broker, event.symbol) != symbol_now
+            or _order_execution_view(order.executed) != order_now
+            or _order_binding_view(order) != intent["order_contract"]
+        ):
+            raise RuntimeError("direct_projection_phase_unverified")
+        symbol_after, order_after = intent["symbol_after"], intent["order_after"]
+        if symbol_before == symbol_after or order_before == order_after:
+            raise RuntimeError("direct_projection_phase_unverified")
+        if (
+            symbol_now == symbol_after
+            and applied
+            and in_order
+            and order_now != order_after
+            and _queued_projection_notice(broker, order, fence_id, recovery, order_after)
+        ):
+            failures.pop(key)
+            meta["projection_failure_bindings"].pop(key, None)
+            meta.get("projection_start_bindings", {}).pop(key, None)
+            return "NOTIFICATION_PENDING"
+        if order_now == order_before and order.status != intent["order"]["status"]:
+            raise RuntimeError("direct_projection_phase_unverified")
+        if symbol_now == symbol_before and order_now == order_before and not applied:
+            meta["trade_keys"].add(key)
+            in_order = True
+            broker._direct_apply_trade_to_legs(effective_event)
+            symbol_now = _symbol_view(broker, event.symbol)
+        if symbol_now != symbol_after:
+            raise RuntimeError("direct_projection_phase_unverified")
+        if order.comminfo is None:
+            order.addcomminfo(prepared_commission)
+        if order.comminfo is not prepared_commission:
+            raise RuntimeError("direct_projection_commission_unverified")
+        if order_now == order_before:
+            if not in_order:
+                raise RuntimeError("direct_projection_phase_unverified")
+            if not applied:
+                broker._direct_remember_trade(event)
+            execution = intent["execution"]
+            before = order.executed.size
+            order.execute(
+                *(
+                    execution[name]
+                    for name in (
+                        "dt",
+                        "size",
+                        "price",
+                        "closed",
+                        "closedvalue",
+                        "closedcomm",
+                        "opened",
+                        "openedvalue",
+                        "openedcomm",
+                        "margin",
+                        "pnl",
+                        "psize",
+                        "pprice",
+                    )
+                )
+            )
+            _exact_execution(order, before, execution["size"])
+            order_now = _order_execution_view(order.executed)
+        elif not applied or not in_order:
+            raise RuntimeError("direct_projection_phase_unverified")
+        if order_now != order_after:
+            raise RuntimeError("direct_projection_phase_unverified")
+        expected_status = Order.Partial if order.executed.remsize else Order.Completed
+        if order.status not in (intent["order"]["status"], expected_status):
+            raise RuntimeError("direct_projection_phase_unverified")
+        if order.executed.remsize:
+            order.partial()
+        else:
+            order.completed()
+        broker._direct_write_snapshot()
+        _projection_prepare_notification(
+            broker, order, fence_id, "direct:" + str(meta.get("marker_id") or key)
+        )
+        broker.notify(order)
+        if recovery.state != "ACTIVE":
+            raise RuntimeError("strategy notification journal failed")
+        if not order.executed.remsize:
+            broker._direct_mark(meta, "TERMINAL", final_status="filled")
+        if "venue_filled" in meta:
+            broker._direct_fill_progress(order, meta)
+        if meta.get("pending_terminal") == "cancelled" and order.alive():
+            filled = abs(order.executed.size)
+            if filled + 1e-9 >= _num(meta.get("pending_filled", filled)):
+                broker._direct_finish(order, meta, "cancelled")
+        failures.pop(key)
+        meta["projection_failure_bindings"].pop(key, None)
+        meta.get("projection_start_bindings", {}).pop(key, None)
+        return "NOTIFICATION_PENDING"
+
+
+def _direct_apply_trade_once(
+    broker, order: Order, meta: Dict[str, Any], event: Any, *, resume_fence=None
+) -> None:
+    key = broker._direct_trade_key(event)
+    try:
+        effective_event = _direct_trade_contract(
+            event,
+            "buy" if order.isbuy() else "sell",
+            meta.get("offset"),
+            require_bound=broker._direct_require_offset,
+        )
+    except ValueError as exc:
+        if resume_fence is None:
+            _direct_invalid_trade_fence(
+                broker,
+                event,
+                key,
+                meta.get("marker_id"),
+                exc,
+                binding=_projection_binding(broker, order, meta),
+                order_contract=_order_binding_view(order),
+            )
+        raise
     if key in meta["trade_keys"] or key in broker._direct_applied_set():
         return  # duplicate return
-    meta["trade_keys"].add(key)
-    size, price, psize, pprice, opened, closed, before_price = broker._direct_apply_trade_to_legs(
-        event
+    # Compute all user-provided commission methods against a cloned position
+    # before changing either the position or its durable de-duplication key.
+    buy = event.side == "buy"
+    offset = effective_event.offset
+    side = ("long" if buy else "short") if offset == "open" else ("short" if buy else "long")
+    leg = (
+        broker.long_positions[event.symbol]
+        if side == "long"
+        else broker.short_positions[event.symbol]
     )
-    broker._direct_remember_trade(event)
     data = order.data
+    initial_comminfo = order.comminfo
+    symbol_before = _symbol_view(broker, event.symbol)
+    order_before = _order_execution_view(order.executed)
+    identity = event.identity
+    fence_key = resume_fence or _projection_begin(
+        broker,
+        "direct_trade",
+        str(event.symbol),
+        {
+            "stage": "PREPARED",
+            "trade_key": key,
+            "trade_id": str(event.trade_id or ""),
+            "trading_day": str(getattr(event, "trading_day", None) or ""),
+            "exchange_order_id": str(event.exchange_order_id or ""),
+            "client_order_id": str(identity.client_order_id or "") if identity else "",
+            "native_identity": identity.to_dict() if identity else None,
+            "event": {
+                "kind": event.kind.value,
+                "exchange_name": event.exchange_name,
+                "symbol": event.symbol,
+                "side": event.side,
+                "offset": event.offset,
+                "trade_id": event.trade_id,
+                "exchange_order_id": event.exchange_order_id,
+                "trade_price": event.trade_price,
+                "trade_qty": event.trade_qty,
+                "trade_time": event.trade_time,
+                "trading_day": event.trading_day,
+                "session_generation": event.session_generation,
+                "sequence": event.sequence,
+            },
+            "side": str(event.side),
+            "offset": offset,
+            "quantity": str(event.trade_qty),
+            "price": str(event.trade_price),
+            "marker_id": str(meta.get("marker_id") or ""),
+            "binding": _projection_binding(broker, order, meta),
+            "order_contract": _order_binding_view(order),
+            "order": {
+                "ref": int(order.ref),
+                "original_ref": int(order.info.get("original_ref") or order.ref),
+                "size": float(order.size),
+                "executed_before": float(order.executed.size),
+                "remaining_before": float(order.executed.remsize),
+                "status": int(order.status),
+            },
+            "symbol_before": symbol_before,
+            "order_before": order_before,
+        },
+    )
+    before_price = leg.price
+    signed = broker._make_signed_position(side, leg)
+    size = abs(_num(event.trade_qty)) * (1 if buy else -1)
+    price = _num(event.trade_price)
+    before = signed.size
+    psize, pprice, opened, closed = _exact_leg_update(
+        signed, before, size, signed.update(size, price)
+    )
     comminfo = broker.getcommissioninfo(data)
     closedvalue = comminfo.getoperationcost(closed, before_price) if closed else 0.0
     closedcomm = comminfo.getcommission(closed, price) if closed else 0.0
@@ -284,6 +1010,65 @@ def _direct_apply_trade(broker, order: Order, meta: Dict[str, Any], event: Any) 
     pnl = comminfo.profitandloss(-closed, before_price, price) if closed else 0.0
     margin = comminfo.getvaluesize(size, price)
     dt = data.datetime[0] if len(data) else 0.0
+    if order.comminfo is not initial_comminfo or (
+        initial_comminfo is not None and initial_comminfo is not comminfo
+    ):
+        raise RuntimeError("direct_projection_commission_unverified")
+    meta["direct_projection_commission_binding"] = (initial_comminfo, comminfo)
+    execution = {
+        "dt": float(dt),
+        "size": float(size),
+        "price": float(price),
+        "closed": float(closed),
+        "closedvalue": float(closedvalue),
+        "closedcomm": float(closedcomm),
+        "opened": float(opened),
+        "openedvalue": float(openedvalue),
+        "openedcomm": float(openedcomm),
+        "margin": float(margin),
+        "pnl": float(pnl),
+        "psize": float(psize),
+        "pprice": float(pprice),
+    }
+    venue = dict(identity.fields).get("exchange_id") if identity else None
+    if (
+        not _same_direct_runtime_binding(
+            meta["projection_start_bindings"][key], _direct_runtime_binding(broker, order, meta)
+        )
+        or _symbol_view(broker, event.symbol) != symbol_before
+        or _order_execution_view(order.executed) != order_before
+        or order.status
+        != broker._direct_projection_fences[fence_key]["identity"]["order"]["status"]
+        or _order_binding_view(order)
+        != broker._direct_projection_fences[fence_key]["identity"]["order_contract"]
+        or key in meta["trade_keys"]
+        or key in broker._direct_applied_set()
+    ):
+        raise RuntimeError("direct_projection_prestate_changed")
+    _projection_update(
+        broker,
+        fence_key,
+        stage="READY",
+        execution=execution,
+        symbol_after=_target_symbol_view(
+            broker, event.symbol, symbol_before, side, signed, offset, size, venue
+        ),
+        order_after=_target_order_view(order, execution),
+    )
+    # From here any exception is treated as an unknown partial projection;
+    # the wrapper freezes the symbol and retains the event for reconciliation.
+    meta["trade_keys"].add(key)
+    broker._direct_apply_trade_to_legs(effective_event)
+    if (
+        _symbol_view(broker, event.symbol)
+        != broker._direct_projection_fences[fence_key]["identity"]["symbol_after"]
+    ):
+        raise RuntimeError("direct_projection_position_changed")
+    broker._direct_remember_trade(event)
+    if order.comminfo is None:
+        order.addcomminfo(comminfo)
+    if order.comminfo is not comminfo:
+        raise RuntimeError("direct_projection_commission_unverified")
     executed_before = order.executed.size
     order.execute(
         dt,
@@ -301,12 +1086,25 @@ def _direct_apply_trade(broker, order: Order, meta: Dict[str, Any], event: Any) 
         pprice,
     )
     _exact_execution(order, executed_before, size)
+    if (
+        _order_execution_view(order.executed)
+        != broker._direct_projection_fences[fence_key]["identity"]["order_after"]
+    ):
+        raise RuntimeError("direct_projection_order_changed")
     if order.executed.remsize:
         order.partial()
-        broker.notify(order)
     else:
         order.completed()
-        broker.notify(order)
+    broker._direct_write_snapshot()
+    held = _projection_prepare_notification(
+        broker, order, fence_key, "direct:" + str(meta.get("marker_id") or key)
+    )
+    broker.notify(order)
+    if held:
+        recovery = broker._strategy_notification_recovery[id(order.owner)]
+        if recovery.state != "ACTIVE":
+            raise RuntimeError("strategy notification journal failed")
+    if not order.executed.remsize:
         broker._direct_mark(meta, "TERMINAL", final_status="filled")
     if "venue_filled" in meta:
         broker._direct_fill_progress(order, meta)
@@ -314,7 +1112,8 @@ def _direct_apply_trade(broker, order: Order, meta: Dict[str, Any], event: Any) 
         filled = abs(order.executed.size)
         if filled + 1e-9 >= _num(meta.get("pending_filled", filled)):
             broker._direct_finish(order, meta, "cancelled")
-    broker._direct_write_snapshot()
+    if not held:
+        _projection_end(broker, fence_key)
 
 
 def _direct_write_snapshot(broker) -> None:
@@ -349,20 +1148,22 @@ def _direct_write_snapshot(broker) -> None:
         if day in truncated:
             entries = [_DIRECT_APPLIED_TRADES_TRUNCATED_SENTINEL, *entries]
         applied_trades_payload[day] = entries
-    state.snapshot.write(
-        {
-            "version": 2,
-            "mode": "live",
-            "strategy_uuid": broker._direct_uuid,
-            "account_hash": broker._direct_account_hash,
-            "exchange_name": broker._direct_exchange,
-            "trading_day": broker._direct_trading_day,
-            "positions": positions,
-            "local_seq_high": int(state.sequence.local_seq),
-            "applied_trades": applied_trades_payload,
-            "position_prices": prices,
-        }
-    )
+    payload = {
+        "version": 2,
+        "mode": "live",
+        "strategy_uuid": broker._direct_uuid,
+        "account_hash": broker._direct_account_hash,
+        "exchange_name": broker._direct_exchange,
+        "trading_day": broker._direct_trading_day,
+        "positions": positions,
+        "local_seq_high": int(state.sequence.local_seq),
+        "applied_trades": applied_trades_payload,
+        "position_prices": prices,
+    }
+    fences = getattr(broker, "_direct_projection_fences", None)
+    if fences:
+        payload["projection_fences"] = dict(fences)
+    state.snapshot.write(payload)
 
 
 def _direct_fill_gap_stats(broker) -> Dict[str, Any]:

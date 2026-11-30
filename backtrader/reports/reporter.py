@@ -275,6 +275,12 @@ DEFAULT_TEMPLATE = """<!DOCTYPE html>
                 <td class="value">{{ trades_closed }}</td>
             </tr>
             <tr>
+                <td class="label">Open Trades</td>
+                <td class="value">{{ trades_open }}</td>
+                <td class="label">{% if pnl_status == 'PNL_INCOMPLETE' %}Trade P&amp;L Status{% endif %}</td>
+                <td class="value">{% if pnl_status == 'PNL_INCOMPLETE' %}Unavailable{% endif %}</td>
+            </tr>
+            <tr>
                 <td class="label">Win Rate</td>
                 <td class="value">{{ "{:.2f}%".format(pct_winning) if pct_winning is not none else 'N/A' }}</td>
                 <td class="label">Avg Win</td>
@@ -467,6 +473,8 @@ class ReportGenerator:
                 "trades": {
                     "total": metrics.get("total_number_trades"),
                     "closed": metrics.get("trades_closed"),
+                    "open": metrics.get("trades_open"),
+                    "pnl_status": metrics.get("pnl_status"),
                     "won": metrics.get("trades_won"),
                     "lost": metrics.get("trades_lost"),
                     "win_rate": metrics.get("pct_winning"),

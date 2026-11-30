@@ -294,7 +294,9 @@ def test_same_day_unknown_marker_of_a_working_order_is_restored(env):
 
 def test_same_day_unknown_marker_of_a_filled_order_applies_its_fills(env):
     env.init_flat()
-    marker_id, identity = env.seed_marker("000000000703", status="UNKNOWN")
+    marker_id, identity = env.seed_marker(
+        "000000000703", status="UNKNOWN", summary={"side": "buy", "offset": "open"}
+    )
     env.api.orders = [order_event(identity, "filled", sys_id="7301", filled=1.0)]
     env.api.trades = [trade_event("T1", sys_id="7301")]
     env.api.positions = [position("long", 1, 1, 0)]

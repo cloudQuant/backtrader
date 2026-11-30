@@ -67,12 +67,11 @@ def set_param(broker, name, value, validate=True):
             raise ValueError("position_sync_policy is frozen after initial position sync")
     from ...parameters import ParameterizedBase
 
-    result = ParameterizedBase.set_param(broker, name, value, validate=validate)
+    ParameterizedBase.set_param(broker, name, value, validate=validate)
     if name == "market_data_only" and value:
         broker._trading_enabled = False
     if name == "startup_account_state":
         broker._startup_account_state_evidence = broker._normalise_startup_account_state(value)
-    return result
 
 
 def _freeze_position_mode(broker, reason):

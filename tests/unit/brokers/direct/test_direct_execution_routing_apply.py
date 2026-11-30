@@ -808,7 +808,8 @@ def test_stop_does_not_cancel_or_terminalize_a_routed_parent(env):
 
     assert order.alive() and order.status == bt.Order.Submitted
     assert order.info["stop_unresolved"] == "execution_routed_parent"
-    assert summary["status"] == "STOPPED_WITH_WORKING_ORDERS"
+    assert summary["status"] == "UNKNOWN"
+    assert summary["unresolved_projection_fences"] == 1
     assert summary["cancelled_requested"] == 0
     assert summary["unresolved_working_orders"] == 1
     assert summary["routed_parents_unresolved"] == 1

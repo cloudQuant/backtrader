@@ -665,6 +665,20 @@ class GatewayPendingHost:
             rejection_decision=rejection_decision,
         )
 
+    def reject_execution_direct_before_submit(
+        self, request_key, *, bt_ref, snapshot, code, direct_decision
+    ):
+        from .gateway_execution_route import reject_direct_pre_submit
+
+        return reject_direct_pre_submit(
+            self,
+            request_key,
+            bt_ref=bt_ref,
+            snapshot=snapshot,
+            code=code,
+            direct_decision=direct_decision,
+        )
+
     def load_execution_route(self, request_key):
         from .gateway_execution_route import load_route
 

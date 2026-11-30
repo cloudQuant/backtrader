@@ -87,6 +87,10 @@ from .sizers.fixedsize import FixedSize
 from .trade import Trade
 from .utils import AutoDictList, AutoOrderedDict, date2num
 from .utils.log_message import SpdLogManager, get_logger
+from .utils.trade_economics import availability as _trade_economic_availability
+from .utils.trade_economics import mark_from_order as _mark_trade_economics
+from .utils.trade_economics import notification_copy as _trade_notification_copy
+from .utils.trade_economics import order_notification_view as _order_notification_view
 from .utils.py3 import MAXINT, filter, integer_types, iteritems, keys, map, string_types
 
 logger = get_logger(__name__)
@@ -125,9 +129,7 @@ _SERVICE_RECOVERY_TRADE_STATE_SCHEMA_V2 = "backtrader.managed_paper_trade.v2"
 _SERVICE_RECOVERY_TRADE_STATE_FIELDS_V2 = _SERVICE_RECOVERY_TRADE_STATE_FIELDS | {
     "strategy_position_ref"
 }
-_SERVICE_RECOVERY_TRADE_NOTIFICATION_FIELDS = frozenset(
-    {"callback", "data_name", "tradeid"}
-)
+_SERVICE_RECOVERY_TRADE_NOTIFICATION_FIELDS = frozenset({"callback", "data_name", "tradeid"})
 
 
 def _startup_observer_stop_capture_marker_active(strategy):
@@ -282,12 +284,20 @@ class Strategy(StrategyBase):
             if hasattr(params_cls, "_getpairs"):
                 for key, value in params_cls._getpairs().items():
                     # Use custom value if provided, otherwise use default
-                    final_value = param_kwargs[key] if key in param_kwargs else _clone_parameter_default(value)
+                    final_value = (
+                        param_kwargs[key]
+                        if key in param_kwargs
+                        else _clone_parameter_default(value)
+                    )
                     setattr(instance._params_instance, key, final_value)
             elif hasattr(params_cls, "_gettuple"):
                 for key, value in params_cls._gettuple():
                     # Use custom value if provided, otherwise use default
-                    final_value = param_kwargs[key] if key in param_kwargs else _clone_parameter_default(value)
+                    final_value = (
+                        param_kwargs[key]
+                        if key in param_kwargs
+                        else _clone_parameter_default(value)
+                    )
                     setattr(instance._params_instance, key, final_value)
 
             # Set any extra parameters that were passed but not in the params definition
@@ -426,8 +436,12 @@ class Strategy(StrategyBase):
                         # positional constructor arguments. They are inputs to
                         # the framework, not arguments of the user constructor.
                         user_args = args
-                        if self.datas and len(args) >= len(self.datas) and all(
-                            arg is data for arg, data in zip(args, self.datas)
+                        if (
+                            self.datas
+                            and len(args) >= len(self.datas)
+                            and all(
+                                arg is data for arg, data in zip(args, self.datas, strict=False)
+                            )
                         ):
                             user_args = args[len(self.datas) :]
                         # Use OwnerContext so indicators find this strategy as owner
@@ -914,9 +928,7 @@ class Strategy(StrategyBase):
                 except TypeError:
                     return False
                 class_lines_type = type(class_lines)
-                if hasattr(class_lines_type, "__set__") or hasattr(
-                    class_lines_type, "__delete__"
-                ):
+                if hasattr(class_lines_type, "__set__") or hasattr(class_lines_type, "__delete__"):
                     return False
             return True
 
@@ -940,9 +952,7 @@ class Strategy(StrategyBase):
                 except Exception:
                     _standard_lines_container = False
                 else:
-                    _standard_lines_container = (
-                        type(_lines_instance_dict.get("lines")) is list
-                    )
+                    _standard_lines_container = type(_lines_instance_dict.get("lines")) is list
             if not _standard_lines_container:
                 _can_use_first_data_owner_map = False
             try:
@@ -1226,9 +1236,7 @@ class Strategy(StrategyBase):
         return analyzer
 
     def _getanalyzer_slave(self, idx):
-        """Get a slave analyzer by index.
-
-        """
+        """Get a slave analyzer by index.\n\n"""
         return self._slave_analyzers[idx]
 
     def _addanalyzer(self, ancls, *anargs, **ankwargs):
@@ -1608,7 +1616,7 @@ class Strategy(StrategyBase):
                         max_datetime = dt_value
 
         # If new data length > old data length, forward
-        if any(nl > old_len for old_len, nl in zip(olddlens, newdlens)):
+        if any(nl > old_len for old_len, nl in zip(olddlens, newdlens, strict=False)):
             self.forward()
         # Set datetime to max of current datetimes - only update if we have valid datetimes
         if max_datetime is not None:
@@ -2152,7 +2160,9 @@ class Strategy(StrategyBase):
                     _startup_observer_stop_capture_context_active()
                     or _startup_observer_stop_capture_marker_active(self)
                 ):
-                    logger.warning("Observer %s.stop() raised an exception", type(observer).__name__)
+                    logger.warning(
+                        "Observer %s.stop() raised an exception", type(observer).__name__
+                    )
                 else:
                     logger.warning(
                         "Observer %s.stop() raised an exception",
@@ -2164,9 +2174,7 @@ class Strategy(StrategyBase):
         # whether an _stop override actually completed the observer loop.
         try:
             strategy_namespace = object.__getattribute__(self, "__dict__")
-            observer_capture = strategy_namespace.get(
-                _STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE
-            )
+            observer_capture = strategy_namespace.get(_STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE)
             observer_getter = type.__getattribute__(type(self), "_get_all_observers")
         except AttributeError:
             observer_capture = None
@@ -2216,11 +2224,7 @@ class Strategy(StrategyBase):
         if type(value) not in (float, int) or isinstance(value, bool):
             raise ValueError("recovery Trade number has an unsupported type")
         number = float(value)
-        if (
-            not math.isfinite(number)
-            or (positive and number <= 0.0)
-            or (nonzero and number == 0.0)
-        ):
+        if not math.isfinite(number) or (positive and number <= 0.0) or (nonzero and number == 0.0):
             raise ValueError("recovery Trade number is outside its bounds")
         return number.hex()
 
@@ -2352,8 +2356,10 @@ class Strategy(StrategyBase):
                 _SERVICE_RECOVERY_TRADE_STATE_SCHEMA,
                 _SERVICE_RECOVERY_TRADE_STATE_SCHEMA_V2,
             }
-            or (state_schema == _SERVICE_RECOVERY_TRADE_STATE_SCHEMA_V2
-                and not _service_recovery_strategy_position_ref(state_position_ref))
+            or (
+                state_schema == _SERVICE_RECOVERY_TRADE_STATE_SCHEMA_V2
+                and not _service_recovery_strategy_position_ref(state_position_ref)
+            )
             or (
                 strategy_position_ref is not None
                 and not _service_recovery_strategy_position_ref(strategy_position_ref)
@@ -2468,9 +2474,7 @@ class Strategy(StrategyBase):
         ):
             raise RuntimeError("managed paper recovery requires Trade history to be disabled")
         ledger_empty = not any(
-            trades
-            for by_trade_id in self._trades.values()
-            for trades in by_trade_id.values()
+            trades for by_trade_id in self._trades.values() for trades in by_trade_id.values()
         )
         baseline = adapter.recovery_baseline()
         if not isinstance(baseline, Mapping):
@@ -2520,9 +2524,7 @@ class Strategy(StrategyBase):
                     raise RuntimeError("managed paper Trade checkpoint reference is invalid")
             else:
                 raise RuntimeError("managed paper Trade checkpoint row is invalid")
-            if (
-                not isinstance(checkpoint, Mapping)
-            ):
+            if not isinstance(checkpoint, Mapping):
                 raise RuntimeError("managed paper Trade checkpoint row is invalid")
             data_name = checkpoint["data_name"]
             tradeid = checkpoint["tradeid"]
@@ -2544,9 +2546,7 @@ class Strategy(StrategyBase):
             ):
                 raise RuntimeError("managed paper Trade checkpoint receipt is not ready")
             try:
-                resolved_ref = adapter.recovery_strategy_position_ref_for_key(
-                    data_name, tradeid
-                )
+                resolved_ref = adapter.recovery_strategy_position_ref_for_key(data_name, tradeid)
             except Exception as error:
                 raise RuntimeError(
                     "managed paper Trade checkpoint identity is unavailable"
@@ -2576,23 +2576,17 @@ class Strategy(StrategyBase):
             intent_context = projection.get("intent_context")
             event_context = projection.get("event_context")
             decision = (
-                intent_context.get("decision")
-                if isinstance(intent_context, Mapping)
-                else None
+                intent_context.get("decision") if isinstance(intent_context, Mapping) else None
             )
             quote_binding = (
-                intent_context.get("quote_binding")
-                if isinstance(intent_context, Mapping)
-                else None
+                intent_context.get("quote_binding") if isinstance(intent_context, Mapping) else None
             )
             manifest = adapter.recovery_manifest(
                 fill.get("intent_id") if isinstance(fill, Mapping) else ""
             )
             payload = manifest.get("submit_payload") if isinstance(manifest, Mapping) else None
             current_feed_context = (
-                broker._service_recovery_feed_context(
-                    feed, data_name, fill.get("quote_instrument")
-                )
+                broker._service_recovery_feed_context(feed, data_name, fill.get("quote_instrument"))
                 if isinstance(fill, Mapping)
                 else None
             )
@@ -2602,8 +2596,7 @@ class Strategy(StrategyBase):
             if (
                 not isinstance(fill, Mapping)
                 or not isinstance(intent_context, Mapping)
-                or frozenset(intent_context)
-                != {"feed", "decision", "comminfo", "quote_binding"}
+                or frozenset(intent_context) != {"feed", "decision", "comminfo", "quote_binding"}
                 or not isinstance(event_context, Mapping)
                 or frozenset(event_context)
                 != {
@@ -2670,7 +2663,11 @@ class Strategy(StrategyBase):
                 or fill.get("match_time_ns") != trade.service_execution_recovery_match_time_ns
                 or receipt_id != trade.service_execution_recovery_receipt_id
                 or float.fromhex(state["size"])
-                != (float(fill["quantity"]) if payload.get("side") == "BUY" else -float(fill["quantity"]))
+                != (
+                    float(fill["quantity"])
+                    if payload.get("side") == "BUY"
+                    else -float(fill["quantity"])
+                )
                 or float.fromhex(state["price"]) != float(fill["price"])
                 or float.fromhex(state["commission"]) != float(fill["commission"])
                 or projection.get("trade_notification") != notification
@@ -2765,12 +2762,14 @@ class Strategy(StrategyBase):
             "quote_as_of_ns",
         }:
             raise ValueError("managed paper execution context has unknown fields")
-        if (
-            frozenset(intent_context) != {"feed", "decision", "comminfo", "quote_binding"}
-            or not all(
-                isinstance(intent_context.get(key), Mapping)
-                for key in ("feed", "decision", "comminfo", "quote_binding")
-            )
+        if frozenset(intent_context) != {
+            "feed",
+            "decision",
+            "comminfo",
+            "quote_binding",
+        } or not all(
+            isinstance(intent_context.get(key), Mapping)
+            for key in ("feed", "decision", "comminfo", "quote_binding")
         ):
             raise ValueError("managed paper intent context is invalid")
         feed_context = intent_context["feed"]
@@ -2928,15 +2927,15 @@ class Strategy(StrategyBase):
             raise ValueError("managed paper execution economics differ from its fill")
         match_time_ns = fill["match_time_ns"]
         seconds, remainder = divmod(match_time_ns, 1_000_000_000)
-        match_dt = datetime.datetime.fromtimestamp(
-            seconds, datetime.timezone.utc
-        ).replace(tzinfo=None) + datetime.timedelta(microseconds=remainder // 1_000)
+        match_dt = datetime.datetime.fromtimestamp(seconds, datetime.timezone.utc).replace(
+            tzinfo=None
+        ) + datetime.timedelta(microseconds=remainder // 1_000)
         match_datenum = date2num(match_dt)
         if (
             not math.isfinite(match_datenum)
             or match_datenum <= 0.0
             or not _matches(order.executed.dt, Decimal(str(match_datenum)))
-            or (bit is not None and not _matches(bit.dt, Decimal(str(match_datenum))) )
+            or (bit is not None and not _matches(bit.dt, Decimal(str(match_datenum))))
         ):
             raise ValueError("managed paper execution time differs from its fill")
         tradeid = trade_key_from_order(order)
@@ -2946,7 +2945,10 @@ class Strategy(StrategyBase):
             {"callback": "notify_trade", "data_name": data_name, "tradeid": tradeid}
         ]
         if status == "READY_TO_PROJECT":
-            if projection.get("trade_state") is not None or projection.get("trade_notification") is not None:
+            if (
+                projection.get("trade_state") is not None
+                or projection.get("trade_notification") is not None
+            ):
                 raise ValueError("uncheckpointed managed paper fill has Trade state")
             by_trade_id = self._trades.get(order.data)
             existing = None if by_trade_id is None else by_trade_id.get(tradeid)
@@ -3014,7 +3016,10 @@ class Strategy(StrategyBase):
                 fill_id=fill["fill_id"],
                 match_time_ns=match_time_ns,
             )
-            if actual_state != dict(persisted_state) or persisted_notifications != trade_notifications:
+            if (
+                actual_state != dict(persisted_state)
+                or persisted_notifications != trade_notifications
+            ):
                 raise ValueError("managed paper Trade replay differs from its durable checkpoint")
         else:
             raise ValueError("managed paper Trade projection state is unsupported")
@@ -3056,9 +3061,7 @@ class Strategy(StrategyBase):
             if quicknotify:
                 self._notify(qorders=[order], qtrades=[])
             return
-        seen_recovery_trades = getattr(
-            self, "_service_execution_recovery_trade_receipts", None
-        )
+        seen_recovery_trades = getattr(self, "_service_execution_recovery_trade_receipts", None)
         if seen_recovery_trades is None:
             seen_recovery_trades = set()
             self._service_execution_recovery_trade_receipts = seen_recovery_trades
@@ -3082,9 +3085,7 @@ class Strategy(StrategyBase):
                 )
             except Exception:
                 broker = getattr(self, "broker", None)
-                fail = getattr(
-                    broker, "fail_service_execution_recovery_projection", None
-                )
+                fail = getattr(broker, "fail_service_execution_recovery_projection", None)
                 if callable(fail):
                     fail(order, "strategy_trade_projection_invalid")
                 raise
@@ -3119,6 +3120,7 @@ class Strategy(StrategyBase):
             datatrades.append(trade)
         else:
             trade = datatrades[-1]
+        _mark_trade_economics(trade, order)
         # Loop through order execution bits
         for exbit in order.executed.iterpending():
             # If execution bit is None, break loop
@@ -3140,10 +3142,10 @@ class Strategy(StrategyBase):
                 # If trade is closed
                 if trade.isclosed:
                     # Copy trade and add to _tradespending
-                    self._tradespending.append(copy.copy(trade))
+                    self._tradespending.append(_trade_notification_copy(trade))
                     # If quick notify needed, copy trade and add to qtrades
                     if quicknotify:
-                        qtrades.append(copy.copy(trade))
+                        qtrades.append(_trade_notification_copy(trade))
 
             # Update it if needed
             # If order execution bit indicates opened position
@@ -3152,6 +3154,7 @@ class Strategy(StrategyBase):
                 if trade.isclosed:
                     trade = Trade(data=tradedata, tradeid=tradekey, historyon=self._tradehistoryon)
                     datatrades.append(trade)
+                    _mark_trade_economics(trade, order)
                 # Update trade
                 trade.update(
                     order,
@@ -3170,17 +3173,17 @@ class Strategy(StrategyBase):
                 # If trade is closed
                 if trade.isclosed:
                     # Copy trade and add to _tradespending
-                    self._tradespending.append(copy.copy(trade))
+                    self._tradespending.append(_trade_notification_copy(trade))
                     # If quick notify needed, copy trade and add to qtrades
                     if quicknotify:
-                        qtrades.append(copy.copy(trade))
+                        qtrades.append(_trade_notification_copy(trade))
             # If trade was just opened
             if trade.justopened:
                 # Copy trade and add to _tradespending
-                self._tradespending.append(copy.copy(trade))
+                self._tradespending.append(_trade_notification_copy(trade))
                 # If quick notify needed, copy trade and add to qtrades
                 if quicknotify:
-                    qtrades.append(copy.copy(trade))
+                    qtrades.append(_trade_notification_copy(trade))
         if recovery_receipt:
             seen_recovery_trades.add(recovery_receipt)
         # If quick notify needed, call _notify
@@ -3231,14 +3234,15 @@ class Strategy(StrategyBase):
             delta = float(entry["delta"])
             currency = entry.get("currency")
             trade = self._order_last_trade().get(order.ref)
-            if trade is not None:
+            if trade is not None and all(_trade_economic_availability(trade)):
                 trade.commission += delta
                 trade.pnlcomm = trade.pnl - trade.commission
             applied[order.ref] = done = sequence
             prepare = getattr(broker, "_gateway_prepare_fee_notification", None)
             receipt = (
                 prepare(self, order, trade, delta, currency, sequence)
-                if callable(prepare) else None
+                if callable(prepare)
+                else None
             )
             try:
                 self._notify_fee_correction_inner(order, trade, delta, currency)
@@ -3254,9 +3258,15 @@ class Strategy(StrategyBase):
 
     def _notify_fee_correction_inner(self, order, trade, delta, currency):
         """Deliver a fee notification without reapplying its Trade update."""
+        unknown_trade = trade is not None and not all(_trade_economic_availability(trade))
+        known_trade = None if trade is None or unknown_trade else _trade_notification_copy(trade)
         observers = getattr(self, "_lineiterators", {}).get(LineIterator.ObsType, ())
-        listeners = [self, *getattr(self, "analyzers", ()),
-                     *self._iter_observers_for_notification(), *observers]
+        listeners = [
+            self,
+            *getattr(self, "analyzers", ()),
+            *self._iter_observers_for_notification(),
+            *observers,
+        ]
         seen = set()
         for listener in listeners:
             if id(listener) in seen:
@@ -3264,12 +3274,15 @@ class Strategy(StrategyBase):
             seen.add(id(listener))
             hook = getattr(listener, "notify_fee_correction", None)
             if callable(hook):
-                hook(order, trade, delta, currency)
+                visible_trade = _trade_notification_copy(trade) if unknown_trade else known_trade
+                hook(_order_notification_view(order), visible_trade, delta, currency)
 
     def notify_fee_correction(self, order, trade, delta, currency):
-        """A late provider fee changed ``order``'s commission by ``delta``.
+        """A late provider fee changed by ``delta`` in the supplied currency.
 
-        ``trade`` (or ``None``) already includes the change. Default: no-op.
+        The native-currency adjustment does not itself prove an equivalent
+        change to account-denominated commission. Unavailable order or Trade
+        amounts are ``None``. Default: no-op.
         """
 
     def _notify(self, qorders=None, qtrades=None):
@@ -3308,8 +3321,7 @@ class Strategy(StrategyBase):
             try:
                 prepare = getattr(gateway_broker, "_gateway_prepare_notifications", None)
                 gateway_receipt = (
-                    prepare(self, tracked_orders, tracked_trades)
-                    if callable(prepare) else None
+                    prepare(self, tracked_orders, tracked_trades) if callable(prepare) else None
                 )
                 self._notify_inner(qorders=qorders, qtrades=qtrades)
             except BaseException:
@@ -3410,6 +3422,7 @@ class Strategy(StrategyBase):
 
         # Loop through pending orders
         for order in procorders:
+            order = _order_notification_view(order)
             # If order execution type is not Historical or histnotify, notify order
             if order.exectype != order.Historical or order.histnotify:
                 self.notify_order(order)
@@ -3420,11 +3433,16 @@ class Strategy(StrategyBase):
             self._notify_order_to_observers(order)
         # Loop through pending trades, notify, and notify analyzers
         for trade in proctrades:
-            self.notify_trade(trade)
+            unknown_economics = not all(_trade_economic_availability(trade))
+            self.notify_trade(_trade_notification_copy(trade) if unknown_economics else trade)
             for analyzer in all_analyzers:
-                analyzer._notify_trade(trade)
+                analyzer._notify_trade(
+                    _trade_notification_copy(trade) if unknown_economics else trade
+                )
             # Notify trade to observers (e.g., TradeLogger)
-            self._notify_trade_to_observers(trade)
+            self._notify_trade_to_observers(
+                _trade_notification_copy(trade) if unknown_economics else trade
+            )
         # If qorders is not empty, return after processing orders
         if qorders:
             return  # cash is notified regularly
@@ -4044,8 +4062,10 @@ class Strategy(StrategyBase):
             kwargs["offset"] = intended
 
     def _order_helper_position(self, data, side=None):
-        if (getattr(getattr(self.broker, "store", None), "_gateway_mode", False)
-                or self._strategy_account_book(self.broker) is not None):
+        if (
+            getattr(getattr(self.broker, "store", None), "_gateway_mode", False)
+            or self._strategy_account_book(self.broker) is not None
+        ):
             return self.get_strategy_position(data, broker=self.broker, side=side)
         return self.getposition(data, self.broker, side=side)
 
@@ -4549,9 +4569,7 @@ class Strategy(StrategyBase):
                         "STRATEGY_MARK_PROVENANCE_UNAVAILABLE"
                     ) from None
                 if live is not False:
-                    raise ServiceStrategyAccountBookError(
-                        "STRATEGY_MARK_PROVENANCE_UNAVAILABLE"
-                    )
+                    raise ServiceStrategyAccountBookError("STRATEGY_MARK_PROVENANCE_UNAVAILABLE")
             marks, stamps, multipliers = {}, [], {}
             for name, data in feeds.items():
                 comminfo = self.broker.getcommissioninfo(data)
@@ -4629,7 +4647,9 @@ class Strategy(StrategyBase):
             get_param = getattr(comminfo, "get_param", None)
             mult = Decimal(str(get_param("mult"))) if callable(get_param) else None
         if mult is None or not mult.is_finite() or mult <= 0:
-            raise ValueError("strategy valuation is unavailable (STRATEGY_INSTRUMENT_TERMS_UNKNOWN)")
+            raise ValueError(
+                "strategy valuation is unavailable (STRATEGY_INSTRUMENT_TERMS_UNKNOWN)"
+            )
         value = valuation.values.get(name, Decimal("0"))
         if target > value:
             size = comminfo.getsize(float(price), float(target - value))
@@ -4748,7 +4768,9 @@ class Strategy(StrategyBase):
             return selected.get_strategy_position(self, data, side=side)
         if account_book is not None:
             if side is not None:
-                raise ValueError("strategy account books hold net positions; per-side position reads are not supported")
+                raise ValueError(
+                    "strategy account books hold net positions; per-side position reads are not supported"
+                )
             return account_book.getposition(data)
         if self._single_strategy_backbroker(selected):
             return selected.getposition(data, side=side)
@@ -4756,13 +4778,17 @@ class Strategy(StrategyBase):
 
     def _single_strategy_backbroker(self, selected):
         from .brokers.bbroker import BackBroker
+
         running = getattr(self.env, "runningstrats", ())
         return isinstance(selected, BackBroker) and len(running) == 1 and running[0] is self
 
     def get_strategy_cash(self, broker=None, *, currency=None):
         selected = broker or self.broker
         account_book = self._strategy_account_book(broker)
-        if getattr(getattr(selected, "store", None), "_gateway_mode", False) and account_book is not None:
+        if (
+            getattr(getattr(selected, "store", None), "_gateway_mode", False)
+            and account_book is not None
+        ):
             raise ValueError("Gateway cannot mix a separate strategy account book")
         if account_book is not None:
             return account_book.getcash(currency=currency)
@@ -4773,7 +4799,10 @@ class Strategy(StrategyBase):
     def get_strategy_value(self, broker=None, *, datas=None, currency=None):
         selected = broker or self.broker
         account_book = self._strategy_account_book(broker)
-        if getattr(getattr(selected, "store", None), "_gateway_mode", False) and account_book is not None:
+        if (
+            getattr(getattr(selected, "store", None), "_gateway_mode", False)
+            and account_book is not None
+        ):
             raise ValueError("Gateway cannot mix a separate strategy account book")
         if account_book is not None:
             if datas is not None or currency is not None:

@@ -23,6 +23,7 @@ sys.path.insert(0, str(REPO))
 
 import pytest  # noqa: E402
 import yaml  # noqa: E402
+from tests.unit._ctp_public_templates import committed_template  # noqa: E402
 
 pytest.importorskip("bt_api_base", reason="gateway mode needs the SDK DTOs")
 
@@ -42,7 +43,7 @@ SAMPLE_GATEWAY_YAML = REPO / "examples/live/007_ctp_gateway/sa_dual_ma_gateway/c
 
 def _setup_gateway(tmp_path: Path):
     state = StrategyStateDir.initialize(tmp_path, mode="gateway")
-    raw = yaml.safe_load(SAMPLE_GATEWAY_YAML.read_text(encoding="utf-8"))
+    raw = yaml.safe_load(committed_template(SAMPLE_GATEWAY_YAML))
     text = yaml.safe_dump(raw, sort_keys=False).replace(
         "replace-with-registered-strategy-uuid", state.strategy_uuid
     )

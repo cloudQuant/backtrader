@@ -17,7 +17,6 @@ from .service_execution_adapter import ServiceExecutionReadError  # noqa: F401
 from . import _btapi_reconciliation as _reconciliation  # noqa: F401
 from ._btapi_owner_fence import finish_dispatch_lease as _finish_owner_lease  # noqa: F401
 from ._btapi_owner_fence import lease_outcome_for_error as _owner_lease_error_outcome  # noqa: F401
-from ._btapi_owner_fence import lease_outcome_for_response as _owner_lease_response_outcome  # noqa: F401
 from . import _broker_account_positions as _account_positions
 from . import _broker_account_reads
 from . import _broker_rules

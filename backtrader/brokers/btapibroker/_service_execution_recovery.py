@@ -3,6 +3,7 @@
 The SDK owns recovery journals and neutral events. This module owns framework
 strategy/Order bindings, trade projection, and local error adaptation.
 """
+
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
@@ -84,6 +85,7 @@ def _strategy_position_owner_payload(
     data_name: str, tradeid: int, local_key_ref: str
 ) -> dict[str, Any]:
     from bt_api_py.service_recovery import is_local_strategy_position_key_ref
+
     if (
         not _reference(data_name)
         or type(tradeid) is not int
@@ -183,9 +185,7 @@ class ServiceExecutionRecoveryMixin:
         except Exception as error:  # noqa: BLE001 - preserve a finite adapter boundary
             raise ServiceExecutionAdapterError(_recovery_error_code(error)) from None
 
-    def configure_recovery_intent_context_resolver(
-        self, resolver: Callable[[Any], Any]
-    ) -> None:
+    def configure_recovery_intent_context_resolver(self, resolver: Callable[[Any], Any]) -> None:
         """Retain the BT Order to neutral recovery-context mapper locally."""
 
         if not callable(resolver):
@@ -193,7 +193,9 @@ class ServiceExecutionRecoveryMixin:
         self._require_recovery_flow()
         current = self._recovery_intent_context_resolver
         if current is not None and current is not resolver:
-            raise ServiceExecutionAdapterError("recovery intent context resolver already configured")
+            raise ServiceExecutionAdapterError(
+                "recovery intent context resolver already configured"
+            )
         self._recovery_intent_context_resolver = resolver
 
     def ensure_strategy_genesis(self, *, trade_ledger_empty: bool) -> Mapping[str, Any]:
@@ -299,9 +301,7 @@ class ServiceExecutionRecoveryMixin:
         except Exception as error:  # noqa: BLE001 - recovery reads fail closed
             raise ServiceExecutionReadError(self._recovery_read_code(error)) from None
 
-    def recovery_strategy_position_ref_for_key(
-        self, data_name: str, tradeid: int
-    ) -> Optional[str]:
+    def recovery_strategy_position_ref_for_key(self, data_name: str, tradeid: int) -> Optional[str]:
         local_key_ref = _local_strategy_position_key_ref(data_name, tradeid)
         if local_key_ref is None:
             raise ServiceExecutionReadError("recovery_strategy_position_key_invalid")
@@ -323,6 +323,7 @@ class ServiceExecutionRecoveryMixin:
 
     def recovery_strategy_position_owner(self, strategy_position_ref: str) -> Mapping[str, Any]:
         from bt_api_py.service_recovery import is_strategy_position_ref
+
         if not is_strategy_position_ref(strategy_position_ref):
             raise ServiceExecutionReadError("recovery_strategy_position_ref_invalid")
         try:
@@ -337,7 +338,10 @@ class ServiceExecutionRecoveryMixin:
             if not _position_owner_payload_matches(owner, data_name, tradeid, local_key_ref):
                 raise ServiceExecutionReadError("recovery_strategy_position_owner_invalid")
             resolved = flow.strategy_position_ref_for_key(local_key_ref)
-            if type(resolved) is not self._recovery_position_ref_type or resolved.value != strategy_position_ref:
+            if (
+                type(resolved) is not self._recovery_position_ref_type
+                or resolved.value != strategy_position_ref
+            ):
                 raise ServiceExecutionReadError("recovery_strategy_position_owner_invalid")
             return deepcopy(dict(owner))
         except ServiceExecutionReadError:
@@ -347,7 +351,10 @@ class ServiceExecutionRecoveryMixin:
 
     def recovery_binding_owner(self, binding: Any) -> Mapping[str, Any]:
         """Resolve a legacy BT key or SDK-issued position reference locally."""
-        from bt_api_py.service_recovery import is_strategy_position_ref
+        from bt_api_py.service_recovery import (
+            is_local_strategy_position_key_ref,
+            is_strategy_position_ref,
+        )
 
         if not isinstance(binding, Mapping):
             raise ServiceExecutionReadError("recovery_strategy_position_binding_invalid")
@@ -366,13 +373,31 @@ class ServiceExecutionRecoveryMixin:
             }
         if (
             frozenset(binding)
-            != {"schema", "local_position_key_ref", "strategy_position_ref"}
+            not in {
+                frozenset({"schema", "local_position_key_ref"}),
+                frozenset({"schema", "local_position_key_ref", "strategy_position_ref"}),
+            }
             or binding.get("schema") != _STRATEGY_POSITION_BINDING_SCHEMA
-            or not _local_strategy_position_key_ref(binding.get("local_position_key_ref"))
-            or not is_strategy_position_ref(binding.get("strategy_position_ref"))
+            or not is_local_strategy_position_key_ref(binding.get("local_position_key_ref"))
+            or (
+                "strategy_position_ref" in binding
+                and not is_strategy_position_ref(binding["strategy_position_ref"])
+            )
         ):
             raise ServiceExecutionReadError("recovery_strategy_position_binding_invalid")
-        position_ref = binding["strategy_position_ref"]
+        position_ref = binding.get("strategy_position_ref")
+        if position_ref is None:
+            try:
+                reference = self._require_recovery().strategy_position_ref_for_key(
+                    binding["local_position_key_ref"]
+                )
+                if type(reference) is not self._recovery_position_ref_type:
+                    raise ServiceExecutionReadError("recovery_strategy_position_owner_unavailable")
+                position_ref = reference.value
+            except ServiceExecutionReadError:
+                raise
+            except Exception as error:
+                raise ServiceExecutionReadError(self._recovery_read_code(error)) from None
         owner = self.recovery_strategy_position_owner(position_ref)
         if owner.get("local_position_key_ref") != binding.get("local_position_key_ref"):
             raise ServiceExecutionReadError("recovery_strategy_position_binding_mismatch")
@@ -383,9 +408,7 @@ class ServiceExecutionRecoveryMixin:
             "strategy_position_ref": position_ref,
         }
 
-    def recovery_intent_execution_context(
-        self, intent_id: str
-    ) -> Optional[Mapping[str, Any]]:
+    def recovery_intent_execution_context(self, intent_id: str) -> Optional[Mapping[str, Any]]:
         try:
             return self._require_recovery().intent_execution_context(intent_id)
         except Exception as error:  # noqa: BLE001 - recovery reads fail closed
@@ -407,6 +430,7 @@ class ServiceExecutionRecoveryMixin:
         self, projection: Any, *, receipt_id: Optional[str] = None
     ) -> Mapping[str, Any]:
         from bt_api_py.service_recovery import is_strategy_position_ref
+
         validator = self._recovery_owner_projection_validator
         if validator is None or not validator(projection, receipt_id=receipt_id):
             raise ServiceExecutionReadError("recovery_owner_projection_invalid")
@@ -524,6 +548,7 @@ class ServiceExecutionRecoveryMixin:
         strategy_position_ref: Optional[str] = None,
     ) -> Mapping[str, Any]:
         from bt_api_py.service_recovery import is_strategy_position_ref
+
         try:
             flow = self._require_recovery()
             notifications = deepcopy(list(trade_notifications))
@@ -534,9 +559,7 @@ class ServiceExecutionRecoveryMixin:
                 strategy_position_ref
             ):
                 raise ServiceExecutionReadError("recovery_strategy_position_ref_invalid")
-            owner_payload = _strategy_position_owner_payload(
-                data_name, tradeid, local_key_ref
-            )
+            owner_payload = _strategy_position_owner_payload(data_name, tradeid, local_key_ref)
             if strategy_position_ref is None:
                 strategy_position_ref = self.recovery_strategy_position_ref_for_key(
                     data_name, tradeid
@@ -610,9 +633,7 @@ class ServiceExecutionRecoveryMixin:
                     checkpoint["strategy_position_ref"] = strategy_position_ref
                 if decoded["legacy"]:
                     if key in legacy_projected:
-                        raise ServiceExecutionReadError(
-                            "recovery_trade_checkpoints_invalid"
-                        )
+                        raise ServiceExecutionReadError("recovery_trade_checkpoints_invalid")
                     legacy_projected[key] = checkpoint
                     continue
                 sequence = decoded["sequence"]
@@ -622,9 +643,7 @@ class ServiceExecutionRecoveryMixin:
                     new_projected[key] = checkpoint
                     latest_sequence[key] = sequence
             if set(legacy_projected).intersection(new_projected):
-                raise ServiceExecutionReadError(
-                    "recovery_trade_checkpoint_mixed_schema_ambiguous"
-                )
+                raise ServiceExecutionReadError("recovery_trade_checkpoint_mixed_schema_ambiguous")
             projected = {**legacy_projected, **new_projected}
             return tuple(projected[key] for key in sorted(projected))
         except Exception as error:  # noqa: BLE001 - recovery reads fail closed
@@ -665,6 +684,7 @@ class ServiceExecutionRecoveryMixin:
 
     def _strategy_position_binding_for_order(self, order: Any, intent_id: str):
         from bt_api_py.service_recovery import is_strategy_position_ref
+
         raw_binding = _order_recovery_binding(order)
         if raw_binding is None:
             raise ServiceExecutionReadError("recovery_strategy_position_key_invalid")
@@ -691,9 +711,7 @@ class ServiceExecutionRecoveryMixin:
                 raise ServiceExecutionReadError("recovery_strategy_position_binding_mismatch")
             reference = self._recovery_position_ref_type(stored["strategy_position_ref"])
             stored_owner = self._require_recovery().strategy_position_owner_payload(reference)
-            if not _position_owner_payload_matches(
-                stored_owner, data_name, tradeid, local_key_ref
-            ):
+            if not _position_owner_payload_matches(stored_owner, data_name, tradeid, local_key_ref):
                 raise ServiceExecutionReadError("recovery_strategy_position_owner_mismatch")
             return dict(stored), owner_payload, local_key_ref
 
@@ -708,17 +726,14 @@ class ServiceExecutionRecoveryMixin:
 
     def _attach_strategy_position_ref(self, order: Any, local_key_ref: Optional[str], value: Any):
         from bt_api_py.service_recovery import is_strategy_position_ref
+
         if local_key_ref is not None:
             addinfo = getattr(order, "addinfo", None)
             if callable(addinfo):
                 addinfo(service_execution_local_position_key_ref=local_key_ref)
         if value is None:
             return None
-        reference = (
-            value.value
-            if type(value) is self._recovery_position_ref_type
-            else value
-        )
+        reference = value.value if type(value) is self._recovery_position_ref_type else value
         if not is_strategy_position_ref(reference):
             raise ServiceExecutionReadError("recovery_strategy_position_ref_invalid")
         addinfo = getattr(order, "addinfo", None)

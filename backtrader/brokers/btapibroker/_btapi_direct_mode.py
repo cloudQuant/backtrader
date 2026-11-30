@@ -652,6 +652,22 @@ def _direct_reject(broker, order: Order, reason: str) -> Order:
     return order
 
 
+def _direct_unclassified_dispatch(broker, order, meta, port, reason):
+    """Never convert a possibly committed write into a definite rejection."""
+    marker_id = port.last_marker_id
+    if marker_id:
+        meta["marker_id"] = marker_id
+        broker._direct_state.pending.mark(
+            marker_id, "UNKNOWN", reason="dispatch_result_unavailable"
+        )
+    broker._direct_blocked[meta["symbol"]] = "pending_unknown"
+    meta["unknown"] = True
+    order.addinfo(outcome_unknown=True, error_code=reason)
+    order.submit(broker)
+    broker.notify(order)
+    return order
+
+
 def _direct_dispatch(broker, order: Order, meta: Dict[str, Any]) -> Order:
     try:
         request = broker._direct_request(order, meta)
@@ -677,6 +693,28 @@ def _direct_dispatch(broker, order: Order, meta: Dict[str, Any]) -> Order:
         "price": order.price,
         "offset": meta["offset"],
     }
+    dispatch_fence = None
+    if routed_key is not None:
+        # A selected Execution route can submit without this Direct pending
+        # marker. Persist the intent before entering the SDK so an exception
+        # or process death cannot erase a possibly dispatched parent.
+        try:
+            dispatch_fence = _direct_fills_gaps._projection_begin(
+                broker,
+                "dispatch_unknown",
+                meta["symbol"],
+                {
+                    "request_key": routed_key,
+                    "local_seq": meta["local_seq"],
+                    "bt_ref": order.ref,
+                    "side": summary["side"],
+                    "size": str(summary["size"]),
+                    "price": None if summary["price"] is None else str(summary["price"]),
+                    "offset": summary["offset"],
+                },
+            )
+        except Exception:
+            return broker._direct_reject(order, "execution_dispatch_fence_unavailable")
     broker._direct_last_place_at = time.monotonic()  # return-gap quiet period
     try:
         outcome = broker._direct_api.make_order(
@@ -686,37 +724,90 @@ def _direct_dispatch(broker, order: Order, meta: Dict[str, Any]) -> Order:
             host_scope=broker._direct_uuid,
             request_summary=summary,
         )
-    except Exception as exc:  # admission / mapping refused before any send
+    except Exception as exc:
         code = getattr(exc, "code", None) or getattr(exc, "reason", None) or type(exc).__name__
+        if port.last_marker_id is None:
+            try:
+                candidates = [
+                    marker
+                    for marker in broker._direct_state.pending.active()
+                    if marker.get("operation") == "place"
+                    and marker.get("local_seq") == meta["local_seq"]
+                ]
+            except Exception:
+                return _direct_unclassified_dispatch(broker, order, meta, port, str(code))
+            if candidates:
+                port.last_marker_id = candidates[-1]["marker_id"]
+        if port.last_marker_id is not None or routed_key is not None:
+            return _direct_unclassified_dispatch(broker, order, meta, port, str(code))
+        # For direct writes the SDK's bound pre-dispatch port is required to
+        # commit before any provider write. No commit means no dispatch.
         return broker._direct_reject(order, f"direct_write_refused:{code}")
     if routed_key is not None:
-        routed = broker._direct_routed_place_outcome(order, meta, outcome)
+        from bt_api_py.direct_write import DirectWriteOutcome
+        from bt_api_py.execution_routing import ExecutionRoutingOutcome, ExecutionRoutingResult
+
+        if type(outcome) not in (DirectWriteOutcome, ExecutionRoutingResult):
+            return _direct_unclassified_dispatch(
+                broker, order, meta, port, "invalid_dispatch_result"
+            )
+        try:
+            routed = broker._direct_routed_place_outcome(order, meta, outcome)
+        except Exception as exc:
+            return _direct_unclassified_dispatch(broker, order, meta, port, type(exc).__name__)
         if routed is not None:
+            if outcome.outcome is ExecutionRoutingOutcome.EXECUTION_UNKNOWN:
+                broker._direct_blocked[meta["symbol"]] = "pending_unknown"
+            else:
+                try:
+                    _direct_fills_gaps._projection_end(broker, dispatch_fence)
+                except Exception as exc:
+                    return _direct_unclassified_dispatch(
+                        broker, order, meta, port, type(exc).__name__
+                    )
             return routed
-    meta["marker_id"] = outcome.marker_id
-    meta["identity"] = outcome.identity
-    if outcome.identity is not None:
-        fields = dict(outcome.identity.fields)
-        keys = identity_keys(fields, outcome.identity.client_order_id)
+    try:
+        marker_id = outcome.marker_id
+        identity = outcome.identity
+        sent = outcome.sent
+        error_code = outcome.error_code
+        fields = dict(identity.fields) if identity is not None else {}
+        keys = identity_keys(fields, identity.client_order_id) if identity is not None else []
+    except Exception as exc:
+        return _direct_unclassified_dispatch(broker, order, meta, port, type(exc).__name__)
+    if (port.last_marker_id is not None and marker_id != port.last_marker_id) or (
+        sent is True and not marker_id
+    ):
+        return _direct_unclassified_dispatch(
+            broker, order, meta, port, "dispatch_identity_unverified"
+        )
+    meta["marker_id"] = marker_id
+    meta["identity"] = identity
+    if identity is not None:
         broker._direct_index_order(keys, order.ref, fields.get("trading_day"))
         if fields.get("exchange_id"):
             broker._direct_symbol_venue.setdefault(meta["symbol"], str(fields["exchange_id"]))
-    if outcome.sent is True:
+    if dispatch_fence is not None and (marker_id is not None or sent is False):
+        try:
+            _direct_fills_gaps._projection_end(broker, dispatch_fence)
+        except Exception as exc:
+            return _direct_unclassified_dispatch(broker, order, meta, port, type(exc).__name__)
+    if sent is True:
         broker._direct_mark(meta, "DISPATCHED")
         order.submit(broker)
         broker.notify(order)
         return order
-    if outcome.sent is False:
+    if sent is False:
         broker._direct_mark(
             meta,
             "TERMINAL",
             final_status="not_sent",
-            resolution_evidence=str(outcome.error_code or "not_sent"),
+            resolution_evidence=str(error_code or "not_sent"),
         )
-        return broker._direct_reject(order, f"not_sent:{outcome.error_code}")
+        return broker._direct_reject(order, f"not_sent:{error_code}")
     # Unknown send outcome: keep the marker DISPATCHED (to be verified by
     # identity-matched returns or at restart) and block the instrument.
-    broker._direct_mark(meta, "DISPATCHED", send_outcome="unknown", error=str(outcome.error_code))
+    broker._direct_mark(meta, "DISPATCHED", send_outcome="unknown", error=str(error_code))
     broker._direct_blocked[meta["symbol"]] = "pending_unknown"
     meta["unknown"] = True
     order.addinfo(outcome_unknown=True)

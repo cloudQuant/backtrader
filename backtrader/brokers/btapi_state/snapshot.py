@@ -32,6 +32,7 @@ run in a live strategy directory from silently clobbering the live snapshot.
 from __future__ import annotations
 
 import math
+import json
 import os
 from typing import Any, Mapping, Optional
 
@@ -42,6 +43,8 @@ from bt_api_runtime.strategy_state._common import (
     is_text,
     is_trading_day,
     is_uuid4,
+    ensure_no_secret_keys,
+    json_safe_copy,
     utc_compact,
     utc_now_iso,
 )
@@ -102,6 +105,15 @@ class LegacyPositions(dict):
 _QTY_TOLERANCE = 1e-9
 
 
+def _finite_number(value: Any) -> bool:
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def _quantity(value: Any) -> bool:
     """Whole lots (int) or an exact fractional venue quantity (finite float >= 0)."""
     if is_strict_int(value, minimum=0):
@@ -132,7 +144,61 @@ def _side(value: Any, where: str) -> dict:
 # Host facts stored atomically with the positions (iteration 62 direct mode):
 # applied venue trade keys of the current trading day (fill de-duplication
 # across restarts) and the average open price of each side.
-_OPTIONAL_TOP_KEYS = frozenset({"applied_trades", "position_prices"})
+_OPTIONAL_TOP_KEYS = frozenset({"applied_trades", "position_prices", "projection_fences"})
+
+
+def _validate_fence_value(value: Any, depth: int = 0) -> None:
+    if depth > 8:
+        raise ValueError("projection_fences.depth")
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if not isinstance(key, str):
+                raise ValueError("projection_fences.identity")
+            _validate_fence_value(child, depth + 1)
+    elif isinstance(value, list):
+        for child in value:
+            _validate_fence_value(child, depth + 1)
+    elif (
+        value is None
+        or type(value) in (str, bool, int)
+        or (type(value) is float and math.isfinite(value))
+    ):
+        return
+    else:
+        raise ValueError("projection_fences.identity")
+
+
+def _validate_projection_fences(fences: Any) -> None:
+    if not isinstance(fences, dict) or len(fences) > 256:
+        raise ValueError("projection_fences")
+    for key, item in fences.items():
+        if not is_text(key, max_len=128) or not isinstance(item, dict):
+            raise ValueError("projection_fences.entry")
+        if set(item) != {"kind", "symbol", "identity", "phase"}:
+            raise ValueError("projection_fences.entry")
+        if item["kind"] not in (
+            "direct_trade",
+            "routed_delta",
+            "dispatch_unknown",
+            "strategy_graph_guard",
+        ):
+            raise ValueError("projection_fences.kind")
+        if item["phase"] != "IN_PROGRESS" or not is_text(item["symbol"], max_len=128):
+            raise ValueError("projection_fences.entry")
+        identity = item["identity"]
+        if not isinstance(identity, dict):
+            raise ValueError("projection_fences.identity")
+        _validate_fence_value(identity)
+        try:
+            ensure_no_secret_keys(identity, "projection_fences.identity")
+            json_safe_copy(identity, "projection_fences.identity")
+            if (
+                len(json.dumps(identity, ensure_ascii=False, allow_nan=False).encode("utf-8"))
+                > 8192
+            ):
+                raise ValueError("projection_fences.identity_size")
+        except LiveStateError:
+            raise ValueError("projection_fences.identity") from None
 
 
 def _normalize(raw: Any, *, writing: bool) -> dict:
@@ -150,6 +216,7 @@ def _normalize(raw: Any, *, writing: bool) -> dict:
     extra_keys = set(data) - _TOP_KEYS
     if not extra_keys <= _OPTIONAL_TOP_KEYS or not set(data) >= _TOP_KEYS:
         raise ValueError("unexpected_keys")
+    _validate_projection_fences(data.get("projection_fences", {}))
     applied = data.get("applied_trades", {})
     if not isinstance(applied, Mapping) or any(
         not is_trading_day(day)
@@ -160,10 +227,11 @@ def _normalize(raw: Any, *, writing: bool) -> dict:
         raise ValueError("applied_trades")
     prices = data.get("position_prices", {})
     if not isinstance(prices, Mapping) or any(
-        not isinstance(entry, Mapping)
+        not is_text(instrument, max_len=128)
+        or not isinstance(entry, Mapping)
         or set(entry) - {"long", "short"}
-        or any(type(value) not in (int, float) for value in entry.values())
-        for entry in prices.values()
+        or any(not _finite_number(value) for value in entry.values())
+        for instrument, entry in prices.items()
     ):
         raise ValueError("position_prices")
     mode = data["mode"]
@@ -198,9 +266,10 @@ def _normalize(raw: Any, *, writing: bool) -> dict:
         long_side = _side(entry["long"], f"{where}.long")
         short_side = _side(entry["short"], f"{where}.short")
         net = entry["net"]
-        if (type(net) not in (int, float) or isinstance(net, bool)) or abs(
-            net - (long_side["total"] - short_side["total"])
-        ) > _QTY_TOLERANCE:
+        if (
+            not _finite_number(net)
+            or abs(net - (long_side["total"] - short_side["total"])) > _QTY_TOLERANCE
+        ):
             raise ValueError(f"{where}.net")
         positions[instrument] = {"long": long_side, "short": short_side, "net": net}
     data["positions"] = positions

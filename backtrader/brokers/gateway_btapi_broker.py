@@ -439,7 +439,25 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_stream._gateway_position_view(self, data, side)
 
     def _gateway_submit_order(self, order):
+        if not self._is_market_data_only():
+            self._check_gateway_order_readiness(order)
         return _gateway_stream._gateway_submit_order(self, order)
+
+    def _check_gateway_order_readiness(self, order):
+        # The readiness contract is opt-in, or applies whenever a proof was
+        # supplied. Preserve the ordinary optional-component route otherwise.
+        if (
+            self._require_readiness_proof
+            or getattr(self.store, "gateway_readiness_proof", None) is not None
+        ):
+            offset = order.info.get("offset")
+            action = (
+                "close"
+                if offset in _CLOSE_OFFSETS or order.info.get("reduce_only") is True
+                else "open"
+            )
+            return self.check_gateway_dispatch_preconditions(action=action)
+        return None
 
     def _gateway_reservation_absent(self, binding, key):
         return _gateway_stream._gateway_reservation_absent(self, binding, key)
@@ -451,6 +469,11 @@ class GatewayBtApiBroker(BaseBtApiBroker):
         return _gateway_stream._gateway_finalize_rejection(self, binding, order, key, code, info)
 
     def _gateway_cancel_order(self, order):
+        if not self._is_market_data_only() and (
+            self._require_readiness_proof
+            or getattr(self.store, "gateway_readiness_proof", None) is not None
+        ):
+            self.check_gateway_dispatch_preconditions(action="cancel")
         return _gateway_stream._gateway_cancel_order(self, order)
 
     def _gateway_finalize_release(self, binding, order, key):

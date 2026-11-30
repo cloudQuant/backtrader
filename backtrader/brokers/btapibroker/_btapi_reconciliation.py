@@ -3,6 +3,7 @@
 SDK owns account and reconciliation facts; the mixin owns framework order,
 position and callback state projected into the running Broker.
 """
+
 from __future__ import annotations
 
 import collections
@@ -78,7 +79,7 @@ def _order_observation_parts(broker, observation):
 
 def _neutral_order_update(broker, observation):
     local_ref, client_order_id, intent_ref, data_name, record = _order_observation_parts(
-        observation
+        broker, observation
     )
     if client_order_id is None:
         return None
@@ -87,7 +88,7 @@ def _neutral_order_update(broker, observation):
     except ImportError:
         return None
     fields = neutral_reconciliation_order_fields(
-        record, read_value=_neutral_record_value, read_side=_neutral_side_value
+        record, read_value=_neutral_record_value, read_side=broker._neutral_side_value
     )
     if fields is None:
         return None
@@ -129,7 +130,7 @@ def _neutral_fill_update(broker, fill, local_ref, client_order_id, intent_ref, d
     except ImportError:
         return None
     fields = neutral_reconciliation_fill_fields(
-        fill, read_value=_neutral_record_value, read_side=_neutral_side_value
+        fill, read_value=_neutral_record_value, read_side=broker._neutral_side_value
     )
     if fields is None:
         return None
@@ -211,8 +212,12 @@ def _reconciliation_positions_match(broker, rows):
         }
 
     for key in set(expected) | set(local):
-        wanted = expected.get(key, (Decimal("0"), Decimal("0"), broker._position_quantity_units.get(key[0])))
-        actual = local.get(key, (Decimal("0"), Decimal("0"), broker._position_quantity_units.get(key[0])))
+        wanted = expected.get(
+            key, (Decimal("0"), Decimal("0"), broker._position_quantity_units.get(key[0]))
+        )
+        actual = local.get(
+            key, (Decimal("0"), Decimal("0"), broker._position_quantity_units.get(key[0]))
+        )
         if wanted[2] is None or actual[2] != wanted[2]:
             return False
         if not math.isclose(float(wanted[0]), float(actual[0]), rel_tol=1e-10, abs_tol=1e-10):
@@ -258,9 +263,9 @@ def _apply_neutral_reconciliation_records(broker, snapshot):
                 return False, "order_feed_binding_mismatch"
             elif update["side"] != ("buy" if order.isbuy() else "sell"):
                 return False, "order_side_mismatch"
-            elif broker._neutral_decimal(update["quantity"], positive=True) != broker._neutral_decimal(
-                abs(order.size), positive=True
-            ):
+            elif broker._neutral_decimal(
+                update["quantity"], positive=True
+            ) != broker._neutral_decimal(abs(order.size), positive=True):
                 return False, "order_quantity_mismatch"
         neutral_order_id = broker._neutral_record_value(order_record, "order_id")
         instrument_ref = broker._neutral_record_value(order_record, "instrument_ref")
@@ -288,16 +293,16 @@ def _apply_neutral_reconciliation_records(broker, snapshot):
         fill_order_id = broker._neutral_record_value(fill, "order_id")
         fill_instrument_ref = broker._neutral_record_value(fill, "instrument_ref")
         fill_key = (str(fill_instrument_ref or ""), str(fill_order_id or ""))
-        binding = (
-            order_bindings.get(fill_key)
-            if fill_order_id not in (None, "")
-            else None
-        )
+        binding = order_bindings.get(fill_key) if fill_order_id not in (None, "") else None
         if binding is None:
             return False, "fill_correlation_unresolved"
         fill_id = broker._neutral_record_value(fill, "fill_id")
-        fill_quantity = broker._neutral_decimal(broker._neutral_record_value(fill, "quantity"), positive=True)
-        fill_price = broker._neutral_decimal(broker._neutral_record_value(fill, "price"), positive=True)
+        fill_quantity = broker._neutral_decimal(
+            broker._neutral_record_value(fill, "quantity"), positive=True
+        )
+        fill_price = broker._neutral_decimal(
+            broker._neutral_record_value(fill, "price"), positive=True
+        )
         parent = binding["record"]
         if (
             type(fill_id) is not str
@@ -311,7 +316,8 @@ def _apply_neutral_reconciliation_records(broker, snapshot):
             != broker._neutral_record_value(parent, "instrument_ref")
             or broker._neutral_record_value(fill, "symbol")
             != broker._neutral_record_value(parent, "symbol")
-            or broker._neutral_record_value(fill, "side") != broker._neutral_record_value(parent, "side")
+            or broker._neutral_record_value(fill, "side")
+            != broker._neutral_record_value(parent, "side")
             or broker._neutral_record_value(fill, "quantity_unit")
             != broker._neutral_record_value(parent, "quantity_unit")
             or fill_quantity is None
@@ -408,15 +414,20 @@ def record_reconciliation(broker, snapshot):
 
     same_snapshot = (
         broker._execution_reconciliation_consistency_digest == consistency_digest
-        and broker._execution_reconciliation_round_event_epoch == broker._execution_reconciliation_event_epoch
+        and broker._execution_reconciliation_round_event_epoch
+        == broker._execution_reconciliation_event_epoch
     )
     if same_snapshot and broker._execution_reconciliation_snapshot_id == snapshot_id:
         broker._execution_reconciliation_reason = "reconciliation_snapshot_replayed"
         return broker.get_execution_reconciliation_state()
-    broker._execution_reconciliation_rounds = broker._execution_reconciliation_rounds + 1 if same_snapshot else 1
+    broker._execution_reconciliation_rounds = (
+        broker._execution_reconciliation_rounds + 1 if same_snapshot else 1
+    )
     broker._execution_reconciliation_consistency_digest = consistency_digest
     broker._execution_reconciliation_snapshot_id = snapshot_id
-    broker._execution_reconciliation_round_event_epoch = broker._execution_reconciliation_event_epoch
+    broker._execution_reconciliation_round_event_epoch = (
+        broker._execution_reconciliation_event_epoch
+    )
     broker._execution_reconciliation_reason = "awaiting_second_consistent_snapshot"
     if broker._execution_reconciliation_rounds < 2:
         return broker.get_execution_reconciliation_state()

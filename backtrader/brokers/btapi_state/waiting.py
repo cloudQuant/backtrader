@@ -212,6 +212,10 @@ def _check_target_session(value: Any, path: str) -> None:
         value["calendar_ref"], max_len=_CALENDAR_REF_MAX_LEN
     ):
         raise LiveStateCorrupt(path, "invalid_calendar_ref")
+    start = parse_aware_iso(value["continuous_start_utc"])
+    end = parse_aware_iso(value["session_end_utc"])
+    if not is_trading_day(value["trading_day"]) or start is None or end is None or start >= end:
+        raise LiveStateCorrupt(path, "invalid_target_session")
 
 
 def _check_stored(order: Any, path: str, *, terminal: bool) -> None:
@@ -221,8 +225,48 @@ def _check_stored(order: Any, path: str, *, terminal: bool) -> None:
         raise LiveStateCorrupt(path, "invalid_waiting_id")
     _check_target_session(order["target_session"], path)
     status = order["status"]
-    if status not in WAITING_STATUSES or (status in _TERMINAL) != terminal:
+    if (
+        type(status) is not str
+        or status not in WAITING_STATUSES
+        or (status in _TERMINAL) != terminal
+    ):
         raise LiveStateCorrupt(path, "invalid_waiting_status")
+    # Apply the same trading-field checks on read as on creation.  Older
+    # records without a calendar binding remain unbound; the temporary value
+    # below is used only for validation and is never written to the record.
+    candidate = {key: order[key] for key in _REQUIRED | _OPTIONAL}
+    candidate["status"] = "WAITING"
+    target = dict(candidate["target_session"])
+    target.setdefault("calendar_ref", "legacy-unbound-validation")
+    candidate["target_session"] = target
+    try:
+        normalize_waiting_order(candidate)
+        if (
+            parse_aware_iso(order["created_at_utc"]) is None
+            or parse_aware_iso(order["updated_at_utc"]) is None
+        ):
+            raise ValueError("timestamps")
+        if not isinstance(order["facts"], dict) or not isinstance(order["transitions"], list):
+            raise ValueError("state_facts")
+        json_safe_copy(order["facts"], "facts")
+        ensure_no_secret_keys(order["facts"], "facts")
+        if (
+            "taken_over_at_utc" in order["facts"]
+            and parse_aware_iso(order["facts"]["taken_over_at_utc"]) is None
+        ):
+            raise ValueError("taken_over_at_utc")
+        for transition in order["transitions"]:
+            if (
+                not isinstance(transition, dict)
+                or set(transition) != {"from", "to", "at_utc"}
+                or type(transition["from"]) is not str
+                or type(transition["to"]) is not str
+                or transition["to"] not in _TRANSITIONS.get(transition["from"], ())
+                or parse_aware_iso(transition["at_utc"]) is None
+            ):
+                raise ValueError("transitions")
+    except (LiveStateError, TypeError, ValueError, OverflowError):
+        raise LiveStateCorrupt(path, "invalid_waiting_order") from None
 
 
 def validate_waiting_state(raw: Any, path: str, strategy_uuid: Optional[str]) -> dict:
@@ -541,9 +585,21 @@ class WaitingOrderStore:
             )
             return
         state["version"] = WAITING_VERSION
-        overflow = len(state["history"]) - self.history_limit
-        if overflow > 0:
-            del state["history"][:overflow]
+        # Notices remain durable until explicitly taken over, even when they
+        # exceed the ordinary history bound.
+        history = state["history"]
+        ordinary = [
+            item
+            for item in history
+            if not (
+                item["status"] == "REJECTED"
+                and item["facts"].get("reason") == "restart_not_found_at_venue"
+                and not item["facts"].get("taken_over_at_utc")
+            )
+        ]
+        remove = {id(item) for item in ordinary[: -self.history_limit]}
+        if remove:
+            history[:] = [item for item in history if id(item) not in remove]
         atomic_write_json(self.paths.waiting, state)
 
     # -- D67-17 migration ---------------------------------------------------

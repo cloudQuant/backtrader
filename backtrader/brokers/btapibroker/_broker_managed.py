@@ -105,9 +105,8 @@ def _apply_managed_submit_projection(broker, order, response):
     order.accept(broker)
     broker.notify(order)
     if (
-        response.get("filled") is not None
-        and response.get("managed_execution_replayed") is not True
-    ):
+        response.get("filled") is not None or response.get("status") in {"canceled", "completed"}
+    ) and response.get("managed_execution_replayed") is not True:
         broker._apply_managed_record(order, response)
         order.addinfo(
             service_refresh_applied=(
@@ -359,10 +358,9 @@ def _apply_managed_record(broker, order, projection):
 
     Only for a live managed route without the recovery journal (the
     recovery variant keeps its own receipts). The execution owner's
-    durable record is the authority for its managed order: a cumulative
-    fill is booked once through the cumulative-checkpoint rule (an
-    unpriced or fee-less fill is not booked; no fill is invented), and a
-    definite terminal state ends the order with the recorded fill size.
+    durable record is the authority for its managed order's terminal target.
+    A cumulative amount has no fill identities and therefore never creates
+    a framework fill. Correlated individual fills must cover that target.
     """
     if (
         projection.get("kind") != "service_execution_record"
@@ -372,11 +370,109 @@ def _apply_managed_record(broker, order, projection):
     ):
         return False
     status = projection.get("status")
-    if projection.get("filled") is not None:
+    if broker._order_info_get(order, "managed_terminal_target") is not None and status not in {
+        "canceled",
+        "completed",
+    }:
+        # A later or replayed nonterminal view cannot revoke an observed
+        # terminal target or clear its pending-fill fence.
+        order.addinfo(
+            execution_unknown=True,
+            execution_unknown_from_cancel_only=False,
+            error_code="managed_terminal_regressed",
+        )
+        broker._begin_execution_reconciliation("managed_terminal_regressed")
+        broker.notify(order)
+        broker._request_order_reconcile(order)
+        return True
+    if status in {"canceled", "completed"}:
+        filled = broker._neutral_decimal(projection.get("filled"))
+        expected_intent = broker._order_info_get(order, "managed_intent_id")
+        intent = projection.get("managed_intent_id")
+        provider_order_id = projection.get("external_order_id")
+        bound_order_id = broker._order_info_get(order, "external_order_id")
+        revision = projection.get("service_record_revision")
+        price = broker._neutral_decimal(projection.get("avg_price") or projection.get("price"))
+        fee = broker._neutral_decimal(projection.get("cumulative_commission"))
+        currency = projection.get("fee_currency")
+        target = {
+            "status": status,
+            "filled": projection.get("filled"),
+            "average_price": projection.get("avg_price") or projection.get("price"),
+            "cumulative_commission": projection.get("cumulative_commission"),
+            "fee_currency": currency,
+            "intent_id": intent,
+            "provider_order_id": provider_order_id,
+            "revision": revision,
+        }
+        prior = broker._order_info_get(order, "managed_terminal_target")
+        if (
+            isinstance(prior, Mapping)
+            and type(prior.get("revision")) is int
+            and type(revision) is int
+        ):
+            if revision < prior["revision"]:
+                return True
+            if revision == prior["revision"] and target != prior:
+                order.addinfo(
+                    execution_unknown=True,
+                    execution_unknown_from_cancel_only=False,
+                    error_code="managed_terminal_revision_conflict",
+                )
+                broker._begin_execution_reconciliation("managed_terminal_revision_conflict")
+                broker.notify(order)
+                broker._request_order_reconcile(order)
+                return True
+        order.addinfo(managed_terminal_target=target)
+        total = broker._neutral_decimal(abs(float(order.size or 0.0)))
+        complete = (
+            projection.get("terminal_confirmed") is True
+            and type(intent) is str
+            and bool(intent)
+            and intent == expected_intent
+            and type(provider_order_id) is str
+            and bool(provider_order_id)
+            and provider_order_id == provider_order_id.strip()
+            and bound_order_id in (None, provider_order_id)
+            and type(revision) is int
+            and revision >= 0
+            and filled is not None
+            and filled >= 0
+            and total is not None
+            and filled <= total
+            and not (status == "canceled" and filled >= total and total > 0)
+            and (
+                filled == 0
+                or (
+                    price is not None
+                    and price > 0
+                    and (
+                        currency is None
+                        or (
+                            type(currency) is str
+                            and bool(currency)
+                            and currency == currency.strip()
+                            and fee is not None
+                        )
+                    )
+                )
+            )
+        )
+        if not complete:
+            order.addinfo(
+                execution_unknown=True,
+                execution_unknown_from_cancel_only=False,
+                execution_pending_trades=True,
+                error_code="managed_terminal_evidence_incomplete",
+            )
+            broker._begin_execution_reconciliation("managed_terminal_evidence_incomplete")
+            broker.notify(order)
+            broker._request_order_reconcile(order)
+            return True
         update = {
             "kind": "order",
-            "execution_source": "cumulative",
             "status": status,
+            "terminal_confirmed": True,
             "filled_quantity": projection.get("filled"),
             "average_price": projection.get("avg_price") or projection.get("price"),
             "cumulative_commission": projection.get("cumulative_commission"),
@@ -389,7 +485,17 @@ def _apply_managed_record(broker, order, projection):
                 "quantity_unit"
             ),
         }
-        broker._apply_trade_from_order_update(order, update, managed_route=True)
+        result = broker._apply_order_update(update)
+        if result == "pending_fills":
+            broker._request_order_reconcile(order)
+        return True
+    if projection.get("filled") is not None:
+        # Aggregate snapshots report progress, not individual executions.
+        update = dict(projection)
+        update.update(
+            bt_order_ref=getattr(order, "ref", None), data_name=broker._position_key(order.data)
+        )
+        broker._apply_order_update(update)
         return True
     if status in {"rejected", "canceled", "expired"}:
         update = dict(projection)

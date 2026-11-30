@@ -1,0 +1,45 @@
+{
+  "group": "direct",
+  "files": [
+    "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+    "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+    "backtrader/brokers/btapibroker/_direct_fills_gaps.py",
+    "backtrader/brokers/btapibroker/_direct_recovery.py",
+    "backtrader/brokers/btapibroker/_direct_stop.py",
+    "backtrader/brokers/btapibroker/_direct_waiting.py",
+    "tests/iteration78/test_direct_iteration78.py",
+    "tests/unit/brokers/direct/_fakes.py",
+    "tests/unit/brokers/direct/test_direct_waiting_orders.py",
+    "tests/unit/brokers/direct/test_direct_execution_routing.py",
+    "tests/unit/brokers/direct/test_direct_execution_routing_apply.py",
+    "backtrader/brokers/direct_btapi_broker.py",
+    "backtrader/brokers/btapi_state/snapshot.py",
+    "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+    "backtrader/brokers/btapibroker/_broker_projection.py"
+  ],
+  "findings": {
+    "F78-08": "Removed unused bind_time_helpers (other mypy issue handled by broker owner). Fixed-version mypy pending.",
+    "F78-21": "Count active unrepresented restored markers, cover missing feed, missing first bar and next; avoid counting already reported unknown markers twice.",
+    "F78-22": "Store stop exceptions, FAIL, INCOMPLETE and unproven closure reflected in status, preserve other unresolved facts.",
+    "F78-68": "Same-process direct/routed recovery for verified pre/post projection failure under same Order/Feed/owner/ACTIVE journal generation, and retry of failed Trade journal write. Verified quicknotify and at-least-once stable ID, negative drift. Persistent snapshot fence and per-symbol restart graph guard fail closed across restart; actual strategy/order/trade graph restoration missing, F78-68 OPEN.",
+    "F78-69": "Client-only unknown send remains UNKNOWN when absent or terminal unprojectable, diagnostic Store notification; known working match restores without resend; delayed weak-identity observation remains UNKNOWN.",
+    "F78-161/163": "Invalid waiting side rejected; DISPATCHING with missing marker is blocked and kept, no auto retry; coordinated with state owner.",
+    "I78-194 dispatch": "After committed marker or routed call, exceptions/malformed receipts remain UNKNOWN; direct no committed marker may still be refused; routed dispatch is fenced before SDK call.",
+    "economic_status": "Trade journal retains version 1 availability and projects unknown financial values as None, with actual SQLite replay tests."
+  },
+  "validation": {
+    "direct-full": "471 passed, 1 warning before final small safety changes; /tmp/iteration78-implementation/direct-final.log",
+    "direct-focused": "See /tmp/iteration78-implementation/direct-last2.log",
+    "ruff": "See /tmp/iteration78-implementation/direct-ruff-final.log; fixed-version mypy and full acceptance NOT_RUN",
+    "final": "135 passed, 1 asyncio config warning: /tmp/iteration78-implementation/direct-final-review.log; Ruff 0.16.2 target files pass: direct-final-ruff.log; Black 26.1.0 target files unchanged: direct-black-frozen.log."
+  },
+  "limitations": [
+    "Cross-process complete Strategy/Order/Trade graph recovery and controlled guard clearing not implemented. Restart guard deliberately blocks writes after a bound fill; fail-closed is not recovery or acceptance.",
+    "Same-process recovery only supports verified original in-memory binding and phase; ambiguous stages refuse recovery, UNKNOWN marker still needs independent resolution.",
+    "Journal write failure leaves global _trading_enabled disabled even after controlled journal retry; no automatic re-enable.",
+    "Unbound normal Direct path retains legacy behavior; bound journal adds durable graph restart guards.",
+    "Per-fill snapshots add disk writes; performance not benchmarked.",
+    "Diagnostics use best-effort Store notifications; receipt not durable by itself.",
+    "pytest plugin autoload disabled (asyncio config warning). Windows, SimNow, release package and global suite not run."
+  ]
+}

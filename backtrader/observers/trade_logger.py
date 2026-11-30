@@ -34,6 +34,7 @@ import json
 import logging
 import math
 import os
+import stat
 import sys
 import time
 import types
@@ -202,7 +203,9 @@ def _get_ignored_framework_descriptor_ids():
         _IGNORED_FRAMEWORK_STRATEGY_LOADED = True
 
     _IGNORED_FRAMEWORK_DESCRIPTOR_REFS = tuple(refs)
-    _IGNORED_FRAMEWORK_DESCRIPTOR_IDS = frozenset(id(obj) for obj in _IGNORED_FRAMEWORK_DESCRIPTOR_REFS)
+    _IGNORED_FRAMEWORK_DESCRIPTOR_IDS = frozenset(
+        id(obj) for obj in _IGNORED_FRAMEWORK_DESCRIPTOR_REFS
+    )
     return _IGNORED_FRAMEWORK_DESCRIPTOR_IDS
 
 
@@ -1042,10 +1045,7 @@ class TradeLogger(Observer):
 
         snapshot_path = os.path.join(self.p.log_dir, filename)
         try:
-            with open(snapshot_path, "w", encoding="utf-8") as handle:
-                yaml.dump(
-                    snapshot, handle, allow_unicode=True, default_flow_style=False, sort_keys=False
-                )
+            self._write_unowned_snapshot(snapshot_path, snapshot)
         except Exception as exc:
             logger.debug("Failed to save startup position snapshot: %s", exc)
             if self.p.log_to_console:
@@ -2981,8 +2981,10 @@ class TradeLogger(Observer):
         if cached is not None and cached[0] == key:
             return cached[1]
         try:
-            size = (owner.get_strategy_position(data, side="long").size
-                    - owner.get_strategy_position(data, side="short").size)
+            size = (
+                owner.get_strategy_position(data, side="long").size
+                - owner.get_strategy_position(data, side="short").size
+            )
             position = Position(size=size, price=float("nan") if size else 0.0)
             self._gateway_position_unavailable = None
         except RuntimeError as exc:
@@ -2992,7 +2994,9 @@ class TradeLogger(Observer):
                 self._gateway_position_unavailable = reason
                 logger.warning(
                     "[TradeLogger] strategy position unavailable in Gateway mode (%s); "
-                    "position rows are skipped until it can be read", reason)
+                    "position rows are skipped until it can be read",
+                    reason,
+                )
         self._gateway_position_read = (key, position)
         return position
 
@@ -3038,6 +3042,7 @@ class TradeLogger(Observer):
 
             # File logging
             if self._position_logger:
+
                 def text_line_factory(
                     log_data=log_data,
                     data_name=data_name,
@@ -3082,6 +3087,7 @@ class TradeLogger(Observer):
 
         # File logging
         if self._indicator_logger:
+
             def text_line_factory(log_data=log_data, indicators_data=indicators_data):
                 indicator_str = " | ".join(
                     f"{k}={v:.4f}"
@@ -3296,9 +3302,7 @@ class TradeLogger(Observer):
                             valid = False
                             break
                         full_name = (
-                            f"{ind_name}_{line_name}"
-                            if line_name != ind_name_lower
-                            else ind_name
+                            f"{ind_name}_{line_name}" if line_name != ind_name_lower else ind_name
                         )
                         specs.append((desc.line, line_name, full_name))
                     line_specs = tuple(specs) if valid else False
@@ -3394,56 +3398,73 @@ class TradeLogger(Observer):
                 }
 
         snapshot_path = os.path.join(self.p.log_dir, self.p.snapshot_file)
-        if self._snapshot_owned_by_live_state(snapshot_path):
-            return
         try:
-            with open(snapshot_path, "w", encoding="utf-8") as f:
-                yaml.dump(
-                    snapshot, f, allow_unicode=True, default_flow_style=False, sort_keys=False
-                )
+            self._write_unowned_snapshot(snapshot_path, snapshot)
         except Exception as e:
             logger.debug("Failed to save position snapshot: %s", e)
             if self.p.log_to_console:
                 logger.warning(f"[TradeLogger] Failed to save position snapshot: {e}")
 
     def _snapshot_owned_by_live_state(self, snapshot_path):
-        """Never overwrite a direct-mode live_state snapshot (iteration 62).
+        """Conservatively detect files this observer must never overwrite.
 
-        In BT direct mode ``logs/current_position.yaml`` is the versioned
-        reconciliation entry written atomically by the Broker with each fill.
-        A TradeLogger whose ``log_dir`` points at that ``logs/`` directory keeps
-        its human-readable logs but leaves that file alone.  Decided once per
-        path and run.
+        Ownership may change after observer startup, so no decision is cached.
+        An unreadable or unrecognized file does not authorize a write.
         """
-        cache = getattr(self, "_live_state_snapshot_guard", None)
-        if cache is None:
-            cache = self._live_state_snapshot_guard = {}
-        if snapshot_path in cache:
-            return cache[snapshot_path]
-        owned = False
-        head = ""
         try:
             with open(snapshot_path, "r", encoding="utf-8") as handle:
-                head = handle.read()
-            parsed = yaml.safe_load(head) if head else None
-            owned = (
-                isinstance(parsed, dict)
-                and parsed.get("version") == 2
-                and "strategy_uuid" in parsed
-                and parsed.get("mode") in ("live", "backtest")
-            )
+                return not self._is_logger_snapshot(yaml.safe_load(handle))
         except FileNotFoundError:
-            owned = False
+            return False
         except Exception:
-            # Unreadable content: skip only when it clearly is a live_state file.
-            owned = "strategy_uuid:" in head and "version: 2" in head
-        if owned:
-            logger.warning(
-                "[TradeLogger] %s is a live_state reconciliation snapshot; not overwritten",
-                snapshot_path,
-            )
-        cache[snapshot_path] = owned
-        return owned
+            return True
+
+    @staticmethod
+    def _is_logger_snapshot(value):
+        return (
+            isinstance(value, dict)
+            and "version" not in value
+            and "strategy_uuid" not in value
+            and isinstance(value.get("datetime"), str)
+            and isinstance(value.get("strategy"), str)
+            and isinstance(value.get("positions"), dict)
+        )
+
+    def _write_unowned_snapshot(self, snapshot_path, snapshot):
+        """Write only a newly created file or a verified logger snapshot.
+
+        Validation and writing use the *same* open inode.  If the Runtime
+        atomically replaces the pathname after validation, this observer can
+        only write the old, unlinked inode, never the Runtime's new snapshot.
+        """
+        text = yaml.dump(snapshot, allow_unicode=True, default_flow_style=False, sort_keys=False)
+        flags = os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
+        try:
+            fd = os.open(snapshot_path, flags | os.O_CREAT | os.O_EXCL, 0o600)
+            created = True
+        except FileExistsError:
+            fd = os.open(snapshot_path, flags)
+            created = False
+        with os.fdopen(fd, "r+", encoding="utf-8") as handle:
+            opened = os.fstat(handle.fileno())
+            named = os.lstat(snapshot_path)
+            if (
+                not stat.S_ISREG(opened.st_mode)
+                or stat.S_ISLNK(named.st_mode)
+                or (opened.st_dev, opened.st_ino) != (named.st_dev, named.st_ino)
+            ):
+                return False
+            if not created:
+                try:
+                    existing = yaml.safe_load(handle)
+                except Exception:
+                    return False
+                if not self._is_logger_snapshot(existing):
+                    return False
+            handle.seek(0)
+            handle.write(text)
+            handle.truncate()
+        return True
 
     def _format_order(self, order):
         """Format order data for logging."""
@@ -3459,7 +3480,11 @@ class TradeLogger(Observer):
             "executed_price": order.executed.price if order.executed.size else None,
             "executed_size": order.executed.size,
             "executed_value": order.executed.value,
-            "commission": order.executed.comm,
+            "commission": (
+                None
+                if self._safe_order_info(order, "execution_commission_unavailable", False)
+                else order.executed.comm
+            ),
             "data_name": getattr(data, "_name", None) if data is not None else None,
             "strategy_name": self._get_strategy_name(),
             "external_order_id": self._safe_order_info(order, "external_order_id"),
@@ -3480,6 +3505,9 @@ class TradeLogger(Observer):
 
     def _format_trade(self, trade):
         """Format trade data for logging."""
+        from ..utils.trade_economics import availability
+
+        commission_available, pnl_available = availability(trade)
         log_time = self._log_time_str()
         event_time, dtopen, dtclose = self._trade_time_fields(trade, log_time)
         return {
@@ -3492,9 +3520,9 @@ class TradeLogger(Observer):
             "size": trade.size,
             "price": trade.price,
             "value": trade.value,
-            "pnl": trade.pnl,
-            "pnlcomm": trade.pnlcomm,
-            "commission": trade.commission,
+            "pnl": trade.pnl if pnl_available else None,
+            "pnlcomm": trade.pnlcomm if pnl_available and commission_available else None,
+            "commission": trade.commission if commission_available else None,
             "isclosed": trade.isclosed,
             "isopen": trade.isopen,
             "baropen": trade.baropen,
@@ -3505,6 +3533,20 @@ class TradeLogger(Observer):
 
     def _format_trade_text(self, trade):
         """Format trade data as text."""
+        from ..utils.trade_economics import availability
+
+        commission_available, pnl_available = availability(trade)
+        commission = (
+            f"{trade.commission:.4f}"
+            if commission_available and trade.commission is not None
+            else "unknown"
+        )
+        pnl = f"{trade.pnl:.2f}" if pnl_available and trade.pnl is not None else "unknown"
+        pnlcomm = (
+            f"{trade.pnlcomm:.2f}"
+            if commission_available and pnl_available and trade.pnlcomm is not None
+            else "unknown"
+        )
         status = "CLOSED" if trade.isclosed else ("OPEN" if trade.isopen else "UPDATE")
         log_time = self._log_time_str()
         event_time, dtopen, dtclose = self._trade_time_fields(trade, log_time)
@@ -3513,7 +3555,7 @@ class TradeLogger(Observer):
             f"datetime={event_time} | dtopen={dtopen or ''} | "
             f"dtclose={dtclose or ''} | ref={trade.ref} | data={trade.data._name} | "
             f"size={trade.size} | price={trade.price:.4f} | value={trade.value:.4f} | "
-            f"commission={trade.commission:.4f} | pnl={trade.pnl:.2f} | pnlcomm={trade.pnlcomm:.2f}"
+            f"commission={commission} | pnl={pnl} | pnlcomm={pnlcomm}"
         )
 
     def _insert_order_mysql(self, log_data):
