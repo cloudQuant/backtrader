@@ -9,7 +9,8 @@
     "F78-155": "strategy instances taken from cerebro.run, benchmark failures propagate before summary/save",
     "F78-156": "three timing repetitions per thread count, compare means with measured one-thread baseline",
     "F78-157": "same selected manifest/calendar/assets hash verified before and after every ordinary and mode-pair run and at end; failures invalidate result",
-    "F78-158": "recursive current tree discovery with unique deterministic IDs, class methods, pytest fixture and parameter execution, no candidates/failures exit nonzero"
+    "F78-158": "recursive current tree discovery with unique deterministic IDs, class methods, pytest fixture and parameter execution, no candidates/failures exit nonzero",
+    "I78-194-legacy-crypto-log": "Removed exchange_params and crypto_store.kwargs printing; module fails before imports or account configuration since historical crypto interfaces are retired."
   },
   "changed_files": [
     "tools/doc_coverage_scanner.py",
@@ -19,7 +20,9 @@
     "tools/performance_bottleneck_analyzer.py",
     "scripts/benchmark_factor_research_pair.py",
     "scripts/profile_performance.py",
-    "tests/iteration78/test_tools_regressions.py"
+    "tests/iteration78/test_tools_regressions.py",
+    "tools/crypto_tests/test_buy_sell_order_strategy.py",
+    "tests/iteration78/test_tools_legacy_crypto_security.py"
   ],
   "checks": [
     {
@@ -35,6 +38,11 @@
     {
       "command": "git diff --check on owned product files",
       "result": "exit 0"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_tools_legacy_crypto_security.py",
+      "result": "2 passed, 1 warning",
+      "log": "/tmp/iteration78-implementation/tools-crypto-security.log"
     }
   ],
   "limitations": [
@@ -43,6 +51,7 @@
     "Profiler selects the first discovered pytest entry per file (all parameter instances of that entry run); dynamically generated tests are not discovered by static AST.",
     "The input-drift test stubs expensive benchmark workers and report validation; a full formal real dataset pair was not run.",
     "The profiler fixture test uses an isolated synthetic subprocess and disables plugin autoload; actual suite may require explicit optional plugins.",
-    "The old IBStore contention tool dependencies are not fully exercised; deterministic injected timing tests cover comparison logic only."
+    "The old IBStore contention tool dependencies are not fully exercised; deterministic injected timing tests cover comparison logic only.",
+    "Historical crypto script deliberately refuses import/execution before imports and credentials; no attempt to reconnect or migrate to the current API was made."
   ]
 }

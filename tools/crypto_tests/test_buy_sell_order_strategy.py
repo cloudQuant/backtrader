@@ -2,7 +2,19 @@
 
 This module tests order placement and cancellation functionality with
 various crypto exchanges (Binance, OKX) using live trading connections.
+
+Historical example only: the CryptoBroker/CryptoFeed/CryptoStore interfaces
+were retired, and this script has not been migrated to the current live API.
 """
+
+# Refuse before optional imports or reading any account configuration. This
+# example must be migrated and independently verified before it can trade again.
+raise RuntimeError(
+    "This historical crypto example is disabled: its CryptoBroker, CryptoFeed "
+    "and CryptoStore interfaces were retired. Migrate to the current live API "
+    "before using it."
+)
+
 import json
 from datetime import UTC, datetime, timedelta
 
@@ -47,6 +59,7 @@ class TestStrategy(bt.BtApiStrategy):
     This strategy tests basic order execution by placing limit orders
     and immediately cancelling them upon acceptance.
     """
+
     params = (("period", 22), ("log_file_name", "buy_sell_cancel_order.log"))
 
     def __init__(self):
@@ -234,9 +247,7 @@ def test_okx_buy_and_sell():
             "passphrase": account_config_data["okx"]["passphrase"],
         }
     }
-    print(exchange_params)
     crypto_store = CryptoStore(exchange_params, debug=True)
-    print(crypto_store.kwargs)
     fromdate, todate = get_from_time_and_end_time()
     data3 = crypto_store.getdata(
         store=crypto_store,
