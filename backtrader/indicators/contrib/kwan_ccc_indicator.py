@@ -54,6 +54,11 @@ class KwanCccIndicator(Indicator):
         self._raw_buf = []
         self._smooth_prev = None
         self._smooth_buf = []
+        self._state_bar = None
+        self._state_before_bar = None
+
+    def prenext(self):
+        self.next()
 
     def _select_price(self, mode):
         mode = str(mode).upper()
@@ -140,6 +145,15 @@ class KwanCccIndicator(Indicator):
 
     def next(self):
         """Compute the Kwan CCC metric and directional momentum flags on each bar."""
+        buffers = (self._adl_buf, self._chaikin_buf, self._cci_price_buf,
+                   self._momentum_price_buf, self._raw_buf, self._smooth_buf)
+        if self._state_bar == len(self.data):
+            lengths, self._smooth_prev = self._state_before_bar
+            for buf, length in zip(buffers, lengths):
+                del buf[length:]
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = ([len(buf) for buf in buffers], self._smooth_prev)
         high = float(self.data.high[0])
         low = float(self.data.low[0])
         close = float(self.data.close[0])
@@ -152,23 +166,22 @@ class KwanCccIndicator(Indicator):
         adl_prev = self._adl_buf[-1] if self._adl_buf else 0.0
         adl = adl_prev + mf_mult * volume
         self._adl_buf.append(adl)
+        self._cci_price_buf.append(self._select_price(self.p.cci_price))
+        self._momentum_price_buf.append(self._select_price(self.p.momentum_price))
 
         chaikin_fast = self._ma(self._adl_buf, int(self.p.fast_ma_period), self.p.ma_method)
         chaikin_slow = self._ma(self._adl_buf, int(self.p.slow_ma_period), self.p.ma_method)
         if chaikin_fast is None or chaikin_slow is None:
-            self.lines.kwan[0] = 0.0
+            self.lines.kwan[0] = float("nan")
             self.lines.direction[0] = 1.0
             return
         chaikin = chaikin_fast - chaikin_slow
         self._chaikin_buf.append(chaikin)
 
-        self._cci_price_buf.append(self._select_price(self.p.cci_price))
-        self._momentum_price_buf.append(self._select_price(self.p.momentum_price))
-
         cci = self._calc_cci()
         momentum = self._calc_momentum()
         if cci is None or momentum is None:
-            self.lines.kwan[0] = 0.0
+            self.lines.kwan[0] = float("nan")
             self.lines.direction[0] = 1.0
             return
 
@@ -177,6 +190,11 @@ class KwanCccIndicator(Indicator):
         else:
             raw_value = chaikin * cci / momentum
         self._raw_buf.append(raw_value)
+
+        if str(self.p.xma_method).upper() in ("MODE_SMA_", "SMA") and len(self._raw_buf) < max(1, int(self.p.x_length)):
+            self.lines.kwan[0] = float("nan")
+            self.lines.direction[0] = 1.0
+            return
 
         smooth = self._smooth_value(raw_value)
         self._smooth_buf.append(smooth)

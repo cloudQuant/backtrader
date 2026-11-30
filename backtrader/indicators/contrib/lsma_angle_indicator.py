@@ -54,7 +54,8 @@ class LsmaAngleIndicator(Indicator):
         denominator = sum((xi - x_mean) ** 2 for xi in x)
         slope = numerator / denominator if denominator else 0.0
         intercept = y_mean - slope * x_mean
-        return intercept + slope * (period - 1)
+        # x=0 is the newest observation; the fitted intercept is its endpoint.
+        return intercept
 
     def _ensure_factor(self):
         if self._m_factor is not None:

@@ -48,11 +48,17 @@ class KwanRdpIndicator(Indicator):
         self._high_buf = []
         self._low_buf = []
         self._close_buf = []
+        self._momentum_price_buf = []
         self._typical_buf = []
         self._money_flow_buf = []
         self._raw_buf = []
         self._smooth_prev = None
         self._smooth_buf = []
+        self._state_bar = None
+        self._state_before_bar = None
+
+    def prenext(self):
+        self.next()
 
     def _select_price(self, mode):
         """Return the selected price value (open/high/low/median/typical/weighted/close)."""
@@ -118,10 +124,10 @@ class KwanRdpIndicator(Indicator):
     def _calc_momentum(self):
         """Compute momentum as percentage change of selected price over period."""
         p = int(self.p.momentum_period)
-        if len(self._close_buf) <= p:
+        if len(self._momentum_price_buf) <= p:
             return None
-        prev_price = self._close_buf[-(p + 1)]
-        curr_price = self._select_price(self.p.momentum_price)
+        prev_price = self._momentum_price_buf[-(p + 1)]
+        curr_price = self._momentum_price_buf[-1]
         if prev_price == 0:
             return None
         return 100.0 * curr_price / prev_price
@@ -149,6 +155,15 @@ class KwanRdpIndicator(Indicator):
 
     def next(self):
         """Compute Kwan RDP indicator: composite of DeMarker * MFI / momentum, smoothed."""
+        buffers = (self._high_buf, self._low_buf, self._close_buf, self._momentum_price_buf,
+                   self._typical_buf, self._money_flow_buf, self._raw_buf, self._smooth_buf)
+        if self._state_bar == len(self.data):
+            lengths, self._smooth_prev = self._state_before_bar
+            for buf, length in zip(buffers, lengths):
+                del buf[length:]
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = ([len(buf) for buf in buffers], self._smooth_prev)
         high = float(self.data.high[0])
         low = float(self.data.low[0])
         close = float(self.data.close[0])
@@ -157,6 +172,7 @@ class KwanRdpIndicator(Indicator):
         self._high_buf.append(high)
         self._low_buf.append(low)
         self._close_buf.append(close)
+        self._momentum_price_buf.append(self._select_price(self.p.momentum_price))
         typical = (high + low + close) / 3.0
         self._typical_buf.append(typical)
         self._money_flow_buf.append(typical * volume)

@@ -653,11 +653,11 @@ class OrderBase:
         )
 
         # Adjust price in case a trailing limit is wished
-        # If execution type is trailing stop, price needs adjustment. Limit offset equals created price minus created limit price
+        # If execution type is trailing stop, preserve limit price minus stop price.
         # Price equals order creation price, reset created order price to infinity for buy orders, negative infinity for sell orders
         # Then adjust price; if not trailing stop type, limit offset is 0
         if self.exectype in [OrderBase.StopTrail, OrderBase.StopTrailLimit]:
-            self._limitoffset = self.created.price - self.created.pricelimit
+            self._limitoffset = self.created.pricelimit - self.created.price
             price = self.created.price
             self.created.price = float("inf" * self.isbuy() or "-inf")
             self.trailadjust(price)

@@ -1,0 +1,44 @@
+{
+  "group": "contrib1",
+  "status": "implementation_complete_targeted_tests_pass",
+  "findings": {
+    "F78-48": "KAMA starts from first finite price; missing history holds prior output until full window returns, same once/next.",
+    "F78-49": "Both Brake variants emit sell on long-to-short and buy on short-to-long; pre-bar state restored on revisions.",
+    "F78-50": "MA crossing is mandatory regardless of RSI filter.",
+    "F78-51": "CCC samples all dependencies during warmup; no-value is NaN; SMA waits until full smoothing window; replay restores pre-bar state.",
+    "F78-52": "LSMA returns fitted current endpoint (x=0).",
+    "F78-53": "BrainTrend2 and double LWMA collect state in prenext and restore pre-bar windows on revision.",
+    "F78-54": "RDP momentum uses same selected price for prior/current values and restores pre-bar state on revision.",
+    "F78-55": "ASCtrend uses bounded WPR histories and compressed last extremes, avoiding absolute deque indexing and preserving historical scan semantics.",
+    "F78-56": "EFDistance binds selected line in initialization and reads offsets from bound line."
+  },
+  "files": [
+    "backtrader/indicators/contrib/kama_indicator.py",
+    "backtrader/indicators/contrib/brake_parb_indicator.py",
+    "backtrader/indicators/contrib/shared_strategy_indicators.py",
+    "backtrader/indicators/contrib/stalin_indicator.py",
+    "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+    "backtrader/indicators/contrib/lsma_angle_indicator.py",
+    "backtrader/indicators/contrib/brain_trend2_indicator.py",
+    "backtrader/indicators/contrib/kwan_rdp_indicator.py",
+    "backtrader/indicators/contrib/as_ctrend_indicator.py",
+    "backtrader/indicators/contrib/ef_distance_indicator.py",
+    "tests/iteration78/test_contrib1.py"
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_contrib1.py",
+      "result": "34 passed; plugin autoload disabled; warning unknown asyncio config option; test log /tmp/iteration78-implementation/contrib1-test.log"
+    },
+    {
+      "command": "git --no-pager diff --check -- [10 owned source paths]",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "Replay checked by repeated same-bar and direct bar revisions, not actual live/replay feed session.",
+    "Related strategy full regressions, complete project test suite, performance, multi-platform and release acceptance not run.",
+    "Functional strategy numerical baselines may intentionally change due signal and warmup corrections; not blindly updated.",
+    "F78-51 SMA smoothing now waits for a complete x_length window, with NaN before readiness; F78-48 missing history holds prior KAMA, explicitly covered by tests."
+  ]
+}

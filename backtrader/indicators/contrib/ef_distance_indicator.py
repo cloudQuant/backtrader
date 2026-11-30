@@ -61,19 +61,19 @@ class EFDistanceIndicator(Indicator):
 
     def __init__(self):
         """Set the minimum period required for the energy-field window."""
+        self._price = resolve_price_line(self.data, self.p.ipc)
         self.addminperiod(int(self.p.length) * 2 + 2)
 
     def next(self):
         """Compute the energy-field weighted price value for the current bar."""
         length = int(self.p.length)
-        float(resolve_price_line(self.data, self.p.ipc)[0])
         weights = []
         prices = []
         for i in range(length):
-            base_price = float(resolve_price_line(self.data, self.p.ipc)[-i])
+            base_price = float(self._price[-i])
             energy = 0.0
             for j in range(length):
-                ref_price = float(resolve_price_line(self.data, self.p.ipc)[-(i + j)])
+                ref_price = float(self._price[-(i + j)])
                 energy += abs((base_price - ref_price) ** float(self.p.power))
             weights.append(energy)
             prices.append(base_price)

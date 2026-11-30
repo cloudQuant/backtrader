@@ -69,15 +69,20 @@ class KAMAIndicator(Indicator):
         period = int(self.p.period)
         current = float(self.data[0])
         prev = float(self.lines.ama[-1]) if len(self) > 0 else current
-        if not math.isfinite(prev):
-            prev = 0.0
         if not math.isfinite(current):
             self.lines.ama[0] = prev
+            return
+        if not math.isfinite(prev):
+            self.lines.ama[0] = current
             return
         if len(self.data) <= period:
             self.lines.ama[0] = current
             return
-        change = abs(float(self.data[0]) - float(self.data[-period]))
+        window = [float(self.data[-i]) for i in range(period + 1)]
+        if not all(math.isfinite(value) for value in window):
+            self.lines.ama[0] = prev
+            return
+        change = abs(window[0] - window[-1])
         volatility = 0.0
         for i in range(period):
             left = float(self.data[-i])
@@ -106,13 +111,17 @@ class KAMAIndicator(Indicator):
         for i in range(start, end):
             current = float(src[i])
             prev = float(dst[i - 1]) if i > 0 else current
-            if not math.isfinite(prev):
-                prev = 0.0
             if not math.isfinite(current):
                 dst[i] = prev
                 continue
+            if not math.isfinite(prev):
+                dst[i] = current
+                continue
             if i <= period:
                 dst[i] = current
+                continue
+            if not all(math.isfinite(float(src[i - j])) for j in range(period + 1)):
+                dst[i] = prev
                 continue
             change = abs(current - float(src[i - period]))
             volatility = 0.0

@@ -32,7 +32,12 @@ class BrainTrend2Indicator(Indicator):
         self._trs = deque(maxlen=self._period)
         self._river = None
         self._emaxtra = None
+        self._state_bar = None
+        self._state_before_bar = None
         self.addminperiod(self._period + 2)
+
+    def prenext(self):
+        self.next()
 
     @staticmethod
     def _finite(value):
@@ -40,6 +45,13 @@ class BrainTrend2Indicator(Indicator):
 
     def next(self):
         """Update trend river state and emit a color code."""
+        state = (self._trs.copy(), self._river, self._emaxtra)
+        if self._state_bar == len(self.data):
+            trs, self._river, self._emaxtra = self._state_before_bar
+            self._trs = trs.copy()
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = state
         prev_close = float(self.data.close[-1]) if len(self.data) > 1 else float(self.data.close[0])
         spread = (
             float(getattr(self.data, "spread")[0]) * self.p.point_size
@@ -95,7 +107,12 @@ class AbsolutelyNoLagLwmaIndicator(Indicator):
         self._length = max(1, int(self.p.length))
         self._price_window = deque(maxlen=self._length)
         self._lwma_window = deque(maxlen=self._length)
+        self._state_bar = None
+        self._state_before_bar = None
         self.addminperiod(self._length * 2)
+
+    def prenext(self):
+        self.next()
 
     def _weighted_ma(self, values):
         weights = list(range(len(values), 0, -1))
@@ -104,6 +121,14 @@ class AbsolutelyNoLagLwmaIndicator(Indicator):
 
     def next(self):
         """Compute smoothed LWMA and directional color for each bar."""
+        state = (self._price_window.copy(), self._lwma_window.copy())
+        if self._state_bar == len(self.data):
+            price_window, lwma_window = self._state_before_bar
+            self._price_window = price_window.copy()
+            self._lwma_window = lwma_window.copy()
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = state
         price = float(self.data.close[0])
         self._price_window.append(price)
         if len(self._price_window) < self._length:

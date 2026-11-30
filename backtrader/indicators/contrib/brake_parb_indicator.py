@@ -38,6 +38,8 @@ class BrakeParbIndicator(Indicator):
         self._min_price = float("inf")
         self._begin_bar = 0
         self._begin_price = None
+        self._state_bar = None
+        self._state_before_bar = None
 
     def next(self):
         """Advance the parabolic stop and emit up/down stop and flip lines.
@@ -46,6 +48,12 @@ class BrakeParbIndicator(Indicator):
         begin price and extremes) when price breaks the stop, and sets the
         ``up``/``down`` stop lines plus ``buy``/``sell`` flip cues for the bar.
         """
+        state = (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price)
+        if self._state_bar == len(self.data):
+            (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price) = self._state_before_bar
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = state
         if self._begin_price is None:
             self._begin_price = float(self.data.low[0])
         self._max_price = max(self._max_price, float(self.data.high[0]))
@@ -77,9 +85,9 @@ class BrakeParbIndicator(Indicator):
         else:
             self.lines.up[0] = 0.0
             self.lines.down[0] = value
-        self.lines.buy[0] = (
+        self.lines.sell[0] = (
             self.lines.down[0] if prev_up > 0.0 and float(self.lines.down[0]) > 0.0 else 0.0
         )
-        self.lines.sell[0] = (
+        self.lines.buy[0] = (
             self.lines.up[0] if prev_dn > 0.0 and float(self.lines.up[0]) > 0.0 else 0.0
         )

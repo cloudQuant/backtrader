@@ -63,13 +63,9 @@ class FixedSize(Sizer):
         """Set the fixed stake size for operations.
 
         Args:
-            stake (int): The stake size to set. If tranches > 1, this value
-                will be divided by tranches and stored as the internal stake.
+            stake (int): Total stake to divide when sizing an order.
         """
-        if self.get_param("tranches") > 1:
-            self.set_param("stake", abs(int(stake / self.get_param("tranches"))))
-        else:
-            self.set_param("stake", stake)  # OLD METHOD FOR SAMPLE COMPATIBILITY
+        self.set_param("stake", stake)
 
 
 # Another name for FixedSize

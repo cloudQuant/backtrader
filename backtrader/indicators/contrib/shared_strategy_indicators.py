@@ -1320,6 +1320,8 @@ class BrakeExpIndicator(Indicator):
         self._min_price = float("inf")
         self._begin_bar = 0
         self._begin_price = None
+        self._state_bar = None
+        self._state_before_bar = None
 
     def next(self):
         """Advance the exponential stop and emit trend and flip lines.
@@ -1329,6 +1331,12 @@ class BrakeExpIndicator(Indicator):
         ``up_trend``/``down_trend`` lines plus ``buy_signal``/``sell_signal`` flip
         cues for the bar.
         """
+        state = (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price)
+        if self._state_bar == len(self.data):
+            (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price) = self._state_before_bar
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = state
         if self._begin_price is None:
             self._begin_price = float(self.data.low[0])
         self._max_price = max(self._max_price, float(self.data.high[0]))
@@ -1360,12 +1368,12 @@ class BrakeExpIndicator(Indicator):
         else:
             self.lines.up_trend[0] = 0.0
             self.lines.down_trend[0] = value
-        self.lines.buy_signal[0] = (
+        self.lines.sell_signal[0] = (
             self.lines.down_trend[0]
             if prev_up > 0.0 and float(self.lines.down_trend[0]) > 0.0
             else 0.0
         )
-        self.lines.sell_signal[0] = (
+        self.lines.buy_signal[0] = (
             self.lines.up_trend[0] if prev_dn > 0.0 and float(self.lines.up_trend[0]) > 0.0 else 0.0
         )
 

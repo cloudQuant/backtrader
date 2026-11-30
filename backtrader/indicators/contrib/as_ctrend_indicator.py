@@ -5,6 +5,8 @@ Generated from a single functional strategy module to preserve file-local
 helper functions and constants without cross-test name collisions.
 """
 
+from collections import deque
+
 from .. import Indicator
 
 __all__ = [
@@ -41,99 +43,66 @@ class ASCtrendIndicator(Indicator):
         min_period = max(3 + int(self.p.risk) * 2, 4) + 1
         # need enough history for ATR-style range calc (10 bars) + WPR look-back
         self.addminperiod(max(min_period, 12))
+        self._history = [deque(maxlen=max(1, int(self.p.risk) * 2)) for _ in range(3)]
+        self._last_extreme = [None, None, None]
+        self._state_bar = None
+        self._state_before_bar = None
+
+    def prenext(self):
+        self.next()
 
     # -- helpers operating on self.data (signal-timeframe feed) --
     def _get_wpr_val(self, period_idx, ago):
         """Compute WPR(period) at bar shifted by -ago from current."""
         period = self._wpr_periods[period_idx]
-        n = len(self.data)
-        idx = n - 1 - ago
-        if idx < period:
+        if len(self.data) - 1 - ago < period:
             return 0.0
-        highs = [float(self.data.high.array[i]) for i in range(idx - period + 1, idx + 1)]
-        lows = [float(self.data.low.array[i]) for i in range(idx - period + 1, idx + 1)]
-        close_val = float(self.data.close.array[idx])
+        highs = [float(self.data.high[-(ago + i)]) for i in range(period)]
+        lows = [float(self.data.low[-(ago + i)]) for i in range(period)]
+        close_val = float(self.data.close[-ago])
         return _wpr(highs, lows, close_val, period)
 
     def next(self):
         """Emit ASCtrend buy/sell arrows from the %R band transitions per bar."""
-        risk = int(self.p.risk)
-        x1 = self._x1
-        x2 = self._x2
+        # Recompute revisions of a replay bar from its pre-bar state.
+        if self._state_bar == len(self.data):
+            histories, extremes = self._state_before_bar
+            self._history = [h.copy() for h in histories]
+            self._last_extreme = extremes.copy()
+        else:
+            self._state_bar = len(self.data)
+            self._state_before_bar = ([h.copy() for h in self._history], self._last_extreme.copy())
 
-        # --- ATR-style average range (10 bars) ---
-        total_range = 0.0
-        for i in range(1, 11):
-            hi = float(self.data.high[-i])
-            lo = float(self.data.low[-i])
-            prev_close = float(self.data.close[-(i + 1)]) if len(self.data) > i + 1 else lo
-            true_range = max(hi - lo, abs(hi - prev_close), abs(prev_close - lo))
-            total_range += true_range
-        avg_range = total_range / 10.0
-        half_range = avg_range * 0.5
-
-        # --- MRO1 / MRO2: look back for WPR threshold breach ---
-        value10 = self._value10
-        value11 = value10
-
-        # MRO1: check if WPR(3) crossed > x1 recently
-        mro1 = -1
-        for k in range(1, risk * 2 + 1):
-            if len(self.data) <= k:
-                break
-            w = 100.0 - abs(self._get_wpr_val(0, k))  # WPR_Handle[0] period=3
-            if w > x1:
-                mro1 = k
-                break
-
-        # MRO2: check if WPR(4) crossed < x2 recently
-        mro2 = -1
-        for k in range(1, risk * 2 + 1):
-            if len(self.data) <= k:
-                break
-            w = 100.0 - abs(self._get_wpr_val(1, k))  # WPR_Handle[1] period=4
-            if w < x2:
-                mro2 = k
-                break
-
-        if mro1 > -1:
+        x1, x2 = self._x1, self._x2
+        values = [100.0 - abs(self._get_wpr_val(i, 0)) for i in range(3)]
+        value11 = self._value10
+        if any(value > x1 for value in self._history[0]):
             value11 = 0
-        if mro2 > -1:
+        if any(value < x2 for value in self._history[1]):
             value11 = 1
+        value2 = values[value11]
+        previous_extreme = self._last_extreme[value11]
 
-        # Current WPR value with the selected period
-        wpr_raw = self._get_wpr_val(value11, 0)
-        value2 = 100.0 - abs(wpr_raw)
+        buy_val = sell_val = 0.0
+        if len(self.data) >= 12:
+            total_range = 0.0
+            for i in range(1, 11):
+                hi = float(self.data.high[-i])
+                lo = float(self.data.low[-i])
+                prev_close = float(self.data.close[-(i + 1)]) if len(self.data) > i + 1 else lo
+                total_range += max(hi - lo, abs(hi - prev_close), abs(prev_close - lo))
+            half_range = total_range / 20.0
+            if value2 < x2 and previous_extreme is not None and previous_extreme > x1:
+                sell_val = float(self.data.high[0]) + half_range
+            if value2 > x1 and previous_extreme is not None and previous_extreme < x2:
+                buy_val = float(self.data.low[0]) - half_range
+            self.lines.buy_arrow[0] = buy_val
+            self.lines.sell_arrow[0] = sell_val
+        else:
+            self.lines.buy_arrow[0] = float("nan")
+            self.lines.sell_arrow[0] = float("nan")
 
-        buy_val = 0.0
-        sell_val = 0.0
-        cur_high = float(self.data.high[0])
-        cur_low = float(self.data.low[0])
-
-        if value2 < x2:
-            # look back for transition from neutral zone to >x1
-            iii = 1
-            vel = 0.0
-            while len(self.data) > iii:
-                vel = 100.0 - abs(self._get_wpr_val(value11, iii))
-                if x2 <= vel <= x1:
-                    iii += 1
-                else:
-                    break
-            if vel > x1:
-                sell_val = cur_high + half_range
-
-        if value2 > x1:
-            iii = 1
-            vel = 0.0
-            while len(self.data) > iii:
-                vel = 100.0 - abs(self._get_wpr_val(value11, iii))
-                if x2 <= vel <= x1:
-                    iii += 1
-                else:
-                    break
-            if vel < x2:
-                buy_val = cur_low - half_range
-
-        self.lines.buy_arrow[0] = buy_val
-        self.lines.sell_arrow[0] = sell_val
+        for i, value in enumerate(values):
+            self._history[i].append(value)
+            if value < x2 or value > x1:
+                self._last_extreme[i] = value

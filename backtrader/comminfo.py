@@ -579,8 +579,27 @@ class ComminfoFuturesInverse(ComminfoFuturesMixed):
         return size * self.get_param("mult") * ((newprice / price) - 1.0)
 
     def cashadjust(self, size, price, newprice):
-        """Mark inverse futures with the same quote-equivalent PnL rule."""
+        """Mark using ``price`` as the basis for a single settlement interval.
+
+        The broker uses ``cashadjust_basis`` for a position spanning several
+        intervals, because quote-equivalent PnL is not additive when the
+        denominator is reset at each mark.
+        """
         return self.profitandloss(size, price, newprice)
+
+    def cashadjust_basis(self, size, price, newprice, basis):
+        """Return incremental quote PnL at the position's fixed entry basis."""
+        if not basis:
+            return 0.0
+        return size * self.get_param("mult") * (newprice - price) / basis
+
+    def cashadjust_rebase(self, oldsize, oldbasis, newsize, newbasis, price):
+        """Reconcile settled marks when an addition changes average basis."""
+        if not oldbasis or not newbasis:
+            return 0.0
+        return self.profitandloss(newsize, newbasis, price) - self.profitandloss(
+            oldsize, oldbasis, price
+        )
 
 
 class ComminfoFuturesFixed(CommInfoBase):

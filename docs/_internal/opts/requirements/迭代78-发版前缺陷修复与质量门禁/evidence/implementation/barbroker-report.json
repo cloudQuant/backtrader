@@ -1,0 +1,35 @@
+{
+  "group": "barbroker",
+  "findings": [
+    "F78-14",
+    "F78-15",
+    "F78-16",
+    "F78-20",
+    "F78-40",
+    "F78-41",
+    "F78-42"
+  ],
+  "paths": [
+    "backtrader/brokers/bbroker.py",
+    "backtrader/comminfo.py",
+    "backtrader/order.py",
+    "backtrader/sizers/fixedsize.py",
+    "tests/iteration78/test_barbroker.py"
+  ],
+  "tests": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q -o addopts= tests/iteration78/test_barbroker.py",
+      "result": "49 passed, 1 plugin config warning"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q -o addopts= tests/unit/core/test_sizer_fixedsize.py tests/unit/core/test_order.py tests/unit/core/test_order_edge_cases.py tests/unit/brokers/test_bbroker_edge_cases.py tests/unit/brokers/test_comminfo.py tests/unit/brokers/test_comminfo_refactor.py",
+      "result": "44 passed, 1 plugin config warning"
+    }
+  ],
+  "limitations": [
+    "Option seller opening rejected even if custom margin subclass returns a value: broker has no margin reservation/release ledger; reverse order is rejected whole.",
+    "Inverse futures retain prior quote-equivalent entry-price contract; BackBroker-specific incremental settlement and rebasing were added. Standalone cashadjust still represents one interval.",
+    "No real SDK snapshots, live account, release candidate, full strategy or matrix acceptance run.",
+    "Tests use runonce=False; both run modes exercise same broker implementation; final integrated run should verify."
+  ]
+}

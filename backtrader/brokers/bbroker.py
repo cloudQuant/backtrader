@@ -1670,6 +1670,20 @@ class BackBroker(BrokerBase):
 
         return self.submit(order, check=_checksubmit)
 
+    @staticmethod
+    def _cashadjust(comminfo, size, previous, current, basis):
+        adjust = getattr(comminfo, "cashadjust_basis", None)
+        if callable(adjust):
+            return adjust(size, previous, current, basis)
+        return comminfo.cashadjust(size, previous, current)
+
+    @staticmethod
+    def _cashadjust_rebase(comminfo, oldsize, oldbasis, newsize, newbasis, price):
+        rebase = getattr(comminfo, "cashadjust_rebase", None)
+        if callable(rebase):
+            return rebase(oldsize, oldbasis, newsize, newbasis, price)
+        return 0.0
+
     # Execute order
     def _execute(self, order, ago=None, price=None, cash=None, position=None, dtcoc=None):
         if self._is_dual_side_mode():
@@ -1743,6 +1757,19 @@ class BackBroker(BrokerBase):
             # Update position size and price
             psize, pprice, opened, closed = position.update(size, price)
 
+        # Premium options require a separately evidenced seller margin and a
+        # corresponding reservation ledger. Neither is provided by this broker;
+        # never turn the received premium into permission to open a short.
+        if opened < 0 and callable(getattr(comminfo, "getpremiumvalue", None)):
+            if ago is None:
+                return float("-inf")
+            order.margin()
+            self._log_order_margin(order, "option seller margin reservation unavailable")
+            self.notify(order)
+            self._ococheck(order)
+            self._bracketize(order, cancel=True)
+            return None
+
         # "Closing" totally or partially is possible. Cash may be re-injected
         # If closed
         if closed:
@@ -1752,7 +1779,10 @@ class BackBroker(BrokerBase):
             if self._shortcash:
                 closedvalue = comminfo.getvaluesize(-closed, pprice_orig)
             else:
-                closedvalue = comminfo.getoperationcost(closed, pprice_orig)
+                if callable(getattr(comminfo, "getpremiumvalue", None)):
+                    closedvalue = comminfo.getoperationcost(closed, pprice_orig, role="close")
+                else:
+                    closedvalue = comminfo.getoperationcost(closed, pprice_orig)
 
             # If closedvalue > 0, calculate closecash after adjusting for leverage
             closecash = closedvalue
@@ -1776,7 +1806,7 @@ class BackBroker(BrokerBase):
                 # Cashadjust closed contracts: prev close vs exec price
                 # The operation can inject or take cash out
                 # Adjust cash and update
-                cash += comminfo.cashadjust(-closed, position.adjbase, price)
+                cash += self._cashadjust(comminfo, -closed, position.adjbase, price, pprice_orig)
 
                 # Update system cash
                 self._cash = cash
@@ -1823,7 +1853,12 @@ class BackBroker(BrokerBase):
                     # Size to adjust
                     adjsize = psize - opened
                     # Adjust cash
-                    cash += comminfo.cashadjust(adjsize, position.adjbase, price)
+                    cash += self._cashadjust(
+                        comminfo, adjsize, position.adjbase, price, pprice_orig
+                    )
+                    cash += self._cashadjust_rebase(
+                        comminfo, adjsize, pprice_orig, psize, pprice, price
+                    )
 
                 # record adjust price base for end of bar cash adjustment
                 # Update position adjbase price
@@ -1950,11 +1985,24 @@ class BackBroker(BrokerBase):
                     price = pprice_orig = order.created.price
             psize, pprice, opened, closed = signed_position.update(size, price)
 
+        if opened < 0 and callable(getattr(comminfo, "getpremiumvalue", None)):
+            if ago is None:
+                return float("-inf")
+            order.margin()
+            self._log_order_margin(order, "option seller margin reservation unavailable")
+            self.notify(order)
+            self._ococheck(order)
+            self._bracketize(order, cancel=True)
+            return None
+
         if closed:
             if self._shortcash:
                 closedvalue = comminfo.getvaluesize(-closed, pprice_orig)
             else:
-                closedvalue = comminfo.getoperationcost(closed, pprice_orig)
+                if callable(getattr(comminfo, "getpremiumvalue", None)):
+                    closedvalue = comminfo.getoperationcost(closed, pprice_orig, role="close")
+                else:
+                    closedvalue = comminfo.getoperationcost(closed, pprice_orig)
 
             closecash = closedvalue
             if closedvalue > 0:
@@ -1968,7 +2016,9 @@ class BackBroker(BrokerBase):
             )
             cash -= closedcomm
             if ago is not None:
-                cash += comminfo.cashadjust(-closed, signed_position.adjbase, price)
+                cash += self._cashadjust(
+                    comminfo, -closed, signed_position.adjbase, price, pprice_orig
+                )
                 self._cash = cash
         else:
             closedvalue = closedcomm = 0.0
@@ -1992,7 +2042,12 @@ class BackBroker(BrokerBase):
             elif ago is not None:
                 if abs(psize) > abs(opened):
                     adjsize = psize - opened
-                    cash += comminfo.cashadjust(adjsize, signed_position.adjbase, price)
+                    cash += self._cashadjust(
+                        comminfo, adjsize, signed_position.adjbase, price, pprice_orig
+                    )
+                    cash += self._cashadjust_rebase(
+                        comminfo, adjsize, pprice_orig, psize, pprice, price
+                    )
                 signed_position.adjbase = price
                 self._cash = cash
         else:
@@ -2061,9 +2116,9 @@ class BackBroker(BrokerBase):
         self._execute(order, ago=0, price=order.created.price)
 
     # Try to execute market order
-    def _try_exec_market(self, order, popen, phigh, plow):
+    def _try_exec_market(self, order, popen, phigh, plow, *, triggered_stop=False):
         # If cheat_on_close is True or cheat_on_open in order is True
-        if self.get_param("coc") and order.info.get("coc", True):
+        if not triggered_stop and self.get_param("coc") and order.info.get("coc", True):
             # Order creation time
             dtcoc = order.created.dt
             # Execution price
@@ -2127,7 +2182,9 @@ class BackBroker(BrokerBase):
                 # Calculate pmax
                 pmax = min(phigh, plimit)
                 # Calculate price after adding slippage
-                p = self._slip_up(pmax, popen, doslip=self.get_param("slip_open"), lim=True)
+                p = self._slip_up(
+                    pmax, popen, doslip=self.get_param("slip_open"), lim=True, limit=plimit
+                )
                 # Execute order
                 self._execute(order, ago=0, price=p)
             # If plimit is greater than or equal to plow, execute order
@@ -2140,7 +2197,10 @@ class BackBroker(BrokerBase):
             if plimit <= popen:
                 # open greater/equal than requested - sell more expensive
                 # Calculate price after adding slippage
-                p = self._slip_down(plimit, popen, doslip=self.get_param("slip_open"), lim=True)
+                p = self._slip_down(
+                    max(plow, plimit), popen, doslip=self.get_param("slip_open"),
+                    lim=True, limit=plimit,
+                )
                 # Execute order
                 self._execute(order, ago=0, price=p)
             # If plimit is less than or equal to high price, execute order
@@ -2154,6 +2214,7 @@ class BackBroker(BrokerBase):
         if order.isbuy():
             # popen is greater than or equal to pcreated
             if popen >= pcreated:
+                order.triggered = True
                 # price penetrated with an open gap - use open
                 # Calculate price considering slippage
                 p = self._slip_up(phigh, popen, doslip=self.get_param("slip_open"))
@@ -2161,6 +2222,7 @@ class BackBroker(BrokerBase):
                 self._execute(order, ago=0, price=p)
             # If phigh is less than or equal to pcreated
             elif phigh >= pcreated:
+                order.triggered = True
                 # price penetrated during the session - use trigger price
                 # Calculate price considering slippage
                 p = self._slip_up(phigh, pcreated)
@@ -2170,6 +2232,7 @@ class BackBroker(BrokerBase):
         else:  # Sell
             # If popen is less than pcreated
             if popen <= pcreated:
+                order.triggered = True
                 # price penetrated with an open gap - use open
                 # Calculate price considering slippage
                 p = self._slip_down(plow, popen, doslip=self.get_param("slip_open"))
@@ -2177,6 +2240,7 @@ class BackBroker(BrokerBase):
                 self._execute(order, ago=0, price=p)
             # If plow is less than or equal to pcreated
             elif plow <= pcreated:
+                order.triggered = True
                 # price penetrated during the session - use trigger price
                 # Calculate price considering slippage
                 p = self._slip_down(plow, pcreated)
@@ -2185,7 +2249,7 @@ class BackBroker(BrokerBase):
 
         # not (completely) executed and trailing stop
         #  If order is alive and order type is StopTrail, adjust price based on pclose
-        if order.alive() and order.exectype == Order.StopTrail:
+        if order.alive() and not order.triggered and order.exectype == Order.StopTrail:
             order.trailadjust(pclose)
 
     # Try to execute stop-limit order
@@ -2202,13 +2266,13 @@ class BackBroker(BrokerBase):
                 # can calculate execution for a few cases - datetime is fixed
                 if popen > pclose:
                     if plimit >= pcreated:  # limit above stop trigger
-                        p = self._slip_up(phigh, pcreated, lim=True)
+                        p = self._slip_up(min(phigh, plimit), pcreated, lim=True, limit=plimit)
                         self._execute(order, ago=0, price=p)
                     elif plimit >= pclose:
                         self._execute(order, ago=0, price=plimit)
                 else:  # popen < pclose
                     if plimit >= pcreated:
-                        p = self._slip_up(phigh, pcreated, lim=True)
+                        p = self._slip_up(min(phigh, plimit), pcreated, lim=True, limit=plimit)
                         self._execute(order, ago=0, price=p)
         else:  # Sell
             if popen <= pcreated:
@@ -2222,22 +2286,22 @@ class BackBroker(BrokerBase):
                 # can calculate execution for a few cases - datetime is fixed
                 if popen <= pclose:
                     if plimit <= pcreated:
-                        p = self._slip_down(plow, pcreated, lim=True)
+                        p = self._slip_down(max(plow, plimit), pcreated, lim=True, limit=plimit)
                         self._execute(order, ago=0, price=p)
                     elif plimit <= pclose:
                         self._execute(order, ago=0, price=plimit)
                 else:
                     # popen > pclose
                     if plimit <= pcreated:
-                        p = self._slip_down(plow, pcreated, lim=True)
+                        p = self._slip_down(max(plow, plimit), pcreated, lim=True, limit=plimit)
                         self._execute(order, ago=0, price=p)
 
         # not (completely) executed and trailing stop
-        if order.alive() and order.exectype == Order.StopTrailLimit:
+        if order.alive() and not order.triggered and order.exectype == Order.StopTrailLimit:
             order.trailadjust(pclose)
 
     # Add upward slippage
-    def _slip_up(self, pmax, price, doslip=True, lim=False):
+    def _slip_up(self, pmax, price, doslip=True, lim=False, limit=None):
         if not doslip:
             return price
 
@@ -2250,6 +2314,10 @@ class BackBroker(BrokerBase):
         else:
             return price
 
+        if limit is not None and pslip > limit:
+            if not (self.get_param("slip_match") or (lim and self.get_param("slip_limit"))):
+                return None
+            pslip = limit
         if pslip <= pmax:  # slipping can return price
             return pslip
         if self.get_param("slip_match") or (lim and self.get_param("slip_limit")):
@@ -2261,7 +2329,7 @@ class BackBroker(BrokerBase):
         return None  # no price can be returned
 
     # Add downward slippage
-    def _slip_down(self, pmin, price, doslip=True, lim=False):
+    def _slip_down(self, pmin, price, doslip=True, lim=False, limit=None):
         if not doslip:
             return price
 
@@ -2274,6 +2342,10 @@ class BackBroker(BrokerBase):
         else:
             return price
 
+        if limit is not None and pslip < limit:
+            if not (self.get_param("slip_match") or (lim and self.get_param("slip_limit"))):
+                return None
+            pslip = limit
         if pslip >= pmin:  # slipping can return price
             return pslip
         if self.get_param("slip_match") or (lim and self.get_param("slip_limit")):
@@ -2327,6 +2399,9 @@ class BackBroker(BrokerBase):
 
         elif order.triggered and order.exectype in [Order.StopLimit, Order.StopTrailLimit]:
             self._try_exec_limit(order, popen, phigh, plow, plimit)
+
+        elif order.triggered and order.exectype in [Order.Stop, Order.StopTrail]:
+            self._try_exec_market(order, popen, phigh, plow, triggered_stop=True)
 
         elif order.exectype in [Order.Stop, Order.StopTrail]:
             self._try_exec_stop(order, popen, phigh, plow, pcreated, pclose)
@@ -2540,8 +2615,9 @@ class BackBroker(BrokerBase):
                     comminfo = getcommissioninfo(data)
                     close0 = data.close[0]
                     signed_position = self._make_signed_position(position_side, pos)
-                    cash += comminfo.cashadjust(
-                        signed_position.size, signed_position.adjbase, close0
+                    cash += self._cashadjust(
+                        comminfo, signed_position.size, signed_position.adjbase, close0,
+                        signed_position.price,
                     )
                     pos.adjbase = close0
             for data in set(self.long_positions) | set(self.short_positions) | set(self.positions):
@@ -2553,7 +2629,7 @@ class BackBroker(BrokerBase):
                     if pos.size:
                         comminfo = getcommissioninfo(data)
                         close0 = data.close[0]
-                        cash += comminfo.cashadjust(pos.size, pos.adjbase, close0)
+                        cash += self._cashadjust(comminfo, pos.size, pos.adjbase, close0, pos.price)
                         # record the last adjustment price
                         pos.adjbase = close0
 

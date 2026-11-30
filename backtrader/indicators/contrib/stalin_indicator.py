@@ -114,7 +114,7 @@ class StalinIndicator(Indicator):
         confirm2 = self._confirm2
 
         # MA crossover buy signal
-        if (not use_rsi) or (fast_ma_1 < slow_ma_1 and fast_ma_0 > slow_ma_0 and rsi_val > 50):
+        if fast_ma_1 < slow_ma_1 and fast_ma_0 > slow_ma_0 and (not use_rsi or rsi_val > 50):
             if not confirm2:
                 # BU: fire buy arrow if flat distance passes
                 if cur_low >= (self._e1 + flat2) or cur_low <= (self._e1 - flat2):
@@ -125,7 +125,7 @@ class StalinIndicator(Indicator):
                 self._idn = 0.0
 
         # MA crossover sell signal
-        if (not use_rsi) or (fast_ma_1 > slow_ma_1 and fast_ma_0 < slow_ma_0 and rsi_val < 50):
+        if fast_ma_1 > slow_ma_1 and fast_ma_0 < slow_ma_0 and (not use_rsi or rsi_val < 50):
             if not confirm2:
                 if cur_high >= (self._e2 + flat2) or cur_high <= (self._e2 - flat2):
                     sell_val = cur_high
