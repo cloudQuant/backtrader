@@ -22,749 +22,408 @@ Example:
                 self.buy()
 """
 
-import array
 import math
+from collections import deque
+from numbers import Real
 
-from ..parameters import ParameterAccessor, ParameterManager
 from . import Indicator, MovAv
 
-_MIN_PERIOD_FOR_ROLLING_STDDEV_ONCE = 16
-_MATH_HAS_PLAIN_KEYS = type(math) is type(array) and all(type(key) is str for key in math.__dict__)
-_ORIGINAL_FSUM = math.__dict__.get("fsum") if _MATH_HAS_PLAIN_KEYS else None
-_ORIGINAL_SQRT = math.__dict__.get("sqrt") if _MATH_HAS_PLAIN_KEYS else None
-_ORIGINAL_ISFINITE = math.__dict__.get("isfinite") if _MATH_HAS_PLAIN_KEYS else None
-_BUILTINS_OBJ: object = __builtins__
-_BUILTINS_HAS_PLAIN_KEYS = isinstance(_BUILTINS_OBJ, dict) and type(_BUILTINS_OBJ) is dict and all(
-    type(key) is str for key in _BUILTINS_OBJ
-)
-_ORIGINAL_ABS = (
-    _BUILTINS_OBJ.get("abs")
-    if isinstance(_BUILTINS_OBJ, dict) and _BUILTINS_HAS_PLAIN_KEYS
-    else None
-)
-_NATIVE_MATH_BINDINGS = (
-    type(_ORIGINAL_ABS) is type([].append)
-    and type(_ORIGINAL_FSUM) is type(_ORIGINAL_ABS)
-    and type(_ORIGINAL_SQRT) is type(_ORIGINAL_ABS)
-    and type(_ORIGINAL_ISFINITE) is type(_ORIGINAL_ABS)
-    and _ORIGINAL_FSUM.__module__ == "math"
-    and _ORIGINAL_FSUM.__name__ == "fsum"
-    and _ORIGINAL_SQRT.__module__ == "math"
-    and _ORIGINAL_SQRT.__name__ == "sqrt"
-    and _ORIGINAL_ISFINITE.__module__ == "math"
-    and _ORIGINAL_ISFINITE.__name__ == "isfinite"
-    and _ORIGINAL_ABS.__module__ == "builtins"
-    and _ORIGINAL_ABS.__name__ == "abs"
-)
-_PARAMETER_ACCESSOR_GETATTRIBUTE = ParameterAccessor.__getattribute__
-_PARAMETER_ACCESSOR_GETATTRIBUTE_CODE = _PARAMETER_ACCESSOR_GETATTRIBUTE.__code__
-_PARAMETER_MANAGER_GET = ParameterManager.get
-_PARAMETER_MANAGER_GET_CODE = _PARAMETER_MANAGER_GET.__code__
-_PARAMETER_MANAGER_GET_DEFAULTS = _PARAMETER_MANAGER_GET.__defaults__
-_PARAMETER_ACCESSOR_DICT_DESCRIPTOR = vars(ParameterAccessor).get("__dict__")
-_PARAMETER_MANAGER_DICT_DESCRIPTOR = vars(ParameterManager).get("__dict__")
+
+def _positive_finite(value, label):
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise TypeError(f"{label} must be a finite number, not {type(value).__name__}")
+    try:
+        result = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{label} must be finite") from exc
+    if not math.isfinite(result):
+        raise ValueError(f"{label} must be finite")
+    return result
 
 
-def _has_plain_safepow_parameter(indicator):
-    """Only cache rolling state when reading safepow cannot call user code."""
-    if (
-        type(indicator) is not _STANDARD_DEVIATION_CLASS
-        or vars(ParameterAccessor).get("__getattribute__") is not _PARAMETER_ACCESSOR_GETATTRIBUTE
-        or _PARAMETER_ACCESSOR_GETATTRIBUTE.__code__ is not _PARAMETER_ACCESSOR_GETATTRIBUTE_CODE
-        or vars(ParameterManager).get("get") is not _PARAMETER_MANAGER_GET
-        or _PARAMETER_MANAGER_GET.__code__ is not _PARAMETER_MANAGER_GET_CODE
-        or _PARAMETER_MANAGER_GET.__defaults__ is not _PARAMETER_MANAGER_GET_DEFAULTS
-    ):
-        return False
-    for cls in (type(indicator), ParameterManager):
-        for base in type.__getattribute__(cls, "__mro__"):
-            namespace = type.__getattribute__(base, "__dict__")
-            if "__getattribute__" in namespace:
-                if namespace["__getattribute__"] is not object.__getattribute__:
-                    return False
-                break
+def _stddev_kernel(movav, period):
+    """Resolve a built-in kernel or an explicit custom moving-average contract."""
+    from .wma import WeightedMovingAverage
+
+    if isinstance(period, bool) or not isinstance(period, int) or period < 1:
+        raise ValueError("StdDev period must be a positive integer")
+    if movav is MovAv.Simple:
+        return tuple([1.0 / period] * period), None
+    if movav is WeightedMovingAverage:
+        total = period * (period + 1) / 2
+        return tuple(i / total for i in range(1, period + 1)), None
+    if movav is MovAv.Exponential:
+        return None, 2.0 / (period + 1)
+    if movav is MovAv.Smoothed:
+        return None, 1.0 / period
+
+    # Require an explicit declaration on this class.  Inheriting an arbitrary
+    # parent's declaration does not prove that an override retains its maths.
+    namespace = vars(movav) if isinstance(movav, type) else {}
+    has_weights = "stddev_weights" in namespace
+    has_alpha = "stddev_alpha" in namespace
+    if has_weights == has_alpha:
+        raise TypeError(
+            "StdDev custom movav must declare exactly one of "
+            "stddev_weights(period) or stddev_alpha(period), matching its mathematical semantics"
+        )
+    method_name = "stddev_weights" if has_weights else "stddev_alpha"
+    method = getattr(movav, method_name)
+    if not callable(method):
+        raise TypeError(f"StdDev {method_name} must be callable")
+    declaration = method(period)
+    if has_alpha:
+        alpha = _positive_finite(declaration, "StdDev alpha")
+        if not 0.0 < alpha <= 1.0:
+            raise ValueError("StdDev alpha must be in (0, 1]")
+        return None, alpha
+    try:
+        weights = tuple(_positive_finite(value, "StdDev weight") for value in declaration)
+    except TypeError as exc:
+        raise TypeError("StdDev weights must be an iterable of finite numbers") from exc
+    if len(weights) != period or any(weight < 0 for weight in weights):
+        raise ValueError("StdDev weights must be nonnegative and have period entries")
+    # Scale first to avoid overflowing the sum of otherwise finite weights.
+    maximum = max(weights)
+    if maximum <= 0:
+        raise ValueError("StdDev weights must have a positive sum")
+    scaled = tuple(weight / maximum for weight in weights)
+    total = math.fsum(scaled)
+    return tuple(weight / total for weight in scaled), None
+
+
+def _two_diff(value, origin):
+    """Return the rounded difference and its exact rounding residual."""
+    high = value - origin
+    if not math.isfinite(high):
+        return high, 0.0
+    origin_virtual = value - high
+    value_virtual = high + origin_virtual
+    low = (value - value_virtual) + (origin_virtual - origin)
+    return high, low
+
+
+def _stable_window(values, weights):
+    if len(values) != len(weights) or not all(map(math.isfinite, values)):
+        return float("nan"), float("nan")
+    origin = values[-1]
+    parts = [_two_diff(value, origin) for value in values]
+    offsets = [high for high, _ in parts]
+    if not all(map(math.isfinite, offsets)):
+        scale = max(abs(value) for value in values)
+        normalized = [value / scale for value in values]
+        mean = math.fsum(weight * value for weight, value in zip(weights, normalized, strict=True))
+        sigma = math.hypot(
+            *(
+                math.sqrt(weight) * (value - mean)
+                for weight, value in zip(weights, normalized, strict=True)
+            )
+        )
+        return scale * mean, scale * sigma
+    centered_mean = math.fsum(
+        term
+        for weight, (high, low) in zip(weights, parts, strict=True)
+        for term in (weight * high, weight * low)
+    )
+    mean = origin + centered_mean
+    sigma = math.hypot(
+        *(
+            math.sqrt(weight) * ((high - centered_mean) + low)
+            for weight, (high, low) in zip(weights, parts, strict=True)
+        )
+    )
+    return mean, sigma
+
+
+class _RollingSimpleMoments:
+    """Compensated local-origin moments, rebased before cancellation dominates."""
+
+    _REBASE_INTERVAL = 1024
+    _CANCELLATION_LIMIT = 2.0**-10
+
+    def __init__(self, values):
+        self.values = deque(values)
+        self.anchor = 0.0
+        self.total = self.total_error = 0.0
+        self.squares = self.squares_error = 0.0
+        self.square_error_bound = 0.0
+        self.steps = 0
+        self.valid = False
+        self._rebuild()
+
+    @staticmethod
+    def _add(total, error, value):
+        result = total + value
+        if abs(total) >= abs(value):
+            error += (total - result) + value
         else:
-            return False
-    for cls, expected_dict in (
-        (type(indicator), _STANDARD_DEVIATION_DICT_DESCRIPTOR),
-        (ParameterAccessor, _PARAMETER_ACCESSOR_DICT_DESCRIPTOR),
-        (ParameterManager, _PARAMETER_MANAGER_DICT_DESCRIPTOR),
-    ):
-        for base in type.__getattribute__(cls, "__mro__"):
-            namespace = type.__getattribute__(base, "__dict__")
-            if "__dict__" in namespace:
-                if namespace["__dict__"] is not expected_dict:
-                    return False
-                break
+            error += (value - result) + total
+        return result, error
+
+    def _rebuild(self, anchor=None):
+        values = self.values
+        self.steps = 0
+        self.valid = False
+        if not values or not all(map(math.isfinite, values)):
+            return
+        self.anchor = values[-1] if anchor is None else anchor
+        parts = [_two_diff(value, self.anchor) for value in values]
+        offsets = [high for high, _ in parts]
+        if not all(math.isfinite(value) and math.isfinite(value * value) for value in offsets):
+            return
+        try:
+            self.total = math.fsum(term for high, low in parts for term in (high, low))
+            self.squares = math.fsum(
+                term for high, low in parts for term in (high * high, 2.0 * high * low, low * low)
+            )
+            self.square_error_bound = math.fsum(
+                math.ulp(high * high) + math.ulp(2.0 * high * low) + math.ulp(low * low)
+                for high, low in parts
+            )
+        except OverflowError:
+            return
+        self.total_error = self.squares_error = 0.0
+        self.valid = math.isfinite(self.total) and math.isfinite(self.squares)
+
+    def update(self, value, replace=False):
+        outgoing = self.values.pop() if replace else self.values.popleft()
+        self.values.append(value)
+        if not self.valid or not math.isfinite(value):
+            self._rebuild()
+            return
+        old, old_error = _two_diff(outgoing, self.anchor)
+        new, new_error = _two_diff(value, self.anchor)
+        if not all(math.isfinite(x) for x in (old, new, old * old, new * new)):
+            self._rebuild()
+            return
+        self.total, self.total_error = self._add(self.total, self.total_error, -old)
+        self.total, self.total_error = self._add(self.total, self.total_error, -old_error)
+        self.total, self.total_error = self._add(self.total, self.total_error, new)
+        self.total, self.total_error = self._add(self.total, self.total_error, new_error)
+        self.squares, self.squares_error = self._add(self.squares, self.squares_error, -(old * old))
+        self.squares, self.squares_error = self._add(
+            self.squares, self.squares_error, -(2.0 * old * old_error + old_error * old_error)
+        )
+        self.squares, self.squares_error = self._add(self.squares, self.squares_error, new * new)
+        self.squares, self.squares_error = self._add(
+            self.squares, self.squares_error, 2.0 * new * new_error + new_error * new_error
+        )
+        self.square_error_bound += (
+            math.ulp(old * old)
+            + math.ulp(new * new)
+            + math.ulp(2.0 * old * old_error)
+            + math.ulp(2.0 * new * new_error)
+            + math.ulp(old_error * old_error)
+            + math.ulp(new_error * new_error)
+        )
+        self.steps += 1
+        if not all(
+            map(
+                math.isfinite,
+                (
+                    self.total,
+                    self.total_error,
+                    self.squares,
+                    self.squares_error,
+                    self.square_error_bound,
+                ),
+            )
+        ):
+            self._rebuild()
+
+    def result(self):
+        values = self.values
+        if not self.valid:
+            weights = (1.0 / len(values),) * len(values)
+            return _stable_window(values, weights)
+        count = len(values)
+        total = self.total + self.total_error
+        squares = self.squares + self.squares_error
+        average = total / count
+        second = squares / count
+        square_mean = average * average
+        variance = second - square_mean
+        mean = self.anchor + average
+        mean_cancellation = abs(mean) < abs(self.anchor) * 0.125
+        if (
+            self.steps >= max(self._REBASE_INTERVAL, count * 8)
+            or not math.isfinite(variance)
+            or variance < 0.0
+            or mean_cancellation
+            or (second > 0 and self.square_error_bound > variance * count * 2.0**-38)
+            or (second > 0 and variance <= second * self._CANCELLATION_LIMIT)
+        ):
+            # Use a fresh, independent centered window on this bar as well as
+            # reseeding the compensated state for following bars.
+            weights = (1.0 / len(values),) * len(values)
+            result = _stable_window(values, weights)
+            self._rebuild(anchor=result[0] if mean_cancellation else None)
+            return result
+        return mean, math.sqrt(variance)
+
+
+class _StableDeviationMoments(Indicator):
+    """Calculate weighted mean and standard deviation without squared moments."""
+
+    lines = ("mean", "sigma")
+    params = (("period", 1), ("weights", None), ("alpha", None))
+
+    def __init__(self):
+        super().__init__()
+        self.addminperiod(self.p.period)
+        self._seed_weights = tuple([1.0 / self.p.period] * self.p.period)
+        self._uniform = self.p.alpha is None and all(
+            value == self.p.weights[0] for value in self.p.weights
+        )
+        self._rolling = None
+        self._rolling_length = None
+
+    def _calculate(self, values, previous=None):
+        if self.p.alpha is None:
+            return _stable_window(values, self.p.weights)
+        if previous is None:
+            return _stable_window(values, self._seed_weights)
+        mean, sigma = previous
+        current = float(values[-1])
+        if not all(map(math.isfinite, (mean, sigma, current))):
+            return float("nan"), float("nan")
+        alpha = self.p.alpha
+        delta = current - mean
+        if not math.isfinite(delta):
+            scale = max(abs(current), abs(mean))
+            normalized_delta = current / scale - mean / scale
+            updated_mean = scale * (mean / scale + alpha * normalized_delta)
+            updated_sigma = math.hypot(
+                math.sqrt(1.0 - alpha) * sigma,
+                scale * (math.sqrt(alpha * (1.0 - alpha)) * normalized_delta),
+            )
+            return updated_mean, updated_sigma
+        updated_mean = mean + alpha * delta
+        updated_sigma = math.hypot(
+            math.sqrt(1.0 - alpha) * sigma, math.sqrt(alpha * (1.0 - alpha)) * delta
+        )
+        return updated_mean, updated_sigma
+
+    def next(self):
+        length = len(self)
+        if self._uniform:
+            if self._rolling is None or length not in (
+                self._rolling_length,
+                self._rolling_length + 1,
+            ):
+                values = [float(self.data[i]) for i in range(1 - self.p.period, 1)]
+                self._rolling = _RollingSimpleMoments(values)
+            else:
+                self._rolling.update(float(self.data[0]), replace=length == self._rolling_length)
+            self._rolling_length = length
+            mean, sigma = self._rolling.result()
         else:
-            return False
-    for base in type.__getattribute__(ParameterAccessor, "__mro__"):
-        if "_param_manager" in type.__getattribute__(base, "__dict__"):
-            return False
-    for base in type.__getattribute__(ParameterManager, "__mro__"):
-        namespace = type.__getattribute__(base, "__dict__")
-        if any(name in namespace for name in ("_values", "_descriptors", "_lazy_defaults")):
-            return False
-    for base in type.__getattribute__(type(indicator), "__mro__"):
-        namespace = type.__getattribute__(base, "__dict__")
-        if "p" in namespace:
-            if namespace["p"] is not _STANDARD_DEVIATION_P_DESCRIPTOR:
-                return False
-            break
-    else:
-        return False
-    instance = object.__getattribute__(indicator, "__dict__")
-    if type(instance) is not dict or any(type(key) is not str for key in instance):
-        return False
-    params = instance.get("_params_instance")
-    if type(params) is not ParameterAccessor:
-        return False
-    params_state = object.__getattribute__(params, "__dict__")
-    if type(params_state) is not dict or any(type(key) is not str for key in params_state):
-        return False
-    manager = params_state.get("_param_manager")
-    if type(manager) is not ParameterManager:
-        return False
-    state = object.__getattribute__(manager, "__dict__")
-    if type(state) is not dict or any(type(key) is not str for key in state):
-        return False
-    if "get" in state:
-        return False
-    for name in ("_values", "_descriptors", "_lazy_defaults"):
-        mapping = state.get(name)
-        if type(mapping) is not dict or any(type(key) is not str for key in mapping):
-            return False
-    return type(state["_values"].get("safepow")) is bool
+            values = [float(self.data[i]) for i in range(1 - self.p.period, 1)]
+            previous = (
+                None if length == self._minperiod else (self.lines.mean[-1], self.lines.sigma[-1])
+            )
+            mean, sigma = self._calculate(values, previous)
+        self.lines.mean[0], self.lines.sigma[0] = mean, sigma
 
-
-def _add_fsum_partial(partials, value):
-    """Add a finite float to a non-overlapping exact-sum expansion.
-
-    This is the same error-free high/low decomposition used by ``fsum``.  The
-    caller can then remove outgoing rolling-window terms without losing the
-    rounded-sum contract of recalculating each window with ``math.fsum``.
-    Return false if an intermediate overflow makes the expansion unusable.
-    """
-    isfinite = math.isfinite
-    if not isfinite(value):
-        return False
-
-    index = 0
-    for partial in partials:
-        if abs(value) < abs(partial):
-            value, partial = partial, value
-
-        high = value + partial
-        if not isfinite(high):
-            return False
-
-        low = partial - (high - value)
-        if low:
-            partials[index] = low
-            index += 1
-        value = high
-
-    del partials[index:]
-    if value:
-        partials.append(value)
-    return True
-
-
-def _update_fsum_step(partials, outgoing, incoming):
-    """Apply ``-outgoing + incoming`` to an exact Shewchuk expansion.
-
-    Uses Knuth TwoSum on ``incoming - outgoing`` so common financial prices
-    (Sterbenz range) require only a single expansion update with inline 1/2-term
-    fast paths, while falling back to separate exact updates whenever
-    ``incoming - outgoing`` has non-zero rounding error.  Returns False if any
-    input or intermediate value is non-finite.
-    """
-    isfinite = math.isfinite
-    diff = incoming - outgoing
-    v = diff - incoming
-    err = (incoming - (diff - v)) + (-outgoing - v)
-    if err == 0.0 and isfinite(diff):
-        if not diff:
-            return True
-        n = len(partials)
-        if n == 0:
-            partials.append(diff)
-            return True
-        if n == 1:
-            x = diff
-            p0 = partials[0]
-            if abs(x) < abs(p0):
-                x, p0 = p0, x
-            h0 = x + p0
-            if not isfinite(h0):
-                return False
-            l0 = p0 - (h0 - x)
-            if l0:
-                partials[0] = l0
-                partials.append(h0)
-            elif h0:
-                partials[0] = h0
-            else:
-                partials.clear()
-            return True
-        if n == 2:
-            p0 = partials[0]
-            p1 = partials[1]
-            x = diff
-            if abs(x) < abs(p0):
-                x, p0 = p0, x
-            h0 = x + p0
-            if not isfinite(h0):
-                return False
-            l0 = p0 - (h0 - x)
-            x = h0
-            if abs(x) < abs(p1):
-                x, p1 = p1, x
-            h1 = x + p1
-            if not isfinite(h1):
-                return False
-            l1 = p1 - (h1 - x)
-            if l0:
-                if l1:
-                    partials[0] = l0
-                    partials[1] = l1
-                    if h1:
-                        partials.append(h1)
-                elif h1:
-                    partials[0] = l0
-                    partials[1] = h1
+    def once(self, start, end):
+        data = self.data.array
+        means, sigmas = self.lines.mean.array, self.lines.sigma.array
+        while len(means) < end:
+            means.append(float("nan"))
+        while len(sigmas) < end:
+            sigmas.append(float("nan"))
+        first = self._minperiod - 1
+        rolling = None
+        for i in range(max(start, first), min(end, len(data))):
+            if self._uniform:
+                if rolling is None:
+                    rolling = _RollingSimpleMoments(data[i - self.p.period + 1 : i + 1])
                 else:
-                    partials[0] = l0
-                    del partials[1:]
+                    rolling.update(data[i])
+                means[i], sigmas[i] = rolling.result()
             else:
-                if l1:
-                    if h1:
-                        partials[0] = l1
-                        partials[1] = h1
-                    else:
-                        partials[0] = l1
-                        del partials[1:]
-                elif h1:
-                    partials[0] = h1
-                    del partials[1:]
-                else:
-                    partials.clear()
-            return True
-        return _add_fsum_partial(partials, diff)
-
-    return _add_fsum_partial(partials, -outgoing) and _add_fsum_partial(partials, incoming)
+                values = data[i - self.p.period + 1 : i + 1]
+                previous = None if i == first else (means[i - 1], sigmas[i - 1])
+                means[i], sigmas[i] = self._calculate(values, previous)
 
 
 class StandardDeviation(Indicator):
-    """
-    Calculates the standard deviation of the passed data for a given period
+    """Moving standard deviation, with a declared stable smoothing kernel.
 
-    Note:
-      - If 2 datas are provided as parameters, the second is considered to be the
-        mean of the first
+    Built-in SMA, WMA, EMA and SMMA are supported. A custom moving average
+    must declare exactly one class-level callable:
 
-      - ``safepow`` (default: False) If this parameter is True, the standard
-        deviation will be calculated as pow (abs(meansq - sqmean), 0.5) to
-        safeguard for possible negative results of ``meansq - sqmean`` caused by
-        the floating point representation.
+    * ``stddev_weights(period)`` returns ``period`` finite nonnegative weights
+      in oldest-to-newest order, with a positive sum. The weights are normalized.
+    * ``stddev_alpha(period)`` returns a finite alpha in ``(0, 1]`` for an
+      exponentially weighted recurrence seeded with a period-sized SMA.
 
-    Formula:
-      - meansquared = SimpleMovingAverage(pow (data, 2), period)
-      - squaredmean = pow(SimpleMovingAverage(data, period), 2)
-      - stddev = pow(meansquared - squaredmean, 0.5) # square root
+    The custom class author must ensure the declaration matches the moving
+    average's actual mathematical semantics. Other classes, including
+    subclasses without their own declaration, are rejected at initialization.
 
-    See:
-      - http://en.wikipedia.org/wiki/Standard_deviation
+    With a second data argument, the result retains the historical formula
+    ``sqrt(E[x**2] - external_mean**2)`` (absolute difference when safepow
+    is true), rather than computing variance around the external mean.
+    Missing observations propagate through recursive EMA/SMMA, while finite
+    rolling windows recover after missing values leave the window.
     """
 
     alias = ("StdDev",)
-
+    _mindatas = 2
     lines = ("stddev",)
-    params = (
-        ("period", 20),
-        ("movav", MovAv.Simple),
-        ("safepow", True),
-    )
+    params = (("period", 20), ("movav", MovAv.Simple), ("safepow", True))
 
     def _plotlabel(self):
-        plabels = [self.p.period]
-        plabels += [self.p.movav] * self.p.notdefault("movav")
-        return plabels
+        labels = [self.p.period]
+        labels += [self.p.movav] * self.p.notdefault("movav")
+        return labels
 
     def __init__(self):
-        """Initialize the Standard Deviation indicator."""
         super().__init__()
-        self.addminperiod(self.p.period)
+        weights, alpha = _stddev_kernel(self.p.movav, self.p.period)
         self._use_external_mean = len(self.datas) > 1
-        self._mean_prev = None
-        self._meansq_prev = None
+        self._moments = _StableDeviationMoments(
+            self.data, period=self.p.period, weights=weights, alpha=alpha
+        )
+        self.updateminperiod(self._moments._minperiod)
 
-    def _movav_kind(self):
-        movav = self.p.movav
-        names = {getattr(movav, "__name__", "")}
-        aliases = getattr(movav, "alias", ())
-        if isinstance(aliases, str):
-            names.add(aliases)
-        else:
-            names.update(aliases)
-
-        if names.intersection(
-            {
-                "SmoothedMovingAverage",
-                "SMMA",
-                "WilderMA",
-                "MovingAverageSmoothed",
-                "MovingAverageWilder",
-                "ModifiedMovingAverage",
-                "Smoothed",
-            }
-        ):
-            return "smoothed"
-
-        if names.intersection(
-            {"ExponentialMovingAverage", "EMA", "MovingAverageExponential", "Exponential"}
-        ):
-            return "exponential"
-
-        return "simple"
-
-    def _finish(self, meansq, mean):
-        diff = meansq - mean * mean
+    def _finish(self, mean, sigma, external):
+        if not math.isfinite(mean) or not math.isfinite(sigma):
+            return float("nan")
+        if external is None:
+            return sigma
+        if not math.isfinite(external):
+            return float("nan")
+        if mean == external:
+            return sigma
+        scale = max(abs(mean), abs(sigma), abs(external))
+        if scale == 0:
+            return 0.0
+        # Divide before multiplying to keep finite large means from overflowing.
+        delta = mean - external
+        delta = delta / scale if math.isfinite(delta) else mean / scale - external / scale
+        difference = (sigma / scale) ** 2 + delta * (mean / scale + external / scale)
         if self.p.safepow:
-            diff = abs(diff)
-        return math.sqrt(max(0.0, diff))
-
-    def _once_simple_fsum(
-        self, actual_end, darray, larray, period, mean_array, nan_val, first_index
-    ):
-        """Retain the original per-window math.fsum calculation as fallback."""
-        for i in range(first_index, actual_end):
-            start_idx = i - period + 1
-            end_idx = i + 1
-            window = darray[start_idx:end_idx]
-            if len(window) != period or any(value != value for value in window):
-                larray[i] = nan_val
-                continue
-
-            meansq = math.fsum(value * value for value in window) / period
-            if mean_array is not None:
-                if i >= len(mean_array) or mean_array[i] != mean_array[i]:
-                    larray[i] = nan_val
-                    continue
-                mean = mean_array[i]
-            else:
-                mean = math.fsum(window) / period
-            larray[i] = self._finish(meansq, mean)
-
-    def _once_legacy_rolling(self, actual_end, darray, larray, period, nan_val):
-        """Keep HEAD's rolling and fallback order outside the new fast path."""
-        sum_partials = []
-        square_partials = []
-        for index in range(period):
-            value = float(darray[index])
-            square = value * value
-            if (
-                not math.isfinite(value)
-                or not math.isfinite(square)
-                or not _add_fsum_partial(sum_partials, value)
-                or not _add_fsum_partial(square_partials, square)
-            ):
-                self._once_simple_fsum(
-                    actual_end, darray, larray, period, None, nan_val, period - 1
-                )
-                return
-
-        try:
-            total_sq = math.fsum(square_partials)
-            total = math.fsum(sum_partials)
-        except OverflowError:
-            self._once_simple_fsum(actual_end, darray, larray, period, None, nan_val, period - 1)
-            return
-
-        for index in range(period - 1, actual_end):
-            if index >= period:
-                outgoing = float(darray[index - period])
-                incoming = float(darray[index])
-                outgoing_sq = outgoing * outgoing
-                incoming_sq = incoming * incoming
-                if (
-                    not math.isfinite(outgoing)
-                    or not math.isfinite(incoming)
-                    or not math.isfinite(outgoing_sq)
-                    or not math.isfinite(incoming_sq)
-                    or not _add_fsum_partial(sum_partials, -outgoing)
-                    or not _add_fsum_partial(sum_partials, incoming)
-                    or not _add_fsum_partial(square_partials, -outgoing_sq)
-                    or not _add_fsum_partial(square_partials, incoming_sq)
-                ):
-                    self._once_simple_fsum(actual_end, darray, larray, period, None, nan_val, index)
-                    return
-                try:
-                    total_sq = math.fsum(square_partials)
-                    total = math.fsum(sum_partials)
-                except OverflowError:
-                    self._once_simple_fsum(actual_end, darray, larray, period, None, nan_val, index)
-                    return
-
-            larray[index] = self._finish(total_sq / period, total / period)
+            difference = abs(difference)
+        return scale * math.sqrt(max(0.0, difference))
 
     def next(self):
-        """Calculate standard deviation for the current bar."""
-        period = self.p.period
-        if len(self) < period:
-            self.lines.stddev[0] = float("nan")
-            return
-
-        kind = self._movav_kind()
-        values = [float(self.data[i]) for i in range(1 - period, 1)]
-        if any(value != value for value in values):
-            self.lines.stddev[0] = float("nan")
-            return
-
-        if kind == "smoothed":
-            alpha = 1.0 / period
-        elif kind == "exponential":
-            alpha = 2.0 / (1.0 + period)
-        else:
-            alpha = None
-
-        if alpha is None or self._meansq_prev is None:
-            meansq = math.fsum(value * value for value in values) / period
-        else:
-            meansq = (
-                self._meansq_prev * (1.0 - alpha)
-                + float(self.data[0]) * float(self.data[0]) * alpha
-            )
-
-        if self._use_external_mean:
-            mean = float(self.data1[0])
-        elif alpha is None or self._mean_prev is None:
-            mean = math.fsum(values) / period
-        else:
-            mean = self._mean_prev * (1.0 - alpha) + float(self.data[0]) * alpha
-
-        self._meansq_prev = meansq
-        if not self._use_external_mean:
-            self._mean_prev = mean
-
-        # Keep an unavailable external mean missing in incremental mode, just
-        # as ``once`` does.  Update the smoothed source state first so a later
-        # finite mean resumes from the same price-window history.
-        if self._use_external_mean and mean != mean:
-            self.lines.stddev[0] = float("nan")
-            return
-
-        self.lines.stddev[0] = self._finish(meansq, mean)
+        external = float(self.data1[0]) if self._use_external_mean else None
+        self.lines.stddev[0] = self._finish(self._moments.mean[0], self._moments.sigma[0], external)
 
     def once(self, start, end):
-        """Calculate standard deviation in runonce mode."""
-        darray = self.data.array
-        larray = self.lines.stddev.array
-        period = self.p.period
-        actual_end = min(end, len(darray))
-        nan_val = float("nan")
-
-        while len(larray) < end:
-            larray.append(nan_val)
-
-        for i in range(min(period - 1, len(larray), actual_end)):
-            larray[i] = nan_val
-
-        if self._use_external_mean:
-            if hasattr(self.data1, "once"):
-                self.data1.once(0, end)
-            mean_array = self.data1.array
-        else:
-            mean_array = None
-
-        kind = self._movav_kind()
-        if kind == "smoothed":
-            alpha = 1.0 / period
-        elif kind == "exponential":
-            alpha = 2.0 / (1.0 + period)
-        else:
-            alpha = None
-
-        if alpha is None:
-            # HEAD performs this comparison even when no fast path is used.
-            legacy_long_period = period >= 64
-            is_double_array = type(darray) is array.array and darray.typecode == "d"
-            plain_safepow = _has_plain_safepow_parameter(self)
-            check_fsum = (
-                type(period) is int
-                and type(_MIN_PERIOD_FOR_ROLLING_STDDEV_ONCE) is int
-                and period >= _MIN_PERIOD_FOR_ROLLING_STDDEV_ONCE
-                and is_double_array
-                and darray is not larray
-                and type(actual_end) is int
-                and plain_safepow is True
-                and mean_array is None
-                and actual_end >= period
-                and (legacy_long_period or actual_end - (period - 1) >= 4)
-                and type(self) is _STANDARD_DEVIATION_CLASS
+        means = self._moments.mean.array
+        sigmas = self._moments.sigma.array
+        external = self.data1.array if self._use_external_mean else None
+        output = self.lines.stddev.array
+        while len(output) < end:
+            output.append(float("nan"))
+        limit = min(end, len(means), len(sigmas), len(external) if external is not None else end)
+        for i in range(start, limit):
+            output[i] = self._finish(
+                means[i], sigmas[i], external[i] if external is not None else None
             )
-            builtins_obj: object = __builtins__
-            native_fsum = not check_fsum or (
-                type(math) is type(array)
-                and _NATIVE_MATH_BINDINGS
-                and all(type(key) is str for key in math.__dict__)
-                and math.__dict__.get("fsum") is _ORIGINAL_FSUM
-                and math.__dict__.get("sqrt") is _ORIGINAL_SQRT
-                and math.__dict__.get("isfinite") is _ORIGINAL_ISFINITE
-                and isinstance(builtins_obj, dict)
-                and type(builtins_obj) is dict
-                and all(type(key) is str for key in builtins_obj)
-                and builtins_obj.get("abs") is _ORIGINAL_ABS
-            )
-            if (
-                (
-                    not is_double_array
-                    or type(period) is not int
-                    or type(actual_end) is not int
-                    or darray is larray
-                    or not plain_safepow
-                    or not native_fsum
-                    or _STANDARD_DEVIATION_FINISH.__code__ is not _STANDARD_DEVIATION_FINISH_CODE
-                )
-                and legacy_long_period
-                and mean_array is None
-                and actual_end >= period
-                and type(self) is _STANDARD_DEVIATION_CLASS
-                and getattr(getattr(self, "_finish"), "__func__", None)
-                is _STANDARD_DEVIATION_FINISH
-            ):
-                _STANDARD_DEVIATION_LEGACY_ROLLING(
-                    self, actual_end, darray, larray, period, nan_val
-                )
-                return
-            # For simple windows at or above the measured crossover, keep exact
-            # Shewchuk floating-point expansions for the rolling sum and sum of
-            # squares.  This preserves each window's math.fsum result bit-for-bit
-            # while avoiding per-bar slicing and dual window scans.  Any window
-            # containing non-finite values or overflow falls back to the original
-            # per-window path and cleanly re-seeds once those values exit.
-            # The original simple-window branch recomputes the complete valid
-            # prefix even for a partial once() request. Preserve that contract.
-            calc_start = period - 1
-            if (
-                type(period) is int
-                and period >= _MIN_PERIOD_FOR_ROLLING_STDDEV_ONCE
-                and is_double_array
-                and darray is not larray
-                and type(actual_end) is int
-                and plain_safepow
-                and native_fsum
-                and mean_array is None
-                and actual_end >= period
-                and actual_end - calc_start >= 4
-                and type(self) is _STANDARD_DEVIATION_CLASS
-                and getattr(getattr(self, "_finish"), "__func__", None)
-                is _STANDARD_DEVIATION_FINISH
-                and _STANDARD_DEVIATION_FINISH.__code__ is _STANDARD_DEVIATION_FINISH_CODE
-            ):
-                fsum = math.fsum
-                isfinite = math.isfinite
-                sqrt = math.sqrt
-                sum_partials = None
-                square_partials = None
-                total = 0.0
-                total_sq = 0.0
-                index = calc_start
-
-                while index < actual_end:
-                    if sum_partials is None:
-                        win_start = index - period + 1
-                        bad_idx = -1
-                        for j in range(index, win_start - 1, -1):
-                            val = darray[j] if is_double_array else float(darray[j])
-                            if not isfinite(val) or not isfinite(val * val):
-                                bad_idx = j
-                                break
-
-                        if bad_idx >= 0:
-                            fallback_end = min(actual_end, bad_idx + period)
-                            self._once_simple_fsum(
-                                fallback_end,
-                                darray,
-                                larray,
-                                period,
-                                mean_array,
-                                nan_val,
-                                index,
-                            )
-                            index = fallback_end
-                            continue
-
-                        sum_partials = []
-                        square_partials = []
-                        overflowed = False
-                        for j in range(win_start, index + 1):
-                            val = darray[j] if is_double_array else float(darray[j])
-                            sq = val * val
-                            if not _add_fsum_partial(sum_partials, val) or not _add_fsum_partial(
-                                square_partials, sq
-                            ):
-                                overflowed = True
-                                break
-
-                        if not overflowed:
-                            try:
-                                total = (
-                                    sum_partials[0]
-                                    if len(sum_partials) == 1
-                                    else (fsum(sum_partials) if sum_partials else 0.0)
-                                )
-                                total_sq = (
-                                    square_partials[0]
-                                    if len(square_partials) == 1
-                                    else (fsum(square_partials) if square_partials else 0.0)
-                                )
-                            except OverflowError:
-                                overflowed = True
-
-                        if overflowed:
-                            self._once_simple_fsum(
-                                index + 1,
-                                darray,
-                                larray,
-                                period,
-                                mean_array,
-                                nan_val,
-                                index,
-                            )
-                            sum_partials = None
-                            square_partials = None
-                            index += 1
-                            continue
-
-                        mean = total / period
-                        diff_v = total_sq / period - mean * mean
-                        if self.p.safepow:
-                            diff_v = abs(diff_v)
-                        larray[index] = sqrt(diff_v if diff_v > 0.0 else 0.0)
-                        index += 1
-                        continue
-
-                    while index < actual_end:
-                        outgoing = (
-                            darray[index - period]
-                            if is_double_array
-                            else float(darray[index - period])
-                        )
-                        incoming = darray[index] if is_double_array else float(darray[index])
-                        outgoing_sq = outgoing * outgoing
-                        incoming_sq = incoming * incoming
-                        if (
-                            not isfinite(outgoing_sq)
-                            or not isfinite(incoming_sq)
-                            or not _update_fsum_step(sum_partials, outgoing, incoming)
-                            or not _update_fsum_step(square_partials, outgoing_sq, incoming_sq)
-                        ):
-                            sum_partials = None
-                            square_partials = None
-                            break
-
-                        try:
-                            total = (
-                                sum_partials[0]
-                                if len(sum_partials) == 1
-                                else (fsum(sum_partials) if sum_partials else 0.0)
-                            )
-                            total_sq = (
-                                square_partials[0]
-                                if len(square_partials) == 1
-                                else (fsum(square_partials) if square_partials else 0.0)
-                            )
-                        except OverflowError:
-                            sum_partials = None
-                            square_partials = None
-                            break
-
-                        mean = total / period
-                        diff_v = total_sq / period - mean * mean
-                        if self.p.safepow:
-                            diff_v = abs(diff_v)
-                        larray[index] = sqrt(diff_v if diff_v > 0.0 else 0.0)
-                        index += 1
-                return
-
-            # HEAD calculated this general path inline.  In particular, do not
-            # call the overridable rolling-fallback hook for custom indicators.
-            for i in range(period - 1, actual_end):
-                window = darray[i - period + 1 : i + 1]
-                if len(window) != period or any(value != value for value in window):
-                    larray[i] = nan_val
-                    continue
-
-                meansq = math.fsum(value * value for value in window) / period
-                if mean_array is not None:
-                    if i >= len(mean_array) or mean_array[i] != mean_array[i]:
-                        larray[i] = nan_val
-                        continue
-                    mean = mean_array[i]
-                else:
-                    mean = math.fsum(window) / period
-                larray[i] = self._finish(meansq, mean)
-            return
-
-        prev_mean = None
-        prev_meansq = None
-        # Track missing values in the rolling window without rescanning it.
-        nan_count = 0
-        if actual_end >= period:
-            nan_count = sum(value != value for value in darray[0:period])
-
-        for i in range(period - 1, actual_end):
-            if i >= period:
-                outgoing = darray[i - period]
-                incoming = darray[i]
-                nan_count -= outgoing != outgoing
-                nan_count += incoming != incoming
-
-            if nan_count:
-                # next() leaves the smoothed state untouched while a window
-                # contains NaN; retain it so recurrence resumes identically.
-                larray[i] = nan_val
-                continue
-
-            if prev_meansq is None:
-                window = darray[i - period + 1 : i + 1]
-                if len(window) != period:
-                    larray[i] = nan_val
-                    continue
-                prev_meansq = math.fsum(value * value for value in window) / period
-                if mean_array is None:
-                    prev_mean = math.fsum(window) / period
-            else:
-                value = float(darray[i])
-                prev_meansq = prev_meansq * (1.0 - alpha) + value * value * alpha
-                if mean_array is None:
-                    prev_mean = prev_mean * (1.0 - alpha) + value * alpha
-
-            if mean_array is not None:
-                if i >= len(mean_array) or mean_array[i] != mean_array[i]:
-                    larray[i] = nan_val
-                    continue
-                mean = mean_array[i]
-            else:
-                mean = prev_mean
-
-            larray[i] = self._finish(prev_meansq, mean)
-
-
-# Pin the definitions that were loaded with this module.  Looking up the class
-# or method on ``StandardDeviation`` at call time would let a monkeypatch make
-# an overridden _finish appear to be the original fast-path contract.
-_STANDARD_DEVIATION_CLASS = StandardDeviation
-_STANDARD_DEVIATION_FINISH = StandardDeviation._finish
-_STANDARD_DEVIATION_FINISH_CODE = _STANDARD_DEVIATION_FINISH.__code__
-_STANDARD_DEVIATION_LEGACY_ROLLING = StandardDeviation._once_legacy_rolling
-_STANDARD_DEVIATION_P_DESCRIPTOR = next(
-    vars(base)["p"] for base in StandardDeviation.__mro__ if "p" in vars(base)
-)
-_STANDARD_DEVIATION_DICT_DESCRIPTOR = next(
-    vars(base)["__dict__"] for base in StandardDeviation.__mro__ if "__dict__" in vars(base)
-)
 
 
 # Average deviation

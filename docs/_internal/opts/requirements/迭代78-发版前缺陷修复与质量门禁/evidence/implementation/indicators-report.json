@@ -1,0 +1,54 @@
+{
+  "group": "indicators",
+  "files": [
+    "backtrader/indicators/basicops.py",
+    "backtrader/indicators/crossover.py",
+    "backtrader/indicators/deviation.py",
+    "backtrader/indicators/directionalmove.py",
+    "backtrader/indicators/dpo.py",
+    "backtrader/indicators/hadelta.py",
+    "backtrader/indicators/kst.py",
+    "backtrader/indicators/macd.py",
+    "backtrader/indicators/ols.py",
+    "backtrader/indicators/trix.py",
+    "tests/iteration78/test_indicators_regressions.py"
+  ],
+  "findings": {
+    "F78-61": "DI zero ATR guarded",
+    "F78-95": "batch smoothing seed and previous segment",
+    "F78-96": "initializer and callable; relies on fix_lines LineIterator",
+    "F78-97": "prior NZD line value and minperiod",
+    "F78-98": "use selected movav for centered moments",
+    "F78-99": "stable finite-window weighted/recursive alpha kernels, explicit custom contract, compensated O(1) SMA with bounded recenter and product error guard; external mean retains second-moment formula",
+    "F78-100": "DPO shift period//2+1",
+    "F78-101": "actual configured movav with raw candle source",
+    "F78-102": "actual configured signal movav",
+    "F78-103": "upstream-aware signal warmup and full finite seed",
+    "F78-104": "forward period and complete spread warmup",
+    "F78-105": "complete TRIX window before EMA seed"
+  },
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q -o addopts= tests/iteration78/test_indicators_regressions.py plus tests/unit/indicators/test_ind_{deviation,crossover,macd,macdhisto,trix,kst,hadelta,dpo,basicops,ols}.py test_macd_master_aliases.py and tests/functional/strategies/time_based/test_120_data_replay_macd.py",
+      "result": "48 passed; asyncio config warning due plugin autoload disabled; /tmp/iteration78-implementation/indicators-final.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python -m ruff check on 10 owned indicator source files and new test file",
+      "result": "PASS; /tmp/iteration78-implementation/indicators-ruff-final.log"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q -o addopts= tests/iteration78/test_indicators_regressions.py plus related indicator unit tests and replay strategy",
+      "result": "80 passed; warning from disabled pytest plugin autoload; /tmp/iteration78-implementation/indicators-f99-final.log"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python /tmp/iteration78-implementation/indicators-benchmark.py",
+      "result": "4000 bars, runonce, 3 alternating measurements: period20 HEAD median 0.09398s, current 0.11061s; period200 HEAD 0.09129s, current 0.10485s; /tmp/iteration78-implementation/indicators-benchmark-final.json"
+    }
+  ],
+  "limitations": [
+    "Custom movav authors must declare matching stddev_weights(period) or stddev_alpha(period); otherwise initialization rejects the unsupported contract.",
+    "EMA/SMMA recursively propagate NaN, whereas finite-window averages recover after a complete valid window.",
+    "Performance microbenchmark is local, informal, includes whole Cerebro/PandasData and is not the project performance gate.",
+    "The whole project and final frozen candidate have not been accepted."
+  ]
+}

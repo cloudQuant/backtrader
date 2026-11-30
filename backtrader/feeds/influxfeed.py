@@ -114,9 +114,9 @@ class InfluxDB(DataBase):
         # configuration params, not external input; InfluxQL has no parameter
         # binding for identifiers, so .format() is the only option here.
         qstr = (
-            'SELECT mean("{open_f}") AS "open", mean("{high_f}") AS "high", '
-            'mean("{low_f}") AS "low", mean("{close_f}") AS "close", '
-            'mean("{vol_f}") AS "volume", mean("{oi_f}") AS "openinterest" '
+            'SELECT first("{open_f}") AS "open", max("{high_f}") AS "high", '
+            'min("{low_f}") AS "low", last("{close_f}") AS "close", '
+            'sum("{vol_f}") AS "volume", last("{oi_f}") AS "openinterest" '
             'FROM "{dataname}" '
             "WHERE time {begin} "
             "GROUP BY time({timeframe}) fill(none)"
@@ -155,5 +155,7 @@ class InfluxDB(DataBase):
         self.l.low[0] = bar["low"]
         self.l.close[0] = bar["close"]
         self.l.volume[0] = bar["volume"]
+        oi = bar.get("openinterest")
+        self.l.openinterest[0] = float("nan") if oi is None else oi
 
         return True

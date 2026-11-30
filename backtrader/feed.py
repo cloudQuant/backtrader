@@ -231,6 +231,14 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         # Set _barstack and _barstash as queues for filter operations
         self._barstack = collections.deque()  # for filter operations
         self._barstash = collections.deque()  # for filter operations
+        # Some filters queue replacement bars. Their remaining filter pipeline
+        # must travel with each queued bar; ordinary stash/stack users retain
+        # their existing behaviour unless a continuation is explicitly set.
+        self._barstack_resume = {}
+        self._active_filter_index = None
+        self._stack_resume_default = None
+        self._last_stack_resume = None
+        self._tail_stash_redirects = 0
         # Set _filters and _ffilters as empty lists
         self._filters: list = []
         self._ffilters: list = []
@@ -241,8 +249,9 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         for fp in filters:
             if inspect.isclass(fp):
                 fp = fp(self)
-                if hasattr(fp, "last"):
-                    self._ffilters.append((fp, [], {}))
+
+            if callable(getattr(fp, "last", None)):
+                self._ffilters.append((fp, [], {}))
 
             self._filters.append((fp, [], {}))
 
@@ -484,6 +493,11 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         """
         self._barstack = collections.deque()
         self._barstash = collections.deque()
+        self._barstack_resume.clear()
+        self._active_filter_index = None
+        self._stack_resume_default = None
+        self._last_stack_resume = None
+        self._tail_stash_redirects = 0
         self._laststatus = self.CONNECTED
 
     # End
@@ -560,11 +574,13 @@ class AbstractDataBase(dataseries.OHLCDateTime):
             pobj = p(self, *args, **kwargs)
             self._filters.append((pobj, [], {}))
 
-            if hasattr(pobj, "last"):
+            if callable(getattr(pobj, "last", None)):
                 self._ffilters.append((pobj, [], {}))
 
         else:
             self._filters.append((p, args, kwargs))
+            if callable(getattr(p, "last", None)):
+                self._ffilters.append((p, args, kwargs))
 
     # Compensate
     def compensate(self, other):
@@ -822,29 +838,78 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         while self.load():
             pass
 
-        self._last()
+        while self._last():
+            pass
         self.home()
 
     # Last chance to use filters
     def _last(self, datamaster=None):
         # A last chance for filters to deliver something
+        # Deliver at most one final bar per call. Cerebro takes one strategy
+        # step per successful _last() and will ask again on the next turn.
+        def deliver_queued():
+            while self._barstack:
+                self._fromstack(forward=True)
+                resume = self._last_stack_resume
+                if resume is not None and self._run_filter_tail(resume):
+                    continue
+                self._tick_fill(force=True)
+                return True
+            return False
 
-        ret = 0
+        if deliver_queued():
+            return True
+        indexed_filters = iter(enumerate(self._filters))
         for ff, fargs, fkwargs in self._ffilters:
-            ret += ff.last(self, *fargs, **fkwargs)
+            index = next(i for i, (f, _, _) in indexed_filters if f is ff)
+            before = tuple(
+                (len(line), repr(line[0]) if len(line) else None) for line in self.itersize()
+            )
+            previous_resume = self._stack_resume_default
+            self._stack_resume_default = index + 1
+            try:
+                produced = ff.last(self, *fargs, **fkwargs)
+            finally:
+                self._stack_resume_default = previous_resume
+            queued = bool(self._barstack)
+            if deliver_queued():
+                return True
+            if produced and not queued:
+                after = tuple(
+                    (len(line), repr(line[0]) if len(line) else None) for line in self.itersize()
+                )
+                if after != before:
+                    return True
+        return False
 
-        doticks = False
-        if datamaster is not None and self._barstack:
-            doticks = True
-
-        while self._fromstack(forward=True):
-            # consume bar(s) produced by "last"s - adding room
-            pass
-
-        if doticks:
-            self._tick_fill()
-
-        return bool(ret)
+    def _run_filter_tail(self, start):
+        """Apply filters after a queued bar's producer, once per bar."""
+        for index in range(start, len(self._filters)):
+            ff, fargs, fkwargs = self._filters[index]
+            previous_resume = self._stack_resume_default
+            previous_index = self._active_filter_index
+            queued_before = len(self._barstack)
+            length_before = len(self)
+            stashes_before = self._tail_stash_redirects
+            self._stack_resume_default = index + 1
+            self._active_filter_index = index
+            try:
+                removed = ff(self, *fargs, **fkwargs)
+            finally:
+                self._stack_resume_default = previous_resume
+                self._active_filter_index = previous_index
+            # Bars created from the current bar precede unrelated bars that
+            # were already queued behind it. Preserve their original order.
+            for _ in range(max(0, len(self._barstack) - queued_before)):
+                self._barstack.appendleft(self._barstack.pop())
+            # Splitters may remove the current bar, put its replacement on
+            # the stack and stash the later part while returning False. In a
+            # deferred pipeline both pieces are now queued for the tail.
+            if self._tail_stash_redirects != stashes_before and len(self) < length_before:
+                return True
+            if removed:
+                return True
+        return False
 
     # Check if verification is needed
     def _check(self, forcedata=None):
@@ -893,6 +958,12 @@ class AbstractDataBase(dataseries.OHLCDateTime):
 
             # If data has been retrieved from self._barstack and saved to line, directly return True
             if self._barstack and self._fromstack():  # bar is available
+                resume = self._last_stack_resume
+                if resume is None:
+                    return True
+                if self._run_filter_tail(resume):
+                    continue
+                self._tick_fill(force=True)
                 return True
             # If data cannot be retrieved from self._barstash, run the following code
             if not self._barstash:
@@ -954,21 +1025,28 @@ class AbstractDataBase(dataseries.OHLCDateTime):
             # Pass through filters
             # Iterate through each filter
             retff = False
-            for ff, fargs, fkwargs in self._filters:
-                # previous filter may have put things onto the stack
-                # If self._barstack is not empty
-                if self._barstack:
-                    # Perform self._barstack number of _fromstack function calls, call filter ff
-                    for i in range(len(self._barstack)):
-                        self._fromstack(forward=True)
+            for filter_index, (ff, fargs, fkwargs) in enumerate(self._filters):
+                self._active_filter_index = filter_index
+                previous_resume = self._stack_resume_default
+                if getattr(ff, "_resume_queued_bars", False):
+                    self._stack_resume_default = filter_index + 1
+                try:
+                    # Existing unmarked filters may have placed bars on the
+                    # stack for the next filter to consume.
+                    if self._barstack:
+                        for i in range(len(self._barstack)):
+                            self._fromstack(forward=True)
+                            retff = ff(self, *fargs, **fkwargs)
+                    else:
                         retff = ff(self, *fargs, **fkwargs)
-                # If self._barstack is empty, call filter once
-                else:
-                    retff = ff(self, *fargs, **fkwargs)
+                finally:
+                    self._stack_resume_default = previous_resume
+                    self._active_filter_index = None
                 # If retff is True, break out of filter loop
                 if retff:  # bar removed from systemn
                     break  # out of the inner loop
             # If True, continue
+            self._active_filter_index = None
             if retff:  # bar removed from system - loop to get new bar
                 continue  # in the greater loop
 
@@ -985,8 +1063,15 @@ class AbstractDataBase(dataseries.OHLCDateTime):
     # Add bar data to self._barstack or self._barstash
     def _add2stack(self, bar, stash=False):
         """Saves given bar (list of values) to the stack for later retrieval"""
+        if stash and self._stack_resume_default is not None:
+            # A stash created while processing a deferred bar belongs after
+            # its immediate replacement and before later queued source bars.
+            stash = False
+            self._tail_stash_redirects += 1
         if not stash:
             self._barstack.append(bar)
+            start = self._stack_resume_default
+            self._barstack_resume.setdefault(id(bar), collections.deque()).append(start)
         else:
             self._barstash.append(bar)
 
@@ -998,10 +1083,7 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         """
 
         bar = [line[0] for line in self.itersize()]
-        if not stash:
-            self._barstack.append(bar)
-        else:
-            self._barstash.append(bar)
+        self._add2stack(bar, stash=stash)
 
         if erase:  # remove bar if requested
             self.backwards(force=force)
@@ -1032,7 +1114,15 @@ class AbstractDataBase(dataseries.OHLCDateTime):
             if forward:
                 self.forward()
             # Add data to line
-            for line, val in zip(self.itersize(), coll.popleft()):
+            bar = coll.popleft()
+            self._last_stack_resume = None
+            if not stash:
+                starts = self._barstack_resume.get(id(bar))
+                if starts:
+                    self._last_stack_resume = starts.popleft()
+                    if not starts:
+                        del self._barstack_resume[id(bar)]
+            for line, val in zip(self.itersize(), bar):
                 line[0] = val
 
             self._tick_fill(force=True)
@@ -1292,7 +1382,8 @@ class CSVDataBase(DataBase):
         while self.load():
             pass
         # Settings after load is finished
-        self._last()
+        while self._last():
+            pass
         self.home()
 
         # preloaded - no need to keep the object around - breaks multip in 3.x

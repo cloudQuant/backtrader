@@ -1,0 +1,47 @@
+{
+  "group": "feeds",
+  "status": "implementation complete; primary review and unified acceptance pending",
+  "findings": {
+    "F78-109": "CalendarDays strictly between endpoints; return removal signal after queueing to avoid replaying previous bar on non-preloaded path",
+    "F78-110": "register callable last for class/instance and constructor-provided filters",
+    "F78-111": "completed left-closed CryptoHFT bars labeled interval end; partial-window semantics documented",
+    "F78-112": "return Filter.next boolean removal decision",
+    "F78-113": "restrict roll conditions to synchronized candidate and preserve already-buffered future bar on handover",
+    "F78-114": "only lowercase string Pandas column labels",
+    "F78-115": "Influx first/max/min/last/sum/last aggregation and openinterest projection",
+    "F78-116": "VChart factory honors basepath and call kwargs without nonexistent method",
+    "F78-117": "use normalized nullvalue for missing OI on both optimized CSV paths",
+    "F78-118": "validate time ranges in all numeric parsing branches",
+    "F78-120": "calendar advances dates independently, skips weekends and holidays, handles timezone/early closes and pandas index",
+    "F78-121": "Yahoo independently sets period1; period2 exclusive adjusted one day for inclusive end",
+    "additional-filter-stack": "CalendarDays deferred bars resume downstream filters once; nested stack/stash preserves FIFO; last output passes remaining filters, one bar per _last turn, no-progress last stops."
+  },
+  "owned_files": [
+    "backtrader/feed.py",
+    "backtrader/flt.py",
+    "backtrader/filters/calendardays.py",
+    "backtrader/feeds/cryptohftdata.py",
+    "backtrader/feeds/rollover.py",
+    "backtrader/feeds/pandafeed.py",
+    "backtrader/feeds/influxfeed.py",
+    "backtrader/feeds/vchart.py",
+    "backtrader/feeds/csvgeneric.py",
+    "backtrader/tradingcal.py",
+    "backtrader/feeds/yahoo.py",
+    "tests/iteration78/test_feeds_regression.py",
+    "tests/unit/feeds/test_cryptohftdata.py",
+    "tests/unit/filters/test_filter_edge_cases.py"
+  ],
+  "evidence": [
+    "/tmp/iteration78-implementation/feeds-combined.log: 79 passed before concurrent metabase change",
+    "/tmp/iteration78-implementation/feeds-focused-latest.log: 53 focused passed",
+    "/tmp/iteration78-implementation/feeds-final.log: 60 passed 19 failed after concurrent metabase change (TypeError too many positional arguments; fix_params notified)",
+    "/tmp/iteration78-implementation/feeds-stack-full.log: 106 passed; pytest plugin autoload disabled, asyncio config warning"
+  ],
+  "limitations": [
+    "Influx query/projection validated with stub, not real database",
+    "No platform, release or simulated-account acceptance claimed",
+    "Focused pytest used disabled plugin autoload, hence known asyncio config warning",
+    "The new continuation path is for CalendarDays deferred bars and descendants; unmarked legacy filter stack paths retain prior semantics."
+  ]
+}

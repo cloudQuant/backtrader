@@ -257,7 +257,10 @@ class PandasData(DataBase):
         # Transform names (valid for .ix) into indices (good for .iloc)
         # If case-insensitive, convert column names to lowercase, if sensitive, keep original
         if self.p.nocase:
-            colnames = [x.lower() for x in self.p.dataname.columns.values]
+            colnames = [
+                x.lower() if isinstance(x, string_types) else x
+                for x in self.p.dataname.columns.values
+            ]
         else:
             colnames = list(self.p.dataname.columns.values)
 
@@ -355,7 +358,9 @@ class PandasData(DataBase):
                         logger.debug(
                             "ts.dt.to_pydatetime() failed, falling back to element-wise: %s", e2
                         )
-                        py_dts = [x.to_pydatetime() if hasattr(x, "to_pydatetime") else x for x in ts]
+                        py_dts = [
+                            x.to_pydatetime() if hasattr(x, "to_pydatetime") else x for x in ts
+                        ]
                 self._dt_dtnum = [date2num(d) for d in py_dts]
         except Exception as e:
             logger.warning("Failed to pre-compute datetime numbers: %s", e)

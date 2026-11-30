@@ -90,7 +90,10 @@ class KnowSureThing(Indicator):
         # also needs ``rsignal - 1`` earlier KST values. Keep that distinction
         # for runonce, while exposing the complete KST/signal warmup downstream.
         self._kst_minperiod = self._minperiod
-        self._minperiod += self.p.rsignal - 1
+        rf = self.p.rfactors
+        kst = rf[0] * self.rcma1 + rf[1] * self.rcma2 + rf[2] * self.rcma3 + rf[3] * self.rcma4
+        self._signal_ma = self.p._smovav(kst, period=self.p.rsignal)
+        self._minperiod = max(self._minperiod, self._signal_ma._minperiod)
 
     def prenext(self):
         """Build KST history while the longer signal window is warming up."""
@@ -115,45 +118,16 @@ class KnowSureThing(Indicator):
         )
         self.lines.kst[0] = kst_val
 
-        # Calculate signal (SMA of KST)
-        rsignal = self.p.rsignal
-        kst_sum = kst_val
-        for i in range(1, rsignal):
-            kst_sum += self.lines.kst[-i]
-        self.lines.signal[0] = kst_sum / rsignal
+        self.lines.signal[0] = self._signal_ma[0]
 
     def once(self, start, end):
-        """Calculate KST and signal in runonce mode."""
-        kst_array = self.lines.kst.array
-        signal_array = self.lines.signal.array
-        rsignal = self.p.rsignal
-
-        for arr in [kst_array, signal_array]:
-            while len(arr) < end:
-                arr.append(float("nan"))
-
         self._once_kst(start, end)
-
-        # Calculate signal (SMA of KST)
-        for i in range(start, min(end, len(kst_array))):
-            kst_val = kst_array[i]
-            if isinstance(kst_val, float) and math.isnan(kst_val) or i < rsignal - 1:
-                signal_array[i] = float("nan")
-            else:
-                kst_sum = 0.0
-                valid = True
-                for j in range(rsignal):
-                    idx = i - j
-                    if idx >= 0 and idx < len(kst_array):
-                        val = kst_array[idx]
-                        if isinstance(val, float) and math.isnan(val):
-                            valid = False
-                            break
-                        kst_sum += val
-                if valid:
-                    signal_array[i] = kst_sum / rsignal
-                else:
-                    signal_array[i] = float("nan")
+        output = self.lines.signal.array
+        signal = self._signal_ma.array
+        while len(output) < end:
+            output.append(float("nan"))
+        for i in range(start, min(end, len(signal))):
+            output[i] = signal[i]
 
     def _once_kst(self, start, end):
         """Calculate KST values, including history before the signal start."""

@@ -108,7 +108,7 @@ def test_minute_feed_downloads_and_aggregates_trades():
     ]
     assert len(rows) == 2
     assert rows[0] == {
-        "datetime": datetime(2026, 7, 11),
+        "datetime": datetime(2026, 7, 11, 0, 1),
         "open": 10.0,
         "high": 12.0,
         "low": 9.0,

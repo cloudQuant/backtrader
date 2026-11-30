@@ -59,8 +59,8 @@ class TestCalendarDaysFillPrice:
         # Before fix: TypeError: '>' not supported between NoneType and int
         filt._fillbars(data, dt_current, dt_last)
 
-        # Fills 2 bars (Jan 2 and Jan 3 — loop increments before filling)
-        assert len(added_bars) == 2
+        # Only Jan 2 is synthetic; Jan 3 is the existing source bar.
+        assert len(added_bars) == 1
 
     def test_fill_price_positive(self):
         """fill_price > 0 should use the given price."""
@@ -93,7 +93,7 @@ class TestCalendarDaysFillPrice:
         dt_last = date(2024, 1, 1)
         filt._fillbars(data, dt_current, dt_last)
 
-        assert len(added_bars) == 2  # no crash, correct bar count
+        assert len(added_bars) == 1
 
     def test_fill_price_midpoint(self):
         """fill_price=-1 should use high-low midpoint."""
@@ -128,7 +128,7 @@ class TestCalendarDaysFillPrice:
         dt_last = date(2024, 1, 1)
         filt._fillbars(data, dt_current, dt_last)
 
-        assert len(added_bars) == 2  # no crash, correct bar count
+        assert len(added_bars) == 1
 
 
 # ---------------------------------------------------------------------------

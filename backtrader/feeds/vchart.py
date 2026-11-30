@@ -147,9 +147,10 @@ class VChartFeed(feed.FeedBase):
     def _getdata(self, dataname, **kwargs):
         maincode = dataname[0:2]
         subcode = dataname[2:6]
+        basepath = kwargs.pop("basepath", getattr(self.p, "basepath", ""))
 
         datapath = os.path.join(
-            self.p.basepath,
+            basepath,
             "RealServer",
             "Data",
             maincode,
@@ -157,7 +158,5 @@ class VChartFeed(feed.FeedBase):
             dataname,  # 01 00XX
         )
 
-        newkwargs = self.p._getkwargs()
-        newkwargs.update(kwargs)
         kwargs["dataname"] = datapath
         return self.DataCls(**kwargs)

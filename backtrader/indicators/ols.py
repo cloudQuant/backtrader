@@ -133,7 +133,9 @@ def _finite_datetime(value, label):
 def _validate_ordered_datetimes(values, label):
     """Validate a complete batch clock before using any value windows."""
     normalized = [_finite_datetime(value, label) for value in values]
-    if any(current <= previous for previous, current in zip(normalized, normalized[1:])):
+    if any(
+        current <= previous for previous, current in zip(normalized, normalized[1:], strict=False)
+    ):
         raise ValueError("OLS_BetaN requires strictly increasing input datetimes")
     return normalized
 
@@ -148,7 +150,7 @@ def _validate_matching_window(y_dates, x_dates, period):
     if y_dates != x_dates:
         raise ValueError("OLS_BetaN requires matching input datetimes")
 
-    if any(current <= previous for previous, current in zip(y_dates, y_dates[1:])):
+    if any(current <= previous for previous, current in zip(y_dates, y_dates[1:], strict=False)):
         raise ValueError("OLS_BetaN requires strictly increasing input datetimes")
 
 
@@ -249,7 +251,17 @@ class OLS_TransformationN(PeriodN):
         Creates OLS slope-intercept indicator for transformation calculations.
         """
         super().__init__()
-        self.slint = OLS_Slope_InterceptN(*self.datas)
+        self.slint = OLS_Slope_InterceptN(*self.datas, period=self.p.period)
+        self.updateminperiod(self.slint._minperiod + self.p.period - 1)
+
+    def prenext(self):
+        if len(self) >= self.slint._minperiod:
+            self.lines.spread[0] = self.data0[0] - (
+                self.slint.slope[0] * self.data1[0] + self.slint.intercept[0]
+            )
+
+    def preonce(self, start, end):
+        self.once(start, end)
 
     def next(self):
         """Calculate OLS transformation values for the current bar.

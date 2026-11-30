@@ -76,6 +76,7 @@ class _CrossBase(Indicator):
         """
         super().__init__()  # CRITICAL: Call parent init first
         self.nzd = NonZeroDifference(self.data0, self.data1)
+        self.addminperiod(2)
 
     def next(self):
         """Detect crossover for the current bar.
@@ -86,11 +87,11 @@ class _CrossBase(Indicator):
         if hasattr(self, "_crossup"):
             if self._crossup:
                 # Upward cross: previous diff < 0 (strictly), now data0 > data1
-                before = self.nzd(-1) < 0.0  # STRICT inequality
+                before = self.nzd[-1] < 0.0
                 after = self.data0[0] > self.data1[0]
             else:
                 # Downward cross: previous diff > 0 (strictly), now data0 < data1
-                before = self.nzd(-1) > 0.0  # STRICT inequality
+                before = self.nzd[-1] > 0.0
                 after = self.data0[0] < self.data1[0]
 
             self.lines.cross[0] = 1.0 if (before and after) else 0.0

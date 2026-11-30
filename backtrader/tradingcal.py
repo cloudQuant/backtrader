@@ -192,7 +192,9 @@ class TradingCalendar(TradingCalendarBase):
             **kwargs: Keyword arguments for calendar parameters.
         """
         super().__init__(**kwargs)
-        self._earlydays = [x[0] for x in self.p.earlydays]  # speed up searches
+        self._earlydays = [
+            x[0].date() if isinstance(x[0], datetime) else x[0] for x in self.p.earlydays
+        ]
 
     # Get the next trading day
     def _nextday(self, day):
@@ -209,7 +211,11 @@ class TradingCalendar(TradingCalendarBase):
             # Get calendar information of day
             isocal = day.isocalendar()
             # If day is Saturday, Sunday or a holiday, continue loop to get next day
-            if isocal[2] in self.p.offdays or day in self.p.holidays:
+            current_date = day.date() if isinstance(day, datetime) else day
+            if isocal[2] in self.p.offdays or any(
+                (holiday.date() if isinstance(holiday, datetime) else holiday) == current_date
+                for holiday in self.p.holidays
+            ):
                 continue
             # If day is not Saturday, Sunday or holiday, day is the desired next trading day
             return day, isocal
@@ -223,10 +229,18 @@ class TradingCalendar(TradingCalendarBase):
 
         The return value is a tuple with 2 components: opentime, closetime
         """
-        # while loop
+        # Compare against the original instant, but advance the candidate
+        # session date independently so a post-close time does not recur.
+        check_day = day
+        candidate = day.replace(tzinfo=UTC).astimezone(tz).date() if tz else day.date()
         while True:
-            # Get date of day
-            dt = day.date()
+            dt = candidate
+            if dt.isoweekday() in self.p.offdays or any(
+                (holiday.date() if isinstance(holiday, datetime) else holiday) == dt
+                for holiday in self.p.holidays
+            ):
+                candidate += ONEDAY
+                continue
             # Try to get if trading day is in earlydays, if so, get specific opening and closing times
             # If not, opening defaults to current minimum time, closing defaults to maximum time of the day
             try:
@@ -238,17 +252,22 @@ class TradingCalendar(TradingCalendarBase):
             closing = datetime.combine(dt, c)
             # If timezone is not None, convert closing time according to timezone
             if tz is not None:
-                closing = tz.localize(closing).astimezone(UTC)
+                localize = getattr(tz, "localize", None)
+                closing = (
+                    localize(closing) if localize else closing.replace(tzinfo=tz)
+                ).astimezone(UTC)
                 closing = closing.replace(tzinfo=None)
             # If day is greater than closing time, skip to next trading day and restart loop
-            if day > closing:  # current time over eos
-                day += ONEDAY
+            if check_day > closing:  # current time over eos
+                candidate += ONEDAY
                 continue
             # Opening date and time
             opening = datetime.combine(dt, o)
             # If timezone is not None, convert closing time according to timezone
             if tz is not None:
-                opening = tz.localize(opening).astimezone(UTC)
+                opening = (
+                    localize(opening) if localize else opening.replace(tzinfo=tz)
+                ).astimezone(UTC)
                 opening = opening.replace(tzinfo=None)
 
             return opening, closing
@@ -343,19 +362,23 @@ class PandasMarketCalendar(TradingCalendarBase):
 
         The return value is a tuple with 2 components: opentime, closetime
         """
+        check_day = day
+        candidate = day
         while True:
             # Get the index where trading day is located, then determine if calendar data needs to be updated
-            i = self.idcache.index.searchsorted(day.date())
+            i = self.idcache.index.searchsorted(datetime.combine(candidate.date(), time.min))
             if i == len(self.idcache):
                 # keep a cache of 1 year to speed up searching
-                self.idcache = self._calendar.schedule(day, day + self.csize)
+                self.idcache = self._calendar.schedule(candidate, candidate + self.csize)
+                if self.idcache.empty:
+                    raise ValueError("calendar returned no trading sessions in the cache interval")
                 continue
             # Convert calendar information to generate tuple of opening and closing times
             st = (x.tz_localize(None) for x in self.idcache.iloc[i, 0:2])
             opening, closing = st  # Get utc naive times
             # If current day is already greater than closing time, skip to next day, update latest opening and closing times, then return
-            if day > closing:  # passed time is over the sessionend
-                day += ONEDAY  # wrap over to next day
+            if check_day > closing:  # passed time is over the sessionend
+                candidate = datetime.combine(candidate.date() + ONEDAY, time.min)
                 continue
 
             return opening.to_pydatetime(), closing.to_pydatetime()

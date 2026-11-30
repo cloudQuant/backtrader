@@ -115,6 +115,7 @@ class RollOver(DataBase):
         self._d = None
         self._ds = None
         self._pending_dt = None
+        self._last_output_dt = None
         self._rolls = args
 
     def start(self):
@@ -136,6 +137,7 @@ class RollOver(DataBase):
         self._dexp = None
         self._dexp_dt = None
         self._pending_dt = None
+        self._last_output_dt = None
         # Here defaults a minimum time, when comparing with any time, will move
         self._dts = [datetime.min for xx in self._ds]
 
@@ -181,7 +183,13 @@ class RollOver(DataBase):
                 if result is False:
                     if self._ds:
                         self._d = self._ds.pop(0)
-                        self._dts.pop(0)
+                        candidate_dt = self._dts.pop(0)
+                        # A synchronized candidate has already been loaded.
+                        # Retain that bar on handover instead of advancing past it.
+                        if candidate_dt != datetime.min and (
+                            self._last_output_dt is None or candidate_dt > self._last_output_dt
+                        ):
+                            self._pending_dt = candidate_dt
                     else:
                         self._d = None
                     continue
@@ -222,7 +230,7 @@ class RollOver(DataBase):
             if self._dexp is None and self._checkdate(dt0, self._d):
                 # rule has been met ... check other factors only if 2 datas
                 # still there
-                if self._ds and self._checkcondition(self._d, self._ds[0]):
+                if self._ds and self._dts[0] == dt0 and self._checkcondition(self._d, self._ds[0]):
                     # Time to switch to next data
                     self._dexp = self._d
                     self._dexp_dt = dt0
@@ -237,6 +245,7 @@ class RollOver(DataBase):
             self.lines.close[0] = self._d.lines.close[0]
             self.lines.volume[0] = self._d.lines.volume[0]
             self.lines.openinterest[0] = self._d.lines.openinterest[0]
+            self._last_output_dt = self._d.datetime.datetime()
             self._pending_dt = None
             return True
 

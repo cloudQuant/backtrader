@@ -23,6 +23,62 @@ from .sma import SMA
 __all__ = ["HaDelta", "haD", "haDelta"]
 
 
+class _HaDeltaSource(Indicator):
+    """Produce candle deltas before the configured moving average runs."""
+
+    lines = ("delta",)
+    params = (("autoheikin", True),)
+
+    def __init__(self):
+        super().__init__()
+        self._previous_open = 0.0
+        self._previous_close = 0.0
+        self._last_length = 0
+        self._bar_open = 0.0
+        self._bar_close = 0.0
+
+    def next(self):
+        o, h, low, c = (
+            line[0] for line in (self.data.open, self.data.high, self.data.low, self.data.close)
+        )
+        if not self.p.autoheikin:
+            self.lines.delta[0] = c - o
+            return
+        # Replay can update a single bar repeatedly. Its open must stay based on
+        # the preceding completed bar, rather than the prior update of itself.
+        length = len(self)
+        if length != self._last_length:
+            if self._last_length:
+                self._previous_open, self._previous_close = self._bar_open, self._bar_close
+            self._last_length = length
+        ha_close = (o + h + low + c) / 4.0
+        ha_open = (
+            (self._previous_open + self._previous_close) / 2.0 if length > 1 else (o + c) / 2.0
+        )
+        self._bar_open, self._bar_close = ha_open, ha_close
+        self.lines.delta[0] = ha_close - ha_open
+
+    def once(self, start, end):
+        arrays = [
+            line.array for line in (self.data.open, self.data.high, self.data.low, self.data.close)
+        ]
+        out = self.lines.delta.array
+        while len(out) < end:
+            out.append(float("nan"))
+        prev_open = prev_close = 0.0
+        for i in range(min(end, *(len(a) for a in arrays))):
+            o, h, low, c = (a[i] for a in arrays)
+            if self.p.autoheikin:
+                ha_close = (o + h + low + c) / 4.0
+                ha_open = (prev_open + prev_close) / 2.0 if i else (o + c) / 2.0
+                value = ha_close - ha_open
+                prev_open, prev_close = ha_open, ha_close
+            else:
+                value = c - o
+            if i >= start:
+                out[i] = value
+
+
 class HaDelta(Indicator):
     """Heikin Ashi Delta. Defined by Dan Valcu in his book "Heikin-Ashi: How to
     Trade Without Candlestick Patterns ".
@@ -59,140 +115,31 @@ class HaDelta(Indicator):
     }
 
     def __init__(self):
-        """Initialize the HaDelta indicator.
-
-        Sets up Heikin Ashi calculation state if autoheikin is enabled.
-        """
         super().__init__()
-
-        self._autoheikin = self.p.autoheikin
-        # Store previous HA values for recursive calculation
-        self._prev_ha_close = 0.0
-        self._prev_ha_open = 0.0
-        self._first_bar = True
-
-        # Set minperiod = period + 1 to match expected behavior
-        self.addminperiod(self.p.period + 1)
-
-    def _calc_heikin_ashi(self):
-        """Calculate Heikin Ashi values for current bar inline."""
-        if self._autoheikin:
-            # ha_close = (open + high + low + close) / 4
-            ha_close = (
-                self.data.open[0] + self.data.high[0] + self.data.low[0] + self.data.close[0]
-            ) / 4.0
-
-            # ha_open = (prev_ha_open + prev_ha_close) / 2
-            if self._first_bar:
-                ha_open = (self.data.open[0] + self.data.close[0]) / 2.0
-                self._first_bar = False
-            else:
-                ha_open = (self._prev_ha_open + self._prev_ha_close) / 2.0
-
-            # Store for next bar
-            self._prev_ha_close = ha_close
-            self._prev_ha_open = ha_open
-
-            return ha_close - ha_open
-        return self.data.close[0] - self.data.open[0]
+        self._delta = _HaDeltaSource(self.data, autoheikin=self.p.autoheikin)
+        self._smoothed = self.p.movav(self._delta, period=self.p.period)
+        self.updateminperiod(self._smoothed._minperiod)
 
     def prenext(self):
-        """Calculate HaDelta during warmup period.
-
-        Computes haDelta but not smoothed values during warmup.
-        """
-        # Calculate haDelta during warmup period
-        hd = self._calc_heikin_ashi()
-        self.lines.haDelta[0] = hd
-
-    def nextstart(self):
-        """Calculate HaDelta and seed smoothed on first valid bar.
-
-        Computes haDelta and seeds smoothed with SMA of haDelta values.
-        """
-        # First valid bar - calculate haDelta and seed smoothed with SMA
-        hd = self._calc_heikin_ashi()
-        self.lines.haDelta[0] = hd
-
-        # Seed smoothed with SMA of first period haDelta values
-        period = self.p.period
-        hd_sum = hd
-        for i in range(1, period):
-            hd_sum += self.lines.haDelta[-i]
-        self.lines.smoothed[0] = hd_sum / period
+        self.lines.haDelta[0] = self._delta[0]
 
     def next(self):
-        """Calculate HaDelta and smoothed values for current bar.
+        self.lines.haDelta[0] = self._delta[0]
+        self.lines.smoothed[0] = self._smoothed[0]
 
-        haDelta = ha_close - ha_open
-        smoothed = SMA(haDelta, period)
-        """
-        # Calculate haDelta = ha_close - ha_open
-        hd = self._calc_heikin_ashi()
-        self.lines.haDelta[0] = hd
-
-        # Calculate SMA of haDelta
-        period = self.p.period
-        hd_sum = hd
-        for i in range(1, period):
-            hd_sum += self.lines.haDelta[-i]
-        self.lines.smoothed[0] = hd_sum / period
+    def preonce(self, start, end):
+        self.once(start, end)
 
     def once(self, start, end):
-        """Calculate HaDelta and smoothed in runonce mode.
-
-        Computes haDelta values and smoothed SMA across all bars.
-        """
-        # Get data arrays
-        o_array = self.data.open.array
-        h_array = self.data.high.array
-        l_array = self.data.low.array
-        c_array = self.data.close.array
-
-        hd_array = self.lines.haDelta.array
-        sm_array = self.lines.smoothed.array
-        period = self.p.period
-
-        # Ensure arrays are properly sized
-        for arr in [hd_array, sm_array]:
-            while len(arr) < end:
-                arr.append(float("nan"))
-
-        data_end = min(end, len(o_array), len(h_array), len(l_array), len(c_array))
-
-        if self._autoheikin:
-            # Calculate HeikinAshi values inline
-            prev_ha_close = 0.0
-            prev_ha_open = 0.0
-
-            for i in range(data_end):
-                # ha_close = (open + high + low + close) / 4
-                ha_close = (o_array[i] + h_array[i] + l_array[i] + c_array[i]) / 4.0
-
-                # ha_open = (prev_ha_open + prev_ha_close) / 2
-                if i == 0:
-                    ha_open = (o_array[i] + c_array[i]) / 2.0
-                else:
-                    ha_open = (prev_ha_open + prev_ha_close) / 2.0
-
-                hd_array[i] = ha_close - ha_open
-
-                prev_ha_close = ha_close
-                prev_ha_open = ha_open
-        else:
-            for i in range(data_end):
-                hd_array[i] = c_array[i] - o_array[i]
-
-        # Calculate smoothed (SMA of haDelta)
-        min_idx = max(period - 1, self._minperiod - 1)
-        for i in range(min(end, len(hd_array))):
-            if i < min_idx:
-                sm_array[i] = float("nan")
-            else:
-                hd_sum = 0.0
-                for j in range(period):
-                    hd_sum += hd_array[i - j]
-                sm_array[i] = hd_sum / period
+        delta = self._delta.array
+        smooth = self._smoothed.array
+        for output in (self.lines.haDelta.array, self.lines.smoothed.array):
+            while len(output) < end:
+                output.append(float("nan"))
+        for i in range(start, min(end, len(delta))):
+            self.lines.haDelta.array[i] = delta[i]
+            if i < len(smooth):
+                self.lines.smoothed.array[i] = smooth[i]
 
 
 haD = HaDelta

@@ -57,8 +57,11 @@ import types
 from collections import deque
 
 from ..parameters import (
-    ParameterAccessor, ParameterManager,
-    _INDEX_MANAGER_GET, _INDEX_MANAGER_GET_CODE, _INDEX_MANAGER_GET_DEFAULTS,
+    ParameterAccessor,
+    ParameterManager,
+    _INDEX_MANAGER_GET,
+    _INDEX_MANAGER_GET_CODE,
+    _INDEX_MANAGER_GET_DEFAULTS,
     _INDEX_ACCESSOR_GETATTRIBUTE as _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE,
     _INDEX_ACCESSOR_GETATTRIBUTE_CODE,
 )
@@ -150,7 +153,8 @@ def _plain_last_index_period(indicator, period):
         or vars(ParameterManager).get("get") is not _INDEX_MANAGER_GET
         or _INDEX_MANAGER_GET.__code__ is not _INDEX_MANAGER_GET_CODE
         or _INDEX_MANAGER_GET.__defaults__ is not _INDEX_MANAGER_GET_DEFAULTS
-        or vars(ParameterAccessor).get("__getattribute__") is not _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE
+        or vars(ParameterAccessor).get("__getattribute__")
+        is not _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE
         or _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE.__code__ is not _INDEX_ACCESSOR_GETATTRIBUTE_CODE
     ):
         return False
@@ -172,7 +176,11 @@ def _plain_last_index_period(indicator, period):
         if any(name in namespace for name in ("_values", "_descriptors", "_lazy_defaults")):
             return False
     direct = _INDEX_NATIVE_ACCESSOR_GETATTRIBUTE.__globals__.get("_PARAMETER_ACCESSOR_DIRECT_ATTRS")
-    if type(direct) is not frozenset or any(type(key) is not str for key in direct) or "period" in direct:
+    if (
+        type(direct) is not frozenset
+        or any(type(key) is not str for key in direct)
+        or "period" in direct
+    ):
         return False
     instance = object.__getattribute__(indicator, "__dict__")
     if type(instance) is not dict or any(type(key) is not str for key in instance):
@@ -295,9 +303,7 @@ def _once_exact_sum(src, dst, start, end, period):
             if not overflowed:
                 try:
                     cur = (
-                        partials[0]
-                        if len(partials) == 1
-                        else (fsum(partials) if partials else 0.0)
+                        partials[0] if len(partials) == 1 else (fsum(partials) if partials else 0.0)
                     )
                 except OverflowError:
                     overflowed = True
@@ -424,16 +430,12 @@ def _once_exact_sum(src, dst, start, end, period):
                             partials = None
                             break
             else:
-                if not _add_fsum_partial(partials, -out_v) or not _add_fsum_partial(
-                    partials, in_v
-                ):
+                if not _add_fsum_partial(partials, -out_v) or not _add_fsum_partial(partials, in_v):
                     partials = None
                     break
                 try:
                     cur = (
-                        partials[0]
-                        if len(partials) == 1
-                        else (fsum(partials) if partials else 0.0)
+                        partials[0] if len(partials) == 1 else (fsum(partials) if partials else 0.0)
                     )
                 except OverflowError:
                     partials = None
@@ -878,7 +880,10 @@ class OperationN(PeriodN):
                 return
 
             if (
-                ((type(self) is _ANYN_CLASS and func is any) or (type(self) is _ALLN_CLASS and func is all))
+                (
+                    (type(self) is _ANYN_CLASS and func is any)
+                    or (type(self) is _ALLN_CLASS and func is all)
+                )
                 and type(period) is int
                 and period >= _MIN_PERIOD_FOR_BOOL_ONCE
                 and type(start) is int
@@ -1028,6 +1033,9 @@ class Lowest(OperationN):
 
 
 # Mimic Python's reduce functionality
+_NO_REDUCE_INITIALIZER = object()
+
+
 class ReduceN(OperationN):
     """
     Calculates the Reduced value of the ``period`` data points applying
@@ -1047,9 +1055,10 @@ class ReduceN(OperationN):
     """
 
     lines = ("reduced",)
+    params = (("initializer", _NO_REDUCE_INITIALIZER),)
     func = functools.reduce
 
-    def __init__(self, function, **kwargs):
+    def __init__(self, *args, **kwargs):
         """Initialize the ReduceN indicator.
 
         Sets up reduce function with optional initializer.
@@ -1058,12 +1067,23 @@ class ReduceN(OperationN):
             function: The reduce function to apply.
             **kwargs: Optional 'initializer' parameter.
         """
-        if "initializer" not in kwargs:
+        if not args or not callable(args[-1]):
+            raise TypeError("ReduceN requires a callable reduction function")
+        function = args[-1]
+        initializer = self.p.initializer
+        if initializer is _NO_REDUCE_INITIALIZER:
             self.func = functools.partial(self.func, function)
         else:
-            self.func = functools.partial(self.func, function, initializer=kwargs["initializer"])
+            self.func = lambda values: functools.reduce(function, values, initializer)
 
-        super().__init__()
+        # The parameter wrapper restores original constructor arguments for
+        # no-argument base initializers.  The reducer belongs only here.
+        saved_args = getattr(self, "_init_args", ())
+        self._init_args = ()
+        try:
+            super().__init__()
+        finally:
+            self._init_args = saved_args
 
 
 # Calculate sum of past N periods
@@ -1363,9 +1383,7 @@ class Average(PeriodN):
         data = self.data
         data_lines = getattr(data, "lines", None)
         cursor_idx = (
-            data_lines[0]._idx
-            if data_lines is not None and len(data_lines) > 0
-            else data._idx
+            data_lines[0]._idx if data_lines is not None and len(data_lines) > 0 else data._idx
         )
         src = data.get(
             ago=src_end - 1 - cursor_idx,
@@ -1445,8 +1463,7 @@ class ExponentialSmoothing(Average):
         """
         # Calculate seed value using parent's once method (SMA of first period values)
         # Call parent's once method to populate seed at index period-1
-        if start == self.p.period - 1:
-            super().once(start, end)
+        super().once(start, end)
 
     def once(self, start, end):
         """Calculate EMA in runonce mode"""
@@ -1454,62 +1471,10 @@ class ExponentialSmoothing(Average):
         larray = self.lines[0].array
         alpha = self.alpha
         alpha1 = self.alpha1
-        period = self.p.period
-
-        # CRITICAL FIX: Ensure array is properly sized
         while len(larray) < end:
             larray.append(float("nan"))
-
-        # CRITICAL FIX: Pre-fill warmup period with NaN to match expected behavior
-        # This prevents invalid comparisons during prenext when strategy calls next()
-        for i in range(0, min(period - 1, len(darray))):
-            larray[i] = float("nan")
-
-        # CRITICAL FIX: Calculate seed value (SMA of first period values)
-        # EMA starts at index period-1 with seed = SMA of first period values
-        seed_idx = period - 1
-
-        # Calculate seed as SMA of first period values
-        prev = None
-        if seed_idx < len(darray) and seed_idx >= 0:
-            seed_start = max(0, seed_idx - period + 1)
-            seed_end = seed_idx + 1
-            if seed_end <= len(darray) and seed_end > seed_start:
-                seed_data = darray[seed_start:seed_end]
-                if len(seed_data) >= period:
-                    prev = sum(seed_data) / period
-                elif len(seed_data) > 0:
-                    prev = sum(seed_data) / len(seed_data)
-
-        # Fallback: use first data point if seed calculation failed
-        if prev is None or (isinstance(prev, float) and math.isnan(prev)):
-            if len(darray) > 0:
-                prev = float(darray[0])
-            else:
-                prev = 0.0
-
-        # Set seed value at index period-1 if within calculation range
-        if seed_idx >= start and seed_idx < end:
-            larray[seed_idx] = prev
-
-        # Calculate EMA for indices from period to end
-        calc_start = max(start, period)
-        for i in range(calc_start, end):
-            if i < len(darray) and i >= 0:
-                # Use previous EMA value if available, otherwise use seed
-                if i > calc_start:
-                    prev_ema = larray[i - 1]
-                    if prev_ema > 0.0 and not (
-                        isinstance(prev_ema, float) and math.isnan(prev_ema)
-                    ):
-                        prev = prev_ema
-
-                # EMA formula: prev * alpha1 + current * alpha
-                current_val = float(darray[i])
-                prev = prev * alpha1 + current_val * alpha
-                larray[i] = prev
-            elif i >= len(darray):
-                break
+        for i in range(max(start, 1), min(end, len(darray))):
+            larray[i] = larray[i - 1] * alpha1 + darray[i] * alpha
 
 
 class _Alpha1Line(Indicator):

@@ -15,7 +15,7 @@ Example:
 import collections
 import io
 import itertools
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from .. import feed
 from ..dataseries import TimeFrame
@@ -336,10 +336,11 @@ class YahooFinanceData(YahooFinanceCSVData):
         urlargs = []
         posix = date(1970, 1, 1)
         if self.p.todate is not None:
-            period2 = (self.p.todate.date() - posix).total_seconds()
+            # Yahoo's period2 is exclusive; Backtrader's todate is inclusive.
+            period2 = (self.p.todate.date() + timedelta(days=1) - posix).total_seconds()
             urlargs.append(f"period2={int(period2)}")
 
-        if self.p.todate is not None:
+        if self.p.fromdate is not None:
             period1 = (self.p.fromdate.date() - posix).total_seconds()
             urlargs.append(f"period1={int(period1)}")
 

@@ -78,15 +78,11 @@ class Trix(Indicator):
 
     def _value_at(self, index, ema3_array):
         """Return one TRIX value using the same zero-denominator rule as next."""
-        if index < self._minperiod - 1:
+        if index < getattr(self, "_trix_minperiod", self._minperiod) - 1:
             return float("nan")
 
         previous_index = index - self.p._rocperiod
-        if (
-            previous_index < 0
-            or previous_index >= len(ema3_array)
-            or index >= len(ema3_array)
-        ):
+        if previous_index < 0 or previous_index >= len(ema3_array) or index >= len(ema3_array):
             return float("nan")
 
         ema3_curr = float(ema3_array[index])
@@ -148,87 +144,40 @@ class TrixSignal(Trix):
     params = (("sigperiod", 9),)
 
     def __init__(self):
-        """Initialize the TRIX Signal indicator.
-
-        Sets up signal line EMA smoothing parameters.
-        """
         super().__init__()
+        self._trix_minperiod = self._minperiod
+        self._minperiod += self.p.sigperiod - 1
         self.signal_alpha = 2.0 / (1.0 + self.p.sigperiod)
         self.signal_alpha1 = 1.0 - self.signal_alpha
+        for line in self.lines:
+            line.updateminperiod(self._minperiod)
+
+    def prenext(self):
+        if len(self) >= self._trix_minperiod:
+            Trix.next(self)
+
+    def preonce(self, start, end):
+        Trix.once(self, start, end)
 
     def nextstart(self):
-        """Seed TRIX Signal calculation on first valid bar.
-
-        Initializes signal line with TRIX value.
-        """
-        super().next()
-        self.lines.signal[0] = self.lines.trix[0]
+        Trix.next(self)
+        values = [self.lines.trix[-i] for i in range(self.p.sigperiod)]
+        self.lines.signal[0] = sum(values) / self.p.sigperiod
 
     def next(self):
-        """Calculate TRIX and signal line for current bar.
-
-        Signal line is EMA of TRIX values.
-        """
-        super().next()
+        Trix.next(self)
         self.lines.signal[0] = (
             self.lines.signal[-1] * self.signal_alpha1 + self.lines.trix[0] * self.signal_alpha
         )
 
     def once(self, start, end):
-        """Calculate TRIX Signal in runonce mode.
-
-        Computes signal line as EMA of TRIX values for ``[start, end)``.
-        """
-        if start >= end:
-            return
-
-        super().once(start, end)
-        trix_array = self.lines.trix.array
-        ema3_array = self.ema3.lines[0].array
-        signal_array = self.lines.signal.array
-        signal_alpha = self.signal_alpha
-        signal_alpha1 = self.signal_alpha1
-
-        while len(signal_array) < end:
-            signal_array.append(float("nan"))
-
-        write_end = min(end, len(trix_array))
-        write_start = max(0, start)
-        write_limit = min(end, len(signal_array))
-        seed_idx = self._minperiod - 1
-        if seed_idx >= write_end:
-            for index in range(write_start, write_limit):
-                signal_array[index] = float("nan")
-            return
-
-        for index in range(write_start, min(seed_idx, write_end)):
-            signal_array[index] = float("nan")
-
-        write_start = max(write_start, seed_idx)
-        if write_start >= write_end:
-            for index in range(write_start, write_limit):
-                signal_array[index] = float("nan")
-            return
-
-        prev_signal = self._value_at(seed_idx, ema3_array)
-
-        # Reconstruct the recurrence state without touching the prefix.  This
-        # lets runonce call this method for disjoint output ranges.  Use the
-        # first TRIX bar as the seed, even when it is NaN, matching nextstart.
-        for index in range(seed_idx + 1, write_start):
-            trix_value = self._value_at(index, ema3_array)
-            prev_signal = (
-                prev_signal * signal_alpha1
-                + trix_value * signal_alpha
-            )
-
-        for index in range(write_start, write_end):
-            if index == seed_idx:
-                signal_array[index] = prev_signal
-                continue
-
-            prev_signal = (
-                prev_signal * signal_alpha1
-                + float(trix_array[index]) * signal_alpha
-            )
-            signal_array[index] = prev_signal
+        Trix.once(self, start, end)
+        out = self.lines.signal.array
+        trix = self.lines.trix.array
+        while len(out) < end:
+            out.append(float("nan"))
+        seed = self._minperiod - 1
+        if start <= seed < min(end, len(trix)):
+            out[seed] = sum(trix[seed - self.p.sigperiod + 1 : seed + 1]) / self.p.sigperiod
+        for i in range(max(start, seed + 1), min(end, len(trix))):
+            out[i] = out[i - 1] * self.signal_alpha1 + trix[i] * self.signal_alpha

@@ -57,7 +57,7 @@ class Filter(ParameterizedBase):
             self.nextstart(data)
             self._firsttime = False
         # Call next
-        self.next(data)
+        return self.next(data)
 
     def nextstart(self, data):
         """Called on the first bar before filtering starts.

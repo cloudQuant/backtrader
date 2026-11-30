@@ -157,6 +157,7 @@ def _parse_time_num(time_text, time_has_seconds):
 
 
 def _ordinal_to_num(ordinal, hour=0, minute=0, second=0):
+    _validate_time(hour, minute, second)
     return math.fsum(
         (
             float(ordinal),
@@ -165,6 +166,11 @@ def _ordinal_to_num(ordinal, hour=0, minute=0, second=0):
             second / _SECONDS_PER_DAY,
         )
     )
+
+
+def _validate_time(hour, minute, second=0):
+    if not (0 <= hour <= 23 and 0 <= minute <= 59 and 0 <= second <= 59):
+        raise ValueError("CSV time is outside the valid hour/minute/second range")
 
 
 def _parse_ymd_compact_num(date_text, time_text=None, time_has_seconds=True):
@@ -593,7 +599,10 @@ class GenericCSVData(feed.CSVDataBase):
             )
             object.__setattr__(self, "_fast_ymdhms_datetime_append", lines[6].array.append)
             object.__setattr__(self, "_fast_ymdhms_readline", self.f.readline)
-            object.__setattr__(self, "_fast_ymdhms_openinterest_default", lines[5]._default_value)
+            oi_default = next(
+                value for line, value in self._missing_field_cache if line is lines[5]
+            )
+            object.__setattr__(self, "_fast_ymdhms_openinterest_default", oi_default)
             object.__setattr__(self, "_fast_ymdhms_tick_dict", self.__dict__)
             object.__setattr__(self, "_load_forward_lines", lines)
             object.__setattr__(self, "_use_direct_ymdhms_load", True)
@@ -698,7 +707,9 @@ class GenericCSVData(feed.CSVDataBase):
         try:
             day_fraction = time_fractions[timefield]
         except KeyError:
-            seconds = int(line[9:11]) * 3600 + int(line[12:14]) * 60 + int(line[15:17])
+            hour, minute, second = int(line[9:11]), int(line[12:14]), int(line[15:17])
+            _validate_time(hour, minute, second)
+            seconds = hour * 3600 + minute * 60 + second
             day_fraction = seconds / _SECONDS_PER_DAY
             time_fractions[timefield] = day_fraction
         dtnum = ordinal + day_fraction
@@ -850,6 +861,7 @@ class GenericCSVData(feed.CSVDataBase):
                     except ValueError:
                         logger.debug("csvgeneric:850 ignored ValueError")
                     else:
+                        _validate_time(hour, minute, second)
                         year_minus_one = year - 1
                         leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
                         if (
@@ -951,7 +963,11 @@ class GenericCSVData(feed.CSVDataBase):
                                 if volume_value in (_INF, _NEG_INF):
                                     volume_value = volume_line._default_value
 
-                                openinterest_value = openinterest_line._default_value
+                                openinterest_value = next(
+                                    value
+                                    for missing_line, value in self._missing_field_cache
+                                    if missing_line is openinterest_line
+                                )
                                 open_line.array[open_line._idx] = open_value
                                 high_line.array[high_line._idx] = high_value
                                 low_line.array[low_line._idx] = low_value
@@ -1052,6 +1068,7 @@ class GenericCSVData(feed.CSVDataBase):
                     except ValueError:
                         logger.debug("csvgeneric:1050 ignored ValueError")
                     else:
+                        _validate_time(hour, minute, second)
                         year_minus_one = year - 1
                         leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
                         if (
@@ -1085,6 +1102,7 @@ class GenericCSVData(feed.CSVDataBase):
                     except ValueError:
                         logger.debug("csvgeneric:1083 ignored ValueError")
                     else:
+                        _validate_time(hour, minute)
                         year_minus_one = year - 1
                         leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
                         if (

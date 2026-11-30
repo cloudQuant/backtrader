@@ -83,7 +83,7 @@ class MACD(Indicator):
         self.lines.me2 = self.me2
 
         # Calculate minperiod
-        self.macd_minperiod = max(self.p.period_me1, self.p.period_me2)
+        self.macd_minperiod = max(self.me1._minperiod, self.me2._minperiod)
         signal_minperiod = self.macd_minperiod + self.p.period_signal - 1
         self._minperiod = max(self._minperiod, signal_minperiod)
 
@@ -147,7 +147,9 @@ class MACD(Indicator):
             if _finite(value):
                 macd_sum += value
                 macd_count += 1
-        self.lines.signal[0] = macd_sum / macd_count if macd_count else macd_val
+        self.lines.signal[0] = (
+            macd_sum / signal_period if macd_count == signal_period else float("nan")
+        )
 
     def next(self):
         """Calculate MACD and signal line for the current bar.
@@ -177,7 +179,11 @@ class MACD(Indicator):
             previous_signal = macd_val
 
         if not _finite(previous_signal):
-            previous_signal = macd_val
+            values = [self.lines.macd[-i] for i in range(self.p.period_signal)]
+            self.lines.signal[0] = (
+                sum(values) / len(values) if all(map(_finite, values)) else float("nan")
+            )
+            return
 
         self.lines.signal[0] = previous_signal * self.signal_alpha1 + macd_val * self.signal_alpha
 
@@ -236,7 +242,7 @@ class MACD(Indicator):
                     if not (isinstance(val, float) and math.isnan(val)):
                         seed_sum += val
                         seed_count += 1
-            prev_signal = seed_sum / seed_count if seed_count > 0 else 0.0
+            prev_signal = seed_sum / signal_period if seed_count == signal_period else float("nan")
             signal_array[signal_start] = prev_signal
         else:
             prev_signal = 0.0
@@ -248,7 +254,15 @@ class MACD(Indicator):
                 signal_array[i] = float("nan")
                 continue
 
-            prev_signal = prev_signal * signal_alpha1 + macd_val * signal_alpha
+            if not _finite(prev_signal):
+                window = macd_array[i - signal_period + 1 : i + 1]
+                prev_signal = (
+                    sum(window) / signal_period
+                    if len(window) == signal_period and all(map(_finite, window))
+                    else float("nan")
+                )
+            else:
+                prev_signal = prev_signal * signal_alpha1 + macd_val * signal_alpha
             signal_array[i] = prev_signal
 
 

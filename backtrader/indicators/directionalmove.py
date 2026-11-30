@@ -33,6 +33,7 @@ Example:
 """
 
 from ..lineroot import LineRoot
+from ..functions import DivByZero
 from . import ATR, And, If, Indicator, MovAv
 
 
@@ -169,14 +170,14 @@ class _DirectionalIndicator(Indicator):
             plusDM = If(plus, upmove, 0.0)
             self._plusDMav = self.p.movav(plusDM, period=self.p.period)
 
-            self.DIplus = 100.0 * self._plusDMav / self._di_atr
+            self.DIplus = DivByZero(100.0 * self._plusDMav, self._di_atr, zero=0.0)
 
         if _minus:
             minus = And(downmove > upmove, downmove > 0.0)
             minusDM = If(minus, downmove, 0.0)
             self._minusDMav = self.p.movav(minusDM, period=self.p.period)
 
-            self.DIminus = 100.0 * self._minusDMav / self._di_atr
+            self.DIminus = DivByZero(100.0 * self._minusDMav, self._di_atr, zero=0.0)
 
         super().__init__()
 

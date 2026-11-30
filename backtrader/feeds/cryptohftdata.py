@@ -87,7 +87,12 @@ class CryptoHFTData(DataBase):
         return CryptoHFTDataClient(api_key=api_key)
 
     def _prepare_rows(self, trades, start: datetime, end: datetime):
-        """Normalize SDK trades and optionally aggregate them into bars."""
+        """Normalize trades and aggregate left-closed bars at their end time.
+
+        The requested time range can truncate the first and last windows, so
+        their OHLCV represents only trades within that range. A final partial
+        interval is not delivered beyond the feed's configured ``todate``.
+        """
         import pandas as pd
 
         required = {"trade_time", "trade_id", "price", "quantity"}
@@ -126,7 +131,9 @@ class CryptoHFTData(DataBase):
         rule = f"{self.p.compression}{suffix}"
         bars = (
             frame.set_index("datetime")
-            .resample(rule, label="left", closed="left")
+            # A completed left-closed interval is only available at its end;
+            # labeling it at its start exposes future trades to other feeds.
+            .resample(rule, label="right", closed="left")
             .agg(
                 open=("price", "first"),
                 high=("price", "max"),

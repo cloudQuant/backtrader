@@ -47,6 +47,7 @@ class CalendarDays(ParameterizedBase):
 
     ONEDAY = timedelta(days=1)
     lastdt = date.max
+    _resume_queued_bars = True
 
     def __init__(self, data, **kwargs):
         """Initialize the CalendarDays filter.
@@ -66,19 +67,21 @@ class CalendarDays(ParameterizedBase):
           - data: the data source to filter/process
 
         Returns:
-          - False (always): this filter does not remove bars from the stream
+          - True when the current bar has been queued behind synthetic bars.
 
         """
         dt = data.datetime.date()
         if (dt - self.lastdt) > self.ONEDAY:  # gap in place
             self._fillbars(data, dt, self.lastdt)
+            self.lastdt = dt
+            return True
 
         self.lastdt = dt
         return False  # no bar has been removed from the stream
 
     def _fillbars(self, data, dt, lastdt):
         """
-        Queue synthetic bars for the dates after ``lastdt`` through ``dt``.
+        Queue synthetic bars strictly between ``lastdt`` and ``dt``.
 
         ``dt`` is the current feed bar's date and ``lastdt`` is the previously
         observed date. Each synthetic bar uses the time from
@@ -101,7 +104,7 @@ class CalendarDays(ParameterizedBase):
             # None, 0, or any other falsy value → use last close
             price = data.close[-1]
 
-        while lastdt < dt:
+        while lastdt + self.ONEDAY < dt:
             lastdt += self.ONEDAY
 
             # Prepare an array of the necessary size
