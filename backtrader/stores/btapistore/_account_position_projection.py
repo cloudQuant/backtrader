@@ -63,9 +63,7 @@ def project_account_position_rows(
                     raise OverflowError
                 if row.average_price is None:
                     if amount:
-                        unavailable(
-                            "account_position_snapshot_average_price_unavailable"
-                        )
+                        unavailable("account_position_snapshot_average_price_unavailable")
                     price = 0.0
                 else:
                     price = float(Decimal(row.average_price))
@@ -177,8 +175,11 @@ def project_store_account_positions(
 
         def quantity_unit_for(dataname: str, instrument: Any) -> str:
             return configured_position_quantity_unit(
-                store.contract_metadata, dataname, instrument,
-                alias_fn=contract_metadata_aliases, unavailable=unavailable,
+                store.contract_metadata,
+                dataname,
+                instrument,
+                alias_fn=contract_metadata_aliases,
+                unavailable=unavailable,
             )
 
         projected.extend(

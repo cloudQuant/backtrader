@@ -230,8 +230,11 @@ class EventRunMixin:
                     if last_bar_time is not None and target > last_bar_time:
                         committed.clear()
                     available_at = minkey[0]
-                    batch = [h for h in heads if h[1] == BAR and h[2][1][0] == target
-                             and h[2][0][0] == available_at]
+                    batch = [
+                        h
+                        for h in heads
+                        if h[1] == BAR and h[2][1][0] == target and h[2][0][0] == available_at
+                    ]
                     entries = []
                     for feed, state, item in batch:
                         # Drain consecutive same-time rows before any visible
@@ -242,18 +245,31 @@ class EventRunMixin:
                                 raise RuntimeError("iter75 pop changed bar state")
                             bar = payload[1][1]
                             identity = (id(feed), getattr(bar, "symbol", ""), target)
-                            values = tuple(getattr(bar, field, 0.0) for field in
-                                           ("open", "high", "low", "close", "volume", "openinterest"))
+                            values = tuple(
+                                getattr(bar, field, 0.0)
+                                for field in (
+                                    "open",
+                                    "high",
+                                    "low",
+                                    "close",
+                                    "volume",
+                                    "openinterest",
+                                )
+                            )
                             previous = committed.get(identity)
                             if previous is not None:
                                 if previous != values:
-                                    raise ValueError("conflicting duplicate bar for %s at %s" %
-                                                     (getattr(bar, "symbol", ""), target))
+                                    raise ValueError(
+                                        "conflicting duplicate bar for %s at %s"
+                                        % (getattr(bar, "symbol", ""), target)
+                                    )
                             else:
                                 if last_bar_time is not None and target < last_bar_time:
                                     raise ValueError("event bar time moved backwards")
                                 if last_bar_time == target:
-                                    raise ValueError("late bar arrived after its strategy clock advanced")
+                                    raise ValueError(
+                                        "late bar arrived after its strategy clock advanced"
+                                    )
                                 committed[identity] = values
                                 entries.append((feed, bar))
                             state, item = feed._peek_event()
@@ -262,7 +278,7 @@ class EventRunMixin:
                         self._commit_bar_batch(target, entries)
         finally:
             self.p.quicknotify = previous_quicknotify
-            for strat, previous in zip(runstrats, previous_strategy_quicknotify):
+            for strat, previous in zip(runstrats, previous_strategy_quicknotify, strict=False):
                 if previous is None:
                     if hasattr(strat, "_quicknotify"):
                         del strat._quicknotify

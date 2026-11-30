@@ -78,8 +78,9 @@ def reject_infinite(frame, *, name, error_factory):
         raise error_factory("%s contains infinite values" % name)
 
 
-def validate_float_frame(frame, *, name, columns, index, pd,
-                         config_error_factory, dataset_error_factory):
+def validate_float_frame(
+    frame, *, name, columns, index, pd, config_error_factory, dataset_error_factory
+):
     """Validate and normalize a float panel frame using caller-owned errors."""
     if not isinstance(frame, pd.DataFrame):
         raise config_error_factory("%s must be a pandas DataFrame" % name)
@@ -100,8 +101,9 @@ def validate_float_frame(frame, *, name, columns, index, pd,
     return result
 
 
-def validate_bool_frame(frame, *, name, index, columns, pd,
-                        config_error_factory, dataset_error_factory):
+def validate_bool_frame(
+    frame, *, name, index, columns, pd, config_error_factory, dataset_error_factory
+):
     """Validate and normalize a boolean panel frame using caller-owned errors."""
     if not isinstance(frame, pd.DataFrame):
         raise config_error_factory("%s must be a pandas DataFrame" % name)

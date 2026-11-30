@@ -50,7 +50,7 @@ class LsmaAngleIndicator(Indicator):
         x = list(range(period))
         x_mean = sum(x) / period
         y_mean = sum(values) / period
-        numerator = sum((xi - x_mean) * (yi - y_mean) for xi, yi in zip(x, values))
+        numerator = sum((xi - x_mean) * (yi - y_mean) for xi, yi in zip(x, values, strict=True))
         denominator = sum((xi - x_mean) ** 2 for xi in x)
         slope = numerator / denominator if denominator else 0.0
         intercept = y_mean - slope * x_mean

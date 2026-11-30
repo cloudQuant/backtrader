@@ -8,39 +8,34 @@ from copy import deepcopy
 from typing import Any, Dict, List, Optional, Tuple, cast
 
 from ._store_helpers import (
-
     BtApiMissingDependencyError,
     BtApiStoreError,
-
-
     StoreBarHistoryCache,
     _safe_log,
-
-
     history_timeframe,
-
-
 )
+
 
 def register(store, feed):
     """Register a feed instance with this store."""
     if feed not in store._data_feeds:
         store._data_feeds.append(feed)
 
+
 @property
 def uses_sdk_market_streams(store) -> bool:
     """Whether this Store routes live tick/book channels through BtApi."""
     return store._sdk_mode and not store._service_read_only
+
 
 def claim_tick_consumer(store, dataname: str, feed: Any) -> None:
     """Reserve a symbol's destructive tick cursor for one authoritative Feed."""
     key = str(dataname)
     owner = store._tick_consumers.get(key)
     if owner is not None and owner is not feed:
-        raise BtApiStoreError(
-            f"Live ticks for {key!r} already have an authoritative Feed consumer"
-        )
+        raise BtApiStoreError(f"Live ticks for {key!r} already have an authoritative Feed consumer")
     store._tick_consumers[key] = feed
+
 
 def release_tick_consumer(store, dataname: str, feed: Any) -> None:
     """Release a tick cursor only when it is still owned by *feed*."""
@@ -48,11 +43,13 @@ def release_tick_consumer(store, dataname: str, feed: Any) -> None:
     if store._tick_consumers.get(key) is feed:
         store._tick_consumers.pop(key, None)
 
+
 def _normalize_market_channels(channels: Any) -> Tuple[str, ...]:
     """Validate explicit provider-neutral live market channel selection."""
     from bt_api_py.market_stream_contracts import normalize_market_channels
 
     return normalize_market_channels(channels)
+
 
 def _normalize_orderbook_depth(depth: Any) -> Optional[int]:
     """Accept only an explicitly configured provider-neutral depth."""
@@ -60,8 +57,10 @@ def _normalize_orderbook_depth(depth: Any) -> Optional[int]:
 
     return normalize_orderbook_depth(depth)
 
+
 def _mark_market_stream_unavailable(store, symbol: str, channel: str, code: str) -> None:
     store._market_delivery_state.mark_unavailable(symbol, channel, code)
+
 
 def _resolve_market_stream_route_context(store, api, symbol: str):
     """Project a BT data name to the SDK's selected route and instrument."""
@@ -69,8 +68,10 @@ def _resolve_market_stream_route_context(store, api, symbol: str):
     instrument = store.get_market_instrument_key(symbol)
     return route, instrument
 
+
 def _assert_market_stream_route_current(store, api) -> None:
     store._assert_write_route_identity(expected_api=api, require_live_route=True)
+
 
 def _observe_market_stream_queue_depth(
     store,
@@ -79,21 +80,17 @@ def _observe_market_stream_queue_depth(
     depth: int,
     clear_unavailable: bool,
 ) -> None:
-    store._market_delivery_state.observe_queue_depth(
-        symbol, channel, depth, clear_unavailable
-    )
+    store._market_delivery_state.observe_queue_depth(symbol, channel, depth, clear_unavailable)
+
 
 def _project_market_stream_binding_closed(store, symbol: str, channel: str) -> None:
     store._market_delivery_state.project_binding_closed(symbol, channel)
 
-def _project_market_stream_close_failure(
-    store, symbol: str, channel: str, code: str
-) -> None:
+
+def _project_market_stream_close_failure(store, symbol: str, channel: str, code: str) -> None:
     store._command_health["market_stream_unsubscribe_failures"] += 1
     if channel == "tick":
-        store._mark_market_stream_unavailable(
-            symbol, channel, "sdk_market_stream_close_incomplete"
-        )
+        store._mark_market_stream_unavailable(symbol, channel, "sdk_market_stream_close_incomplete")
     else:
         store._market_delivery_state.update_state(
             symbol,
@@ -102,6 +99,7 @@ def _project_market_stream_close_failure(
             orderbook_continuity_status="disconnected",
         )
     _safe_log("warning", "btapistore: market stream unsubscribe failed (%s)", code)
+
 
 def _start_sdk_market_stream_subscription(
     store,
@@ -131,6 +129,7 @@ def _start_sdk_market_stream_subscription(
         api=api,
     )
 
+
 def market_stream_identity(
     store, dataname: str, channel: str = "tick", depth: Optional[int] = None
 ):
@@ -153,6 +152,7 @@ def market_stream_identity(
         depth=depth,
         api=api,
     )
+
 
 def market_session_resolver(store, dataname: str):
     """Select an SDK-owned neutral session resolver for one exact feed key."""
@@ -181,6 +181,7 @@ def market_session_resolver(store, dataname: str):
         raise BtApiStoreError("SDK market-session selector returned an invalid resolver")
     return resolver
 
+
 def _record_market_stream_queue_state(
     store, dataname: str, channel: str, result: Any, previous: int
 ) -> bool:
@@ -193,6 +194,7 @@ def _record_market_stream_queue_state(
         stream_generation=store._stream_generation,
         error_type=BtApiStoreError,
     )
+
 
 def _poll_sdk_market_stream(
     store,
@@ -216,8 +218,14 @@ def _poll_sdk_market_stream(
         )
     )
     event = store._market_delivery_state.project_polled_event(
-        symbol, channel, result, route, is_active, cleanup_unverified,
-        previous_dropped, pump_only=pump_only,
+        symbol,
+        channel,
+        result,
+        route,
+        is_active,
+        cleanup_unverified,
+        previous_dropped,
+        pump_only=pump_only,
         record_queue_state=store._record_market_stream_queue_state,
         record_drop=store._record_market_drop,
     )
@@ -248,6 +256,7 @@ def _poll_sdk_market_stream(
         return store._resync_tick_stream(symbol, route)
     return event
 
+
 def tick_stream_recovery_reason(store, dataname: str) -> Optional[str]:
     """Why this Store's SDK tick channel for ``dataname`` delivers nothing, if so.
 
@@ -260,6 +269,7 @@ def tick_stream_recovery_reason(store, dataname: str) -> Optional[str]:
     degrade the Feed, so the Feed reads this when a poll returns nothing.
     """
     return store._tick_stream_recovery.get(str(dataname))
+
 
 def _resync_tick_stream(store, symbol: str, route):
     """Acknowledge one provider-declared tick-stream restart (continuity-7).
@@ -319,15 +329,18 @@ def _resync_tick_stream(store, symbol: str, route):
         record_drop=store._record_market_drop,
     )
 
+
 def _sdk_market_stream_queue_depth(
     store, dataname: str, channel: str = "tick", depth: Optional[int] = None
 ) -> int:
     """Observe, but never mirror, one SDK-owned channel queue depth."""
     return store._market_stream_adapter.queue_depth(dataname, channel, depth)
 
+
 def _close_sdk_market_stream_subscriptions(store) -> bool:
     """Unsubscribe Store tokens on the SDK owner thread before API close."""
     return store._market_stream_adapter.close_all()
+
 
 def subscribe(
     store,
@@ -361,9 +374,7 @@ def subscribe(
             store._market_channels if channels is None else channels
         )
         selected_depth = store._normalize_orderbook_depth(
-            store._configured_orderbook_depth
-            if orderbook_depth is None
-            else orderbook_depth
+            store._configured_orderbook_depth if orderbook_depth is None else orderbook_depth
         )
         channel_status = {}
         for channel in selected_channels:
@@ -387,12 +398,11 @@ def subscribe(
                 "data_name": dataname,
                 "channels": selected_channels,
                 "channel_status": channel_status,
-                "orderbook_depth": (
-                    selected_depth if "orderbook" in selected_channels else None
-                ),
+                "orderbook_depth": (selected_depth if "orderbook" in selected_channels else None),
             },
             status="submitted",
         )
+
 
 def fetch_history(
     store,
@@ -406,12 +416,8 @@ def fetch_history(
     if store._service_read_only:
         with store._sdk_api_activity() as admitted:
             if not admitted:
-                raise BtApiStoreError(
-                    "store_sdk_lifecycle_transition_in_progress"
-                )
-            return store._fetch_service_history(
-                dataname, timeframe, compression, since, limit
-            )
+                raise BtApiStoreError("store_sdk_lifecycle_transition_in_progress")
+            return store._fetch_service_history(dataname, timeframe, compression, since, limit)
 
     if compression is None:
         history_compression = 1
@@ -421,7 +427,11 @@ def fetch_history(
         raise BtApiStoreError("history compression must be a positive integer")
     cache = store._history_cache
     hit, _key, _default_request, cached = cache.lookup(
-        dataname, timeframe, history_compression, since, limit,
+        dataname,
+        timeframe,
+        history_compression,
+        since,
+        limit,
     )
     if hit:
         # A local cache hit does not use the SDK and remains readable after
@@ -430,29 +440,40 @@ def fetch_history(
 
     with store._sdk_api_activity() as admitted:
         if not admitted:
-            raise BtApiStoreError(
-                "store_sdk_lifecycle_transition_in_progress"
-            )
+            raise BtApiStoreError("store_sdk_lifecycle_transition_in_progress")
         # Keep the lease through SDK collection, Backtrader projection,
         # and cache publication so stop cannot close the API between a
         # successful fetch and its local history commit.
         return cache.fetch(
-            dataname, timeframe, history_compression, since, limit,
+            dataname,
+            timeframe,
+            history_compression,
+            since,
+            limit,
             lambda default_request: store._fetch_sdk_history(
-                dataname, timeframe, history_compression, since, limit,
+                dataname,
+                timeframe,
+                history_compression,
+                since,
+                limit,
                 default_request,
             ),
         )
 
+
 def _fetch_service_history(store, dataname, timeframe, compression, since, limit):
     api = store._ensure_api_ready()
     bars = api.fetch_bars(
-        dataname, timeframe=timeframe, compression=compression,
-        since=since, limit=limit,
+        dataname,
+        timeframe=timeframe,
+        compression=compression,
+        since=since,
+        limit=limit,
     )
     if type(bars) is not list:
         raise BtApiStoreError("read-only service history is incomplete")
     return [store._copy_or_normalize_bar(bar) for bar in bars]
+
 
 def _fetch_sdk_history(store, dataname, timeframe, compression, since, limit, default_request):
     cache = store._history_cache
@@ -479,8 +500,12 @@ def _fetch_sdk_history(store, dataname, timeframe, compression, since, limit, de
     instrument = store.get_market_instrument_key(dataname)
     try:
         bars = api.fetch_market_history(
-            exchange_name, instrument, neutral_timeframe, since=since,
-            limit=limit, preserve_raw_bars=cache.preserve_raw_bars,
+            exchange_name,
+            instrument,
+            neutral_timeframe,
+            since=since,
+            limit=limit,
+            preserve_raw_bars=cache.preserve_raw_bars,
         )
     except MarketHistoryCompositionError as exc:
         if exc.code == "MARKET_HISTORY_PROVIDER_CAPABILITY_UNAVAILABLE":
@@ -497,6 +522,7 @@ def _fetch_sdk_history(store, dataname, timeframe, compression, since, limit, de
 
     return bars, True
 
+
 def fetch_open_orders(
     store,
     force: bool = False,
@@ -506,17 +532,11 @@ def fetch_open_orders(
     if store._service_read_only:
         with store._sdk_api_activity() as admitted:
             if not admitted:
-                raise BtApiStoreError(
-                    "store_sdk_lifecycle_transition_in_progress"
-                )
+                raise BtApiStoreError("store_sdk_lifecycle_transition_in_progress")
             api = store._ensure_api_ready()
             orders = api.fetch_open_orders()
-            if type(orders) is not list or any(
-                not isinstance(order, Mapping) for order in orders
-            ):
-                raise BtApiStoreError(
-                    "read-only service open-order snapshot is incomplete"
-                )
+            if type(orders) is not list or any(not isinstance(order, Mapping) for order in orders):
+                raise BtApiStoreError("read-only service open-order snapshot is incomplete")
             store._open_orders_cache = [dict(order) for order in orders]
             store._last_open_orders_refresh = time.monotonic()
             return deepcopy(store._open_orders_cache)
@@ -524,14 +544,17 @@ def fetch_open_orders(
         try:
             with store._sdk_api_activity() as admitted:
                 if not admitted:
-                    raise BtApiStoreError(
-                        "SDK open-order snapshot is incomplete or unverified"
-                    )
+                    raise BtApiStoreError("SDK open-order snapshot is incomplete or unverified")
                 snapshot = store.reconciliation_snapshot()
-                if snapshot.get("complete") is not True or snapshot.get("safe_to_resume") is not True:
+                if (
+                    snapshot.get("complete") is not True
+                    or snapshot.get("safe_to_resume") is not True
+                ):
                     raise BtApiStoreError("SDK open-order snapshot is incomplete or unverified")
                 orders = snapshot.get("open_orders")
-                if type(orders) is not list or any(not isinstance(item, Mapping) for item in orders):
+                if type(orders) is not list or any(
+                    not isinstance(item, Mapping) for item in orders
+                ):
                     raise BtApiStoreError("SDK open-order projection is incomplete")
                 store._open_orders_cache = [dict(order) for order in orders]
                 store._last_open_orders_refresh = time.monotonic()
@@ -547,13 +570,16 @@ def fetch_open_orders(
             raise
     raise BtApiStoreError("open-order reads require the unified SDK or read-only service facade")
 
+
 def get_open_orders(store) -> List[Dict[str, Any]]:
     """Alias for fetch_open_orders()."""
     return store.fetch_open_orders()
 
+
 def getopenorders(store) -> List[Dict[str, Any]]:
     """Compatibility alias for fetch_open_orders()."""
     return store.fetch_open_orders()
+
 
 def _pop_live_bar_for_generation(store, dataname: str) -> Tuple[bool, Optional[Any]]:
     """Consume one bar atomically with respect to Store generation reset."""
@@ -565,10 +591,7 @@ def _pop_live_bar_for_generation(store, dataname: str) -> Tuple[bool, Optional[A
     if (
         has_bar
         and bar_generation is not None
-        and (
-            bar_generation != generation
-            or generation != store._stream_generation
-        )
+        and (bar_generation != generation or generation != store._stream_generation)
     ):
         store._record_market_drop(
             bar,
@@ -577,11 +600,10 @@ def _pop_live_bar_for_generation(store, dataname: str) -> Tuple[bool, Optional[A
             symbol=dataname,
             kind="bar",
         )
-        store._mark_live_bar_queue_stale(
-            dataname, "store_live_bar_generation_changed_during_poll"
-        )
+        store._mark_live_bar_queue_stale(dataname, "store_live_bar_generation_changed_during_poll")
         return False, None
     return has_bar, bar
+
 
 def poll_live(store, dataname: str) -> Optional[Any]:
     """Poll a live bar, preserving source fields when explicitly requested."""
@@ -615,13 +637,8 @@ def poll_live(store, dataname: str) -> Optional[Any]:
             # Admission and the local FIFO handoff form one Store activity:
             # stop cannot finish between the generation check and pop.
             with store._sdk_start_state_lock:
-                if (
-                    store._has_successful_sdk_stream_generation
-                    and not store._started
-                ):
-                    borrowed_event_error = (
-                        store._sdk_borrowed_event_lifecycle_error()
-                    )
+                if store._has_successful_sdk_stream_generation and not store._started:
+                    borrowed_event_error = store._sdk_borrowed_event_lifecycle_error()
                     if borrowed_event_error is not None:
                         raise BtApiStoreError(borrowed_event_error)
                     return None
@@ -644,9 +661,11 @@ def poll_live(store, dataname: str) -> Optional[Any]:
 
     return store._copy_or_normalize_bar(bar)
 
+
 def has_pending_live_bar(store, dataname: str) -> bool:
     """Return whether a Backtrader completed-bar handoff is queued."""
     return store._live_bar_queue.snapshot(dataname)[0] > 0
+
 
 def poll_tick(store, dataname: str):
     """Poll a single live tick from the API."""
@@ -679,6 +698,7 @@ def poll_tick(store, dataname: str):
             store._latest_tick_cache.store(dataname, tick)
         return tick
 
+
 def get_latest_tick_snapshot(store, dataname: str):
     """Return the last consumed tick without issuing market-data I/O."""
     from bt_api_py.instrument_metadata_aliases import find_alias_match
@@ -687,6 +707,7 @@ def get_latest_tick_snapshot(store, dataname: str):
         dataname,
         find_alias_match=find_alias_match,
     )
+
 
 def poll_orderbook(store, dataname: str, *, depth: Optional[int] = None):
     """Poll a single live orderbook snapshot from the API."""
@@ -718,6 +739,7 @@ def poll_orderbook(store, dataname: str, *, depth: Optional[int] = None):
             return api.get_next_orderbook(dataname)
         return None
 
+
 def has_pending_tick(store, dataname: str) -> bool:
     """Return whether the API has queued live ticks for a symbol."""
     if not store._connected:
@@ -748,6 +770,7 @@ def has_pending_tick(store, dataname: str) -> bool:
 
         return False
 
+
 def is_source_exhausted(store, dataname: str) -> bool:
     """Return explicit EOF for a finite fixture/replay source.
 
@@ -766,6 +789,7 @@ def is_source_exhausted(store, dataname: str) -> bool:
         method = getattr(api, "is_source_exhausted", None)
         return bool(method(dataname)) if callable(method) else False
 
+
 def get_source_event_time_watermark(store, dataname: str):
     """Return a finite source's final event-time watermark, if declared."""
 
@@ -778,6 +802,7 @@ def get_source_event_time_watermark(store, dataname: str):
         method = getattr(api, "get_source_event_time_watermark", None)
         return method(dataname) if callable(method) else None
 
+
 def has_pending_orderbook(store, dataname: str) -> bool:
     """Return whether the API has queued live orderbooks for a symbol."""
     if not store._connected:
@@ -788,9 +813,7 @@ def has_pending_orderbook(store, dataname: str) -> bool:
             if not admitted or not store._connected:
                 return False
             api = store._ensure_api_ready()
-            store._poll_sdk_market_stream(
-                dataname, api, channel="orderbook", pump_only=True
-            )
+            store._poll_sdk_market_stream(dataname, api, channel="orderbook", pump_only=True)
             if not store._market_stream_adapter.has_binding(dataname, "orderbook"):
                 return False
             return store._sdk_market_stream_queue_depth(dataname, "orderbook") > 0
@@ -807,6 +830,7 @@ def has_pending_orderbook(store, dataname: str) -> bool:
             return bool(live_orderbooks.get(dataname))
 
         return False
+
 
 def supports_live_ticks(store, dataname: str) -> bool:
     """Return whether a symbol is configured for live tick streaming."""
@@ -835,6 +859,7 @@ def supports_live_ticks(store, dataname: str) -> bool:
 
         return False
 
+
 def supports_live_orderbook(store, dataname: str) -> bool:
     """Return whether a symbol is configured for live orderbook streaming."""
     if not store._connected:
@@ -862,6 +887,7 @@ def supports_live_orderbook(store, dataname: str) -> bool:
 
         return False
 
+
 def accept_market_stream_resync(
     store,
     dataname: str,
@@ -877,9 +903,7 @@ def accept_market_stream_resync(
     recovery implicitly and never converts its event into a bar.
     """
     if type(acknowledge_data_loss) is not bool or acknowledge_data_loss is not True:
-        raise BtApiStoreError(
-            "market-stream recovery requires explicit data-loss acknowledgement"
-        )
+        raise BtApiStoreError("market-stream recovery requires explicit data-loss acknowledgement")
     if channel not in {"tick", "orderbook"}:
         raise ValueError("channel must be tick or orderbook")
     depth = store._normalize_orderbook_depth(depth)
@@ -896,29 +920,33 @@ def accept_market_stream_resync(
             depth=depth,
             acknowledge_data_loss=True,
         )
-        store._record_market_stream_queue_state(
-            str(dataname), channel, result, previous_dropped
-        )
+        store._record_market_stream_queue_state(str(dataname), channel, result, previous_dropped)
         return result
+
 
 def _copy_or_normalize_bar(store, bar):
     """Preserve raw values only for callers that explicitly opt in."""
     return store._history_cache.copy_or_normalize_bar(bar)
 
+
 def _copy_history_bar_sequence(store, bars):
     """Return independent history rows while preserving opted-in immutable PIT maps."""
     return store._history_cache.copy_history_sequence(bars)
+
 
 @property
 def preserve_raw_bars(store) -> bool:
     """Whether this Store preserves source bar fields for strict consumers."""
     return store._history_cache.preserve_raw_bars
 
+
 def _is_default_history_request(timeframe, compression, since, limit) -> bool:
     return StoreBarHistoryCache.is_default_request(timeframe, compression, since, limit)
 
+
 def _history_request_key(dataname, timeframe, compression, since, limit):
     return StoreBarHistoryCache.request_key(dataname, timeframe, compression, since, limit)
+
 
 def _clear_history_query_cache(store, dataname: str) -> None:
     store._history_cache.clear_query_cache(dataname)

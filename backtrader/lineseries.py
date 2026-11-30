@@ -680,8 +680,8 @@ class LinesManager:
             line_class_ancestry.update(getattr(base_class, "__mro__", ()))
 
         for otherbase in otherbases:
-            otherlines, otherextralines, otherlineclass, plainbase = (
-                LinesManager._otherbase_lines(otherbase)
+            otherlines, otherextralines, otherlineclass, plainbase = LinesManager._otherbase_lines(
+                otherbase
             )
             obaseslines += otherlines
             if otherlineclass is not None:
@@ -813,8 +813,7 @@ class LinesManager:
             # particular, an alternate primary alias may share its spelling
             # with a secondary line's canonical name.
             if not linesoverride and any(
-                isinstance(vars(parent).get(linealias), LineAlias)
-                for parent in line_parent.__mro__
+                isinstance(vars(parent).get(linealias), LineAlias) for parent in line_parent.__mro__
             ):
                 raise ValueError(
                     "ambiguous line alias {!r}: a primary LineAlias conflicts "
@@ -854,9 +853,7 @@ class LinesManager:
                         source_lines = lineclass._getlines()
                         if descriptor.line < 0 or descriptor.line >= len(source_lines):
                             continue
-                        source_name = LinesManager._line_name(
-                            source_lines[descriptor.line]
-                        )
+                        source_name = LinesManager._line_name(source_lines[descriptor.line])
                         target_index = line_indexes.get(source_name)
                         if target_index is not None:
                             setattr(newcls, alias, LineAlias(target_index))
@@ -1694,9 +1691,7 @@ class LineSeriesMixin:
             # Create a derived Lines class even if the child has no local
             # declaration: secondary bases may add public output lines, and
             # an explicit empty declaration must still retain inherited lines.
-            cls.lines = base_lines_cls._derive(
-                "lines", lines, extralines, otherbases
-            )
+            cls.lines = base_lines_cls._derive("lines", lines, extralines, otherbases)
 
     @classmethod
     def _create_lines_class(cls, lines, extralines):
@@ -2696,7 +2691,7 @@ def _patch_strategy_clk_update():
                 and hasattr(self, "_dlens")
                 and any(
                     nl > old_len
-                    for old_len, nl in zip(self._dlens, newdlens)
+                    for old_len, nl in zip(self._dlens, newdlens, strict=False)
                     if old_len is not None and nl is not None
                 )
             ):

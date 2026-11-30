@@ -321,6 +321,7 @@ class FactorComputationContext:
             report=report,
         )
 
+
 # ---------------------------------------------------------------------------
 # Unified SDK Store and live-composition errors.
 # ---------------------------------------------------------------------------
@@ -358,9 +359,7 @@ LIVE_COMPOSITION_MIGRATION_HINTS: Dict[str, str] = {
         "Gateway mode forbids Direct provider keys (exchange_kwargs, write_admission, "
         "direct, ctp, api, api_cls, api_kwargs, backend)."
     ),
-    "GATEWAY_RISK_REQUIRED": (
-        "Strict Gateway mode requires a non-'none' Risk binding (D62S-04)."
-    ),
+    "GATEWAY_RISK_REQUIRED": ("Strict Gateway mode requires a non-'none' Risk binding (D62S-04)."),
     "GATEWAY_EXECUTION_REQUIRED": (
         "Strict Gateway mode requires a non-'none' Execution binding (D62S-05)."
     ),

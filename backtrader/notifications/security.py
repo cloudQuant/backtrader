@@ -64,9 +64,7 @@ _PATH_SECRET_RES = (
     # Discord webhooks (canonical or custom/self-hosted proxies):
     # /api/[v<N>/]webhooks/<numeric-id>/<token>. Numeric-id anchoring keeps
     # "/api/webhooks/docs" untouched.
-    re.compile(
-        r"(?i)(https?://[^\s?#]+/api/(?:v[0-9]+/)?webhooks/[0-9]+/)[^/?#\s'\"<>)\]},;]+"
-    ),
+    re.compile(r"(?i)(https?://[^\s?#]+/api/(?:v[0-9]+/)?webhooks/[0-9]+/)[^/?#\s'\"<>)\]},;]+"),
     # Feishu / Lark custom-robot webhooks: /open-apis/bot/v<N>/hook/<token>.
     re.compile(r"(?i)(https?://[^\s?#]+/open-apis/bot/v[0-9]+/hook/)[^/?#\s'\"<>)\]},;]+"),
 )

@@ -200,8 +200,7 @@ class PercentagePriceOscillator(_PriceOscBase):
         prev_signal = None
         first_signal_index = self._minperiod - 1
         has_signal_state = start > first_signal_index or any(
-            not (isinstance(value, float) and math.isnan(value))
-            for value in signal_array[:start]
+            not (isinstance(value, float) and math.isnan(value)) for value in signal_array[:start]
         )
         for i in range(start, min(end, len(ma1_array), len(ma2_array))):
             ma1_val = ma1_array[i] if i < len(ma1_array) else 0.0

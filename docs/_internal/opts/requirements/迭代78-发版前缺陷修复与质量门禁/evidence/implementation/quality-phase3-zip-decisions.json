@@ -1,0 +1,758 @@
+[
+  {
+    "path": "backtrader/_cerebro/eventrun.py",
+    "line": 265,
+    "call": "zip(runstrats, previous_strategy_quicknotify)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1010,
+    "call": "zip(self.datas, envelopes)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1017,
+    "call": "zip(self.datas, envelopes, staged_deliveries)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1026,
+    "call": "zip(self.datas, envelopes, staged_deliveries)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1033,
+    "call": "zip(self.datas, envelopes, staged_deliveries)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1039,
+    "call": "zip(self.datas, envelopes, staged_deliveries)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1056,
+    "call": "zip(self.datas, envelopes)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1074,
+    "call": "zip(self.datas, line_checkpoints)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1100,
+    "call": "zip(self.datas, envelopes)",
+    "strict": true,
+    "reason": "cohort scope checked and stage built once per feed before commit"
+  },
+  {
+    "path": "backtrader/bokeh/live/datahandler.py",
+    "line": 336,
+    "call": "zip(datastore.index, datastore['index'].array)",
+    "strict": true,
+    "reason": "dataframe index and same dataframe column share row count"
+  },
+  {
+    "path": "backtrader/bokeh/live/datahandler.py",
+    "line": 352,
+    "call": "zip(rows.index, rows['index'].array)",
+    "strict": true,
+    "reason": "dataframe index and same dataframe column share row count"
+  },
+  {
+    "path": "backtrader/bokeh/live/datahandler.py",
+    "line": 436,
+    "call": "zip(rows.index, rows['index'].array)",
+    "strict": true,
+    "reason": "dataframe index and same dataframe column share row count"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "line": 731,
+    "call": "zip(orders, binding.candidate[2])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "line": 733,
+    "call": "zip(trades, binding.candidate[3])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "line": 1154,
+    "call": "zip(trades_pending, qtrades)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/brokers/matching/examples.py",
+    "line": 105,
+    "call": "zip(x_values, y_values)",
+    "strict": true,
+    "reason": "input lengths validated immediately before regression"
+  },
+  {
+    "path": "backtrader/futures/calendar.py",
+    "line": 297,
+    "call": "zip(ordered, ordered[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/indicators/contrib/asimmetric_stoch_nr_indicator.py",
+    "line": 114,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/atr_normalize_histogram.py",
+    "line": 71,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/average_change_candle.py",
+    "line": 98,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+    "line": 74,
+    "call": "zip(weights, reversed(self._trs))",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+    "line": 120,
+    "call": "zip(weights, reversed(values))",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/color_hma.py",
+    "line": 20,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/digital_macd.py",
+    "line": 355,
+    "call": "zip(self._fast_coeffs, reversed(closes_dq))",
+    "strict": false,
+    "reason": "coefficient window intentionally shorter than history"
+  },
+  {
+    "path": "backtrader/indicators/contrib/digital_macd.py",
+    "line": 358,
+    "call": "zip(self._slow_coeffs, reversed(closes_dq))",
+    "strict": false,
+    "reason": "coefficient window intentionally shorter than history"
+  },
+  {
+    "path": "backtrader/indicators/contrib/ef_distance_indicator.py",
+    "line": 81,
+    "call": "zip(weights, prices)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/j_brain_trend1_sig_indicator.py",
+    "line": 81,
+    "call": "zip(self.values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+    "line": 97,
+    "call": "zip(window, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+    "line": 152,
+    "call": "zip(buffers, lengths)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/kwan_rdp_indicator.py",
+    "line": 162,
+    "call": "zip(buffers, lengths)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/lrma_indicator.py",
+    "line": 127,
+    "call": "zip(xs, ys)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/lrma_indicator.py",
+    "line": 139,
+    "call": "zip(xs, ys)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/lsma_angle_indicator.py",
+    "line": 53,
+    "call": "zip(x, values)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/moving_average_fn_indicator.py",
+    "line": 132,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+    "line": 98,
+    "call": "zip(self._rolling_averages, before)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+    "line": 125,
+    "call": "zip(self._rolling_averages, before)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 131,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 460,
+    "call": "zip(output_lines[:2], (main, signal))",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 468,
+    "call": "zip(output_lines[2:], (color, 50.0))",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 472,
+    "call": "zip(output_lines[:written], previous_outputs[:written])",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+    "line": 140,
+    "call": "zip(output_lines, output_values)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+    "line": 147,
+    "call": "zip(output_lines, previous_outputs)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/trvi_indicator.py",
+    "line": 67,
+    "call": "zip(self.values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/two_pb_ideal_xosma_indicator.py",
+    "line": 87,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/ultra_wpr_indicator.py",
+    "line": 56,
+    "call": "zip(self.values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+    "line": 80,
+    "call": "zip((self._demax, self._demin, self._raw, self._vol), values_snapshot)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+    "line": 129,
+    "call": "zip(output_lines, outputs)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+    "line": 138,
+    "call": "zip(output_lines[:written], previous_outputs[:written])",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/indicators/contrib/xrvi_indicator.py",
+    "line": 60,
+    "call": "zip(values, weights)",
+    "strict": true,
+    "reason": "locally constructed weights, output snapshots, paired buffers or coordinates have matching lengths"
+  },
+  {
+    "path": "backtrader/lineroot.py",
+    "line": 896,
+    "call": "zip(self._dlens, newdlens)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/lineseries.py",
+    "line": 2699,
+    "call": "zip(self._dlens, newdlens)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/locator.py",
+    "line": 226,
+    "call": "zip(self._freqs, nums)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 87,
+    "call": "zip(df['open'], df['close'], df['low'], df['high'], df['volume'], df['up_bar'])",
+    "strict": true,
+    "reason": "all series are columns of the same dataframe"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 390,
+    "call": "zip(valid_dn_point_list[:-1], valid_dn_point_list[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 421,
+    "call": "zip(valid_up_point_list[:-1], valid_up_point_list[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 480,
+    "call": "zip([str(i[0]) for i in bk_list], [str(i[0]) for i in bp_list])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 549,
+    "call": "zip([str(i[0]) for i in sk_list], [str(i[0]) for i in sp_list])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 738,
+    "call": "zip(opens, closes)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 1226,
+    "call": "zip(buy_vals, sell_vals)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 1361,
+    "call": "zip(plot_xdata, plot_equity)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 1365,
+    "call": "zip(*valid_data)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/reports/charts.py",
+    "line": 350,
+    "call": "zip(local_dates, local_dates[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 65,
+    "call": "zip(target_tuple, context.targets)",
+    "strict": true,
+    "reason": "expression constructor enforces one target/result per feed"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 414,
+    "call": "zip(self.targets, result._lines)",
+    "strict": true,
+    "reason": "expression constructor enforces one target/result per feed"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 546,
+    "call": "zip(self.targets, close._lines, prior_nodes)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 554,
+    "call": "zip(self.targets, change_nodes, prior_nodes, change_lines, prior_lines)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/_helpers.py",
+    "line": 23,
+    "call": "zip(*series)",
+    "strict": true,
+    "reason": "each source series checked against bound feed count before zip"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 327,
+    "call": "zip(output_datas, output_names)",
+    "strict": true,
+    "reason": "immediate preceding explicit length check"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 477,
+    "call": "zip(self._factor_target_datas, self._result_lines)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 702,
+    "call": "zip(targets, names)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 796,
+    "call": "zip(instance.datas, datas)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 1261,
+    "call": "zip(self._factor_target_datas, source_lines)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 1285,
+    "call": "zip(self._factor_target_datas, vwap_lines, volume_lines)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/fincore_adapter.py",
+    "line": 212,
+    "call": "zip(original_index.levels, index.levels)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/fincore_adapter.py",
+    "line": 215,
+    "call": "zip(original_index.codes, index.codes)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 671,
+    "call": "zip(expected, expected[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 915,
+    "call": "zip(points, points[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1195,
+    "call": "zip(expected, expected[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1249,
+    "call": "zip(expected, samples)",
+    "strict": true,
+    "reason": "preceding report validation explicitly compares lengths"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1537,
+    "call": "zip(limits, profile)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1645,
+    "call": "zip(event_names, profiles[0])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_cohort.py",
+    "line": 3721,
+    "call": "zip(window, window[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/live_cohort.py",
+    "line": 3773,
+    "call": "zip(window, window[1:])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 1090,
+    "call": "zip(sequence, items)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2004,
+    "call": "zip(datas, targets)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2098,
+    "call": "zip(plan.targets, plan.feed_lines, plan.feed_lengths)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2276,
+    "call": "zip(left_parts, right_parts)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2281,
+    "call": "zip(left_parts, right_parts)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2455,
+    "call": "zip(targets, self._values)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2459,
+    "call": "zip(targets, self._members)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2512,
+    "call": "zip(self._factor_target_datas, self._values, self._members)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2539,
+    "call": "zip(self._factor_target_datas, values, reasons)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2605,
+    "call": "zip(self._factor_target_datas, self._right_values)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2816,
+    "call": "zip(plan.outputs, values, reasons)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/sink.py",
+    "line": 130,
+    "call": "zip(self._values, row)",
+    "strict": true,
+    "reason": "one output column per declared factor; row constructed from same factor order"
+  },
+  {
+    "path": "backtrader/research/sink.py",
+    "line": 164,
+    "call": "zip(factor_order, self._values)",
+    "strict": true,
+    "reason": "one output column per declared factor; row constructed from same factor order"
+  },
+  {
+    "path": "backtrader/research/sink.py",
+    "line": 180,
+    "call": "zip(factor_order, self._values)",
+    "strict": true,
+    "reason": "one output column per declared factor; row constructed from same factor order"
+  },
+  {
+    "path": "backtrader/research/specs.py",
+    "line": 610,
+    "call": "zip(grid.index, grid['open_time'])",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/research/specs.py",
+    "line": 693,
+    "call": "zip(open_times_utc, index)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/stores/service_observation.py",
+    "line": 38,
+    "call": "zip(retained, resources)",
+    "strict": true,
+    "reason": "retained identity tuple length checked before zip"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 198,
+    "call": "zip(self._data_names, self.datas)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 208,
+    "call": "zip(self._research.targets, self._target_datas)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 484,
+    "call": "zip(research.targets, self._target_datas)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 718,
+    "call": "zip(targets, self._target_datas)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/strategy.py",
+    "line": 430,
+    "call": "zip(args, self.datas)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/strategy.py",
+    "line": 1611,
+    "call": "zip(olddlens, newdlens)",
+    "strict": false,
+    "reason": "preserve existing truncation: adjacent pairing, potentially unequal inputs, short-circuit, rollback, or equality not proven locally"
+  },
+  {
+    "path": "backtrader/talib.py",
+    "line": 55,
+    "call": "zip(talib.abstract.TA_FUNC_FLAGS.values(), talib.abstract.TA_FUNC_FLAGS.keys())",
+    "strict": true,
+    "reason": "keys and values views of same dictionary have equal length"
+  },
+  {
+    "path": "backtrader/talib.py",
+    "line": 63,
+    "call": "zip(talib.abstract.TA_OUTPUT_FLAGS.values(), talib.abstract.TA_OUTPUT_FLAGS.keys())",
+    "strict": true,
+    "reason": "keys and values views of same dictionary have equal length"
+  }
+]

@@ -68,7 +68,9 @@ class GatewayBtApiStore(BtApiStore):
         _validate_strict_gateway_section(cfg_copy)
 
         if run_binding is None:
-            broker_cfg = cfg_copy.get("broker") if isinstance(cfg_copy.get("broker"), Mapping) else {}
+            broker_cfg = (
+                cfg_copy.get("broker") if isinstance(cfg_copy.get("broker"), Mapping) else {}
+            )
             mdo = bool(broker_cfg.get("market_data_only", cfg_copy.get("market_data_only", False)))
             pos_mode = str(broker_cfg.get("position_mode", "net"))
             gw_sec = cfg_copy["gateway_strategy"]
@@ -170,7 +172,9 @@ class GatewayBtApiStore(BtApiStore):
         if data_cls is None:
             kwargs["data_cls"] = GatewayBtApiFeed
         elif isinstance(data_cls, type) and issubclass(data_cls, DirectBtApiFeed):
-            raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_feed_on_gateway_store")
+            raise LiveCompositionError(
+                "RUN_BINDING_MISMATCH", detail="direct_feed_on_gateway_store"
+            )
         return super().getdata(*args, **kwargs)
 
     @property

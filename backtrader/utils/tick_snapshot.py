@@ -83,14 +83,12 @@ def _is_immutable(value: Any, depth: int = 0) -> bool:
     if cached is not None and cached[0]() is value:
         return True
     immutable = all(
-        _is_immutable(getattr(value, field.name), depth + 1)
-        for field in dataclasses.fields(value)
+        _is_immutable(getattr(value, field.name), depth + 1) for field in dataclasses.fields(value)
     )
     if immutable:
         try:
-            def _remove_verification(
-                _ref: weakref.ReferenceType[Any], cache_key: int = key
-            ):
+
+            def _remove_verification(_ref: weakref.ReferenceType[Any], cache_key: int = key):
                 return _verified.pop(cache_key, None)
 
             ref = weakref.ref(value, _remove_verification)

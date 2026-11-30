@@ -40,10 +40,7 @@ class StoreContractMetadataCache:
     def snapshot_all(self) -> Dict[str, Dict[str, Any]]:
         """Return the same per-row shallow copy as the Store's old getter."""
 
-        return {
-            key: dict(value)
-            for key, value in self._mapping_getter().items()
-        }
+        return {key: dict(value) for key, value in self._mapping_getter().items()}
 
     def lookup(
         self,
@@ -132,9 +129,7 @@ def verify_bounded_metadata_probe_sdk_market_data_only(
     api = store._api
     get_execution_summary = getattr(api, "get_execution_summary", None)
     if not callable(get_execution_summary):
-        raise error_type(
-            "bounded read-only metadata probe cannot verify SDK market-data-only mode"
-        )
+        raise error_type("bounded read-only metadata probe cannot verify SDK market-data-only mode")
     try:
         summary = get_execution_summary()
     except Exception as exc:
@@ -150,9 +145,7 @@ def verify_bounded_metadata_probe_sdk_market_data_only(
             "bt_api_py metadata probe summary contract is required"
         ) from exc
     if not is_market_data_only_execution_summary(summary):
-        raise error_type(
-            "bounded read-only metadata probe cannot verify SDK market-data-only mode"
-        )
+        raise error_type("bounded read-only metadata probe cannot verify SDK market-data-only mode")
 
 
 __all__ = (

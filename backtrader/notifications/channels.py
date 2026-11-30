@@ -606,9 +606,7 @@ def _ok_feishu(response):
         return Attempt(False, "bad_request", "response missing code")
     if type(code) is int and code == 0:
         return Attempt(True)
-    return code_attempt(
-        code, message, auth=(19001, 19021), rate=(11232,)
-    )
+    return code_attempt(code, message, auth=(19001, 19021), rate=(11232,))
 
 
 def _build_slack(notification, config, text):

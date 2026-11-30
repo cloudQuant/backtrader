@@ -91,6 +91,7 @@ def _initialize_replay_default_fields(instance):
 
         state[name] = default
 
+
 # Research factor computation installs a context only for the duration of a
 # strict callback. ContextVar keeps that policy local to the current execution
 # context and avoids mutating shared Feed objects.
@@ -766,10 +767,7 @@ class LineBuffer(LineSingle, LineRootMixin):
 
         return array.array(
             "d",
-            (
-                _linebuffer_value(self, value)
-                for value in values
-            ),
+            (_linebuffer_value(self, value) for value in values),
         )
 
     # Set values to the array
@@ -2572,6 +2570,7 @@ class _LineForward(LineActions):
         for i in range(valid_start, valid_end):
             dst[i - ago] = src[i]
 
+
 class LinesOperation(LineActions):
     """Operation between two line objects (binary operations).
 
@@ -2760,7 +2759,9 @@ class LinesOperation(LineActions):
                     if self._is_missing(a_val) or self._is_missing(b_val):
                         dst[index] = NAN
                         continue
-                    result = self.operation(b_val, a_val) if self.r else self.operation(a_val, b_val)
+                    result = (
+                        self.operation(b_val, a_val) if self.r else self.operation(a_val, b_val)
+                    )
                     result = _strict_numeric_value(context, result, phase, self)
                     dst[index] = NAN if result is None else result
                 except Exception as exc:

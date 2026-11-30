@@ -92,10 +92,7 @@ def replace_secret_values(value: Any, secret_values: Iterable[str]) -> Any:
 
 def _replace_secret_values(value: Any, secret_values: tuple[str, ...]) -> Any:
     if isinstance(value, Mapping):
-        return {
-            key: _replace_secret_values(item, secret_values)
-            for key, item in value.items()
-        }
+        return {key: _replace_secret_values(item, secret_values) for key, item in value.items()}
     if isinstance(value, list):
         return [_replace_secret_values(item, secret_values) for item in value]
     if isinstance(value, tuple):
@@ -145,9 +142,7 @@ def sanitize_exception(
 
     sources = tuple(secret_sources)
     try:
-        exc.args = tuple(
-            redact_runtime_value(item, secret_sources=sources) for item in exc.args
-        )
+        exc.args = tuple(redact_runtime_value(item, secret_sources=sources) for item in exc.args)
     except Exception:
         _warn(warning_sink, "EXCEPTION_ARGS_PROJECTION_FAILED")
     try:

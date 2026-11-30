@@ -2198,8 +2198,11 @@ class BackBroker(BrokerBase):
                 # open greater/equal than requested - sell more expensive
                 # Calculate price after adding slippage
                 p = self._slip_down(
-                    max(plow, plimit), popen, doslip=self.get_param("slip_open"),
-                    lim=True, limit=plimit,
+                    max(plow, plimit),
+                    popen,
+                    doslip=self.get_param("slip_open"),
+                    lim=True,
+                    limit=plimit,
                 )
                 # Execute order
                 self._execute(order, ago=0, price=p)
@@ -2616,7 +2619,10 @@ class BackBroker(BrokerBase):
                     close0 = data.close[0]
                     signed_position = self._make_signed_position(position_side, pos)
                     cash += self._cashadjust(
-                        comminfo, signed_position.size, signed_position.adjbase, close0,
+                        comminfo,
+                        signed_position.size,
+                        signed_position.adjbase,
+                        close0,
                         signed_position.price,
                     )
                     pos.adjbase = close0

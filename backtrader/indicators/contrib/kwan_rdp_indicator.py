@@ -155,11 +155,19 @@ class KwanRdpIndicator(Indicator):
 
     def next(self):
         """Compute Kwan RDP indicator: composite of DeMarker * MFI / momentum, smoothed."""
-        buffers = (self._high_buf, self._low_buf, self._close_buf, self._momentum_price_buf,
-                   self._typical_buf, self._money_flow_buf, self._raw_buf, self._smooth_buf)
+        buffers = (
+            self._high_buf,
+            self._low_buf,
+            self._close_buf,
+            self._momentum_price_buf,
+            self._typical_buf,
+            self._money_flow_buf,
+            self._raw_buf,
+            self._smooth_buf,
+        )
         if self._state_bar == len(self.data):
             lengths, self._smooth_prev = self._state_before_bar
-            for buf, length in zip(buffers, lengths):
+            for buf, length in zip(buffers, lengths, strict=True):
                 del buf[length:]
         else:
             self._state_bar = len(self.data)

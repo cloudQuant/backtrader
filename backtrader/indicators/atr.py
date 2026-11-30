@@ -162,7 +162,9 @@ class TrueRange(Indicator):
 
         if start <= 0 < end:
             larray[0] = float("nan")
-        for i in range(max(1, start), min(end, len(high_array), len(low_array), len(close_array) + 1)):
+        for i in range(
+            max(1, start), min(end, len(high_array), len(low_array), len(close_array) + 1)
+        ):
             truehigh = max(high_array[i], close_array[i - 1])
             truelow = min(low_array[i], close_array[i - 1])
             larray[i] = truehigh - truelow
@@ -233,9 +235,7 @@ class AverageTrueRange(Indicator):
         period = self.p.period
         tr_sum = 0.0
         for i in range(period):
-            tr_sum += self._calc_tr(
-                self.data.high[-i], self.data.low[-i], self.data.close[-i - 1]
-            )
+            tr_sum += self._calc_tr(self.data.high[-i], self.data.low[-i], self.data.close[-i - 1])
         self.lines.atr[0] = tr_sum / period
 
     def next(self):

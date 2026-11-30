@@ -57,7 +57,12 @@ class Alpha089Native(FactorIndicator):
             self, "low_branch_time_rank", TsRank, low_correlation_decay, period=3.79744
         )
         neutral_vwap = panel(
-            self, "industry_neutral_vwap", IndNeutralize, self.field_lines("vwap"), level="industry", groups=self.field_lines("industry")
+            self,
+            "industry_neutral_vwap",
+            IndNeutralize,
+            self.field_lines("vwap"),
+            level="industry",
+            groups=self.field_lines("industry"),
         )
         neutral_vwap_delta = per_asset(
             self, "neutral_vwap_delta", Delta, neutral_vwap, period=3.48158
@@ -74,7 +79,7 @@ class Alpha089Native(FactorIndicator):
         self.addminperiod(self.lookback_h + 1)
 
     def next(self):
-        for data, result in zip(self.datas, self._result_lines):
+        for data, result in zip(self.datas, self._result_lines, strict=True):
             self.outputs[data].factor[0] = result[0]
 
     @classmethod

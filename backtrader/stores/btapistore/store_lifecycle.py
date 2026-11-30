@@ -25,6 +25,7 @@ def stop_store(store, timeout: Optional[float] = None, *, safe_log):
         return store.get_command_health()
     if getattr(store, "_gateway_mode", False):
         from .gateway_config import stop_gateway_store
+
         return stop_gateway_store(store, timeout=timeout)
     managed_borrowed_api = store._managed_runtime_borrowed_api
     if managed_borrowed_api is not None:
@@ -260,9 +261,7 @@ def stop_store(store, timeout: Optional[float] = None, *, safe_log):
                 store._cache_account_risk_snapshot_before_shutdown()
                 try:
                     if hasattr(store._api, "get_execution_summary"):
-                        store._last_execution_summary = deepcopy(
-                            store._api.get_execution_summary()
-                        )
+                        store._last_execution_summary = deepcopy(store._api.get_execution_summary())
                 finally:
                     if worker_stopped:
                         stale_close_state = store._sdk_api_close_state
@@ -293,9 +292,7 @@ def stop_store(store, timeout: Optional[float] = None, *, safe_log):
                             )
                             api_close_completed = bool(closed and close_error is None)
                             if not api_close_completed:
-                                store._shutdown_state = (
-                                    "INCOMPLETE" if not closed else "FAIL"
-                                )
+                                store._shutdown_state = "INCOMPLETE" if not closed else "FAIL"
     finally:
         if store._sdk_mode:
             # An owned SDK that failed while closing is in an unknown
@@ -436,9 +433,7 @@ def stop_synchronous_store_sdk(store, timeout: Optional[float] = None):
                 try:
                     store._cache_account_risk_snapshot_before_shutdown()
                     if hasattr(store._api, "get_execution_summary"):
-                        store._last_execution_summary = deepcopy(
-                            store._api.get_execution_summary()
-                        )
+                        store._last_execution_summary = deepcopy(store._api.get_execution_summary())
                 finally:
                     closed, close_error = store._bounded_sdk_close(
                         store._api,
@@ -474,10 +469,13 @@ def stop_synchronous_store_sdk(store, timeout: Optional[float] = None):
     return store.get_command_health()
 
 
-def start_store(store, data=None, broker=None, *, error_type, gateway_entrypoint, gateway_error_type):
+def start_store(
+    store, data=None, broker=None, *, error_type, gateway_entrypoint, gateway_error_type
+):
     """Start the store and attach broker/feed instances."""
     if getattr(store, "_gateway_mode", False):
         from .gateway_config import start_gateway_store
+
         return start_gateway_store(store, data=data, broker=broker, error_type=error_type)
     legacy_entrypoint = gateway_entrypoint(store.provider, store.backend)
     if legacy_entrypoint is not None:
@@ -486,10 +484,11 @@ def start_store(store, data=None, broker=None, *, error_type, gateway_entrypoint
         raise error_type("managed_runtime_store_session_already_stopped")
     if store._service_read_only_stopped:
         raise error_type("a stopped read-only service Store requires fresh client facades")
-    if store._metadata_probe_service.is_active() and not store._metadata_probe_service.owns_current_thread():
-        raise error_type(
-            "Cannot start while a bounded read-only metadata probe owns the Store"
-        )
+    if (
+        store._metadata_probe_service.is_active()
+        and not store._metadata_probe_service.owns_current_thread()
+    ):
+        raise error_type("Cannot start while a bounded read-only metadata probe owns the Store")
     if data is not None and data not in store._data_feeds:
         store._data_feeds.append(data)
         attached_broker = broker if broker is not None else getattr(store, "_broker", None)
@@ -543,9 +542,7 @@ def prepare_store_sdk_start(store, *, error_type) -> None:
     """Reject restart while an earlier session worker can still mutate state."""
     if store._market_stream_adapter.has_subscriptions:
         store._restart_blocked_by_close = True
-        raise error_type(
-            "Cannot restart while a prior SDK market-stream subscription remains open"
-        )
+        raise error_type("Cannot restart while a prior SDK market-stream subscription remains open")
     pending_close = store._sdk_api_close_state
     if pending_close is not None:
         pending_api = pending_close.get("api")
@@ -565,9 +562,7 @@ def prepare_store_sdk_start(store, *, error_type) -> None:
     close_thread = store._sdk_close_thread
     if close_thread is not None and close_thread.is_alive():
         store._restart_blocked_by_close = True
-        raise error_type(
-            "Cannot restart while the previous SDK close callback is still running"
-        )
+        raise error_type("Cannot restart while the previous SDK close callback is still running")
     if close_thread is not None:
         # A thread without its retained API-bound outcome is not proof
         # that the client closed successfully.
@@ -593,9 +588,7 @@ def prepare_store_sdk_start(store, *, error_type) -> None:
     # A command-worker timeout does not grant this lane permission to
     # reuse or close the shared client while funding still has a read.
     if not store._stop_funding_refresh_worker(store._command_shutdown_timeout):
-        raise error_type(
-            "Cannot restart while a funding read still owns the SDK client"
-        )
+        raise error_type("Cannot restart while a funding read still owns the SDK client")
     if store._api is not None:
         store._assert_sdk_api_lanes_quiescent(store._api)
     if stale_api is not None:
@@ -612,16 +605,20 @@ def prepare_store_sdk_start(store, *, error_type) -> None:
     store._sdk_configured = False
 
 
-def ensure_store_api_ready(store, *, error_type, gateway_entrypoint, gateway_error_type, placeholder_providers, provider_not_implemented_error_type, safe_log):
+def ensure_store_api_ready(
+    store,
+    *,
+    error_type,
+    gateway_entrypoint,
+    gateway_error_type,
+    placeholder_providers,
+    provider_not_implemented_error_type,
+    safe_log,
+):
     """Instantiate and connect the underlying bt_api_py client on demand."""
     if store._service_read_only and store._service_read_only_stopped:
-        raise error_type(
-            "a stopped read-only service Store requires fresh client facades"
-        )
-    if (
-        store._managed_runtime_borrowed_api is not None
-        and store._managed_runtime_stopped
-    ):
+        raise error_type("a stopped read-only service Store requires fresh client facades")
+    if store._managed_runtime_borrowed_api is not None and store._managed_runtime_stopped:
         raise error_type("managed_runtime_store_session_already_stopped")
     if (
         store._managed_runtime_borrowed_api is not None
@@ -722,14 +719,10 @@ def ensure_store_api_ready(store, *, error_type, gateway_entrypoint, gateway_err
     ):
         api = store._api
         if store._sdk_owned_api:
-            closed, close_error = store._bounded_sdk_close(
-                api, store._command_shutdown_timeout
-            )
+            closed, close_error = store._bounded_sdk_close(api, store._command_shutdown_timeout)
             if not closed or close_error is not None:
                 store._shutdown_state = "INCOMPLETE" if not closed else "FAIL"
-                raise error_type(
-                    "read-only facade rejection cleanup is unproven"
-                ) from None
+                raise error_type("read-only facade rejection cleanup is unproven") from None
             store._api = None
         raise error_type(
             "read-only service proxies must be injected with api= before Store creation"
@@ -839,6 +832,9 @@ def ensure_store_api_ready(store, *, error_type, gateway_entrypoint, gateway_err
 
 
 __all__ = (
-    "start_store", "prepare_store_sdk_start", "ensure_store_api_ready",
-    "stop_store", "stop_synchronous_store_sdk",
+    "start_store",
+    "prepare_store_sdk_start",
+    "ensure_store_api_ready",
+    "stop_store",
+    "stop_synchronous_store_sdk",
 )

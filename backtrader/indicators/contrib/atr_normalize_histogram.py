@@ -68,7 +68,7 @@ class AtrNormalizeHistogram(Indicator):
                 return raw_value
             weights = list(range(1, length + 1))
             values = buf[-length:]
-            return sum(v * w for v, w in zip(values, weights)) / float(sum(weights))
+            return sum(v * w for v, w in zip(values, weights, strict=True)) / float(sum(weights))
 
         prev = getattr(self, prev_attr)
         phase = max(-100, min(100, int(phase)))

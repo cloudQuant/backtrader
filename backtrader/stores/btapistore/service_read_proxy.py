@@ -84,9 +84,7 @@ class ServiceReadProxy:
     def __init__(
         self,
         account_client: Any,
-        feeds: Mapping[
-            str, ServiceFeedBinding | ServiceOrderBookBinding
-        ],
+        feeds: Mapping[str, ServiceFeedBinding | ServiceOrderBookBinding],
         *,
         valuation_currency: str,
         position_mode: str,
@@ -214,8 +212,10 @@ class ServiceReadProxy:
             require_service_account_position(position, error_type=ServiceReadProxyError)
             dataname, binding = self._position_binding(position.resource, position.instrument)
             require_service_account_quantity_unit(
-                position.qty_unit, binding.qty_unit,
-                error_type=ServiceReadProxyError, code="POSITION_UNIT_MISMATCH",
+                position.qty_unit,
+                binding.qty_unit,
+                error_type=ServiceReadProxyError,
+                code="POSITION_UNIT_MISMATCH",
             )
             raw_quantity = _decimal(position.quantity, "position quantity")
             if self._position_mode == "dual_side" and raw_quantity < 0:
@@ -264,8 +264,10 @@ class ServiceReadProxy:
             require_service_account_open_order(order, error_type=ServiceReadProxyError)
             dataname, binding = self._position_binding(order.resource, order.instrument)
             require_service_account_quantity_unit(
-                order.qty_unit, binding.qty_unit,
-                error_type=ServiceReadProxyError, code="ORDER_UNIT_MISMATCH",
+                order.qty_unit,
+                binding.qty_unit,
+                error_type=ServiceReadProxyError,
+                code="ORDER_UNIT_MISMATCH",
             )
             if (self._position_mode == "net" and order.position_side != "net") or (
                 self._position_mode == "dual_side" and order.position_side == "net"
@@ -341,9 +343,7 @@ class ServiceReadProxy:
         snapshot = session.start()
         handoff = self._bar_handoffs.setdefault(
             dataname,
-            ServiceBarHistoryHandoff(
-                bar_identity=_bar_identity, error_type=ServiceReadProxyError
-            ),
+            ServiceBarHistoryHandoff(bar_identity=_bar_identity, error_type=ServiceReadProxyError),
         )
         handoff.stage_bootstrap(snapshot)
         self._started_clients.add(dataname)
@@ -578,9 +578,7 @@ class ServiceReadProxy:
             error_type=ServiceReadProxyError,
         )
 
-    def _binding(
-        self, dataname: str
-    ) -> ServiceFeedBinding | ServiceOrderBookBinding:
+    def _binding(self, dataname: str) -> ServiceFeedBinding | ServiceOrderBookBinding:
         if type(dataname) is not str or dataname not in self._feeds:
             raise ServiceReadProxyError("FEED_UNBOUND")
         return self._feeds[dataname]
@@ -592,10 +590,6 @@ class ServiceReadProxy:
 
     def _assert_owner(self) -> None:
         self._lifecycle.assert_owner()
-
-
-
-
 
 
 def _finite_float(value: Any, field: str) -> float:
@@ -633,10 +627,6 @@ def _backtrader_timeframe(timeframe: Any, compression: int) -> str:
     if unit is None:
         raise ServiceReadProxyError("TIMEFRAME_UNSUPPORTED")
     return f"{compression}{unit}"
-
-
-
-
 
 
 def _bar_to_dict(bar: MarketBar) -> dict[str, Any]:

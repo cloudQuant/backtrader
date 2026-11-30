@@ -893,7 +893,7 @@ def _apply_strategy_patch():
                 and hasattr(self, "_dlens")
                 and any(
                     nl > old_len
-                    for old_len, nl in zip(self._dlens, newdlens)
+                    for old_len, nl in zip(self._dlens, newdlens, strict=False)
                     if old_len is not None and nl is not None
                 )
             ):

@@ -71,7 +71,7 @@ class BrainTrend2Indicator(Indicator):
         weights = list(range(self._period, 0, -1))
         atr = (
             2.0
-            * sum(w * v for w, v in zip(weights, reversed(self._trs)))
+            * sum(w * v for w, v in zip(weights, reversed(self._trs), strict=True))
             / (self._period * (self._period + 1.0))
         )
         widcha = self._cecf * atr
@@ -117,7 +117,7 @@ class AbsolutelyNoLagLwmaIndicator(Indicator):
     def _weighted_ma(self, values):
         weights = list(range(len(values), 0, -1))
         total = sum(weights)
-        return sum(w * v for w, v in zip(weights, reversed(values))) / total
+        return sum(w * v for w, v in zip(weights, reversed(values), strict=True)) / total
 
     def next(self):
         """Compute smoothed LWMA and directional color for each bar."""

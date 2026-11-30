@@ -30,7 +30,6 @@ class BoundedMetadataProbeError(RuntimeError):
         super().__init__(_ERROR_MESSAGES[code])
 
 
-
 def run_store_metadata_probe(
     store,
     *,
@@ -54,9 +53,7 @@ def run_store_metadata_probe(
 
     def validate_store():
         if not store._sdk_mode:
-            raise error_type(
-                "bounded read-only metadata probe requires the SDK provider"
-            )
+            raise error_type("bounded read-only metadata probe requires the SDK provider")
         if not store._sdk_owned_api or store._sdk_custom_api_factory:
             # The SDK exposes no immutable read-only configuration receipt;
             # restrict this probe to the Store-created default client.
@@ -66,9 +63,7 @@ def run_store_metadata_probe(
 
     def validate_idle():
         if store._started or store._connected:
-            raise error_type(
-                "bounded read-only metadata probe requires an idle Store"
-            )
+            raise error_type("bounded read-only metadata probe requires an idle Store")
 
     def prepare_session():
         # Preserve configured environments and strategy identity while

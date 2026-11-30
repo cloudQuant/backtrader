@@ -209,10 +209,10 @@ def _canonicalize_evaluation_index(value: Any, pandas: Any, *, copy: bool = Fals
             or index.names != original_index.names
             or index.sortorder != original_index.sortorder
         )
-        for original_level, level in zip(original_index.levels, index.levels):
+        for original_level, level in zip(original_index.levels, index.levels, strict=False):
             if original_level.name != level.name or not original_level.equals(level):
                 changed = True
-        for original_codes, codes in zip(original_index.codes, index.codes):
+        for original_codes, codes in zip(original_index.codes, index.codes, strict=False):
             if len(original_codes) != len(codes) or not bool((original_codes == codes).all()):
                 changed = True
         levels = []

@@ -39,7 +39,9 @@ _ORIGINAL_BUILTINS = builtins
 _ORIGINAL_SYS = sys
 _ORIGINAL_FLOAT_INFO = vars(sys).get("float_info") if type(sys) is types.ModuleType else None
 _FLOAT_INFO_TYPE = type(_ORIGINAL_FLOAT_INFO)
-_FLOAT_INFO_FLAGS = getattr(_FLOAT_INFO_TYPE, "__flags__", None) if type(_FLOAT_INFO_TYPE) is type else None
+_FLOAT_INFO_FLAGS = (
+    getattr(_FLOAT_INFO_TYPE, "__flags__", None) if type(_FLOAT_INFO_TYPE) is type else None
+)
 _ORIGINAL_FLOAT_INFO_IS_NATIVE = (
     type(_FLOAT_INFO_FLAGS) is int
     and not (_FLOAT_INFO_FLAGS & (1 << 9))
@@ -140,9 +142,7 @@ def _once_exact_sma(src, dst, calc_start, actual_end, period, nan_val):
             if not overflowed:
                 try:
                     cur = (
-                        partials[0]
-                        if len(partials) == 1
-                        else (fsum(partials) if partials else 0.0)
+                        partials[0] if len(partials) == 1 else (fsum(partials) if partials else 0.0)
                     )
                 except OverflowError:
                     overflowed = True
@@ -263,16 +263,12 @@ def _once_exact_sma(src, dst, calc_start, actual_end, period, nan_val):
                             partials = None
                             break
             else:
-                if not _add_fsum_partial(partials, -out_v) or not _add_fsum_partial(
-                    partials, in_v
-                ):
+                if not _add_fsum_partial(partials, -out_v) or not _add_fsum_partial(partials, in_v):
                     partials = None
                     break
                 try:
                     cur = (
-                        partials[0]
-                        if len(partials) == 1
-                        else (fsum(partials) if partials else 0.0)
+                        partials[0] if len(partials) == 1 else (fsum(partials) if partials else 0.0)
                     )
                 except OverflowError:
                     partials = None
@@ -328,7 +324,9 @@ def _once_integer_sma(src, dst, start, end, period):
     # Explicit native ufuncs avoid NumPy 1.x set_numeric_ops hooks.
     for name in ("not_equal", "less", "logical_and", "equal", "subtract", "true_divide"):
         func = native.get(name)
-        if type(func) is not ufunc or func.__name__ != ("divide" if name == "true_divide" else name):
+        if type(func) is not ufunc or func.__name__ != (
+            "divide" if name == "true_divide" else name
+        ):
             return False
         funcs[name] = func
     frombuffer = namespace.get("frombuffer")
@@ -370,7 +368,10 @@ def _once_integer_sma(src, dst, start, end, period):
         if scale > 960:
             return False
         scaled = funcs["ldexp"](values, scale)
-        if not funcs["isfinite"](scaled).all() or not funcs["equal"](scaled, funcs["trunc"](scaled)).all():
+        if (
+            not funcs["isfinite"](scaled).all()
+            or not funcs["equal"](scaled, funcs["trunc"](scaled)).all()
+        ):
             return False
         peak = int(funcs["absolute"](scaled).max())
         limit = ((1 << 63) - 1) // peak if peak else 8192 + period

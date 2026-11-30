@@ -34,7 +34,9 @@ class MarketTickAdapterError(ValueError):
     )
 
     def __init__(self, code, *, market_tick_event=None):
-        self.code = code if type(code) is str and code in self._CODES else "MARKET_TICK_EVENT_INVALID"
+        self.code = (
+            code if type(code) is str and code in self._CODES else "MARKET_TICK_EVENT_INVALID"
+        )
         self.market_tick_event = market_tick_event
         super().__init__(self.code)
 
@@ -105,9 +107,7 @@ def adapt_market_tick_event(value):
     can be used for lines or strategy dispatch.
     """
 
-    types, require_qualified_market_tick, MarketTickQualificationError = (
-        _resolved_market_tick_api()
-    )
+    types, require_qualified_market_tick, MarketTickQualificationError = _resolved_market_tick_api()
     try:
         value, event_time, received_at = require_qualified_market_tick(value)
     except MarketTickQualificationError as exc:
@@ -310,9 +310,7 @@ def _qualify(value, types, event_time_max_age, allow_stale_event_time=False):
     """Return ``(qualification, error_code, event_time, received_at)``."""
     MarketClockQuality, MarketFreshnessStatus, MarketTickEvent, _schema, _version = types
     if type(allow_stale_event_time) is not bool:
-        raise MarketTickAdapterError(
-            "MARKET_TICK_EVENT_INVALID", market_tick_event=value
-        )
+        raise MarketTickAdapterError("MARKET_TICK_EVENT_INVALID", market_tick_event=value)
     if type(value) is not MarketTickEvent:
         raise MarketTickAdapterError("MARKET_TICK_EVENT_INVALID", market_tick_event=value)
     clock = value.clock

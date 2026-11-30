@@ -956,9 +956,7 @@ class LineIteratorMixin:
         # CRITICAL FIX: Check if already registered to avoid duplicates
         if owner is not None:
             owner_context = getattr(owner, "_factor_strict_context", None)
-            if owner_context is not None and not getattr(
-                _obj, "_factor_strict_context", None
-            ):
+            if owner_context is not None and not getattr(_obj, "_factor_strict_context", None):
                 cls._inherit_factor_strict_context(_obj, owner_context)
             try:
                 ind_list = owner._lineiterators.get(LineIterator.IndType, [])
@@ -1701,9 +1699,7 @@ class LineIterator(LineIteratorMixin, LineSeries):
             indicator._owner = self
 
         strict_context = getattr(self, "_factor_strict_context", None)
-        if strict_context is not None and not getattr(
-            indicator, "_factor_strict_context", None
-        ):
+        if strict_context is not None and not getattr(indicator, "_factor_strict_context", None):
             self._inherit_factor_strict_context(indicator, strict_context)
 
         # Set up the indicator's clock to match the data feed it operates on

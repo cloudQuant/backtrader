@@ -46,9 +46,7 @@ def _safe_strategy_identity(strategy_class):
         return "unknown"
 
     identity = "{}.{}".format(module, name)
-    identity = "".join(
-        char if char.isalnum() or char in "._" else "_" for char in identity
-    )
+    identity = "".join(char if char.isalnum() or char in "._" else "_" for char in identity)
     return identity[:160] or "unknown"
 
 
@@ -174,7 +172,9 @@ class ExecutionMixin:
                     if previous_capture is _MISSING_STARTUP_OBSERVER_STOP_CAPTURE:
                         strategy_namespace.pop(_STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE, None)
                     else:
-                        strategy_namespace[_STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE] = previous_capture
+                        strategy_namespace[_STARTUP_OBSERVER_STOP_CAPTURE_ATTRIBUTE] = (
+                            previous_capture
+                        )
 
         strategy_stop_failed = stop_many(
             "strategy",

@@ -51,11 +51,7 @@ class XMACDIndicator(Indicator):
         # The moving-average graph already contributes its own minimum period.
         # Preserve the author's extra five-bar warm-up as a floor, rather than
         # adding the complete child-graph period to it a second time.
-        self.updateminperiod(
-            max(self.p.fast_period, self.p.slow_period)
-            + self.p.signal_period
-            + 5
-        )
+        self.updateminperiod(max(self.p.fast_period, self.p.slow_period) + self.p.signal_period + 5)
 
     def _price_line(self):
         mode = str(self.p.applied_price).lower()

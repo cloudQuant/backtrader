@@ -31,8 +31,6 @@ from .calendar import (
 )
 from bt_api_py.futures_selection import ProductKey
 
-
-
 _MAX_EXCHANGE_CALENDARS = 6
 
 
@@ -529,19 +527,19 @@ def iter_common_minute_windows(
             return
         while True:
             target_close = max(
-                _cast(Tuple[datetime, SessionSlotEvidence], value)[0]
-                for value in current
+                _cast(Tuple[datetime, SessionSlotEvidence], value)[0] for value in current
             )
             for index, stream in enumerate(streams):
-                while current[index] is not sentinel and _cast(
-                    Tuple[datetime, SessionSlotEvidence], current[index]
-                )[0] < target_close:
+                while (
+                    current[index] is not sentinel
+                    and _cast(Tuple[datetime, SessionSlotEvidence], current[index])[0]
+                    < target_close
+                ):
                     current[index] = next(stream, sentinel)
                 if current[index] is sentinel:
                     return
             latest_close = max(
-                _cast(Tuple[datetime, SessionSlotEvidence], value)[0]
-                for value in current
+                _cast(Tuple[datetime, SessionSlotEvidence], value)[0] for value in current
             )
             if all(
                 _cast(Tuple[datetime, SessionSlotEvidence], value)[0] == latest_close
@@ -550,8 +548,7 @@ def iter_common_minute_windows(
                 yield PlannedCommonMinute(
                     close_time=latest_close,
                     members=tuple(
-                        _cast(Tuple[datetime, SessionSlotEvidence], value)[1]
-                        for value in current
+                        _cast(Tuple[datetime, SessionSlotEvidence], value)[1] for value in current
                     ),
                 )
                 for index, stream in enumerate(streams):

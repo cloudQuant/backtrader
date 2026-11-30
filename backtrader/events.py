@@ -62,7 +62,6 @@ class DataSubscription(IntFlag):
     ALL = BAR | TICK | ORDERBOOK | FUNDING
 
 
-
 def _event_id() -> str:
     """Return an opaque process-local identity for causal event accounting."""
     return uuid.uuid4().hex
@@ -302,13 +301,21 @@ class TickEvent(EventData):
             return False
         if self.direction not in ("buy", "sell"):
             return False
-        if self.bid_price is not None and (not _finite_number(self.bid_price) or self.bid_price <= 0):
+        if self.bid_price is not None and (
+            not _finite_number(self.bid_price) or self.bid_price <= 0
+        ):
             return False
-        if self.ask_price is not None and (not _finite_number(self.ask_price) or self.ask_price <= 0):
+        if self.ask_price is not None and (
+            not _finite_number(self.ask_price) or self.ask_price <= 0
+        ):
             return False
-        if self.bid_volume is not None and (not _finite_number(self.bid_volume) or self.bid_volume < 0):
+        if self.bid_volume is not None and (
+            not _finite_number(self.bid_volume) or self.bid_volume < 0
+        ):
             return False
-        if self.ask_volume is not None and (not _finite_number(self.ask_volume) or self.ask_volume < 0):
+        if self.ask_volume is not None and (
+            not _finite_number(self.ask_volume) or self.ask_volume < 0
+        ):
             return False
         return True
 
@@ -442,9 +449,12 @@ class OrderBookSnapshot(EventData):
             return False
         if not self.bids or not self.asks:
             return False
-        if any(not isinstance(level, (tuple, list)) or len(level) != 2 or
-               not all(_finite_number(value) for value in level)
-               for level in (*self.bids, *self.asks)):
+        if any(
+            not isinstance(level, (tuple, list))
+            or len(level) != 2
+            or not all(_finite_number(value) for value in level)
+            for level in (*self.bids, *self.asks)
+        ):
             return False
         # Validate bid levels: descending order, positive values
         for i, (price, qty) in enumerate(self.bids):
@@ -860,7 +870,11 @@ class BarEvent(EventData):
             return False
         if self.low > self.open or self.low > self.close:
             return False
-        if not _finite_number(self.volume) or self.volume < 0 or not _finite_number(self.openinterest):
+        if (
+            not _finite_number(self.volume)
+            or self.volume < 0
+            or not _finite_number(self.openinterest)
+        ):
             return False
         return True
 

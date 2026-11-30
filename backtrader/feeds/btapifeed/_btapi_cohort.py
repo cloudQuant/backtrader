@@ -3,6 +3,7 @@
 SDK/provider components own upstream market data; this mixin owns only
 framework cohort, Feed line and Cerebro delivery bindings.
 """
+
 from __future__ import annotations
 
 import collections
@@ -450,9 +451,9 @@ class LiveBarCohortFeedMixin:
             # Reject that one bucket explicitly and continue with the next
             # complete bucket; never promote the partial bar.
             close = _tick_value(event, "bucket_end", default=None)
-            if isinstance(close, _dt.datetime) and self._live_bar_cohort.note_cold_start_skipped_slot(
-                close
-            ):
+            if isinstance(
+                close, _dt.datetime
+            ) and self._live_bar_cohort.note_cold_start_skipped_slot(close):
                 return False
         self._live_bar_cohort.capture_bar(
             self,
@@ -833,4 +834,3 @@ class LiveBarCohortFeedMixin:
             event_data=event,
         )
         return True
-

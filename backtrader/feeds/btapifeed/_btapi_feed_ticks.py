@@ -58,6 +58,7 @@ from ...utils.log_message import get_logger
 
 logger = get_logger(__name__)
 
+
 def _load_bar(feed, bar) -> bool:
     """Write a normalized bar into line buffers."""
     bar = _normalize_bar(bar)
@@ -71,6 +72,7 @@ def _load_bar(feed, bar) -> bool:
     for name in _LIVE_COHORT_EXTRA_LINES:
         getattr(feed.lines, name)[0] = math.nan
     return True
+
 
 def _drain_live_ticks(
     feed,
@@ -236,8 +238,10 @@ def _drain_live_ticks(
                 break
             continue
 
-        if (feed.__dict__.get("_gateway_market_adapter") is not None
-                and _tick_value(tick, "data_quality", default=None) == "GOOD"):
+        if (
+            feed.__dict__.get("_gateway_market_adapter") is not None
+            and _tick_value(tick, "data_quality", default=None) == "GOOD"
+        ):
             feed._gateway_last_data_event = event
 
         if not quote_only:
@@ -275,6 +279,7 @@ def _drain_live_ticks(
         ):
             break
     return drained_count if quote_only else drained
+
 
 def _record_initial_volume_baseline(feed, tick):
     """Handle the bucket of a healthy volume-baseline tick (delta 0, incomplete).
@@ -323,6 +328,7 @@ def _record_initial_volume_baseline(feed, tick):
         feed._initial_volume_baseline_start = bucket_start
     return True
 
+
 def _cohort_drain_winddown_quotes(feed, *, limit, deadline_ns):
     """Consume a bounded source-backed quote prefix without bar work."""
     if feed._live_bar_cohort is None:
@@ -335,6 +341,7 @@ def _cohort_drain_winddown_quotes(feed, *, limit, deadline_ns):
         deadline_ns=deadline_ns,
         quote_only=True,
     )
+
 
 def _validate_raw_cohort_tick_price(feed, tick):
     """Reject an invalid neutral quote before tolerant line conversion."""
@@ -357,9 +364,7 @@ def _validate_raw_cohort_tick_price(feed, tick):
         "generation": _bounded_context_value(
             _tick_value(tick, "connection_generation", default=None)
         ),
-        "sequence": _bounded_context_value(
-            _tick_value(tick, "sequence", default=None)
-        ),
+        "sequence": _bounded_context_value(_tick_value(tick, "sequence", default=None)),
         "reason": "LAST_PRICE_INVALID",
     }
     cohort._freeze("invalid_source_tick_price")
@@ -395,9 +400,7 @@ def _handle_source_exhaustion(feed):
             return False
 
         watermark_reader = (
-            getattr(store, "get_source_event_time_watermark", None)
-            if store is not None
-            else None
+            getattr(store, "get_source_event_time_watermark", None) if store is not None else None
         )
         watermark = watermark_reader(feed._dataname) if callable(watermark_reader) else None
         watermark_dt = _as_utc_datetime(watermark)
@@ -426,9 +429,7 @@ def _drain_live_orderbooks(feed, limit=None, *, deadline_ns=None):
     while limit is None or drained_count < limit:
         if feed._cohort_prepare_deadline_expired(deadline_ns):
             break
-        orderbook = feed.store.poll_orderbook(
-            feed._dataname, depth=feed.p.orderbook_depth
-        )
+        orderbook = feed.store.poll_orderbook(feed._dataname, depth=feed.p.orderbook_depth)
         if orderbook is None:
             break
         expired_after_poll = feed._cohort_prepare_deadline_expired(deadline_ns)
@@ -449,6 +450,7 @@ def _drain_live_orderbooks(feed, limit=None, *, deadline_ns=None):
         if expired_after_poll or feed._cohort_prepare_deadline_expired(deadline_ns):
             break
     return drained
+
 
 def _ingest_tick(feed, tick):
     """Update the current bar builder from a live tick."""
@@ -476,20 +478,14 @@ def _ingest_tick(feed, tick):
             if cohort is not None:
                 bucket_end = feed._get_tick_bucket_end(bucket_start)
                 if isinstance(bucket_end, _dt.datetime):
-                    cohort.note_cold_start_skipped_slot(
-                        bucket_end.replace(tzinfo=_UTC)
-                    )
+                    cohort.note_cold_start_skipped_slot(bucket_end.replace(tzinfo=_UTC))
             return
 
-    price = _finite_market_number(
-        _tick_value(tick, "price", "last_price", default=None)
-    )
+    price = _finite_market_number(_tick_value(tick, "price", "last_price", default=None))
     if price is None or price <= 0 or not bool(_tick_value(tick, "bar_eligible", default=False)):
         return
 
-    volume = _finite_market_number(
-        _tick_value(tick, "delta_volume", "volume", default=0.0)
-    )
+    volume = _finite_market_number(_tick_value(tick, "delta_volume", "volume", default=0.0))
     if volume is None or volume <= 0:
         return
     openinterest = _finite_market_number(
@@ -573,6 +569,7 @@ def _ingest_tick(feed, tick):
         feed._capture_quote(current, tick)
         return
 
+
 def _new_bar_builder(feed, bucket_start, tick, price, volume, openinterest):
     """Create the mutable state for an in-progress aggregated bar."""
     ingest_seq = _tick_value(tick, "ingest_seq", "sequence", default=0)
@@ -597,34 +594,22 @@ def _new_bar_builder(feed, bucket_start, tick, price, volume, openinterest):
         "action_day": _tick_value(tick, "action_day", "event_session_date", default=""),
         # This is populated only by the exact-event SDK session resolver
         # projection above; provider event-date claims alone are not enough.
-        "event_session_date": _tick_value(
-            tick, "market_factor_event_session_date", default=None
-        ),
+        "event_session_date": _tick_value(tick, "market_factor_event_session_date", default=None),
         "rules_hash": _tick_value(tick, "quality_contract_ref", default=None),
         "session_segment": _tick_value(tick, "session_segment", default=None),
         "clock_domain_id": _tick_value(tick, "clock_domain_id", default=None),
         "market_factor_calendar_digest": _tick_value(
             tick, "market_factor_calendar_digest", default=None
         ),
-        "market_factor_target_id": _tick_value(
-            tick, "market_factor_target_id", default=None
-        ),
-        "market_factor_product": _tick_value(
-            tick, "market_factor_product", default=None
-        ),
-        "market_factor_trading_date": _tick_value(
-            tick, "market_factor_trading_date", default=None
-        ),
-        "market_factor_session_date": _tick_value(
-            tick, "market_factor_session_date", default=None
-        ),
+        "market_factor_target_id": _tick_value(tick, "market_factor_target_id", default=None),
+        "market_factor_product": _tick_value(tick, "market_factor_product", default=None),
+        "market_factor_trading_date": _tick_value(tick, "market_factor_trading_date", default=None),
+        "market_factor_session_date": _tick_value(tick, "market_factor_session_date", default=None),
         "market_factor_event_session_date": _tick_value(
             tick, "market_factor_event_session_date", default=None
         ),
         "exchange_id_source": _tick_value(tick, "exchange_id_source", default=None),
-        "connection_generation": _tick_value(
-            tick, "connection_generation", default=None
-        ),
+        "connection_generation": _tick_value(tick, "connection_generation", default=None),
         "first_ingest_seq": ingest_seq,
         "last_ingest_seq": ingest_seq,
         "trade_count": 1,
@@ -653,6 +638,7 @@ def _new_bar_builder(feed, bucket_start, tick, price, volume, openinterest):
         )
     return builder
 
+
 def _capture_quote(feed, builder, tick):
     """Freeze one prepared tick into the bucket's bounded quote window."""
     if not bool(feed.p.closed_bar_quote_capture):
@@ -669,6 +655,7 @@ def _capture_quote(feed, builder, tick):
         events.pop(0)
     events.append(mapping)
 
+
 def _evidence_symbol(feed):
     """Return the display identity used by legacy bars and quote evidence.
 
@@ -679,17 +666,20 @@ def _evidence_symbol(feed):
     name = getattr(feed, "_name", None)
     return name if isinstance(name, str) and name else feed._dataname
 
+
 def _completed_bar_symbol(feed):
     """Use the exact provider route for cohort bars, display name otherwise."""
     if feed._live_bar_cohort is not None:
         return feed._dataname
     return feed._evidence_symbol()
 
+
 def _quote_capture_mapping(feed, tick):
     """Project the tick with this Feed's configured display identity."""
     from bt_api_py.market_tick_contracts import quote_capture_mapping
 
     return quote_capture_mapping(tick, symbol=feed._evidence_symbol())
+
 
 def _attach_closed_bar_evidence(feed, bar_event):
     """Attach only a scope-consistent caller-produced BarEvidence object.
@@ -742,10 +732,12 @@ def _attach_closed_bar_evidence(feed, bar_event):
         raise ValueError("closed BarEvidence clock domain does not match BarEvent")
     setattr(bar_event, "closed_bar_evidence", evidence)
 
+
 def _has_sealed_closed_bar_evidence(feed, bar_event, evidence):
     """Return whether this exact event/evidence pair is still in dispatch."""
 
     return feed._sealed_closed_bar_evidence_by_event_id.get(id(bar_event)) is evidence
+
 
 def _enqueue_bar_event(feed, bar_event, bar_datetime, *, deliver_lines=True, bar_source=None):
     """Queue a completed bar for both notify_bar and line delivery.
@@ -795,6 +787,7 @@ def _enqueue_bar_event(feed, bar_event, bar_datetime, *, deliver_lines=True, bar
             }
         )
 
+
 def _now_monotonic_ns(feed):
     clock = feed.p.clock
     if clock is None:
@@ -809,6 +802,7 @@ def _now_monotonic_ns(feed):
     if callable(method):
         return int(float(method()) * 1_000_000_000)
     return _time.monotonic_ns()
+
 
 def _event_time_watermark(feed):
     if feed._max_event_timestamp is None:
@@ -828,6 +822,7 @@ def _event_time_watermark(feed):
         )
     return feed._max_event_timestamp + elapsed
 
+
 def _cached_price_tick(feed):
     configured = _finite_market_number(feed.p.price_tick)
     if configured is not None and configured > 0:
@@ -837,14 +832,18 @@ def _cached_price_tick(feed):
     from bt_api_py.instrument_metadata_aliases import configured_metadata_price_tick
 
     return configured_metadata_price_tick(
-        metadata, feed._dataname, finite_number=_finite_market_number,
+        metadata,
+        feed._dataname,
+        finite_number=_finite_market_number,
     )
+
 
 def _on_price_grid(value, price_tick):
     if value is None or price_tick is None:
         return True
     scaled = value / price_tick
     return math.isfinite(scaled) and abs(scaled - round(scaled)) <= 1e-8
+
 
 def _add_bar_quality_override(feed, bucket_start, *flags):
     """Retain blocking evidence only while its bucket can still be built."""
@@ -854,6 +853,7 @@ def _add_bar_quality_override(feed, bucket_start, *flags):
     if feed._last_closed_bucket_end is not None and bucket_end <= feed._last_closed_bucket_end:
         return
     feed._bar_quality_overrides[bucket_start].update(flag for flag in flags if flag)
+
 
 def _prune_bar_quality_overrides(feed, watermark=None):
     """Discard override-only buckets after their watermark can no longer admit data."""
@@ -866,12 +866,12 @@ def _prune_bar_quality_overrides(feed, watermark=None):
             continue
         bucket_end = feed._get_tick_bucket_end(bucket_start)
         already_closed = (
-            feed._last_closed_bucket_end is not None
-            and bucket_end <= feed._last_closed_bucket_end
+            feed._last_closed_bucket_end is not None and bucket_end <= feed._last_closed_bucket_end
         )
         deadline = bucket_end.replace(tzinfo=_UTC).timestamp() + watermark_delay
         if already_closed or (watermark is not None and deadline <= watermark):
             feed._bar_quality_overrides.pop(bucket_start, None)
+
 
 def _prepare_tick(feed, tick, *, quote_only=False):
     """Normalize one tick's schema, quality, ordering and volume semantics."""
@@ -882,10 +882,19 @@ def _prepare_tick(feed, tick, *, quote_only=False):
     )
 
     (
-        typed_market_tick, replay_market_tick, replay_binding_invalid, flags, delta,
-        price, bid, ask, bid_size, ask_size,
+        typed_market_tick,
+        replay_market_tick,
+        replay_binding_invalid,
+        flags,
+        delta,
+        price,
+        bid,
+        ask,
+        bid_size,
+        ask_size,
     ) = prepare_market_tick_fields(
-        tick, replay_adapter_available=feed._replay_tick_adapter is not None,
+        tick,
+        replay_adapter_available=feed._replay_tick_adapter is not None,
         legacy_schema="backtrader.tick.v1",
     )
     # The research cohort keeps its strict source boundary: every flag
@@ -928,14 +937,16 @@ def _prepare_tick(feed, tick, *, quote_only=False):
         # Feed only keeps it false when any local gate also fails.
         from bt_api_py.market_tick_contracts import market_execution_evidence_flags
 
-        flags.update(market_execution_evidence_flags(
-            execution_eligible=upstream_execution_eligible,
-            source_clock_quality=_tick_value(tick, "source_clock_quality", default=""),
-            receive_clock_quality=_tick_value(tick, "receive_clock_quality", default=""),
-            freshness_verified=_tick_value(tick, "freshness_verified", default=False),
-            stale=_tick_value(tick, "stale", default=None),
-            stale_reason=_tick_value(tick, "stale_reason", default=None),
-        ))
+        flags.update(
+            market_execution_evidence_flags(
+                execution_eligible=upstream_execution_eligible,
+                source_clock_quality=_tick_value(tick, "source_clock_quality", default=""),
+                receive_clock_quality=_tick_value(tick, "receive_clock_quality", default=""),
+                freshness_verified=_tick_value(tick, "freshness_verified", default=False),
+                stale=_tick_value(tick, "stale", default=None),
+                stale_reason=_tick_value(tick, "stale_reason", default=None),
+            )
+        )
     event_dt, tick_ts, timing_flags = prepare_market_tick_timing(
         tick,
         typed_market_tick=typed_market_tick,
@@ -949,9 +960,7 @@ def _prepare_tick(feed, tick, *, quote_only=False):
         feed._get_bucket_start(event_dt.replace(tzinfo=None)) if event_dt is not None else None
     )
     bucket_end = feed._get_tick_bucket_end(bucket_start) if bucket_start is not None else None
-    bucket_end_ts = (
-        bucket_end.replace(tzinfo=_UTC).timestamp() if bucket_end is not None else None
-    )
+    bucket_end_ts = bucket_end.replace(tzinfo=_UTC).timestamp() if bucket_end is not None else None
     watermark_delay = max(float(feed.p.bar_watermark_ms or 0.0), 0.0) / 1000.0
     # The exchange event time went backwards (also when the tick is late).
     regressed = (
@@ -1083,8 +1092,10 @@ def _prepare_tick(feed, tick, *, quote_only=False):
         # Strict mode (decision 3): the volume baseline blocks too.
         blocking.add("VOLUME_BASELINE")
     volume_flags = blocking & _VOLUME_ACCOUNTING_TICK_FLAGS
-    if volume_flags and not strict_volume and (
-        continuity in _ATTESTED_CONTINUITY if relaxed else continuity == "continuous"
+    if (
+        volume_flags
+        and not strict_volume
+        and (continuity in _ATTESTED_CONTINUITY if relaxed else continuity == "continuous")
     ):
         blocking -= volume_flags
         if bucket_start is not None and not quote_only:
@@ -1097,9 +1108,7 @@ def _prepare_tick(feed, tick, *, quote_only=False):
         blocking -= bar_only
     # D62-27: on the qualification-separating path only data-integrity
     # flags stop bar building; every blocking flag still stops execution.
-    data_blocking = (
-        blocking - _TRADE_ONLY_TICK_FLAGS if separate_trade_qualification else blocking
-    )
+    data_blocking = blocking - _TRADE_ONLY_TICK_FLAGS if separate_trade_qualification else blocking
     # A rejected snapshot can still prove that an already-open bucket is
     # incomplete. Preserve that evidence before _ingest_tick declines to
     # mutate OHLCV. Otherwise a later watermark could publish the earlier
@@ -1118,10 +1127,7 @@ def _prepare_tick(feed, tick, *, quote_only=False):
         if not already_closed:
             feed._add_bar_quality_override(bucket_start, *data_blocking, *bar_only)
     execution_eligible = (
-        (
-            not replay_market_tick
-            and (not typed_market_tick or upstream_execution_eligible is True)
-        )
+        (not replay_market_tick and (not typed_market_tick or upstream_execution_eligible is True))
         and not blocking
         and all(
             value is not None and value > 0
@@ -1151,6 +1157,7 @@ def _prepare_tick(feed, tick, *, quote_only=False):
         _set_tick_value(tick, "bar_eligible", False)
     if not quote_only:
         feed._prune_bar_quality_overrides()
+
 
 def _flush_ready_bars(feed, *, reason, force_invalid=False):
     """Close trade-backed buckets once the event-time watermark has passed."""
@@ -1203,9 +1210,7 @@ def _flush_ready_bars(feed, *, reason, force_invalid=False):
                 replay_bucket_start=bucket_start.replace(tzinfo=_UTC),
                 replay_bucket_end=bucket_end.replace(tzinfo=_UTC),
                 replay_available_at=available_at,
-                replay_bar_status=(
-                    "fixture_projection" if complete else "incomplete_projection"
-                ),
+                replay_bar_status=("fixture_projection" if complete else "incomplete_projection"),
                 replay_close_reason=(
                     "event_time_watermark" if reason in {"tick", "load", "idle"} else reason
                 ),
@@ -1340,25 +1345,22 @@ def _validate_tick_bucket_config(feed):
     if type(compression) is not int or compression <= 0:
         raise ValueError("BTAPI_FEED_COMPRESSION_UNSUPPORTED_FOR_TICK_AGGREGATION")
 
+
 def _floor_tick_bucket_boundary(dt_value, interval_seconds):
     """Floor a timestamp to an interval anchored at the Unix epoch."""
     aware = dt_value.utcoffset() is not None
     epoch = _dt.datetime(1970, 1, 1, tzinfo=_UTC if aware else None)
     value = dt_value.astimezone(_UTC) if aware else dt_value
     delta = value - epoch
-    elapsed_microseconds = (
-        (delta.days * 86400 + delta.seconds) * 1_000_000
-        + delta.microseconds
-    )
+    elapsed_microseconds = (delta.days * 86400 + delta.seconds) * 1_000_000 + delta.microseconds
     interval_microseconds = interval_seconds * 1_000_000
-    bucket_microseconds = (
-        elapsed_microseconds // interval_microseconds * interval_microseconds
-    )
+    bucket_microseconds = elapsed_microseconds // interval_microseconds * interval_microseconds
     try:
         bucket_start = epoch + _dt.timedelta(microseconds=bucket_microseconds)
         return bucket_start.astimezone(dt_value.tzinfo) if aware else bucket_start
     except OverflowError as exc:
         raise ValueError("BTAPI_FEED_BUCKET_OUT_OF_RANGE") from exc
+
 
 def _get_bucket_start(feed, dt_value):
     """Floor a tick timestamp to its UTC-epoch aggregation interval.
@@ -1382,6 +1384,7 @@ def _get_bucket_start(feed, dt_value):
     # bucket width and the exclusive end remain consistent.
     return feed._floor_tick_bucket_boundary(dt_value, feed._compression * 86400)
 
+
 def _get_bucket_end(feed, bucket_start):
     """Return the exclusive right edge for a feed bucket."""
     if feed._timeframe == TimeFrame.Ticks:
@@ -1393,6 +1396,7 @@ def _get_bucket_end(feed, bucket_start):
     if feed._timeframe == TimeFrame.Days:
         return bucket_start + _dt.timedelta(days=feed._compression)
     return bucket_start + _dt.timedelta(minutes=feed._compression)
+
 
 def _get_tick_bucket_end(feed, bucket_start):
     """Return the UTC elapsed-time edge for a supported tick bucket."""
@@ -1413,13 +1417,12 @@ def _get_tick_bucket_end(feed, bucket_start):
     except OverflowError as exc:
         raise ValueError("BTAPI_FEED_BUCKET_OUT_OF_RANGE") from exc
 
+
 def _load_orderbook_tick(feed):
     """Load one snapshot per turn so neither another venue nor the broker starves."""
     if feed.store is None:
         return False
-    orderbook = feed.store.poll_orderbook(
-        feed._dataname, depth=feed.p.orderbook_depth
-    )
+    orderbook = feed.store.poll_orderbook(feed._dataname, depth=feed.p.orderbook_depth)
     if orderbook is None:
         return False
     if getattr(orderbook, "execution_eligible", None) is False:
@@ -1477,9 +1480,11 @@ def _load_orderbook_tick(feed):
         feed._dispatch_event("bar", EventPriority.BAR, bar)
     return True
 
+
 def _uses_sdk_market_streams(feed) -> bool:
     """Read the Store's explicit stream-mode contract without API probing."""
     return getattr(feed.store, "uses_sdk_market_streams", False) is True
+
 
 def _tick_aggregation_configured(feed) -> bool:
     """Whether this feed configuration can deliver ticks for bar building."""

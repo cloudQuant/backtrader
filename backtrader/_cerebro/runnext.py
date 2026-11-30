@@ -1007,7 +1007,7 @@ class RunNextMixin:
                             try:
                                 # Stage every exact raw value set before the
                                 # first normal feed.next() can advance a line.
-                                for data, envelope in zip(self.datas, envelopes):
+                                for data, envelope in zip(self.datas, envelopes, strict=True):
                                     staged_deliveries.append(
                                         data._prepare_live_bar_cohort_delivery(envelope)
                                     )
@@ -1015,7 +1015,7 @@ class RunNextMixin:
                                     _snapshot_live_cohort_feed_state(data) for data in self.datas
                                 ]
                                 for data, envelope, stage in zip(
-                                    self.datas, envelopes, staged_deliveries
+                                    self.datas, envelopes, staged_deliveries, strict=True
                                 ):
                                     data._arm_live_bar_cohort_envelope(envelope, stage)
                                 drets = [data.next(ticks=False) for data in datas]
@@ -1024,20 +1024,20 @@ class RunNextMixin:
                                         "a prepared cohort member did not advance exactly once"
                                     )
                                 for data, envelope, stage in zip(
-                                    self.datas, envelopes, staged_deliveries
+                                    self.datas, envelopes, staged_deliveries, strict=True
                                 ):
                                     data._preflight_live_bar_cohort_delivery_commit(envelope, stage)
                                 committed_batch = live_bar_cohort.record_delivery_batch(
                                     tuple(
                                         (data, envelope, stage.close_time)
                                         for data, envelope, stage in zip(
-                                            self.datas, envelopes, staged_deliveries
+                                            self.datas, envelopes, staged_deliveries, strict=True
                                         )
                                     )
                                 )
                                 batch_published = True
                                 for data, envelope, stage in zip(
-                                    self.datas, envelopes, staged_deliveries
+                                    self.datas, envelopes, staged_deliveries, strict=True
                                 ):
                                     data._commit_live_bar_cohort_delivery(envelope, stage)
                                 batch = live_bar_cohort.current_batch()
@@ -1053,7 +1053,7 @@ class RunNextMixin:
                                     raise RuntimeError(
                                         "Cerebro observed an incomplete cohort batch"
                                     )
-                                for data, envelope in zip(self.datas, envelopes):
+                                for data, envelope in zip(self.datas, envelopes, strict=True):
                                     receipt = batch.receipt_for_feed(data)
                                     if (
                                         receipt is None
@@ -1071,7 +1071,9 @@ class RunNextMixin:
                             except Exception as delivery_error:
                                 rollback_errors = []
                                 if not batch_published:
-                                    for data, checkpoint in zip(self.datas, line_checkpoints):
+                                    for data, checkpoint in zip(
+                                        self.datas, line_checkpoints, strict=False
+                                    ):
                                         rollback_errors.extend(
                                             _restore_live_cohort_feed_state(data, checkpoint)
                                         )
@@ -1097,7 +1099,7 @@ class RunNextMixin:
                             try:
                                 # Feed line delivery is complete for every
                                 # member before any bar notification callback.
-                                for data, envelope in zip(self.datas, envelopes):
+                                for data, envelope in zip(self.datas, envelopes, strict=True):
                                     data._dispatch_live_bar_cohort_envelope(envelope)
                             except Exception:
                                 live_bar_cohort._freeze("engine_batch_delivery_failed")
@@ -1244,7 +1246,9 @@ class RunNextMixin:
                         if onlyresample or noresample:
                             dt0 = min(d for d in dts if d is not None)
                         else:
-                            eligible = [d for i, d in enumerate(dts) if d is not None and i not in rsonly]
+                            eligible = [
+                                d for i, d in enumerate(dts) if d is not None and i not in rsonly
+                            ]
                             # Once the ordinary feeds end, an independent resampled
                             # feed must still be able to drive the strategy clock.
                             dt0 = min(eligible or (d for d in dts if d is not None))

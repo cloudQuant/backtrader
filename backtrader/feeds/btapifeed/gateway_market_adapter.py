@@ -1,4 +1,5 @@
 """Bind one BT feed to one explicitly configured SDK Gateway subscription."""
+
 from __future__ import annotations
 
 import logging
@@ -14,28 +15,34 @@ from bt_api_py.gateway_market_projection import (
 )
 from bt_api_py.service_runtime_thread import OwnerOperationError, ThreadedRuntimeError
 
-
-
 # Owner-side conditions that clear by themselves: a call still queued/running,
 # or another call holding the subscription client's single pending slot (it is
 # retired once finished). Never terminal for this adapter.
-_TRANSIENT_OWNER_CODES = ("OWNER_TIMEOUT_QUEUED", "OWNER_TIMEOUT_RUNNING", "OWNER_OPERATION_PENDING")
-_OWNER_CALL_NOT_SUBMITTED_CODES = frozenset({
-    "INVALID_OWNER_ARGUMENTS",
-    "NOT_READY",
-    "OWNER_THREAD_REENTRY",
-    "OWNER_UNAVAILABLE",
-    "QUEUE_FULL",
-    "WRONG_PROCESS",
-})
-_GATEWAY_ACQUIRE_PREFLIGHT_CODES = frozenset({
-    "GATEWAY_BINDING_CHANGED",
-    "GATEWAY_FACADE_CLOSED",
-    "GATEWAY_FACADE_CLOSING",
-    "GATEWAY_ROUTE_MISMATCH",
-    "MARKET_SUBSCRIPTION_UNAVAILABLE",
-    "WRONG_PROCESS",
-})
+_TRANSIENT_OWNER_CODES = (
+    "OWNER_TIMEOUT_QUEUED",
+    "OWNER_TIMEOUT_RUNNING",
+    "OWNER_OPERATION_PENDING",
+)
+_OWNER_CALL_NOT_SUBMITTED_CODES = frozenset(
+    {
+        "INVALID_OWNER_ARGUMENTS",
+        "NOT_READY",
+        "OWNER_THREAD_REENTRY",
+        "OWNER_UNAVAILABLE",
+        "QUEUE_FULL",
+        "WRONG_PROCESS",
+    }
+)
+_GATEWAY_ACQUIRE_PREFLIGHT_CODES = frozenset(
+    {
+        "GATEWAY_BINDING_CHANGED",
+        "GATEWAY_FACADE_CLOSED",
+        "GATEWAY_FACADE_CLOSING",
+        "GATEWAY_ROUTE_MISMATCH",
+        "MARKET_SUBSCRIPTION_UNAVAILABLE",
+        "WRONG_PROCESS",
+    }
+)
 
 
 def _session_generation(store):
@@ -84,9 +91,13 @@ def _new_session_proves_cursor_isolation(store, tombstone, api):
 
 def _same_session_lease_release_proves_cursor_isolation(store, tombstone, api):
     """A confirmed SDK registration release permits a fresh local cursor."""
-    if (type(tombstone) is not tuple or len(tombstone) != 5
-            or tombstone[2] is not True or tombstone[3] is not True
-            or tombstone[4] is not api):
+    if (
+        type(tombstone) is not tuple
+        or len(tombstone) != 5
+        or tombstone[2] is not True
+        or tombstone[3] is not True
+        or tombstone[4] is not api
+    ):
         return False
     old_api_id, old_generation = tombstone[:2]
     try:
@@ -176,17 +187,14 @@ def _acquire_failed_without_lease(exc):
     )
 
 
-def begin_gateway_market_session_drain(
-        store, api, *, pending_only=False, deadline=None):
+def begin_gateway_market_session_drain(store, api, *, pending_only=False, deadline=None):
     """Close exact active feed leases before Store closes their SDK runtime.
 
     The Store claim lock is held only while setting the admission gate and
     snapshotting current claims. SDK calls happen after releasing it.
     """
     claims = store.__dict__.setdefault("_gateway_market_feed_claims", {})
-    lock = store.__dict__.setdefault(
-        "_gateway_market_feed_claim_lock", threading.Lock()
-    )
+    lock = store.__dict__.setdefault("_gateway_market_feed_claim_lock", threading.Lock())
     store.__dict__.setdefault("_gateway_market_feed_claim_tombstones", {})
     token = object()
     remaining = None if deadline is None else max(0.0, deadline - time.monotonic())
@@ -202,8 +210,7 @@ def begin_gateway_market_session_drain(
             return None
         claim_values = tuple(claims.values())
         adapters = tuple(
-            adapter for adapter in claim_values
-            if type(adapter) is GatewayMarketAdapter
+            adapter for adapter in claim_values if type(adapter) is GatewayMarketAdapter
         )
         unsupported_claim = any(
             adapter is not None and type(adapter) is not GatewayMarketAdapter
@@ -211,7 +218,8 @@ def begin_gateway_market_session_drain(
         )
         if pending_only:
             adapters = tuple(
-                adapter for adapter in adapters
+                adapter
+                for adapter in adapters
                 if adapter._lease_drain_pending and adapter._api is api
             )
             if not adapters and not unsupported_claim:
@@ -223,9 +231,12 @@ def begin_gateway_market_session_drain(
     try:
         for adapter in adapters:
             try:
-                if adapter.prepare_session_reconnect(
-                    api, force=not pending_only, deadline=deadline
-                ) is not True:
+                if (
+                    adapter.prepare_session_reconnect(
+                        api, force=not pending_only, deadline=deadline
+                    )
+                    is not True
+                ):
                     complete = False
             except Exception:
                 complete = False
@@ -244,8 +255,7 @@ def end_gateway_market_session_drain(drain):
         return
     store, lock, token = drain[:3]
     with lock:
-        if token is not None and store.__dict__.get(
-                "_gateway_market_session_draining") is token:
+        if token is not None and store.__dict__.get("_gateway_market_session_draining") is token:
             del store.__dict__["_gateway_market_session_draining"]
 
 
@@ -260,6 +270,7 @@ def resume_gateway_market_session_drain(drain, *, deadline=None):
             resumed = False
     return resumed
 
+
 class GatewayMarketAdapter:
     """Own a single feed cursor; never create a provider or a market source."""
 
@@ -268,15 +279,20 @@ class GatewayMarketAdapter:
         settings = config.market_settings
         if settings is None or type(symbol) is not str or not symbol:
             raise ValueError("GATEWAY_MARKET_SUBSCRIPTION_REQUIRED")
-        matches = [(name, item) for name, item in settings.subscriptions.items()
-                   if item.key.channel == "tick"
-                   and symbol in (item.key.instrument.instrument_id, item.key.instrument.native_symbol)]
+        matches = [
+            (name, item)
+            for name, item in settings.subscriptions.items()
+            if item.key.channel == "tick"
+            and symbol in (item.key.instrument.instrument_id, item.key.instrument.native_symbol)
+        ]
         if len(matches) != 1:
             raise ValueError("GATEWAY_MARKET_SUBSCRIPTION_AMBIGUOUS")
         name, setting = matches[0]
         if not setting.require_source_descriptor:
             raise ValueError("GATEWAY_MARKET_SOURCE_DESCRIPTOR_REQUIRED")
-        expected = [key for key in config.instruments_by_ref.values() if key == setting.key.instrument]
+        expected = [
+            key for key in config.instruments_by_ref.values() if key == setting.key.instrument
+        ]
         if len(expected) != 1:
             raise ValueError("GATEWAY_MARKET_INSTRUMENT_MISMATCH")
         if type(timeout_seconds) not in (int, float) or not math.isfinite(timeout_seconds):
@@ -284,9 +300,16 @@ class GatewayMarketAdapter:
         if feed is None:
             raise ValueError("GATEWAY_MARKET_FEED_REQUIRED")
         claims = store.__dict__.setdefault("_gateway_market_feed_claims", {})
-        self._claim_lock = store.__dict__.setdefault("_gateway_market_feed_claim_lock", threading.Lock())
+        self._claim_lock = store.__dict__.setdefault(
+            "_gateway_market_feed_claim_lock", threading.Lock()
+        )
         tombstones = store.__dict__.setdefault("_gateway_market_feed_claim_tombstones", {})
-        self._claims, self._claim_tombstones, self._name, self._feed = claims, tombstones, name, feed
+        self._claims, self._claim_tombstones, self._name, self._feed = (
+            claims,
+            tombstones,
+            name,
+            feed,
+        )
         self._store, self._api, self._key = store, store.gateway_api, setting.key
         self._config = config
         self._session_generation = _session_generation(store)
@@ -328,9 +351,7 @@ class GatewayMarketAdapter:
             # Preserve the legacy API's accessor and projector construction
             # order. A lease-capable API is deliberately not touched until
             # start() can retain a failed or pending claim on this adapter.
-            self._projector_client = self._api.market_subscription(
-                config.exchange_name, name
-            )
+            self._projector_client = self._api.market_subscription(config.exchange_name, name)
             self._projector = self._make_projector(self._projector_client, config)
         if clock_verification is not None and clock_verification is not False:
             from bt_api_py.clock_verification import ClockVerifier, GatewayClockVerifier
@@ -339,28 +360,50 @@ class GatewayMarketAdapter:
                 self._clock_verifier = clock_verification
             elif type(clock_verification) is dict:
                 options = clock_verification
-                allowed = {"servers", "validity_seconds", "max_error_bound_ms", "timeout_seconds",
-                           "refresh_interval_seconds", "max_wall_jump_ns", "max_latency_seconds",
-                           "max_clock_error_ms", "rpc_timeout_seconds"}
+                allowed = {
+                    "servers",
+                    "validity_seconds",
+                    "max_error_bound_ms",
+                    "timeout_seconds",
+                    "refresh_interval_seconds",
+                    "max_wall_jump_ns",
+                    "max_latency_seconds",
+                    "max_clock_error_ms",
+                    "rpc_timeout_seconds",
+                }
                 servers = options.get("servers")
-                if (set(options) - allowed or type(servers) not in (list, tuple) or not servers
-                        or any(type(s) is not str or not s.strip() or s != s.strip() for s in servers)):
+                if (
+                    set(options) - allowed
+                    or type(servers) not in (list, tuple)
+                    or not servers
+                    or any(type(s) is not str or not s.strip() or s != s.strip() for s in servers)
+                ):
                     raise ValueError("GATEWAY_CLOCK_CONFIGURATION_INVALID")
+
                 def number(name, default, minimum, maximum):
                     value = options.get(name, default)
-                    if type(value) not in (int, float) or not math.isfinite(value) or not minimum <= value <= maximum:
+                    if (
+                        type(value) not in (int, float)
+                        or not math.isfinite(value)
+                        or not minimum <= value <= maximum
+                    ):
                         raise ValueError("GATEWAY_CLOCK_CONFIGURATION_INVALID")
                     return value
+
                 validity = number("validity_seconds", 900, 1, 86400)
                 error = number("max_error_bound_ms", 500, 0.001, 60000)
                 timeout = number("timeout_seconds", 2, 0.001, 30)
                 self._clock_interval = number("refresh_interval_seconds", 300, 1, 3600)
                 verifier = ClockVerifier(
-                    servers=tuple(servers), validity_seconds=validity,
-                    max_error_bound_ms=error, timeout_seconds=timeout)
+                    servers=tuple(servers),
+                    validity_seconds=validity,
+                    max_error_bound_ms=error,
+                    timeout_seconds=timeout,
+                )
                 if "max_wall_jump_ns" in options:
                     self._clock_verifier = GatewayClockVerifier(
-                        verifier, max_wall_jump_ns=options["max_wall_jump_ns"])
+                        verifier, max_wall_jump_ns=options["max_wall_jump_ns"]
+                    )
                 else:
                     self._clock_verifier = GatewayClockVerifier(verifier)
                 self._clock_owned = True
@@ -369,14 +412,20 @@ class GatewayMarketAdapter:
             options = clock_verification if type(clock_verification) is dict else {}
             feed_limit = feed.p.event_time_max_age
             requested_limit = options.get("max_latency_seconds", feed_limit)
-            if (type(feed_limit) not in (int, float) or not math.isfinite(feed_limit) or feed_limit <= 0
-                    or type(requested_limit) not in (int, float)
-                    or not math.isfinite(requested_limit) or requested_limit <= 0):
+            if (
+                type(feed_limit) not in (int, float)
+                or not math.isfinite(feed_limit)
+                or feed_limit <= 0
+                or type(requested_limit) not in (int, float)
+                or not math.isfinite(requested_limit)
+                or requested_limit <= 0
+            ):
                 raise ValueError("GATEWAY_CLOCK_CONFIGURATION_INVALID")
             self._qualifier_options = {
                 "max_latency_seconds": min(requested_limit, feed_limit),
                 "max_clock_error_ms": options.get("max_clock_error_ms", 500),
-                "timeout_seconds": options.get("rpc_timeout_seconds", 1)}
+                "timeout_seconds": options.get("rpc_timeout_seconds", 1),
+            }
             allow_stale = getattr(feed.p, "allow_stale_market_feed", False)
             if type(allow_stale) is not bool:
                 raise ValueError("GATEWAY_CLOCK_CONFIGURATION_INVALID")
@@ -395,9 +444,7 @@ class GatewayMarketAdapter:
                 raise ValueError("GATEWAY_MARKET_SUBSCRIPTION_ALREADY_CLAIMED")
             if name in claims or name in tombstones:
                 tombstone = tombstones.get(name)
-                new_session = _new_session_proves_cursor_isolation(
-                    store, tombstone, self._api
-                )
+                new_session = _new_session_proves_cursor_isolation(store, tombstone, self._api)
                 released_lease = (
                     self._lease_mode
                     and _same_session_lease_release_proves_cursor_isolation(
@@ -426,9 +473,7 @@ class GatewayMarketAdapter:
             key=self._key,
             scope=WireScope(config.route.scope.execution_domain_ref),
             peer=config.peer,
-            timeout_seconds=(
-                self._timeout_seconds if timeout_seconds is None else timeout_seconds
-            ),
+            timeout_seconds=(self._timeout_seconds if timeout_seconds is None else timeout_seconds),
         )
         return projector
 
@@ -460,9 +505,7 @@ class GatewayMarketAdapter:
             if self._lease_client is not None and self._lease_api is api:
                 client = self._lease_client
             else:
-                client = self._acquire_sdk_lease(
-                    api, config, timeout_seconds=timeout_seconds
-                )
+                client = self._acquire_sdk_lease(api, config, timeout_seconds=timeout_seconds)
             if not callable(getattr(client, "close", None)):
                 raise RuntimeError("GATEWAY_MARKET_LEASE_INVALID")
         self._projector, self._qualifier = self._build_market_client(
@@ -477,9 +520,7 @@ class GatewayMarketAdapter:
         self._lease_attempted = True
         self._lease_candidate_api = api
         self._lease_acquire_state = "unknown"
-        lease_timeout = (
-            self._timeout_seconds if timeout_seconds is None else timeout_seconds
-        )
+        lease_timeout = self._timeout_seconds if timeout_seconds is None else timeout_seconds
         if type(lease_timeout) not in (int, float) or lease_timeout <= 0:
             self._lease_acquire_state = "unknown"
             raise RuntimeError("GATEWAY_MARKET_LEASE_UNCONFIRMED")
@@ -503,8 +544,7 @@ class GatewayMarketAdapter:
 
     def _retain_retired_lease(self, api, client):
         if client is not None and not any(
-            old_api is api and old_client is client
-            for old_api, old_client in self._retired_leases
+            old_api is api and old_client is client for old_api, old_client in self._retired_leases
         ):
             self._retired_leases.append((api, client))
 
@@ -512,8 +552,7 @@ class GatewayMarketAdapter:
         return self._lease_mode and (
             self._api is api
             or self._lease_api is api
-            or (self._lease_acquire_state == "unknown"
-                and self._lease_candidate_api is api)
+            or (self._lease_acquire_state == "unknown" and self._lease_candidate_api is api)
             or any(old_api is api for old_api, _client in self._retired_leases)
         )
 
@@ -540,9 +579,7 @@ class GatewayMarketAdapter:
         if api is None or self._lease_candidate_api is not api:
             raise RuntimeError("GATEWAY_MARKET_LEASE_UNCONFIRMED")
         try:
-            self._acquire_sdk_lease(
-                api, self._config, timeout_seconds=timeout_seconds
-            )
+            self._acquire_sdk_lease(api, self._config, timeout_seconds=timeout_seconds)
         except Exception as exc:
             if self._lease_acquire_state == "none":
                 return
@@ -596,8 +633,7 @@ class GatewayMarketAdapter:
                     raise RuntimeError("GATEWAY_MARKET_LEASE_UNCONFIRMED")
             except Exception:
                 if not (
-                    allow_terminated_session
-                    and _session_runtime_terminated_after_failure(api)
+                    allow_terminated_session and _session_runtime_terminated_after_failure(api)
                 ):
                     raise
                 retired_dead_api = api
@@ -623,9 +659,7 @@ class GatewayMarketAdapter:
 
     def _session_is_draining(self):
         with self._claim_lock:
-            return self._store.__dict__.get(
-                "_gateway_market_session_draining"
-            ) is not None
+            return self._store.__dict__.get("_gateway_market_session_draining") is not None
 
     def _store_stopped(self):
         return getattr(self._store, "_started", True) is False
@@ -678,9 +712,7 @@ class GatewayMarketAdapter:
             except Exception as exc:
                 self._pending_operation = "lease"
                 code = getattr(exc, "code", None)
-                self._reason = (
-                    code if type(code) is str else "GATEWAY_MARKET_LEASE_UNAVAILABLE"
-                )
+                self._reason = code if type(code) is str else "GATEWAY_MARKET_LEASE_UNAVAILABLE"
                 return
         self._start_owned_clock()
         self._pending_operation = "start"
@@ -736,9 +768,7 @@ class GatewayMarketAdapter:
                 self._start_owned_clock()
             except Exception as exc:
                 code = getattr(exc, "code", None)
-                self._reason = (
-                    code if type(code) is str else "GATEWAY_MARKET_LEASE_UNAVAILABLE"
-                )
+                self._reason = code if type(code) is str else "GATEWAY_MARKET_LEASE_UNAVAILABLE"
                 return False
             self._pending_operation = "start"
         if self._pending_operation == "start":
@@ -779,22 +809,24 @@ class GatewayMarketAdapter:
         if self._closing or self._closed or not self._owns_claim():
             return False
         if self._session_is_draining() or (
-                self._lease_drain_pending
-                and (
-                    self._lease_client is not None
-                    or not (
-                        self._lease_release_confirmed
-                        or self._lease_retired_on_dead_session_api is self._api
-                    )
-                )):
+            self._lease_drain_pending
+            and (
+                self._lease_client is not None
+                or not (
+                    self._lease_release_confirmed
+                    or self._lease_retired_on_dead_session_api is self._api
+                )
+            )
+        ):
             return False
         store = self._store
         if not store.is_connected:
             return False
         api = store.gateway_api
         generation = _session_generation(store)
-        if (self._session_generation is not None
-                and (generation is None or generation <= self._session_generation)):
+        if self._session_generation is not None and (
+            generation is None or generation <= self._session_generation
+        ):
             return False
         config = store.gateway_strategy_config
         acquire = _market_lease_acquirer(api)
@@ -808,11 +840,9 @@ class GatewayMarketAdapter:
             else:
                 # A per-consumer lease cannot be silently abandoned when the
                 # Store replaced its runtime without the pre-close drain hook.
-                if (self._lease_client is not None
-                        and self._lease_api is not api):
+                if self._lease_client is not None and self._lease_api is not api:
                     return False
-                if (self._lease_acquire_state == "unknown"
-                        and self._lease_candidate_api is not api):
+                if self._lease_acquire_state == "unknown" and self._lease_candidate_api is not api:
                     return False
                 leased_client = self._lease_for_api(api, config)
                 client = leased_client
@@ -821,9 +851,11 @@ class GatewayMarketAdapter:
             if leased_client is not None:
                 self._retain_retired_lease(api, leased_client)
             return False
-        if (store.gateway_api is not api
-                or _session_generation(store) != generation
-                or not store.is_connected):
+        if (
+            store.gateway_api is not api
+            or _session_generation(store) != generation
+            or not store.is_connected
+        ):
             if leased_client is not None:
                 self._retain_retired_lease(api, leased_client)
             return False
@@ -863,9 +895,7 @@ class GatewayMarketAdapter:
         acquired = (
             self._lifecycle_lock.acquire()
             if remaining is None
-            else self._lifecycle_lock.acquire(
-                timeout=min(remaining, threading.TIMEOUT_MAX)
-            )
+            else self._lifecycle_lock.acquire(timeout=min(remaining, threading.TIMEOUT_MAX))
         )
         if not acquired:
             return False
@@ -887,8 +917,7 @@ class GatewayMarketAdapter:
             self._lease_drain_pending = True
             if self._clock_owned and self._clock_started:
                 clock_timeout = (
-                    5.0 if deadline is None
-                    else max(0.0, min(5.0, deadline - time.monotonic()))
+                    5.0 if deadline is None else max(0.0, min(5.0, deadline - time.monotonic()))
                 )
                 if clock_timeout <= 0 or not self._clock_verifier.stop_background_refresh(
                     timeout_seconds=clock_timeout
@@ -928,9 +957,7 @@ class GatewayMarketAdapter:
         acquired = (
             self._lifecycle_lock.acquire()
             if remaining is None
-            else self._lifecycle_lock.acquire(
-                timeout=min(remaining, threading.TIMEOUT_MAX)
-            )
+            else self._lifecycle_lock.acquire(timeout=min(remaining, threading.TIMEOUT_MAX))
         )
         if not acquired:
             return False
@@ -971,14 +998,11 @@ class GatewayMarketAdapter:
                     acquire_timeout = min(self._timeout_seconds, remaining / 3.0)
                     if acquire_timeout <= 0:
                         return False
-                self._ensure_market_client(
-                    api, self._config, timeout_seconds=acquire_timeout
-                )
+                self._ensure_market_client(api, self._config, timeout_seconds=acquire_timeout)
             except Exception as exc:
                 code = getattr(exc, "code", None)
                 self._reason = (
-                    code if type(code) is str
-                    else "GATEWAY_MARKET_LEASE_RESUME_UNCONFIRMED"
+                    code if type(code) is str else "GATEWAY_MARKET_LEASE_RESUME_UNCONFIRMED"
                 )
                 return False
             self._lease_drain_pending = False
@@ -986,10 +1010,7 @@ class GatewayMarketAdapter:
                 self._start_open()
             except Exception as exc:
                 code = getattr(exc, "code", None)
-                self._reason = (
-                    code if type(code) is str
-                    else "GATEWAY_MARKET_START_UNAVAILABLE"
-                )
+                self._reason = code if type(code) is str else "GATEWAY_MARKET_START_UNAVAILABLE"
                 self._pending_operation = "start"
             return True
         finally:
@@ -1014,12 +1035,9 @@ class GatewayMarketAdapter:
                         self._last_event = self._last_receipt = None
                         self._latest_event = self._latest_receipt = None
                         return None
-                elif (
-                    self._lease_client is not None
-                    or not (
-                        self._lease_release_confirmed
-                        or self._lease_retired_on_dead_session_api is self._api
-                    )
+                elif self._lease_client is not None or not (
+                    self._lease_release_confirmed
+                    or self._lease_retired_on_dead_session_api is self._api
                 ):
                     self._last_event = self._last_receipt = None
                     self._latest_event = self._latest_receipt = None
@@ -1074,8 +1092,11 @@ class GatewayMarketAdapter:
             if code in _TRANSIENT_OWNER_CODES:
                 # The pending operation is retried unchanged after backoff.
                 self._reason = code
-            elif (type(code) is str and code not in ("RECOVERY_REQUIRED", "PROVIDER_RESYNC_REQUIRED")
-                  and not isinstance(exc, GatewayMarketProjectionError)):
+            elif (
+                type(code) is str
+                and code not in ("RECOVERY_REQUIRED", "PROVIDER_RESYNC_REQUIRED")
+                and not isinstance(exc, GatewayMarketProjectionError)
+            ):
                 # Any other SDK failure (for example while the Gateway is
                 # paused or restarting) used to stop this feed for good: after
                 # backoff, re-read the SDK status to learn whether to recover,
@@ -1131,7 +1152,11 @@ class GatewayMarketAdapter:
                 return False
             if type(instrument) is not MarketInstrumentKey:
                 return False
-            if store is not self._store or feed is not self._feed or instrument != self._key.instrument:
+            if (
+                store is not self._store
+                or feed is not self._feed
+                or instrument != self._key.instrument
+            ):
                 return False
             try:
                 claimed = self._owns_claim()
@@ -1144,15 +1169,16 @@ class GatewayMarketAdapter:
                 selected = config.market_settings.subscriptions[self._name]
                 api = store.gateway_api
                 generation = _session_generation(store)
-                if (api is not self._api
-                        or generation != self._session_generation
-                        or selected.key != self._key):
+                if (
+                    api is not self._api
+                    or generation != self._session_generation
+                    or selected.key != self._key
+                ):
                     return False
                 projector_client = self._projector._client
                 if self._lease_mode:
                     client_matches = (
-                        self._lease_api is api
-                        and self._lease_client is projector_client
+                        self._lease_api is api and self._lease_client is projector_client
                     )
                 else:
                     client_matches = (
@@ -1189,23 +1215,35 @@ class GatewayMarketAdapter:
             return None
         event, receipt = pair
         try:
-            if (type(receipt) is not MarketReceiveReceipt or receipt.source != "pub"
-                    or receipt.stream_id != event.cursor.stream_id
-                    or receipt.stream_epoch != event.cursor.epoch
-                    or type(receipt.sequence) is not int or receipt.sequence != event.cursor.sequence
-                    or type(receipt.message_id) is not str or not receipt.message_id
-                    or event.data.instrument != self._key.instrument):
+            if (
+                type(receipt) is not MarketReceiveReceipt
+                or receipt.source != "pub"
+                or receipt.stream_id != event.cursor.stream_id
+                or receipt.stream_epoch != event.cursor.epoch
+                or type(receipt.sequence) is not int
+                or receipt.sequence != event.cursor.sequence
+                or type(receipt.message_id) is not str
+                or not receipt.message_id
+                or event.data.instrument != self._key.instrument
+            ):
                 return None
             result = self._qualifier.qualify(event, receipt)
             current = self.latest_realtime()
             status = self._projector.status()
             after_status = self.latest_realtime()
-            if (type(result) is not GatewayTradeClockQualification or result.ok is not True
-                    or current is None or current[0] is not event or current[1] is not receipt
-                    or after_status is None or after_status[0] is not event or after_status[1] is not receipt
-                    or self._status_reason(status) is not None
-                    or type(result.expires_monotonic_ns) is not int
-                    or time.monotonic_ns() >= result.expires_monotonic_ns):
+            if (
+                type(result) is not GatewayTradeClockQualification
+                or result.ok is not True
+                or current is None
+                or current[0] is not event
+                or current[1] is not receipt
+                or after_status is None
+                or after_status[0] is not event
+                or after_status[1] is not receipt
+                or self._status_reason(status) is not None
+                or type(result.expires_monotonic_ns) is not int
+                or time.monotonic_ns() >= result.expires_monotonic_ns
+            ):
                 logging.getLogger("bt_api_ctp").warning(
                     "gateway market qualify_latest rejected: ok=%s reason=%s status_reason=%s",
                     getattr(result, "ok", None),
@@ -1215,11 +1253,18 @@ class GatewayMarketAdapter:
                 return None
             key = self._key.to_dict()
             key["instrument"] = MappingProxyType(key["instrument"])
-            reference = MappingProxyType({"key": MappingProxyType(key), "epoch": receipt.stream_epoch,
-                                          "sequence": receipt.sequence, "message_id": receipt.message_id})
+            reference = MappingProxyType(
+                {
+                    "key": MappingProxyType(key),
+                    "epoch": receipt.stream_epoch,
+                    "sequence": receipt.sequence,
+                    "message_id": receipt.message_id,
+                }
+            )
             return result, reference
         except Exception:
             return None
+
     def close(self):
         with self._lifecycle_lock:
             if self._closed:
@@ -1235,8 +1280,12 @@ class GatewayMarketAdapter:
             if not self._clock_verifier.stop_background_refresh(timeout_seconds=5):
                 raise RuntimeError("GATEWAY_CLOCK_SHUTDOWN_PENDING")
             self._clock_started = False
-        if (self._lease_mode or self._lease_client is not None
-                or self._retired_leases or self._lease_attempted):
+        if (
+            self._lease_mode
+            or self._lease_client is not None
+            or self._retired_leases
+            or self._lease_attempted
+        ):
             self._release_sdk_leases(
                 allow_terminated_session=_session_runtime_terminated_after_failure(self._api),
             )
@@ -1248,12 +1297,17 @@ class GatewayMarketAdapter:
                 self._claims[self._name] = None
                 if self._lease_mode:
                     self._claim_tombstones[self._name] = (
-                        id(self._api), self._session_generation, self._closed,
-                        self._lease_release_confirmed, self._api,
+                        id(self._api),
+                        self._session_generation,
+                        self._closed,
+                        self._lease_release_confirmed,
+                        self._api,
                     )
                 else:
                     # Legacy SDK APIs do not prove per-consumer release. Keep
                     # their prior generation-gated tombstone behavior.
                     self._claim_tombstones[self._name] = (
-                        id(self._api), self._session_generation, self._closed
+                        id(self._api),
+                        self._session_generation,
+                        self._closed,
                     )

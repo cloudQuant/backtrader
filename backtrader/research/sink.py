@@ -127,7 +127,7 @@ class MemorySink(FactorSink):
         row = tuple(float(values[name]) for name in self._factor_order)
         if not row:
             self._empty_factor_rows += 1
-        for column, value in zip(self._values, row):
+        for column, value in zip(self._values, row, strict=True):
             column.append(value)
         self._open.append(float(open_price))
         self._close.append(float(close_price))
@@ -161,37 +161,36 @@ class MemorySink(FactorSink):
                 {
                     "time": self._times,
                     "asset": self._assets,
-                    **dict(zip(factor_order, self._values)),
+                    **dict(zip(factor_order, self._values, strict=True)),
                 }
             )
             factors = frame.set_index(["time", "asset"]).loc[:, list(factor_order)]
         else:
-            study_index = grid_index[
-                (grid_index >= context.start) & (grid_index <= context.end)
-            ]
+            study_index = grid_index[(grid_index >= context.start) & (grid_index <= context.end)]
             dense_index = pd.MultiIndex.from_product(
                 (study_index, context.target_order), names=("time", "asset")
             )
-            if (
-                self._row_count != self._dense_expected_rows
-                or len(dense_index) != self._row_count
-            ):
+            if self._row_count != self._dense_expected_rows or len(dense_index) != self._row_count:
                 raise DatasetError("collected points do not match the dense research grid")
-            frame = pd.DataFrame(dict(zip(factor_order, self._values)), index=dense_index)
+            frame = pd.DataFrame(
+                dict(zip(factor_order, self._values, strict=True)), index=dense_index
+            )
             factors = frame.loc[:, list(factor_order)]
 
         if context.prices_open is not None and context.prices_close is not None:
             prices_open = context.prices_open
             prices_close = context.prices_close
         elif dense_index is not None:
-            observed = pd.DataFrame(
-                {"open": self._open, "close": self._close}, index=dense_index
+            observed = pd.DataFrame({"open": self._open, "close": self._close}, index=dense_index)
+            prices_open = (
+                observed["open"]
+                .unstack("asset")
+                .reindex(index=grid_index, columns=list(context.target_order))
             )
-            prices_open = observed["open"].unstack("asset").reindex(
-                index=grid_index, columns=list(context.target_order)
-            )
-            prices_close = observed["close"].unstack("asset").reindex(
-                index=grid_index, columns=list(context.target_order)
+            prices_close = (
+                observed["close"]
+                .unstack("asset")
+                .reindex(index=grid_index, columns=list(context.target_order))
             )
         else:
             observed = pd.DataFrame(
@@ -202,13 +201,11 @@ class MemorySink(FactorSink):
                     "close": self._close,
                 }
             )
-            prices_open = (
-                observed.pivot(index="time", columns="asset", values="open")
-                .reindex(index=grid_index, columns=list(context.target_order))
+            prices_open = observed.pivot(index="time", columns="asset", values="open").reindex(
+                index=grid_index, columns=list(context.target_order)
             )
-            prices_close = (
-                observed.pivot(index="time", columns="asset", values="close")
-                .reindex(index=grid_index, columns=list(context.target_order))
+            prices_close = observed.pivot(index="time", columns="asset", values="close").reindex(
+                index=grid_index, columns=list(context.target_order)
             )
 
         self._panel = FactorPanel(

@@ -21,19 +21,26 @@ class DirectBtApiFeed(BtApiFeed):
         super().__init__(*args, **kwargs)
 
         if self.provider == "local_replay" or self.p.replay_market_tick_port is not None:
-            raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="local_replay_on_direct_feed")
+            raise LiveCompositionError(
+                "NON_LIVE_TOOL_CONFLICT", detail="local_replay_on_direct_feed"
+            )
 
         from ..stores.gateway_btapi_store import GatewayBtApiStore
 
-        if isinstance(self.store, GatewayBtApiStore) or getattr(
-            self.store, "_gateway_mode", False
-        ):
-            raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="gateway_store_on_direct_feed")
+        if isinstance(self.store, GatewayBtApiStore) or getattr(self.store, "_gateway_mode", False):
+            raise LiveCompositionError(
+                "RUN_BINDING_MISMATCH", detail="gateway_store_on_direct_feed"
+            )
 
         store_binding = getattr(self.store, "run_binding", None) if self.store is not None else None
         if explicit_binding is not None:
-            if not isinstance(explicit_binding, LiveRunBinding) or explicit_binding.mode != "direct":
-                raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_feed_binding_mode")
+            if (
+                not isinstance(explicit_binding, LiveRunBinding)
+                or explicit_binding.mode != "direct"
+            ):
+                raise LiveCompositionError(
+                    "RUN_BINDING_MISMATCH", detail="direct_feed_binding_mode"
+                )
             if store_binding is not None:
                 verify_run_binding(store_binding, explicit_binding)
             self._run_binding = explicit_binding

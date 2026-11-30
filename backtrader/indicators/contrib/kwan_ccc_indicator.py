@@ -94,7 +94,7 @@ class KwanCccIndicator(Indicator):
         window = values[-period:]
         weights = list(range(1, period + 1))
         denom = sum(weights)
-        return sum(v * w for v, w in zip(window, weights)) / float(denom)
+        return sum(v * w for v, w in zip(window, weights, strict=True)) / float(denom)
 
     def _ma(self, values, period, method):
         method = str(method).upper()
@@ -145,11 +145,17 @@ class KwanCccIndicator(Indicator):
 
     def next(self):
         """Compute the Kwan CCC metric and directional momentum flags on each bar."""
-        buffers = (self._adl_buf, self._chaikin_buf, self._cci_price_buf,
-                   self._momentum_price_buf, self._raw_buf, self._smooth_buf)
+        buffers = (
+            self._adl_buf,
+            self._chaikin_buf,
+            self._cci_price_buf,
+            self._momentum_price_buf,
+            self._raw_buf,
+            self._smooth_buf,
+        )
         if self._state_bar == len(self.data):
             lengths, self._smooth_prev = self._state_before_bar
-            for buf, length in zip(buffers, lengths):
+            for buf, length in zip(buffers, lengths, strict=True):
                 del buf[length:]
         else:
             self._state_bar = len(self.data)
@@ -191,7 +197,9 @@ class KwanCccIndicator(Indicator):
             raw_value = chaikin * cci / momentum
         self._raw_buf.append(raw_value)
 
-        if str(self.p.xma_method).upper() in ("MODE_SMA_", "SMA") and len(self._raw_buf) < max(1, int(self.p.x_length)):
+        if str(self.p.xma_method).upper() in ("MODE_SMA_", "SMA") and len(self._raw_buf) < max(
+            1, int(self.p.x_length)
+        ):
             self.lines.kwan[0] = float("nan")
             self.lines.direction[0] = 1.0
             return

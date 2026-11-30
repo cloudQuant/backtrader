@@ -17,7 +17,7 @@ __all__ = [
 def _weighted_ma(values):
     weights = list(range(1, len(values) + 1))
     denominator = float(sum(weights))
-    return sum(value * weight for value, weight in zip(values, weights)) / denominator
+    return sum(value * weight for value, weight in zip(values, weights, strict=True)) / denominator
 
 
 def _color_hma_once_indicator_source(indicator, start, end, callback_name):

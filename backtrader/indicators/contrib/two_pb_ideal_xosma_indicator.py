@@ -84,7 +84,7 @@ class TwoPbIdealXOSMAIndicator(Indicator):
             self._smooth_values.append(value)
             values = list(self._smooth_values)
             weights = list(range(1, len(values) + 1))
-            return sum(v * w for v, w in zip(values, weights)) / sum(weights)
+            return sum(v * w for v, w in zip(values, weights, strict=True)) / sum(weights)
         if method == "smma":
             if self._smooth_state is None:
                 self._smooth_state = value

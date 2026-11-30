@@ -20,7 +20,14 @@ from ..analyzer import Analyzer
 from ..comminfo import ComminfoFuturesInverse
 from ..brokers.bbroker import BackBroker
 from ..mathsupport import is_finite_real
-from ._strategy_scope import clear_result_gap, notified_cash, notified_value, record_result_gap, scoped_missing_input, position_value
+from ._strategy_scope import (
+    clear_result_gap,
+    notified_cash,
+    notified_value,
+    record_result_gap,
+    scoped_missing_input,
+    position_value,
+)
 
 
 # Ratio of used capital
@@ -134,24 +141,41 @@ class GrossLeverage(Analyzer):
                         exposures.append(abs(position_value(strategy, data)))
                         continue
                     dual = getattr(broker, "_is_dual_side_mode", lambda: False)()
-                    positions = ([broker.getposition(data, side=side) for side in ("long", "short")]
-                                 if dual else [broker.getposition(data)])
+                    positions = (
+                        [broker.getposition(data, side=side) for side in ("long", "short")]
+                        if dual
+                        else [broker.getposition(data)]
+                    )
                     size = sum(abs(position.size) for position in positions)
                     if size:
                         price = data.close[0]
                         comminfo = broker.getcommissioninfo(data)
                         mult = comminfo.p.mult
-                        if not (is_finite_real(price) and price > 0 and is_finite_real(mult) and mult > 0):
+                        if not (
+                            is_finite_real(price)
+                            and price > 0
+                            and is_finite_real(mult)
+                            and mult > 0
+                        ):
                             raise ValueError("position notional unavailable")
                         data_fields = vars(data)
-                        quote_currency = data_fields.get("quote_currency") or data_fields.get("_quote_currency")
-                        if quote_currency is not None and (account_currency is None or quote_currency != account_currency):
+                        quote_currency = data_fields.get("quote_currency") or data_fields.get(
+                            "_quote_currency"
+                        )
+                        if quote_currency is not None and (
+                            account_currency is None or quote_currency != account_currency
+                        ):
                             raise ValueError("position and account currency are not proven equal")
-                        if isinstance(comminfo, ComminfoFuturesInverse) and type(broker) is not BackBroker:
+                        if (
+                            isinstance(comminfo, ComminfoFuturesInverse)
+                            and type(broker) is not BackBroker
+                        ):
                             raise ValueError("inverse settlement currency is unavailable")
                         # Inverse contracts have a fixed quote-currency face
                         # value per contract in BackBroker's quote ledger.
-                        notional = mult if isinstance(comminfo, ComminfoFuturesInverse) else price * mult
+                        notional = (
+                            mult if isinstance(comminfo, ComminfoFuturesInverse) else price * mult
+                        )
                         exposures.append(size * abs(notional))
                 lev = math.fsum(exposures) / self._value
         except Exception:

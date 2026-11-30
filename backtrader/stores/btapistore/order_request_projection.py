@@ -26,6 +26,4 @@ def execution_contract_from_order_request(request: Any) -> Dict[str, Any]:
     }
 
 
-__all__ = (
-    "execution_contract_from_order_request",
-)
+__all__ = ("execution_contract_from_order_request",)

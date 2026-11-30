@@ -13,7 +13,6 @@ import threading
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
-
 _CONTINUATION_CODES = frozenset(
     {
         "event_batch_scan_budget_exhausted",
@@ -30,9 +29,7 @@ def _require_event_budget(name: str, value: Any) -> int:
 
     if type(value) is not int or value < 1 or value > _MAX_SDK_EVENT_BATCH_BUDGET:
         raise ValueError(
-            "{} must be an integer from 1 to {}".format(
-                name, _MAX_SDK_EVENT_BATCH_BUDGET
-            )
+            "{} must be an integer from 1 to {}".format(name, _MAX_SDK_EVENT_BATCH_BUDGET)
         )
     return value
 
@@ -49,11 +46,7 @@ def _require_raw_budget(value: Any) -> int | None:
 
     if value is None:
         return None
-    if (
-        type(value) is not int
-        or value < 0
-        or value > _MAX_SDK_EVENT_BATCH_BUDGET
-    ):
+    if type(value) is not int or value < 0 or value > _MAX_SDK_EVENT_BATCH_BUDGET:
         raise ValueError("max_raw_items must be None or an integer from 0 to 1024")
     return value
 
@@ -224,9 +217,7 @@ class StoreEventBatchCoordinator:
             if self._state == "new":
                 raise StoreEventBatchError("event_consumer_not_registered", phase="poll")
             if self._state != "claimed":
-                raise StoreEventBatchError(
-                    "store_event_batch_fail_closed", phase=self._state
-                )
+                raise StoreEventBatchError("store_event_batch_fail_closed", phase=self._state)
             if not callable(dispatch_event):
                 raise TypeError("dispatch_event must be callable")
             poll = getattr(self.api, "poll_event_batch", None)
@@ -245,9 +236,7 @@ class StoreEventBatchCoordinator:
             except ValueError:
                 self._state = "poll_blocked"
                 self._last_error_code = "event_batch_budget_invalid"
-                raise StoreEventBatchError(
-                    self._last_error_code, phase="poll"
-                ) from None
+                raise StoreEventBatchError(self._last_error_code, phase="poll") from None
             try:
                 batch = poll(
                     self.venue,
@@ -319,15 +308,11 @@ class StoreEventBatchCoordinator:
             except BaseException as exc:
                 self._state = "batch_binding_blocked"
                 self._last_error_code = self._error_code(exc, "batch_binding_invalid")
-                self._raise_failure(
-                    exc, self._last_error_code, phase="batch_binding"
-                )
+                self._raise_failure(exc, self._last_error_code, phase="batch_binding")
             if not valid_batch:
                 self._state = "batch_binding_blocked"
                 self._last_error_code = "event_batch_binding_invalid"
-                raise StoreEventBatchError(
-                    self._last_error_code, phase="batch_binding"
-                )
+                raise StoreEventBatchError(self._last_error_code, phase="batch_binding")
             if self._event_epoch is None:
                 self._event_epoch = batch_epoch
             try:

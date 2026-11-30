@@ -24,7 +24,6 @@ from ...futures import (
     SessionSlotEvidence,
 )
 
-
 _UTC = timezone.utc
 _MAX_LOCAL_SEQUENCE = (1 << 63) - 1
 

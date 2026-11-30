@@ -111,7 +111,7 @@ class AsimmetricStochNRIndicator(Indicator):
             return ((period - 1.0) * previous + value) / period
         if mode in {"lwma", "wma", "mode_lwma", "jjma", "mode_jjma"}:
             weights = list(range(1, len(values) + 1))
-            return sum(v * w for v, w in zip(values, weights)) / sum(weights)
+            return sum(v * w for v, w in zip(values, weights, strict=True)) / sum(weights)
         return sum(values) / len(values)
 
     def _stoch_value_at(self, i, high_array, low_array, close_array, kperiod0, kperiod1):
@@ -127,19 +127,11 @@ class AsimmetricStochNRIndicator(Indicator):
             if bar - max(kperiod0, kperiod1) + 1 < 0:
                 return float("nan")
             if closeclose:
-                window_max = max(
-                    float(close_array[idx]) for idx in range(bar, bar - kperiod0, -1)
-                )
-                window_min = min(
-                    float(close_array[idx]) for idx in range(bar, bar - kperiod1, -1)
-                )
+                window_max = max(float(close_array[idx]) for idx in range(bar, bar - kperiod0, -1))
+                window_min = min(float(close_array[idx]) for idx in range(bar, bar - kperiod1, -1))
             else:
-                window_max = max(
-                    float(high_array[idx]) for idx in range(bar, bar - kperiod0, -1)
-                )
-                window_min = min(
-                    float(low_array[idx]) for idx in range(bar, bar - kperiod1, -1)
-                )
+                window_max = max(float(high_array[idx]) for idx in range(bar, bar - kperiod0, -1))
+                window_min = min(float(low_array[idx]) for idx in range(bar, bar - kperiod1, -1))
             max_value += window_max
             min_value += window_min
             c_value += float(close_array[bar])

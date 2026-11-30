@@ -129,7 +129,7 @@ class MovingAverageFNIndicator(Indicator):
             return ema
         weights = list(range(1, len(values) + 1))
         weight_sum = float(sum(weights))
-        return sum(v * w for v, w in zip(values, weights)) / weight_sum
+        return sum(v * w for v, w in zip(values, weights, strict=True)) / weight_sum
 
     def next(self):
         """Convolve the filter coefficients with price and emit the smoothed value."""

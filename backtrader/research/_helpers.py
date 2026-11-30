@@ -20,7 +20,7 @@ def per_asset(
     if any(len(items) != len(factor.datas) for items in series):
         raise RuntimeError("per-asset operator inputs do not match the bound feeds")
     results = []
-    for index, operands in enumerate(zip(*series)):
+    for index, operands in enumerate(zip(*series, strict=True)):
         node = operator(*operands, **kwargs)
         factor._nodes["%s_%d" % (name, index)] = node
         results.append(node.lines.value)

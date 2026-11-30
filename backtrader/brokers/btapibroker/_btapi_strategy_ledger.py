@@ -100,7 +100,9 @@ def store_account_position_report(store, account_ref):
             or stamp is None
         ):
             raise ValueError("store account position row is not usable evidence")
-        signed = -abs(quantity) if side == "short" else abs(quantity) if side == "long" else quantity
+        signed = (
+            -abs(quantity) if side == "short" else abs(quantity) if side == "long" else quantity
+        )
         positions[name] = positions.get(name, Decimal("0")) + signed
         observed.append(stamp)
     source = f"btapistore:{getattr(store, 'provider', None) or 'sdk'}:account_positions"

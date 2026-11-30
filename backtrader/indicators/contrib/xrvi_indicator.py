@@ -57,7 +57,7 @@ class XRVIIndicator(Indicator):
         if mode in {"sma", "mode_sma"}:
             return sum(values) / len(values)
         weights = list(range(1, len(values) + 1))
-        return sum(v * w for v, w in zip(values, weights)) / sum(weights)
+        return sum(v * w for v, w in zip(values, weights, strict=True)) / sum(weights)
 
     def _raw_rvi_ago(self, ago):
         denom = float(self.data.high[-ago]) - float(self.data.low[-ago])

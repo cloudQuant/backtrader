@@ -62,7 +62,10 @@ class _FactorExpression:
         line_tuple = tuple(lines)
         if len(target_tuple) != len(context.targets) or len(line_tuple) != len(target_tuple):
             raise TypeError("expression must contain one line for every factor target")
-        if any(actual is not expected for actual, expected in zip(target_tuple, context.targets)):
+        if any(
+            actual is not expected
+            for actual, expected in zip(target_tuple, context.targets, strict=True)
+        ):
             raise TypeError("expression targets do not match the bound factor targets")
         if any(not hasattr(line, "array") for line in line_tuple):
             raise TypeError("expression values must be Backtrader lines")
@@ -411,7 +414,7 @@ class _ExpressionContext:
         """Build native per-target subtraction, including constant-only inputs."""
         result = self.binary(operators.Subtract, left, right)
         if not isinstance(left, _FactorExpression) and not isinstance(right, _FactorExpression):
-            for target, line in zip(self.targets, result._lines):
+            for target, line in zip(self.targets, result._lines, strict=True):
                 self._factor._mark_target_local_line(line, target, (target,))
         return result
 
@@ -543,7 +546,7 @@ class _ExpressionContext:
             prior_lines.append(
                 self._factor._mark_target_local_line(prior.lines.value, target, (close_line,))
             )
-        for target, close_line, prior in zip(self.targets, close._lines, prior_nodes):
+        for target, close_line, prior in zip(self.targets, close._lines, prior_nodes, strict=False):
             change = operators.Subtract(close_line, prior.lines.value)
             change_nodes.append(change)
             change_lines.append(
@@ -552,7 +555,7 @@ class _ExpressionContext:
                 )
             )
         for target, change, prior, change_line, prior_line in zip(
-            self.targets, change_nodes, prior_nodes, change_lines, prior_lines
+            self.targets, change_nodes, prior_nodes, change_lines, prior_lines, strict=False
         ):
             result = operators.Divide(change.lines.value, prior.lines.value)
             return_nodes.append(result)

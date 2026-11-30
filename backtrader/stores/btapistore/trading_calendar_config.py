@@ -24,9 +24,15 @@ def parse_direct_calendar_status(
     if not isinstance(ctp_routes, (tuple, list)):
         raise ValueError("calendar_ctp_routes_invalid")
     routes = tuple(ctp_routes)
-    if (not routes or any(type(route) is not str or not re.fullmatch(
-            r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", route) for route in routes)
-            or len(set(routes)) != len(routes) or not set(routes).issubset(configured_routes)):
+    if (
+        not routes
+        or any(
+            type(route) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", route)
+            for route in routes
+        )
+        or len(set(routes)) != len(routes)
+        or not set(routes).issubset(configured_routes)
+    ):
         raise ValueError("calendar_ctp_routes_invalid")
     if candidate.root_kind == "package_seed":
         # D67-01: an explicit in-package seed is a valid configuration only for

@@ -166,7 +166,10 @@ class ReplayMarketTickAdapter:
             or event.instrument != self._instrument
         ):
             raise ReplayMarketAdapterError("REPLAY_BINDING_MISMATCH")
-        if event.instrument.instrument_id != self._symbol and event.instrument.native_symbol != self._symbol:
+        if (
+            event.instrument.instrument_id != self._symbol
+            and event.instrument.native_symbol != self._symbol
+        ):
             raise ReplayMarketAdapterError("REPLAY_SYMBOL_MISMATCH")
         if self._last_sequence is not None and event.sequence != self._last_sequence + 1:
             raise ReplayMarketAdapterError("REPLAY_SEQUENCE_GAP")

@@ -15,8 +15,6 @@ from bt_api_py.futures_selection import (
     ProductRankingCoverage,
 )
 
-
-
 _COMPOSITE_SOURCE_ID = "backtrader.neutral-futures-eod-ranking.v1"
 
 
@@ -287,7 +285,8 @@ def aggregate_eod_ranking_snapshot(
                 if catalog_counts[row.instrument.instrument_id.casefold()] > 1
                 or catalog_identity_counts[
                     (row.instrument.venue, row.instrument.instrument_id.casefold())
-                ] > 1
+                ]
+                > 1
             )
         )
         exact_catalog = {
@@ -296,7 +295,8 @@ def aggregate_eod_ranking_snapshot(
             if catalog_counts[row.instrument.instrument_id.casefold()] == 1
             and catalog_identity_counts[
                 (row.instrument.venue, row.instrument.instrument_id.casefold())
-            ] == 1
+            ]
+            == 1
         }
         ranking_counts = Counter(row.instrument.instrument_id.casefold() for row in ranking_rows)
         duplicate_ranking = tuple(
@@ -304,18 +304,16 @@ def aggregate_eod_ranking_snapshot(
                 row.instrument.instrument_id
                 for row in ranking_rows
                 if ranking_counts[row.instrument.instrument_id.casefold()] > 1
-                or eod_identity_counts[
-                    (row.product.venue, row.instrument.instrument_id.casefold())
-                ] > 1
+                or eod_identity_counts[(row.product.venue, row.instrument.instrument_id.casefold())]
+                > 1
             )
         )
         exact_ranking = {
             row.instrument: row
             for row in ranking_rows
             if ranking_counts[row.instrument.instrument_id.casefold()] == 1
-            and eod_identity_counts[
-                (row.product.venue, row.instrument.instrument_id.casefold())
-            ] == 1
+            and eod_identity_counts[(row.product.venue, row.instrument.instrument_id.casefold())]
+            == 1
         }
         unmatched_source_rows = tuple(
             sorted(
@@ -337,10 +335,7 @@ def aggregate_eod_ranking_snapshot(
         }
         missing_ranking = tuple(
             sorted(
-                (
-                    instrument.instrument_id
-                    for instrument in expected_future - set(joined)
-                ),
+                (instrument.instrument_id for instrument in expected_future - set(joined)),
                 key=str.casefold,
             )
         )
@@ -364,9 +359,8 @@ def aggregate_eod_ranking_snapshot(
             for item in source_refs
             if item in source_by_ref and product.exchange_id in source_by_ref[item].venues
         )
-        source_coverage_complete = (
-            bool(sources_for_product)
-            and all(item.complete for item in sources_for_product)
+        source_coverage_complete = bool(sources_for_product) and all(
+            item.complete for item in sources_for_product
         )
         value_units_ok = bool(joined) and all(
             item.open_interest_unit is FuturesQuantityUnit.CONTRACTS
@@ -456,9 +450,9 @@ def aggregate_eod_ranking_snapshot(
         )
         source_day = (
             eod_snapshot.request.trading_day
-            if valid_source and all(
-                item.trading_day == eod_snapshot.request.trading_day
-                for item in sources_for_product
+            if valid_source
+            and all(
+                item.trading_day == eod_snapshot.request.trading_day for item in sources_for_product
             )
             else None
         )
@@ -469,9 +463,7 @@ def aggregate_eod_ranking_snapshot(
             and item.volume_semantics is FuturesVolumeSemantics.CUMULATIVE_TRADING_DAY
             for item in selected_metrics
         )
-        ranking_ids = tuple(
-            sorted(item.instrument_id for item in joined)
-        )
+        ranking_ids = tuple(sorted(item.instrument_id for item in joined))
         expected_ids = tuple(sorted(row.instrument.instrument_id for row in catalog_rows))
         selector_coverage.append(
             ProductRankingCoverage(
@@ -512,10 +504,7 @@ def aggregate_eod_ranking_snapshot(
     )
     if sources_with_times:
         available_at = max(
-            (
-                item.reported_update_at or item.retrieved_at
-                for item in sources_with_times
-            ),
+            (item.reported_update_at or item.retrieved_at for item in sources_with_times),
             key=lambda item: item.astimezone(timezone.utc),
         )
         retrieved_at = max(
@@ -546,18 +535,16 @@ def aggregate_eod_ranking_snapshot(
         retrieved_at=retrieved_at,
         catalog_source_id=catalog_source_id,
         catalog_snapshot_id=catalog_family.snapshot_ref or "",
-        catalog_sha256=(
-            catalog_family.records_digest
-            if catalog_family.records_digest
-            else ""
-        ),
+        catalog_sha256=(catalog_family.records_digest if catalog_family.records_digest else ""),
         catalog_available_at=catalog_available_at,
         catalog_retrieved_at=catalog_retrieved_at,
         coverage=tuple(selector_coverage),
         candidates=tuple(candidates),
     )
 
-    if lease_present and not validate_eod_snapshot_lease(market_snapshot_facade, market_snapshot, market_snapshot_lease):
+    if lease_present and not validate_eod_snapshot_lease(
+        market_snapshot_facade, market_snapshot, market_snapshot_lease
+    ):
         raise RankingAggregationError("MARKET_CATALOG_LEASE_EXPIRED")
 
     return RankingAggregationResult(

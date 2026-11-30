@@ -153,16 +153,12 @@ class SdkCorrelatedOrderAdapter:
                 )
                 if item.get("client_order_id") == reference_key
                 and item.get("correlation") is not None
-                and self._bindings.binding_matches(
-                    item, api=api, require_all_indexes=True
-                )
+                and self._bindings.binding_matches(item, api=api, require_all_indexes=True)
             ]
             if len(candidates) == 1:
                 binding = candidates[0]
         if not isinstance(binding, Mapping):
-            raise self._error_type(
-                "cancellation requires a Store-bound SDK order correlation"
-            )
+            raise self._error_type("cancellation requires a Store-bound SDK order correlation")
         correlation = binding.get("correlation")
         if type(correlation) is not command_types["OrderCorrelation"]:
             raise self._error_type("cancellation target has no exact SDK OrderCorrelation")
@@ -175,9 +171,7 @@ class SdkCorrelatedOrderAdapter:
         if correlation.exchange_name != venue or correlation.symbol != symbol:
             raise self._error_type("cancellation correlation differs from its Store binding")
         if sdk_exchange(symbol) != venue:
-            raise self._error_type(
-                "cancellation route no longer matches the Store symbol binding"
-            )
+            raise self._error_type("cancellation route no longer matches the Store symbol binding")
         if not self._bindings.binding_matches(
             binding,
             correlation=correlation,
@@ -187,9 +181,7 @@ class SdkCorrelatedOrderAdapter:
             states={"queued", "completed", "unknown"},
             require_all_indexes=True,
         ):
-            raise self._error_type(
-                "cancellation requires a submitted or unresolved SDK order"
-            )
+            raise self._error_type("cancellation requires a submitted or unresolved SDK order")
         account_id = configured_account_id(venue)
         from bt_api_py.correlated_command_dispatch import build_cancel_order_request
 
@@ -275,11 +267,7 @@ class SdkCorrelatedOrderAdapter:
         if operation == "submit":
             validate_approval_lease_command(command)
 
-        allowed_states = (
-            {"queued"}
-            if operation == "submit"
-            else {"queued", "completed", "unknown"}
-        )
+        allowed_states = {"queued"} if operation == "submit" else {"queued", "completed", "unknown"}
         entry = self._bindings.by_correlation(correlation)
         if entry is None or not self._bindings.binding_matches(
             entry,
@@ -382,9 +370,7 @@ class SdkCorrelatedOrderAdapter:
         if status == "rejected":
             reason_code = acknowledgement.reason_code
             response["error_code"] = (
-                reason_code
-                if type(reason_code) is str and reason_code
-                else "sdk_order_rejected"
+                reason_code if type(reason_code) is str and reason_code else "sdk_order_rejected"
             )
             response["error_msg"] = "SDK verified a definite order rejection"
 
@@ -399,9 +385,7 @@ class SdkCorrelatedOrderAdapter:
             acknowledgement=acknowledgement,
             status=status,
         ):
-            error = self._error_type(
-                "SDK order correlation changed after response verification"
-            )
+            error = self._error_type("SDK order correlation changed after response verification")
             error.execution_unknown = True
             error.code = "sdk_order_response_unverified"
             raise error
@@ -450,9 +434,7 @@ def prepare_store_order_correlation(store, order, *, error_type):
     if not store._sdk_mode:
         raise error_type("order correlation requires the bt_api_py unified facade")
     if store._execution_authorization is None:
-        raise error_type(
-            "correlated order writes require an explicitly injected SDK authorization"
-        )
+        raise error_type("correlated order writes require an explicitly injected SDK authorization")
     store._ensure_api_ready()
     api = store._api
     store._assert_write_route_identity(expected_api=api, require_live_route=True)
@@ -559,6 +541,4 @@ def _finish_lease(lease: Any, outcome: str) -> None:
     except Exception:
         from ...utils.log_message import get_logger
 
-        get_logger(__name__).warning(
-            "account-owner dispatch lease could not record its outcome"
-        )
+        get_logger(__name__).warning("account-owner dispatch lease could not record its outcome")

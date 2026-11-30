@@ -13,7 +13,6 @@ from __future__ import annotations
 import threading
 from typing import Any, Optional
 
-
 __all__ = [
     "ServiceExecutionGroupAdapter",
     "require_service_execution_group_adapter",
@@ -62,10 +61,7 @@ class ServiceExecutionGroupAdapter:
             raise _group_error("STRATEGY_TYPE_UNAVAILABLE") from None
         if not isinstance(strategy, Strategy):
             raise _group_error("INVALID_STRATEGY_INSTANCE")
-        if (
-            getattr(strategy, "broker", None) is not broker
-            or broker is not self._session._broker
-        ):
+        if getattr(strategy, "broker", None) is not broker or broker is not self._session._broker:
             raise _group_error("STRATEGY_BROKER_MISMATCH")
         params = getattr(strategy, "p", None)
         strategy_ref = getattr(params, "strategy_ref", None)
@@ -105,13 +101,9 @@ class ServiceExecutionGroupAdapter:
         limit_price: Any,
     ) -> Any:
         route = self._route_for(strategy, broker)
-        return self._rpc_client.roll_exit(
-            route, group_id, source_leg_id, limit_price
-        )
+        return self._rpc_client.roll_exit(route, group_id, source_leg_id, limit_price)
 
-    def query_roll_exit(
-        self, strategy: Any, broker: Any, action_id: str
-    ) -> Any:
+    def query_roll_exit(self, strategy: Any, broker: Any, action_id: str) -> Any:
         route = self._route_for(strategy, broker)
         return self._rpc_client.query_roll_exit(route, action_id)
 
@@ -136,9 +128,7 @@ class ServiceExecutionGroupAdapter:
         limit: int = 32,
     ) -> Any:
         route = self._route_for(strategy, broker)
-        return self._rpc_client.recover(
-            route, group_id, cursor, limit=limit
-        )
+        return self._rpc_client.recover(route, group_id, cursor, limit=limit)
 
     def _route_for(self, strategy: Any, broker: Any) -> Any:
         self._assert_active()
@@ -149,10 +139,7 @@ class ServiceExecutionGroupAdapter:
         _, key = bound
         if self._owners.get(key) is not strategy:
             raise _group_error("STRATEGY_GROUP_ROUTE_MISMATCH")
-        if (
-            getattr(strategy, "broker", None) is not broker
-            or broker is not self._session._broker
-        ):
+        if getattr(strategy, "broker", None) is not broker or broker is not self._session._broker:
             raise _group_error("STRATEGY_BROKER_MISMATCH")
         params = getattr(strategy, "p", None)
         if (

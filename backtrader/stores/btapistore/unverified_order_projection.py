@@ -57,11 +57,7 @@ def project_store_unverified_order_event(store, venue, event):
     client_id = event.get("client_order_id")
     if type(client_id) is not str or not client_id or client_id != client_id.strip():
         client_id = None
-    binding = (
-        store._sdk_execution_bindings.by_client_id(venue, client_id)
-        if client_id
-        else None
-    )
+    binding = store._sdk_execution_bindings.by_client_id(venue, client_id) if client_id else None
     if not isinstance(binding, Mapping):
         store._record_unverified_sdk_execution_event(venue, event)
         return None

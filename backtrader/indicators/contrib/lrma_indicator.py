@@ -124,7 +124,7 @@ class LRMAIndicator(Indicator):
 
             def terms():
                 running = 0
-                for x, y in zip(xs, ys):
+                for x, y in zip(xs, ys, strict=True):
                     difference = y - mean_y
                     check(difference)
                     value = (x - mean_x) * difference
@@ -136,7 +136,7 @@ class LRMAIndicator(Indicator):
             num = sum(terms())
             check(num)
         else:
-            num = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys))
+            num = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys, strict=True))
         den = sum((x - mean_x) ** 2 for x in xs)
         slope = num / den if den else 0.0
         if context is not None:
@@ -166,14 +166,10 @@ class ChangeOfVolatilityIndicator(Indicator):
         period = int(self.p.mperiod)
         momentum = self.data.close - self.data.close(-period)
         self._sma_long = SimpleMovingAverage(momentum, period=max(1, int(self.p.long)))
-        self._sma_short = SimpleMovingAverage(
-            momentum, period=max(1, int(self.p.short))
-        )
+        self._sma_short = SimpleMovingAverage(momentum, period=max(1, int(self.p.short)))
         self._std_long = StandardDeviation(momentum, period=max(1, int(self.p.long)))
         self._std_short = StandardDeviation(momentum, period=max(1, int(self.p.short)))
-        self.addminperiod(
-            int(self.p.mperiod) + max(int(self.p.short), int(self.p.long)) + 3
-        )
+        self.addminperiod(int(self.p.mperiod) + max(int(self.p.short), int(self.p.long)) + 3)
 
     def next(self):
         """Emit the short/long volatility ratio scaled to a percentage."""
@@ -207,8 +203,7 @@ class VininITrendLRMAIndicator(Indicator):
         price_line = resolve_price_line(self.data, self.p.ipc)
         self._lrma = LRMAIndicator(price_line, period=self.p.lrma_period)
         periods = [
-            int(self.p.length1 + idx * self.p.ma_step)
-            for idx in range(int(self.p.ma_count))
+            int(self.p.length1 + idx * self.p.ma_step) for idx in range(int(self.p.ma_count))
         ]
         ma_cls = resolve_ma_class(self.p.ma_method1)
         self._ma_lines = [ma_cls(self._lrma.lrma, period=max(1, p)) for p in periods]
@@ -228,17 +223,13 @@ class VininITrendLRMAIndicator(Indicator):
         }:
             for ma in self._ma_lines:
                 ma._clock = self.data
-        self.addminperiod(
-            int(self.p.lrma_period) + max(periods) + int(self.p.length2) + 5
-        )
+        self.addminperiod(int(self.p.lrma_period) + max(periods) + int(self.p.length2) + 5)
 
     def _raw_score(self, ago=0):
         """Return a fan score only when the requested history is complete."""
         lrma_value = float(self._lrma.lrma[-ago])
         ma_values = [float(ma_line[-ago]) for ma_line in self._ma_lines]
-        if not math.isfinite(lrma_value) or not all(
-            math.isfinite(value) for value in ma_values
-        ):
+        if not math.isfinite(lrma_value) or not all(math.isfinite(value) for value in ma_values):
             return float("nan")
 
         score = 0

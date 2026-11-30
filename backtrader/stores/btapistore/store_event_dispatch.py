@@ -89,9 +89,7 @@ def preflight_store_sdk_event_batch(
             or symbol not in store._subscribed_datanames
             or store._sdk_exchange(symbol) != venue
         ):
-            raise error_type(
-                "SDK event batch contains an event outside Store's subscribed routes"
-            )
+            raise error_type("SDK event batch contains an event outside Store's subscribed routes")
 
 
 def dispatch_store_sdk_event_locked(

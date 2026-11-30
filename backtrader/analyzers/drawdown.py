@@ -20,7 +20,12 @@ import math
 from ..analyzer import Analyzer, TimeFrameAnalyzerBase
 from ..mathsupport import is_finite_real
 from ..utils import AutoOrderedDict
-from ._strategy_scope import notified_value, portfolio_observation, record_result_gap, scoped_missing_input
+from ._strategy_scope import (
+    notified_value,
+    portfolio_observation,
+    record_result_gap,
+    scoped_missing_input,
+)
 
 __all__ = ["DrawDown", "TimeDrawDown"]
 

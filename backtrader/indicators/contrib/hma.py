@@ -78,10 +78,11 @@ class HMA(Indicator):
 
             def check(value):
                 reject_infinity(context, value, phase, operation=self.lines.hma)
+
         differences = []
         for end in range(self._period, self._window + 1):
-            full = values[end - self._period:end]
-            half = values[end - self._half:end]
+            full = values[end - self._period : end]
+            half = values[end - self._half : end]
             doubled = 2.0 * self._wma(half, check)
             if check is not None:
                 check(doubled)
@@ -97,7 +98,7 @@ class HMA(Indicator):
     def once(self, start, end):
         source, output = self.data.array, self.lines.hma.array
         for index in range(max(start, self._minperiod - 1), min(end, len(source), len(output))):
-            output[index] = self._calculate(source[index - self._window + 1:index + 1])
+            output[index] = self._calculate(source[index - self._window + 1 : index + 1])
 
 
 class OsHMAIndicator(Indicator):
@@ -132,7 +133,9 @@ class OsHMAIndicator(Indicator):
             from ...research.strict import reject_infinity
 
             phase = _factor_phase(context)
-        for index in range(max(start, self._minperiod - 1), min(end, len(fast), len(slow), len(output))):
+        for index in range(
+            max(start, self._minperiod - 1), min(end, len(fast), len(slow), len(output))
+        ):
             if context is not None:
                 reject_infinity(context, fast[index], phase, operation=self.lines.hist)
                 reject_infinity(context, slow[index], phase, operation=self.lines.hist)

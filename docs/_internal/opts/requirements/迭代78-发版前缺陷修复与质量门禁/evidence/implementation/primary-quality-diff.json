@@ -1,0 +1,1063 @@
+{
+  "method": "AST equality after removing only zip strict keywords and normalizing standalone string whitespace; zip semantics reviewed separately in quality phase3 ledger",
+  "format_or_reviewed_zip": [
+    {
+      "path": "backtrader/_cerebro/eventrun.py",
+      "sha256": "3c90bc2d8f7a1778def6693806aeadd3df2ba27bf9a0963588d6530eaa65ada4"
+    },
+    {
+      "path": "backtrader/_cerebro/execution.py",
+      "sha256": "df85c99ff9f318a4ccf339702a49580cf6938251f937cc874c98020856c2dc03"
+    },
+    {
+      "path": "backtrader/_cerebro/runnext.py",
+      "sha256": "b23b80579a95066ccf6e9f16d4f945ecfe43781d7f063c85e69edabbf76cac13"
+    },
+    {
+      "path": "backtrader/analyzers/calmar.py",
+      "sha256": "7e3f73b47571257a5c5f6f635f4a926342883706998de8b9b0a5e58e016063b2"
+    },
+    {
+      "path": "backtrader/analyzers/drawdown.py",
+      "sha256": "66645b893be805d99989bd25aa0013e5e2861f8c17bf2c7814fa5b62bcd73591"
+    },
+    {
+      "path": "backtrader/analyzers/leverage.py",
+      "sha256": "14906a794839a82db11bc6d54754e786da826f92d9ec298700b37494feff4807"
+    },
+    {
+      "path": "backtrader/analyzers/logreturnsrolling.py",
+      "sha256": "f1a34064e532901d56aff9d947cd39343ea24d61f6640bb03263dc71b24b51f5"
+    },
+    {
+      "path": "backtrader/analyzers/sharpe_ratio_stats.py",
+      "sha256": "6f570d7316b5e802d8c7787b672f6b86797ea06e13e056e1c12afd9b2ebfa692"
+    },
+    {
+      "path": "backtrader/analyzers/timereturn.py",
+      "sha256": "f04784fe19686297d9f3f535d19f5c7472fa49b8b0a772f1bb156c67d7e22906"
+    },
+    {
+      "path": "backtrader/analyzers/total_value.py",
+      "sha256": "2b458612044de41bbe47fcef0d1e9c4ede75b43d4676d4ef6d03eb2fb204ace7"
+    },
+    {
+      "path": "backtrader/analyzers/vwr.py",
+      "sha256": "13bf8e26a7540112418156cd3d3afe1cd8454ccf2c5aa4351020bef1a4362521"
+    },
+    {
+      "path": "backtrader/bokeh/__init__.py",
+      "sha256": "5b551984deb98be0bd7d6e16208f0c2d55a567f0214f559c0b73204afd68fd76"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/recorder.py",
+      "sha256": "7384212a9ece078eeecdd530452bc694949ed60264361eb39ec496206e716642"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "sha256": "ef5534e52c252e7b2a34102898a08f7dc8c17822637fb29260a3375a502e0acd"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+      "sha256": "9cedfcfe18353d00367239d320e8f805e4f610f64eed7832376745e2fd301971"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_strategy_ledger.py",
+      "sha256": "4cc423f4155b9521ef56b631af73fbe0a4660a6fd98c118a39236f8a53110ee1"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_workflows.py",
+      "sha256": "90125f502e26902a893506e03b9ea5691dd3228cdf179c4e14739b0d0503bb45"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/base_btapi_broker.py",
+      "sha256": "a9accc201485cd6519196a1d191e29fbc3fbf18681558ccc11348b4f3ff3ae69"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_recovery_attestation.py",
+      "sha256": "6e78cca1063e815363c98b520450d96aef2f2622df4f59552d264096a92a83ab"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_strategy_account_book.py",
+      "sha256": "a4664496be197d172c3c3043fd89458818e785b7e96d4adf2ccbd0ed4e4cd62c"
+    },
+    {
+      "path": "backtrader/brokers/matching/examples.py",
+      "sha256": "4d22568a8bbc1559c89ad51da12839c7ec583f1b60d09a328831bdb44ebb280c"
+    },
+    {
+      "path": "backtrader/commissions/option_premium.py",
+      "sha256": "bb454a53796dca433ceaf4d03d63593cfc5e3623ae9a576d39f60b7a932952f5"
+    },
+    {
+      "path": "backtrader/errors.py",
+      "sha256": "ee53d341c54beae4cdce0d07c1475da30b1a9c57d31cffcbc650b9846a1cc4b5"
+    },
+    {
+      "path": "backtrader/events.py",
+      "sha256": "2e50fb378559f6bbf3aaed8d4a11333f5affdc9b9600486b5df282186a5af5f7"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_cohort.py",
+      "sha256": "9991b1595c2fc5440c7da8698afbfc75c1567ab7495d28de07398c3e53242118"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_flags.py",
+      "sha256": "3e6c96a72dc5d27d2746895f31f927b596427b2f366ab0086e158208ff4f49d4"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+      "sha256": "50b8fdd5c874bae77952580f6fbc60cb786d48d2e80f31d3003e46f653318b62"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_time.py",
+      "sha256": "51f9d4bb56ceae28714a9c2ccf30c069ee0e3a762e7d4f192f88d48354f119b8"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_calendar_query_port.py",
+      "sha256": "583a0c9f4f0008930d3b4d12c7a1783143eefe05bb0bb9dd4c25937bb5c0a80b"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/gateway_market_adapter.py",
+      "sha256": "1c1c7b0e1ac7ba18137a58fe60180801f24d24a4fef7ebe82f71070308bdb18a"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_factor_source.py",
+      "sha256": "c813c5847c96656657beacb238eb977573c4208ecd43d4c7dbcdcd214de08bb7"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_tick_adapter.py",
+      "sha256": "0758a2da4feef7bf8c3111911a443a61366720fb07d564645a9301346834bcb6"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/replay_market_adapter.py",
+      "sha256": "af808eaa91d442ebb32c13f6faae2fc05253c59d0daf2dfc6a9b7e51475b0719"
+    },
+    {
+      "path": "backtrader/feeds/data_sources.py",
+      "sha256": "e488079e99c6c2e5ef52999652762e8b34e480a7f179b3d67bf37edc4b2c93a5"
+    },
+    {
+      "path": "backtrader/feeds/direct_btapi_feed.py",
+      "sha256": "735d5024399f73c513185a1d2b3d528dd5dd87235de3ff0b0d5cb527fff8fe82"
+    },
+    {
+      "path": "backtrader/feeds/gateway_btapi_feed.py",
+      "sha256": "471f662b45ffb04ebb3d34d1d3526e0901f946688ea40f83767c3221923ab8e5"
+    },
+    {
+      "path": "backtrader/futures/__init__.py",
+      "sha256": "3c85e00253a5573d7a79217a0d9c947d93754bb1322a259402cd0da465919ca0"
+    },
+    {
+      "path": "backtrader/futures/bundle.py",
+      "sha256": "a89502686d3f5b24e3290d108740c7badc38018db2ef86e0fd2640c9326cfeff"
+    },
+    {
+      "path": "backtrader/futures/calendar.py",
+      "sha256": "cfeb8c59c6bab9fc0b0fd115111cb6a68492fbcbe185c8e7bd40e5ad2781eefc"
+    },
+    {
+      "path": "backtrader/futures/expected_projection.py",
+      "sha256": "7273997d209e5625a685080872bacfb652f89632eac863f2dfd347d138ba95ac"
+    },
+    {
+      "path": "backtrader/futures/grid.py",
+      "sha256": "373e34cd48ad4ffe74107e167b298a501346a2d7135b51c094f8ae6afe262375"
+    },
+    {
+      "path": "backtrader/futures/ranking_projection.py",
+      "sha256": "36f8e9f466d329e8b1b6646cda993e0c92a58a01770370d89b614d8a491434c1"
+    },
+    {
+      "path": "backtrader/futures/rollover.py",
+      "sha256": "ff4eeabeb1a0b43c63e60074f2a83b41422d3a819946c8f38845155ef083d0fe"
+    },
+    {
+      "path": "backtrader/indicators/atr.py",
+      "sha256": "10d902f03f07c59f493c77d46fac388c7ec411235f09deebc3bd4e7a043c225a"
+    },
+    {
+      "path": "backtrader/indicators/bollinger.py",
+      "sha256": "db5126c2ef59c23ab81ede8c867ee1388f91a0e4f309238859f437759465752b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/adx_cross_hull_style_indicator.py",
+      "sha256": "8fe56544f814100f1aebd9fb3599d450a552680ee752c1eed26f6c693f7759fa"
+    },
+    {
+      "path": "backtrader/indicators/contrib/asimmetric_stoch_nr_indicator.py",
+      "sha256": "f1b9b55d2b828e1583ca277170c17fa0990ecbb7d6fbd43efb9a879ca200925b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/atr_normalize_histogram.py",
+      "sha256": "6c3feb958999d3fff5cd207627ae174e6fb720f22dc26918ce11c68a3863ac34"
+    },
+    {
+      "path": "backtrader/indicators/contrib/average_change_candle.py",
+      "sha256": "c2d683154de36d44e7ac80132a644dc32db52e08a2342b662f763eb76731157b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bb_squeeze_indicator.py",
+      "sha256": "5c43de0d3cf52a50b2079026522d45e6b73ff14d941adacaaf49572f6b8a4b2a"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+      "sha256": "063379e691b5df0c0d0a8c6bb576513bbe8165bdbe7fa607ed99224f21ce94af"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brake_parb_indicator.py",
+      "sha256": "3548ab1f7e630ae034d15b057c703caffedb37aca9521c0b9d08e398f5ceee61"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_hma.py",
+      "sha256": "57cc9378bc8e6e51cad9b2b860f4d846ed6851d6f281fd0f1c8aaceda43bbe3b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_step_xccx_indicator.py",
+      "sha256": "59ed31f4b96b9adc33ec2dc3e9d903155db066fe364b4009c33bca4ccfce54d2"
+    },
+    {
+      "path": "backtrader/indicators/contrib/digital_macd.py",
+      "sha256": "5cae429db51ceb48644e49de6ef3e052bc7bc4067ddc1bb4abfff7f6425cbed5"
+    },
+    {
+      "path": "backtrader/indicators/contrib/donchian_channels_system.py",
+      "sha256": "59092c35ce9d38e5cf168894fec26e174f5c7734b8409c0b22a4e7fc1e9d661c"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ef_distance_indicator.py",
+      "sha256": "7a5f3c94738453da8f77755776f7c1722a13537762a6c1abacf59bcbd1f18510"
+    },
+    {
+      "path": "backtrader/indicators/contrib/hma.py",
+      "sha256": "e83a0a920665ca18ff115cb107406195d8e1feaf4c4b01a42615b256f8be99de"
+    },
+    {
+      "path": "backtrader/indicators/contrib/j_brain_trend1_sig_indicator.py",
+      "sha256": "eded642234e281a0dd68b91caa57ef840ff8f6ae9f6c87f3d9812055b0bbc3b6"
+    },
+    {
+      "path": "backtrader/indicators/contrib/karacatica_indicator.py",
+      "sha256": "0cb4132b12627a50b2117301c7c1ba78a10701d6ef0b7eb0a665c757e5ae1958"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kdj_indicator.py",
+      "sha256": "a04d52f8fceeda7163b984e103b4a8fd8e6ffef93f54450421bddec9e2be5a6b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+      "sha256": "ea60beb9351a6232171bb4cddccc095f4d70d47a4aa8d6639aadd5fa2471e92a"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_rdp_indicator.py",
+      "sha256": "6833abfe6a819d72e71576b0ee4f3f5e922a3dfacfad55b814f4f96a7db84165"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_roc_indicator.py",
+      "sha256": "a19b23a1d8a9cd37912710c7768db15a906d72f13cc4defe8dc24c1be4a6b8db"
+    },
+    {
+      "path": "backtrader/indicators/contrib/lrma_indicator.py",
+      "sha256": "150c4085208e7ba36bd40f240a68c61340578b9bf9c488e1a527c38175376af4"
+    },
+    {
+      "path": "backtrader/indicators/contrib/lsma_angle_indicator.py",
+      "sha256": "380df4c83643fbb354c3c5ce02acc8aa50e6b67f1a2bfbfe6a3cfce06d00a2c6"
+    },
+    {
+      "path": "backtrader/indicators/contrib/moving_average_fn_indicator.py",
+      "sha256": "9ef07ad948dd8cd485af13984bf6b0d7a5e2b6bf1c02503844d7f183feee0b32"
+    },
+    {
+      "path": "backtrader/indicators/contrib/mt5_stochastic_close_close.py",
+      "sha256": "15033374ccbec74ae4683574d9b8dfdb083f1912f24631b6130f1c943ae0785b"
+    },
+    {
+      "path": "backtrader/indicators/contrib/raw_close_close_stochastic.py",
+      "sha256": "892ed0c1eb28712bc6cb4cc53d3150a33a0ebb2de644ecda94658ef466cbef28"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+      "sha256": "41fefda2872ccf42db09837d4905bf31feabef1a265ed45e7f4ef2411d06861f"
+    },
+    {
+      "path": "backtrader/indicators/contrib/safe_adx.py",
+      "sha256": "4b126f03a2168cb879617c686e623f4ed7cc16ad45550fe9ea9cbf9f0f358133"
+    },
+    {
+      "path": "backtrader/indicators/contrib/shared_strategy_indicators.py",
+      "sha256": "dc070fac7629c20c43c678324c085e9c41957bc24c3296077a3cf8e7ce68bfb5"
+    },
+    {
+      "path": "backtrader/indicators/contrib/sliding_range_color.py",
+      "sha256": "cffa15bc577e749b9446c4544958bb9901491bea85ee6b3d404238a283c8d88d"
+    },
+    {
+      "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+      "sha256": "7cc76bf306b9e891ae293a75aecb66f9dd8ea782bfe2d97f928d034a1b390e2d"
+    },
+    {
+      "path": "backtrader/indicators/contrib/three_candles_indicator.py",
+      "sha256": "673375e18b0b0b80b539be7eacdc5994ee0dee60693b4295638772935f1994e9"
+    },
+    {
+      "path": "backtrader/indicators/contrib/two_pb_ideal_xosma_indicator.py",
+      "sha256": "26708e063f1a1a7216e48f4d88739e46f151e29818b7894d0113fc0eaf2d5057"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ultra_wpr_indicator.py",
+      "sha256": "ac55a4029683011c172104b0ea67730b07745c7d11c8495d9830ac53000caef2"
+    },
+    {
+      "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+      "sha256": "33b33a57002e8c827df6e62a9f9d4b5d4c5dd72ff3b4785085a53318496a042d"
+    },
+    {
+      "path": "backtrader/indicators/contrib/x_fisher_indicator.py",
+      "sha256": "b524f73cd8430463aa3c98b6e26b32ce334c73d6354945cbb04ecd3f8266e4df"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xcci_histogram_vol_direct_indicator.py",
+      "sha256": "dcdb709c37252d7a64654b07e3ebd4f27fe655ab9eb2fe192838d59f7d752b3c"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xmacd_indicator.py",
+      "sha256": "f1a29a4a39bc54e15e1008f77931f59da4e194faa28f5bdeff6a6382b948f2e9"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_histogram_vol_indicator.py",
+      "sha256": "a30698c9d35eca63ec1206daafd2fd21ee42246e61cff45b2940995627076280"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrvi_indicator.py",
+      "sha256": "ae1914dddbb37b8eea1e359d7c432e0b3fcc5fbadf3eb545fe7e27cdf2874716"
+    },
+    {
+      "path": "backtrader/indicators/priceoscillator.py",
+      "sha256": "abcaf377e90e2cacd8ad7814c733ff1df8d2e5231e8daaf36301e67e0efc14dd"
+    },
+    {
+      "path": "backtrader/indicators/sma.py",
+      "sha256": "7783c3963101ba085039206ce595e20d1f86596fb145de57d750f1bbedc2125c"
+    },
+    {
+      "path": "backtrader/indicators/tsi.py",
+      "sha256": "e8a73f085186a268cc5e3163ec0d15880139e3c45981469a469f0e1834a73140"
+    },
+    {
+      "path": "backtrader/indicators/williams.py",
+      "sha256": "f04d03781da6d0aa2f72e40cbd39fbd17f6b0967da35d721c56ce02b4ea53b5a"
+    },
+    {
+      "path": "backtrader/linebuffer.py",
+      "sha256": "3132f91ec23dffd2488a9bc768cb098dff1f18a13a4e0cefeb5414c863b9a73a"
+    },
+    {
+      "path": "backtrader/lineiterator.py",
+      "sha256": "09234ab358d1af5a63421a811bb48c54fc9b9c41b1da42264f064df385d6b756"
+    },
+    {
+      "path": "backtrader/lineroot.py",
+      "sha256": "311792a7d7b13b33b7d8441320d09b7211da3c346fdfd37655c9a5cc0a8a3c5c"
+    },
+    {
+      "path": "backtrader/lineseries.py",
+      "sha256": "6d9c83428db0ebaf1ad3047767e9a452fc620d5e6a275a630d4d534bbe79213b"
+    },
+    {
+      "path": "backtrader/notifications/channels.py",
+      "sha256": "f28ff6cf2d5f081e06fa744ee2865b4a4c3ad10ae966e2b0d07d3c05ffb9143a"
+    },
+    {
+      "path": "backtrader/notifications/security.py",
+      "sha256": "cd739490e2b3470d7662afe4aa5c229ea29b8175e11b0c16cc431440b29f96e5"
+    },
+    {
+      "path": "backtrader/notifications/session.py",
+      "sha256": "2c30986eee5c12cc244b30d7a402ed98222258e47155d0a86f6166dba4a772fb"
+    },
+    {
+      "path": "backtrader/order.py",
+      "sha256": "05293559cdbdcae7c25f88421484d3c38ad1b7de7171bedf878d328b5973172a"
+    },
+    {
+      "path": "backtrader/plot/locator.py",
+      "sha256": "698c1c802c7e0def2660fe864088f324a2ac362b4f9090f7e93d92bafaa73649"
+    },
+    {
+      "path": "backtrader/position.py",
+      "sha256": "00a0367510fb279535c1a862991a81763df9d6ef0983e2682a2ea96fc61f02fb"
+    },
+    {
+      "path": "backtrader/reports/charts.py",
+      "sha256": "2f64be98fb71b49d49f5c4742808e3213db1ebc534b4e9fba352e1cd5057aaba"
+    },
+    {
+      "path": "backtrader/research/_expression.py",
+      "sha256": "da93cecc225b9fe61e1abc5283ebcca0a7b7db6fc343514187541ce66b7779c3"
+    },
+    {
+      "path": "backtrader/research/_helpers.py",
+      "sha256": "9913f7179bee4e6c3bc3425db3ad5eccc0a59f5991a7a9bbe678dfaac89a6a5e"
+    },
+    {
+      "path": "backtrader/research/align.py",
+      "sha256": "3869b0dd773d7d7d841f8b1a32ea1458cdf4979de4cec97c4e7fa3b7d82cb6fe"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha001.py",
+      "sha256": "0a36d4704e70660b690044d4da41d55c5f341ad571bf320ab6f853801a824b0b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha002.py",
+      "sha256": "2bb5bd6f81c548f1f129fc857ae1a69104a6badc4c3be2fc9af157f86d71e152"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha003.py",
+      "sha256": "44c7bce300b3d2b3f70bb79ea3edb48a689a55c6c3fe7acff212d798b29e1695"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha004.py",
+      "sha256": "d23facd1bc4e928118d0277414b882b883cf8e00bfeaf3dc8d669a765b70b028"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha005.py",
+      "sha256": "77a53726f8dd11e19dd5f8fee18ba3aaa95f5e2ae0be6bbda3fc6128f67e40ed"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha006.py",
+      "sha256": "1de392debcdd21453eb187b817da7bf1049641ac911f75893f60788eeda37125"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha007.py",
+      "sha256": "2f5b1e4d41472f0f25114f86f61582c21d8ce56bb69db9995bb8a89c9a7cdc40"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha008.py",
+      "sha256": "5f626442292a9616e08f4733a576dc800a4e3297d0574747d7fa63d103f8c4f2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha009.py",
+      "sha256": "fbf42048e8c5e4539830af55c99762c6aec2a70ac1c7f9c720a72d4379acf12a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha010.py",
+      "sha256": "7346f70d8869b7d439619b6c9c1c32a06988f31a0eeb8e63ed5caedcd8b64b0d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha011.py",
+      "sha256": "dcc780de9ac784c5008c31293ff9ae9e9401244623eac7473ed650f3807e0f05"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha012.py",
+      "sha256": "f0dfff01abc2c7f377c2feccf1c97fec164dc0d2625308c2077d16286d305868"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha013.py",
+      "sha256": "d13817f570bf4f4821f5076a23f97eba970d41b53d56619409f4a14611652076"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha014.py",
+      "sha256": "b3e48dd2d50df70b0ceb76e7b4e752cdf250e989ea88ed937693c175635ff9a6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha015.py",
+      "sha256": "766d6be704e94efe0eee7c9705ac82813de3f975abd07173151647a542e3b070"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha016.py",
+      "sha256": "8ca00b70604f5a55b408e3bff40e8c561dbcace39ac975ac3ce8c76be10c40ee"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha017.py",
+      "sha256": "acdf4277a5c12dc6b9f6b7008a2f0ee507762901b3392fbf3806c4cf81c2982b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha018.py",
+      "sha256": "e24241dfae82cb9bd1a1c9a79f753d7efcd9acacc7e6eff26fa0eb48b69772c6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha019.py",
+      "sha256": "d70c2268255fdd6777a7563d21f90b6a1dc3cd69e2916d7054b8dfcda2acd699"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha020.py",
+      "sha256": "829547c46d72ad8f5da13aae6eef0281ba405ef7b80f5ce474a92bf06529b5d7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha021.py",
+      "sha256": "4242d2abb5d05e3d75b108ad5ff73395334ab345d30ec15dd91c0eec4f133dc3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha022.py",
+      "sha256": "ed6b0fb0b83e3a9623dad9937dd48de81239cbcb8f9df02c08ba88de1585152e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha023.py",
+      "sha256": "c1c519e5a11b5f501bbc0c528031940691907c9d1e36d1d212cd9773cb6b1e86"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha024.py",
+      "sha256": "d838f1cb169ef0dd87ae2678aa8f65cbe57f27b38596efb4ebf9c2f50e9335dc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha025.py",
+      "sha256": "54a2285846c3a153c7c273651a38a867938b4e58c260901d1adabdcacf36d46e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha026.py",
+      "sha256": "46f8315cc1b07d97d957c03b32dd6b543e4304db8562893855c959bb44018154"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha027.py",
+      "sha256": "28e37b5859c7b7ba706f2db27a6b385c04e98df1f9bc8c71c142be921f3a4551"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha028.py",
+      "sha256": "a94fc427d59dadced57b82350abe0cc3df52e8d232f7b9d538c1f58968881279"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha029.py",
+      "sha256": "418d57b8293ced8949c299934c1f1372440a9adb904e3f7ca4ad5b93f2f8b07e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha030.py",
+      "sha256": "e25555217279e30f12e0a0b1b07646ae100be248f380097181cd9165082ba11c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha031.py",
+      "sha256": "74328b5517f7d19e04647878b15ebbf0bc1ea410e783ebd896ac5ee4cd669992"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha032.py",
+      "sha256": "4f0ee6066d4ab9b83409f8caf62cc372586509e3486cdcb64440dd1c91f433bb"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha033.py",
+      "sha256": "790821a970be2f8e98c65c4644dfe016ebd834dca3831009c5c7284dd8368fc0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha034.py",
+      "sha256": "511181fa11c75eefd5a6fc0d6f2770b0f04502f848842a05755d9ee8672c60f7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha035.py",
+      "sha256": "5eeb92c378d83708fee761c7d792bc67c3c9cd297273a37881bf631af7d53545"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha036.py",
+      "sha256": "fa10fc6880820d4784db669b4a3af8e65323f01b099d3568f0e1a76fb545c6f0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha037.py",
+      "sha256": "8e0bafb5ab69a16fc62f88a7b33a7a4e7953ecac46310df8c2277cdaa426cbad"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha038.py",
+      "sha256": "d6fc53e2371e958994a3a04416614b72a496dedad1b945e54ad4a93411453a7e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha039.py",
+      "sha256": "322a51e01247062804887b3a708b15bc7e577d5e38d9b29c13273b3de4ed13bc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha040.py",
+      "sha256": "67f2052aa575036d755ae21717b023f4c83bc0b0baa3ea008536caa30534ed1d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha041.py",
+      "sha256": "fdb5e5f045aae2e8b285fb6fa7afed86b9f8d2403ef14a0ec2e37814d24a8704"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha042.py",
+      "sha256": "e4b054750aacd2dcdcf21815e93d381540683e2d37c3d996a9725337702e66cd"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha043.py",
+      "sha256": "f0dbd6c79aaa8fa34f41e70b34690f12d43eeb9ecec49937db699c1310f8ca76"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha044.py",
+      "sha256": "80da140cbc89e0236dbe36e0b3477bc6d17ba29a22fd8a176f491d828a957093"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha045.py",
+      "sha256": "05c0426749f313373346e9ca5633300fddcf3bf7e3a3040f226770a80887ac42"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha046.py",
+      "sha256": "19348cbf9fd43ea9ed2921fbe4465562ec3608aa96fbfcbb782d8d5ec5fe6ab7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha047.py",
+      "sha256": "1fd647c91f20621bea071db373aec3a472b4f830a3c8b07d3e8dd02e73ddf862"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha048.py",
+      "sha256": "4d6c166347227e39cd5af086cf15cbb535f96037e1e9306d539379ea4da131ac"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha049.py",
+      "sha256": "83bf91617f8aa7850193bafd4b294f5031ef4452abeee3bf43bb2a4f9c3d5c9f"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha050.py",
+      "sha256": "48304c33557b5f1cc36c94786c346e2df9257869a060346851b879e6daef6e6b"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha051.py",
+      "sha256": "475511c4cc5217f8a9788322be6d89bd6ec4955a76f09c742b85e75d0b76005d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha052.py",
+      "sha256": "4c728edf229f8b2bec6dc69a4b4b1ea2765b03fecd69997fd8495e8b4887b810"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha053.py",
+      "sha256": "5c8cf344ec924a4c2af281b6b01aa380fb0aab48aa9656c3938c6e5312f9b6be"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha054.py",
+      "sha256": "ea0815d78e0929c2a294a786177df250e91f5a23a3b7b8d413e8bd7b8961ddd2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha055.py",
+      "sha256": "c459e245e7bdcae4a192416ff48aa89408c4a103b7460a0c43e938f574a6d8bf"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha056.py",
+      "sha256": "bcfeef047497754d93fb7ddda190831b2fa657a1e8a54271534f7488cccff07d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha057.py",
+      "sha256": "1f881744ba5eb56448552c5043017d4a23b95fcf3b3524cc92ea7d878dd80393"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha058.py",
+      "sha256": "9e9886ff9cbc812a51e28f30dd5d6d80a625e33d1cee88ea3737e086e7cc68b7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha059.py",
+      "sha256": "aae348e3ba5367156cf2497c58343a361931bc9ce0c0cd8d3cc9673aba9853df"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha060.py",
+      "sha256": "4ac706dea9d2adca8ad803296861cf2f458b013e0ffc0b0ee99f31c84bd9ea36"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha061.py",
+      "sha256": "08dacc1a7a0a27f023ef34f94f10253176a37103ca24aabcd9a3e172e5caad57"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha062.py",
+      "sha256": "4928264c6bbfebc292077d5685ede7191ec4d42cddea78c18620da2849fe7b6a"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha063.py",
+      "sha256": "e5c9a2a6fcfa1af6fd142d0a27671259f12300d7b8ac2b74822d212ce81c8b85"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha064.py",
+      "sha256": "a95c4a429b655b297b6a406bbc22b03679d0b1ab7e1317e16b7723d757e369c8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha065.py",
+      "sha256": "4ef37a1022b488258cb7f700d7ba3ce48776dd2962dc94c008b730a029d53f9f"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha066.py",
+      "sha256": "abb2945d7104295c145ff706e5da8a3f41679956336f731289cb4aa4e2a0f361"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha067.py",
+      "sha256": "484f91f2d033f26c6a9c88be086e1186a604696e531ebd58846bf8e2d8cfb1a9"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha068.py",
+      "sha256": "8884f688ef17952262cc5562fd84afbe16268746df7aa3e547ed033adb9bedf2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha069.py",
+      "sha256": "e5ed7c31e27e160b16421d79c2da397126fc2152eeed51a9f72f1850eb41b2c7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha070.py",
+      "sha256": "c3be55cf272df7347c1ea31c76a55df505e0018a21aea50451261b93031763c0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha071.py",
+      "sha256": "24df318d6ba181a31550ffe05daefe0ae0d7f6618d2b80e7c7d674847a2bade2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha072.py",
+      "sha256": "19ecb0fcc1d7237004217ebe11d33cb3aa12f334dbb82cb2f55108719db1b8b3"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha073.py",
+      "sha256": "9bb70292d9b8e45d20f8b2d0a28eb4a14d7c9cddcca4d4adfa01c9d1d9424502"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha074.py",
+      "sha256": "79fd8a4d54b1e58d33f59366e05190ebb512f5fc289e532cd7810bb89862ceb7"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha075.py",
+      "sha256": "0bdce8aa8633f2277913a79410de62b12a1049c552552c50c80a757b04ff703e"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha076.py",
+      "sha256": "776dbf687c88f4ed0619c66363af5a9206ddb0913de0b3e441d19b44df6b5840"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha077.py",
+      "sha256": "d8ff71b6272b4a2b4790606553a4ae5f49d5964ce51d1a4475b11469f078e8af"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha078.py",
+      "sha256": "c425f95f1ed92027e142035fc2eb72a7c8447215fe7457ecf4f71656ef6498f4"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha079.py",
+      "sha256": "81c155d691427b0c773dea418b18c165e630f31cdc020962d6fea5dda63be7d9"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha080.py",
+      "sha256": "878a6984c7e6dcaeee56399760815006c8099b176370729d5777eafc98bac4ac"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha081.py",
+      "sha256": "50bc9a2f0c4dd01e87ce400642a7ea706b55b508287099a81e90dec08be3e839"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha082.py",
+      "sha256": "b6d1e9eb462c7cde3f73aa20f61a153ca9f66b090955d20d274af42548e43fe0"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha083.py",
+      "sha256": "b1559ce9e21aa579a4b40a536ebd4c140157d37ebf0dbad4cf917a732b93e61d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha084.py",
+      "sha256": "5e987ef9eed063b372c931367bdccb316aaaaa39f97d84a37d984928e0dca0e2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha085.py",
+      "sha256": "6c7a533eaf9d70d2da741a95d556a191b9534c571d9807a3177ca9766c98a9d2"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha086.py",
+      "sha256": "27572408776c1841ea61f19157792b1e563a6094c479e6830460ee00bcb5b6db"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha087.py",
+      "sha256": "d170f16791dee4eef022d85d1530c28db52d733931d261b09442572ebbebfa6c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha088.py",
+      "sha256": "f1e68ed4617364d587711d9bcf05d6f60d98c9d02cf28339ec58823c5ef3b6af"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha089.py",
+      "sha256": "e4e776f7d6aaab273dc4e2d22ae229d56ff0bf2f686d4c342440c209b4e29bbc"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha090.py",
+      "sha256": "6ee711a216b700ef7aa48bcd9503561ac010f8afb6fc8606a0c7f5e5a18ad311"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha091.py",
+      "sha256": "8dc61a1b91e3ffc5c80758f6937a77b63492f059772cf53830ae32626a692d6c"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha092.py",
+      "sha256": "addc63565ce77f3f7b9d2c5071dc77a4f02ad1d21eabb42c05e771dbe18c69b8"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha093.py",
+      "sha256": "91d2876eedba8d09870de459efabef436ef8d699548f630bf76348371b7b03a9"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha094.py",
+      "sha256": "228b1a40e297ae58e9ee2358d55db29ae9909510af166915df7f99c807493784"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha095.py",
+      "sha256": "c852d04ac9ca4d8160f00628ca3c0557fa8f0fa48578262d7ccc46abb4e22da6"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha096.py",
+      "sha256": "83505da3b70277be984710d8b356b2be72346e848125fdf9187cb0510e0dda7f"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha097.py",
+      "sha256": "5b56b9423372cd3b8cda547d31f1ca87ca5931a6ae99746749c427b6fa08967d"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha098.py",
+      "sha256": "2ffa9496849f3aea4903aa73dfb7310d48a6d903caf9e42798b0960bd5d89236"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha099.py",
+      "sha256": "b0862c36c64908498f518de529678ed57c8bdcee0b2dd1be60641a5ea5beebb9"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha100.py",
+      "sha256": "8781b8ab9c65f86ea5dc97c32c8d6688cf35019857b45fb123ed4aadeeda7aa1"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha101.py",
+      "sha256": "ffe67d1c5f7501b1824b9fe454071748e7e9dea0451e019a3eea461eb327d8f9"
+    },
+    {
+      "path": "backtrader/research/fincore_adapter.py",
+      "sha256": "e67edb728740303a72663f0e813d32fbadc1536bc4d8c401198893561b4a4fa4"
+    },
+    {
+      "path": "backtrader/research/live_capacity.py",
+      "sha256": "d6f19141eb9a722dc6f1a13e5a6a3a06914cf5af896306a522f72d2371cfbac9"
+    },
+    {
+      "path": "backtrader/research/operators.py",
+      "sha256": "0995fe1afb70f9b790344d02e37eff22c311ccb71ea2bab44a19b22558ca1236"
+    },
+    {
+      "path": "backtrader/research/sink.py",
+      "sha256": "b4d029e3eea5a114fc6c9e815094009e341581fa50c4dffdd60f24f671d144b2"
+    },
+    {
+      "path": "backtrader/research/strict.py",
+      "sha256": "f3b9b7a4f2edb54d9d5668b283908acfd55cf16544c0a878f959062eabe3b083"
+    },
+    {
+      "path": "backtrader/sizer.py",
+      "sha256": "0d7da5be80a417ce820a367915178eb8b0c7cee04fd1a274a645233c0c7a4d6c"
+    },
+    {
+      "path": "backtrader/sizers/fixedsize.py",
+      "sha256": "76b1bfbcf26cf234d126d75d2c811a1d4319f4497abdf44c3b912f235eb268ab"
+    },
+    {
+      "path": "backtrader/stores/btapistore/__init__.py",
+      "sha256": "04a3b354d1b6f47d14bf3ad8e68e5a4b8b0aaca8403b68f433a8bf3f8a5e3030"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_balance_projection.py",
+      "sha256": "08fcc9dc5becd15d49361da015020bcfa36364ebaded01f6205625d0cb41bfa8"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_projection.py",
+      "sha256": "de521f4a90ed749d93bc21f621dcad8a0cfd30a9c55d11a9989e2795c9d549a5"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_subscription.py",
+      "sha256": "0978273b0af3cb6ce4e6fac9f3893f25f8141af3c5db461b0243bdd4f076db26"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_contract_metadata.py",
+      "sha256": "a8a60c08c3213a20fad633182a315bb9c2a3298b5b4da359b0fc7fd599e870d4"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_reads.py",
+      "sha256": "f94260e0a9b56ab451e5b481739e6c232b2f78010da17b501b21385efe3f233d"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_risk.py",
+      "sha256": "a0ef4e4c117b79c8aed32a2d06d82a8a4c6a41fedc66ebdcecca3247c7e38adc"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_bootstrap.py",
+      "sha256": "e6acff0603f4b5beccde4f2ad7126f67712522ed9f653e7df3793d48e7cf5d49"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_binding_registry.py",
+      "sha256": "29c7e85f846400fc12b4b4edf78b7ba7d8c8a602ae23d0da666bdbf8d292beec"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_helpers.py",
+      "sha256": "9b5969524d49f2085e3a6bde061bc97eca63074226c01e6886c55189a706e261"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_lifecycle.py",
+      "sha256": "1f060d2bef1f899307dbf8f891c56836f330be5eb09792dcd719264142b1b079"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_market.py",
+      "sha256": "1203734edb76bd485c640d261baa2229303b80da55f0e44a05f0ef487aabc18a"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_security.py",
+      "sha256": "ab49f1cde1ed15ae9d52b32e913cef0d5b15904cd652fc0f1d156411bd94ad45"
+    },
+    {
+      "path": "backtrader/stores/btapistore/account_risk_state.py",
+      "sha256": "1deb8b72f54b614b2f95f7345763daa920ec59f3ad8510095a7627d42ac11172"
+    },
+    {
+      "path": "backtrader/stores/btapistore/bounded_metadata_probe.py",
+      "sha256": "3d6e1468cb3447ba78fce9a7f2fdfa1ad5e1b58d00d19e7e3fb0391e6f86bfa9"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapi_composition.py",
+      "sha256": "d261816c2185d7976a192a2d68cbc758a8ba15d192aa77aaa6c5ea15b904e67e"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapistore.py",
+      "sha256": "31ba8487910a348664f2c444f3016cd42eb6106abf628074c565495b7ec3331e"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "sha256": "63e783cc098b271b6263d955c31579ca1b4d5d063e84c41f7d34bdba82c7d54c"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_instrument_status.py",
+      "sha256": "539e18e584b7e26d4f21b8fdc3a1f920e2115e3f09173320b5cc6bfe5db38cfb"
+    },
+    {
+      "path": "backtrader/stores/btapistore/order_request_projection.py",
+      "sha256": "8d4151063da2ec1853aac1634c5ba3056ea1227c080dee973a1fcbeeb481423b"
+    },
+    {
+      "path": "backtrader/stores/btapistore/reconciliation_projection.py",
+      "sha256": "c045288818ac6f9f7f71e06f9b4f0f0259cd5375404bd1557e9e8ea1944e6e5f"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_command_runtime.py",
+      "sha256": "b6560e13034924f60a9a29cf6c74274c0552f0e9a03f3a698d8a65ba3409892d"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_correlated_order_adapter.py",
+      "sha256": "58d981618c3947de9ea920e5dde855901505a43885297b2bd7a1b1c2cd700a21"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_reconciliation_adapter.py",
+      "sha256": "e9e0b40e2489ddbbea6029fbc39e15d37e71fa5208fd2f9ffe85d9c0803ed706"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_execution_group.py",
+      "sha256": "5acee9fc59a9c2bf6ad95041a1654daa50bb582decd3ddcfe93c309996e8546f"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_read_proxy.py",
+      "sha256": "91b3b7432ddc5edae174a7b24889f6fd5fed67806caddee001555aeeb8d8169d"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_batch.py",
+      "sha256": "4eb66972c8b61711e4fec6815efe800fe980fd5ce49c7e375424c001d7ffbeac"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_dispatch.py",
+      "sha256": "6c949ae0fb18ee81e8f6613ce50b37b81a9c7fe6b9d57a868028c686b5f7b8ea"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_lifecycle.py",
+      "sha256": "ef93eeda861471a3605b16cbea416ad04df9ec9024b2f41eb3f51f2537bce1c2"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_route_policy.py",
+      "sha256": "140a4f1f6bbffb437e106050c06bf9d5a7263bc431bfd1e23a6d5eea903d0917"
+    },
+    {
+      "path": "backtrader/stores/btapistore/trading_calendar_config.py",
+      "sha256": "fb214cb99a80f7abd926c689e7c7f92d93b6abb05156ca5e91d899e95b6208ee"
+    },
+    {
+      "path": "backtrader/stores/btapistore/unverified_order_projection.py",
+      "sha256": "93f9df11c05e3a01132ea9ad44ba7cf8d3cd95188cbab3d88505531b772d65e4"
+    },
+    {
+      "path": "backtrader/stores/direct_btapi_store.py",
+      "sha256": "f7bb0009ef6dae5d703862734bd1d66e95ca1d9abf2ccb8529d24e6dcbb54714"
+    },
+    {
+      "path": "backtrader/stores/gateway_btapi_store.py",
+      "sha256": "eb1d7d44ef1634bb93a4cb9bedfc8c1a03fddf80445cc35324a5563502f30fd0"
+    },
+    {
+      "path": "backtrader/stores/mixstore.py",
+      "sha256": "1fbb3f05861586f87bb35c0b18b7a72c0d40ee7b0a4f1675b47a9849190c7779"
+    },
+    {
+      "path": "backtrader/stores/tickstore.py",
+      "sha256": "3073b60b7eb8121b916546a525774dbb90ce6d411874db23cf2af2e3b2b1508c"
+    },
+    {
+      "path": "backtrader/talib.py",
+      "sha256": "d065fd673cd57d63071ec95bcfcb409e9c245a88a7b3b292005e3cce2bdb93f2"
+    },
+    {
+      "path": "backtrader/utils/date.py",
+      "sha256": "3364cbeae877f4b8dede27ee884a124ca2f7dcc78ae42d6f125e36ac6dde00e3"
+    },
+    {
+      "path": "backtrader/utils/load_data.py",
+      "sha256": "353473db36073af2b9ca1ee890fe72ecca9f64e5480e489e4ea78952d098bb05"
+    },
+    {
+      "path": "backtrader/utils/runtime_redaction.py",
+      "sha256": "10254f031b6b045565cc2c767300deef94f08d4236805fb07f73607d55f55a35"
+    },
+    {
+      "path": "backtrader/utils/tick_snapshot.py",
+      "sha256": "5abc0aeef847ce6a982e13e59be7abdbdf7d77ec52451497b8dd689b8491733b"
+    }
+  ],
+  "functional_remaining": [
+    "backtrader/analyzers/sqn.py",
+    "backtrader/analyzers/tradeanalyzer.py",
+    "backtrader/bokeh/app.py",
+    "backtrader/bokeh/live/client.py",
+    "backtrader/bokeh/live/datahandler.py",
+    "backtrader/bokeh/plot_adapter.py",
+    "backtrader/bokeh/tabs/metadata.py",
+    "backtrader/brokers/btapi_state/gateway_execution_route.py",
+    "backtrader/brokers/btapi_state/gateway_pending.py",
+    "backtrader/brokers/btapi_state/legacy_export.py",
+    "backtrader/brokers/btapi_state/pending.py",
+    "backtrader/brokers/btapi_state/snapshot.py",
+    "backtrader/brokers/btapi_state/waiting.py",
+    "backtrader/brokers/btapibroker/_broker_commands.py",
+    "backtrader/brokers/btapibroker/_broker_fills.py",
+    "backtrader/brokers/btapibroker/_broker_managed.py",
+    "backtrader/brokers/btapibroker/_broker_projection.py",
+    "backtrader/brokers/btapibroker/_broker_rules.py",
+    "backtrader/brokers/btapibroker/_broker_updates.py",
+    "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_events.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+    "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+    "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+    "backtrader/brokers/btapibroker/_btapi_recovery.py",
+    "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+    "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+    "backtrader/brokers/btapibroker/_direct_fills_gaps.py",
+    "backtrader/brokers/btapibroker/_direct_recovery.py",
+    "backtrader/brokers/btapibroker/_direct_stop.py",
+    "backtrader/brokers/btapibroker/_direct_waiting.py",
+    "backtrader/brokers/btapibroker/_execution_parent_projection.py",
+    "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+    "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+    "backtrader/brokers/btapibroker/service_execution_adapter.py",
+    "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+    "backtrader/brokers/direct_btapi_broker.py",
+    "backtrader/brokers/gateway_btapi_broker.py",
+    "backtrader/brokers/matching/__init__.py",
+    "backtrader/brokers/matching/binance_bbo.py",
+    "backtrader/brokers/matching/binance_bbo_compare.py",
+    "backtrader/brokers/matching/exchange.py",
+    "backtrader/brokers/matching/matching_core.py",
+    "backtrader/brokers/matching/queue.py",
+    "backtrader/brokers/mixbroker.py",
+    "backtrader/brokers/tickbroker.py",
+    "backtrader/metabase.py",
+    "backtrader/observers/trade_logger.py",
+    "backtrader/observers/trades.py",
+    "backtrader/plot/__init__.py",
+    "backtrader/plot/finance.py",
+    "backtrader/plot/plot.py",
+    "backtrader/plot/plot_plotly.py",
+    "backtrader/reports/performance.py",
+    "backtrader/reports/reporter.py",
+    "backtrader/strategy.py"
+  ]
+}

@@ -124,9 +124,7 @@ class KaracaticaIndicator(Indicator):
         cur_high = float(self.data.high[0])
         cur_low = float(self.data.low[0])
 
-        if not self._finite(
-            atr, plus_di, minus_di, cur_close, past_close, cur_high, cur_low
-        ):
+        if not self._finite(atr, plus_di, minus_di, cur_close, past_close, cur_high, cur_low):
             self.lines.buy_arrow[0] = float("nan")
             self.lines.sell_arrow[0] = float("nan")
             self._ltr = prior_ltr

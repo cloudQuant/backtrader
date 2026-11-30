@@ -15,13 +15,16 @@ from ._store_helpers import (
     _safe_log,
 )
 
+
 def _is_sensitive_key(store, key: Any) -> bool:
     """Return whether ``key`` conventionally names a credential value."""
     return _runtime_is_sensitive_key(key)
 
+
 def _masked_copy(store, value: Any, _active: Optional[set[int]] = None) -> Any:
     """Build a cycle-safe diagnostic copy without invoking arbitrary repr methods."""
     return _masked_copy_impl(value, _active)
+
 
 def _credential_values(
     cls,
@@ -32,9 +35,11 @@ def _credential_values(
     """Collect configured credential values for exact substring redaction."""
     return _runtime_credential_values(value, sensitive_parent, _active)
 
+
 def _replace_secret_values(value: Any, secret_values: Iterable[str]) -> Any:
     """Replace configured secret strings inside an already copied value."""
     return _runtime_replace_secrets(value, secret_values)
+
 
 def redact_runtime_value(store, value: Any) -> Any:
     """Return a recursive, credential-safe copy for events and order diagnostics."""
@@ -49,6 +54,7 @@ def redact_runtime_value(store, value: Any) -> Any:
         except Exception:
             return {"redaction_error": "DIRECT_API_REDACTION_FAILED"}
     return projected
+
 
 def sanitize_exception(store, exc: BaseException) -> BaseException:
     """Redact exception args and attached diagnostic fields in place."""
@@ -72,6 +78,7 @@ def sanitize_exception(store, exc: BaseException) -> BaseException:
                 pass
     return projected
 
+
 def _mask_sensitive(store, mapping: Optional[Mapping[Any, Any]]) -> Dict[Any, Any]:
     """Return a recursive copy with sensitive credential values masked.
 
@@ -81,6 +88,7 @@ def _mask_sensitive(store, mapping: Optional[Mapping[Any, Any]]) -> Dict[Any, An
     the input object is not modified.
     """
     return _masked_copy(mapping or {})
+
 
 def _safe_exception_code(exc: Exception, default: str) -> str:
     """Return a bounded error identifier without copying vendor text or URLs."""
@@ -93,6 +101,7 @@ def _safe_exception_code(exc: Exception, default: str) -> str:
     if not all(character.isalnum() or character in "._:-" for character in text):
         return default
     return text
+
 
 def _force_sdk_market_data_only(
     store,

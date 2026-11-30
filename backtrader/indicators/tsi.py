@@ -139,12 +139,8 @@ class TrueStrengthIndicator(Indicator):
             self._sm2 = self._sm2_seed_sum / self.p.period1
             self._sm1_ready = True
         else:
-            self._sm1 = self._ema_step(
-                self._sm1, pc, self.alpha1, self.alpha1_1
-            )
-            self._sm2 = self._ema_step(
-                self._sm2, abs(pc), self.alpha1, self.alpha1_1
-            )
+            self._sm1 = self._ema_step(self._sm1, pc, self.alpha1, self.alpha1_1)
+            self._sm2 = self._ema_step(self._sm2, abs(pc), self.alpha1, self.alpha1_1)
 
         if not self._sm12_ready:
             self._sm12_seed_sum += self._sm1
@@ -158,12 +154,8 @@ class TrueStrengthIndicator(Indicator):
             self._sm22 = self._sm22_seed_sum / self.p.period2
             self._sm12_ready = True
         else:
-            self._sm12 = self._ema_step(
-                self._sm12, self._sm1, self.alpha2, self.alpha2_1
-            )
-            self._sm22 = self._ema_step(
-                self._sm22, self._sm2, self.alpha2, self.alpha2_1
-            )
+            self._sm12 = self._ema_step(self._sm12, self._sm1, self.alpha2, self.alpha2_1)
+            self._sm22 = self._ema_step(self._sm22, self._sm2, self.alpha2, self.alpha2_1)
 
         self.lines.tsi[0] = self._ratio(self._sm12, self._sm22)
 

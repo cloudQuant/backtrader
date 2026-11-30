@@ -7,13 +7,13 @@ from typing import Any, Dict
 
 from ._store_helpers import (
     BtApiStoreError,
-
     _apply_reconcile_snapshot,
     _read_store_account_risk_snapshot,
     _safe_log,
     _verify_order_reconciliation,
     _verify_reconciliation_snapshot,
 )
+
 
 def evaluate_order_rules(
     store,
@@ -29,29 +29,36 @@ def evaluate_order_rules(
         current_position=current_position,
     )
 
+
 def verify_order_rules(store, order, decision) -> bool:
     """Verify an order-rule decision through the execution owner."""
     return store._execution_preflight.verify_order_rules(order, decision)
+
 
 def evaluate_order_economics(store, order, rules_decision):
     """Delegate SDK-bound economics evaluation to the execution owner."""
     return store._execution_preflight.evaluate_order_economics(order, rules_decision)
 
+
 def verify_order_economics(store, order, decision) -> bool:
     """Verify an economics decision through the execution owner."""
     return store._execution_preflight.verify_order_economics(order, decision)
+
 
 def apply_reconcile_snapshot(store, snapshot: Mapping[str, Any]) -> None:
     """Apply a Store-bound reconciliation through the execution adapter."""
     return _apply_reconcile_snapshot(store, snapshot, error_type=BtApiStoreError)
 
+
 def verify_reconciliation_snapshot(store, snapshot) -> bool:
     """Revalidate a queued account projection through the execution adapter."""
     return _verify_reconciliation_snapshot(store, snapshot)
 
+
 def verify_order_reconciliation(store, correlation, response) -> bool:
     """Revalidate a queued order projection through the execution adapter."""
     return _verify_order_reconciliation(store, correlation, response)
+
 
 def get_execution_summary(store):
     """Read the active session, or its stop snapshot without reconnecting."""
@@ -82,6 +89,7 @@ def get_execution_summary(store):
         summary["account_risk_refresh_in_progress"] = True
     return summary
 
+
 def _copy_execution_summary_value(value: Any) -> Any:
     """Copy a public summary while normalizing nested read-only mappings.
 
@@ -92,6 +100,7 @@ def _copy_execution_summary_value(value: Any) -> Any:
     from bt_api_py.contract_mapping import copy_mapping_tree
 
     return copy_mapping_tree(value)
+
 
 def _cache_account_risk_snapshot_before_shutdown(store) -> None:
     """Leave the generation cache intact without refreshing during shutdown.
@@ -108,9 +117,11 @@ def _cache_account_risk_snapshot_before_shutdown(store) -> None:
     # provider read whose duration can exceed its close deadline.
     return
 
+
 def _cache_account_risk_snapshot(store, snapshot: Mapping[str, Any]) -> Dict[str, Any]:
     """Publish one validated, redacted account-risk snapshot for callback reads."""
     return store._account_risk_state.cache_snapshot(snapshot, store._stream_generation)
+
 
 def _cached_account_risk_unavailable(store) -> Dict[str, Any]:
     from bt_api_py.account_risk_state import unavailable_account_risk_snapshot
@@ -118,13 +129,12 @@ def _cached_account_risk_unavailable(store) -> Dict[str, Any]:
     routes = sorted(str(venue) for venue in store._sdk_exchanges)
     snapshot = unavailable_account_risk_snapshot(
         routes,
-        configured_loss_limit=store._sdk_execution_config_value(
-            "account_maximum_loss_bps"
-        ),
+        configured_loss_limit=store._sdk_execution_config_value("account_maximum_loss_bps"),
         error_code="account_risk_cache_unavailable",
     )
     snapshot["blocked_reasons"] = ["account_risk_cache_unavailable"]
     return snapshot
+
 
 def get_callback_account_risk_state(store) -> Dict[str, Any]:
     """Return a local risk snapshot and its refresh state without SDK I/O.
@@ -146,10 +156,12 @@ def get_callback_account_risk_state(store) -> Dict[str, Any]:
         unavailable_snapshot=store._cached_account_risk_unavailable,
     )
 
+
 def get_cached_account_risk_snapshot(store) -> Dict[str, Any]:
     """Return callback-safe risk evidence and schedule refresh without network I/O."""
 
     return store.get_callback_account_risk_state()["snapshot"]
+
 
 def get_account_risk_snapshot(store) -> Dict[str, Any]:
     """Return SDK-owned durable account-loss evidence or an explicit blocker.
@@ -167,20 +179,16 @@ def get_account_risk_snapshot(store) -> Dict[str, Any]:
         # risk reads local once its Store generation is retired, even if
         # the facade object itself is still present.
         borrowed_store_stopped = (
-            not store._sdk_owned_api
-            and not store._started
-            and store._shutdown_state == "PASS"
+            not store._sdk_owned_api and not store._started and store._shutdown_state == "PASS"
         )
-        if (
-            borrowed_store_stopped
-            or store._sdk_borrowed_event_lifecycle_error() is not None
-        ):
+        if borrowed_store_stopped or store._sdk_borrowed_event_lifecycle_error() is not None:
             return store._cached_account_risk_unavailable()
         with store._sdk_api_activity() as admitted:
             if not admitted:
                 return store._cached_account_risk_unavailable()
             return store._read_account_risk_snapshot(store._api)
     return store._read_account_risk_snapshot(store._api)
+
 
 def initialize_account_risk_baseline(store) -> Dict[str, Any]:
     """Ask the SDK to initialize its baseline under its authoritative flatness gate."""
@@ -197,17 +205,20 @@ def initialize_account_risk_baseline(store) -> Dict[str, Any]:
         raise BtApiStoreError("account_risk_baseline_not_proven")
     return snapshot
 
+
 def get_reconcile_snapshot(store) -> Dict[str, Any]:
     """Keep startup fail-closed until SDK exposes the account risk proof it needs."""
-    return store._incomplete_reconciliation_snapshot(
-        "startup_account_risk_proof_unavailable"
-    )
+    return store._incomplete_reconciliation_snapshot("startup_account_risk_proof_unavailable")
+
 
 def _read_account_risk_snapshot(
     store, api: Any, *, initialize_baseline: bool = False
 ) -> Dict[str, Any]:
     """Delegate Store-bound risk fencing to the Backtrader bridge."""
     return _read_store_account_risk_snapshot(
-        store, api, initialize_baseline=initialize_baseline,
-        error_type=BtApiStoreError, safe_log=_safe_log,
+        store,
+        api,
+        initialize_baseline=initialize_baseline,
+        error_type=BtApiStoreError,
+        safe_log=_safe_log,
     )

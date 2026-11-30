@@ -52,7 +52,7 @@ else:
     # Reverse TA_FUNC_FLAGS dict
     # Reverse the TA_FUNC_FLAGS dictionary
     R_TA_FUNC_FLAGS = dict(
-        zip(talib.abstract.TA_FUNC_FLAGS.values(), talib.abstract.TA_FUNC_FLAGS.keys())
+        zip(talib.abstract.TA_FUNC_FLAGS.values(), talib.abstract.TA_FUNC_FLAGS.keys(), strict=True)
     )
 
     FUNC_FLAGS_SAMESCALE = 16777216
@@ -60,7 +60,11 @@ else:
     FUNC_FLAGS_CANDLESTICK = 268435456
     # Reverse the TA_OUTPUT_FLAGS dictionary
     R_TA_OUTPUT_FLAGS = dict(
-        zip(talib.abstract.TA_OUTPUT_FLAGS.values(), talib.abstract.TA_OUTPUT_FLAGS.keys())
+        zip(
+            talib.abstract.TA_OUTPUT_FLAGS.values(),
+            talib.abstract.TA_OUTPUT_FLAGS.keys(),
+            strict=True,
+        )
     )
 
     OUT_FLAGS_LINE = 1

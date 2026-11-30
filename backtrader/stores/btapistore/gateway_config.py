@@ -90,8 +90,11 @@ def _gateway_state_dir_trusted(directory):
     """Owner-only, no-follow state directory check (POSIX / Windows parity)."""
     if os.name != "posix":
         from bt_api_py._win32_security import (
-            Win32SecurityUnavailable, inspect_owner, is_reparse_point,
+            Win32SecurityUnavailable,
+            inspect_owner,
+            is_reparse_point,
         )
+
         try:
             if is_reparse_point(directory) or not os.path.isdir(directory):
                 return False
@@ -104,16 +107,18 @@ def _gateway_state_dir_trusted(directory):
     except OSError:
         return False
     owner = getattr(os, "getuid", lambda: info.st_uid)()
-    return (stat.S_ISDIR(info.st_mode) and info.st_uid == owner
-            and not info.st_mode & 0o022)
+    return stat.S_ISDIR(info.st_mode) and info.st_uid == owner and not info.st_mode & 0o022
 
 
 def _gateway_db_identity(fd, path):
     """Identity tuple for the open DB handle and the path, or None if untrusted."""
     if os.name != "posix":
         from bt_api_py._win32_security import (
-            Win32SecurityUnavailable, inspect_owner, is_reparse_point,
+            Win32SecurityUnavailable,
+            inspect_owner,
+            is_reparse_point,
         )
+
         try:
             if is_reparse_point(path):
                 return None
@@ -126,9 +131,12 @@ def _gateway_db_identity(fd, path):
             # mode of this handle would refuse).
             info = os.fstat(fd)
             named = os.lstat(path)
-            if (not stat.S_ISREG(info.st_mode) or not stat.S_ISREG(named.st_mode)
-                    or (info.st_dev, info.st_ino) != (named.st_dev, named.st_ino)
-                    or info.st_nlink != 1):
+            if (
+                not stat.S_ISREG(info.st_mode)
+                or not stat.S_ISREG(named.st_mode)
+                or (info.st_dev, info.st_ino) != (named.st_dev, named.st_ino)
+                or info.st_nlink != 1
+            ):
                 return None
             return (info.st_dev, info.st_ino)
         except (Win32SecurityUnavailable, OSError):
@@ -138,8 +146,11 @@ def _gateway_db_identity(fd, path):
         named = os.lstat(path)
     except OSError:
         return None
-    if (not stat.S_ISREG(info.st_mode) or not stat.S_ISREG(named.st_mode)
-            or (info.st_dev, info.st_ino) != (named.st_dev, named.st_ino)):
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or not stat.S_ISREG(named.st_mode)
+        or (info.st_dev, info.st_ino) != (named.st_dev, named.st_ino)
+    ):
         return None
     owner = getattr(os, "getuid", lambda: info.st_uid)()
     if info.st_uid != owner or info.st_nlink != 1:
@@ -232,10 +243,15 @@ def _verify_gateway_execution_parents(store, api):
     before = read_json(path)
     for intent, route in _gateway_execution_parent_routes(store):
         prepared = ExecutionPreparedRoute(
-            account=route.account, strategy=route.strategy, request_key=route.request_key,
-            intent_digest=route.intent_digest, request_id=route.request_id,
-            request_sha256=route.request_sha256, configuration_id=route.configuration_id,
-            execution_domain_ref=route.execution_domain_ref, parent_ref=route.parent_ref,
+            account=route.account,
+            strategy=route.strategy,
+            request_key=route.request_key,
+            intent_digest=route.intent_digest,
+            request_id=route.request_id,
+            request_sha256=route.request_sha256,
+            configuration_id=route.configuration_id,
+            execution_domain_ref=route.execution_domain_ref,
+            parent_ref=route.parent_ref,
         )
         if api.verify_execution_parent_route(intent, prepared) is not True:
             raise ValueError("GATEWAY_EXECUTION_JOURNAL_MISMATCH")
@@ -271,18 +287,21 @@ def compose_gateway_contract_metadata(strategy_config, contracts, explicit, erro
         key = instruments[symbol]
         configured = contracts.get(symbol)
         provided = explicit.get(symbol)
-        if ((symbol in contracts and not isinstance(configured, Mapping))
-                or (symbol in explicit and not isinstance(provided, Mapping))):
+        if (symbol in contracts and not isinstance(configured, Mapping)) or (
+            symbol in explicit and not isinstance(provided, Mapping)
+        ):
             raise error_type("GATEWAY_CONTRACT_CONFIGURATION_INVALID")
         configured = deepcopy(dict(configured or {}))
         provided = deepcopy(dict(provided or {}))
         for row in (configured, provided):
             if not row:
                 continue
-            if (type(row.get("quantity_unit")) is not str
-                    or row["quantity_unit"] not in {"base", "contracts", "lots", "native"}
-                    or type(row.get("time_in_force")) is not str
-                    or row["time_in_force"] not in {"GTC", "GFD", "DAY", "IOC", "FOK"}):
+            if (
+                type(row.get("quantity_unit")) is not str
+                or row["quantity_unit"] not in {"base", "contracts", "lots", "native"}
+                or type(row.get("time_in_force")) is not str
+                or row["time_in_force"] not in {"GTC", "GFD", "DAY", "IOC", "FOK"}
+            ):
                 raise error_type("GATEWAY_CONTRACT_RULES_REQUIRED")
             if "exchange" in row and row["exchange"] != key.venue:
                 raise error_type("GATEWAY_CONTRACT_INSTRUMENT_CONFLICT")
@@ -306,13 +325,20 @@ def compose_gateway_contract_metadata(strategy_config, contracts, explicit, erro
             raise error_type("GATEWAY_CONTRACT_RULES_REQUIRED")
         # A standalone explicit projection must already bind exact identity;
         # only a rules row from the named configuration may be composed.
-        if symbol in explicit and ("instrument_key" not in provided or "exchange_name" not in provided):
+        if symbol in explicit and (
+            "instrument_key" not in provided or "exchange_name" not in provided
+        ):
             raise error_type("GATEWAY_CONTRACT_IDENTITY_REQUIRED")
         for field in configured.keys() & provided.keys():
             if configured[field] != provided[field]:
                 raise error_type("GATEWAY_CONTRACT_RULE_CONFLICT")
-        result[symbol] = {**configured, **provided, "instrument_key": key.to_dict(),
-                          "exchange_name": route, "gateway_rule_source": "local_configuration"}
+        result[symbol] = {
+            **configured,
+            **provided,
+            "instrument_key": key.to_dict(),
+            "exchange_name": route,
+            "gateway_rule_source": "local_configuration",
+        }
     return result
 
 
@@ -324,7 +350,7 @@ def _create_gateway_api(store):
     selected = getattr(store._gateway_strategy_config, "execution_selection", None) is not None
     if getattr(store._gateway_strategy_config, "risk_selection", None) is not None or selected:
         store._gateway_host.upgrade_for_local_notifications()  # v5 -> v6 first
-        store._gateway_host.upgrade_for_risk_routing()          # v6 -> v7
+        store._gateway_host.upgrade_for_risk_routing()  # v6 -> v7
     if getattr(store._gateway_strategy_config, "risk_selection", None) is not None:
         options["delegated_cancel_host"] = store._gateway_host
     if selected:
@@ -333,12 +359,16 @@ def _create_gateway_api(store):
     if selected:
         store._gateway_composition_uncertain = True
         binding = store._gateway_composition_binding = (
-            store._api, store._gateway_run_lock, store._gateway_execution_db,
+            store._api,
+            store._gateway_run_lock,
+            store._gateway_execution_db,
         )
     try:
         api = store._gateway_strategy_config.create_api(
-            host=store._gateway_host, cancel_host=store._gateway_host,
-            security_profiles=store._gateway_security_profiles, **options
+            host=store._gateway_host,
+            cancel_host=store._gateway_host,
+            security_profiles=store._gateway_security_profiles,
+            **options,
         )
     except BaseException as exc:
         if selected:
@@ -358,12 +388,19 @@ def _retry_gateway_composition_cleanup(store, timeout):
     owner = store._gateway_composition_cleanup_owner
 
     def same_binding():
-        return (type(binding) is tuple and len(binding) == 4
-                and store._gateway_composition_binding is binding
-                and store._gateway_composition_cleanup_owner is owner and owner is binding[3]
-                and store._api is binding[0] and store._gateway_run_lock is binding[1]
-                and store._gateway_execution_db is binding[2]
-                and binding[1] is not None and binding[1].held and binding[2] is not None)
+        return (
+            type(binding) is tuple
+            and len(binding) == 4
+            and store._gateway_composition_binding is binding
+            and store._gateway_composition_cleanup_owner is owner
+            and owner is binding[3]
+            and store._api is binding[0]
+            and store._gateway_run_lock is binding[1]
+            and store._gateway_execution_db is binding[2]
+            and binding[1] is not None
+            and binding[1].held
+            and binding[2] is not None
+        )
 
     if owner is None or not same_binding():
         return False
@@ -411,10 +448,12 @@ def _check_gateway_sequence_consistency(host, state, error_type, *, execution_se
         for route in raw["gateway"]["execution_routes"].values():
             try:
                 config = execution_selection.routing
-                same = (route["configuration_id"] == config.configuration_id
-                        and route["account"] == config.account_ref
-                        and route["strategy"] == config.strategy_ref
-                        and route["execution_domain_ref"] == config.execution_domain_ref)
+                same = (
+                    route["configuration_id"] == config.configuration_id
+                    and route["account"] == config.account_ref
+                    and route["strategy"] == config.strategy_ref
+                    and route["execution_domain_ref"] == config.execution_domain_ref
+                )
             except (AttributeError, KeyError, TypeError):
                 same = False
             if not same:
@@ -429,17 +468,21 @@ def _check_gateway_sequence_consistency(host, state, error_type, *, execution_se
     for key in keys:
         context = raw["gateway"]["intents"].get(key)
         entry = snapshots[key]
-        if (type(context) is not dict or type(context.get("bt_ref")) is not int
-                or context["bt_ref"] <= 0 or type(context.get("local_seq")) is not int
-                or context["local_seq"] <= 0 or type(entry) is not dict
-                or entry.get("bt_ref") != context["bt_ref"]
-                or entry.get("local_seq") != context["local_seq"]):
+        if (
+            type(context) is not dict
+            or type(context.get("bt_ref")) is not int
+            or context["bt_ref"] <= 0
+            or type(context.get("local_seq")) is not int
+            or context["local_seq"] <= 0
+            or type(entry) is not dict
+            or entry.get("bt_ref") != context["bt_ref"]
+            or entry.get("local_seq") != context["local_seq"]
+        ):
             raise error_type("GATEWAY_ORDER_STATE_INCOMPLETE")
         ref, local_seq = context["bt_ref"], context["local_seq"]
         if ref in refs or local_seq in local_sequences:
             raise error_type("GATEWAY_ORDER_IDENTITY_DUPLICATE")
-        if (ref > initial_sequence["ref_high_water"]
-                or local_seq > initial_sequence["local_seq"]):
+        if ref > initial_sequence["ref_high_water"] or local_seq > initial_sequence["local_seq"]:
             raise error_type("GATEWAY_SEQUENCE_BEHIND_PENDING")
         refs[ref] = key
         local_sequences.add(local_seq)
@@ -449,7 +492,7 @@ def _check_gateway_sequence_consistency(host, state, error_type, *, execution_se
             prefix = next((p for p in ("cancel:", "reject:") if notice_key.startswith(p)), None)
             if prefix is None:
                 continue
-            key, ref = notice_key[len(prefix):], notice["bt_ref"]
+            key, ref = notice_key[len(prefix) :], notice["bt_ref"]
             if type(ref) is not int or ref <= 0 or key not in snapshots:
                 raise error_type("GATEWAY_ORDER_STATE_INCOMPLETE")
             if ref > initial_sequence["ref_high_water"]:
@@ -459,7 +502,7 @@ def _check_gateway_sequence_consistency(host, state, error_type, *, execution_se
             refs[ref] = key
     # Each public host read uses the existing pending lock. Refuse concurrent
     # changes rather than combining observations from different states.
-    if (read_json(path) != raw or state.sequence.read() != initial_sequence):
+    if read_json(path) != raw or state.sequence.read() != initial_sequence:
         raise error_type("GATEWAY_ORDER_STATE_CHANGED")
 
 
@@ -474,9 +517,14 @@ def start_gateway_store(store, *, data, broker, error_type):
         # must never fall back to its direct MarketStreamPort path.
         from ...feeds.btapifeed import BaseBtApiFeed
         from ...feeds.direct_btapi_feed import DirectBtApiFeed
+
         enabled = getattr(data, "_gateway_market_enabled_for_store", None)
-        if (not isinstance(data, BaseBtApiFeed) or isinstance(data, DirectBtApiFeed)
-                or not callable(enabled) or enabled(store) is not True):
+        if (
+            not isinstance(data, BaseBtApiFeed)
+            or isinstance(data, DirectBtApiFeed)
+            or not callable(enabled)
+            or enabled(store) is not True
+        ):
             raise error_type("GATEWAY_MARKET_FEED_UNAVAILABLE")
     if store._gateway_closed:
         raise error_type("GATEWAY_STORE_CLOSED")
@@ -505,16 +553,22 @@ def start_gateway_store(store, *, data, broker, error_type):
         if not store._gateway_run_lock.held:
             raise error_type("GATEWAY_RUN_LOCK_INVALID")
         from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
+
         current = StrategyStateDir(store._gateway_state.strategy_dir)
         if current.strategy_uuid != store._gateway_host._store.strategy_uuid:
             raise error_type("GATEWAY_HOST_IDENTITY_MISMATCH")
         _check_gateway_sequence_consistency(
-            store._gateway_host, current, error_type,
-            execution_selection=getattr(store._gateway_strategy_config, "execution_selection", None),
+            store._gateway_host,
+            current,
+            error_type,
+            execution_selection=getattr(
+                store._gateway_strategy_config, "execution_selection", None
+            ),
         )
         # Before any Strategy is created, restore the framework's existing
         # global ref basis from this strategy's durable high-water mark.
         from backtrader.brokers.btapi_state.order_ref import restore_sequence_ref_basis
+
         restore_sequence_ref_basis(store._gateway_state.sequence)
     except BaseException:
         _release_owned_gateway_lock(store)
@@ -533,8 +587,11 @@ def start_gateway_store(store, *, data, broker, error_type):
     try:
         _verify_gateway_execution_parents(store, api)
         snapshot = api.start(timeout_seconds=store._command_shutdown_timeout)
-        if (snapshot.state != "running" or snapshot.healthy is not True
-                or snapshot.thread_alive is not True):
+        if (
+            snapshot.state != "running"
+            or snapshot.healthy is not True
+            or snapshot.thread_alive is not True
+        ):
             raise error_type("GATEWAY_SESSION_UNAVAILABLE")
     except BaseException:
         store._shutdown_state = "INCOMPLETE"
@@ -551,9 +608,13 @@ def gateway_session_recoverable(store):
     stopped; only then may a lost SDK session be replaced by a new one.
     """
     return bool(
-        getattr(store, "_gateway_mode", False) and store._gateway_pid == os.getpid()
-        and store._connected and store._started and not store._gateway_closed
-        and store._api is not None and store._gateway_run_lock is not None
+        getattr(store, "_gateway_mode", False)
+        and store._gateway_pid == os.getpid()
+        and store._connected
+        and store._started
+        and not store._gateway_closed
+        and store._api is not None
+        and store._gateway_run_lock is not None
         and store._gateway_run_lock.held
     )
 
@@ -592,6 +653,7 @@ def reconnect_gateway_store(store, *, timeout=None):
             end_gateway_market_session_drain,
             resume_gateway_market_session_drain,
         )
+
         pending_drain = begin_gateway_market_session_drain(
             store, store._api, pending_only=True, deadline=deadline
         )
@@ -609,8 +671,11 @@ def reconnect_gateway_store(store, *, timeout=None):
     if now < store._gateway_reconnect_next:
         return False
     attempt = store._gateway_reconnect_attempt
-    store._gateway_reconnect_next = now + _RECONNECT_BACKOFF[min(attempt, len(_RECONNECT_BACKOFF) - 1)]
+    store._gateway_reconnect_next = (
+        now + _RECONNECT_BACKOFF[min(attempt, len(_RECONNECT_BACKOFF) - 1)]
+    )
     store._gateway_reconnect_attempt = attempt + 1
+
     def waiting(reason, error=None):
         # Name why the strategy is still waiting, once per distinct cause.
         code = getattr(error, "code", None)
@@ -624,35 +689,47 @@ def reconnect_gateway_store(store, *, timeout=None):
     api = store._api
     run_lock = store._gateway_run_lock
     composition_remaining = max(0.0, deadline - time.monotonic())
-    if (store._gateway_composition_uncertain
-            and not _retry_gateway_composition_cleanup(store, composition_remaining)):
+    if store._gateway_composition_uncertain and not _retry_gateway_composition_cleanup(
+        store, composition_remaining
+    ):
         return waiting("COMPOSITION_CLEANUP_UNCONFIRMED")
-    if (store._api is not api or store._gateway_run_lock is not run_lock
-            or not gateway_session_recoverable(store)):
+    if (
+        store._api is not api
+        or store._gateway_run_lock is not run_lock
+        or not gateway_session_recoverable(store)
+    ):
         return waiting("OLD_SESSION_BINDING_CHANGED")
     from ...feeds.btapifeed.gateway_market_adapter import (
         begin_gateway_market_session_drain,
         end_gateway_market_session_drain,
         resume_gateway_market_session_drain,
     )
+
     try:
-        drain = begin_gateway_market_session_drain(
-            store, api, deadline=deadline
-        )
+        drain = begin_gateway_market_session_drain(store, api, deadline=deadline)
     except Exception as error:
         return waiting("MARKET_LEASE_DRAIN_FAILED", error)
     if drain is None:
         return waiting("MARKET_LEASE_DRAIN_UNCONFIRMED")
     if drain[5] is not True:
         end_gateway_market_session_drain(drain)
-        if (store.gateway_session_state() == "CONNECTED"
-                and store._api is api and store._gateway_run_lock is run_lock
-                and gateway_session_recoverable(store)):
+        if (
+            store.gateway_session_state() == "CONNECTED"
+            and store._api is api
+            and store._gateway_run_lock is run_lock
+            and gateway_session_recoverable(store)
+        ):
             resume_gateway_market_session_drain(drain, deadline=deadline)
         return waiting("MARKET_LEASE_DRAIN_UNCONFIRMED")
     try:
         result = _reconnect_gateway_store_after_drain(
-            store, api, run_lock, timeout, deadline, attempt, waiting,
+            store,
+            api,
+            run_lock,
+            timeout,
+            deadline,
+            attempt,
+            waiting,
             explicit_timeout=explicit_timeout,
         )
     finally:
@@ -666,25 +743,31 @@ def reconnect_gateway_store(store, *, timeout=None):
         if store.gateway_session_state() == "CONNECTED":
             return True
         return waiting("OLD_SESSION_STATE_CHANGED")
-    if (store._api is api
-            and store._gateway_run_lock is run_lock
-            and gateway_session_recoverable(store)
-            and store.gateway_session_state() == "CONNECTED"):
+    if (
+        store._api is api
+        and store._gateway_run_lock is run_lock
+        and gateway_session_recoverable(store)
+        and store.gateway_session_state() == "CONNECTED"
+    ):
         resume_gateway_market_session_drain(drain, deadline=deadline)
     return result
 
 
 def _reconnect_gateway_store_after_drain(
-        store, api, run_lock, timeout, deadline, attempt, waiting,
-        *, explicit_timeout=False):
+    store, api, run_lock, timeout, deadline, attempt, waiting, *, explicit_timeout=False
+):
     """Close and replace a Store API after all exact BT leases were drained."""
-    if (store._api is not api or store._gateway_run_lock is not run_lock
-            or not gateway_session_recoverable(store)):
+    if (
+        store._api is not api
+        or store._gateway_run_lock is not run_lock
+        or not gateway_session_recoverable(store)
+    ):
         return waiting("OLD_SESSION_BINDING_CHANGED")
     if store.gateway_session_state() != "LOST":
         return _MARKET_SESSION_DRAIN_CANCELLED
-    if (not _gateway_facade_cleanup_confirmed(api)
-            and not _gateway_rpc_endpoint_listening(store, api)):
+    if not _gateway_facade_cleanup_confirmed(api) and not _gateway_rpc_endpoint_listening(
+        store, api
+    ):
         return waiting("GATEWAY_ENDPOINT_UNREACHABLE")
     remaining = max(0.0, deadline - time.monotonic())
     if remaining <= 0:
@@ -701,16 +784,22 @@ def _reconnect_gateway_store_after_drain(
         return waiting("OLD_SESSION_STILL_RUNNING")
     if not _gateway_facade_cleanup_confirmed(api):
         return waiting("OLD_SESSION_CLEANUP_UNCONFIRMED")
-    if (store._api is not api or store._gateway_run_lock is not run_lock
-            or not gateway_session_recoverable(store)):
+    if (
+        store._api is not api
+        or store._gateway_run_lock is not run_lock
+        or not gateway_session_recoverable(store)
+    ):
         return waiting("OLD_SESSION_BINDING_CHANGED")
     if not _gateway_rpc_endpoint_listening(store, api):
         return waiting("GATEWAY_ENDPOINT_UNREACHABLE")
     # Its counters now only say what the old Gateway side could not be told
     # (unregister, unsubscribe): that registration ends with its lease or
     # with its Gateway and is not a reason to keep the strategy waiting.
-    unresolved = (closed.cleanup_failures, closed.unregister_uncertainties,
-                  closed.owner_cleanup_uncertainties)
+    unresolved = (
+        closed.cleanup_failures,
+        closed.unregister_uncertainties,
+        closed.owner_cleanup_uncertainties,
+    )
     start_remaining = max(0.0, deadline - time.monotonic()) if explicit_timeout else float(timeout)
     if start_remaining <= 0:
         return waiting("REGISTRATION_TIMEOUT")
@@ -729,16 +818,23 @@ def _reconnect_gateway_store_after_drain(
         started = api.start(timeout_seconds=remaining)
     except Exception as error:
         return waiting("REGISTRATION_FAILED", error)
-    if (started.state != "running" or started.healthy is not True
-            or started.thread_alive is not True):
+    if (
+        started.state != "running"
+        or started.healthy is not True
+        or started.thread_alive is not True
+    ):
         return waiting("REGISTRATION_NOT_HEALTHY")
     store._gateway_reconnect_reason = None
     store._gateway_reconnect_attempt = 0
     store._gateway_reconnect_next = 0.0
     store._gateway_session_generation += 1
-    _LOG.info("Gateway session re-registered in this process (session %d, after %d attempt(s); "
-              "old session left %d/%d/%d unconfirmed cleanup, unregister, owner item(s))",
-              store._gateway_session_generation, attempt + 1, *unresolved)
+    _LOG.info(
+        "Gateway session re-registered in this process (session %d, after %d attempt(s); "
+        "old session left %d/%d/%d unconfirmed cleanup, unregister, owner item(s))",
+        store._gateway_session_generation,
+        attempt + 1,
+        *unresolved,
+    )
     return True
 
 
@@ -756,8 +852,11 @@ def _close_with_cleanup_retry(api, timeout):
         try:
             return api.close(timeout_seconds=remaining if timeout and remaining > 0 else 1e-9)
         except Exception as exc:
-            if (getattr(exc, "code", None) != "CLEANUP_FAILED" or not timeout
-                    or deadline - time.monotonic() <= 0.2):
+            if (
+                getattr(exc, "code", None) != "CLEANUP_FAILED"
+                or not timeout
+                or deadline - time.monotonic() <= 0.2
+            ):
                 raise
         time.sleep(0.2)
 
@@ -799,10 +898,9 @@ def stop_gateway_store(store, *, timeout):
         begin_gateway_market_session_drain,
         end_gateway_market_session_drain,
     )
+
     try:
-        drain = begin_gateway_market_session_drain(
-            store, api, deadline=deadline
-        )
+        drain = begin_gateway_market_session_drain(store, api, deadline=deadline)
     except BaseException:
         store._shutdown_state = "INCOMPLETE"
         raise
@@ -821,8 +919,7 @@ def stop_gateway_store(store, *, timeout):
         end_gateway_market_session_drain(drain)
 
 
-def _stop_gateway_store_after_market_drain(
-        store, api, run_lock, deadline, *, zero_timeout=False):
+def _stop_gateway_store_after_market_drain(store, api, run_lock, deadline, *, zero_timeout=False):
     """Close a stopped Store API only after every local market lease drained."""
     remaining = max(0.0, deadline - time.monotonic())
     if remaining <= 0 and not zero_timeout:
@@ -844,11 +941,16 @@ def _stop_gateway_store_after_market_drain(
     except BaseException:
         store._shutdown_state = "INCOMPLETE"
         raise
-    if (snapshot.state != "closed" or snapshot.thread_alive is not False
-            or snapshot.cleanup_failures != 0 or snapshot.unregister_uncertainties != 0
-            or snapshot.owner_cleanup_uncertainties != 0
-            or not _gateway_facade_cleanup_confirmed(api)
-            or store._api is not api or store._gateway_run_lock is not run_lock):
+    if (
+        snapshot.state != "closed"
+        or snapshot.thread_alive is not False
+        or snapshot.cleanup_failures != 0
+        or snapshot.unregister_uncertainties != 0
+        or snapshot.owner_cleanup_uncertainties != 0
+        or not _gateway_facade_cleanup_confirmed(api)
+        or store._api is not api
+        or store._gateway_run_lock is not run_lock
+    ):
         store._shutdown_state = "INCOMPLETE"
         return store.get_command_health()
     try:

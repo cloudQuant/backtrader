@@ -25,9 +25,7 @@ class MixStore(Store):
             raise errors.ConfigError("MixStore.bar_mode must be external or from_ticks")
         self._bar_mode = bar_mode
         self._bar_seconds = int(bar_seconds) if bar_seconds is not None else None
-        if bar_mode == "from_ticks" and (
-            self._bar_seconds is None or self._bar_seconds <= 0
-        ):
+        if bar_mode == "from_ticks" and (self._bar_seconds is None or self._bar_seconds <= 0):
             raise errors.ConfigError("MixStore.bar_seconds must be a positive integer")
         self._sources = self._validate_sources(sources, bar_mode)
         self._feeds = {}
@@ -57,8 +55,7 @@ class MixStore(Store):
             for kind, path in cfg.items():
                 if not callable(path) and (not isinstance(path, str) or not os.path.isfile(path)):
                     raise errors.ConfigError(
-                        "MixStore source %s/%s is not callable or a readable file"
-                        % (symbol, kind)
+                        "MixStore source %s/%s is not callable or a readable file" % (symbol, kind)
                     )
             out[str(symbol)] = dict(cfg)
         return out

@@ -25,8 +25,6 @@ import backtrader.brokers.btapibroker._btapi_gateway_events as _gateway_events
 import backtrader.brokers.btapibroker._btapi_gateway_stream as _gateway_stream
 import backtrader.brokers.btapibroker._btapi_gateway_notifications as _gateway_notifications
 
-
-
 __all__ = [
     "CANONICAL_SHUTDOWN_OUTCOMES",
     "DIRECT_ONLY_BROKER_PARAM_NAMES",
@@ -77,7 +75,9 @@ CANONICAL_SHUTDOWN_OUTCOMES: FrozenSet[str] = frozenset(
 )
 
 
-def normalize_shutdown_summary(summary: Any, *, mode: Optional[str] = None) -> Optional[Dict[str, Any]]:
+def normalize_shutdown_summary(
+    summary: Any, *, mode: Optional[str] = None
+) -> Optional[Dict[str, Any]]:
     """Normalize a Direct or Gateway broker shutdown summary into canonical run_status vocabulary.
 
     Lifts and supersedes the example-local ``gateway_client_runner.contract_broker_summary``
@@ -147,8 +147,8 @@ def normalize_shutdown_summary(summary: Any, *, mode: Optional[str] = None) -> O
     translated["status"] = "UNKNOWN"
     return translated
 
-DIRECT_ONLY_BROKER_PARAM_NAMES: FrozenSet[str] = frozenset(name for name, _ in direct_params())
 
+DIRECT_ONLY_BROKER_PARAM_NAMES: FrozenSet[str] = frozenset(name for name, _ in direct_params())
 
 
 class BaseBtApiBroker(BrokerBase):
@@ -249,8 +249,18 @@ class BaseBtApiBroker(BrokerBase):
     def get_shutdown_summary(self):
         return _broker_projection.get_shutdown_summary(self)
 
-    def get_futures_contracts(self, route, exchange_id, product_id, *, environment, allow_reference=False, **limits):
-        return _broker_projection.get_futures_contracts(self, route, exchange_id, product_id, environment=environment, allow_reference=allow_reference, **limits)
+    def get_futures_contracts(
+        self, route, exchange_id, product_id, *, environment, allow_reference=False, **limits
+    ):
+        return _broker_projection.get_futures_contracts(
+            self,
+            route,
+            exchange_id,
+            product_id,
+            environment=environment,
+            allow_reference=allow_reference,
+            **limits,
+        )
 
     def get_main_contract(self, *args, **kwargs):
         return _broker_projection.get_main_contract(self, *args, **kwargs)
@@ -267,20 +277,24 @@ class BaseBtApiBroker(BrokerBase):
     def get_execution_recovery(self):
         return _broker_projection.get_execution_recovery(self)
 
-    def abort_execution_recovery(self, reason='execution_recovery_aborted'):
+    def abort_execution_recovery(self, reason="execution_recovery_aborted"):
         return _broker_projection.abort_execution_recovery(self, reason)
 
     def _abort_recovery_dispatch(self, order, reason):
         return _broker_projection._abort_recovery_dispatch(self, order, reason)
 
     def complete_execution_recovery(self, *, recovery_token_sha256):
-        return _broker_projection.complete_execution_recovery(self, recovery_token_sha256=recovery_token_sha256)
+        return _broker_projection.complete_execution_recovery(
+            self, recovery_token_sha256=recovery_token_sha256
+        )
 
     def _reject_execution_recovery_completion(self, error_code):
         return _broker_projection._reject_execution_recovery_completion(self, error_code)
 
     def request_execution_recovery_completion(self, callback, *, recovery_token_sha256):
-        return _broker_projection.request_execution_recovery_completion(self, callback, recovery_token_sha256=recovery_token_sha256)
+        return _broker_projection.request_execution_recovery_completion(
+            self, callback, recovery_token_sha256=recovery_token_sha256
+        )
 
     def _run_sdk_preflight(self):
         return _broker_projection._run_sdk_preflight(self)
@@ -327,7 +341,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._make_signed_position(self, position_side, position)
 
     def _apply_signed_position(self, position_side, leg_position, signed_position):
-        return _broker_projection._apply_signed_position(self, position_side, leg_position, signed_position)
+        return _broker_projection._apply_signed_position(
+            self, position_side, leg_position, signed_position
+        )
 
     def _sync_net_position(self, data):
         return _broker_projection._sync_net_position(self, data)
@@ -400,7 +416,7 @@ class BaseBtApiBroker(BrokerBase):
     def _account_risk_snapshot_incomplete(snapshot, error_code):
         return _broker_projection._account_risk_snapshot_incomplete(snapshot, error_code)
 
-    def _account_risk_snapshot_unavailable(self, error_code='account_risk_snapshot_unavailable'):
+    def _account_risk_snapshot_unavailable(self, error_code="account_risk_snapshot_unavailable"):
         return _broker_projection._account_risk_snapshot_unavailable(self, error_code)
 
     def _get_callback_account_risk_snapshot(self):
@@ -422,10 +438,14 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection.get_strategy_allocation(self, strategy_id)
 
     def get_strategy_account_book_view(self, *, strategy_ref, account_ref):
-        return _broker_projection.get_strategy_account_book_view(self, strategy_ref=strategy_ref, account_ref=account_ref)
+        return _broker_projection.get_strategy_account_book_view(
+            self, strategy_ref=strategy_ref, account_ref=account_ref
+        )
 
     def bind_strategy_account_book(self, strategy, *, strategy_ref, account_ref):
-        return _broker_projection.bind_strategy_account_book(self, strategy, strategy_ref=strategy_ref, account_ref=account_ref)
+        return _broker_projection.bind_strategy_account_book(
+            self, strategy, strategy_ref=strategy_ref, account_ref=account_ref
+        )
 
     def bind_direct_strategy_account_book(self, strategy, reader):
         return _broker_projection.bind_direct_strategy_account_book(self, strategy, reader)
@@ -440,7 +460,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection.query_group_order(self, strategy, group_id)
 
     def submit_group_roll_exit(self, strategy, group_id, source_leg_id, limit_price):
-        return _broker_projection.submit_group_roll_exit(self, strategy, group_id, source_leg_id, limit_price)
+        return _broker_projection.submit_group_roll_exit(
+            self, strategy, group_id, source_leg_id, limit_price
+        )
 
     def query_group_roll_exit(self, strategy, action_id):
         return _broker_projection.query_group_roll_exit(self, strategy, action_id)
@@ -506,7 +528,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._parse_approval_expiry(value)
 
     def _consume_approval_operation(self, order, *, risk_reducing, operation):
-        return _broker_projection._consume_approval_operation(self, order, risk_reducing=risk_reducing, operation=operation)
+        return _broker_projection._consume_approval_operation(
+            self, order, risk_reducing=risk_reducing, operation=operation
+        )
 
     def _placement_safety_error(self, order):
         return _broker_projection._placement_safety_error(self, order)
@@ -556,31 +580,116 @@ class BaseBtApiBroker(BrokerBase):
     def getopenorders(self):
         return _broker_projection.getopenorders(self)
 
-    def buy(self, owner, data, size, price=None, plimit=None, exectype=None, valid=None, tradeid=0, oco=None, trailamount=None, trailpercent=None, parent=None, transmit=True, histnotify=False, _checksubmit=True, **kwargs):
-        return _broker_projection.buy(self, owner, data, size, price, plimit, exectype, valid, tradeid, oco, trailamount, trailpercent, parent, transmit, histnotify, _checksubmit, **kwargs)
+    def buy(
+        self,
+        owner,
+        data,
+        size,
+        price=None,
+        plimit=None,
+        exectype=None,
+        valid=None,
+        tradeid=0,
+        oco=None,
+        trailamount=None,
+        trailpercent=None,
+        parent=None,
+        transmit=True,
+        histnotify=False,
+        _checksubmit=True,
+        **kwargs,
+    ):
+        return _broker_projection.buy(
+            self,
+            owner,
+            data,
+            size,
+            price,
+            plimit,
+            exectype,
+            valid,
+            tradeid,
+            oco,
+            trailamount,
+            trailpercent,
+            parent,
+            transmit,
+            histnotify,
+            _checksubmit,
+            **kwargs,
+        )
 
-    def sell(self, owner, data, size, price=None, plimit=None, exectype=None, valid=None, tradeid=0, oco=None, trailamount=None, trailpercent=None, parent=None, transmit=True, histnotify=False, _checksubmit=True, **kwargs):
-        return _broker_projection.sell(self, owner, data, size, price, plimit, exectype, valid, tradeid, oco, trailamount, trailpercent, parent, transmit, histnotify, _checksubmit, **kwargs)
+    def sell(
+        self,
+        owner,
+        data,
+        size,
+        price=None,
+        plimit=None,
+        exectype=None,
+        valid=None,
+        tradeid=0,
+        oco=None,
+        trailamount=None,
+        trailpercent=None,
+        parent=None,
+        transmit=True,
+        histnotify=False,
+        _checksubmit=True,
+        **kwargs,
+    ):
+        return _broker_projection.sell(
+            self,
+            owner,
+            data,
+            size,
+            price,
+            plimit,
+            exectype,
+            valid,
+            tradeid,
+            oco,
+            trailamount,
+            trailpercent,
+            parent,
+            transmit,
+            histnotify,
+            _checksubmit,
+            **kwargs,
+        )
 
-    def notify(self, order, *, recovery_receipt_id=None, recovery_restore_only=False, recovery_fill_projection=None):
-        return _broker_projection.notify(self, order, recovery_receipt_id=recovery_receipt_id, recovery_restore_only=recovery_restore_only, recovery_fill_projection=recovery_fill_projection)
+    def notify(
+        self,
+        order,
+        *,
+        recovery_receipt_id=None,
+        recovery_restore_only=False,
+        recovery_fill_projection=None,
+    ):
+        return _broker_projection.notify(
+            self,
+            order,
+            recovery_receipt_id=recovery_receipt_id,
+            recovery_restore_only=recovery_restore_only,
+            recovery_fill_projection=recovery_fill_projection,
+        )
 
     def data_started(self, data):
         return _broker_projection.data_started(self, data)
 
-    def disable_trading(self, reason='manual'):
+    def disable_trading(self, reason="manual"):
         return _broker_projection.disable_trading(self, reason)
 
-    def enable_trading(self, reason='manual'):
+    def enable_trading(self, reason="manual"):
         return _broker_projection.enable_trading(self, reason)
 
-    def pause_strategy(self, reason='manual'):
+    def pause_strategy(self, reason="manual"):
         return _broker_projection.pause_strategy(self, reason)
 
-    def resume_strategy(self, reason='manual'):
+    def resume_strategy(self, reason="manual"):
         return _broker_projection.resume_strategy(self, reason)
 
-    def force_logout(self, reason='manual'):
+    def force_logout(self, reason="manual"):
         return _broker_projection.force_logout(self, reason)
 
     def batch_cancel(self, orders=None):
@@ -617,8 +726,12 @@ class BaseBtApiBroker(BrokerBase):
     def _sync_positions(self, force=False, raise_errors=False):
         return _broker_projection._sync_positions(self, force, raise_errors)
 
-    def _sync_one_position(self, item, synced, long_synced, short_synced, key=None, quantity_units=None):
-        return _broker_projection._sync_one_position(self, item, synced, long_synced, short_synced, key, quantity_units)
+    def _sync_one_position(
+        self, item, synced, long_synced, short_synced, key=None, quantity_units=None
+    ):
+        return _broker_projection._sync_one_position(
+            self, item, synced, long_synced, short_synced, key, quantity_units
+        )
 
     def _tracked_position_alias_map(self):
         return _broker_projection._tracked_position_alias_map(self)
@@ -759,7 +872,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._apply_managed_record(self, order, projection)
 
     def apply_confirmed_terminal_observation(self, order, observation, *, source=None):
-        return _broker_projection.apply_confirmed_terminal_observation(self, order, observation, source=source)
+        return _broker_projection.apply_confirmed_terminal_observation(
+            self, order, observation, source=source
+        )
 
     def _pending_trade_update_limit(self):
         return _broker_projection._pending_trade_update_limit(self)
@@ -771,7 +886,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._retry_pending_trade_updates(self)
 
     def _apply_order_update(self, update, *, from_query=False, from_store_callback=False):
-        return _broker_projection._apply_order_update(self, update, from_query=from_query, from_store_callback=from_store_callback)
+        return _broker_projection._apply_order_update(
+            self, update, from_query=from_query, from_store_callback=from_store_callback
+        )
 
     def _apply_trade_terminal_status(self, order, update, status):
         return _broker_projection._apply_trade_terminal_status(self, order, update, status)
@@ -781,16 +898,36 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._normalize_remote_order_status(status)
 
     def _apply_trade_from_order_update(self, order, update, *, managed_route=False):
-        return _broker_projection._apply_trade_from_order_update(self, order, update, managed_route=managed_route)
+        return _broker_projection._apply_trade_from_order_update(
+            self, order, update, managed_route=managed_route
+        )
 
-    def _apply_trade_update(self, update, *, defer_unmatched=True, from_cumulative_status=False, position_override=None):
-        return _broker_projection._apply_trade_update(self, update, defer_unmatched=defer_unmatched, from_cumulative_status=from_cumulative_status, position_override=position_override)
+    def _apply_trade_update(
+        self, update, *, defer_unmatched=True, from_cumulative_status=False, position_override=None
+    ):
+        return _broker_projection._apply_trade_update(
+            self,
+            update,
+            defer_unmatched=defer_unmatched,
+            from_cumulative_status=from_cumulative_status,
+            position_override=position_override,
+        )
 
-    def _apply_trade_update_impl(self, update, *, defer_unmatched=True, from_cumulative_status=False, position_override=None):
-        return _broker_projection._apply_trade_update_impl(self, update, defer_unmatched=defer_unmatched, from_cumulative_status=from_cumulative_status, position_override=position_override)
+    def _apply_trade_update_impl(
+        self, update, *, defer_unmatched=True, from_cumulative_status=False, position_override=None
+    ):
+        return _broker_projection._apply_trade_update_impl(
+            self,
+            update,
+            defer_unmatched=defer_unmatched,
+            from_cumulative_status=from_cumulative_status,
+            position_override=position_override,
+        )
 
     def _remember_applied_fill(self, trade_key, order, quantity, price, update):
-        return _broker_projection._remember_applied_fill(self, trade_key, order, quantity, price, update)
+        return _broker_projection._remember_applied_fill(
+            self, trade_key, order, quantity, price, update
+        )
 
     def _apply_repeated_fill_fee(self, trade_key, update):
         return _broker_projection._apply_repeated_fill_fee(self, trade_key, update)
@@ -799,7 +936,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._record_provider_fee(self, order, update, amount)
 
     def _block_trade_identity_mismatch(self, order, update, error_code, error_msg):
-        return _broker_projection._block_trade_identity_mismatch(self, order, update, error_code, error_msg)
+        return _broker_projection._block_trade_identity_mismatch(
+            self, order, update, error_code, error_msg
+        )
 
     def _freeze_order_execution_contract(self, order, *, replace=False):
         return _broker_projection._freeze_order_execution_contract(self, order, replace=replace)
@@ -811,7 +950,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._set_status_after_fill(self, order)
 
     def _apply_dual_side_trade_update(self, order, update, fill_qty, fill_price):
-        return _broker_projection._apply_dual_side_trade_update(self, order, update, fill_qty, fill_price)
+        return _broker_projection._apply_dual_side_trade_update(
+            self, order, update, fill_qty, fill_price
+        )
 
     def _apply_error_update(self, update):
         return _broker_projection._apply_error_update(self, update)
@@ -847,7 +988,9 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._verify_cancel_response(self, correlation, response)
 
     def _cache_order_identifiers(self, order, update, *, from_store_callback=False):
-        return _broker_projection._cache_order_identifiers(self, order, update, from_store_callback=from_store_callback)
+        return _broker_projection._cache_order_identifiers(
+            self, order, update, from_store_callback=from_store_callback
+        )
 
     @staticmethod
     def _order_info_get(order, key, default=None):
@@ -870,8 +1013,26 @@ class BaseBtApiBroker(BrokerBase):
         return _broker_projection._normalized_commission(cls, update)
 
     @classmethod
-    def _execution_commissions(cls, comminfo, price, opened_qty, closed_qty, offset=None, actual_commission=None, allow_local_estimate=True):
-        return _broker_projection._execution_commissions(cls, comminfo, price, opened_qty, closed_qty, offset, actual_commission, allow_local_estimate)
+    def _execution_commissions(
+        cls,
+        comminfo,
+        price,
+        opened_qty,
+        closed_qty,
+        offset=None,
+        actual_commission=None,
+        allow_local_estimate=True,
+    ):
+        return _broker_projection._execution_commissions(
+            cls,
+            comminfo,
+            price,
+            opened_qty,
+            closed_qty,
+            offset,
+            actual_commission,
+            allow_local_estimate,
+        )
 
     @staticmethod
     def _execution_value(comminfo, size, price):
@@ -924,7 +1085,9 @@ class BaseBtApiBroker(BrokerBase):
 
     @classmethod
     def _neutral_fill_update(cls, fill, local_ref, client_order_id, intent_ref, data_name):
-        return _reconciliation._neutral_fill_update(cls, fill, local_ref, client_order_id, intent_ref, data_name)
+        return _reconciliation._neutral_fill_update(
+            cls, fill, local_ref, client_order_id, intent_ref, data_name
+        )
 
     def _reconciliation_positions_match(self, rows):
         return _reconciliation._reconciliation_positions_match(self, rows)
@@ -942,7 +1105,9 @@ class BaseBtApiBroker(BrokerBase):
         return _reconciliation.reconcile_execution(self, timeout=timeout)
 
     def request_reconciliation(self, callback=None, *, correlation=None, timeout=5.0):
-        return _reconciliation.request_reconciliation(self, callback, correlation=correlation, timeout=timeout)
+        return _reconciliation.request_reconciliation(
+            self, callback, correlation=correlation, timeout=timeout
+        )
 
     def get_last_reconciliation_result(self):
         return _reconciliation.get_last_reconciliation_result(self)
@@ -956,8 +1121,12 @@ class BaseBtApiBroker(BrokerBase):
     def _defer_service_execution_recovery_snapshot_notification(self, order):
         return _recovery._defer_service_execution_recovery_snapshot_notification(self, order)
 
-    def _flush_service_execution_recovery_snapshot_notifications(self, *, before_sequence=None, startup_cursor=None):
-        return _recovery._flush_service_execution_recovery_snapshot_notifications(self, before_sequence=before_sequence, startup_cursor=startup_cursor)
+    def _flush_service_execution_recovery_snapshot_notifications(
+        self, *, before_sequence=None, startup_cursor=None
+    ):
+        return _recovery._flush_service_execution_recovery_snapshot_notifications(
+            self, before_sequence=before_sequence, startup_cursor=startup_cursor
+        )
 
     def _restore_service_execution_order(self, order, response):
         return _recovery._restore_service_execution_order(self, order, response)
@@ -980,7 +1149,9 @@ class BaseBtApiBroker(BrokerBase):
         return _recovery._service_recovery_match_datetime(match_time_ns)
 
     def _apply_service_execution_recovery_v2_event(self, order, receipt_id, event, projection):
-        return _recovery._apply_service_execution_recovery_v2_event(self, order, receipt_id, event, projection)
+        return _recovery._apply_service_execution_recovery_v2_event(
+            self, order, receipt_id, event, projection
+        )
 
     def _recovery_order_row_from_event(self, order, event, event_facts):
         return _recovery._recovery_order_row_from_event(self, order, event, event_facts)
@@ -1032,8 +1203,17 @@ class BaseBtApiBroker(BrokerBase):
         return _recovery._service_recovery_feed_context(cls, data, data_name, instrument)
 
     @classmethod
-    def _service_recovery_quote_binding(cls, data, *, data_name, instrument, bar_index, datetime_hex):
-        return _recovery._service_recovery_quote_binding(cls, data, data_name=data_name, instrument=instrument, bar_index=bar_index, datetime_hex=datetime_hex)
+    def _service_recovery_quote_binding(
+        cls, data, *, data_name, instrument, bar_index, datetime_hex
+    ):
+        return _recovery._service_recovery_quote_binding(
+            cls,
+            data,
+            data_name=data_name,
+            instrument=instrument,
+            bar_index=bar_index,
+            datetime_hex=datetime_hex,
+        )
 
     def configure_service_execution_recovery_feeds(self, feeds):
         return _recovery.configure_service_execution_recovery_feeds(self, feeds)
@@ -1046,20 +1226,47 @@ class BaseBtApiBroker(BrokerBase):
 
     @staticmethod
     def _service_recovery_decimal(value, *, positive=False, nonnegative=False):
-        return _recovery._service_recovery_decimal(value, positive=positive, nonnegative=nonnegative)
+        return _recovery._service_recovery_decimal(
+            value, positive=positive, nonnegative=nonnegative
+        )
 
     @staticmethod
     def _service_recovery_local_decimal(value, *, positive=False, nonnegative=False):
-        return _recovery._service_recovery_local_decimal(value, positive=positive, nonnegative=nonnegative)
+        return _recovery._service_recovery_local_decimal(
+            value, positive=positive, nonnegative=nonnegative
+        )
 
     def recovery_intent_context(self, order):
         return _recovery.recovery_intent_context(self, order)
 
-    def resolve_service_execution_recovery_event_context(self, namespace, event, manifest, execution_context):
-        return _recovery.resolve_service_execution_recovery_event_context(self, namespace, event, manifest, execution_context)
+    def resolve_service_execution_recovery_event_context(
+        self, namespace, event, manifest, execution_context
+    ):
+        return _recovery.resolve_service_execution_recovery_event_context(
+            self, namespace, event, manifest, execution_context
+        )
 
-    def bind_strategy_notification_recovery(self, strategy, directory, *, deployment_ref, generation=None, resync=False, retain_acked=1024, retain_fee_orders=10000):
-        return _strategy_events.bind_strategy_notification_recovery(self, strategy, directory, deployment_ref=deployment_ref, generation=generation, resync=resync, retain_acked=retain_acked, retain_fee_orders=retain_fee_orders)
+    def bind_strategy_notification_recovery(
+        self,
+        strategy,
+        directory,
+        *,
+        deployment_ref,
+        generation=None,
+        resync=False,
+        retain_acked=1024,
+        retain_fee_orders=10000,
+    ):
+        return _strategy_events.bind_strategy_notification_recovery(
+            self,
+            strategy,
+            directory,
+            deployment_ref=deployment_ref,
+            generation=generation,
+            resync=resync,
+            retain_acked=retain_acked,
+            retain_fee_orders=retain_fee_orders,
+        )
 
     def strategy_notification_recovery_state(self, strategy):
         return _strategy_events.strategy_notification_recovery_state(self, strategy)
@@ -1068,7 +1275,9 @@ class BaseBtApiBroker(BrokerBase):
         return _strategy_events._journal_strategy_notification(self, order)
 
     def _stash_durable_fill(self, trade_key, order, quantity, price, fee, currency, update):
-        return _strategy_events._stash_durable_fill(self, trade_key, order, quantity, price, fee, currency, update)
+        return _strategy_events._stash_durable_fill(
+            self, trade_key, order, quantity, price, fee, currency, update
+        )
 
     def _flush_durable_fills(self, order):
         return _strategy_events._flush_durable_fills(self, order)
@@ -1089,13 +1298,17 @@ class BaseBtApiBroker(BrokerBase):
         return _strategy_events._apply_durable_fill_fee(self, trade_key, update)
 
     def _correct_durable_fill(self, recovery, fill_key, order_key, fill, update):
-        return _strategy_events._correct_durable_fill(self, recovery, fill_key, order_key, fill, update)
+        return _strategy_events._correct_durable_fill(
+            self, recovery, fill_key, order_key, fill, update
+        )
 
     def close_strategy_notification_recovery(self):
         return _strategy_events.close_strategy_notification_recovery(self)
 
     def _bind_strategy_ledger_events(self, strategy, ledger, strategy_ref, cursor_path):
-        return _ledger_events._bind_strategy_ledger_events(self, strategy, ledger, strategy_ref, cursor_path)
+        return _ledger_events._bind_strategy_ledger_events(
+            self, strategy, ledger, strategy_ref, cursor_path
+        )
 
     def deliver_strategy_ledger_events(self, strategy=None):
         return _ledger_events.deliver_strategy_ledger_events(self, strategy)
@@ -1106,8 +1319,23 @@ class BaseBtApiBroker(BrokerBase):
     def close_strategy_ledger_events(self):
         return _ledger_events.close_strategy_ledger_events(self)
 
-    def bind_direct_strategy_ledger(self, strategy, ledger, *, account_positions=None, unreconciled=False, event_cursor_path=None):
-        return _strategy_ledger.bind_direct_strategy_ledger(self, strategy, ledger, account_positions=account_positions, unreconciled=unreconciled, event_cursor_path=event_cursor_path)
+    def bind_direct_strategy_ledger(
+        self,
+        strategy,
+        ledger,
+        *,
+        account_positions=None,
+        unreconciled=False,
+        event_cursor_path=None,
+    ):
+        return _strategy_ledger.bind_direct_strategy_ledger(
+            self,
+            strategy,
+            ledger,
+            account_positions=account_positions,
+            unreconciled=unreconciled,
+            event_cursor_path=event_cursor_path,
+        )
 
     def _bound_strategy_ref(self, strategy):
         return _strategy_ledger._bound_strategy_ref(self, strategy)

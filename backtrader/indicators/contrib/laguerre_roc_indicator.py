@@ -43,9 +43,7 @@ class LaguerreRocIndicator(Indicator):
             self.lines.color[0] = 2
             return
         if self._state_bar != len(self):
-            self._previous_state = (
-                self._initialized, self._l0, self._l1, self._l2, self._l3
-            )
+            self._previous_state = (self._initialized, self._l0, self._l1, self._l2, self._l3)
             self._state_bar = len(self)
         strict = _factor_context_for_line(self.lines.lroc) is not None
 
@@ -57,7 +55,7 @@ class LaguerreRocIndicator(Indicator):
         reference = float(self.data.close[-int(self.p.vperiod)])
         current = float(self.data.close[0])
         if not math.isfinite(current) or not math.isfinite(reference):
-            roc = float('nan')
+            roc = float("nan")
         elif reference == 0:
             roc = float(self.p.point)
         else:
@@ -88,7 +86,7 @@ class LaguerreRocIndicator(Indicator):
         total = checked(cu + cd)
         lroc = checked(cu / total) if total != 0 else 0.5
         if not math.isfinite(lroc):
-            color = float('nan')
+            color = float("nan")
         else:
             color = 2
             up_level = checked(float(self.p.up_level))

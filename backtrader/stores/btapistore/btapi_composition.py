@@ -446,13 +446,15 @@ def validate_gateway_readiness_proof(
         if expected_binding.mode != "gateway":
             raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="non_gateway_binding")
         if (
-            expected_binding.account_scope is not None
-            and parsed.account_scope != expected_binding.account_scope
-        ) or (
-            expected_binding.strategy_scope is not None
-            and parsed.strategy_scope != expected_binding.strategy_scope
-        ) or (
-            expected_binding.route is not None and parsed.route != expected_binding.route
+            (
+                expected_binding.account_scope is not None
+                and parsed.account_scope != expected_binding.account_scope
+            )
+            or (
+                expected_binding.strategy_scope is not None
+                and parsed.strategy_scope != expected_binding.strategy_scope
+            )
+            or (expected_binding.route is not None and parsed.route != expected_binding.route)
         ):
             raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="proof_scope_mismatch")
 
@@ -545,9 +547,7 @@ def _validate_explicit_mode(snapshot: Mapping[str, Any]) -> str:
     return mode
 
 
-def _reject_direct_forbidden_keys(
-    snapshot: Mapping[str, Any], extra: Mapping[str, Any]
-) -> None:
+def _reject_direct_forbidden_keys(snapshot: Mapping[str, Any], extra: Mapping[str, Any]) -> None:
     combined = dict(snapshot)
     combined.update(extra)
     provider_val = combined.get("provider")
@@ -601,9 +601,7 @@ def _validate_gateway_calendar_exclusivity(snapshot: Mapping[str, Any]) -> None:
                 )
 
 
-def _reject_gateway_forbidden_keys(
-    snapshot: Mapping[str, Any], extra: Mapping[str, Any]
-) -> None:
+def _reject_gateway_forbidden_keys(snapshot: Mapping[str, Any], extra: Mapping[str, Any]) -> None:
     combined = dict(snapshot)
     combined.update(extra)
     provider_val = combined.get("provider")
@@ -669,16 +667,17 @@ def _validate_strict_gateway_section(snapshot: Mapping[str, Any]) -> None:
     if "execution" not in gw or gw["execution"] is None:
         raise LiveCompositionError("GATEWAY_EXECUTION_REQUIRED", detail="execution_missing")
     if type(gw["execution"]) is str and gw["execution"] == "none":
-        raise LiveCompositionError(
-            "GATEWAY_EXECUTION_REQUIRED", detail="execution_none_forbidden"
-        )
+        raise LiveCompositionError("GATEWAY_EXECUTION_REQUIRED", detail="execution_none_forbidden")
     if not isinstance(gw["execution"], Mapping):
         raise LiveCompositionError("GATEWAY_EXECUTION_REQUIRED", detail="execution_not_mapping")
 
     execution_sec = gw["execution"]
     routing = execution_sec.get("routing")
     if isinstance(routing, Mapping):
-        if routing.get("allow_direct_path") is True or routing.get("unmatched_policy") == "DIRECT_PATH":
+        if (
+            routing.get("allow_direct_path") is True
+            or routing.get("unmatched_policy") == "DIRECT_PATH"
+        ):
             raise LiveCompositionError("GATEWAY_DIRECT_PATH_BYPASS_FORBIDDEN")
 
     # D62S-03: requested_operations for strategy principal must never include direct.reserve/dispatch
@@ -758,9 +757,13 @@ def _validate_common_product_sections(snapshot: Mapping[str, Any], *, mode: str)
                     raise LiveCompositionError("MODE_CONFLICT", detail=f"multiplier_{sym}")
             if mode == "gateway":
                 if "quantity_unit" in row and row["quantity_unit"] not in _VALID_QUANTITY_UNITS:
-                    raise LiveCompositionError("GATEWAY_CONFIGURATION_CONFLICT", detail="quantity_unit")
+                    raise LiveCompositionError(
+                        "GATEWAY_CONFIGURATION_CONFLICT", detail="quantity_unit"
+                    )
                 if "time_in_force" in row and row["time_in_force"] not in _VALID_TIF_GATEWAY:
-                    raise LiveCompositionError("GATEWAY_CONFIGURATION_CONFLICT", detail="time_in_force")
+                    raise LiveCompositionError(
+                        "GATEWAY_CONFIGURATION_CONFLICT", detail="time_in_force"
+                    )
 
     if mode == "gateway" and "gateway_resource_provider" in snapshot:
         rp = snapshot["gateway_resource_provider"]
@@ -820,9 +823,7 @@ def _derive_run_binding(
 ) -> LiveRunBinding:
     broker_cfg = snapshot.get("broker") if isinstance(snapshot.get("broker"), Mapping) else {}
     resolved_pos_mode = (
-        position_mode
-        if position_mode is not None
-        else str(broker_cfg.get("position_mode", "net"))
+        position_mode if position_mode is not None else str(broker_cfg.get("position_mode", "net"))
     )
     if market_data_only is not None:
         resolved_mdo = market_data_only
@@ -874,8 +875,7 @@ def _is_service_read_proxy_instance(api: Any) -> bool:
         return False
     cls = type(api)
     if cls.__name__ == "ServiceReadProxy" and (
-        cls.__module__.startswith("backtrader.stores.")
-        or cls.__module__.startswith("bt_api_py.")
+        cls.__module__.startswith("backtrader.stores.") or cls.__module__.startswith("bt_api_py.")
     ):
         return True
     try:

@@ -8,6 +8,7 @@ from ...utils.bar_projection import normalize_bar as _normalize_bar
 from ._btapi_cohort import _tick_value
 from ._btapi_feed_flags import _MAX_DIAGNOSTIC_TEXT, _safe_log, _separates_trade_qualification
 
+
 def _bounded_context_value(value):
     """Keep diagnostic identifiers finite without retaining arbitrary objects."""
     if type(value) is str:
@@ -132,5 +133,3 @@ def _causal_event_kwargs(event):
         )
         if _tick_value(event, key, default=None) is not None
     }
-
-

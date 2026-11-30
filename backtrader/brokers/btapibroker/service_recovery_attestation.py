@@ -181,15 +181,13 @@ class BacktraderServiceRecoveryAttestor:
         }
         if not isinstance(raw, Mapping) or frozenset(raw) != required:
             raise ServiceRecoveryAttestationError("INVALID_RECOVERY_EVENT_CONTEXT")
-        if not all(isinstance(value, Mapping) for value in (manifest, execution_context, paper_fill)):
+        if not all(
+            isinstance(value, Mapping) for value in (manifest, execution_context, paper_fill)
+        ):
             raise ServiceRecoveryAttestationError("RECOVERY_EVENT_CONTEXT_MISMATCH")
         fill_currency = paper_fill.get("commission_currency")
         match_time_ns = paper_fill.get("match_time_ns")
-        if (
-            not _identifier(fill_currency)
-            or type(match_time_ns) is not int
-            or match_time_ns <= 0
-        ):
+        if not _identifier(fill_currency) or type(match_time_ns) is not int or match_time_ns <= 0:
             raise ServiceRecoveryAttestationError("RECOVERY_EVENT_CONTEXT_MISMATCH")
         context = _json_mapping(raw, invalid_code="INVALID_RECOVERY_EVENT_CONTEXT")
         submit = manifest.get("submit_payload")

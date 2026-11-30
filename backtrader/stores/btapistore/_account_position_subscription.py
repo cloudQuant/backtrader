@@ -107,8 +107,8 @@ class StoreAccountPositionSubscription:
             verified_cut = hook(account_ref) if callable(hook) else None
         if verified_cut is None:
             resolver = getattr(store, "position_stream_cut_capability", None)
-            capability, reason = resolver(account_ref) if callable(resolver) else (
-                None, "PROVIDER_CUT_NOT_DECLARED"
+            capability, reason = (
+                resolver(account_ref) if callable(resolver) else (None, "PROVIDER_CUT_NOT_DECLARED")
             )
             if capability is not None:
                 verified_cut = VerifiedPositionStreamCut(
@@ -237,7 +237,9 @@ class StoreAccountPositionSubscription:
         now = int(self._clock_ns())
         due = self._baseline_ns is None or now - self._baseline_ns >= self._interval_ns
         if due or self.positions.interruption not in (
-            None, "BASELINE_CONTINUITY_UNPROVEN", "BASELINE_STREAM_CHANGED"
+            None,
+            "BASELINE_CONTINUITY_UNPROVEN",
+            "BASELINE_STREAM_CHANGED",
         ):
             self.baseline()
         return self.positions.report()

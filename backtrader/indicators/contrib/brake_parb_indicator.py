@@ -48,9 +48,17 @@ class BrakeParbIndicator(Indicator):
         begin price and extremes) when price breaks the stop, and sets the
         ``up``/``down`` stop lines plus ``buy``/``sell`` flip cues for the bar.
         """
-        state = (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price)
+        state = (
+            self._is_long,
+            self._max_price,
+            self._min_price,
+            self._begin_bar,
+            self._begin_price,
+        )
         if self._state_bar == len(self.data):
-            (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price) = self._state_before_bar
+            self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price = (
+                self._state_before_bar
+            )
         else:
             self._state_bar = len(self.data)
             self._state_before_bar = state

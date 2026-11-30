@@ -185,11 +185,7 @@ class ColorStepXCCXIndicator(Indicator):
 
     def _advance_oscillator(self, xupccx, xdnccx):
         """Advance state for one valid oscillator sample or preserve it."""
-        if (
-            not math.isfinite(xupccx)
-            or not math.isfinite(xdnccx)
-            or xdnccx <= 0.0
-        ):
+        if not math.isfinite(xupccx) or not math.isfinite(xdnccx) or xdnccx <= 0.0:
             return float("nan"), float("nan")
 
         xccx = 100.0 * xupccx / xdnccx
@@ -245,11 +241,7 @@ class ColorStepXCCXIndicator(Indicator):
         for i in range(start, actual_end):
             xupccx = float(up_array[i])
             xdnccx = float(dn_array[i])
-            if (
-                not math.isfinite(xupccx)
-                or not math.isfinite(xdnccx)
-                or xdnccx <= 0.0
-            ):
+            if not math.isfinite(xupccx) or not math.isfinite(xdnccx) or xdnccx <= 0.0:
                 mplus_line[i] = float("nan")
                 mminus_line[i] = float("nan")
                 continue

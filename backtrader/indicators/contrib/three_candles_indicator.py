@@ -85,10 +85,6 @@ class ThreeCandlesIndicator(Indicator):
             volume_ok = v3 < v2 or v1 > v2 or v1 > v3
 
         if bullish_setup and volume_ok:
-            self.lines.signal[0] = (
-                0.0 if current_close < current_open else 1.0
-            )
+            self.lines.signal[0] = 0.0 if current_close < current_open else 1.0
         if bearish_setup and volume_ok:
-            self.lines.signal[0] = (
-                3.0 if current_close < current_open else 4.0
-            )
+            self.lines.signal[0] = 3.0 if current_close < current_open else 4.0

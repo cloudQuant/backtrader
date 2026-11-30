@@ -11,8 +11,6 @@ import json
 import re
 from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
 
-
-
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -294,7 +292,7 @@ class ProductTradingDaySessions:
         if len(ids) != len(set(ids)):
             raise ValueError("session_id values must be unique within a product TradingDay")
         ordered = tuple(sorted(windows, key=lambda window: window.start))
-        for previous, current in zip(ordered, ordered[1:]):
+        for previous, current in zip(ordered, ordered[1:], strict=False):
             if current.start < previous.end:
                 raise ValueError("product session windows overlap")
         if not windows:

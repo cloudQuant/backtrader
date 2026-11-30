@@ -83,7 +83,11 @@ class RVIHistogramIndicator(Indicator):
         self._den_sma = _RollingSimpleAverage(self.p.rvi_period)
         self._main_avg4 = _RollingWeightedAverage4()
         self._rolling_averages = (
-            self._co_avg4, self._hl_avg4, self._num_sma, self._den_sma, self._main_avg4
+            self._co_avg4,
+            self._hl_avg4,
+            self._num_sma,
+            self._den_sma,
+            self._main_avg4,
         )
         self._sample_length = None
         self._sample_before = None
@@ -95,7 +99,7 @@ class RVIHistogramIndicator(Indicator):
         length = len(self.data)
         if length == self._sample_length:
             before = self._sample_before
-            for average, values in zip(self._rolling_averages, before):
+            for average, values in zip(self._rolling_averages, before, strict=True):
                 average.values[:] = values
         else:
             before = tuple(tuple(average.values) for average in self._rolling_averages)
@@ -122,7 +126,7 @@ class RVIHistogramIndicator(Indicator):
                 self.lines.hist_base[0] = 0.0
                 self.lines.color_state[0] = color
         except BaseException:
-            for average, values in zip(self._rolling_averages, before):
+            for average, values in zip(self._rolling_averages, before, strict=True):
                 average.values[:] = values
             raise
 

@@ -279,9 +279,7 @@ class DigitalMacd(Indicator):
         self._closes = deque(maxlen=self._max_lookback)
         self._signal_period = max(int(self.p.signal_period), 1)
         self._signal_history = deque(maxlen=self._signal_period)
-        self._track_signal_finite_count = (
-            self._signal_period >= _MIN_SIGNAL_PERIOD_FOR_FINITE_COUNT
-        )
+        self._track_signal_finite_count = self._signal_period >= _MIN_SIGNAL_PERIOD_FOR_FINITE_COUNT
         self._signal_nonfinite_count = 0
         self._last_source_length = None
         self.addminperiod(self._max_lookback + self._signal_period - 1)
@@ -304,9 +302,7 @@ class DigitalMacd(Indicator):
         except AttributeError:
             return True
         return (
-            "next" not in inst_dict
-            and "prenext" not in inst_dict
-            and "nextstart" not in inst_dict
+            "next" not in inst_dict and "prenext" not in inst_dict and "nextstart" not in inst_dict
         )
 
     def prenext(self):
@@ -352,10 +348,10 @@ class DigitalMacd(Indicator):
                 macd = float("nan")
             else:
                 fast_dma = 0.0
-                for coeff, val in zip(self._fast_coeffs, reversed(closes_dq)):
+                for coeff, val in zip(self._fast_coeffs, reversed(closes_dq), strict=False):
                     fast_dma += coeff * val
                 slow_dma = 0.0
-                for coeff, val in zip(self._slow_coeffs, reversed(closes_dq)):
+                for coeff, val in zip(self._slow_coeffs, reversed(closes_dq), strict=False):
                     slow_dma += coeff * val
                 macd = (fast_dma - slow_dma) / self._point
 
@@ -370,9 +366,8 @@ class DigitalMacd(Indicator):
             else:
                 history.append(macd)
                 sig_appended = True
-                ready = (
-                    len(history) == self._signal_period
-                    and all(math.isfinite(value) for value in history)
+                ready = len(history) == self._signal_period and all(
+                    math.isfinite(value) for value in history
                 )
             if ready:
                 signal = sum(history) / self._signal_period
@@ -495,9 +490,11 @@ class DigitalMacd(Indicator):
             if _np.any(_np.isinf(src)):
                 src = _np.asarray(
                     [
-                        float(_read_infinite_line(close_line, float(val)))
-                        if math.isinf(val)
-                        else float(val)
+                        (
+                            float(_read_infinite_line(close_line, float(val)))
+                            if math.isinf(val)
+                            else float(val)
+                        )
                         for val in src
                     ],
                     dtype=_np.float64,
@@ -596,11 +593,7 @@ class DigitalMacd(Indicator):
         m_vals = [nan_val] * calc_count
         for offset in range(calc_count):
             pos = lookback - 1 + offset
-            window = (
-                src_list[pos : pos - lookback : -1]
-                if pos >= lookback
-                else src_list[pos::-1]
-            )
+            window = src_list[pos : pos - lookback : -1] if pos >= lookback else src_list[pos::-1]
             fast_dma = 0.0
             for idx, coeff in enumerate(fast_coeffs):
                 fast_dma += coeff * window[idx]
@@ -619,9 +612,7 @@ class DigitalMacd(Indicator):
             sig_count = actual_end - sig_write_start
             sig_base = sig_write_start - signal_period + 1 - macd_calc_start
             nonfinite_count = sum(
-                1
-                for item in m_vals[sig_base : sig_base + signal_period]
-                if not math.isfinite(item)
+                1 for item in m_vals[sig_base : sig_base + signal_period] if not math.isfinite(item)
             )
             for idx in range(sig_count):
                 if idx > 0:
@@ -633,8 +624,7 @@ class DigitalMacd(Indicator):
                     signal_line[sig_write_start + idx] = nan_val
                 else:
                     sig_val = (
-                        sum(m_vals[sig_base + idx : sig_base + idx + signal_period])
-                        / signal_period
+                        sum(m_vals[sig_base + idx : sig_base + idx + signal_period]) / signal_period
                     )
                     signal_line[sig_write_start + idx] = (
                         sig_val if math.isfinite(sig_val) else nan_val

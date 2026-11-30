@@ -18,8 +18,6 @@ from bt_api_py.futures_selection import (
 )
 from bt_api_py.futures_selection import select_main_contracts
 
-
-
 _BUNDLE_SCHEMA = "backtrader.futures_selection_bundle.v1"
 
 
@@ -309,9 +307,11 @@ def selection_bundle_to_dict(
                     "ranking_values_complete": row.ranking_values_complete,
                     "finalized": row.finalized,
                     "latest_available": row.latest_available,
-                    "ranking_trading_day": row.ranking_trading_day.isoformat()
-                    if row.ranking_trading_day is not None
-                    else None,
+                    "ranking_trading_day": (
+                        row.ranking_trading_day.isoformat()
+                        if row.ranking_trading_day is not None
+                        else None
+                    ),
                     "open_interest_unit": row.open_interest_unit,
                     "volume_unit": row.volume_unit,
                 }
@@ -326,9 +326,9 @@ def selection_bundle_to_dict(
                     "instrument_id": row.instrument_id,
                     "asset_type": row.asset_type,
                     "is_trading": row.is_trading,
-                    "expiry_date": row.expiry_date.isoformat()
-                    if row.expiry_date is not None
-                    else None,
+                    "expiry_date": (
+                        row.expiry_date.isoformat() if row.expiry_date is not None else None
+                    ),
                     "open_interest": _wire_number(row.open_interest),
                     "volume": _wire_number(row.volume),
                 }

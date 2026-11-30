@@ -57,9 +57,7 @@ class LocalCalendarQueryPort:
             if value is not None and (
                 type(value) is not str or not value or value != value.strip()
             ):
-                raise ValueError(
-                    f"calendar_{field_name} must be non-empty trimmed text or None"
-                )
+                raise ValueError(f"calendar_{field_name} must be non-empty trimmed text or None")
 
 
 class GatewayCalendarQueryPort:

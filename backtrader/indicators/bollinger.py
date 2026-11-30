@@ -25,7 +25,6 @@ import math
 from . import Indicator, MovAv
 
 
-
 def _population_stddev(values, period):
     """Compute a finite population spread without subtracting large squares.
 
@@ -46,7 +45,7 @@ def _population_stddev(values, period):
     try:
         if all(math.isfinite(value) for value in diffs):
             maximum = max(abs(value) for value in diffs)
-            if 0.0 < maximum < float.fromhex('0x1.0p-1022'):
+            if 0.0 < maximum < float.fromhex("0x1.0p-1022"):
                 exponent = math.frexp(maximum)[1]
                 small = [math.ldexp(value, -exponent) for value in diffs]
                 mean = math.fsum(small) / period
@@ -73,6 +72,7 @@ def _population_stddev(values, period):
         return math.ldexp(normalized, exponent)
     except OverflowError:
         return float("inf")
+
 
 class BollingerBands(Indicator):
     """

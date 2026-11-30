@@ -150,12 +150,14 @@ class LogReturnsRolling(TimeFrameAnalyzerBase):
         if not self._fundmode:
             self._value = (
                 notified_value(self.strategy, value, fundvalue, consumer=self)
-                if self.p.data is None else self.p.data[0]
+                if self.p.data is None
+                else self.p.data[0]
             )
         else:
             self._value = (
                 notified_value(self.strategy, value, fundvalue, fund=True, consumer=self)
-                if self.p.data is None else self.p.data[0]
+                if self.p.data is None
+                else self.p.data[0]
             )
 
     # Called once in a new timeframe
@@ -182,8 +184,10 @@ class LogReturnsRolling(TimeFrameAnalyzerBase):
         # Calculate the return
         super().next()
         strategy = getattr(self, "strategy", None)
-        if strategy is not None and self.p.data is None and scoped_missing_input(
-            strategy, self._value, self._values[0]
+        if (
+            strategy is not None
+            and self.p.data is None
+            and scoped_missing_input(strategy, self._value, self._values[0])
         ):
             record_result_gap(self)
             self.rets[self.dtkey] = float("nan")

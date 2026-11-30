@@ -108,12 +108,15 @@ def project_reconciliation_result(
         price = getattr(order, "price", None)
         average_price = getattr(order, "average_price", None)
         side = getattr(order, "side", None)
-        if (
-            (local_ref is None and terminal_confirmed is not True)
-            or not _valid_order_facts(
-                status, terminal_confirmed, side, quantity, filled_quantity,
-                quantity_unit, price, average_price,
-            )
+        if (local_ref is None and terminal_confirmed is not True) or not _valid_order_facts(
+            status,
+            terminal_confirmed,
+            side,
+            quantity,
+            filled_quantity,
+            quantity_unit,
+            price,
+            average_price,
         ):
             return incomplete("reconciliation_order_facts_invalid")
 
@@ -224,9 +227,7 @@ def project_reconciliation_result(
             not _valid_text(data_name)
             or not _valid_position_side(position_side)
             or position_key in seen_positions
-            or not _valid_position_economics(
-                position_side, quantity, quantity_unit, average_price
-            )
+            or not _valid_position_economics(position_side, quantity, quantity_unit, average_price)
         ):
             return incomplete("reconciliation_position_projection_invalid")
         seen_positions.add(position_key)
@@ -259,8 +260,7 @@ def project_reconciliation_result(
         )
         if (
             order_envelope.get("local_ref") != order_local_ref
-            or order_envelope.get("client_order_id")
-            != expected_correlation.client_order_id
+            or order_envelope.get("client_order_id") != expected_correlation.client_order_id
             or order_envelope.get("data_name") != expected_correlation.symbol
             or order_binding is None
             or order_binding.get("intent_ref") != order_envelope.get("intent_ref")
@@ -364,16 +364,10 @@ def project_store_reconciliation_result(
     try:
         from bt_api_py.facade_protocol import OrderCorrelation
     except ImportError:
-        return store._incomplete_reconciliation_snapshot(
-            "reconciliation_contract_unavailable"
-        )
+        return store._incomplete_reconciliation_snapshot("reconciliation_contract_unavailable")
 
     def facade_is_current(candidate_api, candidate_route, expected_facade):
-        if (
-            candidate_api is not store._api
-            or not store._connected
-            or not store._started
-        ):
+        if candidate_api is not store._api or not store._connected or not store._started:
             return False
         selected = store._select_reconciliation_route(candidate_api, candidate_route)
         if selected != candidate_route:
@@ -499,13 +493,7 @@ def project_store_reconciliation_result(
             local_ref=local_ref,
         )
 
-    retain_kind = (
-        "order"
-        if retain_for_order
-        else "account"
-        if retain_for_apply
-        else None
-    )
+    retain_kind = "order" if retain_for_order else "account" if retain_for_apply else None
     return project_reconciliation_result(
         api,
         route,
@@ -532,9 +520,7 @@ def apply_reconcile_snapshot(store, snapshot: Mapping[str, Any], *, error_type) 
     projection_id = snapshot.get("store_verification_id")
     if type(projection_id) is not str or not projection_id:
         raise error_type("reconciliation projection has no Store verification binding")
-    entry = store._sdk_execution_bindings.consume_reconciliation_projection(
-        projection_id
-    )
+    entry = store._sdk_execution_bindings.consume_reconciliation_projection(projection_id)
     if entry is None:
         raise error_type("reconciliation projection binding is unavailable")
     if entry.get("kind") != "account":
@@ -548,6 +534,7 @@ def apply_reconcile_snapshot(store, snapshot: Mapping[str, Any], *, error_type) 
     result = entry.get("result")
     try:
         from bt_api_py.facade_protocol import ReconciliationResult
+
         if (
             api is not store._api
             or type(result) is not ReconciliationResult
@@ -586,9 +573,7 @@ def verify_reconciliation_snapshot(store, snapshot) -> bool:
     verification_id = snapshot.get("store_verification_id")
     if type(verification_id) is not str or not verification_id:
         return False
-    entry = store._sdk_execution_bindings.consume_reconciliation_projection(
-        verification_id
-    )
+    entry = store._sdk_execution_bindings.consume_reconciliation_projection(verification_id)
     if not isinstance(entry, Mapping) or entry.get("kind") != "account":
         return False
     api = entry.get("api")
@@ -647,9 +632,7 @@ def verify_order_reconciliation(store, correlation, response) -> bool:
     verification_id = response.get("store_verification_id")
     if type(verification_id) is not str or not verification_id:
         return False
-    entry = store._sdk_execution_bindings.consume_reconciliation_projection(
-        verification_id
-    )
+    entry = store._sdk_execution_bindings.consume_reconciliation_projection(verification_id)
     if not isinstance(entry, Mapping) or entry.get("kind") != "order":
         return False
     api = entry.get("api")
@@ -717,7 +700,9 @@ def verify_order_reconciliation(store, correlation, response) -> bool:
 
 
 __all__ = (
-    "project_reconciliation_result", "project_store_reconciliation_result",
-    "apply_reconcile_snapshot", "verify_reconciliation_snapshot",
+    "project_reconciliation_result",
+    "project_store_reconciliation_result",
+    "apply_reconcile_snapshot",
+    "verify_reconciliation_snapshot",
     "verify_order_reconciliation",
 )

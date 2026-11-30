@@ -114,8 +114,9 @@ class Calmar(TimeFrameAnalyzerBase):
         self._mdd = None
         # Use OwnerContext so child analyzer can find this as its parent
         with OwnerContext.set_owner(self):
-            self._maxdd = TimeDrawDown(timeframe=self.p.timeframe, compression=self.p.compression,
-                                       fund=self.p.fund)
+            self._maxdd = TimeDrawDown(
+                timeframe=self.p.timeframe, compression=self.p.compression, fund=self.p.fund
+            )
 
     # Start
     def start(self):
@@ -131,13 +132,19 @@ class Calmar(TimeFrameAnalyzerBase):
             self._annual_periods = self.p.tann
         else:
             base_periods = {
-                TimeFrame.Days: 252.0, TimeFrame.Weeks: 52.0,
-                TimeFrame.Months: 12.0, TimeFrame.Years: 1.0,
+                TimeFrame.Days: 252.0,
+                TimeFrame.Weeks: 52.0,
+                TimeFrame.Months: 12.0,
+                TimeFrame.Years: 1.0,
             }.get(self.timeframe)
-            self._annual_periods = (base_periods / self.compression
-                                    if base_periods is not None else None)
-        if (self._annual_periods is None or not math.isfinite(self._annual_periods)
-                or self._annual_periods <= 0):
+            self._annual_periods = (
+                base_periods / self.compression if base_periods is not None else None
+            )
+        if (
+            self._annual_periods is None
+            or not math.isfinite(self._annual_periods)
+            or self._annual_periods <= 0
+        ):
             raise ValueError("Calmar requires positive tann for this timeframe")
         self._values = collections.deque(maxlen=self.p.period + 1)
         self._current_value = None
@@ -200,7 +207,9 @@ class Calmar(TimeFrameAnalyzerBase):
                     peak = max(peak, value)
                     drawdown = max(drawdown, 1.0 - value / peak)
                 if drawdown:
-                    annual_return = (values[-1] / values[0]) ** (self._annual_periods / self.p.period) - 1.0
+                    annual_return = (values[-1] / values[0]) ** (
+                        self._annual_periods / self.p.period
+                    ) - 1.0
                     self.calmar = annual_return / drawdown
         except (TypeError, ValueError, OverflowError, ZeroDivisionError):
             pass

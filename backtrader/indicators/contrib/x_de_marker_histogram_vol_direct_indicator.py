@@ -66,10 +66,7 @@ class XDeMarkerHistogramVolDirectIndicator(Indicator):
     def _state_snapshot(self):
         """Capture the bounded rolling state before the current data bar."""
         return (
-            tuple(
-                tuple(values)
-                for values in (self._demax, self._demin, self._raw, self._vol)
-            ),
+            tuple(tuple(values) for values in (self._demax, self._demin, self._raw, self._vol)),
             self._last_high,
             self._last_low,
         )
@@ -78,7 +75,7 @@ class XDeMarkerHistogramVolDirectIndicator(Indicator):
         """Restore rolling state after a revised bar or a failed calculation."""
         values_snapshot, self._last_high, self._last_low = snapshot
         for values, saved in zip(
-            (self._demax, self._demin, self._raw, self._vol), values_snapshot
+            (self._demax, self._demin, self._raw, self._vol), values_snapshot, strict=False
         ):
             values.clear()
             values.extend(saved)
@@ -126,7 +123,7 @@ class XDeMarkerHistogramVolDirectIndicator(Indicator):
         try:
             outputs = self._compute_sample(publish)
             previous_outputs = tuple(line[0] for line in output_lines)
-            for line, new_value in zip(output_lines, outputs):
+            for line, new_value in zip(output_lines, outputs, strict=True):
                 written += 1
                 line[0] = new_value
         except BaseException:
@@ -136,7 +133,7 @@ class XDeMarkerHistogramVolDirectIndicator(Indicator):
             self._restore_state(failure_state)
             if previous_outputs is not None and written:
                 for line, old_value in zip(
-                    output_lines[:written], previous_outputs[:written]
+                    output_lines[:written], previous_outputs[:written], strict=True
                 ):
                     try:
                         line[0] = old_value
@@ -160,14 +157,8 @@ class XDeMarkerHistogramVolDirectIndicator(Indicator):
             nan_val = self._nan()
             return (nan_val,) * 7
 
-        high_prev = (
-            self._last_high
-            if self._last_high is not None
-            else float(self.data.high[-1])
-        )
-        low_prev = (
-            self._last_low if self._last_low is not None else float(self.data.low[-1])
-        )
+        high_prev = self._last_high if self._last_high is not None else float(self.data.high[-1])
+        low_prev = self._last_low if self._last_low is not None else float(self.data.low[-1])
         vol_now = self._bar_volume()
 
         self._demax.append(max(high_now - high_prev, 0.0))
@@ -191,9 +182,7 @@ class XDeMarkerHistogramVolDirectIndicator(Indicator):
             sum_max = sum(self._demax)
             sum_min = sum(self._demin)
             denom = sum_max + sum_min
-            demarker = (
-                self._nan() if math.isnan(denom) else (sum_max / denom if denom > 0 else 0.5)
-            )
+            demarker = self._nan() if math.isnan(denom) else (sum_max / denom if denom > 0 else 0.5)
             raw = ((demarker * 100.0) - 50.0) * vol_now
             self._raw.append(raw)
             self._vol.append(vol_now)

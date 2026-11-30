@@ -15,6 +15,7 @@ def read_store_account_risk_snapshot(
         project_account_risk_snapshot,
         unavailable_account_risk_snapshot,
     )
+
     stream_generation = store._stream_generation
     try:
         identity_expectations = store._sdk_identity_expectations()
@@ -24,14 +25,10 @@ def read_store_account_risk_snapshot(
         code = store._safe_exception_code(exc, "account_risk_identity_unproven")
         snapshot = unavailable_account_risk_snapshot(
             sorted(str(route) for route in store._sdk_exchanges),
-            configured_loss_limit=store._sdk_execution_config_value(
-                "account_maximum_loss_bps"
-            ),
+            configured_loss_limit=store._sdk_execution_config_value("account_maximum_loss_bps"),
             error_code=code,
         )
-        return store._account_risk_state.cache_snapshot(
-            snapshot, stream_generation
-        )
+        return store._account_risk_state.cache_snapshot(snapshot, stream_generation)
 
     def capture_identity_binding(candidate, expectations):
         if (
@@ -73,10 +70,7 @@ def read_store_account_risk_snapshot(
         if not callable(reader):
             raise error_type("account_risk_snapshot_unavailable")
         snapshot = reader(binding, initialize_baseline=initialize_baseline)
-        if (
-            store._api is not api
-            or store._stream_generation != stream_generation
-        ):
+        if store._api is not api or store._stream_generation != stream_generation:
             raise error_type("account_risk_identity_route_changed")
         return snapshot
 
@@ -93,18 +87,14 @@ def read_store_account_risk_snapshot(
             return False
         valid = validator(snapshot)
         return (
-            valid
-            if store._api is api and store._stream_generation == stream_generation
-            else False
+            valid if store._api is api and store._stream_generation == stream_generation else False
         )
 
     snapshot = store._account_risk_state.read_snapshot(
         api,
         generation=stream_generation,
         configured_routes=store._sdk_exchanges,
-        configured_loss_limit=store._sdk_execution_config_value(
-            "account_maximum_loss_bps"
-        ),
+        configured_loss_limit=store._sdk_execution_config_value("account_maximum_loss_bps"),
         initialize_baseline=initialize_baseline,
         identity_expectations=identity_expectations,
         capture_identity_binding=capture_identity_binding,
@@ -114,18 +104,14 @@ def read_store_account_risk_snapshot(
         project_typed_snapshot=project_account_risk_snapshot,
         exception_code=store._safe_exception_code,
         sanitize_exception=store.sanitize_exception,
-        observe_error=lambda _exc: safe_log(
-            "warning", "btapistore:13634 fallback on Exception"
-        ),
+        observe_error=lambda _exc: safe_log("warning", "btapistore:13634 fallback on Exception"),
         owner_pid=os.getpid(),
         monotonic_ns=time.monotonic_ns,
     )
     if store._api is not api or store._stream_generation != stream_generation:
         return unavailable_account_risk_snapshot(
             store._sdk_exchanges,
-            configured_loss_limit=store._sdk_execution_config_value(
-                "account_maximum_loss_bps"
-            ),
+            configured_loss_limit=store._sdk_execution_config_value("account_maximum_loss_bps"),
             error_code="account_risk_identity_binding_changed",
         )
     return snapshot

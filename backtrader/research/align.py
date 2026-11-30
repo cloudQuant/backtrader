@@ -99,9 +99,7 @@ def align_to_grid(
         raise DatasetError("bar input contains duplicate columns")
     if not frame.index.is_unique:
         raise DatasetError("bar input contains duplicate timestamps")
-    if data_version is not None and (
-        not isinstance(data_version, str) or not data_version.strip()
-    ):
+    if data_version is not None and (not isinstance(data_version, str) or not data_version.strip()):
         raise ResearchConfigError("data_version must be None or a non-empty string")
 
     grid_index = research._copy_grid_index_for_alignment()
@@ -152,9 +150,7 @@ def align_to_grid(
         "asset": asset,
         "grid_sha256": research.grid_sha256,
         "present": present[calculation_mask],
-        "field_present": {
-            name: values[calculation_mask] for name, values in field_present.items()
-        },
+        "field_present": {name: values[calculation_mask] for name, values in field_present.items()},
         "prices_open": prices["open"],
         "prices_close": prices["close"],
         "data_version": data_version,

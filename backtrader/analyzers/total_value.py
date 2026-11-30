@@ -18,7 +18,12 @@ from collections import OrderedDict
 from typing import Optional
 
 from ..analyzer import Analyzer
-from ._strategy_scope import clear_result_gap, portfolio_observation, record_result_gap, scoped_missing_input
+from ._strategy_scope import (
+    clear_result_gap,
+    portfolio_observation,
+    record_result_gap,
+    scoped_missing_input,
+)
 
 
 def _finite_real_or_zero(value):

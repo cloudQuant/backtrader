@@ -128,7 +128,7 @@ class StochasticHistogramIndicator(Indicator):
             return ((period - 1.0) * previous + value) / period
         if mode in {"lwma", "wma", "mode_lwma"}:
             weights = list(range(1, len(values) + 1))
-            return sum(v * w for v, w in zip(values, weights)) / sum(weights)
+            return sum(v * w for v, w in zip(values, weights, strict=True)) / sum(weights)
         return sum(values) / len(values)
 
     def _streaming_state_compatible(self):
@@ -427,7 +427,10 @@ class StochasticHistogramIndicator(Indicator):
         # A custom threshold conversion can mutate the just-written lines.
         # The historical path observes those writes on the next bar; cached
         # smoothing state cannot assume it can reproduce that feedback.
-        if type(self.p.high_level) not in (int, float) or type(self.p.low_level) not in (int, float):
+        if type(self.p.high_level) not in (int, float) or type(self.p.low_level) not in (
+            int,
+            float,
+        ):
             self._stream_force_legacy = True
             return self._next_legacy()
 
@@ -457,7 +460,7 @@ class StochasticHistogramIndicator(Indicator):
         previous_outputs = tuple(line[0] for line in output_lines)
         written = 0
         try:
-            for line, value in zip(output_lines[:2], (main, signal)):
+            for line, value in zip(output_lines[:2], (main, signal), strict=True):
                 written += 1
                 line[0] = value
             color = 1.0
@@ -465,11 +468,13 @@ class StochasticHistogramIndicator(Indicator):
                 color = 0.0
             elif main < float(self.p.low_level):
                 color = 2.0
-            for line, value in zip(output_lines[2:], (color, 50.0)):
+            for line, value in zip(output_lines[2:], (color, 50.0), strict=True):
                 written += 1
                 line[0] = value
         except BaseException:
-            for line, old_value in zip(output_lines[:written], previous_outputs[:written]):
+            for line, old_value in zip(
+                output_lines[:written], previous_outputs[:written], strict=True
+            ):
                 try:
                     line[0] = old_value
                 except BaseException:
@@ -510,8 +515,7 @@ class StochasticHistogramIndicator(Indicator):
             _ACTIVE_FACTOR_CONTEXT.get() is not None
             and type(self) is StochasticHistogramIndicator
             and all(
-                getattr(getattr(self, name), "__func__", None) is method
-                and method.__code__ is code
+                getattr(getattr(self, name), "__func__", None) is method and method.__code__ is code
                 for name, (method, code) in _STRICT_ONCE_HOOKS.items()
             )
             and vars(ParameterAccessor).get("__getattribute__") is _PARAM_GETATTRIBUTE

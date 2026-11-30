@@ -34,6 +34,7 @@ class SdkReconciliationAdapter:
                 ReconciliationRequestHandle,
             )
             from bt_api_py.reconciliation import ReconciliationClient, ReconciliationError
+
             if not all(
                 isinstance(contract, type)
                 for contract in (

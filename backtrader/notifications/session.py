@@ -633,7 +633,10 @@ class QqBotDriver:
             if type(code) is not int or code != 0:
                 if code is None:
                     return Attempt(
-                        False, "bad_request", "response has an invalid error code", truncated=truncated
+                        False,
+                        "bad_request",
+                        "response has an invalid error code",
+                        truncated=truncated,
                     )
                 classified = self._classify(data)
                 return Attempt(

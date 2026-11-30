@@ -17,7 +17,6 @@ from .managed_execution import ManagedExecutionAdapter
 from ._store_helpers import (
     _coerce_float,
     _contract_metadata_aliases,
-
     _is_supported_api_facade,
     _normalize_bar,
     _resolve_backend,
@@ -30,7 +29,6 @@ from ._store_helpers import (
     GatewayReadinessProof,
     LiveCompositionError,
     LiveRunBinding,
-
     SdkCommandRuntime,
     SdkCorrelatedOrderAdapter,
     SdkExecutionCoordinator,
@@ -44,13 +42,9 @@ from ._store_helpers import (
     StoreMarketDeliveryState,
     StoreRouteIdentityPolicy,
     TickStreamResyncPolicy,
-
-
     require_managed_execution_adapter,
-
-
-
 )
+
 
 def __init__(
     store,
@@ -261,12 +255,20 @@ def __init__(
         from backtrader.brokers.btapi_state.gateway_pending import GatewayPendingHost
         from backtrader.brokers.btapi_state.state_dir import StrategyStateDir
 
-        if (store.provider != "btapi" or backend not in (None, "") or api is not None
-                or api_cls is not None or managed_execution_adapter is not None
-                or execution_authorization is not None or settlement_authorization is not None
-                or api_kwargs or kwargs or type(gateway_host) is not GatewayPendingHost
-                or not isinstance(gateway_security_profiles, Mapping)
-                or not gateway_security_profiles):
+        if (
+            store.provider != "btapi"
+            or backend not in (None, "")
+            or api is not None
+            or api_cls is not None
+            or managed_execution_adapter is not None
+            or execution_authorization is not None
+            or settlement_authorization is not None
+            or api_kwargs
+            or kwargs
+            or type(gateway_host) is not GatewayPendingHost
+            or not isinstance(gateway_security_profiles, Mapping)
+            or not gateway_security_profiles
+        ):
             raise BtApiStoreError("GATEWAY_CONFIGURATION_CONFLICT")
         store._gateway_strategy_config = parse_gateway_strategy_config(gateway_tree)
         if gateway_host._binding != store._gateway_strategy_config.binding:
@@ -280,7 +282,11 @@ def __init__(
             raise BtApiStoreError("GATEWAY_BORROWED_LOCK_UNSUPPORTED")
         store._gateway_state = state
         store.backend = "gateway_strategy"
-    elif gateway_host is not None or gateway_security_profiles is not None or gateway_run_lock is not None:
+    elif (
+        gateway_host is not None
+        or gateway_security_profiles is not None
+        or gateway_run_lock is not None
+    ):
         raise BtApiStoreError("GATEWAY_CONFIGURATION_REQUIRED")
     store._sdk_route_policy = StoreRouteIdentityPolicy(
         store,
@@ -288,17 +294,14 @@ def __init__(
         is_supported_api_facade=_is_supported_api_facade,
         api_unset=_WRITE_ROUTE_API_UNSET,
     )
-    store._managed_execution_adapter = require_managed_execution_adapter(
-        managed_execution_adapter
-    )
+    store._managed_execution_adapter = require_managed_execution_adapter(managed_execution_adapter)
     store._execution_authorization = execution_authorization
     store._settlement_authorization = settlement_authorization
     store._service_execution_group_adapter = None
     if api_cls is not None:
         if not callable(api_cls):
             raise BtApiStoreError(
-                "api_cls must be a callable that constructs the public "
-                "bt_api_py unified facade"
+                "api_cls must be a callable that constructs the public " "bt_api_py unified facade"
             )
     api_is_bt_api = False
     api_is_read_proxy = False
@@ -354,9 +357,7 @@ def __init__(
         # The SDK refuses the irreversible queue claim while an execution
         # session owns event reconciliation. Reject this configuration
         # before a Store factory or any consumer registration attempt.
-        raise BtApiStoreError(
-            "event_batch_handoff is unavailable with execution configuration"
-        )
+        raise BtApiStoreError("event_batch_handoff is unavailable with execution configuration")
     store._direct_write_mode = bool(
         store._sdk_mode
         and not store._service_read_only
@@ -365,8 +366,7 @@ def __init__(
     )
     configured_exchanges = sdk_options.get("exchange_kwargs")
     if store._gateway_mode:
-        if (configured_exchanges is not None or "write_admission" in sdk_options
-                or has_execution):
+        if configured_exchanges is not None or "write_admission" in sdk_options or has_execution:
             raise BtApiStoreError("GATEWAY_CONFIGURATION_CONFLICT")
         store._sdk_direct_exchange_kwargs = None
         store._sdk_exchanges = {store._gateway_strategy_config.exchange_name: {}}
@@ -419,16 +419,19 @@ def __init__(
     # direct provider (G3).  A route without a port keeps its gate inert.
     store._instrument_status_ports: Dict[str, Any] = {}
     store._instrument_status_ports_bound_for = None
-    if any(value is not None for value in (
-        calendar_config_file, calendar_config, calendar_ctp_routes
-    )):
+    if any(
+        value is not None for value in (calendar_config_file, calendar_config, calendar_ctp_routes)
+    ):
         if store._gateway_mode or store._service_read_only or not store._sdk_mode:
             raise BtApiStoreError("calendar_configuration_requires_direct_sdk")
         from .trading_calendar_config import parse_direct_calendar_status
+
         try:
             candidate, route_roots = parse_direct_calendar_status(
-                calendar_config, config_file=calendar_config_file,
-                ctp_routes=calendar_ctp_routes, configured_routes=set(store._sdk_exchanges),
+                calendar_config,
+                config_file=calendar_config_file,
+                ctp_routes=calendar_ctp_routes,
+                configured_routes=set(store._sdk_exchanges),
                 package_seed_binding=True,
             )
         except Exception:
@@ -442,6 +445,7 @@ def __init__(
         if candidate.root_kind in ("directory", "package_seed"):
             try:
                 from bt_api_py.trading_calendar_runtime_status import TradingCalendarStatusReader
+
                 reader = TradingCalendarStatusReader()
                 reader.configure(route_roots)
             except Exception:
@@ -480,9 +484,7 @@ def __init__(
     try:
         from bt_api_py.account_risk_state import AccountRiskState
     except ImportError as exc:
-        raise BtApiMissingDependencyError(
-            "bt_api_py account-risk state is required"
-        ) from exc
+        raise BtApiMissingDependencyError("bt_api_py account-risk state is required") from exc
     store._account_risk_state = AccountRiskState(
         float(sdk_options.get("account_risk_refresh_interval", 0.5)),
         redact_snapshot=store.redact_runtime_value,
@@ -522,9 +524,7 @@ def __init__(
     try:
         from bt_api_py.market_stream_session import MarketStreamSession
     except ImportError as exc:
-        raise BtApiMissingDependencyError(
-            "bt_api_py market-stream session is required"
-        ) from exc
+        raise BtApiMissingDependencyError("bt_api_py market-stream session is required") from exc
     store._market_stream_adapter = MarketStreamSession(
         store._market_stream_queue_size,
         configured_orderbook_depth=store._configured_orderbook_depth,
@@ -653,8 +653,10 @@ def __init__(
         from .gateway_config import compose_gateway_contract_metadata
 
         store.contract_metadata = compose_gateway_contract_metadata(
-            store._gateway_strategy_config, store._config.get("contracts"),
-            contract_metadata, BtApiStoreError,
+            store._gateway_strategy_config,
+            store._config.get("contracts"),
+            contract_metadata,
+            BtApiStoreError,
         )
     else:
         store.contract_metadata = {
@@ -672,9 +674,7 @@ def __init__(
     store._execution_coordinator = SdkExecutionCoordinator(
         invoke_command=store._invoke_sdk_command,
         invoke_account_risk=store._invoke_account_risk_command,
-        set_accept_openings=lambda enabled: store._command_runtime.set_accept_openings(
-            enabled
-        ),
+        set_accept_openings=lambda enabled: store._command_runtime.set_accept_openings(enabled),
         set_last_error=lambda code: store._command_runtime.set_last_error(code),
         clear_account_risk_refresh=store._clear_account_risk_refresh_pending,
         update_correlation_state=store._update_sdk_correlation_state,
@@ -700,9 +700,7 @@ def __init__(
         prepare_update=store.redact_runtime_value,
         on_completion_drop=store._execution_coordinator.on_completion_drop,
         signal_update=store._signal_live_bar_event,
-        worker_error=lambda exc: store._safe_exception_code(
-            exc, type(exc).__name__
-        ),
+        worker_error=lambda exc: store._safe_exception_code(exc, type(exc).__name__),
         on_worker_failure=store._on_sdk_command_worker_failure,
         is_execution_unknown=lambda update: update.get("execution_unknown") is True,
         on_execution_unknown=store._execution_coordinator.on_execution_unknown,

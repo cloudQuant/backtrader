@@ -66,9 +66,7 @@ class XRSIHistogramVolIndicator(Indicator):
                 volume_history.pop(0)
         scaled = sum(scaled_history) / float(len(scaled_history))
         avg_vol = (
-            sum(volume_history) / float(len(volume_history))
-            if volume_history
-            else max(vol, 1.0)
+            sum(volume_history) / float(len(volume_history)) if volume_history else max(vol, 1.0)
         )
         max_level = self.p.high_level2 * avg_vol
         up_level = self.p.high_level1 * avg_vol

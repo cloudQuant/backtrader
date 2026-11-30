@@ -198,16 +198,14 @@ class UltraXMAIndicator(Indicator):
             warnings.warn(
                 "UltraXMAIndicator preserves legacy EMA count smoothing for "
                 "backward compatibility; smooth_method=%r does not change the "
-                "smoothing algorithm (effective method: EMA)."
-                % (self.p.smooth_method,),
+                "smoothing algorithm (effective method: EMA)." % (self.p.smooth_method,),
                 UserWarning,
                 stacklevel=2,
             )
         if self.p.smooth_phase != 100:
             warnings.warn(
                 "UltraXMAIndicator preserves legacy EMA count smoothing for "
-                "backward compatibility; smooth_phase=%r is ignored."
-                % (self.p.smooth_phase,),
+                "backward compatibility; smooth_phase=%r is ignored." % (self.p.smooth_phase,),
                 UserWarning,
                 stacklevel=2,
             )

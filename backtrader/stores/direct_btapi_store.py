@@ -88,7 +88,9 @@ class DirectBtApiStore(BtApiStore):
         _reject_direct_forbidden_keys(cfg_copy, extra_check)
 
         if run_binding is None:
-            broker_cfg = cfg_copy.get("broker") if isinstance(cfg_copy.get("broker"), Mapping) else {}
+            broker_cfg = (
+                cfg_copy.get("broker") if isinstance(cfg_copy.get("broker"), Mapping) else {}
+            )
             mdo = bool(broker_cfg.get("market_data_only", cfg_copy.get("market_data_only", False)))
             pos_mode = str(broker_cfg.get("position_mode", "net"))
             ex_kwargs = cfg_copy.get("exchange_kwargs")
@@ -104,7 +106,9 @@ class DirectBtApiStore(BtApiStore):
                 route=route if isinstance(route, str) else None,
             )
         elif not isinstance(run_binding, LiveRunBinding) or run_binding.mode != "direct":
-            raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="direct_store_requires_direct_binding")
+            raise LiveCompositionError(
+                "RUN_BINDING_MISMATCH", detail="direct_store_requires_direct_binding"
+            )
 
         super().__init__(
             provider=provider,
@@ -157,12 +161,18 @@ class DirectBtApiStore(BtApiStore):
         if data_cls is None:
             kwargs["data_cls"] = DirectBtApiFeed
         elif isinstance(data_cls, type) and issubclass(data_cls, GatewayBtApiFeed):
-            raise LiveCompositionError("RUN_BINDING_MISMATCH", detail="gateway_feed_on_direct_store")
+            raise LiveCompositionError(
+                "RUN_BINDING_MISMATCH", detail="gateway_feed_on_direct_store"
+            )
         return super().getdata(*args, **kwargs)
 
-    def gateway_instrument_status(self, route: Any, instrument: Any, *, timeout_seconds: float = 5.0) -> Any:
+    def gateway_instrument_status(
+        self, route: Any, instrument: Any, *, timeout_seconds: float = 5.0
+    ) -> Any:
         """Gateway instrument status queries are unavailable on DirectBtApiStore."""
-        raise LiveCompositionError("MODE_CONFLICT", detail="gateway_instrument_status_on_direct_store")
+        raise LiveCompositionError(
+            "MODE_CONFLICT", detail="gateway_instrument_status_on_direct_store"
+        )
 
     def verify_component_binding(self, candidate: Any) -> None:
         """Verify that *candidate* carries this exact Direct LiveRunBinding."""

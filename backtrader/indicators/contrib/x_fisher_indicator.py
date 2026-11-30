@@ -46,9 +46,7 @@ class XFisherIndicator(Indicator):
             return None
 
         if data_length == self._state_data_length:
-            self._value_prev, self._fish_prev, self._smooth_prev = (
-                self._state_before_bar
-            )
+            self._value_prev, self._fish_prev, self._smooth_prev = self._state_before_bar
         else:
             self._state_data_length = data_length
             self._state_before_bar = (

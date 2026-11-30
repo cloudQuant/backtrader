@@ -1059,10 +1059,7 @@ class AdaptiveMarketLevel(Indicator):
         """Compute AML value using fractal-range adaptive smoothing."""
         fractal = int(self.p.fractal)
         lag = int(self.p.lag)
-        if (
-            fractal != self._configured_fractal
-            or lag != self._configured_lag
-        ):
+        if fractal != self._configured_fractal or lag != self._configured_lag:
             raise RuntimeError(
                 "AdaptiveMarketLevel fractal and lag are construction-time "
                 "parameters; create a new indicator to change them"
@@ -1085,11 +1082,7 @@ class AdaptiveMarketLevel(Indicator):
         prev_smooth = self._smooth_history[-1] if self._smooth_history else 0.0
         smooth = alpha * price + (1.0 - alpha) * prev_smooth
         if lag > 0:
-            lagged_smooth = (
-                self._smooth_history[-lag]
-                if self._smooth_count >= lag
-                else 0.0
-            )
+            lagged_smooth = self._smooth_history[-lag] if self._smooth_count >= lag else 0.0
         else:
             # Match the original list indexing for zero and negative lags using
             # only the finite prefix those indexes can address.
@@ -1331,9 +1324,17 @@ class BrakeExpIndicator(Indicator):
         ``up_trend``/``down_trend`` lines plus ``buy_signal``/``sell_signal`` flip
         cues for the bar.
         """
-        state = (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price)
+        state = (
+            self._is_long,
+            self._max_price,
+            self._min_price,
+            self._begin_bar,
+            self._begin_price,
+        )
         if self._state_bar == len(self.data):
-            (self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price) = self._state_before_bar
+            self._is_long, self._max_price, self._min_price, self._begin_bar, self._begin_price = (
+                self._state_before_bar
+            )
         else:
             self._state_bar = len(self.data)
             self._state_before_bar = state

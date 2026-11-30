@@ -569,7 +569,9 @@ def _resolve_execution_parent_child_key(binding, notice, request_key):
 
 
 def _gateway_execution_parent_event_binding(broker, binding, event, order, parent_key):
-    from backtrader.brokers.btapi_state.gateway_execution_state import _expected_execution_parent_child_digest
+    from backtrader.brokers.btapi_state.gateway_execution_state import (
+        _expected_execution_parent_child_digest,
+    )
 
     intent, _, request = broker._gateway_stream_order(
         binding, parent_key, order, allow_unreserved=True
@@ -600,7 +602,9 @@ def _gateway_execution_parent_event_binding(broker, binding, event, order, paren
 
 def _gateway_stream_event_binding(broker, binding, event, order):
     from bt_api_base.direct_write_protocol import DirectExecutionEventKind
-    from backtrader.brokers.btapi_state.gateway_execution_state import verify_gateway_trade_attribution
+    from backtrader.brokers.btapi_state.gateway_execution_state import (
+        verify_gateway_trade_attribution,
+    )
 
     from backtrader.brokers.btapi_state.gateway_order_state import GatewayDelegatedCommandRecord
 

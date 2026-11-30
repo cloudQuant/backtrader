@@ -665,11 +665,17 @@ class _PresenceLineRelationPlan:
     """Live-guarded proof for an ordinary presence line on its own feed."""
 
     __slots__ = (
-        "source", "target", "owner", "indicator", "datas", "owner_lines",
+        "source",
+        "target",
+        "owner",
+        "indicator",
+        "datas",
+        "owner_lines",
     )
 
-    def __init__(self, source: Any, target: Any, owner: Any, indicator: Any,
-                 datas: list, owner_lines: list) -> None:
+    def __init__(
+        self, source: Any, target: Any, owner: Any, indicator: Any, datas: list, owner_lines: list
+    ) -> None:
         self.source = source
         self.target = target
         self.owner = owner
@@ -680,19 +686,24 @@ class _PresenceLineRelationPlan:
     @classmethod
     def bind(cls, source: Any, target: Any) -> Optional["_PresenceLineRelationPlan"]:
         """Bind only the exact native presence-line/feed ownership shape."""
-        if (not _standard_presence_relation_classes()
-                or type(source) is not LineBuffer or type(target) is not PandasData):
+        if (
+            not _standard_presence_relation_classes()
+            or type(source) is not LineBuffer
+            or type(target) is not PandasData
+        ):
             return None
         source_state = _relation_instance_dict(source)
         target_state = _relation_instance_dict(target)
-        if (source_state is None or target_state is None
-                or source_state.get("_factor_research_target") is not None
-                or target_state.get("_factor_research_target") is not None):
+        if (
+            source_state is None
+            or target_state is None
+            or source_state.get("_factor_research_target") is not None
+            or target_state.get("_factor_research_target") is not None
+        ):
             return None
 
         owner = source_state.get("_owner")
-        if (type(owner) is not _PresenceLine.lines
-                or not _standard_lines_instance(owner)):
+        if type(owner) is not _PresenceLine.lines or not _standard_lines_instance(owner):
             return None
         owner_state = _relation_instance_dict(owner)
         if owner_state is None:
@@ -705,47 +716,61 @@ class _PresenceLineRelationPlan:
             return None
         datas = indicator_state.get("datas")
         owner_lines = owner_state.get("lines")
-        if (type(datas) is not list or len(datas) != 1 or datas[0] is not target
-                or type(owner_lines) is not list or not any(line is source for line in owner_lines)
-                or indicator_state.get("outputs") is not None
-                or indicator_state.get("_operand_args") is not None):
+        if (
+            type(datas) is not list
+            or len(datas) != 1
+            or datas[0] is not target
+            or type(owner_lines) is not list
+            or not any(line is source for line in owner_lines)
+            or indicator_state.get("outputs") is not None
+            or indicator_state.get("_operand_args") is not None
+        ):
             return None
         return cls(source, target, owner, indicator, datas, owner_lines)
 
     def resolve(self, source: Any, target: Any) -> Any:
         """Return the proven relation, or ask the ordinary resolver instead."""
-        if (source is not self.source or target is not self.target
-                or type(source) is not LineBuffer or type(target) is not PandasData
-                or type(self.owner) is not _PresenceLine.lines
-                or not _standard_lines_instance(self.owner)
-                or type(self.indicator) is not _PresenceLine
-                or not _standard_presence_relation_classes()):
+        if (
+            source is not self.source
+            or target is not self.target
+            or type(source) is not LineBuffer
+            or type(target) is not PandasData
+            or type(self.owner) is not _PresenceLine.lines
+            or not _standard_lines_instance(self.owner)
+            or type(self.indicator) is not _PresenceLine
+            or not _standard_presence_relation_classes()
+        ):
             return _PANEL_RELATION_MISS
         source_state = _relation_instance_dict(source)
         target_state = _relation_instance_dict(target)
         owner_state = _relation_instance_dict(self.owner)
         indicator_state = _relation_instance_dict(self.indicator)
-        if (source_state is None or target_state is None
-                or owner_state is None or indicator_state is None):
+        if (
+            source_state is None
+            or target_state is None
+            or owner_state is None
+            or indicator_state is None
+        ):
             return _PANEL_RELATION_MISS
-        if (source_state.get("_owner") is not self.owner
-                or source_state.get("_factor_research_target") is not None
-                or target_state.get("_factor_research_target") is not None
-                or owner_state.get("_owner_ref") is not self.indicator
-                or owner_state.get("lines") is not self.owner_lines
-                or not any(line is source for line in self.owner_lines)
-                or indicator_state.get("datas") is not self.datas
-                or type(self.datas) is not list or len(self.datas) != 1
-                or self.datas[0] is not target
-                or indicator_state.get("outputs") is not None
-                or indicator_state.get("_operand_args") is not None):
+        if (
+            source_state.get("_owner") is not self.owner
+            or source_state.get("_factor_research_target") is not None
+            or target_state.get("_factor_research_target") is not None
+            or owner_state.get("_owner_ref") is not self.indicator
+            or owner_state.get("lines") is not self.owner_lines
+            or not any(line is source for line in self.owner_lines)
+            or indicator_state.get("datas") is not self.datas
+            or type(self.datas) is not list
+            or len(self.datas) != 1
+            or self.datas[0] is not target
+            or indicator_state.get("outputs") is not None
+            or indicator_state.get("_operand_args") is not None
+        ):
             return _PANEL_RELATION_MISS
         return True
 
 
-def _presence_line_relation_plan(
-    source: Any, target: Any
-) -> Optional[_PresenceLineRelationPlan]:
+def _presence_line_relation_plan(source: Any, target: Any) -> Optional[_PresenceLineRelationPlan]:
     return _PresenceLineRelationPlan.bind(source, target)
 
 
@@ -870,13 +895,9 @@ class _PanelInputRelationPlan:
         if descriptor_signature is None:
             return False
 
-        fields = tuple(
-            (name, state.get(name, _PANEL_RELATION_ABSENT)) for name in names
-        )
+        fields = tuple((name, state.get(name, _PANEL_RELATION_ABSENT)) for name in names)
         for cls, class_fields in descriptor_signature:
-            for index, (existing_cls, existing_fields) in enumerate(
-                self._mro_field_guards
-            ):
+            for index, (existing_cls, existing_fields) in enumerate(self._mro_field_guards):
                 if existing_cls is cls:
                     merged = dict(existing_fields)
                     merged.update(class_fields)
@@ -903,10 +924,7 @@ class _PanelInputRelationPlan:
             self._lookup_guards.append((instance, cls, methods[0], methods[1]))
 
         mro = cls.__mro__
-        if not any(
-            existing_cls is cls
-            for existing_cls, _ in self._class_mro_guards
-        ):
+        if not any(existing_cls is cls for existing_cls, _ in self._class_mro_guards):
             self._class_mro_guards.append((cls, mro))
         return True
 
@@ -920,9 +938,7 @@ class _PanelInputRelationPlan:
                         return False
                     break
             else:
-                self._sequence_guards.append(
-                    (instance, name, sequence, tuple(sequence))
-                )
+                self._sequence_guards.append((instance, name, sequence, tuple(sequence)))
         return True
 
     def _target_line(self, source: Any) -> bool:
@@ -1087,7 +1103,7 @@ class _PanelInputRelationPlan:
                 return _PANEL_RELATION_MISS
             if len(sequence) != len(items) or any(
                 current_item is not expected_item
-                for current_item, expected_item in zip(sequence, items)
+                for current_item, expected_item in zip(sequence, items, strict=False)
             ):
                 return _PANEL_RELATION_MISS
 
@@ -1209,9 +1225,7 @@ def _read_panel_value(
     grid_index = int(target_line._idx)
     if target_line.mode == LineBuffer.QBuffer:
         grid_index = int(target_line.lencount) - 1
-    return _read_panel_value_at(
-        source, target, grid_index, relation_plan=relation_plan
-    )
+    return _read_panel_value_at(source, target, grid_index, relation_plan=relation_plan)
 
 
 def _read_panel_window(
@@ -2000,8 +2014,10 @@ def _panel_once_plan(instance: Any, optimized_class: type, start: int, end: int)
 
     targets = tuple(instance._factor_target_datas)
     datas = tuple(instance.datas)
-    if not targets or len(datas) != len(targets) or any(
-        data is not target for data, target in zip(datas, targets)
+    if (
+        not targets
+        or len(datas) != len(targets)
+        or any(data is not target for data, target in zip(datas, targets, strict=False))
     ):
         return None
 
@@ -2039,9 +2055,7 @@ def _panel_once_plan(instance: Any, optimized_class: type, start: int, end: int)
             members.append(member_value)
 
         if isinstance(instance, _PairedPanelOperator):
-            right = _panel_once_input(
-                instance._right_values[index], target, end, allow_scalar=True
-            )
+            right = _panel_once_input(instance._right_values[index], target, end, allow_scalar=True)
             if right is _PANEL_ONCE_MISS:
                 return None
             right_values.append(right)
@@ -2067,9 +2081,7 @@ def _panel_once_plan(instance: Any, optimized_class: type, start: int, end: int)
         except Exception:
             return None
         if any(
-            group is not None
-            and type(group) not in (str, int, float, bool)
-            for group in group_keys
+            group is not None and type(group) not in (str, int, float, bool) for group in group_keys
         ):
             return None
         grouped = {}
@@ -2095,7 +2107,9 @@ def _panel_once_plan(instance: Any, optimized_class: type, start: int, end: int)
 def _panel_once_advance_feeds(plan: _PanelOncePlan, index: int) -> None:
     """Match an aligned feed's standard cursor/tick state without child walks."""
     logical_length = index + 1
-    for target, lines, feed_length in zip(plan.targets, plan.feed_lines, plan.feed_lengths):
+    for target, lines, feed_length in zip(
+        plan.targets, plan.feed_lines, plan.feed_lengths, strict=False
+    ):
         target._tick_nullify()
         for line in lines:
             line._idx = index
@@ -2273,12 +2287,12 @@ def _exact_binary_covariance_is_zero(left: Sequence[float], right: Sequence[floa
     sum_y = 0
     sum_xy = 0
     if left_min == left_max and right_min == right_max:
-        for (xi, _), (yi, _) in zip(left_parts, right_parts):
+        for (xi, _), (yi, _) in zip(left_parts, right_parts, strict=False):
             sum_x += xi
             sum_y += yi
             sum_xy += xi * yi
     else:
-        for (xi, left_exp), (yi, right_exp) in zip(left_parts, right_parts):
+        for (xi, left_exp), (yi, right_exp) in zip(left_parts, right_parts, strict=False):
             if xi:
                 shift = left_exp - left_min
                 if shift:
@@ -2338,9 +2352,7 @@ class RollingCovariance(_RollingPair):
                 and _exact_binary_covariance_is_zero(left, right)
             ):
                 return 0.0, OperatorReason.READY
-            return _result(
-                _stable_product((covariance, 1.0 / count, *left_scales, *right_scales))
-            )
+            return _result(_stable_product((covariance, 1.0 / count, *left_scales, *right_scales)))
         except (OverflowError, ValueError, ZeroDivisionError):
             return _NAN, OperatorReason.DOMAIN_ERROR
 
@@ -2382,9 +2394,7 @@ def _correlation_window_result(
             return _NAN, OperatorReason.DOMAIN_ERROR
         if (
             correlation != 0.0
-            and -_NEAR_ZERO_CANDIDATE_TOLERANCE
-            <= correlation
-            <= _NEAR_ZERO_CANDIDATE_TOLERANCE
+            and -_NEAR_ZERO_CANDIDATE_TOLERANCE <= correlation <= _NEAR_ZERO_CANDIDATE_TOLERANCE
             and _exact_binary_covariance_is_zero(left, right)
         ):
             return 0.0, OperatorReason.READY
@@ -2452,11 +2462,11 @@ class _PanelOperator(FactorIndicator):
         # Unsupported/custom shapes stay on the general resolver.
         self._value_relation_plans = tuple(
             _panel_input_relation_plan(source, target)
-            for target, source in zip(targets, self._values)
+            for target, source in zip(targets, self._values, strict=False)
         )
         self._member_relation_plans = tuple(
             _panel_input_relation_plan(member, target) if member is not None else None
-            for target, member in zip(targets, self._members)
+            for target, member in zip(targets, self._members, strict=False)
         )
 
         # A FactorIndicator has one native owner clock for all output lines.
@@ -2509,7 +2519,7 @@ class _PanelOperator(FactorIndicator):
         eligible: List[bool] = []
         reasons: List[OperatorReason] = []
         for index, (target, source, member) in enumerate(
-            zip(self._factor_target_datas, self._values, self._members)
+            zip(self._factor_target_datas, self._values, self._members, strict=False)
         ):
             if member is None:
                 is_member = True
@@ -2527,16 +2537,14 @@ class _PanelOperator(FactorIndicator):
                 eligible.append(False)
                 reasons.append(OperatorReason.FORMULA_INELIGIBLE)
                 continue
-            value, reason = _read_panel_value(
-                source, target, self._value_relation_plans[index]
-            )
+            value, reason = _read_panel_value(source, target, self._value_relation_plans[index])
             values.append(value)
             eligible.append(reason is OperatorReason.READY)
             reasons.append(reason)
         return values, eligible, reasons
 
     def _write_panel(self, values: Sequence[float], reasons: Sequence[OperatorReason]) -> None:
-        for data, value, reason in zip(self._factor_target_datas, values, reasons):
+        for data, value, reason in zip(self._factor_target_datas, values, reasons, strict=False):
             self.outputs[data].value[0] = value
             self.outputs[data].reason[0] = float(reason)
 
@@ -2602,7 +2610,7 @@ class _PairedPanelOperator(_PanelOperator):
             raise ValueError("right_values must contain one operand per bound feed")
         self._right_relation_plans = tuple(
             _panel_input_relation_plan(operand, target)
-            for target, operand in zip(self._factor_target_datas, self._right_values)
+            for target, operand in zip(self._factor_target_datas, self._right_values, strict=False)
         )
         input_minperiod = 1
         for operand in self._values + self._right_values:
@@ -2777,9 +2785,7 @@ class CrossSectionalRank(_PanelOperator):
         self._write_panel(results, reasons)
 
 
-def _panel_once_callback(
-    instance: Any, optimized_class: type, start: int, end: int
-) -> None:
+def _panel_once_callback(instance: Any, optimized_class: type, start: int, end: int) -> None:
     """Use an ordinary Indicator once hook only for a proven panel snapshot."""
     try:
         plan = _panel_once_plan(instance, optimized_class, start, end)
@@ -2813,7 +2819,7 @@ def _write_panel_once_outputs(
     values: Sequence[float],
     reasons: Sequence[OperatorReason],
 ) -> None:
-    for output, value, reason in zip(plan.outputs, values, reasons):
+    for output, value, reason in zip(plan.outputs, values, reasons, strict=False):
         _factor_once_write(output[0], index, value)
         _factor_once_write(output[1], index, float(reason))
 

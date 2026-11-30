@@ -1,0 +1,38 @@
+{
+  "scope": "I78-06/07 phase 3 stable Backtrader files only; active worker paths excluded",
+  "zip": {
+    "count": 108,
+    "strict_true": 52,
+    "strict_false": 56,
+    "decisions": "quality-phase3-zip-decisions.json"
+  },
+  "other_fixes": [
+    "SIM117 stores/btapistore/store_event_notifier.py merged two nested context managers without changing lock acquisition order",
+    "metabase.py WeakKeyDictionary[type, dict[str, bool]] annotation only"
+  ],
+  "black": {
+    "eligible_latest": 640,
+    "files_changed_since_before_format_snapshot": 165,
+    "file_list": "quality-phase3-black-changed.json",
+    "check": "640 files unchanged on fixed black 26.1.0",
+    "ast": "all eligible file AST equal except strategy.py original docstring trailing whitespace removed by black and three_line_break_indicator.py concurrent docstring correction 0=bullish/1=bearish; both documented/approved by primary",
+    "excluded_concurrent_after_snapshot": [
+      "brokers/direct_btapi_broker.py",
+      "bokeh/app.py",
+      "brokers/tickbroker.py",
+      "brokers/mixbroker.py",
+      "brokers/matching/"
+    ]
+  },
+  "checks": {
+    "mypy": "fixed 1.16.1: Success no issues in 750 source files, concurrent snapshot",
+    "pytest": "138 passed, 1 asyncio config warning due to disabled autoload, 5 relevant iteration78 suites",
+    "diff_check": "PASS on 640 eligible files",
+    "ruff": "remaining 5 at concurrent snapshot: B905 analyzers/vwr.py; three B905 _btapi_strategy_events.py; F401 _broker_projection.py; owners notified"
+  },
+  "not_run": [
+    "whole-repository final Black/Ruff after all owners finish",
+    "isort CI version 9.0.1 (local base is 6.1.0)",
+    "full suite and release candidate acceptance"
+  ]
+}

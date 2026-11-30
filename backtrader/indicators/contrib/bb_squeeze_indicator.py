@@ -65,8 +65,11 @@ class BBSqueezeIndicator(Indicator):
                         _reject_factor_infinity(self.lines.squeeze, native)
                 else:
                     numpy = sys.modules.get("numpy")
-                    if (numpy is not None and issubclass(value_type, numpy.floating)
-                            and bool(numpy.isinf(numpy.generic.item(value)))):
+                    if (
+                        numpy is not None
+                        and issubclass(value_type, numpy.floating)
+                        and bool(numpy.isinf(numpy.generic.item(value)))
+                    ):
                         _reject_factor_infinity(self.lines.squeeze, math.inf)
             return value
 
@@ -74,8 +77,12 @@ class BBSqueezeIndicator(Indicator):
         bb_lower = float(self.bb.bot[0])
         bb_width = checked(bb_upper - bb_lower)
 
-        kc_upper = checked(float(self.sma[0]) + checked(checked(self.p.kc_mult) * float(self.atr[0])))
-        kc_lower = checked(float(self.sma[0]) - checked(checked(self.p.kc_mult) * float(self.atr[0])))
+        kc_upper = checked(
+            float(self.sma[0]) + checked(checked(self.p.kc_mult) * float(self.atr[0]))
+        )
+        kc_lower = checked(
+            float(self.sma[0]) - checked(checked(self.p.kc_mult) * float(self.atr[0]))
+        )
         kc_width = checked(kc_upper - kc_lower)
 
         self.lines.squeeze[0] = (

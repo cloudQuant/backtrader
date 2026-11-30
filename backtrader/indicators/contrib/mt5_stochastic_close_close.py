@@ -44,8 +44,11 @@ class Mt5StochasticCloseClose(Indicator):
             raw_k = 100.0 * (close0 - lowest_close) / (highest_close - lowest_close)
 
         length = len(self.data)
-        before = (self._sample_before if length == self._sample_length
-                  else (self._slow_prev, self._signal_prev))
+        before = (
+            self._sample_before
+            if length == self._sample_length
+            else (self._slow_prev, self._signal_prev)
+        )
         slow_prev, signal_prev = before
 
         if slow_prev is None:

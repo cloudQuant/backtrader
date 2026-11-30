@@ -86,12 +86,21 @@ def _metadata_event(event):
         _error("METADATA_EVENT_INVALID")
     try:
         if date is not None:
-            if type(date) is not str or len(date) != 8 or any(ch not in "0123456789" for ch in date):
+            if (
+                type(date) is not str
+                or len(date) != 8
+                or any(ch not in "0123456789" for ch in date)
+            ):
                 raise ValueError
             datetime.date(int(date[:4]), int(date[4:6]), int(date[6:]))
         if time is not None:
-            if (type(time) is not str or len(time) != 8 or time[2] != ':' or time[5] != ':'
-                    or any(ch not in '0123456789' for ch in time[:2] + time[3:5] + time[6:])):
+            if (
+                type(time) is not str
+                or len(time) != 8
+                or time[2] != ":"
+                or time[5] != ":"
+                or any(ch not in "0123456789" for ch in time[:2] + time[3:5] + time[6:])
+            ):
                 raise ValueError
             datetime.time(int(time[:2]), int(time[3:5]), int(time[6:]))
     except (TypeError, ValueError):
@@ -117,7 +126,6 @@ def _reject_metadata_notification(event):
         _error("METADATA_ONLY")
 
 
-
 def _local_notice_key(order, key):
     """Local (not venue) notification key for a Gateway order's current status."""
     if order.status == order.Submitted:
@@ -125,6 +133,7 @@ def _local_notice_key(order, key):
     if order.status == order.Rejected:
         return "reject:" + key
     return "cancel:" + key
+
 
 @dataclass(eq=False, frozen=True)
 class _Receipt:
@@ -185,8 +194,7 @@ def _gateway_check_live_scope(broker, binding):
         or getattr(broker, "_managed_runtime_session", None) is not None
         or getattr(broker, "_service_execution_session", None) is not None
         or getattr(broker, "_service_execution_recovery_strategy", None) is not None
-        or id(binding.strategy)
-        in (getattr(broker, "_strategy_notification_recovery", None) or {})
+        or id(binding.strategy) in (getattr(broker, "_strategy_notification_recovery", None) or {})
         or any(
             getattr(order, "owner", None) is not binding.strategy
             and broker._position_key(getattr(order, "data", None)) in names
@@ -275,8 +283,9 @@ def _gateway_register_order(broker, binding, request_key, order):
     intent = binding.host.load_intent(request_key)
     record = binding.host.load_record(request_key)
     local = binding.host.local_order_notifications().get(request_key)
-    if (intent is None or (record is None and (local is None
-            or binding.host.load_order_snapshot(request_key) is None))):
+    if intent is None or (
+        record is None and (local is None or binding.host.load_order_snapshot(request_key) is None)
+    ):
         _error("ORDER_BINDING")
     current = binding.orders.get(request_key)
     if current is not None:
@@ -299,6 +308,7 @@ def bind_strategy_notification_recovery(broker, strategy, *args, **kwargs):
     if broker._gateway_binding(strategy) is not None:
         _error("MODE_CONFLICT")
     from ._btapi_strategy_events import bind_strategy_notification_recovery as bind_recovery
+
     return bind_recovery(broker, strategy, *args, **kwargs)
 
 
@@ -309,7 +319,9 @@ def _resolve_notification_order_key(binding, raw_key, candidate_keys=None):
     if type(raw_key) is str and raw_key.startswith("exec-child-"):
         load_route = getattr(binding.host, "load_execution_route", None)
         if callable(load_route):
-            from backtrader.brokers.btapi_state.gateway_execution_state import _execution_parent_child_key
+            from backtrader.brokers.btapi_state.gateway_execution_state import (
+                _execution_parent_child_key,
+            )
 
             for key in keys:
                 try:
@@ -400,8 +412,10 @@ def commit_gateway_trade_metadata(broker, strategy, through_sequence):
     ):
         _error("METADATA_SCOPE")
     updates = {}
-    for name, value, conflict in (("gateway_trade_dates", date, "METADATA_DATE_CONFLICT"),
-                                  ("gateway_trade_times", time, "METADATA_TIME_CONFLICT")):
+    for name, value, conflict in (
+        ("gateway_trade_dates", date, "METADATA_DATE_CONFLICT"),
+        ("gateway_trade_times", time, "METADATA_TIME_CONFLICT"),
+    ):
         if value is None:
             continue
         values = order.info.get(name)
@@ -492,9 +506,7 @@ def _gateway_graph(broker, binding, qorders, qtrades):
                 {
                     "feed": feeds[id(data)],
                     "tradeid": _tradeid_encode(tradeid),
-                    "items": [
-                        add_trade(t, "group", len(trades) + j) for j, t in enumerate(values)
-                    ],
+                    "items": [add_trade(t, "group", len(trades) + j) for j, t in enumerate(values)],
                 }
             )
     trade_pending = [add_trade(t, "pending", i) for i, t in enumerate(strategy._tradespending)]
@@ -662,9 +674,7 @@ def _gateway_commit(broker, binding, orders, trades, *, fee=None):
         expected_applied_sequence=binding.arm_checkpoint.applied_sequence,
     )
     batch = binding.host.load_execution_notification_batch()
-    receipt = _Receipt(
-        binding, "fee" if fee else "notifications", checkpoint, batch["batch_id"]
-    )
+    receipt = _Receipt(binding, "fee" if fee else "notifications", checkpoint, batch["batch_id"])
     binding.receipt = receipt
     binding.fault = None
     return receipt
@@ -678,8 +688,7 @@ def _gateway_prepare_notifications(broker, strategy, orders, trades):
     # remote order binding and must not enter the local-notification
     # receipt path.
     if orders:
-        orders = [order for order in orders
-                  if order.info.get("error_code") != "market_data_only"]
+        orders = [order for order in orders if order.info.get("error_code") != "market_data_only"]
     if not orders and not trades:
         return None
     if binding.armed is not None:
@@ -708,10 +717,14 @@ def _gateway_prepare_notifications(broker, strategy, orders, trades):
             key = broker._gateway_request(binding, order)
             notice_key = _local_notice_key(order, key)
             entry = pending.get(notice_key)
-            if (entry is None or entry["status"] != "pending"
-                    or getattr(order, "notification_id", None) != entry["notification_id"]
-                    or order.status not in (order.Submitted, order.Canceled, order.Rejected)
-                    or order.executed.size != 0 or notice_key in selected):
+            if (
+                entry is None
+                or entry["status"] != "pending"
+                or getattr(order, "notification_id", None) != entry["notification_id"]
+                or order.status not in (order.Submitted, order.Canceled, order.Rejected)
+                or order.executed.size != 0
+                or notice_key in selected
+            ):
                 _error("LOCAL_NOTIFICATION_SCOPE")
             selected[notice_key] = entry["notification_id"]
         if not selected:
@@ -728,9 +741,9 @@ def _gateway_prepare_notifications(broker, strategy, orders, trades):
             _error("PROJECTION_CONFLICT")
         if (
             len(orders) != len(binding.candidate[2])
-            or any(a is not b for a, b in zip(orders, binding.candidate[2]))
+            or any(a is not b for a, b in zip(orders, binding.candidate[2], strict=False))
             or len(trades) != len(binding.candidate[3])
-            or any(a is not b for a, b in zip(trades, binding.candidate[3]))
+            or any(a is not b for a, b in zip(trades, binding.candidate[3], strict=False))
         ):
             _error("FEE_PHASE")
         current_snapshot, *_ = broker._gateway_graph(binding, orders, trades)
@@ -768,10 +781,13 @@ def _gateway_validate_notification_entry(broker, strategy, order=None):
         key = broker._gateway_request(binding, order)
         notice_key = _local_notice_key(order, key)
         notice = binding.host.local_order_notifications().get(notice_key)
-        if (notice is None or notice["status"] != "pending"
-                or getattr(order, "notification_id", None) != notice["notification_id"]
-                or order.status not in (order.Submitted, order.Canceled, order.Rejected)
-                or order.executed.size != 0):
+        if (
+            notice is None
+            or notice["status"] != "pending"
+            or getattr(order, "notification_id", None) != notice["notification_id"]
+            or order.status not in (order.Submitted, order.Canceled, order.Rejected)
+            or order.executed.size != 0
+        ):
             _error("NOT_ARMED")
         return
     _reject_metadata_notification(binding.armed)
@@ -798,10 +814,7 @@ def _gateway_validate_fee_inner(broker, binding, order, corrections, done):
         if binding.armed is None
         else broker._resolve_notification_order_key(binding, binding.armed.request_key)
     )
-    if (
-        binding.armed is None
-        or broker._gateway_request(binding, order) != armed_key
-    ):
+    if binding.armed is None or broker._gateway_request(binding, order) != armed_key:
         _error("EVENT_SCOPE")
     _reject_metadata_notification(binding.armed)
     if type(corrections) not in (list, tuple) or type(done) is not int or done < 0:
@@ -1136,8 +1149,7 @@ def restore_gateway_notification_state(broker, strategy):
             # finalized locally as Rejected with a durable reject: notice.
             # (An order placed through Risk has a delegated command record.)
             order = restored.orders[object_key]
-            if ("reject:" + request_key not in local_notices
-                    or order.status != order.Rejected):
+            if "reject:" + request_key not in local_notices or order.status != order.Rejected:
                 _error("RESTORE_INVALID")
         originals[request_key] = restored.orders[object_key]
     if len({o.ref for o in originals.values()}) != len(originals):
@@ -1151,7 +1163,8 @@ def restore_gateway_notification_state(broker, strategy):
         _error("RESTORE_INVALID")
     if metadata["quick"]:
         if len(trades_pending) != len(qtrades) or any(
-            pending.ref != quick.ref for pending, quick in zip(trades_pending, qtrades)
+            pending.ref != quick.ref
+            for pending, quick in zip(trades_pending, qtrades, strict=False)
         ):
             _error("RESTORE_INVALID")
     elif metadata["trades_pending"] != metadata["trades_quick"]:
@@ -1240,13 +1253,12 @@ def restore_gateway_notification_state(broker, strategy):
     try:
         if is_metadata:
             key, date, time = _metadata_event(events[0])
-            if not _metadata_maps_match(originals[event_order_key].info,
-                                        key, date, time, metadata["version"]):
+            if not _metadata_maps_match(
+                originals[event_order_key].info, key, date, time, metadata["version"]
+            ):
                 _error("RESTORE_INVALID")
         notices = (
-            []
-            if is_metadata
-            else (batch.get("notifications") if type(batch) is dict else None)
+            [] if is_metadata else (batch.get("notifications") if type(batch) is dict else None)
         )
         if type(notices) is not list or (not is_metadata and not notices):
             _error("RESTORE_INVALID")
@@ -1293,16 +1305,10 @@ def restore_gateway_notification_state(broker, strategy):
             _error("RESTORE_INVALID")
         for item in notices:
             if item["kind"] == "order":
-                if (
-                    restored.orders[item["object_key"]].notification_id
-                    != item["notification_id"]
-                ):
+                if restored.orders[item["object_key"]].notification_id != item["notification_id"]:
                     _error("RESTORE_INVALID")
             elif item["kind"] == "trade":
-                if (
-                    restored.trades[item["object_key"]].notification_id
-                    != item["notification_id"]
-                ):
+                if restored.trades[item["object_key"]].notification_id != item["notification_id"]:
                     _error("RESTORE_INVALID")
         for order in restored.orders.values():
             if not any(

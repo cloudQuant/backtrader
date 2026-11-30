@@ -131,6 +131,7 @@ class SafeAMA(Indicator):
             self._ama_source_length = source_length
             self._ama_prior_state = prior_state
             self._prev, self._ama_recovering = next_prev, next_recovering
+
         price = float(self.data.close[0])
         if math.isnan(price):
             publish(float("nan"), None, True)
@@ -172,7 +173,7 @@ class SafeAMA(Indicator):
         delta_sc = _checked_ama(line, fast_sc - slow_sc)
         ratio_part = _checked_ama(line, efficiency * delta_sc)
         smoothing_base = _checked_ama(line, ratio_part + slow_sc)
-        smoothing = _checked_ama(line, smoothing_base ** 2)
+        smoothing = _checked_ama(line, smoothing_base**2)
         price_delta = _checked_ama(line, float(self.data.close[0]) - prev)
         scaled = _checked_ama(line, smoothing * price_delta)
         current = _checked_ama(line, prev + scaled)

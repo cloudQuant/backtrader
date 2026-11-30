@@ -19,16 +19,12 @@ def require_single_balance_currency(snapshot: Any, *, error_type: Type[Exception
     currencies = snapshot.currencies
     balances = snapshot.balances
     if len(currencies) != 1:
-        error = error_type(
-            "SDK account balance does not have one unambiguous currency"
-        )
+        error = error_type("SDK account balance does not have one unambiguous currency")
         error.code = "account_balance_currency_ambiguous"
         raise error
 
     if len(balances) != 1 or balances[0].currency != currencies[0]:
-        error = error_type(
-            "SDK account balance does not have one unambiguous resource row"
-        )
+        error = error_type("SDK account balance does not have one unambiguous resource row")
         error.code = "account_balance_resource_ambiguous"
         raise error
     return currencies, balances
@@ -58,9 +54,7 @@ def project_account_balance_snapshot(
         or valuation.available_cash is None
         or valuation.equity is None
     ):
-        error = error_type(
-            "SDK account valuation does not prove same-currency cash and equity"
-        )
+        error = error_type("SDK account valuation does not prove same-currency cash and equity")
         error.code = "account_valuation_unavailable"
         raise error
 
@@ -81,9 +75,7 @@ def project_account_balance_snapshot(
     return {"cash": cash_value, "value": equity_value}
 
 
-def project_venue_balance_snapshot(
-    route, snapshot, *, error_type, missing_dependency_error_type
-):
+def project_venue_balance_snapshot(route, snapshot, *, error_type, missing_dependency_error_type):
     """Project one verified neutral snapshot without combining accounts."""
     try:
         from bt_api_py.account_balance_contracts import (
@@ -148,8 +140,9 @@ def project_sdk_account_push_values(event: Mapping) -> Optional[Tuple[float, flo
     return float(cash), float(value)
 
 
-
 __all__ = (
-    "project_account_balance_snapshot", "project_venue_balance_snapshot",
-    "project_sdk_account_push_values", "require_single_balance_currency",
+    "project_account_balance_snapshot",
+    "project_venue_balance_snapshot",
+    "project_sdk_account_push_values",
+    "require_single_balance_currency",
 )

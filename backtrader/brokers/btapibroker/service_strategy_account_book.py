@@ -15,7 +15,9 @@ from decimal import Decimal
 from types import MappingProxyType
 from typing import Any
 
-from bt_api_py.account_book_contracts import StrategyAccountBookSnapshot as _StrategyAccountBookSnapshot
+from bt_api_py.account_book_contracts import (
+    StrategyAccountBookSnapshot as _StrategyAccountBookSnapshot,
+)
 from bt_api_py.service_account_book_client import ServiceStrategyAccountBookClient
 
 from ...account_book import ServiceStrategyAccountBookError
@@ -146,6 +148,7 @@ class ServiceStrategyAccountBookView(_StrategyAccountBookProjection):
             raise ServiceStrategyAccountBookError("OWNER_BINDING_MISMATCH")
         return snapshot
 
+
 class DirectStrategyAccountBookView(_StrategyAccountBookProjection):
     """A strategy-bound view over a direct-mode SDK account-book reader.
 
@@ -188,9 +191,7 @@ class DirectStrategyAccountBookView(_StrategyAccountBookProjection):
         try:
             snapshot = self._reader.snapshot()
         except Exception as error:
-            raise ServiceStrategyAccountBookError(
-                _safe_code(error, "LOCAL_QUERY_FAILED")
-            ) from None
+            raise ServiceStrategyAccountBookError(_safe_code(error, "LOCAL_QUERY_FAILED")) from None
         if type(snapshot) is not _StrategyAccountBookSnapshot:
             raise ServiceStrategyAccountBookError("INVALID_SNAPSHOT")
         if snapshot.strategy_ref != self.strategy_ref or snapshot.account_ref != self.account_ref:

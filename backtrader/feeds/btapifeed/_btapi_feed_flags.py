@@ -39,17 +39,20 @@ _MAX_DIAGNOSTIC_TEXT = 128
 # They keep such a tick ``execution_eligible=False`` and ``quality="INVALID"``
 # but do not stop its data from entering bars, lines and indicators, and do
 # not by themselves degrade the feed's continuity status.
-_TRADE_ONLY_TICK_FLAGS = frozenset(
-    {
-        "UPSTREAM_EXECUTION_INELIGIBLE",
-        "SOURCE_CLOCK_UNVERIFIED",
-        "RECEIVE_CLOCK_UNVERIFIED",
-        "FRESHNESS_UNVERIFIED",
-        "STREAM_UNREADY",
-        "EVENT_TIME_STALE",
-        "RECEIVE_TIME_STALE",
-    }
-) | MARKET_TICK_QUALIFICATION_REASONS
+_TRADE_ONLY_TICK_FLAGS = (
+    frozenset(
+        {
+            "UPSTREAM_EXECUTION_INELIGIBLE",
+            "SOURCE_CLOCK_UNVERIFIED",
+            "RECEIVE_CLOCK_UNVERIFIED",
+            "FRESHNESS_UNVERIFIED",
+            "STREAM_UNREADY",
+            "EVENT_TIME_STALE",
+            "RECEIVE_TIME_STALE",
+        }
+    )
+    | MARKET_TICK_QUALIFICATION_REASONS
+)
 
 # A Gateway-mode feed without ``qcheck`` waits this long after a poll that
 # returned nothing (see ``_load``); a configured ``qcheck`` takes precedence.

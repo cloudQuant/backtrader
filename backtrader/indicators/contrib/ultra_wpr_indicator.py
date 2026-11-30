@@ -53,7 +53,7 @@ class CountSmoother:
         if self.method in {"lwma", "mode_lwma", "jjma", "mode_jjma"}:
             self.values.append(value)
             weights = list(range(1, len(self.values) + 1))
-            return sum(v * w for v, w in zip(self.values, weights)) / sum(weights)
+            return sum(v * w for v, w in zip(self.values, weights, strict=True)) / sum(weights)
         if self.method in {"smma", "mode_smma"}:
             if self.state is None:
                 self.state = value

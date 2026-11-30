@@ -61,7 +61,8 @@ class SlidingRangeColor(Indicator):
             self.lines.upper[0] = float("nan")
             self.lines.lower[0] = float("nan")
             self.lines.color_idx[0] = (
-                4.0 if all(math.isfinite(x) for x in (open_, close, *highs, *lows))
+                4.0
+                if all(math.isfinite(x) for x in (open_, close, *highs, *lows))
                 else float("nan")
             )
             return

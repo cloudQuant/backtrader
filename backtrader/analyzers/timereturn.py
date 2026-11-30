@@ -151,7 +151,9 @@ class TimeReturn(TimeFrameAnalyzerBase):
                 self._value = p_data[0]  # the data value if tracking data
         else:
             if p_data is None:
-                self._value = notified_value(self.strategy, value, fundvalue, fund=True, consumer=self)
+                self._value = notified_value(
+                    self.strategy, value, fundvalue, fund=True, consumer=self
+                )
             else:
                 self._value = p_data[0]  # the data value if tracking data
 

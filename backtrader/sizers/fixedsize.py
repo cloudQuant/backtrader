@@ -158,6 +158,8 @@ class FixedSizeTarget(Sizer):
         """
         if self.get_param("tranches") > 1:
             size = abs(int(stake / self.get_param("tranches")))
-            self.set_param("stake", min((self._strategy_position(self.strategy.data).size + size), stake))
+            self.set_param(
+                "stake", min((self._strategy_position(self.strategy.data).size + size), stake)
+            )
         else:
             self.set_param("stake", stake)  # OLD METHOD FOR SAMPLE COMPATIBILITY

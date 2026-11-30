@@ -92,7 +92,9 @@ class Sizer(ParameterizedBase):
                 f"{type(self).__name__}: strategy cash is unavailable "
                 "(STRATEGY_ACCOUNT_BOOK_UNAVAILABLE)"
             )
-        if self.uses_account_cash and getattr(getattr(self.broker, "store", None), "_gateway_mode", False):
+        if self.uses_account_cash and getattr(
+            getattr(self.broker, "store", None), "_gateway_mode", False
+        ):
             try:
                 cash = self.strategy.get_strategy_cash(broker=self.broker)
                 available = math.isfinite(cash)

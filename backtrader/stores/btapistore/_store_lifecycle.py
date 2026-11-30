@@ -14,7 +14,6 @@ from ._store_helpers import (
     LegacyGatewayMigrationRequiredError,
     LiveCompositionError,
     LiveRunBinding,
-
     _legacy_gateway_entrypoint,
     _prepare_store_sdk_start,
     _project_unsent_completion,
@@ -22,19 +21,19 @@ from ._store_helpers import (
     _start_store,
     _stop_store,
     _stop_synchronous_store_sdk,
-
-
-
     verify_run_binding,
 )
+
 
 def _live_bar_event_snapshot(store):
     """Return the current generation for the opt-in live-cohort waiter."""
     return store._event_notifier.snapshot()
 
+
 def _wait_live_bar_event(store, generation, timeout):
     """Wait only when no real Store event has arrived since the snapshot."""
     return store._event_notifier.wait(generation, timeout)
+
 
 def _register_live_bar_event_waker(store, callback):
     """Register an engine-owned shared condition notifier for one run."""
@@ -44,21 +43,26 @@ def _register_live_bar_event_waker(store, callback):
         signal_callback=store._signal_live_bar_event,
     )
 
+
 def _unregister_live_bar_event_waker(store, token):
     """Remove one engine notifier without changing queued Store events."""
     store._event_notifier.unregister(token)
+
 
 def _signal_live_bar_event(store):
     """Publish a market, broker-update, or Store-stop transition."""
     store._event_notifier.signal()
 
+
 def _bind_live_bar_event_notifier(store, api, callback):
     """Bind the engine wake callback to the active public SDK event source."""
     store._event_notifier.bind_api_notifier(api, callback)
 
+
 def _unbind_live_bar_event_notifier(store):
     """Unbind SDK callbacks after the final engine waiter leaves."""
     store._event_notifier.unbind_api_notifier()
+
 
 def start(store, data=None, broker=None):
     """Start the Store and attach framework objects through its lifecycle bridge."""
@@ -74,9 +78,7 @@ def start(store, data=None, broker=None):
                     "a stopped read-only service Store requires fresh client facades"
                 )
             if store._sdk_mode and store._sdk_partial_start_failed_generation is not None:
-                raise BtApiStoreError(
-                    "store_partial_sdk_start_requires_verified_stop"
-                )
+                raise BtApiStoreError("store_partial_sdk_start_requires_verified_stop")
             if store._sdk_stop_in_progress:
                 raise BtApiStoreError(
                     "store_sdk_stop_already_in_progress"
@@ -84,13 +86,9 @@ def start(store, data=None, broker=None):
                     else "store_service_stop_already_in_progress"
                 )
             if store._sdk_mode and store._sdk_stop_command_worker_unproven:
-                raise BtApiStoreError(
-                    "store_sdk_command_worker_shutdown_unproven"
-                )
+                raise BtApiStoreError("store_sdk_command_worker_shutdown_unproven")
             if store._sdk_mode and store._sdk_event_batch_stop_requested:
-                raise BtApiStoreError(
-                    "store_sdk_event_batch_producer_quiescence_unproven"
-                )
+                raise BtApiStoreError("store_sdk_event_batch_producer_quiescence_unproven")
             if store._sdk_mode:
                 coordinator = store._sdk_event_batch_coordinator
                 if coordinator is not None and coordinator.state not in {
@@ -98,13 +96,9 @@ def start(store, data=None, broker=None):
                     "claimed",
                     "claim_blocked",
                 }:
-                    raise BtApiStoreError(
-                        "store_sdk_event_batch_consumer_unavailable"
-                    )
+                    raise BtApiStoreError("store_sdk_event_batch_consumer_unavailable")
             if store._sdk_mode and store._sdk_stop_pending_broker_updates:
-                raise BtApiStoreError(
-                    "store_sdk_broker_update_handoff_blocked"
-                )
+                raise BtApiStoreError("store_sdk_broker_update_handoff_blocked")
             if store._sdk_start_in_progress:
                 raise BtApiStoreError(
                     "store_sdk_start_already_in_progress"
@@ -137,7 +131,10 @@ def start(store, data=None, broker=None):
             store._calendar_status_transitions += 1
             store._calendar_status_stopping = True
         result = _start_store(
-            store, data, broker, error_type=BtApiStoreError,
+            store,
+            data,
+            broker,
+            error_type=BtApiStoreError,
             gateway_entrypoint=_legacy_gateway_entrypoint,
             gateway_error_type=LegacyGatewayMigrationRequiredError,
         )
@@ -150,15 +147,10 @@ def start(store, data=None, broker=None):
         started = True
         return result
     except BaseException:
-        if (
-            store._sdk_mode
-            and store._stream_generation != previous_stream_generation
-        ):
+        if store._sdk_mode and store._stream_generation != previous_stream_generation:
             failed_generation = store._stream_generation
             with store._sdk_event_drain_lock:
-                symbols, removed = store._live_bar_queue.discard_generation(
-                    failed_generation
-                )
+                symbols, removed = store._live_bar_queue.discard_generation(failed_generation)
             if store._sdk_partial_start_requires_verified_stop():
                 with store._sdk_start_state_lock:
                     store._sdk_partial_start_failed_generation = failed_generation
@@ -181,9 +173,7 @@ def start(store, data=None, broker=None):
                     kind="bar",
                 )
             for symbol in symbols:
-                store._mark_live_bar_queue_stale(
-                    symbol, "store_live_bar_start_aborted"
-                )
+                store._mark_live_bar_queue_stale(symbol, "store_live_bar_start_aborted")
         raise
     finally:
         if owns_start_slot:
@@ -193,11 +183,9 @@ def start(store, data=None, broker=None):
         if transition_generation is not None:
             with store._calendar_status_lock:
                 store._calendar_status_transitions -= 1
-                if (
-                    started
-                    and store._calendar_status_generation == transition_generation
-                ):
+                if started and store._calendar_status_generation == transition_generation:
                     store._calendar_status_stopping = False
+
 
 def _sdk_partial_start_requires_verified_stop(store) -> bool:
     """Return whether an aborted SDK start still owns running resources."""
@@ -222,6 +210,7 @@ def _sdk_partial_start_requires_verified_stop(store) -> bool:
         # Store is safe to start again.
         return True
     return bool(funding_health.get("worker_alive") or funding_health.get("inflight"))
+
 
 def _reset_sdk_stream_generation(store) -> None:
     """Reset Store-owned event projections before starting an SDK generation."""
@@ -263,17 +252,21 @@ def _reset_sdk_stream_generation(store) -> None:
                 store._sdk_start_in_progress = False
                 store._sdk_start_owner_thread_id = None
 
+
 def _prepare_sdk_start(store) -> None:
     """Check Store-local restart fences through its lifecycle bridge."""
     return _prepare_store_sdk_start(store, error_type=BtApiStoreError)
+
 
 def _prepare_funding_refresh_start(store) -> None:
     """Delegate stale-reader restart fencing to the funding controller."""
     store._funding_refresh.prepare_start()
 
+
 def _begin_funding_refresh_generation(store) -> None:
     """Start a cache generation owned by the funding controller."""
     store._funding_refresh.begin_generation()
+
 
 def freeze_openings(store, reason: str = "shutdown") -> None:
     """Reject future opening placements while preserving risk-reducing capacity."""
@@ -283,6 +276,7 @@ def freeze_openings(store, reason: str = "shutdown") -> None:
         status="frozen",
         details={"reason": str(reason)},
     )
+
 
 def latch_execution_evidence_loss(store, reason: str) -> Dict[str, Any]:
     """Freeze exposure after Broker detects a ledger-identity contradiction."""
@@ -310,6 +304,7 @@ def latch_execution_evidence_loss(store, reason: str) -> Dict[str, Any]:
         "accepting_openings": False,
     }
 
+
 def enable_openings_after_account_risk(store) -> Dict[str, Any]:
     """Unlock SDK openings only after a fresh identity-bound durable baseline."""
     if not store.requires_account_risk:
@@ -332,24 +327,28 @@ def enable_openings_after_account_risk(store) -> Dict[str, Any]:
     )
     return {"enabled": True, "account_risk_required": True}
 
+
 def _enable_openings_after_safety_gate(store) -> None:
     """Enable openings only from one idle, conserved and reconciled state."""
+
     def safety_check() -> bool:
         return bool(
-            not store._execution_coordinator.risk_state_unknown
-            and not store._sdk_execution_arming
+            not store._execution_coordinator.risk_state_unknown and not store._sdk_execution_arming
         )
 
     if not store._command_runtime.enable_openings_if(safety_check):
         raise BtApiStoreError("risk_state_reconcile_required")
 
+
 def _signal_funding_refresh_stop(store) -> None:
     """Fence funding publications and discard queued reads."""
     store._funding_refresh.signal_stop()
 
+
 def _stop_funding_refresh_worker(store, timeout: float) -> bool:
     """Wait boundedly for the controller's direct and queued reads."""
     return store._funding_refresh.stop_worker(timeout)
+
 
 def _start_command_worker(store) -> None:
     """Start the one SDK command runtime worker generation."""
@@ -359,22 +358,24 @@ def _start_command_worker(store) -> None:
         store.sanitize_exception(exc)
         raise BtApiStoreError("SDK command runtime could not start") from None
 
-def _update_sdk_correlation_state(
-    store, command: Mapping[str, Any], state: str
-) -> None:
+
+def _update_sdk_correlation_state(store, command: Mapping[str, Any], state: str) -> None:
     """Update only the exact Store binding for a command correlation."""
     correlation = command.get("correlation")
     if correlation is None:
         return
     store._sdk_execution_bindings.set_state_by_correlation(correlation, state)
 
+
 def _observe_sdk_execution_error(store, exc: BaseException) -> None:
     _safe_log("warning", "btapistore:6063 fallback on Exception")
     store.sanitize_exception(exc)
 
+
 def _on_sdk_command_worker_failure(store, exc: BaseException, code: str) -> None:
     _safe_log("warning", "btapistore:sdk_command_worker_failed")
     store.sanitize_exception(exc)
+
 
 def _unsent_command_completion(command: Mapping[str, Any], reason: str) -> Dict[str, Any]:
     """Project a local no-send completion using the Store-owned clock."""
@@ -384,36 +385,41 @@ def _unsent_command_completion(command: Mapping[str, Any], reason: str) -> Dict[
         completed_monotonic_ns=time.monotonic_ns(),
     )
 
+
 def wait_for_commands(
     store, timeout: Optional[float] = None, *, stop_on_timeout: bool = False
 ) -> bool:
     """Wait for the single-owner runtime's queue and publication drain."""
-    return store._command_runtime.wait_for_commands(
-        timeout, stop_on_timeout=stop_on_timeout
-    )
+    return store._command_runtime.wait_for_commands(timeout, stop_on_timeout=stop_on_timeout)
+
 
 def _stop_command_worker(store, timeout: float, *, discard_pending: bool = False) -> bool:
     return store._command_runtime.stop(timeout, discard_pending=discard_pending)
+
 
 @property
 def _sdk_close_thread(store):
     closer = store._sdk_close_controller
     return None if closer is None else closer.thread
 
+
 @property
 def _sdk_close_generation(store):
     closer = store._sdk_close_controller
     return 0 if closer is None else closer.generation
+
 
 @property
 def _sdk_api_close_state(store):
     closer = store._sdk_close_controller
     return None if closer is None else closer.state
 
+
 @property
 def _last_successfully_closed_api(store):
     closer = store._sdk_close_controller
     return None if closer is None else closer.last_successful_api
+
 
 def _get_sdk_close_controller(store):
     """Construct the SDK-owned closer once without importing it for other Store paths."""
@@ -439,30 +445,38 @@ def _get_sdk_close_controller(store):
         store._sdk_close_controller = closer
         return closer
 
+
 def _mark_sdk_close_pending(store):
     store._restart_blocked_by_close = True
+
 
 def _record_sdk_close_failure(store, error, sanitize, type_only):
     if sanitize:
         store.sanitize_exception(error)
     store._command_health["close_failures"] += 1
-    code = type(error).__name__ if type_only else store._safe_exception_code(
-        error, type(error).__name__
+    code = (
+        type(error).__name__
+        if type_only
+        else store._safe_exception_code(error, type(error).__name__)
     )
     store._command_runtime.set_last_error(code)
     store._shutdown_state = "FAIL"
     store._restart_blocked_by_close = True
+
 
 def _record_sdk_close_timeout(store):
     store._command_health["close_timeouts"] += 1
     store._shutdown_state = "INCOMPLETE"
     store._restart_blocked_by_close = True
 
+
 def _record_sdk_close_success(store):
     store._restart_blocked_by_close = False
 
+
 def _log_sdk_close_worker_error():
     _safe_log("warning", "btapistore:bounded_sdk_close_failed")
+
 
 def _bounded_sdk_close(store, api: Any, timeout: float) -> Tuple[bool, Optional[BaseException]]:
     """Finish only a Store-owned API close; a borrowed facade stays caller-owned."""
@@ -510,6 +524,7 @@ def _bounded_sdk_close(store, api: Any, timeout: float) -> Tuple[bool, Optional[
         generation=lambda: store._command_runtime.generation,
     )
 
+
 def stop(store, timeout: Optional[float] = None):
     """Coordinate shutdown through the Backtrader lifecycle bridge."""
     owns_stop_slot = False
@@ -519,9 +534,7 @@ def stop(store, timeout: Optional[float] = None):
         if store._sdk_mode or store._service_read_only:
             try:
                 stop_timeout = (
-                    store._command_shutdown_timeout
-                    if timeout is None
-                    else max(float(timeout), 0.0)
+                    store._command_shutdown_timeout if timeout is None else max(float(timeout), 0.0)
                 )
             except (TypeError, ValueError, OverflowError):
                 raise BtApiStoreError("store_shutdown_timeout_invalid") from None
@@ -548,16 +561,14 @@ def stop(store, timeout: Optional[float] = None):
                         if store._sdk_mode
                         else "store_service_stop_from_active_api_activity"
                     )
-                if (
-                    store._sdk_mode
-                    and store._sdk_event_drain_owner_thread_id == current_thread_id
-                ):
+                if store._sdk_mode and store._sdk_event_drain_owner_thread_id == current_thread_id:
                     raise BtApiStoreError("store_sdk_stop_from_event_drain")
                 # Take the stop slot before waiting so no new API activity
                 # or start can enter while the in-flight operation finishes.
-                if store._sdk_mode and store._sdk_event_batch_handoff and (
-                    store._sdk_event_batch_stop_unproven()
-                    or store._sdk_api_activity_count
+                if (
+                    store._sdk_mode
+                    and store._sdk_event_batch_handoff
+                    and (store._sdk_event_batch_stop_unproven() or store._sdk_api_activity_count)
                 ):
                     # Once stop races a claimed or in-flight claim, a later
                     # start cannot prove that the old producer is quiescent.
@@ -568,9 +579,8 @@ def stop(store, timeout: Optional[float] = None):
                 store._sdk_start_state_lock.notify_all()
                 owns_stop_slot = True
                 while (
-                    (store._sdk_mode and store._sdk_event_drain_in_progress)
-                    or store._sdk_api_activity_count
-                ):
+                    store._sdk_mode and store._sdk_event_drain_in_progress
+                ) or store._sdk_api_activity_count:
                     remaining = stop_deadline - time.monotonic()
                     if remaining <= 0:
                         raise BtApiStoreError(
@@ -594,15 +604,11 @@ def stop(store, timeout: Optional[float] = None):
                     store._sdk_stop_pending_broker_updates = True
                     store._shutdown_state = "INCOMPLETE"
                     store._command_health["stop_update_queue_unavailable"] += 1
-                    raise BtApiStoreError(
-                        "store_sdk_broker_update_queue_unavailable"
-                    ) from None
+                    raise BtApiStoreError("store_sdk_broker_update_queue_unavailable") from None
                 if pending_updates:
                     store._sdk_stop_pending_broker_updates = True
                     store._shutdown_state = "INCOMPLETE"
-                    store._command_health[
-                        "stop_blocked_by_pending_broker_updates"
-                    ] += 1
+                    store._command_health["stop_blocked_by_pending_broker_updates"] += 1
                     return store.get_command_health()
                 if store._sdk_event_batch_stop_unproven():
                     # A successful SDK close or an empty queue snapshot is
@@ -632,10 +638,7 @@ def stop(store, timeout: Optional[float] = None):
             store._sdk_stop_command_worker_unproven = False
         with store._sdk_start_state_lock:
             failed_generation = store._sdk_partial_start_failed_generation
-        if (
-            failed_generation is not None
-            and store._sdk_partial_start_stop_proven(result)
-        ):
+        if failed_generation is not None and store._sdk_partial_start_stop_proven(result):
             with store._sdk_start_state_lock:
                 if store._sdk_partial_start_failed_generation == failed_generation:
                     store._sdk_partial_start_failed_generation = None
@@ -648,6 +651,7 @@ def stop(store, timeout: Optional[float] = None):
         if transition_generation is not None:
             with store._calendar_status_lock:
                 store._calendar_status_transitions -= 1
+
 
 def _sdk_partial_start_stop_proven(store, result: Any) -> bool:
     """Require concrete shutdown facts before clearing a partial-start fence."""
@@ -685,9 +689,11 @@ def _sdk_partial_start_stop_proven(store, result: Any) -> bool:
         or funding_health.get("inflight")
     )
 
+
 def _stop_synchronous_sdk(store, timeout: Optional[float] = None):
     """Coordinate synchronous SDK shutdown through the lifecycle bridge."""
     return _stop_synchronous_store_sdk(store, timeout)
+
 
 def getbroker(store, *args, **kwargs):
     """Return a BtApiBroker bound to this store."""
@@ -712,6 +718,7 @@ def getbroker(store, *args, **kwargs):
         broker._run_binding = explicit_binding
     store._broker = broker
     return broker
+
 
 def getdata(store, *args, **kwargs):
     """Return a BtApiFeed bound to this store."""
@@ -738,6 +745,7 @@ def getdata(store, *args, **kwargs):
     elif explicit_binding is not None:
         data._run_binding = explicit_binding
     return data
+
 
 def set_source_stop_callback(store, callback) -> bool:
     """Register an optional fixture/source exhaustion callback.

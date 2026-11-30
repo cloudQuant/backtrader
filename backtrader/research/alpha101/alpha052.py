@@ -60,7 +60,7 @@ class Alpha052Native(FactorIndicator):
         self.addminperiod(self.lookback_h + 1)
 
     def next(self):
-        for data, result in zip(self.datas, self._result_lines):
+        for data, result in zip(self.datas, self._result_lines, strict=True):
             self.outputs[data].factor[0] = result[0]
 
     @classmethod

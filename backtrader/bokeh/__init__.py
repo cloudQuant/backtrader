@@ -88,9 +88,7 @@ def _ensure_external_bokeh():
         try:
             return importlib.import_module("bokeh")
         except ModuleNotFoundError:
-            logger.warning(
-                "Failed to import third-party Bokeh: an internal dependency is missing"
-            )
+            logger.warning("Failed to import third-party Bokeh: an internal dependency is missing")
             raise
         except ImportError:
             logger.warning("Failed to import third-party Bokeh: import failed")

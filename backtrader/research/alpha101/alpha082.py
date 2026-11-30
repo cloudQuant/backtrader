@@ -45,7 +45,12 @@ class Alpha082Native(FactorIndicator):
         beta = per_asset(self, "open_weight_b", Multiply, self.field_lines("open"), one_minus_alpha)
         weighted_open = per_asset(self, "weighted_open", Add, alpha, beta)
         neutral_volume = panel(
-            self, "sector_neutral_volume", IndNeutralize, self.field_lines("volume"), level="sector", groups=self.field_lines("sector")
+            self,
+            "sector_neutral_volume",
+            IndNeutralize,
+            self.field_lines("volume"),
+            level="sector",
+            groups=self.field_lines("sector"),
         )
         correlation = per_asset(
             self,
@@ -68,7 +73,7 @@ class Alpha082Native(FactorIndicator):
         self.addminperiod(self.lookback_h + 1)
 
     def next(self):
-        for data, result in zip(self.datas, self._result_lines):
+        for data, result in zip(self.datas, self._result_lines, strict=True):
             self.outputs[data].factor[0] = result[0]
 
     @classmethod

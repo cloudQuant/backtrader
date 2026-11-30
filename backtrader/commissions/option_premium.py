@@ -33,7 +33,9 @@ def _finite_number(value: Any, code: str, *, positive: bool = False) -> float:
     except (TypeError, ValueError, OverflowError) as exc:
         raise OptionAccountingError(code, f"{code}: expected a finite number") from exc
     if not math.isfinite(number) or (positive and number <= 0.0):
-        raise OptionAccountingError(code, f"{code}: expected a finite{' positive' if positive else ''} number")
+        raise OptionAccountingError(
+            code, f"{code}: expected a finite{' positive' if positive else ''} number"
+        )
     return number
 
 

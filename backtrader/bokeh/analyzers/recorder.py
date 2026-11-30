@@ -190,9 +190,7 @@ class RecorderAnalyzer(bt.Analyzer):
                     # exception messages may contain sensitive values.
                     logger.warning(
                         "Failed to record object '%s' line[%d] '%s'; storing None",
-                        "{0}#{1}".format(
-                            _safe_log_identifier(obj_type_name, "object"), obj_id
-                        ),
+                        "{0}#{1}".format(_safe_log_identifier(obj_type_name, "object"), obj_id),
                         line_index,
                         _safe_log_identifier(line_name, "non-string"),
                     )

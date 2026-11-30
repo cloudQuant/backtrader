@@ -1,4 +1,5 @@
 """Validate detached SDK Gateway status diagnostics, without granting authority."""
+
 from __future__ import annotations
 
 import math

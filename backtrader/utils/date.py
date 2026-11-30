@@ -70,16 +70,23 @@ def normalize_utc_index(values, pd, *, label, error_factory, source_timezone=Non
         if source_timezone is None:
             raise error_factory("%s must include a timezone" % label)
         try:
-            index = index.tz_localize(
-                source_timezone, ambiguous="raise", nonexistent="raise"
-            )
+            index = index.tz_localize(source_timezone, ambiguous="raise", nonexistent="raise")
         except Exception as exc:
             raise error_factory("%s cannot be localized without ambiguity" % label) from exc
     return index.tz_convert("UTC")
 
 
-def require_utc_index(index, pd, *, name, config_error_factory, dataset_error_factory=None,
-                      zero_offset=False, unique=False, monotonic=False):
+def require_utc_index(
+    index,
+    pd,
+    *,
+    name,
+    config_error_factory,
+    dataset_error_factory=None,
+    zero_offset=False,
+    unique=False,
+    monotonic=False,
+):
     """Validate an existing UTC-aware ``DatetimeIndex`` and return it."""
     if not isinstance(index, pd.DatetimeIndex):
         raise config_error_factory("%s must be a DatetimeIndex" % name)
@@ -111,12 +118,11 @@ def parse_utc_timestamp(value, pd, *, field_name, error_factory):
     elif isinstance(value, datetime):
         stamp = pd.Timestamp(value)
     else:
-        raise error_factory(
-            "%s must be a timezone-aware Timestamp or ISO8601 string" % field_name
-        )
+        raise error_factory("%s must be a timezone-aware Timestamp or ISO8601 string" % field_name)
     if stamp.tzinfo is None or stamp.utcoffset() is None:
         raise error_factory("%s must include a timezone" % field_name)
     return stamp.tz_convert("UTC")
+
 
 __all__ = (
     "num2date",

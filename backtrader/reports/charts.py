@@ -174,9 +174,7 @@ class ReportChart:
                 "monthly": ("Monthly", pd.offsets.MonthEnd()),
                 "yearly": ("Yearly", pd.offsets.YearEnd()),
             }
-            period_selection = period_map.get(
-                period, ("Daily", pd.offsets.Day())
-            )
+            period_selection = period_map.get(period, ("Daily", pd.offsets.Day()))
             period_name = period_selection[0]
             period_code = period_selection[1]
 
@@ -347,7 +345,8 @@ class ReportChart:
             median_interval = intervals.median() if not intervals.empty else pd.Timedelta(0)
             local_dates = dates.date
             local_dates_advance = any(
-                current > previous for previous, current in zip(local_dates, local_dates[1:])
+                current > previous
+                for previous, current in zip(local_dates, local_dates[1:], strict=False)
             )
             local_times = dates.strftime("%H:%M:%S.%f")
             same_local_time = len(set(local_times)) == 1

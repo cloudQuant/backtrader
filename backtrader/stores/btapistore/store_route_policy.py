@@ -38,7 +38,8 @@ class StoreRouteIdentityPolicy:
         from bt_api_py.route_identity_projection import write_route_names
 
         return write_route_names(
-            routes, error_type=error_type,
+            routes,
+            error_type=error_type,
             error_message="Store/API route identity is unavailable; write dispatch is disabled",
         )
 
@@ -48,7 +49,8 @@ class StoreRouteIdentityPolicy:
         from bt_api_py.route_identity_projection import write_route_keys
 
         return write_route_keys(
-            routes, error_type=error_type,
+            routes,
+            error_type=error_type,
             error_message="Store/API route identity is unavailable; write dispatch is disabled",
         )
 
@@ -95,9 +97,8 @@ class StoreRouteIdentityPolicy:
         store = self._store_ref()
         if store is None:
             raise RuntimeError("Store route policy owner is no longer available")
-        if (
-            getattr(store, "_managed_runtime_borrowed_api", None) is not None
-            and getattr(store, "_managed_runtime_stopped", False)
+        if getattr(store, "_managed_runtime_borrowed_api", None) is not None and getattr(
+            store, "_managed_runtime_stopped", False
         ):
             raise self._error_type("managed_runtime_store_session_already_stopped")
         api = getattr(store, "_api", None)
@@ -105,8 +106,10 @@ class StoreRouteIdentityPolicy:
             raise self._error_type(
                 "Store/API instance changed before write dispatch; write dispatch is disabled"
             )
-        if api is not None and getattr(store, "_sdk_mode", False) and not getattr(
-            store, "_service_read_only", False
+        if (
+            api is not None
+            and getattr(store, "_sdk_mode", False)
+            and not getattr(store, "_service_read_only", False)
         ):
             api_is_bt_api, api_is_read_proxy = self._is_supported_api_facade(api)
             if not api_is_bt_api or api_is_read_proxy:
@@ -114,8 +117,7 @@ class StoreRouteIdentityPolicy:
                     "Store/API instance no longer implements the public unified facade"
                 )
         require_live_route = require_live_route or bool(
-            getattr(store, "_sdk_mode", False)
-            and not getattr(store, "_service_read_only", False)
+            getattr(store, "_sdk_mode", False) and not getattr(store, "_service_read_only", False)
         )
         expected = self._expected_write_route_names(store)
         sdk_exchanges = getattr(store, "_sdk_exchanges", {})
@@ -134,9 +136,7 @@ class StoreRouteIdentityPolicy:
                 raise self._error_type(
                     "Store/API route identity is unavailable; write dispatch is disabled"
                 ) from exc
-            live_routes = self.write_route_names(
-                live_exchange_names, error_type=self._error_type
-            )
+            live_routes = self.write_route_names(live_exchange_names, error_type=self._error_type)
             live_keys = self.write_route_keys(live_exchange_names, error_type=self._error_type)
         lazy_owned_api_pending = bool(
             api is None

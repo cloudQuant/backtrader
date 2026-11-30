@@ -78,5 +78,5 @@ class EFDistanceIndicator(Indicator):
             weights.append(energy)
             prices.append(base_price)
         norm = sum(weights)
-        value = sum(w * p for w, p in zip(weights, prices)) / norm if norm else 0.0
+        value = sum(w * p for w, p in zip(weights, prices, strict=True)) / norm if norm else 0.0
         self.lines.value[0] = value + float(self.p.price_shift)

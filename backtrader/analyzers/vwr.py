@@ -21,7 +21,12 @@ from ..dataseries import TimeFrame
 from ..mathsupport import standarddev
 from ..metabase import OwnerContext
 from .returns import Returns
-from ._strategy_scope import notified_value, portfolio_observation, record_result_gap, scoped_missing_input
+from ._strategy_scope import (
+    notified_value,
+    portfolio_observation,
+    record_result_gap,
+    scoped_missing_input,
+)
 
 
 # Get VWR indicator
@@ -127,7 +132,9 @@ class VWR(TimeFrameAnalyzerBase):
         # Use OwnerContext so child analyzer can find this as its parent
         with OwnerContext.set_owner(self):
             self._returns = Returns(
-                timeframe=self.p.timeframe, compression=self.p.compression, tann=self.p.tann,
+                timeframe=self.p.timeframe,
+                compression=self.p.compression,
+                tann=self.p.tann,
                 fund=self.p.fund,
             )
 
@@ -186,7 +193,7 @@ class VWR(TimeFrameAnalyzerBase):
         # Calculate return for each period (usually yearly, then save to dts)
         dts = []
         invalid_input = False
-        for n, pipn in enumerate(zip(self._pis, self._pns), 1):
+        for n, pipn in enumerate(zip(self._pis, self._pns, strict=True), 1):
             pi, pn = pipn
             try:
                 dt = pn / (pi * math.exp(ravg * n)) - 1.0

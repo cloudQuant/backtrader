@@ -90,9 +90,7 @@ class KDJIndicator(Indicator):
             rsv_values.append(value)
         rsv_sum = self._sum_checked(self.lines.k, rsv_values)
         self.lines.k[0] = (
-            rsv_sum / float(m1)
-            if self._finite(self.lines.k, (rsv_sum,))
-            else float("nan")
+            rsv_sum / float(m1) if self._finite(self.lines.k, (rsv_sum,)) else float("nan")
         )
         k_values = []
         for i in range(m2):

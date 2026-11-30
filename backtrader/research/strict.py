@@ -12,7 +12,6 @@ from contextlib import contextmanager
 from numbers import Integral
 from typing import Any, Dict, NoReturn, Optional, Tuple
 
-
 _ACTIVE_LIVE_SOURCE_BINDINGS: ContextVar[Optional["_LiveSourceBindingScope"]] = ContextVar(
     "bt_live_factor_source_bindings", default=None
 )
@@ -63,9 +62,7 @@ class _LiveSourceBindingScope:
 
         entry = self.bindings.get((id(feed), line_name))
         if entry is None or entry[0] is not feed:
-            _raise_unsupported_source(
-                context, feed, line_name, phase, "live_field_not_bound"
-            )
+            _raise_unsupported_source(context, feed, line_name, phase, "live_field_not_bound")
         receipt = entry[1]
         if (
             not self.cohort.owns_factor_binding(receipt)

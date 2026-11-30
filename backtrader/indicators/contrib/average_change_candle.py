@@ -95,7 +95,7 @@ class AverageChangeCandle(Indicator):
             weights = list(range(1, length + 1))
             values = buf[-length:]
             denom = float(sum(weights))
-            return sum(v * w for v, w in zip(values, weights)) / denom
+            return sum(v * w for v, w in zip(values, weights, strict=True)) / denom
         prev = getattr(self, prev_value_attr)
         phase = max(-100, min(100, int(phase)))
         alpha = 2.0 / (length + 1.0)

@@ -23,7 +23,6 @@ from typing import Any, Dict, Iterable, Mapping, Optional, Tuple
 from ..feed import AbstractDataBase
 from ..linebuffer import LineBuffer
 
-
 _UTC = _datetime.timezone.utc
 MAX_CAPACITY_SAMPLES = 32
 MAX_RUN_CAPACITY_SAMPLES = 16
@@ -503,9 +502,9 @@ def _factor_diagnostic_facts(nodes: Iterable[Any], *, owners_complete: bool) -> 
         "call_sample_count": call_sample_count,
         "once_range_sample_count": once_range_sample_count,
         "sample_limits": tuple(sorted(sample_limits)),
-        "issues": tuple(issues)
-        if issues
-        else (() if complete else ("factor_diagnostics_unavailable",)),
+        "issues": (
+            tuple(issues) if issues else (() if complete else ("factor_diagnostics_unavailable",))
+        ),
     }
 
 
@@ -668,7 +667,7 @@ class LiveCapacitySampler:
             not expected
             or len(expected) > max_samples
             or any(type(value) is not int or value < 0 for value in expected)
-            or any(left >= right for left, right in zip(expected, expected[1:]))
+            or any(left >= right for left, right in zip(expected, expected[1:], strict=False))
         ):
             raise ValueError("ordinals must be a non-empty bounded increasing integer sequence")
         self._run_id = run_id
@@ -845,7 +844,11 @@ class LiveCapacityRunCapture:
             raise ValueError("run_id must be non-empty exact text")
         if type(epoch_id) is not int or epoch_id <= 0:
             raise ValueError("epoch_id must be a positive integer")
-        if not isinstance(calendar_id, str) or not calendar_id or calendar_id.strip() != calendar_id:
+        if (
+            not isinstance(calendar_id, str)
+            or not calendar_id
+            or calendar_id.strip() != calendar_id
+        ):
             raise ValueError("calendar_id must be non-empty exact text")
         if type(calendar_slot_count) is not int or calendar_slot_count <= 0:
             raise ValueError("calendar_slot_count must be a positive integer")
@@ -912,7 +915,7 @@ class LiveCapacityRunCapture:
             return (first,)
         span = last - first
         points = tuple(first + (index * span // (count - 1)) for index in range(count))
-        if len(points) != count or any(a >= b for a, b in zip(points, points[1:])):
+        if len(points) != count or any(a >= b for a, b in zip(points, points[1:], strict=False)):
             return ()
         return points
 
@@ -1059,9 +1062,7 @@ class LiveCapacityRunCapture:
             if slot_index < expected_ordinal:
                 return
 
-            sample = self._sampler.sample(
-                slot_index, strategy=strategy, cohort=cohort, store=store
-            )
+            sample = self._sampler.sample(slot_index, strategy=strategy, cohort=cohort, store=store)
             sample_boundary = {
                 **boundary,
                 "grid_ordinal": grid_ordinal,
@@ -1149,9 +1150,7 @@ class LiveCapacityRunCapture:
                     "create_time": self._process_create_time,
                 },
                 "first_ready_boundary": (
-                    None
-                    if self._first_ready_boundary is None
-                    else dict(self._first_ready_boundary)
+                    None if self._first_ready_boundary is None else dict(self._first_ready_boundary)
                 ),
                 "samples": tuple(samples),
                 "issues": tuple(issues),
@@ -1192,7 +1191,7 @@ def _capacity_run_report_issue(report: Any) -> Optional[str]:
         or not _capacity_report_sequence(expected)
         or not 1 <= len(expected) <= max_samples
         or any(type(value) is not int or value < 0 or value >= calendar_slots for value in expected)
-        or any(left >= right for left, right in zip(expected, expected[1:]))
+        or any(left >= right for left, right in zip(expected, expected[1:], strict=False))
         or not _capacity_report_sequence(samples)
     ):
         return "run_report_binding_fields_invalid"
@@ -1205,8 +1204,7 @@ def _capacity_run_report_issue(report: Any) -> Optional[str]:
     else:
         span = calendar_slots - 1 - start
         planned = tuple(
-            start + (index * span // (planned_count - 1))
-            for index in range(planned_count)
+            start + (index * span // (planned_count - 1)) for index in range(planned_count)
         )
     if (
         tuple(expected) != planned
@@ -1246,7 +1244,7 @@ def _capacity_run_report_issue(report: Any) -> Optional[str]:
     previous_monotonic_after = None
     previous_utc = None
     cohort_identity = None
-    for ordinal, row in zip(expected, samples):
+    for ordinal, row in zip(expected, samples, strict=True):
         if (
             not isinstance(row, Mapping)
             or row.get("schema") != "backtrader.live_capacity_snapshot.v1"
@@ -1328,9 +1326,7 @@ def _capacity_run_report_issue(report: Any) -> Optional[str]:
         previous_monotonic_after = mono_after
         previous_utc = utc_ns
 
-    if samples[0]["ready_boundary"].get("engine_phase") != report.get(
-        "first_ready_engine_phase"
-    ):
+    if samples[0]["ready_boundary"].get("engine_phase") != report.get("first_ready_engine_phase"):
         return "first_ready_phase_mismatch"
 
     first_sample_boundary = samples[0]["ready_boundary"]
@@ -1421,8 +1417,7 @@ def _evaluate_line_bounds(samples: Tuple[Mapping[str, Any], ...]) -> Dict[str, A
         if (
             values["bounded_line_buffer_count"] != values["line_buffer_count"]
             or values["unbounded_retained_line_value_count"] != 0
-            or values["bounded_retained_line_value_count"]
-            != values["retained_line_value_count"]
+            or values["bounded_retained_line_value_count"] != values["retained_line_value_count"]
             or values["line_capacity_sum"] <= 0
             or values["retained_line_value_count"] > values["line_capacity_sum"]
             or values["max_line_capacity"] <= 0
@@ -1510,20 +1505,23 @@ def _evaluate_cohort_bounds(samples: Tuple[Mapping[str, Any], ...]) -> Dict[str,
             or facts.get("limits_respected") is not True
             or facts.get("window_receipt_member_limits_match") is not True
             or any(not _nonnegative_int(facts.get(name)) for name in counts + limits)
-            or any(facts[count] > facts[limit] for count, limit in (
-                ("pending_slot_count", "max_pending_slots"),
-                ("pending_bar_count", "max_pending_bars"),
-                ("window_receipt_count", "window_receipt_limit"),
-                ("recent_signature_count", "recent_signature_limit"),
-                ("recent_signature_order_count", "recent_signature_limit"),
-                ("diagnostic_gap_count", "diagnostic_gap_limit"),
-            ))
+            or any(
+                facts[count] > facts[limit]
+                for count, limit in (
+                    ("pending_slot_count", "max_pending_slots"),
+                    ("pending_bar_count", "max_pending_bars"),
+                    ("window_receipt_count", "window_receipt_limit"),
+                    ("recent_signature_count", "recent_signature_limit"),
+                    ("recent_signature_order_count", "recent_signature_limit"),
+                    ("diagnostic_gap_count", "diagnostic_gap_limit"),
+                )
+            )
         ):
-            return _fixed_component_result(status="INCOMPLETE", reason_code="cohort_capacity_invalid")
+            return _fixed_component_result(
+                status="INCOMPLETE", reason_code="cohort_capacity_invalid"
+            )
         profiles.append(tuple(facts[name] for name in limits + ("member_count",)))
-        rows.append(
-            {"ordinal": sample["ordinal"], **{name: facts[name] for name in counts}}
-        )
+        rows.append({"ordinal": sample["ordinal"], **{name: facts[name] for name in counts}})
     if len(set(profiles)) != 1:
         return _fixed_component_result(
             status="INCOMPLETE",
@@ -1534,7 +1532,7 @@ def _evaluate_cohort_bounds(samples: Tuple[Mapping[str, Any], ...]) -> Dict[str,
     return _fixed_component_result(
         status="BOUNDED_BY_FIXED_LIMITS",
         counts_by_ordinal=tuple(rows),
-        fixed_limits={**dict(zip(limits, profile)), "member_count": profile[-1]},
+        fixed_limits={**dict(zip(limits, profile, strict=False)), "member_count": profile[-1]},
     )
 
 
@@ -1613,7 +1611,9 @@ def _evaluate_strategy_event_bounds(samples: Tuple[Mapping[str, Any], ...]) -> D
             or facts.get("status") != "OBSERVED"
             or not isinstance(events, Mapping)
         ):
-            return _fixed_component_result(status="INCOMPLETE", reason_code="strategy_event_capacity_invalid")
+            return _fixed_component_result(
+                status="INCOMPLETE", reason_code="strategy_event_capacity_invalid"
+            )
         event_counts = {}
         event_limits = []
         for name in event_names:
@@ -1642,11 +1642,13 @@ def _evaluate_strategy_event_bounds(samples: Tuple[Mapping[str, Any], ...]) -> D
     return _fixed_component_result(
         status="BOUNDED_BY_FIXED_LIMITS",
         counts_by_ordinal=tuple(rows),
-        fixed_limits=dict(zip(event_names, profiles[0])),
+        fixed_limits=dict(zip(event_names, profiles[0], strict=False)),
     )
 
 
-def _evaluate_order_bounds(samples: Tuple[Mapping[str, Any], ...]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def _evaluate_order_bounds(
+    samples: Tuple[Mapping[str, Any], ...],
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     rows = []
     terminal_limits = []
     exchange_names = []

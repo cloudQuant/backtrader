@@ -19,7 +19,6 @@ from bt_api_py.futures_selection import (
 )
 
 
-
 @dataclass(frozen=True)
 class MainContractBinding:
     product: ProductKey

@@ -34,7 +34,12 @@ class Alpha093Native(FactorIndicator):
         self._nodes = {}
         count = len(self.datas)
         neutral_vwap = panel(
-            self, "industry_neutral_vwap", IndNeutralize, self.field_lines("vwap"), level="industry", groups=self.field_lines("industry")
+            self,
+            "industry_neutral_vwap",
+            IndNeutralize,
+            self.field_lines("vwap"),
+            level="industry",
+            groups=self.field_lines("industry"),
         )
         vwap_adv_correlation = per_asset(
             self,
@@ -72,7 +77,7 @@ class Alpha093Native(FactorIndicator):
         self.addminperiod(self.lookback_h + 1)
 
     def next(self):
-        for data, result in zip(self.datas, self._result_lines):
+        for data, result in zip(self.datas, self._result_lines, strict=True):
             self.outputs[data].factor[0] = result[0]
 
     @classmethod

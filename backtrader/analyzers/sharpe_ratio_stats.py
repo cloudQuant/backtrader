@@ -351,7 +351,9 @@ def min_track_record_length(
     with np.errstate(divide="ignore", invalid="ignore"):
         threshold = 1 + (z / standardized_values) ** 2
     attained_at_two = scipy_stats.norm.cdf(standardized_values) >= prob
-    min_trl = np.where(attained_at_two, 2.0, np.where((standardized_values > 0) & (z > 0), threshold, np.inf))
+    min_trl = np.where(
+        attained_at_two, 2.0, np.where((standardized_values > 0) & (z > 0), threshold, np.inf)
+    )
 
     if isinstance(returns, pd.DataFrame):
         min_trl = pd.Series(min_trl, index=returns.columns)

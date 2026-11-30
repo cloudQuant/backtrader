@@ -39,6 +39,7 @@ class DonchianChannelsSystem(Indicator):
             return
         hh = max(highs)
         ll = min(lows)
+
         def offset():
             span = hh - ll
             if math.isinf(span):

@@ -185,19 +185,12 @@ class StoreExecutionBindingRegistry:
                     and existing.correlation is not None
                 ):
                     return None, existing.correlation
-                raise StoreExecutionBindingRegistryError(
-                    "bt_order_reference_correlation_conflict"
-                )
+                raise StoreExecutionBindingRegistryError("bt_order_reference_correlation_conflict")
             if not (
                 supplied_client_order_id is None
-                or (
-                    type(supplied_client_order_id) is str
-                    and supplied_client_order_id == ""
-                )
+                or (type(supplied_client_order_id) is str and supplied_client_order_id == "")
             ):
-                raise StoreExecutionBindingRegistryError(
-                    "client_order_id_is_sdk_issued"
-                )
+                raise StoreExecutionBindingRegistryError("client_order_id_is_sdk_issued")
             entry = _OrderEntry(
                 reference,
                 order,
@@ -347,11 +340,7 @@ class StoreExecutionBindingRegistry:
             entry = self._by_client_id.get((exchange_name, client_order_id))
             if entry is None or (symbol is not None and entry.symbol != symbol):
                 return None
-            if (
-                entry.api is not api
-                or entry.correlation is None
-                or not self._indexes_agree(entry)
-            ):
+            if entry.api is not api or entry.correlation is None or not self._indexes_agree(entry):
                 return None
             return self._snapshot(entry)
 
@@ -514,7 +503,11 @@ class StoreExecutionBindingRegistry:
             return False
         with self._lock:
             entry = self._by_correlation_identity.get(id(correlation))
-            if entry is None or entry.correlation is not correlation or entry.api is not current_api:
+            if (
+                entry is None
+                or entry.correlation is not correlation
+                or entry.api is not current_api
+            ):
                 return False
             try:
                 valid_route = validate_current_api()
@@ -570,23 +563,15 @@ class StoreExecutionBindingRegistry:
         """Retain one exact, one-shot SDK verifier and its Store projection."""
 
         if type(payload) is not dict or "store_verification_id" in payload:
-            raise StoreExecutionBindingRegistryError(
-                "reconciliation_projection_invalid"
-            )
+            raise StoreExecutionBindingRegistryError("reconciliation_projection_invalid")
         if kind == "order":
             if type(local_ref) is not int or local_ref <= 0 or correlation is None:
-                raise StoreExecutionBindingRegistryError(
-                    "reconciliation_order_binding_invalid"
-                )
+                raise StoreExecutionBindingRegistryError("reconciliation_order_binding_invalid")
         elif kind == "account":
             if correlation is not None or local_ref is not None:
-                raise StoreExecutionBindingRegistryError(
-                    "reconciliation_account_binding_invalid"
-                )
+                raise StoreExecutionBindingRegistryError("reconciliation_account_binding_invalid")
         else:
-            raise StoreExecutionBindingRegistryError(
-                "reconciliation_projection_kind_invalid"
-            )
+            raise StoreExecutionBindingRegistryError("reconciliation_projection_kind_invalid")
 
         retained = dict(payload)
         with self._lock:
@@ -613,9 +598,7 @@ class StoreExecutionBindingRegistry:
                     or bound.reference != local_ref
                     or not self._indexes_agree(bound)
                 ):
-                    raise StoreExecutionBindingRegistryError(
-                        "reconciliation_order_binding_invalid"
-                    )
+                    raise StoreExecutionBindingRegistryError("reconciliation_order_binding_invalid")
                 entry["correlation"] = correlation
                 entry["local_ref"] = local_ref
             while len(self._reconciliation) >= self._reconciliation_limit:
@@ -651,8 +634,7 @@ class StoreExecutionBindingRegistry:
             and self._by_ref.get(entry.reference) is entry
             and self._by_correlation_identity.get(id(correlation)) is entry
             and self._by_local_ref.get(str(entry.reference)) is entry
-            and self._by_client_id.get((entry.exchange_name, entry.client_order_id))
-            is entry
+            and self._by_client_id.get((entry.exchange_name, entry.client_order_id)) is entry
         )
 
     def _snapshot(self, entry: _OrderEntry) -> _BindingSnapshot:

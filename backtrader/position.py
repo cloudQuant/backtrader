@@ -14,7 +14,6 @@ Example:
     >>> print(f"Size: {position.size}, Price: {position.price}")
 """
 
-
 # Keep star imports of this module limited to the original public API.
 __all__ = ["Position"]
 

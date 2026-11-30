@@ -54,9 +54,7 @@ class XCCIHistogramVolDirectIndicator(Indicator):
             self._scaled_history.pop(0)
         current = sum(self._scaled_history) / float(len(self._scaled_history))
         previous = self.lines.value[-1] if len(self) else 0.0
-        if math.isfinite(current) and (
-            math.isfinite(previous) or not self._has_valid_value
-        ):
+        if math.isfinite(current) and (math.isfinite(previous) or not self._has_valid_value):
             color = 0.0 if current >= previous else 1.0
             self._has_valid_value = True
         else:

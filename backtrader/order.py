@@ -27,7 +27,6 @@ from typing import Optional
 from .utils import AutoOrderedDict, TIME_MAX
 from .utils.py3 import iteritems, range
 
-
 _ORDER_REF_LOCK = threading.Lock()
 
 
@@ -682,9 +681,7 @@ class OrderBase:
             # offset with regards to now ... get utcnow + offset
             # when reading with date2num ... it will be automatically localized
             if self.valid == self.DAY:
-                valid = datetime.datetime.combine(
-                    self.data.datetime.date(), TIME_MAX
-                )
+                valid = datetime.datetime.combine(self.data.datetime.date(), TIME_MAX)
             else:
                 valid = self.data.datetime.datetime() + self.valid
 
@@ -699,9 +696,7 @@ class OrderBase:
                 and not isinstance(self.valid, bool)
                 and self.valid == 0
             ):
-                valid = datetime.datetime.combine(
-                    self.data.datetime.date(), TIME_MAX
-                )
+                valid = datetime.datetime.combine(self.data.datetime.date(), TIME_MAX)
                 self.valid = self.data.date2num(valid)
             # A non-zero numeric value is already an absolute matplotlib date
             # number, so keep it unchanged.

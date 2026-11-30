@@ -71,9 +71,7 @@ def parse_levels(value):
         if not isinstance(pair, (list, tuple)) or len(pair) != 2:
             raise ValueError("Invalid order book level")
         try:
-            out.append(
-                (parse_required_float(pair[0]), parse_required_float(pair[1]))
-            )
+            out.append((parse_required_float(pair[0]), parse_required_float(pair[1])))
         except TypeError as exc:
             raise ValueError("Invalid order book level") from exc
     return out
@@ -226,11 +224,7 @@ class SourceCursor:
         if callable(self.path):
             factory = self.path
             produced = factory()
-            self._iterator = (
-                produced
-                if hasattr(produced, "__next__")
-                else iter(produced or ())
-            )
+            self._iterator = produced if hasattr(produced, "__next__") else iter(produced or ())
         else:
             reader = _READERS.get(self.kind)
             if reader is None:
@@ -354,9 +348,7 @@ class TickBarCursor:
         if self._builder is None:
             return
         if self._builder["end"] <= cutoff:
-            self._ready.append(
-                (available_at, "bar", self._builder["event"], self._builder["line"])
-            )
+            self._ready.append((available_at, "bar", self._builder["event"], self._builder["line"]))
             self._builder = None
 
     def peek(self):

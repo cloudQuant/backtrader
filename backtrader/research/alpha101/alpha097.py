@@ -42,7 +42,12 @@ class Alpha097Native(FactorIndicator):
         )
         weighted_price = per_asset(self, "weighted_price", Add, low_part, vwap_part)
         neutral_price = panel(
-            self, "industry_neutral_weighted_price", IndNeutralize, weighted_price, level="industry", groups=self.field_lines("industry")
+            self,
+            "industry_neutral_weighted_price",
+            IndNeutralize,
+            weighted_price,
+            level="industry",
+            groups=self.field_lines("industry"),
         )
         price_delta = per_asset(self, "neutral_price_delta", Delta, neutral_price, period=3.3705)
         price_decay = per_asset(
@@ -91,7 +96,7 @@ class Alpha097Native(FactorIndicator):
         self.addminperiod(self.lookback_h + 1)
 
     def next(self):
-        for data, result in zip(self.datas, self._result_lines):
+        for data, result in zip(self.datas, self._result_lines, strict=True):
             self.outputs[data].factor[0] = result[0]
 
     @classmethod

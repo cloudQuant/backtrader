@@ -13,8 +13,6 @@ from .calendar import (
 )
 from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
 
-
-
 EXPECTED_RULE_EVIDENCE_MODE = "expected_rule_derived"
 
 
@@ -108,9 +106,7 @@ def build_expected_daytime_calendars(
         raise ExpectedCalendarError("SDK_EXPECTED_CALENDAR_SNAPSHOT_NOT_ISSUED_HERE")
     if snapshot.complete is not True:
         raise ExpectedCalendarError(
-            snapshot.blockers[0]
-            if snapshot.blockers
-            else "SDK_EXPECTED_CALENDAR_SCOPE_INCOMPLETE"
+            snapshot.blockers[0] if snapshot.blockers else "SDK_EXPECTED_CALENDAR_SCOPE_INCOMPLETE"
         )
 
     neutral_products = snapshot.request.products
@@ -184,14 +180,12 @@ def build_expected_daytime_calendars(
     return ExpectedCalendarBuild(
         target_products=products,
         current_trading_days=tuple(
-            (item.venue, item.trading_day)
-            for item in snapshot.request.current_trading_days
+            (item.venue, item.trading_day) for item in snapshot.request.current_trading_days
         ),
         session_calendars=tuple(session_calendars),
         trading_calendars=tuple(trading_calendars),
         fifth_future_trading_days=tuple(
-            (item.venue, item.trading_day)
-            for item in snapshot.fifth_future_trading_days
+            (item.venue, item.trading_day) for item in snapshot.fifth_future_trading_days
         ),
         as_of=snapshot.request.as_of_utc,
         retrieved_at=max(item.retrieved_at_utc for item in snapshot.sources),

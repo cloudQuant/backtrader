@@ -1,0 +1,48 @@
+{
+  "scope": [
+    "I78-06",
+    "I78-07"
+  ],
+  "snapshot": "Concurrent functional edits; not frozen candidate.",
+  "tool_versions": {
+    "ruff": "0.16.2 via PYTHONPATH=/tmp/backtrader-ocr-20261130/ruff-0.16.2",
+    "black": "26.1.0",
+    "mypy": "1.16.1 via PYTHONPATH=/tmp/backtrader-mypy-1-16-1"
+  },
+  "ruff": {
+    "total": 224,
+    "B905": 217,
+    "E741": 2,
+    "F841": 2,
+    "RET505": 1,
+    "SIM114": 1,
+    "SIM117": 1,
+    "files": 155,
+    "changed_at_scan": 26,
+    "unchanged_at_scan": 129,
+    "diagnostics": "quality-ruff.json",
+    "zip_inventory": "quality-zip-inventory.txt"
+  },
+  "black": {
+    "reformat": 197,
+    "unchanged": 553,
+    "log": "quality-black.log"
+  },
+  "mypy": {
+    "errors": [
+      "backtrader/research/_field_dependencies.py:27 assignment",
+      "backtrader/_cerebro/eventrun.py:188 missing annotation"
+    ],
+    "log": "quality-mypy.log"
+  },
+  "notes": [
+    "Existing user instructions prohibit broad tests review; no tests inspected or changed.",
+    "Functional workers hold file and directory ownership regardless of current Git state.",
+    "101 Alpha101 zip same expression; adjacent-item zip(..., seq[1:]) must strict=False.",
+    "len-checked pair comparisons used in short-circuit any expressions may remain strict=False to preserve short-circuit; never infer strict equality solely from test data.",
+    "Once explicitly authorized, classify each call based on owner contract and keep strict=False for existing truncation; verify negative cases and run fixed Ruff.",
+    "Run fixed Black only after functional work converges; compare pre/post-format AST per file and retain evidence.",
+    "Other Ruff failures currently owned by functional workers; report to owners.",
+    "Windows/CI remote full candidate unverified."
+  ]
+}

@@ -102,7 +102,7 @@ def _linear_regression(x_values, y_values):
     sx = sum(float(value) for value in x_values)
     sy = sum(float(value) for value in y_values)
     sx2 = sum(float(value) ** 2 for value in x_values)
-    sxy = sum(float(x) * float(y) for x, y in zip(x_values, y_values))
+    sxy = sum(float(x) * float(y) for x, y in zip(x_values, y_values, strict=True))
     weight = float(len(x_values))
     denominator = weight * sx2 - sx**2
     if abs(denominator) <= 1e-12:
