@@ -163,88 +163,33 @@ class TestTimeReturnZeroStart:
 
 
 class TestCalmarZeroValue:
-    """Test Calmar analyzer with zero/edge values."""
+    """Calmar is undefined for invalid or drawdown-free rolling windows."""
 
-    def _make_analyzer(self):
+    def _make_analyzer(self, start_value, end_value):
         import collections
+        from types import SimpleNamespace
         from backtrader.analyzers.calmar import Calmar
         analyzer = Calmar.__new__(Calmar)
-        analyzer._mdd = 0.0
-        analyzer._maxdd = MagicMock()
-        analyzer._maxdd.maxdd = 0.0
-        analyzer._fundmode = False
-        analyzer.strategy = MagicMock()
-        analyzer._values = collections.deque(maxlen=12 * 21)
+        analyzer.p = SimpleNamespace(period=1)
+        analyzer._values = collections.deque([start_value], maxlen=2)
+        analyzer._annual_periods = 12.0
+        analyzer._current_key = "2021-01-01"
+        analyzer._current_value = end_value
+        analyzer.strategy = SimpleNamespace()
         analyzer.rets = {}
-        analyzer.dtkey = "2021-01-01"
-        analyzer.calmar = 0.0
         return analyzer
 
-    def test_zero_start_value(self):
-        """_values[0]=0 should not cause ZeroDivisionError."""
-        analyzer = self._make_analyzer()
-        analyzer._values.append(0.0)
-        analyzer.strategy.broker.getvalue.return_value = 100.0
-        analyzer.on_dt_over()
-        # Should not crash; calmar should be 0 / Inf = 0
-        assert analyzer.calmar == 0.0
-
-    def test_negative_ratio(self):
-        """Negative value ratio should not cause math.log ValueError."""
-        analyzer = self._make_analyzer()
-        analyzer._values.append(100.0)
-        analyzer.strategy.broker.getvalue.return_value = -50.0
-        analyzer.on_dt_over()
-        # math.log of negative → caught, rann=0 → calmar=0
-        assert analyzer.calmar == 0.0
-
-    def test_nan_ratio(self):
-        """NaN ratios should degrade to 0.0 rather than leaking non-finite values."""
-        analyzer = self._make_analyzer()
-        analyzer._values.append(100.0)
-        analyzer.strategy.broker.getvalue.return_value = float("nan")
-        analyzer.on_dt_over()
-        assert analyzer.calmar == 0.0
-
-    @pytest.mark.parametrize(
-        "start_value,end_value",
-        [
-            ("bad", 110.0),
-            (complex(1.0, 1.0), 110.0),
-            (100.0, "bad"),
-            (100.0, complex(1.0, 1.0)),
-        ],
-    )
-    def test_invalid_ratio_inputs_degrade_to_zero(self, start_value, end_value):
-        """Test that invalid ratio inputs (string, complex) degrade calmar to zero."""
-        analyzer = self._make_analyzer()
-        analyzer._values.append(start_value)
-        analyzer.strategy.broker.getvalue.return_value = end_value
-        analyzer.on_dt_over()
-        assert analyzer.calmar == 0.0
-
-    def test_nonfinite_drawdown_degrades_to_zero(self):
-        """Non-finite max drawdown should degrade calmar to 0.0."""
-        analyzer = self._make_analyzer()
-        analyzer._values.append(100.0)
-        analyzer._mdd = float("nan")
-        analyzer._maxdd.maxdd = float("nan")
-        analyzer.strategy.broker.getvalue.return_value = 110.0
-        analyzer.on_dt_over()
-        assert analyzer.calmar == 0.0
+    @pytest.mark.parametrize("start,end", [(0., 100.), (100., -50.), (100., float("nan")),
+        ("bad",110.), (complex(1.,1.),110.), (100.,"bad"), (100.,complex(1.,1.)), (100.,110.)])
+    def test_invalid_or_no_drawdown_is_nan(self, start, end):
+        analyzer = self._make_analyzer(start, end)
+        analyzer._finish_period()
+        assert math.isnan(analyzer.calmar)
 
     def test_normal_calmar(self):
-        """Normal Calmar calculation should work."""
-        analyzer = self._make_analyzer()
-        analyzer._values.append(100.0)
-        analyzer._mdd = 10.0
-        analyzer._maxdd.maxdd = 10.0
-        analyzer.strategy.broker.getvalue.return_value = 110.0
-        analyzer.on_dt_over()
-        # rann = log(110/100) / 2
-        expected_rann = math.log(110.0 / 100.0) / 2
-        expected_calmar = expected_rann / 10.0
-        assert analyzer.calmar == pytest.approx(expected_calmar)
+        analyzer = self._make_analyzer(100., 90.)
+        analyzer._finish_period()
+        assert analyzer.calmar == pytest.approx(((.9 ** 12) - 1) / .1)
 
 
 class TestReturnsNonFiniteRatio:

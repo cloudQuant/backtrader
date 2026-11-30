@@ -71,20 +71,22 @@ class XmaIchimoku(Indicator):
         ):
             integer = int(value)
             self._rolling_integer_sum += direction * integer
-            self._rolling_absolute_sum += direction * (
-                integer if integer >= 0 else -integer
-            )
+            self._rolling_absolute_sum += direction * (integer if integer >= 0 else -integer)
         else:
             self._rolling_inexact_count += direction
 
     def _sma_rolling_total(self, raw_value, period):
         """Reuse a proven exact sum or a sum of unchanged ordered inputs."""
-        if (self._rolling_period == period
-                and self._rolling_seen_count == self._raw_seen_count - 1
-                and self._last_had_evicted):
-            if (self._rolling_tail_count == period
-                    and raw_value == self._rolling_tail_value
-                    and self._rolling_uniform_total is not None):
+        if (
+            self._rolling_period == period
+            and self._rolling_seen_count == self._raw_seen_count - 1
+            and self._last_had_evicted
+        ):
+            if (
+                self._rolling_tail_count == period
+                and raw_value == self._rolling_tail_value
+                and self._rolling_uniform_total is not None
+            ):
                 # The complete ordered input is unchanged, even for floats
                 # whose additions are not exact (for example 0.1).
                 self._rolling_seen_count = self._raw_seen_count
@@ -136,18 +138,13 @@ class XmaIchimoku(Indicator):
             buf_maxlen = raw_buf.maxlen
             if period > buf_maxlen:
                 raise ValueError(
-                    "x_length=%d exceeds retained SMA window capacity %d"
-                    % (period, buf_maxlen)
+                    "x_length=%d exceeds retained SMA window capacity %d" % (period, buf_maxlen)
                 )
             buf_len = len(raw_buf)
             if buf_len < period:
                 return raw_value
             start = buf_len - period
-            if (
-                start == 0
-                and period >= _ROLLING_SUM_MIN_PERIOD
-                and period == buf_maxlen
-            ):
+            if start == 0 and period >= _ROLLING_SUM_MIN_PERIOD and period == buf_maxlen:
                 return self._sma_rolling_total(raw_value, period) / float(period)
             window = raw_buf if start == 0 else islice(raw_buf, start, None)
             return sum(window) / float(period)
@@ -188,8 +185,7 @@ class XmaIchimoku(Indicator):
             if self._raw_seen_count > capacity:
                 raise ValueError(
                     "x_length=%d exceeds retained SMA window capacity %d after "
-                    "older raw values were discarded"
-                    % (period, capacity)
+                    "older raw values were discarded" % (period, capacity)
                 )
             self._raw_buf = deque(self._raw_buf, maxlen=period)
             self._reset_rolling_state()
@@ -203,6 +199,12 @@ class XmaIchimoku(Indicator):
         self._raw_seen_count += 1
         smooth = self._smooth_value(raw_value) + float(self.p.price_shift)
         self.lines.value[0] = smooth
+
+    def prenext(self):
+        """Accumulate complete raw windows before the first published value."""
+        if len(self.data) >= max(int(self.p.up_period), int(self.p.dn_period)):
+            self.next()
+            self.lines.value[0] = float("nan")
 
 
 class TwoXmaIchimokuOscillator(Indicator):
@@ -267,7 +269,9 @@ class TwoXmaIchimokuOscillator(Indicator):
             return
 
         prev_line = float(self.lines.line[-1])
-        if line_value != line_value or (prev_line != prev_line and current_length > self._minperiod):
+        if line_value != line_value or (
+            prev_line != prev_line and current_length > self._minperiod
+        ):
             self.lines.color[0] = float("nan")
             return
         color = self._prev_color

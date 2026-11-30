@@ -31,79 +31,45 @@ def rolling_log_records(monkeypatch):
 
 
 class TestGrossLeverageZeroValue:
-    """Test GrossLeverage with zero portfolio value."""
+    """Gross leverage uses positions and marks, not cash minus equity."""
 
-    def _make_analyzer(self, value=0.0, cash=0.0):
-        """Create a minimal GrossLeverage analyzer with mocked internals."""
+    def _make_analyzer(self, value=10000.0, size=0, cash=0.0):
+        from types import SimpleNamespace
+
         analyzer = GrossLeverage.__new__(GrossLeverage)
         analyzer._value = value
         analyzer._cash = cash
         analyzer._fundmode = False
         analyzer.rets = {}
-        # Mock data0.datetime.datetime()
-        analyzer.data0 = MagicMock()
-        analyzer.data0.datetime.datetime.return_value = "2021-01-01"
+        analyzer.strategy = SimpleNamespace(
+            datetime=SimpleNamespace(datetime=lambda: "2021-01-01"),
+            broker=SimpleNamespace(
+                getposition=lambda data: SimpleNamespace(size=size),
+                getcommissioninfo=lambda data: SimpleNamespace(p=SimpleNamespace(mult=1.0)),
+            ),
+        )
+        analyzer.datas = [SimpleNamespace(close=[100.0])]
         return analyzer
 
-    def test_zero_value_returns_zero_leverage(self):
-        """Portfolio value=0 should produce leverage=0, not ZeroDivisionError."""
-        analyzer = self._make_analyzer(value=0.0, cash=0.0)
+    @pytest.mark.parametrize("value", [0.0, float("nan"), "bad", complex(1000.0, 1.0)])
+    def test_invalid_nav_is_unavailable(self, value):
+        import math
+        analyzer = self._make_analyzer(value=value, size=10)
         analyzer.next()
-        assert analyzer.rets["2021-01-01"] == 0.0
+        assert math.isnan(analyzer.rets["2021-01-01"])
 
-    def test_normal_value_all_cash(self):
-        """100% cash → leverage = 0."""
-        analyzer = self._make_analyzer(value=10000.0, cash=10000.0)
+    @pytest.mark.parametrize("size,expected", [(0, 0.0), (50, .5), (100, 1.0), (-150, 1.5)])
+    def test_absolute_exposure(self, size, expected):
+        analyzer = self._make_analyzer(size=size, cash=10000.0)
         analyzer.next()
-        assert analyzer.rets["2021-01-01"] == pytest.approx(0.0)
+        assert analyzer.rets["2021-01-01"] == pytest.approx(expected)
 
-    def test_normal_value_fully_invested(self):
-        """0% cash → leverage = 1."""
-        analyzer = self._make_analyzer(value=10000.0, cash=0.0)
+    def test_strategy_clock_used_even_if_feed_clock_differs(self):
+        analyzer = self._make_analyzer(size=50)
+        analyzer.data0 = MagicMock()
+        analyzer.data0.datetime.datetime.return_value = "old"
         analyzer.next()
-        assert analyzer.rets["2021-01-01"] == pytest.approx(1.0)
-
-    def test_normal_value_half_invested(self):
-        """50% cash → leverage = 0.5."""
-        analyzer = self._make_analyzer(value=10000.0, cash=5000.0)
-        analyzer.next()
-        assert analyzer.rets["2021-01-01"] == pytest.approx(0.5)
-
-    def test_leveraged_position(self):
-        """Cash negative → leverage > 1."""
-        analyzer = self._make_analyzer(value=10000.0, cash=-5000.0)
-        analyzer.next()
-        assert analyzer.rets["2021-01-01"] == pytest.approx(1.5)
-
-    def test_nonfinite_value_downgrades_to_zero(self):
-        """NaN portfolio value should downgrade leverage to 0.0."""
-        analyzer = self._make_analyzer(value=float("nan"), cash=1000.0)
-        analyzer.next()
-        assert analyzer.rets["2021-01-01"] == 0.0
-
-    @pytest.mark.parametrize(
-        "value,cash",
-        [
-            ("bad", 1000.0),
-            (complex(1000.0, 1.0), 1000.0),
-            (1000.0, "bad"),
-            (1000.0, complex(1000.0, 1.0)),
-        ],
-    )
-    def test_invalid_account_values_downgrade_to_zero(self, value, cash):
-        """Test that invalid account values downgrade to zero leverage."""
-        analyzer = self._make_analyzer(value=value, cash=cash)
-        analyzer.next()
-        assert analyzer.rets["2021-01-01"] == 0.0
-
-    def test_falls_back_to_strategy_datetime_when_data0_not_started(self):
-        """When data0 has not ticked yet, GrossLeverage uses strategy.datetime."""
-        analyzer = self._make_analyzer(value=10000.0, cash=5000.0)
-        analyzer.data0.datetime.datetime.side_effect = IndexError("array index out of range")
-        analyzer.strategy = MagicMock()
-        analyzer.strategy.datetime.datetime.return_value = "2020-12-31"
-        analyzer.next()
-        assert analyzer.rets["2020-12-31"] == pytest.approx(0.5)
+        assert analyzer.rets == {"2021-01-01": pytest.approx(.5)}
 
 
 class TestLogReturnsRollingLogging:

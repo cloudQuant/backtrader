@@ -64,7 +64,7 @@ class AnnualReturn(Analyzer):
         annual return calculation.
         """
         # Cache current date and account value each time next is called
-        dt_val = self.data.datetime[0]
+        dt_val = self.strategy.datetime[0]
         value_val = portfolio_observation(self.strategy, consumer=self)
         self._dt_cache.append(dt_val)
         self._value_cache.append(value_val)

@@ -1,0 +1,49 @@
+{
+  "group": "analyzers",
+  "finding_to_fix": {
+    "F78-29": "Transactions mode=fills records execution bits at execution timestamps; historical mode=net remains default; PyFolio consumes fills",
+    "F78-32": "TotalValue/GrossLeverage/AnnualReturn use strategy clock",
+    "F78-33": "Absolute position notionals/NAV; inverse quote face only for exact built-in BackBroker, whose get_margin/cashadjust/profitandloss are quote-equivalent. Other brokers report NaN. Explicit quote currency requires matching explicit broker account_currency; invalid marks/multipliers and mismatched/unknown currency report NaN.",
+    "F78-34": "VWR/Calmar pass fund to children",
+    "F78-35": "Rolling period-close max drawdown and annualized compound return; Calmar implements actual compressed Gregorian day/week/month/year buckets, default annual periods divided by compression, explicit tann remains actual period count.",
+    "F78-36": "Ticks use timestamps with duplicate timestamp aggregation; Tick compression >1 rejected explicitly",
+    "F78-37": "one-sided probability reachability and minimum n=2",
+    "F78-38": "retain ndarray/pandas labels and explicitly reject nonfinite return samples",
+    "F78-39": "multiply prior mean by prior count"
+  },
+  "changed": [
+    "backtrader/analyzer.py",
+    "backtrader/analyzers/annualreturn.py",
+    "backtrader/analyzers/calmar.py",
+    "backtrader/analyzers/leverage.py",
+    "backtrader/analyzers/pyfolio.py",
+    "backtrader/analyzers/sharpe_ratio_stats.py",
+    "backtrader/analyzers/total_value.py",
+    "backtrader/analyzers/transactions.py",
+    "backtrader/analyzers/vwr.py",
+    "backtrader/observers/buysell.py",
+    "tests/iteration78/test_analyzers_iteration78.py",
+    "tests/unit/analyzers/test_analyzer_sharpe_ratio_stats.py",
+    "tests/unit/analyzers/test_analyzer_total_value.py",
+    "tests/unit/analyzers/test_leverage_logreturns_edge_cases.py",
+    "tests/unit/analyzers/test_drawdown_timereturn_calmar_edge_cases.py"
+  ],
+  "tests": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 OPENBLAS_NUM_THREADS=1 conda run --no-capture-output -n base python -m pytest -q tests/iteration78/test_analyzers_iteration78.py",
+      "result": "29 targeted tests included in the combined 201 passed run",
+      "log": "/tmp/iteration78-implementation/analyzers-new.log"
+    },
+    {
+      "command": "13 analyzer and observer test files plus tests/iteration78/test_analyzers_iteration78.py (see log)",
+      "result": "201 passed, 1 warning, after compressed Calmar and inverse currency correction",
+      "log": "/tmp/iteration78-implementation/analyzers-pytest.log"
+    }
+  ],
+  "limitations": [
+    "Calmar uses period-end closes, not intra-period peak/trough; undefined rolling drawdown and invalid values produce NaN.",
+    "Built-in BackBroker assumes undeclared marks and its single-currency ledger share units. Explicit quote currency metadata must match an explicit account currency; absent an FX contract this analyzer does not convert. Inverse notional in other broker types is unavailable (NaN).",
+    "No live, SimNow, Windows, installed-wheel or full-suite acceptance.",
+    "No push or commit made; parent must independently review."
+  ]
+}

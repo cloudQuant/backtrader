@@ -112,6 +112,8 @@ def _build_total_value_analyzer(value):
     analyzer._broker.getvalue.return_value = value
     analyzer.datas = [MagicMock()]
     analyzer.datas[0].datetime.datetime.return_value = "2021-01-01"
+    analyzer.strategy = MagicMock()
+    analyzer.strategy.datetime.datetime.return_value = "2021-01-01"
     return analyzer
 
 

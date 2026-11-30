@@ -17,14 +17,24 @@ Example:
 import math
 
 from ..analyzer import Analyzer
+from ..comminfo import ComminfoFuturesInverse
+from ..brokers.bbroker import BackBroker
 from ..mathsupport import is_finite_real
-from ._strategy_scope import clear_result_gap, notified_cash, notified_value, record_result_gap, scoped_missing_input
+from ._strategy_scope import clear_result_gap, notified_cash, notified_value, record_result_gap, scoped_missing_input, position_value
 
 
 # Ratio of used capital
 class GrossLeverage(Analyzer):
-    """This analyzer calculates the Gross Leverage of the current strategy
-    on a timeframe basis
+    """Absolute marked notional of all positions divided by portfolio NAV.
+
+    Long and short exposures do not cancel. Linear futures use the commission
+    contract multiplier. The built-in BackBroker's inverse model uses fixed
+    quote-currency face and quote-equivalent cash and PnL. Other brokers with
+    inverse contracts lack that currency contract and report NaN. Explicit
+    quote-currency metadata must match an explicit account currency; no FX is
+    inferred. A bound strategy account book without position
+    valuation produces an unavailable (NaN) observation rather than account
+    positions. Zero or unavailable NAV also produces NaN.
 
     Params:
 
@@ -83,10 +93,9 @@ class GrossLeverage(Analyzer):
             shares: Number of fund shares.
         """
         scoped_cash = notified_cash(self.strategy, cash, consumer=self)
-        if not self._fundmode:
-            scoped_value = notified_value(self.strategy, value, fundvalue, consumer=self)
-        else:
-            scoped_value = notified_value(self.strategy, value, fundvalue, fund=True, consumer=self)
+        # Exposure is currency notional, so the denominator must be total NAV
+        # in the same units, not the fund share price.
+        scoped_value = notified_value(self.strategy, value, fundvalue, consumer=self)
         self._cash = scoped_cash
         self._value = scoped_value
 
@@ -94,20 +103,13 @@ class GrossLeverage(Analyzer):
     def next(self):
         """Calculate and record the gross leverage for the current bar.
 
-        Gross leverage is calculated as (value - cash) / value.
-        Returns 0.0 if 100% in cash, 1.0 if fully invested without shorting.
+        Long and short marked notionals are summed without netting.
         """
         # Updates the leverage for "dtkey" (see base class) for each cycle
         # 0.0 if 100% in cash, 1.0 if no short selling and fully invested
         strategy = getattr(self, "strategy", None)
         dt = None
-        data0 = getattr(self, "data0", None)
-        if data0 is not None:
-            try:
-                dt = data0.datetime.datetime()
-            except IndexError:
-                dt = None
-        if dt is None and strategy is not None:
+        if strategy is not None:
             try:
                 dt = strategy.datetime.datetime()
             except IndexError:
@@ -119,17 +121,43 @@ class GrossLeverage(Analyzer):
             self.rets[dt] = float("nan")
             return
         clear_result_gap(self)
+        lev = float("nan")
         try:
-            if is_finite_real(self._value) and self._value != 0.0 and is_finite_real(self._cash):
-                lev = (self._value - self._cash) / self._value
-                if isinstance(lev, complex) or not math.isfinite(lev):
-                    lev = 0.0
-            else:
-                lev = 0.0
-        except (TypeError, ValueError, ZeroDivisionError):
-            lev = 0.0
-
-        if isinstance(lev, complex) or not math.isfinite(lev):
-            lev = 0.0
+            if is_finite_real(self._value) and self._value > 0:
+                broker = strategy.broker
+                exposures = []
+                account_currency = vars(broker).get("account_currency")
+                for data in self.datas:
+                    if vars(strategy).get("account_book") is not None:
+                        # This raises for a nonzero book position until a
+                        # strategy-scoped valuation contract is available.
+                        exposures.append(abs(position_value(strategy, data)))
+                        continue
+                    dual = getattr(broker, "_is_dual_side_mode", lambda: False)()
+                    positions = ([broker.getposition(data, side=side) for side in ("long", "short")]
+                                 if dual else [broker.getposition(data)])
+                    size = sum(abs(position.size) for position in positions)
+                    if size:
+                        price = data.close[0]
+                        comminfo = broker.getcommissioninfo(data)
+                        mult = comminfo.p.mult
+                        if not (is_finite_real(price) and price > 0 and is_finite_real(mult) and mult > 0):
+                            raise ValueError("position notional unavailable")
+                        data_fields = vars(data)
+                        quote_currency = data_fields.get("quote_currency") or data_fields.get("_quote_currency")
+                        if quote_currency is not None and (account_currency is None or quote_currency != account_currency):
+                            raise ValueError("position and account currency are not proven equal")
+                        if isinstance(comminfo, ComminfoFuturesInverse) and type(broker) is not BackBroker:
+                            raise ValueError("inverse settlement currency is unavailable")
+                        # Inverse contracts have a fixed quote-currency face
+                        # value per contract in BackBroker's quote ledger.
+                        notional = mult if isinstance(comminfo, ComminfoFuturesInverse) else price * mult
+                        exposures.append(size * abs(notional))
+                lev = math.fsum(exposures) / self._value
+        except Exception:
+            # A missing mark or unsupported book is not evidence of no risk.
+            record_result_gap(self)
+        if not math.isfinite(lev):
+            record_result_gap(self)
 
         self.rets[dt] = lev

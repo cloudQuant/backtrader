@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-30T08:53:47.902914+00:00",
+  "git_head": "af34ea4769df0bc457351171ade918b9528c35e5",
+  "working_tree_dirty": true,
+  "python": "3.11.8 | packaged by conda-forge | (main, Feb 16 2024, 20:49:36) [Clang 16.0.6 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_contrib2.py tests/functional/strategies/mean_reversion/test_0122_0389_exp_2xma_ichimoku_oscillator.py tests/functional/strategies/trend_following/test_0146_1272_vinini_trend.py tests/functional/strategies/trend_following/test_0150_1288_ma_rounding_channel.py",
+  "exit_code": 0,
+  "result": "17 passed, 1 warning (pytest asyncio configuration unavailable with plugin autoload disabled)",
+  "tests_sha256": {
+    "tests/iteration78/test_contrib2.py": "50ccd8a970cb7a590619183ae3a5eff97ffc3cb20332f915c0c3ca100ff34eb2",
+    "tests/functional/strategies/mean_reversion/test_0122_0389_exp_2xma_ichimoku_oscillator.py": "9d723877ab2bc0ae15722db11298974e05aec599b5c8a7294a70cd907335c591",
+    "tests/functional/strategies/trend_following/test_0146_1272_vinini_trend.py": "fc12d5df4637abf0209b0ee99ff1813070ebee0745aacbe99d204c91468e8321",
+    "tests/functional/strategies/trend_following/test_0150_1288_ma_rounding_channel.py": "2e0e334e7ffbe3d0e24c58afcdd98540a4a1b03e33faac16e7f1d887037d489a"
+  },
+  "interpretation": "Targeted tests only; workspace dirty, not release candidate or unified acceptance."
+}

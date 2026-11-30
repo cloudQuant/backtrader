@@ -149,6 +149,8 @@ def estimated_sharpe_ratio_stdev(returns=None, *, n=None, skew=None, kurtosis=No
     ----------
     returns: `np.array`, pd.Series, pd.DataFrame
         If no `returns` are passed it is mandatory to pass the other four parameters.
+        Missing or non-finite samples are rejected; callers must choose and
+        apply their missing-data policy before comparing strategies.
 
     n: int
         Number of returns samples used for calculating `skew`, `kurtosis` and `sr`.
@@ -189,6 +191,9 @@ def estimated_sharpe_ratio_stdev(returns=None, *, n=None, skew=None, kurtosis=No
     else:
         _returns = returns.copy()
 
+    if _returns is not None and not _is_finite_value(_returns):
+        raise ValueError("estimated_sharpe_ratio_stdev requires finite return samples")
+
     n = _validate_srstdev_params(_returns, n, skew, kurtosis, sr)
 
     if _returns is not None and skew is None:
@@ -210,9 +215,6 @@ def estimated_sharpe_ratio_stdev(returns=None, *, n=None, skew=None, kurtosis=No
 
     if isinstance(returns, pd.DataFrame):
         sr_std = pd.Series(sr_std, index=returns.columns)
-    elif type(sr_std) not in (float, np.float64, pd.DataFrame):
-        sr_std = sr_std.values[0]
-
     return sr_std
 
 
@@ -262,12 +264,15 @@ def probabilistic_sharpe_ratio(returns=None, sr_benchmark=0.0, *, sr=None, sr_st
     if np.any(~np.isfinite(np.asarray(sr_std))) or np.any(np.asarray(sr_std) <= 0):
         raise ValueError("probabilistic_sharpe_ratio requires finite sr_std > 0")
 
-    psr = scipy_stats.norm.cdf((sr - sr_benchmark) / sr_std)
+    standardized = (sr - sr_benchmark) / sr_std
+    psr = scipy_stats.norm.cdf(standardized)
 
     if isinstance(returns, pd.DataFrame):
         psr = pd.Series(psr, index=returns.columns)
-    elif type(psr) not in (float, np.float64):
-        psr = psr.iloc[0] if isinstance(psr, pd.Series) else psr[0]
+    elif isinstance(standardized, pd.Series):
+        psr = pd.Series(psr, index=standardized.index)
+    elif isinstance(standardized, pd.DataFrame):
+        psr = pd.DataFrame(psr, index=standardized.index, columns=standardized.columns)
 
     return psr
 
@@ -337,12 +342,25 @@ def min_track_record_length(
     if np.any(~np.isfinite(np.asarray(sr_std))) or np.any(np.asarray(sr_std) <= 0):
         raise ValueError("min_track_record_length requires finite sr_std > 0")
 
-    min_trl = 1 + (sr_std**2 * (n - 1)) * (scipy_stats.norm.ppf(prob) / (sr - sr_benchmark)) ** 2
+    # The standard error scales as 1/sqrt(N - 1).  Squaring without
+    # checking the sign wrongly makes a below-benchmark Sharpe attainable at
+    # high confidence. N=2 is the smallest valid sample under this model.
+    standardized = (sr - sr_benchmark) / (sr_std * np.sqrt(n - 1))
+    standardized_values = np.asarray(standardized)
+    z = scipy_stats.norm.ppf(prob)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        threshold = 1 + (z / standardized_values) ** 2
+    attained_at_two = scipy_stats.norm.cdf(standardized_values) >= prob
+    min_trl = np.where(attained_at_two, 2.0, np.where((standardized_values > 0) & (z > 0), threshold, np.inf))
 
     if isinstance(returns, pd.DataFrame):
         min_trl = pd.Series(min_trl, index=returns.columns)
-    elif type(min_trl) not in (float, np.float64):
-        min_trl = min_trl.iloc[0] if isinstance(min_trl, pd.Series) else min_trl[0]
+    elif isinstance(standardized, pd.Series):
+        min_trl = pd.Series(min_trl, index=standardized.index)
+    elif isinstance(standardized, pd.DataFrame):
+        min_trl = pd.DataFrame(min_trl, index=standardized.index, columns=standardized.columns)
+    elif np.ndim(min_trl) == 0:
+        min_trl = float(min_trl)
 
     return min_trl
 

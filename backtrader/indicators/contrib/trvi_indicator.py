@@ -63,8 +63,8 @@ class RollingWeightedAverage:
             float: Linear recency-weighted average of buffered values.
         """
         self.values.append(float(value))
-        weights = list(range(len(self.values), 0, -1))
-        return sum(v * w for v, w in zip(self.values, weights)) / sum(weights)
+        weights = range(1, len(self.values) + 1)
+        return sum(v * w for v, w in zip(self.values, weights, strict=True)) / sum(weights)
 
 
 class TRVIIndicator(Indicator):
@@ -86,14 +86,14 @@ class TRVIIndicator(Indicator):
         self._signal_window = deque(maxlen=4)
         self.addminperiod(self.p.period + 8)
 
-    def _volume(self):
+    def _volume(self, ago=0):
         if str(self.p.volume_type).lower() == "real":
             return (
-                float(self.data.openinterest[0])
+                float(self.data.openinterest[ago])
                 if len(self.data.openinterest)
-                else float(self.data.volume[0])
+                else float(self.data.volume[ago])
             )
-        return float(self.data.volume[0])
+        return float(self.data.volume[ago])
 
     def _count_val(
         self,
@@ -120,9 +120,9 @@ class TRVIIndicator(Indicator):
     def next(self):
         """Compute TRVI and smoothed signal for the current bar."""
         volume_now = self._volume()
-        volume_prev1 = float(self.data.volume[-1])
-        volume_prev2 = float(self.data.volume[-2])
-        volume_prev3 = float(self.data.volume[-3])
+        volume_prev1 = self._volume(-1)
+        volume_prev2 = self._volume(-2)
+        volume_prev3 = self._volume(-3)
         num_value = self._count_val(
             float(self.data.close[0]),
             float(self.data.open[0]),

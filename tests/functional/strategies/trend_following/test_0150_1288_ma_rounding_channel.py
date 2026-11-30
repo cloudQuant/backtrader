@@ -484,29 +484,31 @@ def test_150_0150_1288_ma_rounding_channel() -> None:
         _mod.extract_metrics = _orig_extract
         _sys.argv = _saved_argv
 
+    # Iteration 78: indicator contract correction; isolated comparison and
+    # independent numerical checks are in evidence/implementation/contrib2-isolation.
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
     assert metrics.get('bar_num') == 6115, f"bar_num: expected=6115, got={metrics.get('bar_num')!r}"
-    assert metrics.get('buy_count') == 107, f"buy_count: expected=107, got={metrics.get('buy_count')!r}"
-    assert metrics.get('sell_count') == 116, f"sell_count: expected=116, got={metrics.get('sell_count')!r}"
-    assert metrics.get('win_count') == 94, f"win_count: expected=94, got={metrics.get('win_count')!r}"
-    assert metrics.get('loss_count') == 128, f"loss_count: expected=128, got={metrics.get('loss_count')!r}"
-    assert metrics.get('total_trades') == 223, f"total_trades: expected=223, got={metrics.get('total_trades')!r}"
-    assert metrics.get('trade_count') == 222, f"trade_count: expected=222, got={metrics.get('trade_count')!r}"
-    assert metrics.get('won') == 94, f"won: expected=94, got={metrics.get('won')!r}"
-    assert metrics.get('lost') == 128, f"lost: expected=128, got={metrics.get('lost')!r}"
+    assert metrics.get('buy_count') == 108, f"buy_count: expected=108, got={metrics.get('buy_count')!r}"
+    assert metrics.get('sell_count') == 113, f"sell_count: expected=113, got={metrics.get('sell_count')!r}"
+    assert metrics.get('win_count') == 97, f"win_count: expected=97, got={metrics.get('win_count')!r}"
+    assert metrics.get('loss_count') == 123, f"loss_count: expected=123, got={metrics.get('loss_count')!r}"
+    assert metrics.get('total_trades') == 221, f"total_trades: expected=221, got={metrics.get('total_trades')!r}"
+    assert metrics.get('trade_count') == 220, f"trade_count: expected=220, got={metrics.get('trade_count')!r}"
+    assert metrics.get('won') == 97, f"won: expected=97, got={metrics.get('won')!r}"
+    assert metrics.get('lost') == 123, f"lost: expected=123, got={metrics.get('lost')!r}"
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_value'), 1012678.9000000024, tol=1.012679e+00, key='final_value')
-    _close(metrics.get('net_pnl'), 12678.900000002352, tol=1.267890e-02, key='net_pnl')
-    _close(metrics.get('total_return_pct'), 1.267890000000227, tol=1.267890e-06, key='total_return_pct')
-    _close(metrics.get('win_rate'), 42.152466367713004, tol=4.215247e-05, key='win_rate')
-    _close(metrics.get('profit_factor'), 1.4135556120973076, tol=1.413556e-06, key='profit_factor')
-    _close(metrics.get('max_drawdown'), 0.3641715790654927, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('sharpe_ratio'), 11.581826920246428, tol=1.158183e-05, key='sharpe_ratio')
-    _close(metrics.get('annual_return_pct'), 110.84671055711792, tol=1.108467e-04, key='annual_return_pct')
-    _close(metrics.get('sqn'), 1.4542450365519544, tol=1.454245e-06, key='sqn')
+    _close(metrics.get('final_value'), 1014288.6000000031, tol=1.012679e+00, key='final_value')
+    _close(metrics.get('net_pnl'), 14288.60000000312, tol=1.267890e-02, key='net_pnl')
+    _close(metrics.get('total_return_pct'), 1.4288600000003093, tol=1.267890e-06, key='total_return_pct')
+    _close(metrics.get('win_rate'), 43.89140271493213, tol=4.215247e-05, key='win_rate')
+    _close(metrics.get('profit_factor'), 1.5672471784768711, tol=1.413556e-06, key='profit_factor')
+    _close(metrics.get('max_drawdown'), 0.6173028740683463, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('sharpe_ratio'), 13.62791153827907, tol=1.158183e-05, key='sharpe_ratio')
+    _close(metrics.get('annual_return_pct'), 131.63642418780117, tol=1.108467e-04, key='annual_return_pct')
+    _close(metrics.get('sqn'), 1.843573676644995, tol=1.454245e-06, key='sqn')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (
         _total_trades

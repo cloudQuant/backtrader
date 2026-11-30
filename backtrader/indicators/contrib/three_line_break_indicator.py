@@ -22,7 +22,7 @@ class ThreeLineBreakIndicator(Indicator):
     is confirmed by breakouts above the recent highs or below the recent lows.
 
     Output lines:
-    - ``trend``: ``1.0`` for bullish trend, ``0.0`` for bearish trend.
+    - ``trend``: ``0.0`` for bullish trend, ``1.0`` for bearish trend.
     - ``line_high``: current bar high value.
     - ``line_low``: current bar low value.
     """
@@ -137,14 +137,14 @@ class ThreeLineBreakIndicator(Indicator):
         previous_outputs = tuple(line[0] for line in output_lines)
         output_values = (high, low, 0.0 if swing else 1.0)
         try:
-            for line, value in zip(output_lines, output_values):
+            for line, value in zip(output_lines, output_values, strict=True):
                 line[0] = value
         except BaseException:
             # A later line assignment may fail after an earlier output was
             # already written. Invalidate the cache so a retry cannot mistake
             # that partial output for the last successful calculation.
             self._last_calculation_signature = None
-            for line, value in zip(output_lines, previous_outputs):
+            for line, value in zip(output_lines, previous_outputs, strict=True):
                 try:
                     line[0] = value
                 except BaseException:

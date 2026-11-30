@@ -451,6 +451,8 @@ class TimeFrameAnalyzerBase(Analyzer):
         self.timeframe = self.p.timeframe or self.data._timeframe
         # Set compression - use data's compression if not specified
         self.compression = self.p.compression or self.data._compression
+        if self.timeframe == TimeFrame.Ticks and self.compression != 1:
+            raise ValueError("Tick analyzer compression must be 1; resample data for grouped ticks")
         # CRITICAL FIX: Initialize dtcmp with datetime.min to match master branch behavior
         # This ensures first _dt_over() call detects a change and counts correctly
         self.dtcmp, self.dtkey = self._get_dt_cmpkey(datetime.datetime.min)
@@ -549,6 +551,9 @@ class TimeFrameAnalyzerBase(Analyzer):
             # Get last day of each week
             dtkey = datetime.datetime(sunday.year, sunday.month, sunday.day)
         # If trading period is days, calculate specific dtcmp, dtkey
+        elif tf == TimeFrame.Ticks:
+            # Datetime-keyed results combine ticks having the same timestamp.
+            dtcmp = dtkey = dt
         elif tf == TimeFrame.Days:
             dtcmp = dt.year * 10000 + dt.month * 100 + dt.day
             dtkey = datetime.datetime(dt.year, dt.month, dt.day)

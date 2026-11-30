@@ -58,13 +58,23 @@ class KalmanFilterLine(Indicator):
         self.addminperiod(2)
         self._initialized = False
         self._velocity = 0.0
+        self._bar_length = None
+        self._bar_base_velocity = 0.0
+        self._bar_base_initialized = False
         self.sqrt100 = math.sqrt(float(self.p.k) / 100.0)
         self.k100 = float(self.p.k) / 100.0
 
     def next(self):
         """Advance the filter one bar and emit the value and color lines."""
         source_price = indicator_source_price(self.data, 0)
-        if not self._initialized:
+        bar_length = len(self.data)
+        if self._bar_length is not None and bar_length < self._bar_length:
+            raise ValueError("KalmanFilterLine cannot rewind committed state")
+        if bar_length != self._bar_length:
+            self._bar_base_velocity = self._velocity
+            self._bar_base_initialized = self._initialized
+            self._bar_length = bar_length
+        if not self._bar_base_initialized:
             self.lines.value[0] = source_price + float(self.p.price_shift_points)
             self.lines.color[0] = 0
             self._velocity = 0.0
@@ -73,7 +83,7 @@ class KalmanFilterLine(Indicator):
         prev_value = float(self.lines.value[-1]) - float(self.p.price_shift_points)
         distance = source_price - prev_value
         error = prev_value + distance * self.sqrt100
-        self._velocity += distance * self.k100
+        self._velocity = self._bar_base_velocity + distance * self.k100
         filtered = error + self._velocity + float(self.p.price_shift_points)
         self.lines.value[0] = filtered
         self.lines.color[0] = 1 if self._velocity > 0 else 0

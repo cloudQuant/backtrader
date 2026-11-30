@@ -5,6 +5,8 @@ Generated from a single functional strategy module to preserve file-local
 helper functions and constants without cross-test name collisions.
 """
 
+from datetime import time
+
 from backtrader.utils.dateintern import num2date
 
 from .. import Indicator
@@ -33,7 +35,8 @@ class TimeLine(Indicator):
         self.day_close_price_list = []
         self._current_bar_length = None
         self._bar_base_prices = []
-        self._reset_pending = False
+        self._bar_date = None
+        self._bar_is_end = False
 
     def next(self):
         """Calculate the time average price for the current bar.
@@ -56,21 +59,28 @@ class TimeLine(Indicator):
         current_datetime = num2date(self.data.datetime[0])
         current_hour = current_datetime.hour
         current_minute = current_datetime.minute
-        day_end_hour, day_end_minute, _ = self.p.day_end_time
-        reset = current_hour == day_end_hour and current_minute == day_end_minute
-
-        if bar_length != self._current_bar_length or self._reset_pending:
-            base_prices = self.day_close_price_list[:]
-        else:
+        # Sessions use the feed's calendar date. The configured end closes a
+        # session after the current bar, even when more bars arrive that date.
+        # Date changes also start a session when the end bar is absent.
+        end_time = time(*self.p.day_end_time)
+        reset = (current_datetime.hour, current_datetime.minute) == (end_time.hour, end_time.minute)
+        if current_datetime.date() != self._bar_date:
+            base_prices = []
+        elif bar_length == self._current_bar_length:
             base_prices = self._bar_base_prices
+        elif self._bar_is_end:
+            base_prices = []
+        else:
+            base_prices = self.day_close_price_list[:]
         prices = base_prices + [close]
         average = sum(prices) / len(prices)
 
         self.lines.day_avg_price[0] = average
-        self.day_close_price_list = [] if reset else prices
+        self.day_close_price_list = prices
         self._current_bar_length = bar_length
         self._bar_base_prices = base_prices
-        self._reset_pending = reset
+        self._bar_is_end = reset
+        self._bar_date = current_datetime.date()
         self.current_datetime = current_datetime
         self.current_hour = current_hour
         self.current_minute = current_minute

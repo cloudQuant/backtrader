@@ -104,7 +104,7 @@ class BuySell(Observer):
         else:
             curbuylen = self.curbuylen
         # Current total price
-        buyops = curbuy + math.fsum(buy)
+        buyops = curbuy * curbuylen + math.fsum(buy)
         # Current total order count
         buylen = curbuylen + len(buy)
         # Calculate average price
@@ -128,7 +128,7 @@ class BuySell(Observer):
         else:
             curselllen = self.curselllen
 
-        sellops = cursell + math.fsum(sell)
+        sellops = cursell * curselllen + math.fsum(sell)
         selllen = curselllen + len(sell)
 
         value = sellops / float(selllen or "NaN")

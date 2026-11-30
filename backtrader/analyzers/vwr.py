@@ -127,7 +127,8 @@ class VWR(TimeFrameAnalyzerBase):
         # Use OwnerContext so child analyzer can find this as its parent
         with OwnerContext.set_owner(self):
             self._returns = Returns(
-                timeframe=self.p.timeframe, compression=self.p.compression, tann=self.p.tann
+                timeframe=self.p.timeframe, compression=self.p.compression, tann=self.p.tann,
+                fund=self.p.fund,
             )
 
     # Start

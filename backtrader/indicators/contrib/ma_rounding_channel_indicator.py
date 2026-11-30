@@ -5,6 +5,8 @@ Generated from a single functional strategy module to preserve file-local
 helper functions and constants without cross-test name collisions.
 """
 
+import math
+
 from .. import (
     ATR,
     EMA,
@@ -71,6 +73,7 @@ class MARoundingChannelIndicator(Indicator):
         ("xphase", 15),
         ("ipc", "price_close"),
         ("ma_round", 500),
+        ("point", None),
         ("atr_period", 12),
         ("atr_factor", 1.0),
         ("chan_continuity", False),
@@ -83,6 +86,12 @@ class MARoundingChannelIndicator(Indicator):
         self.ma = ma_cls(price_line, period=self.p.xlength)
         self.atr = ATR(self.data, period=self.p.atr_period)
         self._ma_ro = None
+        if self.p.point is not None and (
+            not math.isfinite(float(self.p.point)) or float(self.p.point) <= 0
+        ):
+            raise ValueError("point must be a finite positive price unit")
+        if not math.isfinite(float(self.p.ma_round)) or float(self.p.ma_round) < 0:
+            raise ValueError("ma_round must be finite and nonnegative")
         self._prev_ma = None
         self._prev_dir = 0
         self._prev_range = 0.0
@@ -95,15 +104,11 @@ class MARoundingChannelIndicator(Indicator):
     def next(self):
         """Update channel base/upper/lower values from latest MA and ATR context."""
         if self._ma_ro is None:
-            self._ma_ro = (
-                float(self.data.close[0]) * 0.0 + self.data._dataname["close"].iloc[0] * 0.0
-                if False
-                else None
-            )
-        ma_ro = float(getattr(self.data, "_compression", 0) or 0)
-        if not ma_ro:
-            point = 0.01 if abs(float(self.data.close[0])) >= 1 else 0.0001
-            ma_ro = point * float(self.p.ma_round)
+            point = self.p.point
+            if point is None:
+                point = 0.01 if abs(float(self.data.close[0])) >= 1 else 0.0001
+            self._ma_ro = float(point) * float(self.p.ma_round)
+        ma_ro = self._ma_ro
         mov_ave0 = float(self.ma[0])
         if self._prev_ma is None:
             self._prev_ma = mov_ave0

@@ -19,6 +19,7 @@ import collections
 from ..analyzer import Analyzer
 from ..order import Order
 from ..position import Position
+from ..utils.date import num2date
 
 
 # Transactions
@@ -44,6 +45,10 @@ class Transactions(Analyzer):
 
           'Date', 'amount', 'price', 'sid', 'symbol', 'value'
 
+      - ``mode`` (default: ``'net'``) preserves the historical per-bar net
+        position view, which can omit a round trip. ``'fills'`` records each
+        execution bit, including partial executions, at its execution time.
+
     Methods:
 
       - Get_analysis
@@ -55,6 +60,7 @@ class Transactions(Analyzer):
     # Parameters
     params = (
         ("headers", False),
+        ("mode", "net"),
         ("_pfheaders", ("date", "amount", "price", "sid", "symbol", "value")),
     )
 
@@ -78,6 +84,8 @@ class Transactions(Analyzer):
         for each data feed.
         """
         super().start()
+        if self.p.mode not in ("net", "fills"):
+            raise ValueError("Transactions mode must be 'net' or 'fills'")
         # If headers is True, initialize rets
         if self.p.headers:
             self.rets[self.p._pfheaders[0]] = [list(self.p._pfheaders[1:])]
@@ -106,14 +114,22 @@ class Transactions(Analyzer):
         if order.status not in [Order.Partial, Order.Completed]:
             return  # It's not an execution
         # Get position of the data that generated the order
-        pos = self._positions[order.data._name]
+        pos = self._positions[order.data._name] if self.p.mode == "net" else None
         # Loop
         for exbit in order.executed.iterpending():
             # If execution info is None, break
             if exbit is None:
                 break  # end of pending reached
             # Update position information
-            pos.update(exbit.size, exbit.price)
+            if self.p.mode == "net":
+                pos.update(exbit.size, exbit.price)
+            else:
+                sid = next(i for i, data in enumerate(self.datas) if data is order.data)
+                name = order.data._name
+                dt = num2date(exbit.dt)
+                self.rets.setdefault(dt, []).append(
+                    [exbit.size, exbit.price, sid, name, -exbit.size * exbit.price]
+                )
 
     # Called once per bar
     def next(self):
@@ -124,6 +140,8 @@ class Transactions(Analyzer):
         """
         # super(Transactions, self).next()  # let dtkey update
         # Entries
+        if self.p.mode == "fills":
+            return
         entries = []
         # For index and data names
         for i, dname in self._idnames:

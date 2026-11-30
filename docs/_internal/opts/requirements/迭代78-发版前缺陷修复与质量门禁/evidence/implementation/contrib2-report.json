@@ -1,0 +1,51 @@
+{
+  "group": "contrib2",
+  "findings": {
+    "F78-57": "TimeLine resets at calendar date or configured end-bar boundary; same-bar updates recomputed from preceding bars",
+    "F78-58": "Vinin MA fan score smoothed by configured SMA/EMA/SMMA/WMA, complete-window seeds and restart after nonfinite input",
+    "F78-59": "Kalman saves velocity from before each bar; repeated bar recalculates from snapshot; rewind rejected",
+    "F78-60": "CandleStop validates window/shift and waits for complete shifted windows",
+    "F78-62": "Coppock ROC explicitly yields NaN for zero history; recursive EMA/SMMA re-seeds after finite window",
+    "F78-63": "TRVI weighted average weights 1..n oldest to newest",
+    "F78-64": "TRVI selects same volume source for every lookback",
+    "F78-65": "XMA warms internal raw midpoint window during prenext",
+    "F78-66": "MA rounding uses explicit point or first-bar price heuristic, independent of compression",
+    "F78-67": "F2aAO preserves trend across once segments"
+  },
+  "changed_paths": [
+    "backtrader/indicators/contrib/time_line.py",
+    "backtrader/indicators/contrib/vinin_i_trend_indicator.py",
+    "backtrader/indicators/contrib/kalman_filter_line.py",
+    "backtrader/indicators/contrib/candle_stop_color.py",
+    "backtrader/indicators/contrib/color_coppock_indicator.py",
+    "backtrader/indicators/contrib/trvi_indicator.py",
+    "backtrader/indicators/contrib/xma_ichimoku.py",
+    "backtrader/indicators/contrib/ma_rounding_channel_indicator.py",
+    "backtrader/indicators/contrib/f2a_ao_indicator.py",
+    "tests/iteration78/test_contrib2.py"
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_contrib2.py",
+      "result": "13 passed, 1 pytest asyncio configuration warning",
+      "log": "/tmp/iteration78-implementation/contrib2-tests.log"
+    },
+    {
+      "command": "pytest targeted XMA, Vinin, MA rounding, F2a strategy tests",
+      "result": "1 passed, 3 failed: old fixed metrics XMA win_count 9→5, Vinin buy_count 54→57, MA rounding buy_count 107→108; attribution requires isolated baseline and cross-worker interaction analysis; no baselines modified",
+      "log": "/tmp/iteration78-implementation/contrib2-strategy.log"
+    },
+    {
+      "command": "pytest targeted Kalman, Kalman candle, Coppock strategies",
+      "result": "3 passed",
+      "log": "/tmp/iteration78-implementation/contrib2-strategy2.log"
+    }
+  ],
+  "limitations": [
+    "Changed strategy signals/metrics require independent baseline assessment; full strategy suite not run",
+    "TimeLine uses feed calendar dates and configured minute, not exchange trading day for overnight sessions",
+    "Price point fallback remains an explicit heuristic unless caller provides point",
+    "Calendar gaps, lifecycle rewind and nested indicator modes have only targeted synthetic coverage",
+    "Strategy smoke checks ran while other workers modified the shared checkout; candidate was not frozen"
+  ]
+}

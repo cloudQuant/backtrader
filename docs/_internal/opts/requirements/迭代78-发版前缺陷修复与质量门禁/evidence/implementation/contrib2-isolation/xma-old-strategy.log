@@ -1,0 +1,86 @@
+Data file:  /Users/yunjinqi/Documents/new_projects/backtrader/tests/datas/XAUUSD_M15.csv
+Signal timeframe:  H4
+Backtest period:  2025-12-03 01:15:00 ~ 2026-03-10 09:00:00
+Initial cash:  1000000.00
+--------------------------------------------------
+[2025-12-26 12:00] OPEN LONG color_new=4.0 color_old=3.0
+[2025-12-26 16:00] CLOSE LONG by oscillator reversal
+[2025-12-27 00:00] OPEN LONG color_new=4.0 color_old=3.0
+[2025-12-29 02:15] CLOSE LONG by SL stop=4523.32000
+[2025-12-29 04:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2025-12-29 04:15] CLOSE SHORT by SL stop=4507.15000
+[2025-12-29 12:00] OPEN LONG color_new=4.0 color_old=3.0
+[2025-12-29 12:45] CLOSE LONG by SL stop=4462.09000
+[2025-12-29 16:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2025-12-29 16:15] CLOSE SHORT by TP target=4401.49000
+[2025-12-31 16:00] OPEN LONG color_new=1.0 color_old=0.0
+[2025-12-31 16:15] CLOSE LONG by SL stop=4335.87000
+[2026-01-07 04:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-01-07 04:15] CLOSE SHORT by SL stop=4475.50000
+[2026-01-07 08:00] OPEN LONG color_new=4.0 color_old=3.0
+[2026-01-07 08:45] CLOSE LONG by SL stop=4444.33000
+[2026-01-07 16:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-01-07 17:15] CLOSE SHORT by TP target=4432.89000
+[2026-01-09 20:00] OPEN LONG color_new=4.0 color_old=3.0
+[2026-01-09 20:45] CLOSE LONG by TP target=4504.47000
+[2026-01-12 04:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-01-12 05:00] CLOSE SHORT by SL stop=4580.15000
+[2026-01-12 08:00] OPEN LONG color_new=4.0 color_old=3.0
+[2026-01-12 08:30] CLOSE LONG by SL stop=4570.84000
+[2026-01-13 04:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-01-13 04:15] CLOSE SHORT by SL stop=4587.90000
+[2026-01-13 08:00] OPEN LONG color_new=4.0 color_old=3.0
+[2026-01-13 08:45] CLOSE LONG by SL stop=4582.01000
+[2026-01-13 12:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-01-13 15:15] CLOSE SHORT by SL stop=4596.15000
+[2026-01-13 16:00] OPEN LONG color_new=4.0 color_old=3.0
+[2026-01-13 17:00] CLOSE LONG by TP target=4631.49000
+[2026-01-14 04:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-01-14 06:00] CLOSE SHORT by SL stop=4629.16000
+[2026-01-19 04:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-01-19 08:00] CLOSE LONG by oscillator reversal
+[2026-01-20 12:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-01-20 16:00] CLOSE SHORT by oscillator reversal
+[2026-01-21 08:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-01-21 08:30] CLOSE SHORT by SL stop=4879.91000
+[2026-01-31 00:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-02-02 01:15] CLOSE LONG by SL stop=4884.47000
+[2026-02-07 00:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-02-09 01:15] CLOSE SHORT by SL stop=4974.88000
+[2026-02-10 20:00] OPEN LONG color_new=4.0 color_old=3.0
+[2026-02-10 20:15] CLOSE LONG by SL stop=5016.24000
+[2026-02-11 08:00] OPEN SHORT color_new=3.0 color_old=4.0
+[2026-02-11 09:00] CLOSE SHORT by SL stop=5062.75000
+[2026-02-16 04:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-02-16 04:30] CLOSE LONG by SL stop=5018.92000
+[2026-02-16 12:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-02-16 14:30] CLOSE SHORT by TP target=4993.54000
+[2026-02-16 16:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-02-16 16:45] CLOSE LONG by SL stop=4987.36000
+[2026-02-16 20:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-02-16 21:30] CLOSE SHORT by oscillator reversal
+[2026-02-17 12:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-02-17 13:00] CLOSE LONG by SL stop=4916.04000
+[2026-02-17 16:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-02-17 16:15] CLOSE SHORT by SL stop=4880.81000
+[2026-02-18 08:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-02-18 10:30] CLOSE LONG by SL stop=4923.40000
+[2026-02-19 04:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-02-19 06:00] CLOSE SHORT by SL stop=4983.17000
+[2026-02-20 00:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-02-20 02:00] CLOSE LONG by SL stop=4986.42000
+[2026-02-23 12:00] OPEN SHORT color_new=0.0 color_old=1.0
+[2026-02-23 13:00] CLOSE SHORT by SL stop=5159.56000
+[2026-03-04 00:00] OPEN LONG color_new=1.0 color_old=0.0
+[2026-03-04 01:15] CLOSE LONG by TP target=5107.98000
+========== Exp_2XMA_Ichimoku_Oscillator Strategy Finished ==========
+  Buy orders: 18
+  Sell orders: 17
+  Total trades: 35
+  Winning trades: 9
+  Losing trades: 26
+  Win rate: 25.7%
+  Final equity: 998804.60
+===========================================================
+
+Final equity: 998804.60

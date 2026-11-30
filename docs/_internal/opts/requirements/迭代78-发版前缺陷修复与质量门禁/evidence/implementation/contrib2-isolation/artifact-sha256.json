@@ -1,0 +1,21 @@
+{
+  "README.md": "4299023761f62e28b44ae0de901034fb0fedf0b828d07e66a668a4ea6078d3b3",
+  "baseline-regression.json": "f3a88c63084016fd5f9bcc1ece713d50ee56d68bc1219edf9b836ea2035fd206",
+  "baseline-regression.log": "f46c85162d1e54b8169b62a41852902c2b3aa67012d8c259a504109fb4f61c9f",
+  "build_snapshot.py": "086d168338066bd00d0cede1d9a2a3a725a6fc9d372c23eafd0cc93baf3e3c86",
+  "comparison-summary.json": "f1f211b21d6bba9faae88410ca4e16e60503450fad7282331543bec4fd426bc3",
+  "manifest.json": "c445c27a4e2decae39d2a8a1f949efa0d15ff9e7619b440a77bdd5c3d122d14b",
+  "round-new-result.json": "0a7939feca5c003b6f033ab239a63f07848938f3417d9130508d311a8fad3c7d",
+  "round-new-strategy.log": "ecc1e864f16fc75e3d62e4a934ab4040838c350a7a44e3fe71906c4260882c8b",
+  "round-old-result.json": "1efa66e024a56ba24789520f450b69fd7253636e0b500c1588ccdfbcb42ff0a4",
+  "round-old-strategy.log": "bb20c7cecd6c8f3bebe5cd6bccc8cf00509c2e3d5dd1162d4eef32b7347d01ea",
+  "run_case.py": "a2b77547098068463015a8a0a9bd1e6357d2be42a826ea6dd4796aecdb1839b9",
+  "vinin-new-result.json": "141fc715746baddd567c9ea6fa987676f65e254f7594ca1769fc0688dd8311f6",
+  "vinin-new-strategy.log": "8c002ff7b2580194d76a5b786968135164c14bb2f63a3f8b6c3c52ee4faae53a",
+  "vinin-old-result.json": "06ed0bcee40917c2b5ac1fe5152fb358bad9a9212ffa43f125f2a24cccebff19",
+  "vinin-old-strategy.log": "2d2d4ecc6b058e76ddf0edf622ccf213e7663ab2c66def6dbf069643013ec4de",
+  "xma-new-result.json": "596623d48b4716e30be2cd7f71834d817bd96774d2f34f908a17e2872a5c2f71",
+  "xma-new-strategy.log": "c0601963fdb244e49c2b4077c2447e38a5a9abeee694b67c124345eefc550259",
+  "xma-old-result.json": "7632ba46d79476259a9445a44e354a1e16936f3a9e42596e813da10e09427e09",
+  "xma-old-strategy.log": "f73bf055e9c32c050ef249d55f9892b6a05f83a6d6d3ebcb5a1c60c99f938c9d"
+}

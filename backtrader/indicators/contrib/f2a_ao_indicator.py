@@ -89,7 +89,7 @@ class F2aAOIndicator(Indicator):
         low = self.data.low.array
         buy = self.lines.buy.array
         sell = self.lines.sell.array
-        trend = 0
+        trend = self._trend
         for i in range(start, end):
             buy[i] = 0.0
             sell[i] = 0.0

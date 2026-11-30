@@ -149,7 +149,7 @@ class PyFolio(Analyzer):
         with OwnerContext.set_owner(self):
             self._returns = TimeReturn(**dtfcomp)
             self._positions = PositionsValue(headers=True, cash=True)
-            self._transactions = Transactions(headers=True)
+            self._transactions = Transactions(headers=True, mode="fills")
             self._gross_lev = GrossLeverage()
 
     # When stopping, get several analysis results

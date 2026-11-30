@@ -557,21 +557,23 @@ def test_122_0122_0389_exp_2xma_ichimoku_oscillator() -> None:
         _mod.extract_metrics = _orig_extract
         _sys.argv = _saved_argv
 
+    # Iteration 78: indicator contract correction; isolated comparison and
+    # independent numerical checks are in evidence/implementation/contrib2-isolation.
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
-    assert metrics.get('win_count') == 9, f"win_count: expected=9, got={metrics.get('win_count')!r}"
-    assert metrics.get('loss_count') == 26, f"loss_count: expected=26, got={metrics.get('loss_count')!r}"
-    assert metrics.get('total_trades') == 35, f"total_trades: expected=35, got={metrics.get('total_trades')!r}"
+    assert metrics.get('win_count') == 5, f"win_count: expected=5, got={metrics.get('win_count')!r}"
+    assert metrics.get('loss_count') == 15, f"loss_count: expected=15, got={metrics.get('loss_count')!r}"
+    assert metrics.get('total_trades') == 20, f"total_trades: expected=20, got={metrics.get('total_trades')!r}"
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_value'), 998804.6000000007, tol=9.988046e-01, key='final_value')
-    _close(metrics.get('net_pnl'), -1195.3999999993248, tol=1.195400e-03, key='net_pnl')
-    _close(metrics.get('max_drawdown'), 0.18388611796259643, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('win_rate'), 25.71428571428571, tol=2.571429e-05, key='win_rate')
-    _close(metrics.get('sharpe_ratio'), -10.877310344689871, tol=1.087731e-05, key='sharpe_ratio')
-    _close(metrics.get('sqn'), -1.4199352059009243, tol=1.419935e-06, key='sqn')
-    _close(metrics.get('total_return_pct'), -0.11961150604916355, tol=1.000000e-06, key='total_return_pct')
-    _close(metrics.get('annual_return_pct'), -23.669471810039006, tol=2.366947e-05, key='annual_return_pct')
+    _close(metrics.get('final_value'), 999115.1000000001, tol=9.988046e-01, key='final_value')
+    _close(metrics.get('net_pnl'), -884.8999999999069, tol=1.195400e-03, key='net_pnl')
+    _close(metrics.get('max_drawdown'), 0.15919457103126894, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('win_rate'), 25.0, tol=2.571429e-05, key='win_rate')
+    _close(metrics.get('sharpe_ratio'), -9.509797739692944, tol=1.087731e-05, key='sharpe_ratio')
+    _close(metrics.get('sqn'), -1.3474152568336852, tol=1.419935e-06, key='sqn')
+    _close(metrics.get('total_return_pct'), -0.08852917551313162, tol=1.000000e-06, key='total_return_pct')
+    _close(metrics.get('annual_return_pct'), -18.11952022427226, tol=2.366947e-05, key='annual_return_pct')
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (

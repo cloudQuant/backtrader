@@ -23,12 +23,28 @@ class CandleStopColor(Indicator):
         ("dn_trail_shift", 5),
     )
 
+    def __init__(self):
+        for name in ("up_trail_periods", "dn_trail_periods"):
+            value = getattr(self.p, name)
+            if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+                raise ValueError(f"{name} must be a positive integer")
+        for name in ("up_trail_shift", "dn_trail_shift"):
+            value = getattr(self.p, name)
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
+        self.addminperiod(
+            max(
+                self.p.up_trail_shift + self.p.up_trail_periods,
+                self.p.dn_trail_shift + self.p.dn_trail_periods,
+            )
+        )
+
     def next(self):
         """Compute trailing high/low range and set color index based on close position."""
         hh_indices = range(self.p.up_trail_shift, self.p.up_trail_shift + self.p.up_trail_periods)
         ll_indices = range(self.p.dn_trail_shift, self.p.dn_trail_shift + self.p.dn_trail_periods)
-        highs = [float(self.data.high[-idx]) for idx in hh_indices if len(self.data) > idx]
-        lows = [float(self.data.low[-idx]) for idx in ll_indices if len(self.data) > idx]
+        highs = [float(self.data.high[-idx]) for idx in hh_indices]
+        lows = [float(self.data.low[-idx]) for idx in ll_indices]
         if not highs or not lows:
             self.lines.color_idx[0] = 4.0
             return

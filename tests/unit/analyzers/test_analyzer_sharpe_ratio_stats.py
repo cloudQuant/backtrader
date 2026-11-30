@@ -407,8 +407,8 @@ def test_expected_maximum_sr_requires_trials_returns_or_std_for_multiple_trials(
         expected_maximum_sr(independent_trials=2)
 
 
-def test_probabilistic_sharpe_ratio_single_value_series_uses_position_not_label():
-    """Test that probabilistic_sharpe_ratio uses Series position, not label index."""
+def test_probabilistic_sharpe_ratio_single_value_series_preserves_label():
+    """A one-element vector remains a labeled vector."""
     from backtrader.analyzers.sharpe_ratio_stats import probabilistic_sharpe_ratio
 
     result = probabilistic_sharpe_ratio(
@@ -417,8 +417,9 @@ def test_probabilistic_sharpe_ratio_single_value_series_uses_position_not_label(
         sr_std=pd.Series([0.5], index=["only"]),
     )
 
-    assert isinstance(result, (float, int, np.floating))
-    assert math.isfinite(result)
+    assert isinstance(result, pd.Series)
+    assert list(result.index) == ["only"]
+    assert result.loc["only"] == pytest.approx(0.9986501019683699)
 
 
 @pytest.mark.parametrize(
@@ -463,8 +464,8 @@ def test_probabilistic_sharpe_ratio_requires_finite_benchmark(sr_benchmark):
         probabilistic_sharpe_ratio(returns=None, sr=1.5, sr_std=0.5, sr_benchmark=sr_benchmark)
 
 
-def test_min_track_record_length_single_value_series_uses_position_not_label():
-    """Test that min_track_record_length uses Series position, not label index."""
+def test_min_track_record_length_single_value_series_preserves_label():
+    """A one-element vector remains a labeled vector."""
     from backtrader.analyzers.sharpe_ratio_stats import min_track_record_length
 
     result = min_track_record_length(
@@ -474,8 +475,9 @@ def test_min_track_record_length_single_value_series_uses_position_not_label():
         sr_std=pd.Series([0.5], index=["only"]),
     )
 
-    assert isinstance(result, (float, int, np.floating))
-    assert math.isfinite(result)
+    assert isinstance(result, pd.Series)
+    assert list(result.index) == ["only"]
+    assert result.loc["only"] == pytest.approx(3.705543454095413)
 
 
 @pytest.mark.parametrize(

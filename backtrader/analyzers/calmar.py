@@ -15,6 +15,8 @@ Example:
 """
 
 import collections
+import calendar
+import datetime
 import math
 
 from ..analyzer import TimeFrameAnalyzerBase
@@ -58,6 +60,16 @@ class Calmar(TimeFrameAnalyzerBase):
 
         Set it to ``True`` or ``False`` for a specific behavior
 
+      - ``tann``: actual compressed periods per year, required for sub-day
+        or custom periods. Defaults to 252 daily, 52 weekly, 12 monthly,
+        and 1 yearly, divided by the requested compression.
+
+    The ratio uses the most recent ``period`` completed period returns and
+    their rolling period-close maximum drawdown, including the opening value. Until the
+    window is complete, or if its drawdown is zero, the ratio is NaN.
+    Compressed calendar buckets are anchored at Gregorian year 1; weeks begin
+    on Monday. An explicit ``tann`` is not divided by compression.
+
     See also:
 
       - https://en.wikipedia.org/wiki/Calmar_ratio
@@ -82,6 +94,7 @@ class Calmar(TimeFrameAnalyzerBase):
         ("timeframe", TimeFrame.Months),  # default in calmar
         ("period", 36),
         ("fund", None),
+        ("tann", None),
     )
 
     # Calculate max drawdown
@@ -101,7 +114,8 @@ class Calmar(TimeFrameAnalyzerBase):
         self._mdd = None
         # Use OwnerContext so child analyzer can find this as its parent
         with OwnerContext.set_owner(self):
-            self._maxdd = TimeDrawDown(timeframe=self.p.timeframe, compression=self.p.compression)
+            self._maxdd = TimeDrawDown(timeframe=self.p.timeframe, compression=self.p.compression,
+                                       fund=self.p.fund)
 
     # Start
     def start(self):
@@ -111,9 +125,23 @@ class Calmar(TimeFrameAnalyzerBase):
         and fund mode.
         """
         # Max drawdown rate
-        self._mdd = float("-inf")
-        # Double-ended queue, saves period values, default is 36
-        self._values = collections.deque([float("Nan")] * self.p.period, maxlen=self.p.period)
+        if not isinstance(self.p.period, int) or self.p.period <= 0:
+            raise ValueError("Calmar period must be a positive integer")
+        if self.p.tann is not None:
+            self._annual_periods = self.p.tann
+        else:
+            base_periods = {
+                TimeFrame.Days: 252.0, TimeFrame.Weeks: 52.0,
+                TimeFrame.Months: 12.0, TimeFrame.Years: 1.0,
+            }.get(self.timeframe)
+            self._annual_periods = (base_periods / self.compression
+                                    if base_periods is not None else None)
+        if (self._annual_periods is None or not math.isfinite(self._annual_periods)
+                or self._annual_periods <= 0):
+            raise ValueError("Calmar requires positive tann for this timeframe")
+        self._values = collections.deque(maxlen=self.p.period + 1)
+        self._current_value = None
+        self._current_key = None
         # fundmode
         if self.p.fund is None:
             self._fundmode = self.strategy.broker.fundmode
@@ -126,46 +154,64 @@ class Calmar(TimeFrameAnalyzerBase):
             self._values.append(portfolio_observation(self.strategy, fund=True, consumer=self))
 
     def on_dt_over(self):
-        """Calculate Calmar ratio when timeframe period ends.
+        """Finish the preceding period before sampling the new one."""
+        if self._current_key is not None:
+            self._finish_period()
+        self._current_key = self.dtkey
 
-        Updates maximum drawdown and calculates Calmar ratio as
-        annualized return divided by maximum drawdown.
-        """
-        # Max drawdown rate
-        self._mdd = max(self._mdd, self._maxdd.maxdd)
-        # Add value to self._values
-        if not self._fundmode:
-            self._values.append(portfolio_observation(self.strategy, consumer=self))
-        else:
-            self._values.append(portfolio_observation(self.strategy, fund=True, consumer=self))
-        if scoped_missing_input(self.strategy, self._values[-1], self._values[0], self._maxdd.maxdd):
+    def _get_dt_cmpkey(self, dt, tf=None):
+        """Group calendar timeframes by compression, unlike the base helper."""
+        tf = self.timeframe if tf is None else tf
+        compression = self.compression
+        if isinstance(compression, bool) or not isinstance(compression, int) or compression < 1:
+            raise ValueError("Calmar compression must be a positive integer")
+        if tf == TimeFrame.Years:
+            group = (dt.year - 1) // compression
+            year = min((group + 1) * compression, 9999)
+            return group, datetime.date(year, 12, 31)
+        if tf == TimeFrame.Months:
+            group = ((dt.year - 1) * 12 + dt.month - 1) // compression
+            last_month = min((group + 1) * compression - 1, 9999 * 12 - 1)
+            year, month = divmod(last_month, 12)
+            year, month = year + 1, month + 1
+            return group, datetime.datetime(year, month, calendar.monthrange(year, month)[1])
+        if tf in (TimeFrame.Weeks, TimeFrame.Days):
+            # Gregorian ordinal 1 is a Monday, so weeks are Monday-Sunday.
+            span = compression * (7 if tf == TimeFrame.Weeks else 1)
+            group = (dt.toordinal() - 1) // span
+            end = min((group + 1) * span, datetime.date.max.toordinal())
+            return group, datetime.datetime.combine(datetime.date.fromordinal(end), datetime.time())
+        return super()._get_dt_cmpkey(dt, tf)
+
+    def next(self):
+        self._current_value = portfolio_observation(
+            self.strategy, fund=self._fundmode, consumer=self
+        )
+
+    def _finish_period(self):
+        self._values.append(self._current_value)
+        self.calmar = float("nan")
+        values = list(self._values)
+        try:
+            if len(values) == self.p.period + 1 and all(math.isfinite(v) and v > 0 for v in values):
+                peak = values[0]
+                drawdown = 0.0
+                for value in values:
+                    peak = max(peak, value)
+                    drawdown = max(drawdown, 1.0 - value / peak)
+                if drawdown:
+                    annual_return = (values[-1] / values[0]) ** (self._annual_periods / self.p.period) - 1.0
+                    self.calmar = annual_return / drawdown
+        except (TypeError, ValueError, OverflowError, ZeroDivisionError):
+            pass
+        if scoped_missing_input(self.strategy, *values):
             record_result_gap(self)
-            self.calmar = float("nan")
-            self.rets[self.dtkey] = self.calmar
-            return
-        # Calculate average monthly return by default
-        try:
-            ratio = self._values[-1] / self._values[0]
-            if isinstance(ratio, complex) or not math.isfinite(ratio) or ratio <= 0:
-                raise ValueError(f"invalid calmar ratio input: {ratio}")
-            rann = math.log(ratio) / len(self._values)
-            if not math.isfinite(rann):
-                raise ValueError(f"invalid calmar annualized return: {rann}")
-        except (ZeroDivisionError, TypeError, ValueError):
-            rann = 0.0
-        # Calculate Calmar indicator
-        try:
-            self.calmar = calmar = rann / (self._mdd or float("Inf"))
-        except (ZeroDivisionError, TypeError, ValueError):
-            self.calmar = calmar = 0.0
-        if isinstance(calmar, complex) or not math.isfinite(calmar):
-            self.calmar = calmar = 0.0
-        # Save result
-        self.rets[self.dtkey] = calmar
+        self.rets[self._current_key] = self.calmar
 
     def stop(self):
         """Finalize the analysis when backtest ends.
 
         Triggers one final Calmar ratio calculation.
         """
-        self.on_dt_over()  # update last values
+        if self._current_key is not None:
+            self._finish_period()

@@ -1,0 +1,441 @@
+{
+  "reference_commit": "0dbf0f86b",
+  "workspace_head_now": "af34ea4769df0bc457351171ade918b9528c35e5",
+  "snapshot_manifest_sha256": "c445c27a4e2decae39d2a8a1f949efa0d15ff9e7619b440a77bdd5c3d122d14b",
+  "method": "one matching source snapshot; old differs by replacing only target file with reference commit version; same input and strategy hashes; runonce=True; trace indicator values and buy/sell counts/positions",
+  "cases": {
+    "xma": {
+      "old_path": "/tmp/iteration78-implementation/contrib2-isolation/old_xma/backtrader/__init__.py",
+      "new_path": "/tmp/iteration78-implementation/contrib2-isolation/new/backtrader/__init__.py",
+      "strategy_sha256": "e823dff9438c740edaf2344bfc62833bc3979d41bb0d973af62c8dd767bf332b",
+      "input_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "isolated_new_target_sha256": "87f2cf93a208706bc50c3194954838f9d20a6f2ca863a991d9a34da72f884363",
+      "workspace_target_sha256_now": "87f2cf93a208706bc50c3194954838f9d20a6f2ca863a991d9a34da72f884363",
+      "indicator_difference_count": 1193,
+      "indicator_first_difference": {
+        "index": 0,
+        "old": [
+          "2025-12-24T16:00:00",
+          -8150.21999999999,
+          2.0,
+          0,
+          0,
+          0
+        ],
+        "new": [
+          "2025-12-24T16:00:00",
+          10049.336249999851,
+          2.0,
+          0,
+          0,
+          0
+        ]
+      },
+      "indicator_last_difference": {
+        "index": 1192,
+        "old": [
+          "2026-01-14T19:45:00",
+          -7101.860000000033,
+          3.0,
+          9,
+          8,
+          0.0
+        ],
+        "new": [
+          "2026-01-14T19:45:00",
+          8111.983749999763,
+          0.0,
+          1,
+          1,
+          0.0
+        ]
+      },
+      "old_independent_first": {
+        "time": "2025-12-24T16:00:00",
+        "feed_length": 94,
+        "xma1": 4396.7828,
+        "xma2": 4296.2894375,
+        "expected_line": 10049.336250000033,
+        "observed_line": -8150.21999999999,
+        "observed_xma1": 4396.7828,
+        "observed_xma2": 4478.285
+      },
+      "new_independent_first": {
+        "time": "2025-12-24T16:00:00",
+        "feed_length": 94,
+        "xma1": 4396.7828,
+        "xma2": 4296.2894375,
+        "expected_line": 10049.336250000033,
+        "observed_line": 10049.336249999851,
+        "observed_xma1": 4396.7828,
+        "observed_xma2": 4296.289437500001
+      },
+      "old_position_or_order_counter_changes": 71,
+      "new_position_or_order_counter_changes": 41,
+      "metrics_diff": {
+        "annual_return_pct": [
+          -23.669471810039006,
+          -18.11952022427226
+        ],
+        "final_value": [
+          998804.6000000007,
+          999115.1000000001
+        ],
+        "loss_count": [
+          26,
+          15
+        ],
+        "max_drawdown": [
+          0.18388611796259643,
+          0.15919457103126894
+        ],
+        "net_pnl": [
+          -1195.3999999993248,
+          -884.8999999999069
+        ],
+        "sharpe_ratio": [
+          -10.877310344689871,
+          -9.509797739692944
+        ],
+        "sqn": [
+          -1.4199352059009243,
+          -1.3474152568336852
+        ],
+        "total_return_pct": [
+          -0.11961150604916355,
+          -0.08852917551313162
+        ],
+        "total_trades": [
+          35,
+          20
+        ],
+        "win_count": [
+          9,
+          5
+        ],
+        "win_rate": [
+          25.71428571428571,
+          25.0
+        ]
+      },
+      "old_result_sha256": "7632ba46d79476259a9445a44e354a1e16936f3a9e42596e813da10e09427e09",
+      "new_result_sha256": "596623d48b4716e30be2cd7f71834d817bd96774d2f34f908a17e2872a5c2f71"
+    },
+    "vinin": {
+      "old_path": "/tmp/iteration78-implementation/contrib2-isolation/old_vinin/backtrader/__init__.py",
+      "new_path": "/tmp/iteration78-implementation/contrib2-isolation/new/backtrader/__init__.py",
+      "strategy_sha256": "a1d2228ff50f35a109b3ed7771e088a20b6b6111d82f898e8ff001653af5c74e",
+      "input_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "isolated_new_target_sha256": "84dce3db17f476a4733344c67c96f85a79e2df877d98f267febab7ca79618920",
+      "workspace_target_sha256_now": "84dce3db17f476a4733344c67c96f85a79e2df877d98f267febab7ca79618920",
+      "indicator_difference_count": 6012,
+      "indicator_first_difference": {
+        "index": 0,
+        "old": [
+          "2025-12-04T07:30:00",
+          -80.0,
+          0,
+          0,
+          0
+        ],
+        "new": [
+          "2025-12-04T07:30:00",
+          -78.28571428571429,
+          0,
+          0,
+          0
+        ]
+      },
+      "indicator_last_difference": {
+        "index": 6011,
+        "old": [
+          "2026-03-10T09:00:00",
+          83.94234856490458,
+          54,
+          55,
+          0.0
+        ],
+        "new": [
+          "2026-03-10T09:00:00",
+          84.38095238095238,
+          57,
+          57,
+          0.1
+        ]
+      },
+      "old_independent_first": {
+        "time": "2025-12-04T07:30:00",
+        "method2": "jjma",
+        "resolver": "weighted moving average fallback",
+        "raw_scores": [
+          100.0,
+          40.0,
+          100.0,
+          100.0,
+          100.0,
+          -80.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -80.0
+        ],
+        "expected_weighted": -78.28571428571429,
+        "observed": -80.0
+      },
+      "new_independent_first": {
+        "time": "2025-12-04T07:30:00",
+        "method2": "jjma",
+        "resolver": "weighted moving average fallback",
+        "raw_scores": [
+          100.0,
+          40.0,
+          100.0,
+          100.0,
+          100.0,
+          -80.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -100.0,
+          -100.0,
+          -100.0,
+          -80.0
+        ],
+        "expected_weighted": -78.28571428571429,
+        "observed": -78.28571428571429
+      },
+      "old_position_or_order_counter_changes": 211,
+      "new_position_or_order_counter_changes": 221,
+      "metrics_diff": {
+        "annual_return_pct": [
+          -7.048725275078784,
+          10.887986913026179
+        ],
+        "buy_count": [
+          54,
+          57
+        ],
+        "final_value": [
+          998766.2000000003,
+          1001747.0999999979
+        ],
+        "loss_count": [
+          61,
+          64
+        ],
+        "lost": [
+          61,
+          64
+        ],
+        "max_drawdown": [
+          0.7221983856507971,
+          0.5623170243607684
+        ],
+        "net_pnl": [
+          -1233.7999999996973,
+          1747.0999999978812
+        ],
+        "profit_factor": [
+          0.8707710999853261,
+          1.0765116769038727
+        ],
+        "sell_count": [
+          55,
+          57
+        ],
+        "sharpe_ratio": [
+          -2.0962673496483295,
+          2.289918179748342
+        ],
+        "sqn": [
+          -0.3891790824288644,
+          0.1208164531812921
+        ],
+        "total_return_pct": [
+          -0.12337999999997296,
+          0.1747099999997781
+        ],
+        "total_trades": [
+          109,
+          114
+        ],
+        "trade_count": [
+          109,
+          113
+        ],
+        "win_count": [
+          48,
+          49
+        ],
+        "win_rate": [
+          44.03669724770643,
+          42.98245614035088
+        ],
+        "won": [
+          48,
+          49
+        ]
+      },
+      "old_result_sha256": "06ed0bcee40917c2b5ac1fe5152fb358bad9a9212ffa43f125f2a24cccebff19",
+      "new_result_sha256": "141fc715746baddd567c9ea6fa987676f65e254f7594ca1769fc0688dd8311f6"
+    },
+    "round": {
+      "old_path": "/tmp/iteration78-implementation/contrib2-isolation/old_round/backtrader/__init__.py",
+      "new_path": "/tmp/iteration78-implementation/contrib2-isolation/new/backtrader/__init__.py",
+      "strategy_sha256": "e9cc5e23bbdd5d74791d2befb6cb02430f75f2e8a5c6f9a58ca09a9b8f8845ee",
+      "input_sha256": "d364dea806a6ef634277184d1edc71fb90216fadacf673f70ea9706c55a1f51f",
+      "isolated_new_target_sha256": "8aaaf2dfef198a856718a1ec927c36f0bf94a3983d2c84733370f67cacd4f873",
+      "workspace_target_sha256_now": "8aaaf2dfef198a856718a1ec927c36f0bf94a3983d2c84733370f67cacd4f873",
+      "indicator_difference_count": 1685,
+      "indicator_first_difference": {
+        "index": 4,
+        "old": [
+          "2025-12-03T05:45:00",
+          4215.393333333333,
+          4221.368552758488,
+          4209.418113908179,
+          1,
+          0,
+          0.1
+        ],
+        "new": [
+          "2025-12-03T05:45:00",
+          4220.454166666666,
+          0.0,
+          0.0,
+          1,
+          0,
+          0.1
+        ]
+      },
+      "indicator_last_difference": {
+        "index": 6073,
+        "old": [
+          "2026-03-09T21:00:00",
+          5089.364166666666,
+          5107.399755252033,
+          5071.328578081299,
+          107,
+          116,
+          0.1
+        ],
+        "new": [
+          "2026-03-09T21:00:00",
+          5103.760833333333,
+          0.0,
+          0.0,
+          108,
+          113,
+          0.1
+        ]
+      },
+      "old_independent_first": {
+        "time": "2025-12-03T04:45:00",
+        "ma_round": 500,
+        "point": null,
+        "feed_compression": 15,
+        "observed_base": 4215.393333333333,
+        "effective_threshold": null
+      },
+      "new_independent_first": {
+        "time": "2025-12-03T04:45:00",
+        "ma_round": 500,
+        "point": null,
+        "feed_compression": 15,
+        "observed_base": 4215.393333333333,
+        "effective_threshold": 5.0
+      },
+      "old_position_or_order_counter_changes": 243,
+      "new_position_or_order_counter_changes": 254,
+      "metrics_diff": {
+        "annual_return_pct": [
+          110.84671055711792,
+          131.63642418780117
+        ],
+        "buy_count": [
+          107,
+          108
+        ],
+        "final_value": [
+          1012678.9000000024,
+          1014288.6000000031
+        ],
+        "loss_count": [
+          128,
+          123
+        ],
+        "lost": [
+          128,
+          123
+        ],
+        "max_drawdown": [
+          0.3641715790654927,
+          0.6173028740683463
+        ],
+        "net_pnl": [
+          12678.900000002352,
+          14288.60000000312
+        ],
+        "profit_factor": [
+          1.4135556120973076,
+          1.5672471784768711
+        ],
+        "sell_count": [
+          116,
+          113
+        ],
+        "sharpe_ratio": [
+          11.581826920246428,
+          13.62791153827907
+        ],
+        "sqn": [
+          1.4542450365519544,
+          1.843573676644995
+        ],
+        "total_return_pct": [
+          1.267890000000227,
+          1.4288600000003093
+        ],
+        "total_trades": [
+          223,
+          221
+        ],
+        "trade_count": [
+          222,
+          220
+        ],
+        "win_count": [
+          94,
+          97
+        ],
+        "win_rate": [
+          42.152466367713004,
+          43.89140271493213
+        ],
+        "won": [
+          94,
+          97
+        ]
+      },
+      "old_result_sha256": "1efa66e024a56ba24789520f450b69fd7253636e0b500c1588ccdfbcb42ff0a4",
+      "new_result_sha256": "0a7939feca5c003b6f033ab239a63f07848938f3417d9130508d311a8fad3c7d"
+    }
+  }
+}

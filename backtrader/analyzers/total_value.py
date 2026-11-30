@@ -66,14 +66,8 @@ class TotalValue(Analyzer):
         super().next()
         # Cache attribute access for performance
         strategy = getattr(self, "strategy", None)
-        data0 = self.datas[0] if self.datas else None
         dt = None
-        if data0 is not None:
-            try:
-                dt = data0.datetime.datetime()
-            except IndexError:
-                dt = None
-        if dt is None and strategy is not None:
+        if strategy is not None:
             try:
                 dt = strategy.datetime.datetime()
             except IndexError:
