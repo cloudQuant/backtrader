@@ -92,3 +92,5 @@ BT 的 7 个跳过项为 6 个 Windows 专用合同和 1 个既有 `abs()` 指�
 安装包测试首轮因测试副本漏复制本地 fixture 出现 1 failed，补齐测试副本后 SDK 两模式各 106 passed；未改产品或放宽断言。产品来源均在隔离 venv，核心环境没有 Runtime/Contracts/SDK。示例与测试沿既有分发规则不进入 sdist；其源码调用已另作验证。
 
 源码与本地发行结论不代表 Windows、最低 Python 平台矩阵或 SimNow 已验收。用户后续已授权实施[策略状态迁移 Runtime 方案](策略状态迁移Runtime方案.md)，该阶段将再次改变状态 owner；本轮旧候选结果保留，不自动计为后续候选通过。
+
+本轮本地提交：Backtrader `dbed8289b`、Runtime `278d2cc`、SDK 调用方 `1877b397`，均在各自现有 `dev`，未推送。后续策略状态迁移以这些检查点为基线。

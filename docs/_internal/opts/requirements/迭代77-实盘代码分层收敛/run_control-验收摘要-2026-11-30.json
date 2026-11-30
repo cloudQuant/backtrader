@@ -97,7 +97,7 @@
     "mypy": "26 existing errors in 10 files, baseline-equivalent"
   },
   "commits": {
-    "backtrader": "PENDING",
+    "backtrader": "dbed8289b",
     "runtime": "278d2cc",
     "sdk": "1877b397"
   }
