@@ -2585,6 +2585,17 @@ class Strategy(StrategyBase):
                 fill.get("intent_id") if isinstance(fill, Mapping) else ""
             )
             payload = manifest.get("submit_payload") if isinstance(manifest, Mapping) else None
+            binding = manifest.get("recovery_binding") if isinstance(manifest, Mapping) else None
+            from .brokers.btapibroker.service_recovery_attestation import (
+                recovery_intent_binding_matches,
+            )
+
+            try:
+                binding_owner = adapter.recovery_binding_owner(binding)
+            except Exception as error:
+                raise RuntimeError(
+                    "managed paper Trade checkpoint identity is unavailable"
+                ) from error
             current_feed_context = (
                 broker._service_recovery_feed_context(feed, data_name, fill.get("quote_instrument"))
                 if isinstance(fill, Mapping)
@@ -2596,7 +2607,10 @@ class Strategy(StrategyBase):
             if (
                 not isinstance(fill, Mapping)
                 or not isinstance(intent_context, Mapping)
-                or frozenset(intent_context) != {"feed", "decision", "comminfo", "quote_binding"}
+                or not recovery_intent_binding_matches(binding, intent_context, data_name, tradeid)
+                or binding_owner.get("data_name") != data_name
+                or binding_owner.get("tradeid") != tradeid
+                or binding_owner.get("strategy_position_ref") != resolved_ref
                 or not isinstance(event_context, Mapping)
                 or frozenset(event_context)
                 != {
@@ -2762,11 +2776,10 @@ class Strategy(StrategyBase):
             "quote_as_of_ns",
         }:
             raise ValueError("managed paper execution context has unknown fields")
-        if frozenset(intent_context) != {
-            "feed",
-            "decision",
-            "comminfo",
-            "quote_binding",
+        base_intent_fields = frozenset({"feed", "decision", "comminfo", "quote_binding"})
+        if frozenset(intent_context) not in {
+            base_intent_fields,
+            base_intent_fields | {"position_owner"},
         } or not all(
             isinstance(intent_context.get(key), Mapping)
             for key in ("feed", "decision", "comminfo", "quote_binding")
@@ -2841,12 +2854,22 @@ class Strategy(StrategyBase):
         payload = manifest.get("submit_payload")
         data_name = event_context.get("data_name")
         instrument = event_context.get("instrument")
+        from .brokers.btapibroker.service_recovery_attestation import (
+            recovery_intent_binding_matches,
+        )
+
+        try:
+            binding_owner = adapter.recovery_binding_owner(binding)
+        except Exception as error:
+            raise ValueError("managed paper intent owner is unavailable") from error
         if (
             not isinstance(binding, Mapping)
-            or frozenset(binding) != {"tradeid", "data_name"}
             or not isinstance(payload, Mapping)
-            or binding.get("data_name") != data_name
-            or binding.get("tradeid") != order.tradeid
+            or not recovery_intent_binding_matches(
+                binding, intent_context, data_name, order.tradeid
+            )
+            or binding_owner.get("data_name") != data_name
+            or binding_owner.get("tradeid") != order.tradeid
             or payload.get("intent_id") != intent_id
             or payload.get("instrument") != instrument
             or payload.get("instrument") != event_context.get("quote_instrument")
@@ -2939,7 +2962,7 @@ class Strategy(StrategyBase):
         ):
             raise ValueError("managed paper execution time differs from its fill")
         tradeid = trade_key_from_order(order)
-        if type(tradeid) is not int or tradeid != binding.get("tradeid"):
+        if type(tradeid) is not int or tradeid != binding_owner.get("tradeid"):
             raise ValueError("managed paper Trade id is unsupported")
         trade_notifications = [
             {"callback": "notify_trade", "data_name": data_name, "tradeid": tradeid}

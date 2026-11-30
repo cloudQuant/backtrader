@@ -1,0 +1,103 @@
+{
+  "group": "plots",
+  "findings": [
+    "F78-127",
+    "F78-128",
+    "F78-129",
+    "F78-130",
+    "F78-131",
+    "F78-132",
+    "F78-133",
+    "F78-134",
+    "F78-135",
+    "F78-136",
+    "F78-137"
+  ],
+  "files": [
+    "backtrader/reports/performance.py",
+    "backtrader/reports/reporter.py",
+    "backtrader/bokeh/app.py",
+    "backtrader/bokeh/live/client.py",
+    "backtrader/bokeh/live/datahandler.py",
+    "backtrader/bokeh/tabs/metadata.py",
+    "backtrader/plot/__init__.py",
+    "backtrader/plot/finance.py",
+    "backtrader/plot/plot.py",
+    "backtrader/plot/plot_plotly.py",
+    "tests/iteration78/test_plots_regression.py",
+    "tests/unit/reports/test_performance_calculator_edge_cases.py"
+  ],
+  "changes": {
+    "F78-127": "missing true equity, missing starting cash or invalid returns => unavailable; reports explicitly label unavailable; TimeReturn valid basis stays supported",
+    "F78-128": "observer values use strategy clock",
+    "F78-129": "full historical equity and drawdown projected by datetime before window slicing",
+    "F78-130": "live figure models actually created; glyphs use actual shared-per-figure sources, refresh snapshot/stream/patch; data filter and lookback implemented",
+    "F78-131": "per-feed independent time range; empty feeds preserve rows",
+    "F78-132": "overlay line indexes tied to feed slice",
+    "F78-133": "real broker execution bits own strategy/feed; transaction sid only if attributable",
+    "F78-134": "metadata start/end corrected",
+    "F78-135": "lazy load Plotly/Dash/pyecharts; actual Agg figure without extras",
+    "F78-136": "skip empty Matplotlib feeds and reset independent per-feed range",
+    "F78-137": "axis-local handler maps replace strong global registry"
+  },
+  "verification": [
+    {
+      "name": "targeted and preexisting report, mpl, plotly and bokeh integration slices, prior to final defensive exception patch",
+      "result": "165 passed, one pytest configuration warning",
+      "log": "/tmp/iteration78-implementation/plots-integrated-pytest.log"
+    },
+    {
+      "name": "targeted and preexisting report slices after final observer defensive patch",
+      "result": "123 passed, one pytest configuration warning",
+      "log": "/tmp/iteration78-implementation/plots-final-pytest.log"
+    },
+    {
+      "name": "synthetic import guard blocks plotly,dash,pyecharts and performs real Agg figure; explicit Plotly import fails with dependency error",
+      "result": "PASS",
+      "log": "/tmp/iteration78-implementation/plots-optional-draw.log"
+    },
+    {
+      "name": "ruff --select F, black --check on implementation-owned files excluding legacy test, git diff --check",
+      "result": "PASS; current full Ruff includes historical B905 transferred to quality owner",
+      "log": "/tmp/iteration78-implementation/plots-ruff-f.log"
+    }
+  ],
+  "limitations": [
+    "No end-to-end network Bokeh server or actual user browser; local Document synthetic live new-bar/filter/lookback exercised",
+    "Not every numfigs/mixed-frequency/partial-fill combination has an independent test",
+    "TimeReturn unknown starting basis and invalid returns now unavailable; legacy tests updated. Calmar zero denominator returns NaN in analyzer and N/A in report per analyzer owner",
+    "Ruff --select F result predates final defensive patch; full Ruff initially failed 18 issues including old B905, targeted own F841/zip fixed and quality owner informed",
+    "No full candidate acceptance; no commit made"
+  ],
+  "followup_review": {
+    "timestamp_contract": "TimeReturn full timestamp; timezone conversion per source, ambiguity or date-only keys unavailable; coarser daily return on intraday feed unavailable because bucket does not establish release time",
+    "executions": "Bokeh plots every actual bit from order notification clones, dedup by (order ref, bit index), respects frozen p2, owner/data; separate live marker CDS update; narrow window filters later fills",
+    "actual_glyphs": "eliminated replacement of main renderer CDS; added live same-bar patch and Document serialization regression",
+    "tests": "39 passed, 1 pytest asyncio config warning; Ruff/Black/diff pass",
+    "log": "/tmp/iteration78-implementation/plots-review-integrated.log",
+    "remaining": "No actual browser or live account validation; candle width issue addressed in candle_followup."
+  },
+  "candle_followup": {
+    "scheme": "separate up/down fill, wick and outline fields bound to same live-updated CDS",
+    "width": "70% of declared timeframe/compression; unknown sampling interval confirmed only after repeated positive gaps within configurable cap, fallback and inference cap configurable, shorter later gap caps width",
+    "validation": "41 combined tests passed; after final shorter-gap case, 3 candle-focused tests passed; Ruff, Black, diff checks pass",
+    "logs": [
+      "/tmp/iteration78-implementation/plots-candle-integrated.log",
+      "/tmp/iteration78-implementation/plots-candle-final.log"
+    ]
+  },
+  "unknown_trade_economics_followup": {
+    "paths": [
+      "backtrader/reports/performance.py",
+      "backtrader/reports/reporter.py",
+      "backtrader/bokeh/tabs/performance.py",
+      "tests/iteration78/test_plots_regression.py"
+    ],
+    "validation": "168 passed before final N/A display tweak, 2 passed after tweak; Ruff, Black, git diff --check passed",
+    "logs": [
+      "/tmp/iteration78-implementation/plots-economics-integrated.log",
+      "/tmp/iteration78-implementation/plots-economics-pytest.log"
+    ],
+    "boundary": "synthetic TradeAnalyzer real notify_trade, Report HTML/JSON, Bokeh Document; no real account or browser"
+  }
+}

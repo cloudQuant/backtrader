@@ -221,12 +221,14 @@ def _exercise():
         broker.service_execution_recovery_feed = lambda name: feed if name == "feed1" else None
         broker._service_execution_recovery_strategy = object()
         broker._recovery_orders_by_intent = {}
+        broker.orders = {}
         broker.getcommissioninfo = lambda data: object()
 
         class ReplayOrder:
             Market = 0
 
             def __init__(self, **kwargs):
+                self.ref = 123
                 self.data = kwargs["data"]
                 self.tradeid = kwargs["tradeid"]
                 self.size = kwargs["size"]
@@ -286,6 +288,7 @@ def _exercise():
             "decision": {"bar_index": 1, "datetime_hex": "0x1.0p+0"},
             "comminfo": {"rate": "0"},
             "quote_binding": quote,
+            "position_owner": _strategy_position_owner_payload("feed1", 7, key),
         }
         fill = {
             "commission_model_id": "quote_notional_rate",

@@ -52,11 +52,10 @@ class BacktraderServiceRecoveryAttestor:
         raw: Mapping[str, Any],
         submit_payload: Mapping[str, Any],
     ) -> AttestedServiceRecoveryExecutionContext:
-        if not isinstance(raw, Mapping) or frozenset(raw) != {
-            "feed",
-            "decision",
-            "comminfo",
-            "quote_binding",
+        required = frozenset({"feed", "decision", "comminfo", "quote_binding"})
+        if not isinstance(raw, Mapping) or frozenset(raw) not in {
+            required,
+            required | {"position_owner"},
         }:
             raise ServiceRecoveryAttestationError("INVALID_INTENT_RECOVERY_CONTEXT")
         feed = raw["feed"]
@@ -88,6 +87,14 @@ class BacktraderServiceRecoveryAttestor:
             or (feed["timezone"] is not None and not _identifier(feed["timezone"]))
         ):
             raise ServiceRecoveryAttestationError("INVALID_INTENT_RECOVERY_CONTEXT")
+        if "position_owner" in raw:
+            from ._service_execution_recovery import _position_owner_payload_matches
+
+            owner = raw["position_owner"]
+            if not isinstance(owner, Mapping) or not _position_owner_payload_matches(
+                owner, feed["data_name"], owner.get("tradeid"), owner.get("local_position_key_ref")
+            ):
+                raise ServiceRecoveryAttestationError("INVALID_INTENT_RECOVERY_CONTEXT")
         if not isinstance(decision, Mapping) or frozenset(decision) != {
             "bar_index",
             "datetime_hex",
@@ -223,7 +230,7 @@ class BacktraderServiceRecoveryAttestor:
             or not _identifier(context["quote_instrument"])
             or type(context["quote_as_of_ns"]) is not int
             or context["quote_as_of_ns"] <= 0
-            or context["data_name"] != binding.get("data_name")
+            or not recovery_intent_binding_matches(binding, execution_context, context["data_name"])
             or context["data_name"] != feed.get("data_name")
             or context["instrument"] != submit.get("instrument")
             or context["instrument"] != feed.get("instrument")
@@ -252,6 +259,47 @@ class BacktraderServiceRecoveryAttestor:
             instrument=context["instrument"],
             commission_currency=context["commission_currency"],
         )
+
+
+def recovery_intent_binding_matches(
+    binding: Any, context: Any, data_name: Any, tradeid: Any = None
+) -> bool:
+    """Compare durable position identity without asserting account authority."""
+    if (
+        not isinstance(binding, Mapping)
+        or not isinstance(context, Mapping)
+        or (tradeid is not None and type(tradeid) is not int)
+    ):
+        return False
+    base = frozenset({"feed", "decision", "comminfo", "quote_binding"})
+    if frozenset(binding) == {"data_name", "tradeid"}:
+        return (
+            frozenset(context) == base
+            and binding.get("data_name") == data_name
+            and type(binding.get("tradeid")) is int
+            and binding["tradeid"] >= 0
+            and (tradeid is None or binding["tradeid"] == tradeid)
+        )
+    if (
+        frozenset(binding) != {"schema", "local_position_key_ref", "strategy_position_ref"}
+        or binding.get("schema") != "bt_api.strategy-position-binding.v1"
+        or frozenset(context) != base | {"position_owner"}
+    ):
+        return False
+    from bt_api_py.service_recovery import is_strategy_position_ref
+    from ._service_execution_recovery import _position_owner_payload_matches
+
+    owner = context.get("position_owner")
+    if not isinstance(owner, Mapping):
+        return False
+    owner_tradeid = owner.get("tradeid")
+    return (
+        is_strategy_position_ref(binding.get("strategy_position_ref"))
+        and _position_owner_payload_matches(
+            owner, data_name, owner_tradeid, binding.get("local_position_key_ref")
+        )
+        and (tradeid is None or owner_tradeid == tradeid)
+    )
 
 
 def _json_mapping(

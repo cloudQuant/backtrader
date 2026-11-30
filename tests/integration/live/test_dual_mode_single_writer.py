@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.unit._ctp_public_templates import committed_template
+
 from bt_api_base.gateway_direct_protocol import GatewayCommandBinding
 
 from backtrader.brokers.btapi_state import LiveStateLocked, LiveStateModeMismatch, StrategyStateDir
@@ -48,7 +50,7 @@ def _build_gateway_strategy(base_dir: Path, name: str, *, proof_generation: int 
     sdir = base_dir / name
     sdir.mkdir()
     state = StrategyStateDir.initialize(sdir, mode="gateway")
-    raw = yaml.safe_load(SAMPLE_GATEWAY_YAML.read_text(encoding="utf-8"))
+    raw = yaml.safe_load(committed_template(SAMPLE_GATEWAY_YAML))
     text = yaml.safe_dump(raw, sort_keys=False).replace(
         "replace-with-registered-strategy-uuid", state.strategy_uuid
     )

@@ -479,8 +479,12 @@ def _reconstruct_service_execution_recovery_order(broker, intent_id, receipt):
     order.addinfo(
         managed_intent_id=intent_id,
         managed_instrument=payload.get("instrument"),
+        managed_position_effect=payload["position_effect"],
         service_execution_recovery_managed=True,
     )
+    if order.ref in broker.orders or intent_id in broker._recovery_orders_by_intent:
+        broker._fence_service_execution_recovery(None, "recovery_v2_replay_order_conflict")
+    broker.orders[order.ref] = order
     broker._recovery_orders_by_intent[intent_id] = order
     return order
 
@@ -565,6 +569,8 @@ def _apply_service_execution_recovery_v2_event(broker, order, receipt_id, event,
         local_binding = _recovery_local_binding(adapter, binding)
     except Exception:
         broker._fence_service_execution_recovery(order, "recovery_v2_binding_changed")
+    from .service_recovery_attestation import recovery_intent_binding_matches
+
     if (
         not isinstance(binding, Mapping)
         or not isinstance(payload, Mapping)
@@ -582,6 +588,9 @@ def _apply_service_execution_recovery_v2_event(broker, order, receipt_id, event,
         }
         or local_binding.get("data_name") != event_context.get("data_name")
         or local_binding.get("tradeid") != order.tradeid
+        or not recovery_intent_binding_matches(
+            binding, intent_context, event_context.get("data_name"), order.tradeid
+        )
         or event_context.get("instrument") != payload.get("instrument")
         or event_context.get("quote_instrument") != payload.get("instrument")
         or not recovery_quote_fill_matches(quote_binding, fill)
@@ -1262,6 +1271,15 @@ def recovery_intent_context(broker, order):
             datetime_hex=decision_datetime_hex,
         )
         comminfo = getattr(order, "comminfo", None) or broker.getcommissioninfo(data)
+        from ._service_execution_recovery import (
+            _local_strategy_position_key_ref,
+            _strategy_position_owner_payload,
+        )
+
+        tradeid = getattr(order, "tradeid", None)
+        local_key_ref = _local_strategy_position_key_ref(data_name, tradeid)
+        if local_key_ref is None:
+            raise ValueError("recovery position identity is unavailable")
         return {
             "feed": feed,
             "decision": {
@@ -1270,6 +1288,7 @@ def recovery_intent_context(broker, order):
             },
             "comminfo": broker._service_recovery_comminfo_context(comminfo),
             "quote_binding": quote_binding,
+            "position_owner": _strategy_position_owner_payload(data_name, tradeid, local_key_ref),
         }
     except Exception:
         broker._fence_service_execution_recovery(order, "recovery_intent_context_unavailable")
@@ -1297,7 +1316,14 @@ def resolve_service_execution_recovery_event_context(
         ):
             raise ValueError("recovery event context binding is incomplete")
         adapter = broker._service_execution_session.adapter
-        data_name = _recovery_local_binding(adapter, binding)["data_name"]
+        local_binding = _recovery_local_binding(adapter, binding)
+        data_name = local_binding["data_name"]
+        from .service_recovery_attestation import recovery_intent_binding_matches
+
+        if not recovery_intent_binding_matches(
+            binding, execution_context, data_name, local_binding["tradeid"]
+        ):
+            raise ValueError("recovery intent position identity changed")
         data = broker._service_execution_recovery_feeds.get(data_name)
         if data is None:
             raise ValueError("recovery event feed is not configured")

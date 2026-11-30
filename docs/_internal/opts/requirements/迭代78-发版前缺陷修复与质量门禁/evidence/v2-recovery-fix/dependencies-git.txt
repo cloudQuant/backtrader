@@ -1,0 +1,23 @@
+666cbc213fc5e1b2772aefa41473f1f70aa5ba73
+ M AGENTS.md
+ M backtrader/brokers/btapibroker/_btapi_recovery.py
+ M backtrader/brokers/btapibroker/service_recovery_attestation.py
+ M backtrader/strategy.py
+ M tests/iteration78/test_recovery_contract.py
+?? .box-agent-scratch/
+?? _bmad-output/implementation-artifacts/spec-iteration77-multi-owner-migration.md
+?? tests/iteration78/test_recovery_v2_integration.py
+cbc26db33bd8455687e5bbedbff4a286d6a03b04
+ M .vscode/settings.json
+?? .box-agent/
+?? "docs/\350\277\255\344\273\243\350\256\241\345\210\222/\350\277\255\344\273\24311-Open-Code-Review\350\264\250\351\207\217\344\277\256\345\244\215/"
+c350f9f7f0e09e78a0d3b1a1b88d119a4552529e
+?? .vscode/
+?? docs/ITERATION_BASE_QUALITY_PLAN_20261130.md
+acf4911aeaa79e093d74a01514eec44575adc410
+?? .vscode/
+?? docs/ITERATION_EXECUTION_QUALITY_20261130.md
+300ac385f942ac3512a4ee9fb1645e4426843416
+?? .vscode/
+?? docs/iteration78-runtime-quality-20261130.md
+?? docs/superpowers/

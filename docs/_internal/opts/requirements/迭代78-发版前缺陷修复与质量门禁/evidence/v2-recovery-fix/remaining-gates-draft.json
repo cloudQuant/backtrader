@@ -1,0 +1,251 @@
+{
+  "purpose": "迭代78剩余验收门禁草稿：只整理证据，不作验收裁定",
+  "status": "DRAFT_NO_ACCEPTANCE_DECISION",
+  "last_known_candidate": "9448c59d9ffd19218cd1f07f549170fcf9be800b",
+  "candidate_change": "N78-02 正在修复，三处关联遗漏未闭合；最终候选待冻结，旧结果不可转移。",
+  "historical_evidence": [
+    "/tmp/iteration78-implementation/offline-final-report.json",
+    "/tmp/iteration78-implementation/final-9448c59/execution-summary.json",
+    "/tmp/iteration78-implementation/remote-governance-20261130/rulesets.json",
+    "/tmp/iteration78-implementation/remote-governance-20261130/verify.log"
+  ],
+  "guardrails": [
+    "不缩减当前包含实盘的发布范围；不以 macOS、本地假端口或 count 代替 Windows/SimNow/远端证据。",
+    "所有按新候选运行检查必须真实安全适用，不触碰真实忽略配置、凭据、私密捕获、已消费 generation 或 retained host；Python 采用项目指定 Anaconda 命令。",
+    "此文件是主审安排草稿，不新增授权，不运行测试或变更远端。"
+  ],
+  "gates": [
+    {
+      "id": "G78-0 候选身份与追踪",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/迭代计划.md:55",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:7",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:49"
+      ],
+      "remaining": [
+        "记录最终 Backtrader SHA、dirty、SDK/Base/Runtime/Contracts/provider 提交与产物哈希、构建工具和环境；关联 F/K/GAP、N78-01/N78-02、测试、提交与制品；明确未决或选出不纳入发行的 P2。",
+        "对证据记录源码/发行路径、命令、退出码、通过/失败/跳过及报告哈希；使用合成替身，不将 fake 账户当作 SIMNOW。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": "9448c59 限定离线为 7551 passed、7 Windows-specific skipped；排除 integration、全部性能文件及 performance/trading/live/integration/websocket/simnow_serial 标记，xdist 未报告 deselected 数。新候选不得沿用为 PASS。"
+    },
+    {
+      "id": "G78-1 核心数值与数据",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:14",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:21",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:378"
+      ],
+      "remaining": [
+        "对新候选补齐各确认缺陷的失败负控和修复后验证；对原净额 Transactions 保留历史口径基线，再验证新流水合同。",
+        "覆盖止损限价与滑点、部分成交、共享深度/整手守恒、订单费用持仓与现金、时钟和 CSV 股票池；K78-01 做独立数值/两模式/依赖图并解释 skip 状态。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-2 质量与入口",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:15",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:29"
+      ],
+      "remaining": [
+        "在冻结候选运行现行必需 Ruff、Black、mypy 等质量门禁；脚本用临时资源验证退出码、暂存/工作树与原有日志保护。",
+        "不通过缩减规则、吞异常或删回归获得 PASS。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-3 离线完整回归",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:16",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:36",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:386"
+      ],
+      "remaining": [
+        "按现行 fast、strategy、all 及 performance 的实际配置建立去重覆盖表；核查限定离线遗漏的 integration、performance 文件和被排除的六类 marker 的归属与条件，不将其默认为通过。",
+        "新候选运行适用离线集合与测试必要负控；未收集、超时、插件失败、环境缺失均单独记录；Windows 特有跳过需 Windows 证据。",
+        "完整性能尚未运行：固定环境、串行、无 xdist/coverage，依据现有性能合同执行并记录差异和报告。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": "9448c59 限定离线为 7551 passed、7 Windows-specific skipped；排除 integration、全部性能文件及 performance/trading/live/integration/websocket/simnow_serial 标记，xdist 未报告 deselected 数。新候选不得沿用为 PASS。"
+    },
+    {
+      "id": "G78-4 发行消费者",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:17",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:38",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:382"
+      ],
+      "remaining": [
+        "固定完整配套组合；新候选构建 wheel/sdist、从 sdist 回建 wheel，记录构建输入及所有产物 SHA。",
+        "仓库外洁净消费：pip check、导入来源、包成员、许可证、RECORD；轮流验证无可选包核心和显式 Direct/Gateway 缺失依赖在副作用前失败；两种 runonce 模式真实下单平仓回测。",
+        "核对 requirements-ci-sdk.txt 与 extras、目标最小/当前支持依赖；从拟发布源解析及完整远端依赖若不可用保持 NOT_RUN。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": "9448c59 在 macOS arm64/Python 3.11 本地候选组合有 wheel、sdist 回建、隔离安装、pip check 和合成回测证据；不是远端源解析、Windows、SimNow 或新候选证据。"
+    },
+    {
+      "id": "G78-7 状态迁移与交易投影",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:51",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:62",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:2496"
+      ],
+      "remaining": [
+        "新候选针对 N78-01 与 N78-02 三处路径做合法与缺失、冲突正反控，验证恢复 Order 开平、身份绑定、订单登记和后续成交，异常前无佣金/状态变更且 UNKNOWN 安全保留。",
+        "覆盖 Store/Broker 实际委托、非空订单对账、取消终态部分成交、Direct 异常及重试不丢不重、Gateway proof 和通知、跨品种以及损坏/等待状态。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-8 数据因果与时钟",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:52",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:57"
+      ],
+      "remaining": [
+        "对新候选验证 peek/pop、可用时间冲突、未来扰动、跨周期结束、日历/夜盘/节假日、EOF 和过滤器链、CSV/Pandas 映射及空值一致性；使用独立期望或负控。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-9 数值与配置",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:53",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:57"
+      ],
+      "remaining": [
+        "针对已修复指标与配置执行独立数值、next/runonce、minperiod、exactbars、replay、零/非有限极值、现金成交与 Trade 对账及限价/FOK 回归。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-10 研究与展示",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:54",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:57"
+      ],
+      "remaining": [
+        "动态股票池、可用时间、组合时钟和年度/fund 归属、实际权益、跨 Feed/空窗口/订单归属、默认绘图依赖与有界长期资源；实际统计结果需独立预期。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-11 脚本与调用方",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:55",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:57"
+      ],
+      "remaining": [
+        "临时环境验证失败退出、临时目录/stash 身份、旧产物拒绝、源数据/链接保护，配置生效、双腿部分失败、读取不可用、末期实际持仓和报告一致。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-6 本地发布阻断负控",
+      "availability_category": "local_after_n78_02",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:19",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:394"
+      ],
+      "remaining": [
+        "在合成 workflow/受控测试环境覆盖检查失败、缺失、取消、错误 SHA、旧 artifact 与成功路径仅消费同一候选制品；不触发实际上传。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "G78-5 跨平台矩阵与 Windows",
+      "availability_category": "external_environment",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:18",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:386",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:390"
+      ],
+      "remaining": [
+        "最终候选完成 Python 3.11/3.12/3.13 × Linux/macOS/Windows 共 9 单元的声明范围验证；区分本机运行与实际远端 CI，未执行项保持 NOT_RUN。",
+        "Windows 实机验证锁、ACL、进程身份和原子替换；处理 7 项 Windows 专属跳过；Windows PowerShell 5.1 默认读取中文文档。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": "9448c59 的 macOS 3.11 仅局部证据；尚无全部 9 单元和 Windows 实机证明。"
+    },
+    {
+      "id": "G78-5 SimNow 账户声明",
+      "availability_category": "external_environment_and_existing_or_explicit_account_authorization",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:18",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:38",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:390"
+      ],
+      "remaining": [
+        "最终候选及匹配 Runtime 在 SimNow 第一套 30001/30011 做所需全栈验收，区分 SIMNOW 与 fake：活动订单无 Feed/首 bar 的停止、Store 不完整、行情 gap 恢复和正常生命周期。",
+        "在可用交易时段执行既有有界只读预检、身份/权限、账户及账本基线、冻结原因和配置准入；缺项 fail-closed，受保护材料仅通过有界 reader。",
+        "先核实该次账户及写操作是否被用户明确授权和符合既有范围；未获授权或环境不可用则 NOT_RUN，不解除冻结、不处置 retained host、不重跑已接受调用。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    },
+    {
+      "id": "GAP78-05 远端治理核验",
+      "availability_category": "external_readonly_then_remote_change_requires_explicit_authorization",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:394",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:19"
+      ],
+      "remaining": [
+        "现有只读 rulesets=[]，verifier 对 dev/development/master 均报 no ruleset covers；当前 ruleset 门禁 FAIL，未写远端。",
+        "只读核实规则可见性、权限、classic 分支保护及环境保护、实际状态检查与目标 SHA；不从空 rulesets 推断 classic 规则不存在。",
+        "如需修改远端分支规则/环境保护，准备具体规则、分支与验证方案后获取用户明确授权；变更后复验，未授权或不可操作保持 FAIL/NOT_RUN。"
+      ],
+      "precondition": null,
+      "earlier_evidence": "/tmp/iteration78-implementation/remote-governance-20261130/rulesets.json 与 verify.log"
+    },
+    {
+      "id": "I78-35 最终裁定与发布",
+      "availability_category": "user_final_confirmation_and_explicit_external_action_authorization",
+      "status": "OPEN_OR_NOT_RUN_FOR_FINAL_CANDIDATE",
+      "plan_references": [
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/开发任务卡.md:394",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/验收方案.md:40",
+        "/Users/yunjinqi/Documents/new_projects/backtrader/docs/_internal/opts/requirements/迭代78-发版前缺陷修复与质量门禁/迭代计划.md:55"
+      ],
+      "remaining": [
+        "全部必需门禁关闭后核对候选 commit、构建输入、依赖组合、成功检查和最终上传制品 SHA 一致；形成独立验收报告，未完成保持 NO-GO。",
+        "用户最终确认后方可签收；实际远端推送、发布或上传需已有明确授权，不把本地验证视为授权。"
+      ],
+      "precondition": "完成并独立复核 N78-02 的绑定格式、Order 开平重建及订单登记三处修复，提交后冻结实际候选 SHA 和配套版本；任何后续改动重新评估影响并重跑。",
+      "earlier_evidence": null
+    }
+  ]
+}

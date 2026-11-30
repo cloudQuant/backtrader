@@ -1,0 +1,95 @@
+{
+  "group": "examplesback",
+  "findings": {
+    "F78-72": "Remove previous-bar lookback; verify both engine modes and first bar.",
+    "F78-73": "Rank scores ascending with symbol tiebreak; legacy 024 corrected.",
+    "F78-74": "Replace future month/expiry detection with first observed bar per calendar month and optional explicitly known maturity_dates; legacy 024 removes future-bar expiry.",
+    "F78-75": "Honor max_bonds and assign commission to all feeds; legacy 024 removes 60-asset hidden stop.",
+    "F78-76": "Label 100 ms last-value buckets with end availability and emit NPZ contract bucket_end_v1; matching owner rejects old NPZ.",
+    "F78-77": "Share BTC default date, add --btc-date to runner paths.",
+    "F78-78": "Three event strategies use broker filled position and pending order with one count per order with nonzero executed size.",
+    "F78-80": "Deliver completed 5-second bar at start offset plus period.",
+    "F78-81": "Report zero forced liquidations, open position count and marked-to-market value; propagate to optimized output.",
+    "F78-82": "Compute each true range using that bar prior close; require 15 bars.",
+    "F78-83": "Use 15-minute return compression and annual factor 35040; only select finite Sharpe, error if unavailable.",
+    "F78-84": "Select 2025 with exclusive 2026 boundary; print existing effective range.",
+    "F78-85": "Plot DOGE price on first row secondary axis and label correctly.",
+    "F78-86": "Include full end-date day while respecting explicit timestamp boundary.",
+    "F78-138": "Read finite nonnegative backtest.commission and register for every bond.",
+    "I78-194-FNN": "Content-based frame cache; input frame, horizon, window and training configuration model key; actual selected training-feature hash in trainer cache path."
+  },
+  "files": [
+    "examples/backtest/001_multi_extend_data/run.py",
+    "examples/backtest/001_multi_extend_data/strategy_multi_extend_data.py",
+    "examples/backtest/003_hft_notebook_examples/common.py",
+    "examples/backtest/003_hft_notebook_examples/prepare_data.py",
+    "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/run.py",
+    "examples/backtest/011_hft_backtest/orderbook_backtest.py",
+    "examples/backtest/011_hft_backtest/tick_backtest.py",
+    "examples/backtest/016_self_similarity/run.py",
+    "examples/backtest/017_fnn_embedding/fnn_autoencoder.py",
+    "examples/backtest/017_fnn_embedding/fnn_embedding_strategy.py",
+    "examples/backtest/017_fnn_embedding/run.py",
+    "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_test.py",
+    "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_train.py",
+    "examples/backtest/020_bollinger_binance_optimizer/optimize_bollinger_strategy.py",
+    "examples/backtest/023_mixed_mode_backtest/run.py",
+    "examples/backtest/024_bond_two_factor_rank_legacy/optimize_strategy.py",
+    "tests/iteration78/test_examplesback.py"
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest tests/iteration78/test_examplesback.py -q",
+      "result": "15 passed, 1 asyncio config warning",
+      "log": "/tmp/iteration78-implementation/examplesback-pytest5.log"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest tests/unit/test_fnn_embedding_example.py tests/unit/test_self_similarity_example.py -q",
+      "result": "54 passed, 1 asyncio config warning",
+      "log": "/tmp/iteration78-implementation/examplesback-existing.log"
+    },
+    {
+      "command": "git -c core.whitespace=cr-at-eol diff --check -- [owned examples files]",
+      "result": "pass; 001 strategy retained original CRLF"
+    }
+  ],
+  "remaining": [
+    "Review monthly timing change: first observed trading bar rather than prior historical last bar; expected behavioral change.",
+    "maturity_dates are explicit caller inputs, no source authority established. No guaranteed execution on missing/stale data.",
+    "Real 003 data and previously generated NPZ were not modified or rebuilt; regenerate with prepare_data before comparing, new contract checked by matching owner.",
+    "No real training/full strategy baseline/remote deployment performed.",
+    "Only selected I78-194 FNN cache contract was assigned, other uncertain items belong to primary."
+  ],
+  "latency_policy_followup": {
+    "intent": "003 caller explicitly forwards causal default or chosen zero-delay simulation; preserve per-trade timing provenance, bucket_end_v1, symbol/date validation, configurable BTC date.",
+    "files_modified": [
+      "examples/backtest/003_hft_notebook_examples/prepare_data.py",
+      "examples/backtest/003_hft_notebook_examples/README.md",
+      "tests/iteration78/test_examplesback_latency.py"
+    ],
+    "preexisting_group_changes_preserved": [
+      "examples/backtest/003_hft_notebook_examples/common.py"
+    ],
+    "checks": [
+      {
+        "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest tests/iteration78/test_examplesback_latency.py tests/iteration78/test_examplesback.py -q",
+        "result": "19 passed; asyncio config warning",
+        "log": "/tmp/iteration78-implementation/examplesback-latency.log"
+      },
+      {
+        "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest tests/iteration78/test_examplesback_latency.py -q",
+        "result": "4 passed; asyncio config warning",
+        "log": "/tmp/iteration78-implementation/examplesback-latency-final.log"
+      },
+      {
+        "command": "conda run --no-capture-output -n base python -m black examples/backtest/003_hft_notebook_examples/prepare_data.py tests/iteration78/test_examplesback_latency.py",
+        "result": "formatted"
+      },
+      {
+        "command": "git diff --check -- examples/backtest/003_hft_notebook_examples tests/iteration78/test_examplesback_latency.py",
+        "result": "passed"
+      }
+    ],
+    "limits": "Synthetic zipped CSV only; no live provider, real receive timestamp or external engine was validated. Existing prepared data must be regenerated for causal bucket and timing contracts."
+  }
+}

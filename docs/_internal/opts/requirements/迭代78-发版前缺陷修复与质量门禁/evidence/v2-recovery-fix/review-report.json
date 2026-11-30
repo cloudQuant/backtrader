@@ -1,0 +1,50 @@
+{
+  "status": "LOCAL_REVIEWED_FINAL_CANDIDATE_PENDING",
+  "source_parent_commit": "666cbc213fc5e1b2772aefa41473f1f70aa5ba73",
+  "source_sha256": {
+    "backtrader/brokers/btapibroker/_btapi_recovery.py": "f4c5ba03c72a965220706753f652d14ed4db404e2c9e6f42a96d1a14b2c8c2dd",
+    "backtrader/brokers/btapibroker/service_recovery_attestation.py": "ad625bec22d9c85a01a786b83cef8ee0b0b3fe15cc65f4737c5a70bb1b3bde9a",
+    "backtrader/strategy.py": "195d206ad40ddb06d0a0ec54f8cbc6f133d2decf6b206ba30c2d910171ac3ec6",
+    "tests/iteration78/test_recovery_contract.py": "5889c3d6d587cf8d554b5258abd79d2a81adfd9d5163d2a04ebf60689fe011f3",
+    "tests/iteration78/test_recovery_v2_integration.py": "9d66687b3bc38658fb35db715892327578af376052ff146b4cf2223b172665e1",
+    "tests/integration/live/test_dual_mode_single_writer.py": "be0475fe75650311423da60ec77f50a899422ce07623a4eefd049bde915f2f7a"
+  },
+  "root_tests": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "command": "PYTHON_DOTENV_DISABLED=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 BT_SKIP_PYTEST_TMP_CLEANUP=1 BT_I78_EXPECT_SOURCE_ROOT=/Users/yunjinqi/Documents/new_projects/backtrader /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -p pytest_asyncio.plugin -p pytest_mock.plugin tests/iteration78/test_recovery_v2_integration.py tests/iteration78/test_recovery_contract.py tests/unit/execution/test_iter77_notification_journal_recovery.py --timeout=120 -q -o addopts= --basetemp=/tmp/backtrader-i78-primary-v2-20261130 --junitxml=/tmp/iteration78-implementation/primary-v2-recovery.xml"
+  },
+  "worker_fixture_tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "sdk_source_commit": "cbc26db33bd8455687e5bbedbff4a286d6a03b04",
+  "sdk_installed_metadata": "0.15.5 (stale editable distribution metadata; source commit is authoritative only for this source run)",
+  "execution_source_commit": "acf4911aeaa79e093d74a01514eec44575adc410",
+  "limitations": [
+    "LOCAL/FAKE only, no real account/network or installation proof",
+    "new binding with old persisted context remains rejected; no silent journal migration",
+    "whole candidate offline/integration/performance/package/platform gates pending"
+  ],
+  "files_sha256": {
+    "full-chain-before-extra.log": "bb8ab14e212a100a749c8c0692f83374183a4073e6024c424636b13e1645d99e",
+    "issue-commit-trace-draft.json": "dca633694d546f2c455a2268f96fc17b641910aacb6d86ecf9edbf15db1e381a",
+    "primary-v2-recovery.xml": "7d8c99898d36388c56a6c349201508eeaa681ea7317bc2fa57c06d000017b565",
+    "full-chain-diagnostic2.log": "bedf983c4090b1cd248c3aa3c10d1637269ebec9128d499a178d6e2a5830f249",
+    "remaining-gates-draft.json": "c187dfdfeac74a12c37dca498f71be51a8bbd6665315cd1a12925c3565f43877",
+    "integration-public-template.log": "31bd7c7db0a86beec7c76d35babbc6bfb646800ceac47227c0148f52ff21f75f",
+    "dependencies-git.txt": "a36107cd7a63e2c78c9ab02bb8d4701eba20eb950b01fc9b6629bc1f44540770",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "primary-v2-recovery.log": "a12c06784bed34d7922d9371b41d25ef4497029f7ea1aef0be0e65d46036aee0",
+    "updated-lines-report.json": "30efeaa54eec4267163796f34b8253e29ef47911ba664de22a549aa95c6adb3f",
+    "black.log": "25369eabb8c122f861d58ddb255f81f4b9ee797f42f3882975bef953218258ed",
+    "source-proof.log": "07255796575200516989ebbe6e67b7a658c8803f6d792ef090e2bbc1bad73452",
+    "full-chain-diagnostic.log": "9b094a919d434f56cd3202d4dc43c2fbec71b3c95595bcd0a01248ef648463d8",
+    "final-tests.log": "c0930b5827ee5e53bb8ff0c83723e01b45d92f41b057162286a2ad5581abba61",
+    "updated-plots-report.json": "c195ad452922fe798049bf12c6d508511aa4885e03fea4dd5b62c157ef321f7f",
+    "updated-examplesback-report.json": "7c207d1891b14391d2a94f9396fefed57d703b7900a9a38cc37ed8ae51799620",
+    "updated-release-report.json": "40035ff302bd8463c1df8aaf2dc14f94043ad224a540ea3c99ea9fb3916b03af",
+    "full-chain-replay.log": "9aa92167e9ee9602085b717eb8fbaef124167089e42b0560a8fb2053083df895"
+  }
+}
