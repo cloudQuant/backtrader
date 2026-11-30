@@ -1,0 +1,23 @@
+from datetime import datetime, timezone
+import backtrader as bt
+from backtrader.feeds.btapifeed.replay_btapi_feed import ReplayBtApiFeed
+from bt_api_py.replay_market_contracts import (ReplayMarketMode, ReplayMarketPollStatus, ReplayMarketTickEvent, ReplayMarketTickPollResult, ReplayVolumeSemantics, MarketInstrumentKey)
+inst = MarketInstrumentKey('ctp', 'CZCE', 'demo', 'future', 'SA701', 'SA701')
+class Source:
+    replay_mode = ReplayMarketMode.REPLAY
+    replay_source_ref = 'test'
+    replay_epoch = 'e1'
+    instrument = inst
+    def __init__(self): self.n=0
+    def start_replay(self, symbol): pass
+    def close_replay(self, symbol): pass
+    def poll_replay_tick(self, symbol):
+        self.n += 1
+        if self.n <= 2:
+            event = ReplayMarketTickEvent(mode=self.replay_mode, source_ref=self.replay_source_ref, replay_epoch=self.replay_epoch, instrument=inst, event_time_utc=datetime(2026,1,1,9,0,self.n,tzinfo=timezone.utc), sequence=self.n, last_price=100.0+self.n, delta_volume=float(self.n), volume_semantics=ReplayVolumeSemantics.DELTA)
+            return ReplayMarketTickPollResult(status=ReplayMarketPollStatus.EVENT, event=event)
+        return ReplayMarketTickPollResult(status=ReplayMarketPollStatus.EOF, final_event_time_watermark_utc=datetime(2026,1,1,9,1,tzinfo=timezone.utc))
+class Capture(bt.Strategy):
+    def __init__(self): self.rows=[]
+    def next(self): self.rows.append((str(self.data.datetime.datetime(0)),self.data.open[0],self.data.high[0],self.data.low[0],self.data.close[0],self.data.volume[0]))
+c=bt.Cerebro(); d=ReplayBtApiFeed(dataname='SA701', replay_market_tick_port=Source(), timeframe=bt.TimeFrame.Minutes, compression=1); c.adddata(d); c.addstrategy(Capture); print('source timeframe:',d._timeframe,'rows:', c.run()[0].rows)

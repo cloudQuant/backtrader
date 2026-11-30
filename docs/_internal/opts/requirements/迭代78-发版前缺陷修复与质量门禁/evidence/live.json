@@ -1,0 +1,59 @@
+{
+  "head": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "findings": [
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_stop.py",
+      "line": 43,
+      "severity": "P1",
+      "category": "关闭状态/恢复中的活动订单漏报",
+      "trigger": "启动对账找到自己仍在交易所活动的订单，但对应 Feed 尚未装入或尚无第一根 bar；此时停止，或没有 Feed 的订单在 next 后停止。",
+      "call_chain": "_direct_reconcile -> _direct_restore_order 将订单放进 _direct_deferred_restore 或 _direct_awaiting_bar，并将持久 marker 标记 ACCEPTED；_direct_stop 只扫描已生成的 _direct_meta，unknown_markers 也不包含已确认活动的 marker。",
+      "impact": "该订单没有撤单，仍在远端活动；返回和持久化的关闭摘要却为 STOPPED、unresolved_working_orders=0，可能使上层误判关闭干净。持久 marker 仍然保留，未证明自动重复下单。",
+      "evidence": "UNIT/FAKE，独立 tempfile：构造已存在的 ACCEPTED marker 与同身份活动订单。无 Feed 时 next 前和 next 后，以及 Feed 无 bar，均返回 STOPPED、unresolved_working_orders=0；marker 停止后仍为 ACCEPTED，cancel_calls=0。next 后 _direct_deferred_restore 已清空，symbol 标记 restored_order_without_data，仍然漏报。",
+      "fix": "在确定停止摘要时按持久 marker 和恢复状态统计未被终态证明的自有订单，覆盖已延迟、等待 bar 以及已从队列移除但未可管理的订单，并与本地订单去重；安全条件不成立时不擅自发送撤单。",
+      "acceptance": "补充无 Feed、无首 bar、next 后以及已确认终态等回归：仍活动或状态不明时绝不能返回干净 STOPPED；取消或终态证明后才允许清除，验证持久身份及无重复下单。",
+      "age": "既有：adefd2bd9^ 的 _btapi_direct_mode.py 已有同样仅遍历 _direct_meta 和延迟恢复逻辑；迭代77的 unknown_markers 检查未覆盖此类已确认活动订单。",
+      "reproduction_script": "/tmp/backtrader-ocr-20261130/repro_direct_deferred_stop.py"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_stop.py",
+      "line": 116,
+      "severity": "P1",
+      "category": "关闭失败被报告为成功",
+      "trigger": "Direct Broker 停止时 Store.stop 抛异常，或返回 shutdown_state=INCOMPLETE/FAIL。",
+      "call_chain": "_direct_stop 先保存 STOPPED 摘要，再调用 Store.stop；忽略返回状态，异常只记录日志。get_shutdown_summary 直接保留该 STOPPED。",
+      "impact": "上层会收到干净停止，即使 Store 没有确认服务和事件管道退出；无法凭该摘要判定资源或事件已完整关闭。",
+      "evidence": "UNIT/FAKE，独立 tempfile：Store.stop 人工抛 RuntimeError，stop() 与 get_shutdown_summary() 均为 STOPPED；另一个 Store.stop 返回 {shutdown_state: INCOMPLETE}，stop() 仍为 STOPPED。真实 Store 源码 _store_lifecycle.py:595-612 可返回 INCOMPLETE。",
+      "fix": "将 Store 停止异常和非 PASS 结果纳入最终摘要；按合同映射为 UNKNOWN/BLOCKED 等非成功状态，保留更严重的活动订单及写入在途信息，保存最终摘要后再返回。",
+      "acceptance": "补充抛异常、INCOMPLETE、FAIL、PASS 和并发在途订单等 FakeStore 测试；验证 stop() 和 get_shutdown_summary 一致，未证明关闭时不返回 STOPPED。",
+      "age": "既有：adefd2bd9^ 的 _btapi_direct_mode.py 中已有相同的异常吞并及忽略返回值行为。",
+      "reproduction_script": "/tmp/backtrader-ocr-20261130/repro_direct_store_stop.py"
+    }
+  ],
+  "reviewed_files": [
+    "backtrader/account_book.py",
+    "backtrader/brokers/btapi_sessions.py",
+    "backtrader/brokers/btapibroker/_direct_stop.py",
+    "backtrader/brokers/btapi_state/state_dir.py",
+    "backtrader/brokers/btapi_state/order_ref.py",
+    "tests/unit/brokers/direct/test_iter77_unknown_stop.py"
+  ],
+  "checks": [
+    "核对 HEAD 与指定 a1863c238 一致，开始和结束 git status 一致；未修改仓库源码。",
+    "读取 AGENTS.md、职责规范顶部和审查规则；对相关代码局部追踪提交、UNKNOWN、重启和 stop。",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n base python -m pytest -q tests/unit/brokers/direct/test_iter77_unknown_stop.py tests/unit/test_iter77_account_book_lifecycle.py：20 passed。",
+    "同环境运行 tests/unit/brokers/direct/test_direct_stop_and_facts.py tests/unit/brokers/direct/test_direct_restart_reconcile.py：44 passed。",
+    "同环境运行 test_direct_day_switch_write_fences.py -k test_stop_waits_for_a_committed_settlement_and_records_it：2 passed，13 deselected。",
+    "首次 pytest 因外部自动加载插件重复注册 --timeout 失败；禁用第三方插件自动加载后通过，出现 asyncio_default_fixture_loop_scope 未识别配置警告。",
+    "已知 mypy _direct_waiting.py:21：仅为当前仓库无调用的 _bind_time_helpers 中 global 赋值，_monotonic 不在其他路径读取；该静态问题不支持宣称运行时 NameError。",
+    "已知 mypy _broker_rules.py:70：ParameterizedBase.set_param 实际返回 None，赋值并返回 None 本身不影响参数更新；未发现调用依赖非 None 返回值。",
+    "两项缺陷分别使用本仓 tests/unit/brokers/direct/_fakes.py 和独立临时状态目录复现，无网络连接和真实账户操作。",
+    "两个独立复现脚本已保存并运行成功；从仓库根目录运行时需 PYTHONPATH=\"$PWD\" 和约定 conda Python。"
+  ],
+  "gaps": [
+    "本次审查限时聚焦高风险调用链，broker/state/factor 包其余文件只局部抽查，并非逐文件全面审核。",
+    "未做 SimNow、真实 provider 或跨进程故障注入，UNIT/FAKE 结果不证明账户能力。",
+    "未知 settlement 的 stop 状态边界在现有测试中有 STOPPED 期望（test_direct_day_switch_write_fences.py）；其产品口径需结合完整停止合同判断，未作为独立 finding。",
+    "未运行完整测试套件，也未审查 Store/Feed 其他逻辑。"
+  ]
+}

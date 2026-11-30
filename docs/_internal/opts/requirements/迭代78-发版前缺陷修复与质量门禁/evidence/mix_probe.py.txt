@@ -1,0 +1,29 @@
+import datetime as dt, os, tempfile
+import pandas as pd
+import backtrader as bt
+from backtrader.stores.mixstore import MixStore
+
+class Trace(bt.Strategy):
+    def __init__(self): self.trace=[]
+    def start(self): self.add_timer(when=dt.time(0,0))
+    def notify_timer(self,*a,**k): self.trace.append(('timer',))
+    def notify_bar(self,b): self.trace.append(('bar',b.timestamp,b.close))
+    def next(self): self.trace.append(('next',self.data.datetime.datetime(0).isoformat(),self.data.close[0]))
+
+def run(vals):
+    with tempfile.TemporaryDirectory() as d:
+        path=os.path.join(d,'bars.csv')
+        with open(path,'w') as f:
+            f.write('timestamp,symbol,open,high,low,close,volume\n')
+            for ts,p in vals: f.write(f'{ts},X,{p},{p},{p},{p},1\n')
+        st=MixStore(sources={'X':{'bar':path}})
+        c=bt.Cerebro(stdstats=False); c.setbroker(st.getbroker()); c.adddata(st.getdata(dataname='X')); c.addstrategy(Trace)
+        try: print('mix',vals,c.run()[0].trace)
+        except Exception as e: print(type(e).__name__,str(e))
+if __name__=='__main__':
+    t=1577836800
+    run([(t,100),(t,100),(t+60,102)])
+    run([(t,100),(t,101),(t+60,102)])
+    run([(t+60,101),(t,100)])
+    data=pd.DataFrame({'open':[100,102], 'high':[100,102], 'low':[100,102], 'close':[100,102], 'volume':[1,1]}, index=pd.to_datetime(['2020-01-01 00:00:00','2020-01-01 00:01:00']))
+    c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=data)); c.addstrategy(Trace); print('standard',c.run()[0].trace)

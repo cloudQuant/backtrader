@@ -1,0 +1,135 @@
+{
+  "baseline": {
+    "head": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+    "scope": "只读核心引擎审查；非整仓逐文件审计"
+  },
+  "findings": [
+    {
+      "id": "CORE-01",
+      "title": "事件模式忽略策略定时器",
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/eventrun.py",
+      "line": 158,
+      "severity": "P1",
+      "category": "时钟/策略调度",
+      "trigger": "MixStore/MixFeed 回测包含 bar，策略使用 add_timer 设置到期回调。",
+      "call_chain": "Cerebro.run → runstrategies → _run_event_feeds → _commit_bar_batch → strat._next；该路径从不调用 _check_timers。",
+      "impact": "定时平仓、调仓或风控动作静默缺失，回测结果失真。",
+      "reproduction": "mix_probe.py: 00:00/00:01 bar 的 MixStore 轨迹没有 timer；相同 bar 的 PandasData 对照有 timer。使用真实 MixStore、临时 CSV。",
+      "fix": "在已提交 bar 的正确时点接入普通引擎的 cheat/非 cheat 定时器语义；若无法支持某种定时器则启动前明确拒绝。",
+      "acceptance": "同一合成 bar 序列比较普通与事件模式的到期次数、先后顺序及 cheat timer；纯 tick 不推进 bar 定时器；覆盖 stop。",
+      "novelty": "本次新复现；迭代75开发任务卡已有需求，未发现既有具体缺陷记录。"
+    },
+    {
+      "id": "CORE-02",
+      "title": "同源同时间重复或冲突 bar 被多次推进",
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/eventrun.py",
+      "line": 211,
+      "severity": "P1",
+      "category": "数据时钟/回测正确性",
+      "trigger": "external bar CSV 同一品种的同一收盘时间连续出现两条相同或不同 OHLCV 行。",
+      "call_chain": "SourceCursor 每次暴露一条头记录 → _run_event_feeds 每轮各消费一条 → _commit_bar_batch 每次调用 notify_bar 和 _next；没有已提交键及冲突检查。",
+      "impact": "同一时刻重复生成指标值、策略信号和潜在下单；冲突 bar 默默覆盖/重复，结果失真。",
+      "reproduction": "mix_probe.py: 相同 00:00 两条、冲突 00:00 两条分别都生成两次 bar 与 next，再处理 00:01，未报错。",
+      "fix": "按品种、周期、bar 终态时间追踪身份与内容，同内容去重，冲突明确失败；对已步进时间保持单调且跨 Feed 保证同一批次一次推进。",
+      "acceptance": "重复相同 bar 一次通知和推进；同键不同 OHLCV 明确报错；多 Feed 同时刻、缺柱及紧随同刻其他事件不重复推进。",
+      "novelty": "本次新复现；任务.md:137 和 P2.3 已规定相同去重、冲突报错、每分钟一步。"
+    },
+    {
+      "id": "CORE-03",
+      "title": "输入源逆序时策略时间倒退",
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/data_sources.py",
+      "line": 236,
+      "severity": "P1",
+      "category": "数据顺序/前视污染",
+      "trigger": "单个 MixStore 或 TickStore 输入源的有效记录按时间倒序或中途出现回退。",
+      "call_chain": "SourceCursor._advance 直接接受下一行 → MergeCursor 仅比较各源当前头 → _run_event_feeds 消费并推进策略。",
+      "impact": "先消费未来行情再回到过去，策略持仓及信号已受未来记录影响；运行仍成功返回。",
+      "reproduction": "mix_probe.py: 实际临时 MixStore CSV 先 00:01 再 00:00，结果 next 的时间依次为 00:01、00:00，无异常。",
+      "fix": "在每源读取边界验证声明的完整可用时刻顺序，检测回退立即报带有限上下文的错误；考虑已消费回调不可回滚，以清晰失败语义阻止结果被当作成功。",
+      "acceptance": "CSV 与 callable 源覆盖单源和多源、跨页逆序及相等时间合法性；断言异常且不接受成功结果；单调输入保持既定同刻优先级。",
+      "novelty": "本次新复现；任务.md 的多路合并已有单源单调验证要求。"
+    },
+    {
+      "id": "CORE-04",
+      "title": "事件 Feed 与普通 Feed 混用时事件被静默丢弃",
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/eventrun.py",
+      "line": 52,
+      "severity": "P1",
+      "category": "Feed 路由/静默数据丢失",
+      "trigger": "同一 Cerebro 注册一个普通 PandasData 和一个 EventFeed/TickFeed/MixFeed。",
+      "call_chain": "_has_event_feeds 因并非全部事件 Feed 返回 False → Cerebro._resolve_run_flags → 普通 _runonce/_runnext → EventFeed._load 恒 False；事件 cursor 从未打开。",
+      "impact": "策略没有收到事件，回测却成功返回，可能将不完整结果用于决策。",
+      "reproduction": "mixed_probe.py: 合成两根 Pandas bar 和一个 tick，run 正常返回，steps=2、ticks=0、cursor opens=0。",
+      "fix": "实现两类 Feed 的时钟与事件协调，或在启动之前显式拒绝混合组合。",
+      "acceptance": "两种注册顺序、runonce 和 stepwise 均要么按时序完整投递，要么明确报不支持；无静默成功。",
+      "novelty": "本次新复现；迭代75开发任务卡 P0 要求支持或明确拒绝混合普通 Feed。"
+    },
+    {
+      "id": "CORE-05",
+      "title": "并行优化失败时主进程预加载 Feed 未释放",
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/cerebro.py",
+      "line": 979,
+      "severity": "P2",
+      "category": "异常处理/资源生命周期",
+      "trigger": "maxcpus>1，optdatas/preload/runonce 开启，optcallback 抛异常；worker 或 pool 等阶段失败也可走相同异常出口。",
+      "call_chain": "run → 父进程 data._start/preload → pool.imap → optcallback 抛异常 → terminate/raise/finally join；data.stop 在 finally 之后无法执行。",
+      "impact": "主进程打开的文件、连接及 Feed 内部状态可能泄漏，后续运行或外部资源使用受影响；原异常仍可见。",
+      "reproduction": "opt_probe.py 使用两行内存 PandasData 和 optcallback 抛 ValueError；最终主进程 starts=1、stops=0、_started=True。",
+      "fix": "对父进程所有尝试启动的 Feed 建立异常安全的生命周期记录，在 preload、pool 构造和任务/回调失败时均逐项停止，保留首个异常并记录清理失败。",
+      "acceptance": "callback 失败、preload 第二 Feed 失败、pool 创建失败、worker 抛错及 stop 抛错：已启动项正确释放一次，异常不被覆盖；正常并行优化无双重 stop。",
+      "novelty": "本次新复现；未检索到既有具体记录。"
+    }
+  ],
+  "reviewed_files": [
+    "/Users/yunjinqi/Documents/new_projects/backtrader/AGENTS.md",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/eventrun.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/runonce.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/lifecycle.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/channel.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/event_feed.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/mixfeed.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/integration/test_iter75_p0_event_loop.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/integration/test_iter75_p1_p2_contracts.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/integration/test_iter75_p2_mixstore.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/integration/test_iter75_p2_from_ticks.py"
+  ],
+  "partially_read_or_searched": [
+    "docs/source/developer-guide/repository-responsibilities_zh.md 前220行（当前职责）",
+    "backtrader/cerebro.py 调度/优化部分",
+    "backtrader/_cerebro/execution.py 运行及清理部分",
+    "backtrader/_cerebro/runnext.py 搜索 stop/时钟调用",
+    "backtrader/_cerebro/registry.py 搜索 timer",
+    "backtrader/_cerebro/notifications.py broker 通知片段",
+    "backtrader/feeds/data_sources.py reader/cursor 片段",
+    "backtrader/stores/mixstore.py",
+    "backtrader/brokers/mixbroker.py 首部",
+    "backtrader/strategy.py、lineiterator.py 仅搜索调用",
+    "tests/unit/core/test_cerebro_loop_features.py 部分",
+    "docs/_internal/opts/requirements/迭代75-StoreFeed统一高频中频架构/ 相关合同搜索"
+  ],
+  "checks": [
+    {
+      "command": "conda run --no-capture-output -n base python -m pytest -p no:timeout -q tests/integration/test_iter75_p0_event_loop.py tests/integration/test_iter75_p2_mixstore.py tests/unit/core/test_cerebro_loop_features.py",
+      "result": "18 passed in 1.15s；未覆盖本次缺陷触发场景"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python /tmp/backtrader-ocr-20261130/mix_probe.py",
+      "result": "真实 MixStore 临时 CSV，复现 CORE-01、02、03，普通 PandasData 对照 timer"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python /tmp/backtrader-ocr-20261130/mixed_probe.py",
+      "result": "复现 CORE-04（脚本 import core_probe 会先打印其探针）"
+    },
+    {
+      "command": "conda run --no-capture-output -n base python /tmp/backtrader-ocr-20261130/opt_probe.py",
+      "result": "复现 CORE-05；子进程仅本地内存数据"
+    }
+  ],
+  "gaps": [
+    "已知 abs 指标链 runonce 无限递归按要求未重复复现，不计新发现。",
+    "未完整阅读 cerebro.py、strategy.py、linebuffer.py、lineiterator.py、lineseries.py、lineroot.py 和全部 _cerebro 模块；本报告不代表无其他问题。",
+    "未运行全部回归、真实行情、账户或实盘。",
+    "原有迭代75 A09 重复 run 为 GAP；用同一 EventFeed 连跑第二次无事件，但文档要求每次运行新建 Store，未作为新增缺陷。",
+    "工作区原有 AGENTS.md 修改与未跟踪文件予以保留；未改动产品、测试或构建文件。"
+  ]
+}

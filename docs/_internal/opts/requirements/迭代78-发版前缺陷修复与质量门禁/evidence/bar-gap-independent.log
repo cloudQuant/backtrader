@@ -1,0 +1,4 @@
+ready after snapshot: True
+queue stale reason:
+first bar: {'datetime': datetime.datetime(2026, 1, 1, 9, 0), 'open': 1.0, 'high': 1.0, 'low': 1.0, 'close': 1.0, 'volume': 1.0, 'openinterest': 0.0, 'bar_final': True} bar health failure: None
+feed load: True close: 1.0 continuity degraded: False

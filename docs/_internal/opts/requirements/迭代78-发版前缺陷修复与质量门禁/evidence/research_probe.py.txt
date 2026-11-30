@@ -1,0 +1,38 @@
+import tempfile
+from pathlib import Path
+import pandas as pd
+import backtrader as bt
+from backtrader.research.panel import FactorPanel
+
+idx = pd.date_range('2026-01-01', periods=3)
+frame = pd.DataFrame({'open':[100,100,100], 'high':[100,110,100], 'low':[100,90,100], 'close':[100,100,100], 'volume':[1000]*3}, index=idx)
+class S(bt.Strategy):
+    def next(self):
+        if len(self)==1:
+            self.buy(size=1, exectype=bt.Order.Limit, price=95)
+            self.sell(size=1, exectype=bt.Order.Limit, price=105)
+c=bt.Cerebro(stdstats=False)
+c.adddata(bt.feeds.PandasData(dataname=frame), name='A')
+c.addstrategy(S)
+c.addanalyzer(bt.analyzers.PyFolio, _name='pf')
+c.addanalyzer(bt.analyzers.TradeAnalyzer, _name='ta')
+s=c.run()[0]
+print('TRANSACTIONS', s.analyzers.pf.get_pf_items()[2].to_dict('records'))
+print('TRADE_ANALYSIS', dict(s.analyzers.ta.get_analysis()))
+print('END_VALUE', s.broker.getvalue())
+
+idx=pd.date_range('2026-01-01',periods=2,tz='UTC',name='close_time')
+grid=pd.DataFrame({'open_time':idx-pd.Timedelta(minutes=1)},index=idx)
+fidx=pd.MultiIndex.from_product([idx,['A','B']],names=['time','asset'])
+factors=pd.DataFrame({'f':[1.,2.,3.,4.]},index=fidx)
+prices=pd.DataFrame({'A':[1.,2.], 'B':[3.,4.]},index=idx)
+univ=pd.DataFrame({'A':[True,True], 'B':[False,False]},index=idx)
+panel=FactorPanel(factors=factors,grid=grid,prices_open=prices,prices_close=prices,universe=univ,start=idx[0],end=idx[-1],target_order=['A','B'],factor_order=['f'],directions={'f':1})
+with tempfile.TemporaryDirectory(dir='/tmp') as d:
+    path=panel.to_csv(Path(d)/'panel')
+    u=pd.read_csv(path/'universe.csv')
+    u=u.drop(index=2)
+    u.to_csv(path/'universe.csv',index=False)
+    loaded=FactorPanel.from_csv(path,start=idx[0],end=idx[-1],directions={'f':1},target_order=['A','B'],factor_order=['f'])
+    print('UNIVERSE_INPUT',univ.to_dict('list'))
+    print('UNIVERSE_LOADED',loaded.universe.to_dict('list'))

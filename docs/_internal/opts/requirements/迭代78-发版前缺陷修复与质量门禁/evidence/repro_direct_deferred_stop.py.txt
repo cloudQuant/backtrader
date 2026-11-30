@@ -1,0 +1,34 @@
+"""UNIT/FAKE only; run from Backtrader repository root, no network."""
+import tempfile
+from pathlib import Path
+
+from tests.unit.brokers.direct._fakes import Env, order_event, quiet
+
+for scenario in ("no_feed_before_next", "no_feed_after_next", "feed_without_bar"):
+    with tempfile.TemporaryDirectory(prefix="ocr-direct-recovery-") as directory:
+        env = Env(Path(directory))
+        try:
+            env.init_flat()
+            marker_id, identity = env.seed_marker("000000000071")
+            env.api.active_orders = [order_event(identity, "accepted", sys_id="9991")]
+            if scenario.startswith("no_feed"):
+                env.store._data_feeds = []
+            else:
+                env.feed.reset()
+                env.store._data_feeds = [env.feed]
+            broker = env.start()
+            quiet(broker)
+            report = broker.get_direct_reconcile_report()
+            assert report["restored_orders"] == 1
+            if scenario == "no_feed_after_next":
+                broker.next()
+            summary = broker.stop()
+            marker_status = env.state().pending.get(marker_id)["status"]
+            print(scenario, "summary=", summary, "marker_status=", marker_status,
+                  "cancel_count=", len(env.api.cancel_calls))
+            assert summary["status"] == "STOPPED"
+            assert summary["unresolved_working_orders"] == 0
+            assert marker_status == "ACCEPTED"
+            assert len(env.api.cancel_calls) == 0
+        finally:
+            env.close()

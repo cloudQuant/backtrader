@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/yunjinqi/Documents/new_projects/backtrader/scripts/ci/verify_release_wheel.py", line 327, in <module>
+    main()
+  File "/Users/yunjinqi/Documents/new_projects/backtrader/scripts/ci/verify_release_wheel.py", line 313, in main
+    result = verify(args.wheel, args.source_root, args.install_root, args.version)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yunjinqi/Documents/new_projects/backtrader/scripts/ci/verify_release_wheel.py", line 241, in verify
+    checked, checked_resources, expected_private = _verify_wheel_source_identity(
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yunjinqi/Documents/new_projects/backtrader/scripts/ci/verify_release_wheel.py", line 200, in _verify_wheel_source_identity
+    assert len(expected_private) == 9
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+ERROR conda.cli.main_run:execute(125): `conda run python /Users/yunjinqi/Documents/new_projects/backtrader/scripts/ci/verify_release_wheel.py --wheel /tmp/backtrader-ocr-20261130/pkgdist/back_trader_python-2.2.0-py3-none-any.whl --source-root /Users/yunjinqi/Documents/new_projects/backtrader --install-root /tmp/backtrader-ocr-20261130/pkginstall --version 2.2.0 --output /tmp/backtrader-ocr-20261130/wheel-independent.json` failed. (See above for error)

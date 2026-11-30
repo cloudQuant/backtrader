@@ -1,0 +1,18 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.events import TickEvent
+from backtrader.feeds.event_feed import EventFeed
+from core_probe import Cursor
+class S(bt.Strategy):
+    def __init__(self): self.ticks=0; self.steps=0
+    def notify_tick(self,t): self.ticks+=1
+    def prenext(self): self.steps+=1
+    def next(self): self.steps+=1
+if __name__=='__main__':
+    df=pd.DataFrame({'open':[1,2], 'high':[1,2], 'low':[1,2], 'close':[1,2], 'volume':[1,1]},index=pd.to_datetime(['2020-01-01','2020-01-02']))
+    tick=TickEvent(timestamp=1577836800,symbol='X',price=100,volume=1)
+    cur=Cursor([(1577836800,'tick',tick,1)])
+    c=bt.Cerebro(stdstats=False); c.adddata(bt.feeds.PandasData(dataname=df)); c.adddata(EventFeed(symbol='X',cursor=cur)); c.addstrategy(S)
+    try:
+        s=c.run()[0]; print('mixed success, ticks',s.ticks,'steps',s.steps,'cursor opens',cur.opens)
+    except Exception as e: print('mixed exception',type(e).__name__,str(e))

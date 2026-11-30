@@ -1,0 +1,91 @@
+{
+  "reviewed_commit": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "findings": [
+    {
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_bar_history_cache.py",
+      "line": 87,
+      "severity": "P1",
+      "category": "数据完整性 / 行情恢复",
+      "trigger": "默认 preserve_raw_bars=False；同一 SDK poll 批次中先有 stale=True/continuity=gap 的完成 bar，随后有同品种恢复快照，在 Feed 消费 FIFO 之前完成投影。",
+      "evidence": "离线脚本 repro_bar_gap.py 调用真实 dispatch_store_sdk_events_locked、Store 队列和 BtApiFeed.load；恢复后 is_stream_ready=True、队列 stale reason 为空；先前 stale bar 的健康字段在 normalize 时丢失，Feed load=True、close=1 且 continuity_degraded=False。SDK 来源、时间、账户均为本地合成。",
+      "impact": "之前不健康的 bar 可在恢复后冒充健康数据写入策略数据线，污染策略决定和估值；影响范围以该 SDK bar 事件路由与默认投影为限，未证明实际交易所会提供对应批次。",
+      "fix": "在入队前保留并核验 bar 的 stale、continuity_status、stale_reason 及必要事件标识；不得以较晚恢复快照抹除先前排队 bar 自身的不健康状态。",
+      "acceptance": "构造同批 stale/gap bar 与恢复 snapshot，断言 stale bar 被拒或保持降级且不可进入策略数据线，恢复后续有效 bar 符合原合同；同时覆盖 raw/default 两种投影及无恢复分支。",
+      "new_old": "当前审查新发现；该投影与队列逻辑在迭代 77 前已存在，非 HEAD a1863c238 新引入。",
+      "reproduction": "/tmp/backtrader-ocr-20261130/repro_bar_gap.py"
+    },
+    {
+      "path": "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/replay_btapi_feed.py",
+      "line": 82,
+      "severity": "P1",
+      "category": "回放数据时钟 / OHLCV",
+      "trigger": "ReplayBtApiFeed 设置 timeframe=Minutes、compression=1 且同一分钟有多笔合法 replay tick；默认 timeframe 亦为 Days。",
+      "evidence": "离线脚本 repro_replay_timeframe.py 将 09:00:01 和 09:00:02 两笔价格 101/102、增量量 1/2 的合法回放事件送入 Cerebro，策略收到两条 1 分钟线，分别 OHLC=101 和 102、volume=1 和 2；应按受支持的周期生成一个 OHLC=(101,102,101,102)、volume=3 的完成 bar，或明确拒绝非 tick 周期。",
+      "impact": "策略把逐笔数据当作声明周期的 bar 运行，时间线、OHLC、成交量和指标错误；默认日线同样可能误标。属于离线 replay 结果错误，不宣称直接影响真实账户。",
+      "fix": "恢复独立 Replay Feed 按 timeframe/compression 的确定性事件时间聚合和 EOF 水位收尾；如只支持逐笔，强制 Ticks 并拒绝其他周期，避免错误标注。",
+      "acceptance": "多笔同一周期、跨周期、不同 compression 和 EOF 边界，比较时间/OHLCV/终结性；确保 Ticks 模式逐笔及其他 volume 语义处理明确。",
+      "new_old": "当前审查新发现；迭代 62 拆分独立 ReplayBtApiFeed 时已有该逐笔写线结构，早于迭代 77，非 HEAD a1863c238 新引入。",
+      "reproduction": "/tmp/backtrader-ocr-20261130/repro_replay_timeframe.py"
+    }
+  ],
+  "reviewed_files": [
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_live_bar_queue.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_tick_stream_resync.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_latest_tick_cache.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/_market_source_port.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/_btapi_feed_time.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/replay_btapi_feed.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/replay_market_adapter.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/service_readonly_store.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/livestore.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/store.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/__init__.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/_barrier_primitives.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/_barrier_clock.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/utils/bar_projection.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/unit/feeds/test_service_readonly_observation.py"
+  ],
+  "related_file_sections_only": [
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_bar_history_cache.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_market_delivery_state.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/store_event_dispatch.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_store_market_delivery.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_store_market.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/_store_bootstrap.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/stores/btapistore/btapi_composition.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/base_btapi_feed.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feeds/btapifeed/_btapi_feed_health.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/feed.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/backtrader/_cerebro/execution.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/unit/feeds/test_btapi_feed_dual_mode_parity.py",
+    "/Users/yunjinqi/Documents/new_projects/backtrader/tests/unit/stores/test_btapistore_seed_live_bars.py"
+  ],
+  "checks": [
+    {
+      "name": "target and working tree",
+      "result": "HEAD a1863c2386b23fe08a4972a5ee06a8608ad11b1f；AGENTS.md modified，存在未跟踪目录/文档；没有修改仓库。"
+    },
+    {
+      "name": "stale recovery repro",
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-20261130/repro_bar_gap.py",
+      "result": "复现；ready after snapshot=True；queue stale reason 为空；Feed load=True，continuity_degraded=False。"
+    },
+    {
+      "name": "replay timeframe repro",
+      "command": "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-20261130/repro_replay_timeframe.py",
+      "result": "复现；1 分钟配置收到同分钟两条单笔 bar。"
+    },
+    {
+      "name": "existing focused tests",
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q tests/unit/feeds/test_service_readonly_observation.py tests/unit/feeds/test_btapi_feed_dual_mode_parity.py tests/unit/stores/test_bar_history_cache_copy_fastpath.py",
+      "result": "36 passed, 1 warning in 1.29s；warning 为禁用 pytest 插件自动加载后未知 asyncio_default_fixture_loop_scope 配置。首次未禁用插件时 pytest 自身启动报 --timeout 重复，未执行测试。"
+    }
+  ],
+  "gaps": [
+    "仅上述文件完整阅读，其余仅审阅与问题相关的片段和调用链；未完整审查 resamplerfilter.py、Gateway 适配器、Cohort 与 Store 全部路径。",
+    "采用本机已安装/可导入的 SDK 合同与合成叶子，未隔离构建发行包，也未进行网络、真实账户或 SimNow 验证。",
+    "未修改源码或测试；复现脚本存在 /tmp。",
+    "仅分析事件批处理中 gap 后紧接恢复的公开路径；未确认实际 provider 在运行中产生该模式的频率。"
+  ]
+}

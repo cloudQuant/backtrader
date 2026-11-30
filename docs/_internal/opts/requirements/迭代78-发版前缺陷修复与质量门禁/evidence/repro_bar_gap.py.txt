@@ -1,0 +1,20 @@
+import backtrader as bt
+from backtrader.stores.btapistore.btapistore import BtApiStore
+from backtrader.stores.btapistore.store_event_dispatch import dispatch_store_sdk_events_locked
+from backtrader.feeds.btapifeed.base_btapi_feed import BtApiFeed
+from backtrader.feeds.btapifeed._btapi_feed_health import _bar_health_failure
+from backtrader.errors import BtApiStoreError
+s=BtApiStore(config={'exchange_kwargs':{'CTP___FUTURE':{}}},autostart=False)
+s._subscribed_datanames.add('SA')
+base=dict(kind='bar',symbol='SA',bar_final=True,open=1,high=1,low=1,volume=1,received_monotonic_ns=1,clock_domain_id='synth')
+bad=dict(base,close=1,timestamp='2026-01-01T09:00:00Z',stale=True,continuity_status='gap',sequence=1)
+good=dict(base,close=2,timestamp='2026-01-01T09:01:00Z',stale=False,continuity_status='recovered',snapshot_or_delta='snapshot',sequence=2)
+dispatch_store_sdk_events_locked(s,'CTP___FUTURE',[bad,good],error_type=BtApiStoreError,missing_dependency_error_type=BtApiStoreError,event_header=lambda e,**kw:(e['kind'],e['symbol']))
+print('ready after snapshot:',s.is_stream_ready('SA'))
+print('queue stale reason:',s._live_bar_queue.stale_reason('SA'))
+first=s._live_bar_queue.get('SA')[0]
+print('first bar:',first,'bar health failure:',_bar_health_failure(first))
+f=BtApiFeed(dataname='SA',timeframe=bt.TimeFrame.Minutes,backfill_start=False)
+f.setenvironment(bt.Cerebro()); f._start(); f.store=s
+print('feed load:',f.load(),'close:',f.close[0],'continuity degraded:',f._continuity_degraded)
+f.stop()

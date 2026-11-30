@@ -1,0 +1,51 @@
+{
+  "head": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "findings": [
+    {
+      "path": "backtrader/analyzers/transactions.py",
+      "start_line": 108,
+      "end_line": 116,
+      "severity": "P1",
+      "category": "收益/交易报告正确性",
+      "title": "同一 bar 的反向成交被净额抵消，真实交易消失",
+      "触发": "同一数据的买卖成交发生在一次 next 回调之间，例如同时生效的买入、卖出限价单。",
+      "证据": "临时 probe 调用真实 Cerebro：第二根 bar 买 1@95、卖 1@105，TradeAnalyzer 显示一笔平仓盈利 10、期末价值 10010；PyFolio.get_pf_items 的 transactions 却为空。行 109-116 以临时 Position 合并成交，后续 133-141 行 size 为零时不写入并清空。",
+      "影响": "PyFolio 的交易流水和 get_format_results 交易表缺失真实成交；没有 TradeAnalyzer 时还可能因流水为空误报无交易。",
+      "修复": "保留每个 execution bit 的方向、数量、价格、时间及数据身份，以事件顺序逐条输出；同一时间戳应追加而非覆盖，并维持消费者兼容。",
+      "验收": "合成同 bar 不同价格往返、部分成交和反手；核对交易表、金额、PnL 与 TradeAnalyzer 一致；覆盖 runonce 与逐 bar 路径。",
+      "新旧": "历史缺陷；git blame 显示聚合逻辑源于 2a745f078d（2021），非本次 HEAD 新增。"
+    },
+    {
+      "path": "backtrader/research/panel.py",
+      "start_line": 535,
+      "end_line": 542,
+      "severity": "P1",
+      "category": "研究数据对齐/股票池",
+      "title": "缺失的 CSV 股票池值被转换成 True",
+      "触发": "FactorPanel.from_csv 加载的 universe.csv 某个 time/asset 行缺失或值为空，同时该时间和资产仍在其他行出现。",
+      "证据": "临时 probe 用公开 FactorPanel.to_csv 生成两日两资产数据，删除首日 B=False 的单行，再 from_csv；原 B=[False, False]，载入变为 [True, False]，没有异常。pivot 产生 NaN，astype(bool) 将 NaN 转为 True，之后 _as_bool_frame 无法检测缺失。",
+      "影响": "原本不在投资池的资产被纳入统计，悄然污染研究结果；已生成或截断的 CSV 都可能受影响。",
+      "修复": "转换前严格验证每个时间/资产组合完整且唯一，显式解析非空布尔值，缺失或无效值抛 DatasetError；不能先将未知强制转为 True。",
+      "验收": "完整布尔 CSV 正常往返；单个缺失行、空值、非法文本、重复键分别拒绝；验证 False 不变。",
+      "新旧": "历史缺陷；git blame 标记 2bf24693db（2026-10-22）。"
+    }
+  ],
+  "reviewed_files": [
+    "backtrader/analyzers/pyfolio.py",
+    "backtrader/analyzers/transactions.py",
+    "backtrader/research/align.py",
+    "backtrader/research/panel.py",
+    "backtrader/research/sink.py",
+    "tests/unit/analyzers/test_pyfolio_master_compatibility.py"
+  ],
+  "checks": [
+    "git --no-pager rev-parse HEAD 确认 a1863c2386b23fe08a4972a5ee06a8608ad11b1f；目标源码没有本地修改。",
+    "/Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python /tmp/backtrader-ocr-20261130/research_probe.py：真实 Cerebro 限价单、FactorPanel 临时 CSV 实测复现两项。",
+    "git --no-pager blame 分别核对两处缺陷来源。"
+  ],
+  "gaps": [
+    "本次是高风险抽样，不是整个 research、indicators、analyzers、observers、futures 全量审计；未完整阅读大体积 operators.py、_expression.py、factor_strategy.py，未进行全套测试或性能基准。",
+    "未使用私密配置、真实账户、网络或修改仓库；证据只覆盖本地合成数据。",
+    "PyFolio 将全量策略收益与交集基准收益相减的日期范围口径及 DAILY_WIN_RATIO 定义存在疑点，因未独立证明外部合同，未作为 findings。"
+  ]
+}

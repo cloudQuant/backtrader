@@ -1,0 +1,3 @@
+no_feed_before_next summary= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0} marker_status= ACCEPTED cancel_count= 0
+no_feed_after_next summary= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0} marker_status= ACCEPTED cancel_count= 0
+feed_without_bar summary= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0} marker_status= ACCEPTED cancel_count= 0

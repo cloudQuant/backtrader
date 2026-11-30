@@ -1,0 +1,6306 @@
+{
+  "total_files": 1045,
+  "reviewed_files": 60,
+  "skipped_files": 985,
+  "coverage_rate": 5.74,
+  "additional_context_files": [
+    "AGENTS.md",
+    "conftest.py",
+    "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md",
+    "pytest.ini",
+    "requirements-ci-sdk.txt",
+    "requirements.txt",
+    "scripts/install_win.bat",
+    "scripts/sync_and_test.py",
+    "tests/integration/test_iter75_p0_event_loop.py",
+    "tests/integration/test_iter75_p1_p2_contracts.py",
+    "tests/integration/test_iter75_p2_from_ticks.py",
+    "tests/integration/test_iter75_p2_mixstore.py",
+    "tests/unit/analyzers/test_pyfolio_master_compatibility.py",
+    "tests/unit/brokers/direct/test_iter77_unknown_stop.py",
+    "tests/unit/brokers/test_matching_core_enhanced.py",
+    "tests/unit/brokers/test_tickbroker_enhanced.py",
+    "tests/unit/feeds/test_service_readonly_observation.py"
+  ],
+  "candidate_files": [
+    {
+      "path": ".github/CODEOWNERS",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": ".github/workflows/docs-auto-build.yml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": ".github/workflows/pr-governance.yml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": ".github/workflows/publish-pypi.yml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "Makefile",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/channel.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/_cerebro/eventrun.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/_cerebro/execution.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/lifecycle.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/_cerebro/notifications.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/presentation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/registry.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/runnext.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/_cerebro/runonce.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/account_book.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/analyzer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/_strategy_scope.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/annualreturn.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/calmar.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/drawdown.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/leverage.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/logreturnsrolling.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/periodstats.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/positions.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/pyfolio.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/analyzers/returns.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/sharpe.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/sharpe_ratio_stats.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/sqn.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/timereturn.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/total_value.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/tradeanalyzer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/analyzers/transactions.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/analyzers/vwr.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/plot.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/analyzers/recorder.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/app.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/live/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/live/client.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/live/datahandler.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/plot_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/blackly.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/scheme.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/schemes/tradimo.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tab.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/analyzer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/config.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/live.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/log.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/metadata.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/performance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/tabs/source.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/utils/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/utils/helpers.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/bokeh/webapp.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_factor/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_factor/coordination.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_factor/facts.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_sessions.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/__main__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/cli.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_route.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_execution_state.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_initialization.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_order_state.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/gateway_pending.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/identity.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/legacy_export.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/order_ref.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/pending.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/snapshot.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/state_dir.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapi_state/waiting_notify.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_account_positions.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_account_reads.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_commands.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_fills.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_lifecycle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_logging.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_managed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_recovery_control.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_rules.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_broker_updates.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_direct_mode.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_events.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_gateway_stream.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_owner_fence.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_reconciliation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_recovery.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_btapi_strategy_ledger.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_calendar_permissions.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_day_switch.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_execution_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_fills_gaps.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_helpers.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_recovery.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_settlement.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_stop.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_direct_waiting.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_execution_parent_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_execution_routing_apply.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_observations.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_gateway_workflows.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/_service_execution_recovery.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/base_btapi_broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/direct_btapi_broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/gateway_btapi_broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/journal_ports.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/run_status.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_execution_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_recovery_attestation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_refresh_loop.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/service_strategy_account_book.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/btapibroker/strategy_notification_journal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/direct_btapi_broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/factor_replay.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/gateway_btapi_broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/matching/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/matching/binance_bbo.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/matching/binance_bbo_compare.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/matching/examples.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/matching/exchange.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/matching/impact_models.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/matching/latency.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/matching/matching_core.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/matching/queue.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/matching/recorder.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/matching/state.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/brokers/mixbroker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/brokers/tickbroker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/btrun/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/btrun/btrun.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/cerebro.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/channel.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/comminfo.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/commissions/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/commissions/option_premium.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/configs/account_config_example.yaml",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/dataseries.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/errors.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/events.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/blaze.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/__init__.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_barrier_clock.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_barrier_primitives.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_barrier_quotes.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_cohort.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_calendar.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_flags.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_health.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_ticks.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_btapi_feed_time.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_calendar_query_port.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/_market_source_port.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/barrier.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/base_btapi_feed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/direct_btapi_feed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/gateway_btapi_feed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/gateway_market_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_factor_source.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/market_tick_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/replay_btapi_feed.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btapifeed/replay_market_adapter.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/btcsv.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/chainer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/cryptohftdata.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/csvgeneric.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/data_sources.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/data_validator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/direct_btapi_feed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/event_feed.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/gateway_btapi_feed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/influxfeed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/livefeed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/mixed_channel.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/mixfeed.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/feeds/mt4csv.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/pandafeed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/quandl.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/rollover.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/sierrachart.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/tickfeed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/vchart.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/vchartcsv.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/vchartfile.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/feeds/yahoo.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/fillers.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/bsplitter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/calendardays.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/datafiller.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/datafilter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/daysteps.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/heikinashi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/renko.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/filters/session.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/flt.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/functions.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/bundle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/calendar.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/expected_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/grid.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/ranking_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/futures/rollover.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/accdecoscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/aroon.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/atr.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/awesomeoscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/basicops.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/bollinger.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/cci.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/channels_ext.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/absolutely_no_lag_lwma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/absolutely_no_lag_lwma_color.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/accumulation_distribution_line.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/adx_cross_hull_style_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/adxdmi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ai_acceleration_deceleration_oscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/altr_trend_signal_v22.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/anchored_momentum_line.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/any_range_cld_tail_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/aroon_horn_sign_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/aroon_oscillator_sign_alert.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/arrows_curves_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/as_ctrend_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/asimmetric_stoch_nr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/atr_normalize_histogram.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/average_change_candle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bb_squeeze_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bezier_st_dev_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/binary_wave_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_c_momentum_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_cmi_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_csi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_ergodic.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_t_stoch_i.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_ts_stochastic.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/blau_tvi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brain_trend_signal_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/brake_parb_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/breakout_bars_trend_v2.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bsi_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bulls_bears_eyes.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bulls_power.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bw_wise_man1_signal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/bykov_trend_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/candle_stop_color.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/candles_x_smoothed_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/candlesticks_bw.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/caudate_x_period_candle_color.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/cci_histogram_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/cci_woodies_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/center_of_gravity_candle_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/center_of_gravity_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/cg_oscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/close_line_cci.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/close_price_fractals.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color3rd_gen_xma_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_bb_candles_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_coppock_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_hma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_j_variation_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_metro_de_marker_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_metro_stochastic_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_metro_wpr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_schaff_de_marker_trend_cycle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_schaff_trend_cycle_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_step_xccx_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_x2_ma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_x_derivative.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/color_zerolag_de_marker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/corrected_average_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/darvas_boxes_system.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/dema_range_channel_color.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/derivative_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/digital_ft01_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/digital_macd.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/donchian_channels_system.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/dots_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ef_distance_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ema_rsi_va.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/envelopes_jp_alonso.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/f2a_ao_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fatl_filter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fibo_candles_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fine_tuning_ma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fisher_org_v1.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fisher_org_v1_sign.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/force_index_ema.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/force_index_ema_2.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/forecast_oscilator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/fractal_amambk.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/frama_series.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/frasm_av2_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/go_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/hlr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/hma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i4_drfv2.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i4_drfv3.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_anch_mom_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_de_marker_sign_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_gap_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_stoch_komposter_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/i_trend_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/iamma_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/indexed_moving_average.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/instantaneous_trend_filter_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/inverse_reaction_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/irsi_sign_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/iwpr_sign_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/j_brain_trend1_sig_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/j_tpo_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/jma_slope_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kalman_filter_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kalman_filter_line.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kama_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/karacatica_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kdj_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_nrp_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/kwan_rdp_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_adx_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_filter_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_plus_di_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/laguerre_roc_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/le_man_signal_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/linear_reg_slope_v2_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/loco_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/lrma_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/lsma_angle_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ma_rounding_channel_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/macd2_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/macd_candle_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/malr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/momentum_candle_sign_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/moving_average_fn_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/mt5_stochastic_close_close.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/muv_nor_diff_cloud_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/non_lag_dot_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/nrtr_extr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/nrtr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/p_channel_system.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/percent_envelope.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/percentage_crossover_channel.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/pivot_zig_zag_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/price_channel_stop_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/price_extreme_channel.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/qqe_cloud_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ravi_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/raw_close_close_stochastic.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rd_trend_trigger_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/renko_level.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/renko_line_break.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rftl_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rkd_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/roc2_vg_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rsi_histogram_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rsi_slowdown.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rsioma_v2.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/safe_adx.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/shared_strategy_indicators.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/sidus_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/silver_trend_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/sliding_range_color.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/slow_stoch.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/smoothed_adx_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/smoothed_rsi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/spearman_rank_correlation_histogram.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/stalin_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/starter_laguerre_filter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/step_manrtr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/t3_alarm_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/t3_average.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/t3_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/the20s_v020_signal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/three_candles_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/time_line.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trading_channel_index_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_arrows_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_continuation_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_intensity_index_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trend_manager_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/tri_x_candle_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trigger_line.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/triple_ema_rate.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/trvi_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/two_pb_ideal_xosma_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ultra_absolutely_no_lag_lwma_color.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/ultra_wpr_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/up_down_candle_strength.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vinin_i_trend_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/volume_weighted_ma_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/volume_weighted_ma_st_dev_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vwap_close_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vwma_candle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/vwma_digit_system.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/wami.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/wprsi_signal_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/x_fisher_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xcci_histogram_vol_direct_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xcci_histogram_vol_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_ichimoku.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_ishimoku_channel_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_ishimoku_line.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xma_range_bands_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xmacd_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_de_marker_histogram.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_histogram_vol_direct_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrsi_histogram_vol_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/xrvi_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/zero_lag_macd.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/zig_zag_recent_pivot_signal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/contrib/zpf_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/crossover.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/dema.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/demarker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/deviation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/directionalmove.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/dma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/dpo.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/dv2.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/ema.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/envelope.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/hadelta.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/heikinashi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/hma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/hurst.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/ichimoku.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/kama.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/kst.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/lrsi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/mabase.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/macd.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/momentum.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/moneyflow.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/mt5atr.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/myind.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/obv.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/ols.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/oscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/percentchange.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/percentrank.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/pivotpoint.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/prettygoodoscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/priceops_ext.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/priceoscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/psar.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/rmi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/rsi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/sma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/smma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/spread.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/stochastic.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/supertrend.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/trend_ext.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/trix.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/tsi.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/ultimateoscillator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/vortex.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/williams.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/wma.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/zlema.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/indicators/zlind.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/linebuffer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/lineiterator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/lineroot.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/lineseries.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/mathsupport.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/metabase.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/mixins/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/mixins/singleton.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/_windows_anchor.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/adapters.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/channels.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/config.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/core.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/security.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/session.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/signatures.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/notifications/transport.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/_strategy_scope.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/benchmark.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/broker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/buysell.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/drawdown.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/logreturns.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/timereturn.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/trade_logger.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/observers/trades.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/order.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/parameters.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/finance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/formatters.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/locator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/multicursor.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/plot.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/plot_plotly.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/scheme.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/plot/utils.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/position.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/profiles.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/reports/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/reports/charts.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/reports/performance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/reports/reporter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/resamplerfilter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/_expression.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/_helpers.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/align.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/research/alpha101/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/_metadata.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha001.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha002.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha003.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha004.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha005.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha006.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha007.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha008.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha009.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha010.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha011.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha012.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha013.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha014.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha015.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha016.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha017.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha018.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha019.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha020.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha021.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha022.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha023.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha024.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha025.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha026.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha027.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha028.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha029.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha030.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha031.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha032.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha033.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha034.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha035.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha036.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha037.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha038.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha039.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha040.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha041.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha042.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha043.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha044.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha045.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha046.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha047.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha048.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha049.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha050.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha051.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha052.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha053.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha054.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha055.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha056.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha057.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha058.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha059.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha060.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha061.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha062.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha063.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha064.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha065.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha066.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha067.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha068.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha069.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha070.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha071.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha072.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha073.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha074.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha075.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha076.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha077.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha078.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha079.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha080.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha081.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha082.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha083.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha084.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha085.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha086.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha087.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha088.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha089.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha090.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha091.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha092.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha093.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha094.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha095.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha096.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha097.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha098.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha099.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha100.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/alpha101/alpha101.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/factor_indicator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/factor_report.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/fincore_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/live.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/live_capacity.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/live_cohort.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/operators.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/panel.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/research/sink.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/research/specs.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/research/strict.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/signal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/signals/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/sizer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/sizers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/sizers/allocation_sizer.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/sizers/fixedsize.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/sizers/percents_sizer.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/sizers/strategy_account_book.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/store.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/stores/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_balance_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_account_position_subscription.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_bar_history_cache.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_contract_metadata.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_latest_tick_cache.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_live_bar_queue.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_market_delivery_state.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_reads.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_account_risk.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_bootstrap.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_calendar.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_binding_registry.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_execution_bridge.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_helpers.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_lifecycle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_market.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_market_delivery.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_metadata.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_reconciliation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_store_security.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/_tick_stream_resync.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/stores/btapistore/account_risk_state.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/base_btapi_store.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/bounded_metadata_probe.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapi_composition.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/btapistore.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/command_completion_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/direct_btapi_store.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_btapi_store.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_config.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/gateway_instrument_status.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/managed_execution.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/order_preflight.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/order_request_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/reconciliation_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_command_runtime.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_correlated_order_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_execution.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/sdk_reconciliation_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_execution_group.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_read_proxy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/service_readonly_store.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_batch.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_dispatch.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_event_notifier.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_lifecycle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_order_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/store_route_policy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/trading_calendar_config.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/btapistore/unverified_order_projection.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/direct_btapi_store.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/gateway_btapi_store.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/livestore.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/stores/mixstore.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/service_observation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/tickstore.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/stores/vchartfile.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/strategies/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/strategies/ctp_future.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/strategies/factor_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/talib.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/timer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/trade.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/tradingcal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/autodict.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/bar_projection.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "backtrader/utils/coercion.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/date.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/dateintern.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/flushfile.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/fractal.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/get_metrics.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/load_data.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/log_message.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/ordereddefaultdict.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/paths.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/py3.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/redaction.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/runtime_redaction.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/utils/tick_snapshot.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/version.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "backtrader/writer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/.gitignore",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/001_multi_extend_data/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/001_multi_extend_data/strategy_multi_extend_data.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/common.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/compare.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/compare_all.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/run_backtrader.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/002_hft_alignment_demo/run_hftbacktest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/common.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/compare.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/prepare_data.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/run_backtrader.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/003_hft_notebook_examples/run_hftbacktest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/004_midfreq_demo/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/005_midfreq_arbitrage/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/006_plots/example_bokeh_charts.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/006_plots/example_plotly_charts.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/006_plots/example_report_generation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/006_plots/plot_plotly_example.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_pair_arbitrage/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_single_symbol/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/bbroker_5s_single_symbol/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_pair_arbitrage/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_single_symbol/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_5s_single_symbol/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_pair_arbitrage/pair_mix_arbitrage_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_pair_arbitrage/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_single_symbol/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/mixbroker_single_symbol/single_symbol_mix_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_pair_arbitrage/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_single_symbol/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_5s_single_symbol/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_pair_arbitrage/pair_tick_arbitrage_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_pair_arbitrage/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_single_symbol/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/007_ctp/tickbroker_single_symbol/single_symbol_tick_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/008_dual_side/dual_side_basic.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/008_dual_side/dual_side_hedge.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/008_dual_side/dual_side_vs_net.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/009_trade_logger/trade_logger_example.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/009_trade_logger/trade_logger_heikin_ashi_example.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/011_hft_backtest/orderbook_backtest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/011_hft_backtest/tick_backtest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/.gitignore",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/016_self_similarity/self_similarity_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/fnn_autoencoder.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/fnn_embedding_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/017_fnn_embedding/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/018_sma_crossover/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/018_sma_crossover/sma_crossover_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/019_bollinger_band_doge/bollinger_band_strategy_train.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/020_bollinger_binance_optimizer/optimize_bollinger_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/021_premium_rate_crossover/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/022_cryptohftdata_sma/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/023_mixed_mode_backtest/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/024_bond_two_factor_rank_legacy/optimize_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/_iteration49_factor_asset_batch.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/close_ma_factor_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/025_factor_single/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/026_factor_multi/multi_factor_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/026_factor_multi/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/027_alpha003_panel_acceptance/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/027_alpha003_panel_acceptance/run_daily.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/legacy_channel_adapter.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/backtest/memory_sources.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_pair_arbitrage_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/bbroker_5s_single_symbol_direct/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendar_feed_scope.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendar_gate.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendars/.lock",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/calendars/ctp/.lock",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_pair_arbitrage_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_5s_single_symbol_direct/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/pair_mix_arbitrage_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_pair_arbitrage_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/mixbroker_single_symbol_direct/single_symbol_mix_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/sa_dual_ma_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/sa_dual_ma_direct/sa_dual_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_pair_arbitrage_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_5s_single_symbol_direct/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/pair_tick_arbitrage_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_pair_arbitrage_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_single_symbol_direct/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_direct/tickbroker_single_symbol_direct/single_symbol_tick_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_pair_arbitrage_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/bbroker_5s_single_symbol_gateway/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/calendar_gate.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/gateway_client_runner.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/gateway_local_resources.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/gateway_runner_lifecycle.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_cli.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_probe.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_resources.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/market_only_runner.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_pair_arbitrage_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_5s_single_symbol_gateway/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/pair_mix_arbitrage_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_pair_arbitrage_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/mixbroker_single_symbol_gateway/single_symbol_mix_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/sa_dual_ma_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/sa_dual_ma_gateway/sa_dual_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/pair_spread_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_pair_arbitrage_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_5s_single_symbol_gateway/single_symbol_ma_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/pair_tick_arbitrage_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_pair_arbitrage_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/live/007_ctp_gateway/tickbroker_single_symbol_gateway/single_symbol_tick_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/service_execution/execution_route_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/service_execution/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/service_execution_session/run.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "examples/unified/052_provider_demo_roundtrip/config.simnow_cancel.yaml",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "pyproject.toml",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/aggregate_stock_minute_parquet.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/analyze_code_lines.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/analyze_docstrings.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/analyze_test_durations.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/benchmark_data_loading.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/benchmark_factor_collection_pair.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/benchmark_factor_examples.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/benchmark_factor_research.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/benchmark_factor_research_attribution.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/benchmark_factor_research_pair.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/check_tracked_build_artifacts.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/classify_pr_risk.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/compare_iteration_runtime.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/iter60_release_matrix.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/ci/render_github_ruleset_payload.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/run_iteration41_ctp_private_windows_smoke.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/run_minimum_python_core.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/ci/smoke_iteration41_registered_offline.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/verify_github_governance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/ci/verify_release_wheel.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/clean_a_stock_daily_columns.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/clean_markdown.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/clean_markdown.sh",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/compare_performance_logs.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/diagnose_factor_research_pipeline.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/extract_test_data_files.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/inline_regression_tests.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/install_unix.sh",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/iter28_m0_exports.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/iter28_spawn_probe.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/notify_smoke.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/notify_smtp_smoke.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/observe_iteration51_process_memory.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/optimize_code.sh",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/pre-push-check.sh",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/profile_factor_examples.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/profile_performance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/refresh_strategy_durations.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/release.sh",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/reproduce_issue17_from_csv.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/run_iteration41_ai_wheel_interop.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/run_official_backtrader_strategy_regression.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/run_selected_tests.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/run_strategy_branch_compare.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/run_test_with_log.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/run_tests.sh",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/run_tests_with_timeout.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "scripts/scan_logging_baseline.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/setup_mysql_db.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/validate_iteration51_saved_factor_tape.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/verify_cmp_type_optiontype.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/verify_factor_examples_benchmark.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/verify_factor_research_installed.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/verify_factor_research_pair_semantics.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "scripts/verify_iteration41_writer_dispositions.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "setup.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "tests/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/assets/style.css",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/bench/bench_midfreq.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/bench/bench_runonce_lineops.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/bench/bench_tickbroker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/bench/hft_scenario_report.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/benchmark_core.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/conftest.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "tests/factories/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/factories/factories.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/advanced/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/breakout/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/commodity_currency/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/forecasting/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/grid_trading/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/machine_learning/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/mean_reversion/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/misc/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/momentum/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/multi_indicator/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/options/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/order_types/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/pairs_trading/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/pivot_fibonacci_system/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/risk_management/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/sentiment/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/special/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/time_based/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/trend_following/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/functional/strategies/volatility/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/integration/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/integration/conftest.py",
+      "status": "scan",
+      "review_status": "reviewed",
+      "reason": "完整人工阅读；不代表不存在缺陷"
+    },
+    {
+      "path": "tests/iter77/tools/i77_04_capture_direct_golden.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/iter77/tools/i77_04_capture_gateway_golden.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/iter77/tools/i77_08_golden_crosscheck.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/iter77/tools/i77_import_probe.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/memory_sources.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/performance/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/profile_core.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/alpha101_full_reference.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/alpha101_live_cohort_harness.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/alpha101_native_harness.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/alpha101_trace_validation.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/benchmark_metrics.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/factories.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/hft_scenarios.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/test_utils/optional_sdk.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/testcommon.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/analyzers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/brokers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/brokers/direct/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/brokers/direct/_fakes.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/brokers/direct/conftest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/brokers/execution_parent/_support.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/conftest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/core/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/feeds/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/filters/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/indicators/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/live_state/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/live_state/_gateway_claim_support.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/live_state/_helpers.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/live_state/_mp_worker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/live_state/conftest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/live_trading/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/notifications/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/notifications/conftest.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/observers/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/reports/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tests/unit/utils/__init__.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/analyze_current_performance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/analyze_performance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/analyze_performance_diff.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/cache_optimization_tool.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/compare_binance_bbo_strategy.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/compare_performance.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/convert_binance_bbo.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/deep_reorganize_docs.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/dependency_analyzer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/doc_consistency_checker.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/doc_coverage_scanner.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/doc_link_validator.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/docstring_enhancer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/fix_doc_links.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/generate_test_data.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/memory_optimization_tool.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/performance_benchmark.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/performance_bottleneck_analyzer.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/reorganize_docs.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    },
+    {
+      "path": "tools/store_performance_benchmark.py",
+      "status": "scan",
+      "review_status": "skipped",
+      "reason": "本轮风险抽样未逐文件完整深审；关联片段检查不计为全文件已审"
+    }
+  ],
+  "enumerated_files": 8650,
+  "excluded_files": 7605,
+  "exclusion_reasons": {
+    "unsupported_ext": 90,
+    "user_exclude": 5825,
+    "default_path": 1673,
+    "binary": 17
+  },
+  "note": "文件覆盖率不是行/分支覆盖率，也不是发布质量百分比。749 个产品 Python 文件另做静态工具检查。"
+}

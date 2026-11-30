@@ -1,0 +1,109 @@
+{
+  "head": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "scope": "只读发版审查；构建和验证均在 /tmp；不联网、不发包、不推送",
+  "findings": [
+    {
+      "id": "REL-01",
+      "path": ".github/workflows/publish-pypi.yml",
+      "line": 54,
+      "severity": "P1",
+      "category": "发布门禁旁路",
+      "evidence": "workflow_dispatch 的 build 仅运行 build 和 twine check；publish 仅 needs: build，既不运行 .github/workflows/test.yml 中的 Test Summary、Wheel Consumer，也不核对同一 SHA 的测试结果。实际当前 wheel 检查失败见 REL-02。",
+      "impact": "只要工作流触发和 PyPI OIDC 权限被允许，即使测试或安装消费者验收失败仍可上传；尚未检查远端环境保护或外部组织策略。",
+      "fix": "将同一 SHA 和同一待发布产物的完整必需检查接入发布依赖链，或验证可信且对应 SHA 的成功结果及 artifact 身份后才允许上传。",
+      "acceptance": "故意使必需测试或 wheel 消费者失败时不可进入 publish；全部通过时发布作业仅使用被验证产物；检查跨工作流 SHA/产物绑定。",
+      "new_or_old": "此前已有，当前新发现"
+    },
+    {
+      "id": "REL-02",
+      "path": "scripts/ci/verify_release_wheel.py",
+      "line": 200,
+      "severity": "P1",
+      "category": "发行消费者门禁不可通过",
+      "evidence": "HEAD 的 backtrader/_cerebro 有 10 个 .py；验证脚本硬编码必须恰为 9。用 git archive HEAD、setuptools 84.0.0、build --no-isolation 离线构建 wheel 并安装到临时 target，按 CI 参数执行脚本退出 1、此处 AssertionError。第 10 个 eventrun.py 由 1e9a2d70f 增加。",
+      "impact": "当前 wheel-consumer 作业无法执行后面的 source identity、元数据和回测检查；test-summary 因依赖该作业不能成功。此失败不证明 wheel 自身回测不可用。",
+      "fix": "移除不必要的数量硬编码，或由经维护的显式期望清单校验必要模块并同步更新；保留实际源码与 wheel 文件逐项一致性检查。",
+      "acceptance": "对 HEAD 新构建的 wheel 完成整个 verifier，包括来源身份、metadata、runonce True/False 消费者交易；补充变更私有模块时的验证。",
+      "new_or_old": "1e9a2d70f 引入新文件时已存在，非 a1863c238 新引入"
+    },
+    {
+      "id": "REL-03",
+      "path": "scripts/ci/verify_release_wheel.py",
+      "line": 102,
+      "severity": "P1",
+      "category": "标准 wheel 元数据不兼容",
+      "evidence": "setuptools 84.0.0 离线构建出的 2.2.0 wheel 含 dist-info/licenses/LICENSE、licenses/LICENSE-REVIEW.md、licenses/LICENSE-SCOPE-DRAFT.md，单独调用 _verify_dist_info 得到 Unexpected wheel metadata files；CI 无版本上限地升级 setuptools/build。REL-02 修复后此处仍会失败。",
+      "impact": "发行消费者门禁拒绝当前构建后端产物；发行工作流本身未调用此验证且可继续。",
+      "fix": "根据 wheel metadata 的 License-File 字段安全核验 licenses/ 下允许的文件及其源码字节和 RECORD，兼容旧 LICENSE 路径；或明确固定经过验证的构建工具并建立更新策略。",
+      "acceptance": "使用当前和受支持旧构建工具构建真实 wheel，正确接受合法 license files，拒绝意外路径、篡改内容、RECORD 不符。",
+      "new_or_old": "此前已有，当前新复现；依赖构建工具版本"
+    },
+    {
+      "id": "REL-04",
+      "path": "scripts/install_unix.sh",
+      "line": 110,
+      "severity": "P2",
+      "category": "安装验证错误被掩盖",
+      "evidence": "脚本未设置 errexit，也未检查 pytest 返回值；临时复制脚本并用 pip 成功、pytest 退出 7 的桩执行，最终打印成功且脚本退出 0。README.md:793 指示执行脚本。",
+      "impact": "开发者或自动化无法通过安装脚本退出码发现测试失败，可能误判安装/验证成功。",
+      "fix": "保存 pytest 状态，安全清理后返回原始非零退出码，并仅在通过时打印成功。",
+      "acceptance": "桩或小型测试分别验证 pytest 成功和非零时脚本状态和输出；依赖安装失败仍应退出非零。",
+      "new_or_old": "此前已有，当前新复现"
+    },
+    {
+      "id": "REL-05",
+      "path": "scripts/install_unix.sh",
+      "line": 120,
+      "severity": "P1",
+      "category": "安装脚本删除用户数据",
+      "evidence": "脚本在仓库根递归删除所有 *.log 并递归删除 logs/；Windows 版本 scripts/install_win.bat:67、72 同样执行。复制脚本在 /tmp 用包含现有 logs/retained.log 的沙箱复现文件消失。",
+      "impact": "用户按 README 执行安装可能丢失既有运行日志和审计证据；不仅限于本次 pytest 生成物。",
+      "fix": "不要自动清理已有日志；只在受控临时目录清理由当前调用生成的已知文件，或显式提示并由用户选择。",
+      "acceptance": "创建安装前存在的日志与目录并执行成功及失败场景，确认它们原样保留；验证临时产物仍可按需清理。",
+      "new_or_old": "此前已有，当前新复现"
+    }
+  ],
+  "reviewed_files_complete": [
+    "setup.py",
+    "pyproject.toml",
+    ".pre-commit-config.yaml",
+    "requirements.txt",
+    "requirements-ci-sdk.txt",
+    "Makefile",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/docs-auto-build.yml",
+    ".github/workflows/docs.yml",
+    ".github/workflows/pr-governance.yml",
+    ".github/workflows/publish-pypi.yml",
+    ".github/workflows/test.yml",
+    "scripts/ci/verify_release_wheel.py",
+    "scripts/ci/iter60_release_matrix.py",
+    "scripts/ci/run_minimum_python_core.py",
+    "scripts/install_unix.sh",
+    "scripts/install_win.bat"
+  ],
+  "reviewed_files_partial": [
+    "AGENTS.md",
+    "docs/source/developer-guide/repository-responsibilities_zh.md（顶部）",
+    "README.md（安装及版本等相关段落）",
+    "docs/source/user-guide/installation.rst（安装和版本搜索）",
+    "docs/source/getting-started/installation.md（安装和版本搜索）",
+    "docs/source/getting-started/installation_zh.md（安装和版本搜索）"
+  ],
+  "rules": "/tmp/backtrader-ocr-20261130/release-rules.json；根据已深审文件使用 ocr delegate rule 导出",
+  "checks": [
+    "git HEAD a1863c238；工作树存在既有 AGENTS.md 修改和未跟踪目录，未改仓库",
+    "离线 git archive HEAD，使用 base Python 3.11、setuptools 84.0.0 和 build 1.4.3 在 /tmp 构建 2.2.0 wheel、sdist；无隔离构建，非线上最终产物",
+    "pip --no-index --no-deps --target 本地安装 wheel 成功；独立运行 wheel verifier 被 REL-02 拦截，独立 metadata 验证复现 REL-03",
+    "临时安装 wheel，用 import hook 禁止所有 bt_api_* 导入，3 bar PandasData/Cerebro 基础回测成功；其他依赖来自 base 环境，不证明洁净依赖解析或广泛策略正确",
+    "Unix 脚本以临时目录、成功 pip 桩、返回 7 的 pytest 桩验证退出状态及删除行为；未运行真实安装脚本",
+    "setup.py 仅 dev extras 用于 SDK CI，requirements-ci-sdk.txt 固定 bt_api_py==0.15.3；live/execution extra 要求 >=0.15.5，两个环境不同，未核实发布版本的 API 覆盖"
+  ],
+  "gaps": [
+    "未运行真实 GitHub Actions、线上 PyPI 发布或实际组织/环境保护检查",
+    "未运行全套回归、独立干净第三方依赖解析、3.12/3.13 与 Windows/Linux 验证",
+    "未核验所固定 SDK 的已发布制品或其与本版所有 live 功能的兼容性；禁止据此声称发行或实盘验收通过",
+    "仅搜索列出的安装文档与 README 相关内容；其他 scripts/ci 文件未逐文件完整审阅",
+    "Ruff Python 3.11 目标变更相关门禁由主审独立验证，不在本报告重复判定"
+  ]
+}

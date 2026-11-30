@@ -1,0 +1,80 @@
+{
+  "base": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "findings": [
+    {
+      "id": "TESTOPS-01",
+      "path": "scripts/sync_and_test.py",
+      "line": 310,
+      "severity": "P1",
+      "category": "data-loss / unsafe operational entry point",
+      "trigger": "运行跨分支测试工具时当前 checkout 有已暂存但未在工作树继续修改的文件；首次切换使用 checkout --force。",
+      "evidence": "脚本仅通过 git diff --name-only 收集未暂存修改（314 行），而 123 行强制切换分支；最后只写回已备份内容（400–407 行）。在 /tmp/backtrader-ocr-20261130/sync-toy-xnowjd35 合成仓库，tracked.txt 显示 M  但 git diff --name-only 为空；真实执行该脚本的 sync_and_test 后切回 dev，状态清空、内容从 staged only change 变为 committed。仅在合成仓库执行 checkout；pip 和测试调用已替换为假实现。",
+      "fix": "默认拒绝任何脏状态并取消强制切换；优先用隔离 checkout/worktree，确保不修改原索引及工作树。",
+      "acceptance": "在临时仓覆盖暂存、未暂存、删除、未跟踪及运行异常，执行后原索引、内容和分支均保持一致；脏状态受拒绝时无破坏。",
+      "new_or_known": "known: docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md 第 41 行已记录脏工作树破坏性；本次验证暂存内容实际丢失。"
+    },
+    {
+      "id": "TESTOPS-02",
+      "path": "scripts/sync_and_test.py",
+      "line": 448,
+      "severity": "P2",
+      "category": "false success exit status",
+      "trigger": "将不存在的测试文件传入脚本，或切换分支失败；脚本用作自动化测试前置命令。",
+      "evidence": "sync_and_test 在输入缺失时返回 False（299–303 行），main 在 448 行丢弃此返回值，入口没有 sys.exit；以不存在的 /tmp 合成路径执行，输出 Error: Test file does not exist，但进程退出码为 0。另两次测试的非零 return_code 只打印（384–388 行）后返回 True。",
+      "fix": "将准备、切换、安装与各测试结果汇总为明确非零退出码，并经 sys.exit 返回。",
+      "acceptance": "缺失输入、切换失败、任一测试失败均非零；仅两侧实际成功时返回 0；用临时仓和假测试验证。",
+      "new_or_known": "new: 本次复现；与已知脏工作树风险独立。"
+    },
+    {
+      "id": "TESTOPS-03",
+      "path": "scripts/run_tests_with_timeout.py",
+      "line": 124,
+      "severity": "P2",
+      "category": "broken test runner default",
+      "trigger": "按默认参数从项目任意目录调用 Python 测试运行器。",
+      "evidence": "默认路径是 tests（76 行），main 在 124–125 行切换至 scripts 目录并将 tests 原样交给 pytest；捕获 subprocess 的模拟运行实测 cwd 为仓库/scripts，tests 目录不存在。129 行另使用 PATH 上 python，不保证继承当前解释器。",
+      "fix": "将工作目录设为项目根，解析测试路径并用 sys.executable 运行 pytest。",
+      "acceptance": "从仓库内外运行默认参数或相对测试路径，pytest 收集目标并使用当前解释器；补充合成 subprocess 参数验证。",
+      "new_or_known": "new: 查阅清理清单仅记录脚本依赖仓库路径，未见默认路径失败的认定。"
+    },
+    {
+      "id": "TESTOPS-04",
+      "path": "scripts/run_tests.sh",
+      "line": 41,
+      "severity": "P2",
+      "category": "broken test filter argument",
+      "trigger": "README 推荐的 shell 测试入口使用包含空格的 pytest -k 逻辑表达式，例如 -k \"foo or bar\"。",
+      "evidence": "脚本把 -k 与表达式存入单个字符串，然后在第 87 行不加引号展开；用 /tmp/backtrader-ocr-20261130/test_filter_fixture.py 执行实际命令，pytest 报 file or directory not found: or，未运行测试，退出 4。",
+      "fix": "将 -k 和表达式保存在 Bash 数组并以 \"${FILTER_ARGS[@]}\" 传递。",
+      "acceptance": "合成测试中 foo or bar 和 foo and not bar 分别按单个参数送至 pytest，选中预期用例。",
+      "new_or_known": "new: 本次合成测试复现。"
+    }
+  ],
+  "reviewed_files": [
+    "conftest.py",
+    "tests/conftest.py",
+    "tests/integration/conftest.py",
+    "pytest.ini",
+    "scripts/sync_and_test.py",
+    "scripts/run_tests_with_timeout.py",
+    "scripts/run_tests.sh",
+    "scripts/pre-push-check.sh",
+    "scripts/run_selected_tests.py",
+    "docs/source/developer-guide/scripts目录清理建议清单-2026-11-22.md"
+  ],
+  "checks": [
+    "HEAD 与任务基线一致；开始和结束工作区状态均为 AGENTS.md 修改及两个无关未跟踪目录/文件。",
+    "读取仓库 AGENTS 和职责规范顶部、两份规则文件的全部唯一规则；审查 tests 下标记与网络调用的 tracked 源码搜索。",
+    "仅在全新 /tmp 合成 git 仓使用真实分支切换验证 TESTOPS-01；pip 和测试调用为桩。可重复探针为 /tmp/backtrader-ocr-20261130/probe_testops.py。",
+    "以不存在的 /tmp 合成路径运行 sync_and_test，证明输出错误但退出 0；该路径在切换分支前返回。",
+    "run_tests_with_timeout 导入后以 subprocess 假实现捕获工作目录和参数，未启动内部裸 python。",
+    "run_tests.sh 用 /tmp 合成两个测试用例验证复合 -k 表达式；未访问网络、账户或私密文件。"
+  ],
+  "gaps": [
+    "没有全量运行测试或审查所有 1942 个 tests/examples/scripts/tools Python 文件。",
+    "未执行真实交易、真实账户或联网操作；没有读取实际 .env/config.yaml、凭据、私密捕获或真实状态。",
+    "pytest.ini 的 live/trading/websocket 是注册标记，并非默认隔离；但未证明 tests/ 下存在可实际触发的未隔离真实交易，因此不据此单列发现。tools/crypto_tests 中旧原生模块已移除，未将其当作当前有效交易入口。",
+    "CI/打包门禁由其他审查负责；未评估其门禁语义。",
+    "TESTOPS-01 工具已在现存清理文档中识别为危险；是否作为发版阻塞由主审结合范围确定。"
+  ]
+}

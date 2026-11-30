@@ -1,0 +1,1280 @@
+[
+  {
+    "path": "backtrader/_cerebro/eventrun.py",
+    "line": 222,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1010,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1017,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1026,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1033,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1039,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1056,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1074,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/_cerebro/runnext.py",
+    "line": 1100,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/analyzers/vwr.py",
+    "line": 188,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/bokeh/live/datahandler.py",
+    "line": 334,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/bokeh/live/datahandler.py",
+    "line": 350,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/bokeh/live/datahandler.py",
+    "line": 435,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "line": 731,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "line": 733,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_gateway_notifications.py",
+    "line": 1154,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+    "line": 683,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+    "line": 855,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_btapi_strategy_events.py",
+    "line": 1023,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/btapibroker/_direct_waiting.py",
+    "line": 587,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/brokers/matching/examples.py",
+    "line": 105,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/futures/calendar.py",
+    "line": 297,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/asimmetric_stoch_nr_indicator.py",
+    "line": 114,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/atr_normalize_histogram.py",
+    "line": 71,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/average_change_candle.py",
+    "line": 98,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+    "line": 62,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/brain_trend2_indicator.py",
+    "line": 103,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/color_hma.py",
+    "line": 20,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/digital_macd.py",
+    "line": 355,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/digital_macd.py",
+    "line": 358,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/ef_distance_indicator.py",
+    "line": 81,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/j_brain_trend1_sig_indicator.py",
+    "line": 81,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/kwan_ccc_indicator.py",
+    "line": 92,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/lrma_indicator.py",
+    "line": 127,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/lrma_indicator.py",
+    "line": 139,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/lsma_angle_indicator.py",
+    "line": 53,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/moving_average_fn_indicator.py",
+    "line": 132,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+    "line": 98,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/rvi_histogram_indicator.py",
+    "line": 125,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 131,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 460,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 468,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/stochastic_histogram_indicator.py",
+    "line": 472,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+    "line": 140,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/three_line_break_indicator.py",
+    "line": 147,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/trvi_indicator.py",
+    "line": 67,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/two_pb_ideal_xosma_indicator.py",
+    "line": 87,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/ultra_wpr_indicator.py",
+    "line": 56,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+    "line": 80,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+    "line": 129,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/x_de_marker_histogram_vol_direct_indicator.py",
+    "line": 138,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/contrib/xrvi_indicator.py",
+    "line": 60,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/ols.py",
+    "line": 136,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/indicators/ols.py",
+    "line": 151,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/lineroot.py",
+    "line": 1015,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/lineseries.py",
+    "line": 2695,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/locator.py",
+    "line": 226,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 95,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 393,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 424,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 483,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot.py",
+    "line": 552,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 714,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 1183,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 1307,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/plot/plot_plotly.py",
+    "line": 1311,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/reports/charts.py",
+    "line": 350,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 65,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 414,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 546,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/_expression.py",
+    "line": 554,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/_helpers.py",
+    "line": 23,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha001.py",
+    "line": 49,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha002.py",
+    "line": 51,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha003.py",
+    "line": 49,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha004.py",
+    "line": 36,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha005.py",
+    "line": 60,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha006.py",
+    "line": 41,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha007.py",
+    "line": 50,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha008.py",
+    "line": 42,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha009.py",
+    "line": 47,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha010.py",
+    "line": 48,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha011.py",
+    "line": 48,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha012.py",
+    "line": 39,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha013.py",
+    "line": 40,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha014.py",
+    "line": 49,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha015.py",
+    "line": 41,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha016.py",
+    "line": 41,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha017.py",
+    "line": 61,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha018.py",
+    "line": 53,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha019.py",
+    "line": 55,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha020.py",
+    "line": 52,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha021.py",
+    "line": 77,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha022.py",
+    "line": 51,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha023.py",
+    "line": 46,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha024.py",
+    "line": 65,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha025.py",
+    "line": 45,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha026.py",
+    "line": 42,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha027.py",
+    "line": 51,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha028.py",
+    "line": 53,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha029.py",
+    "line": 63,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha030.py",
+    "line": 63,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha031.py",
+    "line": 78,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha032.py",
+    "line": 67,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha033.py",
+    "line": 43,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha034.py",
+    "line": 59,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha035.py",
+    "line": 60,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha036.py",
+    "line": 123,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha037.py",
+    "line": 52,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha038.py",
+    "line": 54,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha039.py",
+    "line": 73,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha040.py",
+    "line": 57,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha041.py",
+    "line": 40,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha042.py",
+    "line": 43,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha043.py",
+    "line": 42,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha044.py",
+    "line": 43,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha045.py",
+    "line": 64,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha046.py",
+    "line": 71,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha047.py",
+    "line": 73,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha048.py",
+    "line": 59,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha049.py",
+    "line": 62,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha050.py",
+    "line": 42,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha051.py",
+    "line": 62,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha052.py",
+    "line": 63,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha053.py",
+    "line": 46,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha054.py",
+    "line": 52,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha055.py",
+    "line": 57,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha056.py",
+    "line": 50,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha057.py",
+    "line": 49,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha058.py",
+    "line": 54,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha059.py",
+    "line": 69,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha060.py",
+    "line": 73,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha061.py",
+    "line": 49,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha062.py",
+    "line": 68,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha063.py",
+    "line": 71,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha064.py",
+    "line": 81,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha065.py",
+    "line": 64,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha066.py",
+    "line": 68,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha067.py",
+    "line": 68,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha068.py",
+    "line": 64,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha069.py",
+    "line": 72,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha070.py",
+    "line": 58,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha071.py",
+    "line": 63,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha072.py",
+    "line": 65,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha073.py",
+    "line": 66,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha074.py",
+    "line": 79,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha075.py",
+    "line": 47,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha076.py",
+    "line": 68,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha077.py",
+    "line": 62,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha078.py",
+    "line": 71,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha079.py",
+    "line": 68,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha080.py",
+    "line": 72,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha081.py",
+    "line": 62,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha082.py",
+    "line": 71,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha083.py",
+    "line": 66,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha084.py",
+    "line": 38,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha085.py",
+    "line": 85,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha086.py",
+    "line": 65,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha087.py",
+    "line": 87,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha088.py",
+    "line": 69,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha089.py",
+    "line": 77,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha090.py",
+    "line": 63,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha091.py",
+    "line": 81,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha092.py",
+    "line": 64,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha093.py",
+    "line": 75,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha094.py",
+    "line": 60,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha095.py",
+    "line": 79,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha096.py",
+    "line": 57,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha097.py",
+    "line": 94,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha098.py",
+    "line": 71,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha099.py",
+    "line": 81,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha100.py",
+    "line": 104,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/alpha101/alpha101.py",
+    "line": 41,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 327,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 473,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 694,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 782,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 1247,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/factor_indicator.py",
+    "line": 1271,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/fincore_adapter.py",
+    "line": 212,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/fincore_adapter.py",
+    "line": 215,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 671,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 915,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1195,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1249,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1537,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_capacity.py",
+    "line": 1645,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_cohort.py",
+    "line": 3718,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/live_cohort.py",
+    "line": 3770,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 1090,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2004,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2098,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2276,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2281,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2455,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2459,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2512,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2539,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2605,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/operators.py",
+    "line": 2816,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/sink.py",
+    "line": 130,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/sink.py",
+    "line": 164,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/sink.py",
+    "line": 180,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/specs.py",
+    "line": 576,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/research/specs.py",
+    "line": 659,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/stores/service_observation.py",
+    "line": 38,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 198,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 208,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 479,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/strategies/factor_strategy.py",
+    "line": 709,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/strategy.py",
+    "line": 1603,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/talib.py",
+    "line": 55,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  },
+  {
+    "path": "backtrader/talib.py",
+    "line": 63,
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter"
+  }
+]

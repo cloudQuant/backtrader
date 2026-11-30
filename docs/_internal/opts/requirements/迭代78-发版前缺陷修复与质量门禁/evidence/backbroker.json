@@ -1,0 +1,122 @@
+{
+  "findings": [
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "start_line": 2209,
+      "end_line": 2212,
+      "severity": "P1",
+      "category": "正确性/限价",
+      "content": "买入止损限价单在盘中触发后使用当日最高价作为滑点上界，没有约束委托限价，因而可以高于买入限价成交；卖出对称分支也有同类问题。",
+      "trigger": "买入 StopLimit，stop=100、limit=101；下一 bar O/H/L/C=95/110/94/105，固定滑点 5。",
+      "evidence": "临时 Cerebro 合成数据运行显示 Completed、成交价 105、限价 101；调用 _slip_up(phigh, pcreated, lim=True) 时 phigh=110，105 被直接接受。",
+      "fix": "触发后滑点上界同时受限价及 bar 区间约束，卖出下界同理；无可执行价格时保留订单。",
+      "acceptance": "覆盖买卖两方向、开盘/盘中触发、固定/比例滑点、slip_match/slip_limit/slip_out 各配置；任何限价成交不越限。",
+      "new_or_known": "本次复现；未核实历史归属"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "start_line": 2152,
+      "end_line": 2168,
+      "severity": "P1",
+      "category": "正确性/止损",
+      "content": "Stop 单部分成交后没有记录已触发状态，剩余数量的下一个 bar 重新要求达到止损价，而非作为已触发市价单继续撮合；StopTrail 的剩余单还可能继续调整触发价。",
+      "trigger": "买入 Stop 2 手、止损价 100，filler 每 bar 成交 1 手。首个 bar 穿越 100 后，下两个 bar 价格为 90～92。",
+      "evidence": "合成 Cerebro 结果 Partial、累计成交 1、剩余 1；_try_exec 每次对 Stop 调用 _try_exec_stop 的触发价比较。",
+      "fix": "一旦触发即持久标记 Stop/StopTrail，未成交余额随后按市价规则处理，不再重新触发或移动价格。",
+      "acceptance": "买卖 Stop 和 StopTrail 各覆盖部分成交、回撤、后续 bar 成交、滑点无成交及过期/撤销状态。",
+      "new_or_known": "本次复现；未核实历史归属"
+    },
+    {
+      "path": "backtrader/brokers/bbroker.py",
+      "start_line": 2138,
+      "end_line": 2145,
+      "severity": "P2",
+      "category": "正确性/滑点",
+      "content": "卖出限价单开盘可成交时，仅以委托限价作为滑点下限，没有同时约束 bar 最低价；默认 slip_out=False 仍会生成低于 bar 最低价的成交。",
+      "trigger": "卖出限价 90，下一 bar O/H/L/C=100/102/99/100，固定滑点 5、slip_open=True、slip_out=False。",
+      "evidence": "合成 Cerebro 输出 Completed，成交价 95，低于最低价 99；买侧对称分支已有 min(high, limit) 界限。",
+      "fix": "卖出侧使用 max(plow, plimit) 为下限，同时保留配置要求的不成交或 slip_out 行为。",
+      "acceptance": "买卖开盘限价分别验证 OHLC 边界、委托限价和 slip_match/slip_limit/slip_out 的交互。",
+      "new_or_known": "本次复现；未核实历史归属"
+    },
+    {
+      "path": "backtrader/brokers/tickbroker.py",
+      "start_line": 749,
+      "end_line": 753,
+      "severity": "P1",
+      "category": "正确性/排队撮合",
+      "content": "每次盘口更新都对已经入队的限价单再次调用 on_new_order；QueueExchangeModel 会把排队量重置成该价位的全部当前盘口量，并清空累计成交量，覆盖前面的 on_depth_update。",
+      "trigger": "限价买单前方深度 10，成交 6 后前方剩 4，盘口先更新至 4 后有 6 手新量挂在后方、总量回到 10，再来 5 手成交。",
+      "evidence": "TickBroker 合成复现前方量由 4 重置为 10，后续 5 手后仍剩 5、订单未成交；正确保持原队列位置应允许 1 手成交。",
+      "fix": "区分新入队和已挂单，只在首次入队初始化队列；盘口更新使用已有队列状态，同时保留价格穿越和订单状态判断。",
+      "acceptance": "交错验证逐笔成交、深度缩减、该价位后方新增流动性及穿价；更新不能重置已消耗的前方量。",
+      "new_or_known": "本次复现；未核实历史归属"
+    },
+    {
+      "path": "backtrader/brokers/tickbroker.py",
+      "start_line": 749,
+      "end_line": 753,
+      "severity": "P1",
+      "category": "正确性/盘口流动性",
+      "content": "同一盘口事件逐单将原始快照交给 exchange model，每笔成交后未扣减该事件可用档位数量，多个委托可重复消费同一份深度。",
+      "trigger": "两个同时生效的 1 手买限价单、同一快照卖一 101 价位只有 1 手。",
+      "evidence": "TickBroker+QueueExchangeModel 实测两个订单均 Completed，各成交 1 手；exchange.py _match_against_depth 每次独立读取未变更的 snapshot.asks。",
+      "fix": "为单个事件维护共享、按价格档位扣减的剩余流动性并以明确顺序撮合；FOK 检查也应使用剩余深度。",
+      "acceptance": "买卖多笔订单、跨档、部分成交、FOK/IOC 测试，同一盘口事件累计各档成交量不得超过可用量。",
+      "new_or_known": "本次复现；未核实历史归属"
+    },
+    {
+      "path": "backtrader/brokers/matching/queue.py",
+      "start_line": 230,
+      "end_line": 237,
+      "severity": "P1",
+      "category": "正确性/成交数量",
+      "content": "队列成交手数使用四舍五入，可将不足一手的成交量上调成一整手，导致模拟成交数量超过事件实际成交量。",
+      "trigger": "默认 lot_size=1，前方排队量 0 的 1 手 maker 单遇到同价 0.6 手的 tick。",
+      "evidence": "TickBroker+QueueExchangeModel 合成复现订单 Completed，成交 1 手，输入 tick volume=0.6；round(0.6)=1。",
+      "fix": "严格限制每次可成交数量和累计可分配事件量，整手化向下取整并正确保留不足一手的累计量。",
+      "acceptance": "覆盖低于半手、0.6 手、跨 tick 累积和多订单，成交总量不超可用量且符合手数精度。",
+      "new_or_known": "本次复现；未核实历史归属"
+    },
+    {
+      "path": "backtrader/sizers/fixedsize.py",
+      "start_line": 62,
+      "end_line": 70,
+      "severity": "P2",
+      "category": "正确性/下单数量",
+      "content": "FixedSize.setsizing 在 tranches>1 时先将 stake 除以 tranches 存储，_getsizing 又除一次，设置同样的 stake 会悄然缩小订单。",
+      "trigger": "FixedSize(stake=100, tranches=4)，调用 setsizing(100)。",
+      "evidence": "临时调用 _getsizing 初始值 25，setsizing 后为 6；两个方法均做除法。",
+      "fix": "setter 与构造函数对 stake 使用一致语义，仅在 sizing 时分 tranche，或以其他一致方式消除重复除法。",
+      "acceptance": "覆盖 tranches=1 与多 tranche，构造和设置相同 stake 时每笔数量一致，含非整除。",
+      "new_or_known": "本次复现；未核实历史归属"
+    }
+  ],
+  "reviewed_files": [
+    "backtrader/brokers/matching/matching_core.py",
+    "backtrader/brokers/matching/exchange.py",
+    "backtrader/brokers/matching/queue.py",
+    "backtrader/brokers/matching/impact_models.py",
+    "backtrader/brokers/matching/state.py",
+    "backtrader/brokers/matching/recorder.py",
+    "backtrader/sizers/fixedsize.py",
+    "backtrader/sizers/percents_sizer.py",
+    "backtrader/sizers/allocation_sizer.py",
+    "backtrader/sizers/strategy_account_book.py",
+    "tests/unit/brokers/test_matching_core_enhanced.py",
+    "tests/unit/brokers/test_tickbroker_enhanced.py"
+  ],
+  "checks": [
+    "HEAD=a1863c2386b23fe08a4972a5ee06a8608ad11b1f；现有 dirty 项保留",
+    "临时合成复现 /tmp/backtrader-ocr-20261130/repro_broker.py：7 项触发条件均观察到对应错误结果",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1；matching/queue/exchange/tickbroker 定向测试 39 passed",
+    "同环境 sizer/position/order/broker_refacto 定向测试 27 passed",
+    "初次 pytest 自动加载插件因 --timeout 选项冲突失败；禁用第三方插件后重跑通过，出现 asyncio 配置项未知警告"
+  ],
+  "gaps": [
+    "bbroker.py、tickbroker.py、position.py、trade.py、comminfo.py 和关联测试仅审查关联调用链；不能视为全文件完整审查。",
+    "order.py、commissions、其余 matching 文件未完整审查；不代表无缺陷。",
+    "未核实上述问题在历史待办中是否已有记录，不能宣称新增。",
+    "仅离线合成数据；未执行全套测试、真实账户、交易所或安装包验收。"
+  ]
+}

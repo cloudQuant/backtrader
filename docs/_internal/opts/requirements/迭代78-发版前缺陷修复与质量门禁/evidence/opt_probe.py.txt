@@ -1,0 +1,15 @@
+import os, pandas as pd
+import backtrader as bt
+class Data(bt.feeds.PandasData):
+    def start(self): self.starts=getattr(self,'starts',0)+1; return super().start()
+    def stop(self): self.stops=getattr(self,'stops',0)+1; return super().stop()
+class S(bt.Strategy):
+    params=(('n',1),)
+def fail(result): raise ValueError('optcallback marker')
+if __name__=='__main__':
+    frame=pd.DataFrame({'open':[1,2], 'high':[1,2], 'low':[1,2], 'close':[1,2], 'volume':[1,1]},index=pd.to_datetime(['2020-01-01','2020-01-02']))
+    data=Data(dataname=frame)
+    c=bt.Cerebro(stdstats=False,maxcpus=2); c.adddata(data); c.optstrategy(S,n=[1,2]); c.optcallback(fail)
+    try: c.run()
+    except Exception as e: print('error',type(e).__name__,str(e))
+    print('parent',os.getpid(),'data starts',data.starts,'stops',getattr(data,'stops',0),'active',data._started)

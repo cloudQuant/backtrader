@@ -1,0 +1,45 @@
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+root = Path(tempfile.mkdtemp(prefix='sync-toy-', dir='/tmp/backtrader-ocr-20261130'))
+def git(*args):
+    return subprocess.run(['git','--no-pager','-C',str(root),*args], check=True, text=True, capture_output=True)
+git('init','-b','master')
+git('config','user.email','synthetic@example.invalid')
+git('config','user.name','Synthetic')
+(root / 'tracked.txt').write_text('committed\n')
+(root / 'test_probe.py').write_text('synthetic test\n')
+git('add','tracked.txt','test_probe.py')
+git('commit','-m','synthetic baseline')
+git('branch','origin')
+git('checkout','-b','dev')
+(root / 'tracked.txt').write_text('staged only change\n')
+git('add','tracked.txt')
+print('toy=', root)
+print('before status=',repr(git('status','--short').stdout))
+print('backup list git diff --name-only=',repr(git('diff','--name-only').stdout))
+print('before file=',repr((root / 'tracked.txt').read_text()))
+spec = importlib.util.spec_from_file_location('original_sync_and_test', '/Users/yunjinqi/Documents/new_projects/backtrader/scripts/sync_and_test.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+original_run = subprocess.run
+def controlled_run(args, *a, **kw):
+    if args[:3] == [module.sys.executable, '-m', 'pip']:
+        return subprocess.CompletedProcess(args, 0, '', '')
+    if args and args[0] == 'git':
+        args = ['git', '--no-pager', *args[1:]]
+    return original_run(args, *a, **kw)
+module.subprocess.run = controlled_run
+module.run_test_with_pythonpath = lambda *a, **kw: (0, 'synthetic-no-process.log')
+os.chdir(root)
+result = module.sync_and_test('test_probe.py')
+print('function result=',result)
+print('after branch=',git('branch','--show-current').stdout.strip())
+print('after status=',repr(git('status','--short').stdout))
+print('after file=',repr((root / 'tracked.txt').read_text()))
+assert (root / 'tracked.txt').read_text() == 'committed\n'
+assert not git('status','--short').stdout
+print('CONFIRMED: staged content lost in toy repository')

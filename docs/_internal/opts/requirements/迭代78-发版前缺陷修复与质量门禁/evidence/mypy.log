@@ -1,0 +1,4 @@
+backtrader/brokers/btapibroker/_direct_waiting.py:21: error: Name "_monotonic" is not defined  [name-defined]
+backtrader/brokers/btapibroker/_broker_rules.py:70: error: "set_param" of "ParameterizedBase" does not return a value (it only ever returns None)  [func-returns-value]
+Found 2 errors in 2 files (checked 749 source files)
+ERROR conda.cli.main_run:execute(125): `conda run python -m mypy backtrader --config-file=pyproject.toml` failed. (See above for error)

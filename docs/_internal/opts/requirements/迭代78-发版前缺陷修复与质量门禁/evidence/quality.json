@@ -1,0 +1,66 @@
+{
+  "author": "primary reviewer",
+  "head": "a1863c2386b23fe08a4972a5ee06a8608ad11b1f",
+  "findings": [
+    {
+      "title": "Python 3.11 工具目标激活 213 条 Ruff B905",
+      "path": "pyproject.toml",
+      "line": 335,
+      "severity": "P1",
+      "trigger": "当前 HEAD 按 CI 固定的 Ruff 0.16.2 执行 ruff check backtrader/。",
+      "evidence": "当前 749 个源码文件产生 213 条 B905；将 a1863c238^ 的 backtrader/ 和 pyproject.toml 提取到临时目录并在该目录执行相同 Ruff，结果为 0。只有当前工作目录正确时才符合 per-file-ignores；错误 cwd 的诊断不采信。",
+      "impact": "CI 的第一项 lint 即失败，后续依赖该门禁的测试无法完成；这是 a1863c238 Python 最低版本调整带来的新门禁回归，不代表已证实 213 个运行时 bug。",
+      "fix": "逐调用确认 zip 的截断/等长合同，显式 strict=False 或 strict=True，并补关键长度不等负测；不能机械地把所有 zip 改成 strict=True 或降低 Python 版本。",
+      "acceptance": "CI 固定 Ruff 对源码为零；与旧行为需保留的截断场景、要求等长的失败场景均有证据。",
+      "new_or_known": "新引入：与父提交的同版本、同目录口径对照确证。"
+    },
+    {
+      "title": "Black 格式门禁仍有 167 个文件失败",
+      "path": ".github/workflows/test.yml",
+      "line": 57,
+      "severity": "P2",
+      "trigger": "Black 26.1.0 --check --line-length 100 backtrader/。",
+      "evidence": "当前实测 167 files would be reformatted, 582 files would be left unchanged，退出码 1。",
+      "impact": "既有发行门禁失败；格式数量不是业务 bug 数。",
+      "fix": "功能修改收敛后按固定工具版本格式化；检查 AST 等价，避免在并行功能修改期间批量改同一文件。",
+      "acceptance": "Black 全部通过；仅格式化部分 AST 等价；混入的语义变化单独评审。",
+      "new_or_known": "既有已记录：上一轮 Python 3.11 调整前后均为 167。"
+    },
+    {
+      "title": "固定版 mypy 零错误门禁仍有两处错误",
+      "path": "backtrader/brokers/btapibroker/_direct_waiting.py",
+      "line": 21,
+      "severity": "P2",
+      "trigger": "mypy 1.16.1 backtrader --config-file=pyproject.toml。",
+      "evidence": "_direct_waiting.py:21 name-defined；_broker_rules.py:70 func-returns-value；共 2 errors in 2 files (checked 749 source files)。",
+      "impact": "CI 零错误门禁失败。主审未发现两项静态诊断本身引发运行时 NameError 或参数更新失败：前者是无调用绑定函数，后者实际返回 None。",
+      "fix": "删除确认无调用的时间绑定残留或正确声明；按 set_param 的 None 合同调用并返回；保持既有参数冻结验证。",
+      "acceptance": "固定 mypy 1.16.1 为零；相关参数冻结和 Direct waiting 测试通过；不可通过扩大 ignore 或提高阈值解决。",
+      "new_or_known": "既有已记录：上一轮同版 mypy 已有两处。"
+    }
+  ],
+  "checks": [
+    {
+      "tool": "ruff 0.16.2",
+      "current_count": 213,
+      "current_codes": {
+        "B905": 213
+      },
+      "parent": "a1863c238^",
+      "parent_count": 0,
+      "method": "git archive parent backtrader pyproject.toml; run from extracted root to preserve per-file-ignores"
+    },
+    {
+      "tool": "black 26.1.0",
+      "exit_code": 1,
+      "reformat_files": 167,
+      "unchanged_files": 582
+    },
+    {
+      "tool": "mypy 1.16.1",
+      "exit_code": 1,
+      "errors": 2,
+      "source_files": 749
+    }
+  ]
+}

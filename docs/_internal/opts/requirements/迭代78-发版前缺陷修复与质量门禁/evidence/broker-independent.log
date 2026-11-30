@@ -1,0 +1,9 @@
+stoplimit status= Completed size= 1 price= 105.0 remaining= 0
+stop status= Partial size= 1 price= 100.0 remaining= 1
+queue after trade 4.0
+queue after unchanged book 10.0
+queue final 5.0 status Submitted size 0
+same depth Completed 1.0 Completed 1.0
+fixed sizing before/after setsizing 25 6
+fractional tick Completed 1.0
+sell limit Completed 95.0

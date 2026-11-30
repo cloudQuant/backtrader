@@ -1,0 +1,53 @@
+import pandas as pd
+import backtrader as bt
+from backtrader.events import OrderBookSnapshot, TickEvent
+from backtrader.brokers.tickbroker import TickBroker
+from backtrader.brokers.matching import QueueExchangeModel
+
+class Data:
+    _name = name = symbol = 'X'
+
+def feed(bars):
+    df=pd.DataFrame(bars,columns=['open','high','low','close','volume'], index=pd.date_range('2020-01-01', periods=len(bars)))
+    return bt.feeds.PandasData(dataname=df)
+
+def run(kind):
+    class S(bt.Strategy):
+        def next(self):
+            if len(self)==1:
+                if kind=='stoplimit': self.o=self.buy(size=1, exectype=bt.Order.StopLimit, price=100, plimit=101)
+                else: self.o=self.buy(size=2, exectype=bt.Order.Stop, price=100)
+        def stop(self): print(kind, 'status=',self.o.getstatusname(),'size=',self.o.executed.size,'price=',self.o.executed.price, 'remaining=',self.o.executed.remsize)
+    c=bt.Cerebro(stdstats=False)
+    c.adddata(feed([(95,96,94,95,100),(95,110,94,105,100),(90,92,89,90,100),(90,92,89,90,100)]))
+    c.addstrategy(S)
+    if kind=='stoplimit': c.broker.set_slippage_fixed(5)
+    else: c.broker.set_filler(lambda order,price,ago: 1)
+    c.run()
+run('stoplimit')
+run('stop')
+
+d=Data(); b=TickBroker(cash=10000,exchange_model=QueueExchangeModel(),allow_partial=True); b.setcommission(commission=0,name=d.name)
+o=b.buy(None,d,size=1,price=100,exectype=bt.Order.Limit)
+def book(t,q): b.process_orderbook(OrderBookSnapshot(timestamp=t,symbol='X',bids=[(100,q)],asks=[(101,5)]))
+def tick(t,q): b.process_tick(TickEvent(timestamp=t,symbol='X',price=100,volume=q))
+book(1,10); tick(2,6); print('queue after trade',o._queue_ahead)
+book(3,4); book(3.5,10); print('queue after unchanged book',o._queue_ahead)
+tick(4,5); print('queue final',o._queue_ahead,'status',o.getstatusname(), 'size',o.executed.size)
+
+b=TickBroker(cash=10000, exchange_model=QueueExchangeModel(),allow_partial=True); b.setcommission(commission=0,name=d.name)
+o1=b.buy(None,d,size=1,price=101,exectype=bt.Order.Limit); o2=b.buy(None,d,size=1,price=101,exectype=bt.Order.Limit)
+b.process_orderbook(OrderBookSnapshot(timestamp=1,symbol='X',bids=[(100,2)],asks=[(101,1)]))
+print('same depth',o1.getstatusname(),o1.executed.size,o2.getstatusname(),o2.executed.size)
+from backtrader.sizers.fixedsize import FixedSize
+s=FixedSize(stake=100,tranches=4); print('fixed sizing before/after setsizing',s._getsizing(None,None,None,True),end=' '); s.setsizing(100); print(s._getsizing(None,None,None,True))
+b=TickBroker(cash=10000,exchange_model=QueueExchangeModel(),allow_partial=True); b.setcommission(commission=0,name=d.name)
+o=b.buy(None,d,size=1,price=100,exectype=bt.Order.Limit)
+b.process_orderbook(OrderBookSnapshot(timestamp=1,symbol='X',bids=[(99,10)],asks=[(101,5)]))
+b.process_tick(TickEvent(timestamp=2,symbol='X',price=100,volume=0.6))
+print('fractional tick',o.getstatusname(),o.executed.size)
+class LimitSell(bt.Strategy):
+    def next(self):
+        if len(self)==1: self.o=self.sell(size=1,exectype=bt.Order.Limit,price=90)
+    def stop(self): print('sell limit',self.o.getstatusname(),self.o.executed.price)
+c=bt.Cerebro(stdstats=False); c.adddata(feed([(100,102,99,100,100),(100,102,99,100,100)])); c.addstrategy(LimitSell); c.broker.set_slippage_fixed(5,slip_open=True); c.run()

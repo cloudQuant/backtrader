@@ -1,0 +1,25 @@
+"""UNIT/FAKE only; run from Backtrader repository root, no network."""
+import tempfile
+from pathlib import Path
+
+from tests.unit.brokers.direct._fakes import Env, quiet
+
+for scenario in ("exception", "incomplete"):
+    with tempfile.TemporaryDirectory(prefix="ocr-direct-store-") as directory:
+        env = Env(Path(directory))
+        try:
+            broker = env.start(first_init=True)
+            quiet(broker)
+            if scenario == "exception":
+                def failed_stop():
+                    raise RuntimeError("synthetic stop failure")
+                env.store.stop = failed_stop
+            else:
+                env.store.stop = lambda: {"shutdown_state": "INCOMPLETE"}
+            summary = broker.stop()
+            normalized = broker.get_shutdown_summary()
+            print(scenario, "summary=", summary, "normalized=", normalized)
+            assert summary["status"] == "STOPPED"
+            assert normalized["status"] == "STOPPED"
+        finally:
+            env.close()

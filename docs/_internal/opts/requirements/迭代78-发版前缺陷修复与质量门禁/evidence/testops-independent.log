@@ -1,0 +1,66 @@
+toy= /tmp/backtrader-ocr-20261130/sync-toy-_jsvsaqf
+before status= 'M  tracked.txt\n'
+backup list git diff --name-only= ''
+before file= 'staged only change\n'
+============================================================
+Sync and test: test_probe.py
+Current branch: dev
+Git root: /private/tmp/backtrader-ocr-20261130/sync-toy-_jsvsaqf
+============================================================
+
+Reading test file content...
+  File size: 15 bytes
+
+============================================================
+Step 1: Run test on master branch
+============================================================
+
+============================================================
+Switching to branch: master
+============================================================
+Successfully switched to branch: master
+Executing pip install -U . to install current branch code...
+pip install successful
+Copied test file to master: test_probe.py
+Master branch test completed, return code: 0
+
+============================================================
+Step 2: Run test on origin branch
+============================================================
+
+============================================================
+Switching to branch: origin
+============================================================
+Successfully switched to branch: origin
+Executing pip install -U . to install current branch code...
+pip install successful
+Copied test file to origin: test_probe.py
+Origin branch test completed, return code: 0
+
+============================================================
+Test completed! Log files:
+============================================================
+  Master: synthetic-no-process.log
+  Origin: synthetic-no-process.log
+
+Result comparison:
+  Master return code: 0 PASS
+  Origin return code: 0 PASS
+
+============================================================
+Restoring original state, switching back to branch: dev
+============================================================
+
+============================================================
+Switching to branch: dev
+============================================================
+Successfully switched to branch: dev
+Executing pip install -U . to install current branch code...
+pip install successful
+
+Completed!
+function result= True
+after branch= dev
+after status= ''
+after file= 'committed\n'
+CONFIRMED: staged content lost in toy repository

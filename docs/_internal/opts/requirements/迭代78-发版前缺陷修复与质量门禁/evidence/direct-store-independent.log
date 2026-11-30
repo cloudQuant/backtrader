@@ -1,0 +1,2 @@
+exception summary= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0} normalized= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0, 'mode': 'direct'}
+incomplete summary= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0} normalized= {'status': 'STOPPED', 'cancelled_requested': 0, 'unresolved_working_orders': 0, 'waiting_orders_kept': 0, 'mode': 'direct'}
