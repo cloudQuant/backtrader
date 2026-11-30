@@ -26,7 +26,6 @@ from ._calendar_query_port import CalendarQueryPort
 from ._market_source_port import MarketSourcePort
 from ..livefeed import LiveFeedBase
 
-
 # ---------------------------------------------------------------------------
 # BtApiFeed implementation (moved from btapifeed.py, iteration 77 G3a/I77-20)
 # ---------------------------------------------------------------------------
@@ -348,22 +347,14 @@ class BtApiFeed(BaseBtApiFeed):
             if value is not None and (
                 type(value) is not str or not value or value != value.strip()
             ):
-                raise ValueError(
-                    f"calendar_{name} must be non-empty trimmed text or None"
-                )
+                raise ValueError(f"calendar_{name} must be non-empty trimmed text or None")
         self._calendar_lock = threading.Lock()
         self._calendar_binding = _FeedCalendarBinding()
         self._replay_tick_adapter = None
         replay_port = self.p.replay_market_tick_port
         if replay_port is not None or self.provider == "local_replay":
-            if (
-                replay_port is None
-                or self.provider != "local_replay"
-                or self.store is not None
-            ):
-                raise ValueError(
-                    "local_replay requires replay_market_tick_port and store=None"
-                )
+            if replay_port is None or self.provider != "local_replay" or self.store is not None:
+                raise ValueError("local_replay requires replay_market_tick_port and store=None")
             if (
                 self.p.cohort_source_mode is True
                 or self.p.market_factor_source_binding is not None
@@ -456,13 +447,9 @@ class BtApiFeed(BaseBtApiFeed):
             self._live = collections.deque()
         else:
             self._history = collections.deque(
-                _normalize_bar_with_finality(bar)
-                for bar in history_source
+                _normalize_bar_with_finality(bar) for bar in history_source
             )
-            self._live = collections.deque(
-                _normalize_bar_with_finality(bar)
-                for bar in live_source
-            )
+            self._live = collections.deque(_normalize_bar_with_finality(bar) for bar in live_source)
         self._live_notified = False
         self._bar_builder = None
         self._bar_builders = collections.OrderedDict()
@@ -512,8 +499,11 @@ class BtApiFeed(BaseBtApiFeed):
 
     def _gateway_market_enabled_for_store(self, store):
         """The Gateway feed path uses its own SDK subscription, not Store polling."""
-        return (store is self.store and getattr(store, "_gateway_strategy_config", None) is not None
-                and self._replay_tick_adapter is None)
+        return (
+            store is self.store
+            and getattr(store, "_gateway_strategy_config", None) is not None
+            and self._replay_tick_adapter is None
+        )
 
     def start(self):
         """Start the feed, register it, and backfill if configured."""
@@ -559,13 +549,22 @@ class BtApiFeed(BaseBtApiFeed):
 
             self.store.start(data=self)
             if self._gateway_market_enabled_for_store(self.store):
-                if (self.p.backfill_start or self._history or self._live
-                        or self.p.cohort_source_mode or self.p.orderbook_as_ticks):
+                if (
+                    self.p.backfill_start
+                    or self._history
+                    or self._live
+                    or self.p.cohort_source_mode
+                    or self.p.orderbook_as_ticks
+                ):
                     raise ValueError("GATEWAY_MARKET_FEED_CONFIGURATION_UNSUPPORTED")
                 from .gateway_market_adapter import GatewayMarketAdapter
 
-                adapter = GatewayMarketAdapter(self.store, self._dataname, self,
-                    clock_verification=self.p.gateway_clock_verification)
+                adapter = GatewayMarketAdapter(
+                    self.store,
+                    self._dataname,
+                    self,
+                    clock_verification=self.p.gateway_clock_verification,
+                )
                 self._gateway_market_adapter = adapter
                 try:
                     adapter.start()
@@ -741,7 +740,11 @@ class BtApiFeed(BaseBtApiFeed):
             return True
 
         has_pending_live_bar = getattr(store, "has_pending_live_bar", None)
-        if dataname is not None and callable(has_pending_live_bar) and has_pending_live_bar(dataname):
+        if (
+            dataname is not None
+            and callable(has_pending_live_bar)
+            and has_pending_live_bar(dataname)
+        ):
             return True
 
         api = getattr(store, "_api", None)
@@ -811,7 +814,9 @@ class BtApiFeed(BaseBtApiFeed):
             return False
 
         has_pending_live_bar = getattr(store, "has_pending_live_bar", None)
-        return bool(has_pending_live_bar(self._dataname)) if callable(has_pending_live_bar) else False
+        return (
+            bool(has_pending_live_bar(self._dataname)) if callable(has_pending_live_bar) else False
+        )
 
     def _load_history(self) -> bool:
         """Load the next publishable historical bar, if any."""
@@ -882,9 +887,11 @@ class BtApiFeed(BaseBtApiFeed):
         """Restore a delayed Feed only after an accepted bar attests recovery."""
         return _feed_health._recover_live_bar_continuity(self, bar)
 
-    def _mark_live_bar_dropped(self, bar, reason):
+    def _mark_live_bar_dropped(self, bar, reason, *, preserve_current_health=False):
         """Optionally close Store accounting for one refused live bar."""
-        return _feed_health._mark_live_bar_dropped(self, bar, reason)
+        return _feed_health._mark_live_bar_dropped(
+            self, bar, reason, preserve_current_health=preserve_current_health
+        )
 
     def _record_line_bar_quality(self, bar, line_time, source):
         """Remember the quality of the bar about to be written to the lines."""
@@ -959,7 +966,6 @@ class BtApiFeed(BaseBtApiFeed):
         """Return the number of feed log-sink failures observed in this process."""
         return _feed_health.get_logging_health(self)
 
-
     def historical_warmup_active(self):
         """Whether historical bars are still being replayed (D62-15a).
 
@@ -1033,7 +1039,16 @@ class BtApiFeed(BaseBtApiFeed):
         method is read-only: it does not write the calendar store or start an
         updater.
         """
-        return _calendar_methods.refresh_trading_calendar(self, trading_day, route=route, venue=venue, kind=kind, product=product, contract=contract, force=force)
+        return _calendar_methods.refresh_trading_calendar(
+            self,
+            trading_day,
+            route=route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            force=force,
+        )
 
     def trading_session(
         self,
@@ -1061,7 +1076,16 @@ class BtApiFeed(BaseBtApiFeed):
         do not establish a closed session. A missing or unavailable calendar
         yields ``UNKNOWN`` with no fabricated default session or weekday guess.
         """
-        return _calendar_methods.trading_session(self, at, trading_day=trading_day, route=route, venue=venue, kind=kind, product=product, contract=contract)
+        return _calendar_methods.trading_session(
+            self,
+            at,
+            trading_day=trading_day,
+            route=route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+        )
 
     def _gateway_calendar_windows(self, scope, start_utc, end_utc):
         """Project a single SDK-validated fixed-view range without re-querying days."""
@@ -1077,6 +1101,8 @@ class BtApiFeed(BaseBtApiFeed):
         kind=None,
         product=None,
         contract=None,
+        simulation_closure=None,
+        range_policy=None,
     ):
         """Return published windows intersecting ``[start, end)`` in UTC (D67-11).
 
@@ -1086,9 +1112,10 @@ class BtApiFeed(BaseBtApiFeed):
         declared simulation policy. Windows keep their original half-open
         boundaries and are returned only when they intersect the range.
 
-        Returns a :class:`FeedTradingWindows`: ``COMPLETE`` when every
-        candidate day answered (an empty window tuple does not prove a closed
-        range), ``PARTIAL`` with ``gaps`` for incomplete direct reads,
+        Returns a :class:`FeedTradingWindows`: direct range reads require an
+        explicit ``simulation_closure`` and ``range_policy`` for COMPLETE;
+        these are unverified simulation declarations, not venue authority.
+        Without them a direct read is ``PARTIAL`` with ``gaps``;
         ``STALE`` for an explicitly stale Gateway view, and ``UNKNOWN`` for
         an unanswered Gateway day or unavailable calendar. A concurrent version
         change across days discards the whole read as
@@ -1097,7 +1124,18 @@ class BtApiFeed(BaseBtApiFeed):
         windows. The policy is a deployment declaration, not source proof. This
         read-only method never changes the Feed's day binding.
         """
-        return _calendar_methods.trading_windows(self, start, end, route=route, venue=venue, kind=kind, product=product, contract=contract)
+        return _calendar_methods.trading_windows(
+            self,
+            start,
+            end,
+            route=route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            simulation_closure=simulation_closure,
+            range_policy=range_policy,
+        )
 
     def instrument_status_observation(self, *, timeout_seconds=5.0):
         """Read only this active Gateway binding; the result grants no trading authority.
@@ -1106,12 +1144,15 @@ class BtApiFeed(BaseBtApiFeed):
         is no exact instrument to put in the SDK result and ValueError is raised.
         An existing binding that becomes invalid returns SDK UNAVAILABLE.
         """
-        return _calendar_methods.instrument_status_observation(self, timeout_seconds=timeout_seconds)
-
+        return _calendar_methods.instrument_status_observation(
+            self, timeout_seconds=timeout_seconds
+        )
 
     def gateway_trade_qualification(self, *, expected_store, expected_instrument):
         """Qualify only the Gateway Feed bound to this Store and instrument."""
-        return _feed_health.gateway_trade_qualification(self, expected_store=expected_store, expected_instrument=expected_instrument)
+        return _feed_health.gateway_trade_qualification(
+            self, expected_store=expected_store, expected_instrument=expected_instrument
+        )
 
     def trade_qualification(self, now_monotonic_ns=None):
         """Whether this feed's data may back a live order now (D62-21/27/28).
@@ -1131,10 +1172,8 @@ class BtApiFeed(BaseBtApiFeed):
     def _gateway_clock_trade_qualification(self, adapter, now_monotonic_ns):
         return _feed_health._gateway_clock_trade_qualification(self, adapter, now_monotonic_ns)
 
-
     def _publish_bar(self, bar, *, live_source=False) -> bool:
         return _feed_health._publish_bar(self, bar, live_source=live_source)
-
 
     #: Upper bound in seconds on how old the close of the current bar may be
     #: for :meth:`valuation_mark`; ``None`` means one bar period plus
@@ -1148,7 +1187,6 @@ class BtApiFeed(BaseBtApiFeed):
     #: it bar-eligible. Replayed bars and anything built from legacy
     #: (untyped) ticks are never a live mark.
     valuation_mark_sources = frozenset({"provider_bar", "local_aggregation", "market_tick"})
-
 
     def _now_wall_ns(self):
         return _feed_health._now_wall_ns(feed=self)
@@ -1208,8 +1246,11 @@ class BtApiFeed(BaseBtApiFeed):
                 self._mark_live()
             if self._qcheck > 0:
                 _time.sleep(self._qcheck)
-            elif (self.__dict__.get("_gateway_market_adapter") is not None
-                  and not drained_ticks and not drained_orderbooks):
+            elif (
+                self.__dict__.get("_gateway_market_adapter") is not None
+                and not drained_ticks
+                and not drained_orderbooks
+            ):
                 # No ``qcheck`` was configured and the Gateway had nothing
                 # for this feed. Without a pause the live loop asks the SDK
                 # owner thread again at once, thousands of times per second:
@@ -1281,7 +1322,13 @@ class BtApiFeed(BaseBtApiFeed):
         number of source ticks consumed; the ordinary path keeps its historic
         boolean return contract.
         """
-        return _feed_ticks._drain_live_ticks(self, limit, stop_after_queued_bar=stop_after_queued_bar, deadline_ns=deadline_ns, quote_only=quote_only)
+        return _feed_ticks._drain_live_ticks(
+            self,
+            limit,
+            stop_after_queued_bar=stop_after_queued_bar,
+            deadline_ns=deadline_ns,
+            quote_only=quote_only,
+        )
 
     def _record_initial_volume_baseline(self, tick):
         """Handle the bucket of a healthy volume-baseline tick (delta 0, incomplete).
@@ -1372,7 +1419,9 @@ class BtApiFeed(BaseBtApiFeed):
         (untyped) tick are ``local_aggregation_legacy``, otherwise
         ``local_aggregation``.
         """
-        return _feed_ticks._enqueue_bar_event(self, bar_event, bar_datetime, deliver_lines=deliver_lines, bar_source=bar_source)
+        return _feed_ticks._enqueue_bar_event(
+            self, bar_event, bar_datetime, deliver_lines=deliver_lines, bar_source=bar_source
+        )
 
     def _now_monotonic_ns(self):
         return _feed_ticks._now_monotonic_ns(self)
@@ -1430,7 +1479,6 @@ class BtApiFeed(BaseBtApiFeed):
         """Return the UTC elapsed-time edge for a supported tick bucket."""
         return _feed_ticks._get_tick_bucket_end(self, bucket_start)
 
-
     def _dispatch_event(self, channel_type, priority, event_data):
         """Dispatch a tick/bar event into Cerebro's channel callback surface."""
         env = getattr(self, "_env", None)
@@ -1457,9 +1505,7 @@ class BtApiFeed(BaseBtApiFeed):
         # Only feed-origin events carry this private reference. Channel queues
         # already drive the matching broker in their own event loop.
         event._source_feed = (
-            None
-            if getattr(event_data, "execution_eligible", None) is False
-            else self
+            None if getattr(event_data, "execution_eligible", None) is False else self
         )
         sealed_evidence = (
             getattr(event_data, "closed_bar_evidence", None) if channel_type == "bar" else None

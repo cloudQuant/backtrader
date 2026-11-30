@@ -35,7 +35,7 @@ def _retain_uncertain_resources(
             if (
                 type(retained) is tuple
                 and len(retained) == len(resources)
-                and all(held is current for held, current in zip(retained, resources))
+                and all(held is current for held, current in zip(retained, resources, strict=True))
             ):
                 return
         _KEEPALIVE.append(resources)
@@ -69,6 +69,7 @@ class ServiceObservationSession:
         self.bindings = MappingProxyType(dict(bindings))
         self.timeout_seconds = timeout_seconds
         self.cleanup_report: Mapping[str, Any] | None = None
+        self._cleanup_unconfirmed = False
 
     @property
     def account_view(self) -> Any:
@@ -136,14 +137,20 @@ class ServiceObservationSession:
     def close(self) -> Mapping[str, Any]:
         self._clients.assert_owner()
         if self.cleanup_report is not None:
+            if self._cleanup_unconfirmed:
+                raise _error("SERVICE_CLEANUP_UNCONFIRMED")
             return self.cleanup_report
         external_facades = self.store is not None or self.proxy is not None
         facades_confirmed = not external_facades
         facade_errors: list[str] = []
         if self.store is not None:
             try:
-                self.store.stop()
-                facades_confirmed = True
+                stop_result = self.store.stop()
+                facades_confirmed = (
+                    isinstance(stop_result, Mapping) and stop_result.get("shutdown_state") == "PASS"
+                )
+                if not facades_confirmed:
+                    facade_errors.append("store_stop_unconfirmed")
             except Exception:
                 facades_confirmed = False
                 facade_errors.append("store_stop_failed")
@@ -154,6 +161,20 @@ class ServiceObservationSession:
             except Exception:
                 facades_confirmed = False
                 facade_errors.append("facade_close_failed")
+        if not facades_confirmed:
+            # Closing the runtime while an external Store may still have a
+            # worker using it is unsafe. Retain the whole owner group instead.
+            _retain_uncertain_resources(self._clients, self.proxy, self.store, self.bindings)
+            self._cleanup_unconfirmed = True
+            self.cleanup_report = MappingProxyType(
+                {
+                    "status": "UNCONFIRMED",
+                    "facades_closed": False,
+                    "runtime_closed": False,
+                    "errors": tuple(facade_errors),
+                }
+            )
+            raise _error("SERVICE_CLEANUP_UNCONFIRMED")
         try:
             result = self._clients.close(
                 close_facades=not external_facades,
@@ -161,15 +182,39 @@ class ServiceObservationSession:
                 facade_errors=tuple(facade_errors),
             )
         except Exception:
-            result = self._clients.close_report
+            result = getattr(self._clients, "close_report", None)
             _retain_uncertain_resources(
                 self._clients,
                 self.proxy,
                 self.store,
                 self.bindings,
             )
-            self.cleanup_report = result
+            self.cleanup_report = result or MappingProxyType(
+                {
+                    "status": "UNCONFIRMED",
+                    "facades_closed": False,
+                    "runtime_closed": False,
+                    "errors": ("client_close_failed",),
+                }
+            )
+            self._cleanup_unconfirmed = True
             raise _error("SERVICE_CLEANUP_UNCONFIRMED") from None
+        if not isinstance(result, Mapping) or result.get("status") != "PASS":
+            _retain_uncertain_resources(self._clients, self.proxy, self.store, self.bindings)
+            self.cleanup_report = (
+                result
+                if isinstance(result, Mapping)
+                else MappingProxyType(
+                    {
+                        "status": "UNCONFIRMED",
+                        "facades_closed": False,
+                        "runtime_closed": False,
+                        "errors": ("client_close_unconfirmed",),
+                    }
+                )
+            )
+            self._cleanup_unconfirmed = True
+            raise _error("SERVICE_CLEANUP_UNCONFIRMED")
         self.cleanup_report = result
         return result
 

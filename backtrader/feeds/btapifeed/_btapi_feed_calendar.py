@@ -193,10 +193,10 @@ class FeedTradingWindowGap:
 class FeedTradingWindows:
     """UTC half-open window projection of one Feed-bound calendar scope (D67-11).
 
-    ``status`` is ``COMPLETE`` when every candidate trading day answered,
-    ``PARTIAL`` for a direct read when some did, ``STALE`` for a Gateway
-    snapshot explicitly reported stale, and ``UNKNOWN`` when a range cannot
-    be verified. Direct reads enumerate local dates; Gateway uses one pinned
+    ``status`` is ``COMPLETE`` only when the owner-day range is proven,
+    ``PARTIAL`` for a direct read lacking that closure, ``STALE`` for a
+    Gateway snapshot explicitly reported stale, and ``UNKNOWN`` when a range
+    cannot be verified. Direct reads enumerate local dates; Gateway uses one pinned
     range result with its explicitly declared simulation policy. Returned
     windows keep their original boundaries and intersect the range.
     """
@@ -220,6 +220,8 @@ class FeedTradingWindows:
     incomplete: bool = False
     gateway_binding: Optional[FeedGatewayCalendarBinding] = None
     gateway_policy: Optional[FeedGatewayCalendarRangePolicy] = None
+    direct_policy: Optional[object] = None
+    closure_assumption: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -282,5 +284,3 @@ class _FeedCalendarBinding:
     source_classification: str = "UNVERIFIED"
     trading_day_transition: str = "NOT_PROVEN"
     gateway_binding: Optional[FeedGatewayCalendarBinding] = None
-
-

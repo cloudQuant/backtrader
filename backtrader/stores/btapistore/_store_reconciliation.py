@@ -3,6 +3,7 @@
 Store instance state and BT order references remain framework-owned; the SDK
 owns its reconciliation contracts, handle issuance and result verification.
 """
+
 from __future__ import annotations
 
 import datetime as _dt
@@ -123,11 +124,7 @@ def _queue_reconciliation_command(
     command = {
         "operation": operation,
         "venue": route,
-        "symbol": (
-            correlation.symbol
-            if correlation is not None
-            else None
-        ),
+        "symbol": (correlation.symbol if correlation is not None else None),
         "bt_order_ref": local_ref,
         "client_order_id": client_order_id,
         "correlation": correlation,
@@ -181,9 +178,7 @@ def enqueue_order_reconciliation(store, local_ref, *, timeout=5.0) -> Dict[str, 
             raise BtApiStoreError("Store-local order correlation is stale")
         route = store._select_reconciliation_route(api, route)
         facade = store._reconciliation_facade(api, route)
-        handle = store._prepare_reconciliation_handle(
-            facade, correlation=correlation
-        )
+        handle = store._prepare_reconciliation_handle(facade, correlation=correlation)
         return store._queue_reconciliation_command(
             "order_reconciliation",
             api=api,
@@ -202,9 +197,7 @@ def enqueue_order_reconciliation(store, local_ref, *, timeout=5.0) -> Dict[str, 
             "command": "reconciliation",
             "queued": False,
             "status": "rejected",
-            "error_code": store._safe_exception_code(
-                exc, "order_reconciliation_unavailable"
-            ),
+            "error_code": store._safe_exception_code(exc, "order_reconciliation_unavailable"),
         }
 
 
@@ -221,9 +214,7 @@ def enqueue_reconciliation(store, correlation=None, *, timeout=5.0) -> Dict[str,
             }
         matches = tuple(
             binding
-            for binding in store._sdk_execution_bindings.find_client_id(
-                correlation, api=store._api
-            )
+            for binding in store._sdk_execution_bindings.find_client_id(correlation, api=store._api)
             if store._sdk_execution_bindings.binding_matches(
                 binding, api=store._api, require_all_indexes=True
             )
@@ -236,9 +227,7 @@ def enqueue_reconciliation(store, correlation=None, *, timeout=5.0) -> Dict[str,
                 "status": "rejected",
                 "error_code": "reconciliation_correlation_unbound",
             }
-        return store.enqueue_order_reconciliation(
-            matches[0]["bt_order_ref"], timeout=timeout
-        )
+        return store.enqueue_order_reconciliation(matches[0]["bt_order_ref"], timeout=timeout)
     try:
         timeout = store._reconciliation_timeout(timeout)
         api = store._active_sdk_reconciliation_api()
@@ -260,9 +249,7 @@ def enqueue_reconciliation(store, correlation=None, *, timeout=5.0) -> Dict[str,
             "command": "reconciliation",
             "queued": False,
             "status": "rejected",
-            "error_code": store._safe_exception_code(
-                exc, "reconciliation_unavailable"
-            ),
+            "error_code": store._safe_exception_code(exc, "reconciliation_unavailable"),
         }
 
 
@@ -288,9 +275,7 @@ def enqueue_reconcile(store) -> Dict[str, Any]:
             "command": "reconcile",
             "queued": False,
             "status": "rejected",
-            "error_code": store._safe_exception_code(
-                exc, "reconciliation_unavailable"
-            ),
+            "error_code": store._safe_exception_code(exc, "reconciliation_unavailable"),
         }
 
 
@@ -329,7 +314,8 @@ def reconciliation_snapshot(store, *, timeout=5.0) -> Dict[str, Any]:
 async def _invoke_sdk_reconciliation(store, command):
     """Run one retained SDK handle and require its exact current verifier."""
     from ...errors import BtApiMissingDependencyError
-    from .btapistore import _run_in_thread
+    from ._store_helpers import _run_in_thread
+
     api = command.get("reconciliation_api")
     route = command.get("venue")
     facade = command.get("reconciliation_facade")
@@ -339,19 +325,13 @@ async def _invoke_sdk_reconciliation(store, command):
     try:
         timeout = store._reconciliation_timeout(timeout)
         if api is not store._api or not store._connected or not store._started:
-            return store._incomplete_reconciliation_snapshot(
-                "reconciliation_session_changed"
-            )
+            return store._incomplete_reconciliation_snapshot("reconciliation_session_changed")
         selected_route = store._select_reconciliation_route(api, route)
         if selected_route != route:
-            return store._incomplete_reconciliation_snapshot(
-                "reconciliation_route_changed"
-            )
+            return store._incomplete_reconciliation_snapshot("reconciliation_route_changed")
         current_facade = store._reconciliation_facade(api, route)
         if current_facade is not facade:
-            return store._incomplete_reconciliation_snapshot(
-                "reconciliation_facade_changed"
-            )
+            return store._incomplete_reconciliation_snapshot("reconciliation_facade_changed")
         if correlation is not None:
             entry = store._sdk_execution_bindings.by_correlation(correlation)
             if entry is None or not store._sdk_execution_bindings.binding_matches(
@@ -368,13 +348,9 @@ async def _invoke_sdk_reconciliation(store, command):
         try:
             exact_handle = store._sdk_reconciliation_adapter.is_request_handle(handle)
         except BtApiMissingDependencyError:
-            return store._incomplete_reconciliation_snapshot(
-                "reconciliation_contract_unavailable"
-            )
+            return store._incomplete_reconciliation_snapshot("reconciliation_contract_unavailable")
         if exact_handle is not True:
-            return store._incomplete_reconciliation_snapshot(
-                "reconciliation_handle_invalid"
-            )
+            return store._incomplete_reconciliation_snapshot("reconciliation_handle_invalid")
         result = await _run_in_thread(
             store._sdk_reconciliation_adapter.snapshot,
             facade,
@@ -400,7 +376,8 @@ async def _project_reconciliation_result_async(
     store, api, route, facade, handle, result, *, command
 ):
     """Verify a worker result on a thread before neutral projection."""
-    from .btapistore import _run_in_thread
+    from ._store_helpers import _run_in_thread
+
     try:
         valid = await _run_in_thread(
             store._sdk_reconciliation_adapter.validate_snapshot,
@@ -435,14 +412,32 @@ async def _project_reconciliation_result_async(
 
 
 def _project_reconciliation_result(
-    store, api, route, facade, handle, result, *, verified=None,
-    retain_for_apply=False, order_specific=False, retain_for_order=False,
-    order_local_ref=None, expected_correlation=None,
+    store,
+    api,
+    route,
+    facade,
+    handle,
+    result,
+    *,
+    verified=None,
+    retain_for_apply=False,
+    order_specific=False,
+    retain_for_order=False,
+    order_local_ref=None,
+    expected_correlation=None,
 ):
     """Project SDK reconciliation through the framework execution adapter."""
     return _project_store_reconciliation_result(
-        store, api, route, facade, handle, result, verified=verified,
-        retain_for_apply=retain_for_apply, order_specific=order_specific,
-        retain_for_order=retain_for_order, order_local_ref=order_local_ref,
+        store,
+        api,
+        route,
+        facade,
+        handle,
+        result,
+        verified=verified,
+        retain_for_apply=retain_for_apply,
+        order_specific=order_specific,
+        retain_for_order=retain_for_order,
+        order_local_ref=order_local_ref,
         expected_correlation=expected_correlation,
     )

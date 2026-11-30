@@ -16,14 +16,12 @@ from ._store_helpers import (
     LegacyGatewayMigrationRequiredError,
     LiveCompositionError,
     ManagedExecutionAdapterError,
-
     StoreEventBatchCoordinator,
     StoreEventBatchError,
     _WRITE_ROUTE_API_UNSET,
     _ApprovalLeaseRejected,
     _LOGGING_HEALTH,
     _PLACEHOLDER_PROVIDERS,
-
     _ensure_store_api_ready,
     _legacy_gateway_entrypoint,
     _prepare_store_order_correlation,
@@ -34,15 +32,14 @@ from ._store_helpers import (
     _require_store_event_dispatch_contracts,
     _run_in_thread,
     _safe_log,
-
-
     require_managed_cancel,
-
 )
+
 
 def _resolve_provider(store, provider: str) -> str:
     provider_label = str(provider or "btapi").strip().lower()
     return provider_label or "btapi"
+
 
 def _configure_execution_routing(
     store,
@@ -69,27 +66,35 @@ def _configure_execution_routing(
             detail="direct_execution_hybrid_routing_retired",
         )
 
+
 @property
 def execution_routing_selection(store) -> Any:
     """Retired path 5 selection; always ``None`` on BtApiStore."""
     return None
+
 
 @property
 def execution_routing_db_path(store) -> Optional[str]:
     """Retired path 5 DB path; always ``None`` on BtApiStore."""
     return None
 
+
 @property
 def is_connected(store) -> bool:
     """Return whether the store is connected and ready."""
     if store._gateway_mode:
-        if (store._gateway_pid != os.getpid() or not store._connected or store._api is None
-                or store._gateway_run_lock is None
-                or not store._gateway_run_lock.held):
+        if (
+            store._gateway_pid != os.getpid()
+            or not store._connected
+            or store._api is None
+            or store._gateway_run_lock is None
+            or not store._gateway_run_lock.held
+        ):
             return False
         status = store._api.status()
         return status.state == "running" and status.healthy is True
     return store._connected
+
 
 def gateway_session_state(store) -> str:
     """Gateway mode only: ``CONNECTED``, ``UNAVAILABLE`` or ``LOST``.
@@ -104,9 +109,13 @@ def gateway_session_state(store) -> str:
     """
     if not store._gateway_mode:
         raise RuntimeError("GATEWAY_MODE_REQUIRED")
-    if (store._gateway_pid != os.getpid() or not store._connected or store._api is None
-            or store._gateway_run_lock is None
-            or not store._gateway_run_lock.held):
+    if (
+        store._gateway_pid != os.getpid()
+        or not store._connected
+        or store._api is None
+        or store._gateway_run_lock is None
+        or not store._gateway_run_lock.held
+    ):
         return "LOST"
     status = store._api.status()
     if status.state == "running" and status.healthy is True:
@@ -115,6 +124,7 @@ def gateway_session_state(store) -> str:
         return "UNAVAILABLE"
     return "LOST"
 
+
 def gateway_session_recoverable(store) -> bool:
     """Gateway mode only: the Store still runs, so a lost session may be replaced."""
     if not store._gateway_mode:
@@ -122,6 +132,7 @@ def gateway_session_recoverable(store) -> bool:
     from .gateway_config import gateway_session_recoverable
 
     return gateway_session_recoverable(store)
+
 
 def gateway_reconnect(store, timeout: Optional[float] = None) -> bool:
     """Gateway mode only: register a new SDK session after the old one was lost.
@@ -136,10 +147,12 @@ def gateway_reconnect(store, timeout: Optional[float] = None) -> bool:
 
     return reconnect_gateway_store(store, timeout=timeout)
 
+
 @property
 def gateway_session_generation(store) -> int:
     """Number of SDK sessions this Store re-registered after the first one."""
     return store._gateway_session_generation
+
 
 @property
 def uses_async_commands(store) -> bool:
@@ -163,10 +176,12 @@ def uses_async_commands(store) -> bool:
         )
     )
 
+
 @property
 def direct_write_mode(store) -> bool:
     """True when BtApiBroker must run the SDK direct write path (iteration 62)."""
     return bool(getattr(store, "_direct_write_mode", False))
+
 
 @property
 def sdk_api(store) -> Any:
@@ -178,28 +193,41 @@ def sdk_api(store) -> Any:
         return None
     return store._api
 
+
 @property
 def gateway_api(store):
     """Gateway facade after explicit Store startup, or None before startup."""
     return store._api if store._gateway_mode else None
+
 
 @property
 def gateway_host(store):
     """Borrowed strategy-local pending host; never owned or closed by Store."""
     return store._gateway_host
 
+
 @property
 def gateway_strategy_config(store):
     """Detached public Gateway configuration selected for this Store."""
     return store._gateway_strategy_config
+
 
 @property
 def gateway_sequence(store):
     """Sequence bound to the Gateway host's strategy state."""
     return None if store._gateway_state is None else store._gateway_state.sequence
 
-def bind_gateway_strategy(store, strategy, *, data_by_ref, sequence=None, orders_by_key=None,
-                          page_limit=128, timeout_seconds=1.0):
+
+def bind_gateway_strategy(
+    store,
+    strategy,
+    *,
+    data_by_ref,
+    sequence=None,
+    orders_by_key=None,
+    page_limit=128,
+    timeout_seconds=1.0,
+):
     """Bind the existing broker after Strategy and Feed objects exist.
 
     Store holds the existing run lock; the sequence must name the same
@@ -214,18 +242,27 @@ def bind_gateway_strategy(store, strategy, *, data_by_ref, sequence=None, orders
         raise BtApiStoreError("GATEWAY_BROKER_BINDING_INVALID")
     if sequence is None:
         sequence = store.gateway_sequence
-    if (sequence is not store.gateway_sequence
-            and (getattr(sequence, "strategy_uuid", None) != store._gateway_state.strategy_uuid
-                 or getattr(getattr(sequence, "paths", None), "sequence", None)
-                 != store._gateway_state.paths.sequence)):
+    if sequence is not store.gateway_sequence and (
+        getattr(sequence, "strategy_uuid", None) != store._gateway_state.strategy_uuid
+        or getattr(getattr(sequence, "paths", None), "sequence", None)
+        != store._gateway_state.paths.sequence
+    ):
         raise BtApiStoreError("GATEWAY_SEQUENCE_BINDING_INVALID")
     if orders_by_key is None:
         orders_by_key = {}
-    return bind(strategy, api=store._api, host=store._gateway_host,
-                data_by_ref=data_by_ref, orders_by_key=orders_by_key,
-                instrument_by_ref=dict(store._gateway_strategy_config.instruments_by_ref),
-                time_policy=store._gateway_strategy_config.execution_time_policy,
-                sequence=sequence, page_limit=page_limit, timeout_seconds=timeout_seconds)
+    return bind(
+        strategy,
+        api=store._api,
+        host=store._gateway_host,
+        data_by_ref=data_by_ref,
+        orders_by_key=orders_by_key,
+        instrument_by_ref=dict(store._gateway_strategy_config.instruments_by_ref),
+        time_policy=store._gateway_strategy_config.execution_time_policy,
+        sequence=sequence,
+        page_limit=page_limit,
+        timeout_seconds=timeout_seconds,
+    )
+
 
 def _bind_managed_runtime_api(store, api: Any) -> None:
     """Mark the exact injected SDK API as borrowed by a managed runtime."""
@@ -269,10 +306,12 @@ def _bind_managed_runtime_api(store, api: Any) -> None:
         raise BtApiStoreError("managed_runtime_store_work_already_active")
     store._managed_runtime_borrowed_api = api
 
+
 @property
 def requires_account_risk(store) -> bool:
     """Return whether startup must establish durable account-loss evidence."""
     return bool(store._sdk_mode and store._sdk_require_account_risk)
+
 
 def _require_async_sdk_commands(store, *, require_writes: bool = False) -> None:
     """Require the correlated SDK write contract when preparing writes."""
@@ -285,6 +324,7 @@ def _require_async_sdk_commands(store, *, require_writes: bool = False) -> None:
             raise BtApiStoreError(
                 "SDK trading requires the reservation-bound correlated order contract"
             ) from exc
+
 
 def __repr__(store) -> str:
     """Return a repr with credential fields masked.
@@ -300,6 +340,7 @@ def __repr__(store) -> str:
         f"account={store._masked_account_id()!r})"
     )
 
+
 def _sdk_execution_config_snapshot(store) -> Dict[str, Any]:
     """Read SDK-owned execution settings without retaining their owner map."""
     assembly = store._sdk_direct_api_assembly
@@ -308,6 +349,7 @@ def _sdk_execution_config_snapshot(store) -> Dict[str, Any]:
     pending = getattr(store, "_sdk_execution_config", None)
     return dict(pending) if isinstance(pending, Mapping) else {}
 
+
 def _sdk_execution_config_value(store, name: str, default: Any = None) -> Any:
     assembly = store._sdk_direct_api_assembly
     if assembly is not None:
@@ -315,12 +357,14 @@ def _sdk_execution_config_value(store, name: str, default: Any = None) -> Any:
     pending = getattr(store, "_sdk_execution_config", None)
     return pending.get(name, default) if isinstance(pending, Mapping) else default
 
+
 def _update_sdk_execution_config(store, updates: Mapping[str, Any]) -> None:
     assembly = store._sdk_direct_api_assembly
     if assembly is not None:
         assembly.update_execution_config(updates)
         return
     store._sdk_execution_config.update(updates)
+
 
 def _prepare_sdk_execution_authorization(store, reason: str) -> Dict[str, Any]:
     """Enter a reusable read-only state without revoking the next arm.
@@ -350,6 +394,7 @@ def _prepare_sdk_execution_authorization(store, reason: str) -> Dict[str, Any]:
             raise BtApiStoreError("SDK execution-authorization preparation failed") from None
         raise BtApiStoreError("SDK execution-authorization preparation is not reusable") from None
 
+
 def _reject_pending_openings_after_unknown(
     store, reason: str, *, reserve_publications: bool = False
 ) -> List[Dict[str, Any]]:
@@ -365,12 +410,15 @@ def _reject_pending_openings_after_unknown(
         for command in removed
     ]
 
+
 def _latch_risk_state_unknown(store, reason: str) -> int:
     """Delegate exposure fencing to the execution service owner."""
     return store._execution_coordinator.latch_unknown(reason)
 
+
 def _current_risk_incident_epoch(store) -> int:
     return store._execution_coordinator.risk_incident_epoch()
+
 
 def _enqueue_sdk_command(
     store,
@@ -405,12 +453,11 @@ def _enqueue_sdk_command(
         )
     return receipt
 
+
 def _is_sdk_market_data_only(store) -> bool:
     """Return whether the managed SDK session must reject every write."""
-    return bool(
-        store._sdk_mode
-        and store._sdk_execution_config_value("market_data_only") is True
-    )
+    return bool(store._sdk_mode and store._sdk_execution_config_value("market_data_only") is True)
+
 
 def _reject_market_data_only_command(
     store,
@@ -454,6 +501,7 @@ def _reject_market_data_only_command(
     )
     return receipt
 
+
 def record_market_data_only_broker_rejection(store, operation: str) -> None:
     """Record a Broker-local write rejection against this Store's audit.
 
@@ -468,6 +516,7 @@ def record_market_data_only_broker_rejection(store, operation: str) -> None:
         raise ValueError("unsupported market-data-only Broker operation")
     store._command_runtime.increment_health("rejected_market_data_only")
 
+
 async def _invoke_account_risk_command(store, command: Mapping[str, Any]) -> Any:
     """Adapt the account-risk SDK getter for the execution service worker."""
 
@@ -477,14 +526,16 @@ async def _invoke_account_risk_command(store, command: Mapping[str, Any]) -> Any
         store._ensure_api_ready(),
     )
 
+
 async def _execute_sdk_command(store, command: Dict[str, Any]) -> Dict[str, Any]:
     """Delegate command outcome orchestration to the execution service."""
 
     return await store._execution_coordinator.execute_command(command)
 
+
 async def _invoke_sdk_command(store, operation: str, command: Dict[str, Any]):
     """Delegate correlated SDK writes to the existing execution adapter."""
-    if operation in {"reconcile", "reconciliation"}:
+    if operation in {"reconcile", "reconciliation", "order_reconciliation"}:
         return await store._invoke_sdk_reconciliation(command)
     return await store._sdk_correlated_order_adapter.dispatch_command(
         operation,
@@ -497,6 +548,7 @@ async def _invoke_sdk_command(store, operation: str, command: Dict[str, Any]):
         sanitize_exception=store.sanitize_exception,
         owner_fence=store._account_owner_fence,
     )
+
 
 def bind_account_owner_fence(store, fence):
     """Install the Broker's account-owner fence for queued SDK writes.
@@ -515,14 +567,13 @@ def bind_account_owner_fence(store, fence):
         raise ValueError("an account-owner fence that grants dispatch leases is required")
     store._account_owner_fence = fence
 
+
 def _validate_approval_lease_command(command: Mapping[str, Any]) -> None:
     """Map BT command fields to the SDK's pre-dispatch lease check."""
     try:
         from bt_api_py.approval_lease import ApprovalLeaseRejected, validate_approval_lease
     except ImportError as exc:
-        raise BtApiMissingDependencyError(
-            "bt_api_py approval lease contract is required"
-        ) from exc
+        raise BtApiMissingDependencyError("bt_api_py approval lease contract is required") from exc
     try:
         validate_approval_lease(
             expires_at=command.get("approval_expires_at_utc"),
@@ -533,11 +584,13 @@ def _validate_approval_lease_command(command: Mapping[str, Any]) -> None:
     except ApprovalLeaseRejected as exc:
         raise _ApprovalLeaseRejected(exc.code) from None
 
+
 def _public_sdk_venue(venue: Any) -> str:
     """Return the stable provider key used by strategy-facing snapshots."""
     from bt_api_py.account_risk_state import public_venue_key
 
     return public_venue_key(venue)
+
 
 def _sdk_identity_expectations(store):
     """Delegate neutral configuration projection to SDK identity composition."""
@@ -550,6 +603,7 @@ def _sdk_identity_expectations(store):
         raise BtApiMissingDependencyError(
             "bt_api_py identity expectation composition is required"
         ) from exc
+
     def configured_environment(route):
         assembly = store._sdk_direct_api_assembly
         return assembly.configured_environment(route) if assembly is not None else None
@@ -564,6 +618,7 @@ def _sdk_identity_expectations(store):
         )
     except ExecutionIdentityExpectationError as exc:
         raise BtApiStoreError(exc.code) from None
+
 
 def _capture_sdk_identity_binding(store, api, expectations, *, stream_generation):
     """Capture an SDK vector and bind it to this Store's current generation."""
@@ -605,8 +660,7 @@ def _capture_sdk_identity_binding(store, api, expectations, *, stream_generation
         expected_routes=routes,
         stream_generation=stream_generation,
         is_current_api=lambda candidate: (
-            store._api is candidate
-            and store._stream_generation == stream_generation
+            store._api is candidate and store._stream_generation == stream_generation
         ),
     )
     if not store._validate_sdk_identity_binding(
@@ -618,9 +672,8 @@ def _capture_sdk_identity_binding(store, api, expectations, *, stream_generation
         raise BtApiStoreError("execution_identity_evidence_not_current")
     return binding
 
-def _validate_sdk_identity_binding(
-    store, api, binding, expectations, *, stream_generation
-) -> bool:
+
+def _validate_sdk_identity_binding(store, api, binding, expectations, *, stream_generation) -> bool:
     """Ask SDK to validate its identity vector, then enforce the BT fence."""
     try:
         from bt_api_py.execution_identity_assurance_composition import (
@@ -647,11 +700,7 @@ def _validate_sdk_identity_binding(
         )
     except ImportError:
         return False
-    if (
-        valid is not True
-        or store._api is not api
-        or store._stream_generation != stream_generation
-    ):
+    if valid is not True or store._api is not api or store._stream_generation != stream_generation:
         return False
     return store._sdk_execution_identity_fence.validate_vector(
         api,
@@ -659,22 +708,25 @@ def _validate_sdk_identity_binding(
         expected_routes=routes,
         stream_generation=stream_generation,
         is_current_api=lambda candidate: (
-            store._api is candidate
-            and store._stream_generation == stream_generation
+            store._api is candidate and store._stream_generation == stream_generation
         ),
     )
+
 
 def prepare_order_correlation(store, order):
     """Bind a Backtrader order through the correlated-execution adapter."""
     return _prepare_store_order_correlation(store, order, error_type=BtApiStoreError)
 
+
 def verify_order_response(store, correlation, response) -> bool:
     """Verify a sanitized submit completion against its SDK proof."""
     return store._verify_correlated_response(correlation, response, "submit")
 
+
 def verify_cancel_response(store, correlation, response) -> bool:
     """Verify a sanitized cancellation completion against its SDK proof."""
     return store._verify_correlated_response(correlation, response, "cancel")
+
 
 def _verify_correlated_response(store, correlation, response, expected_operation) -> bool:
     """Match the one-time Store receipt to an exact SDK acknowledgement."""
@@ -692,19 +744,20 @@ def _verify_correlated_response(store, correlation, response, expected_operation
     except Exception:
         return False
 
+
 def _validate_order_response_route(store) -> bool:
     try:
-        store._assert_write_route_identity(
-            expected_api=store._api, require_live_route=True
-        )
+        store._assert_write_route_identity(expected_api=store._api, require_live_route=True)
     except Exception:
         return False
     return True
+
 
 def _clear_sdk_order_correlations(store) -> None:
     """Drop session-bound order correlations and preflight decisions."""
     store._sdk_execution_bindings.clear()
     store._execution_preflight.clear()
+
 
 def enqueue_order(store, order) -> Dict[str, Any]:
     """Queue a typed order through the unified SDK facade."""
@@ -726,6 +779,7 @@ def enqueue_order(store, order) -> Dict[str, Any]:
         raise
     return deepcopy(receipt)
 
+
 def _enqueue_order_command(store, order) -> Dict[str, Any]:
     """Build and queue one typed SDK order."""
     store._assert_write_route_identity()
@@ -739,17 +793,19 @@ def _enqueue_order_command(store, order) -> Dict[str, Any]:
     if type(reference) is not int:
         raise BtApiStoreError("Backtrader order reference is unavailable")
     correlation_entry = store._sdk_execution_bindings.by_ref(reference)
-    if correlation_entry is None or not store._sdk_execution_bindings.binding_matches(
-        correlation_entry,
-        api=api,
-        exchange_name=venue,
-        symbol=payload.get("symbol"),
-        states={"prepared"},
-        require_all_indexes=True,
-    ) or correlation_entry.get("order") is not order:
-        raise BtApiStoreError(
-            "order requires a current SDK-issued correlation before dispatch"
+    if (
+        correlation_entry is None
+        or not store._sdk_execution_bindings.binding_matches(
+            correlation_entry,
+            api=api,
+            exchange_name=venue,
+            symbol=payload.get("symbol"),
+            states={"prepared"},
+            require_all_indexes=True,
         )
+        or correlation_entry.get("order") is not order
+    ):
+        raise BtApiStoreError("order requires a current SDK-issued correlation before dispatch")
     correlation = correlation_entry.get("correlation")
     order_info = getattr(order, "info", {})
     # Preserve the dynamic getter probe; order.info may expose it via descriptor.
@@ -814,6 +870,7 @@ def _enqueue_order_command(store, order) -> Dict[str, Any]:
         )
     return receipt
 
+
 def enqueue_cancel(store, order_ref, dataname: Optional[str] = None) -> Dict[str, Any]:
     """Queue a typed cancellation while preserving its reserved capacity."""
     if store._service_read_only:
@@ -843,6 +900,7 @@ def enqueue_cancel(store, order_ref, dataname: Optional[str] = None) -> Dict[str
         },
         priority_name="cancel",
     )
+
 
 def _cancel_queued_opening_before_send(
     store,
@@ -922,11 +980,11 @@ def _cancel_queued_opening_before_send(
     )
     return receipt
 
+
 def enqueue_query(store, order_ref, dataname: Optional[str] = None) -> Dict[str, Any]:
     """Reject provider-shaped order lookup without an SDK request handle."""
-    raise BtApiStoreError(
-        "order reconciliation requires an SDK-issued opaque request handle"
-    )
+    raise BtApiStoreError("order reconciliation requires an SDK-issued opaque request handle")
+
 
 def _prepare_account_risk_refresh(store) -> Tuple[bool, Dict[str, Any], Optional[int]]:
     """Reserve one callback-safe account-risk refresh without dispatching it."""
@@ -936,10 +994,12 @@ def _prepare_account_risk_refresh(store) -> Tuple[bool, Dict[str, Any], Optional
         store_connected=store._connected,
     )
 
+
 def _clear_account_risk_refresh_pending(store, refresh_token: Any) -> None:
     """Clear only the matching refresh reservation from a Store worker."""
 
     store._account_risk_state.clear_refresh_pending(refresh_token)
+
 
 def _dispatch_prepared_account_risk_refresh(store, refresh_token: int) -> Dict[str, Any]:
     """Queue an already-reserved refresh and undo only its own failed lease."""
@@ -960,6 +1020,7 @@ def _dispatch_prepared_account_risk_refresh(store, refresh_token: int) -> Dict[s
         return {"queued": False, "status": "invalid_refresh_queue_receipt"}
     return dict(receipt)
 
+
 def enqueue_account_risk_refresh(store) -> Dict[str, Any]:
     """Queue a non-blocking SDK account-risk refresh for strategy callbacks."""
 
@@ -969,6 +1030,7 @@ def enqueue_account_risk_refresh(store) -> Dict[str, Any]:
     if refresh_token is None:  # pragma: no cover - guarded by the reservation contract
         raise BtApiStoreError("account-risk refresh reservation has no token")
     return store._dispatch_prepared_account_risk_refresh(refresh_token)
+
 
 def get_command_health(store) -> Dict[str, Any]:
     """Return queue and worker health without exposing command payloads."""
@@ -1028,7 +1090,11 @@ def get_command_health(store) -> Dict[str, Any]:
         api_close_state = "NOT_CLOSED_BY_STORE"
     elif store._api is None:
         api_ownership = "STORE_OWNED"
-        api_close_state = "CLOSED_BY_STORE" if store._last_successfully_closed_api is not None else "API_NOT_CREATED"
+        api_close_state = (
+            "CLOSED_BY_STORE"
+            if store._last_successfully_closed_api is not None
+            else "API_NOT_CREATED"
+        )
     else:
         api_ownership = "UNPROVEN"
         api_close_state = "OWNERSHIP_UNPROVEN"
@@ -1043,24 +1109,16 @@ def get_command_health(store) -> Dict[str, Any]:
         # commands and Broker-local write rejections from every Broker
         # bound to this Store, so a replacement Broker cannot evade the
         # transfer's final zero-write check.
-        "rejected_market_data_only": int(
-            runtime_health.get("rejected_market_data_only", 0)
-        ),
+        "rejected_market_data_only": int(runtime_health.get("rejected_market_data_only", 0)),
         "shutdown_state": store._shutdown_state,
-        "shutdown_blocked_by_broker_update_handoff": bool(
-            store._sdk_stop_pending_broker_updates
-        ),
+        "shutdown_blocked_by_broker_update_handoff": bool(store._sdk_stop_pending_broker_updates),
         "shutdown_blocked_by_event_batch_producer_quiescence": bool(
             store._sdk_event_batch_stop_unproven()
         ),
-        "shutdown_blocked_by_command_worker": bool(
-            store._sdk_stop_command_worker_unproven
-        ),
+        "shutdown_blocked_by_command_worker": bool(store._sdk_stop_command_worker_unproven),
         "sdk_api_ownership": api_ownership,
         "sdk_api_close_state": api_close_state,
-        "close_thread_alive": bool(
-            store._sdk_close_thread and store._sdk_close_thread.is_alive()
-        ),
+        "close_thread_alive": bool(store._sdk_close_thread and store._sdk_close_thread.is_alive()),
         "close_generation": store._sdk_close_generation,
         "restart_blocked_by_close": store._restart_blocked_by_close,
         "logging_errors": _LOGGING_HEALTH["logging_errors"],
@@ -1079,6 +1137,7 @@ def get_command_health(store) -> Dict[str, Any]:
         }
     )
     return result
+
 
 def submit_order(store, order):
     """Submit through the sealed managed adapter or unified SDK queue.
@@ -1136,15 +1195,14 @@ def submit_order(store, order):
     )
     return response
 
+
 def _dispatch_sdk_order(store, order):
     """Submit through the unified SDK command queue."""
     if store._service_read_only:
         raise BtApiStoreError("read-only service proxy cannot submit orders")
     store._assert_write_route_identity()
     if not store._sdk_mode:
-        raise BtApiStoreError(
-            "order submission requires the bt_api_py.BtApi command facade"
-        )
+        raise BtApiStoreError("order submission requires the bt_api_py.BtApi command facade")
     if store._is_sdk_market_data_only():
         return store._reject_market_data_only_command(
             "submit",
@@ -1153,6 +1211,7 @@ def _dispatch_sdk_order(store, order):
     store._ensure_api_ready()
     store._require_async_sdk_commands(require_writes=True)
     return store.enqueue_order(order)
+
 
 def refresh_managed_order_projection(store, order):
     """Return the current durable projection for one managed order.
@@ -1177,6 +1236,7 @@ def refresh_managed_order_projection(store, order):
     store._assert_write_route_identity()
     return refresh(intent_id)
 
+
 def cancel_order(store, order):
     """Cancel only with the Store's neutral SDK order identity."""
     legacy_entrypoint = _legacy_gateway_entrypoint(store.provider, store.backend)
@@ -1193,6 +1253,7 @@ def cancel_order(store, order):
         return store._dispatch_sdk_cancel(order_ref, dataname=dataname)
     return store._cancel_managed(order, dataname=dataname)
 
+
 def cancel_order_ref(store, order_ref, dataname: Optional[str] = None):
     """Cancel through managed execution or the unified SDK queue."""
 
@@ -1205,6 +1266,7 @@ def cancel_order_ref(store, order_ref, dataname: Optional[str] = None):
     if adapter is None:
         return store._dispatch_sdk_cancel(order_ref, dataname=dataname)
     return store._cancel_managed(order_ref, dataname=dataname)
+
 
 def _cancel_managed(store, order_or_ref, dataname: Optional[str] = None):
     """Delegate cancellation through the configured managed adapter only."""
@@ -1262,6 +1324,7 @@ def _cancel_managed(store, order_or_ref, dataname: Optional[str] = None):
     )
     return response
 
+
 def _dispatch_sdk_cancel(
     store,
     order_ref,
@@ -1271,15 +1334,14 @@ def _dispatch_sdk_cancel(
     if store._service_read_only:
         raise BtApiStoreError("read-only service proxy cannot cancel orders")
     if not store._sdk_mode:
-        raise BtApiStoreError(
-            "order cancellation requires the bt_api_py.BtApi command facade"
-        )
+        raise BtApiStoreError("order cancellation requires the bt_api_py.BtApi command facade")
     store._assert_write_route_identity()
     if store._is_sdk_market_data_only():
         return store._reject_market_data_only_command("cancel", bt_order_ref=order_ref)
     store._ensure_api_ready()
     store._require_async_sdk_commands(require_writes=True)
     return store.enqueue_cancel(order_ref, dataname=dataname)
+
 
 def emit_runtime_event(
     store,
@@ -1313,9 +1375,11 @@ def emit_runtime_event(
     store.put_notification("runtime_event", event=safe_payload)
     return safe_payload
 
+
 def _facade_exchange_names(store, api: Any) -> List[str]:
     """Delegate the public SDK route-name projection to the BT route policy."""
     return store._sdk_route_policy.facade_exchange_names(api)
+
 
 def _assert_write_route_identity(
     store,
@@ -1329,6 +1393,7 @@ def _assert_write_route_identity(
         expected_api=expected_api,
     )
 
+
 def _assert_sdk_api_lanes_quiescent(
     store, expected_api: Any, *, allow_store_stopping: bool = False
 ) -> None:
@@ -1338,7 +1403,10 @@ def _assert_sdk_api_lanes_quiescent(
     if not allow_store_stopping and (store._started or store._connected):
         raise BtApiStoreError("Cannot close the SDK API while the Store session is active")
 
-    if store._metadata_probe_service.is_active() and not store._metadata_probe_service.owns_current_thread():
+    if (
+        store._metadata_probe_service.is_active()
+        and not store._metadata_probe_service.owns_current_thread()
+    ):
         raise BtApiStoreError("Cannot close the SDK API while a metadata probe is active")
 
     command_state = store._command_runtime.snapshot()
@@ -1357,6 +1425,7 @@ def _assert_sdk_api_lanes_quiescent(
     if close_thread is not None and close_thread.is_alive():
         raise BtApiStoreError("Cannot close the SDK API while a previous close is still active")
 
+
 def _recover_sdk_startup_journal(store) -> None:
     """Ask the SDK to recover its local journal before transport startup."""
     try:
@@ -1365,14 +1434,13 @@ def _recover_sdk_startup_journal(store) -> None:
             recover_local_startup_journal,
         )
     except ImportError as exc:
-        raise BtApiMissingDependencyError(
-            "bt_api_py startup journal recovery is required"
-        ) from exc
+        raise BtApiMissingDependencyError("bt_api_py startup journal recovery is required") from exc
     try:
         recover_local_startup_journal(store._api)
     except StartupRecoveryError:
         _safe_log("warning", "btapistore:sdk_startup_recovery_failed")
         raise BtApiStoreError("SDK local journal recovery is unproven") from None
+
 
 def _ensure_sdk_direct_api_assembly(store) -> Any:
     """Transfer direct SDK construction/configuration to its single owner."""
@@ -1426,6 +1494,7 @@ def _ensure_sdk_direct_api_assembly(store) -> Any:
     execution_config.clear()
     return assembly
 
+
 def _ensure_api_ready(store):
     """Ensure the Store-bound facade is ready through its lifecycle bridge."""
     # Centralize readiness so callers cannot rebind this Store's notifier
@@ -1436,6 +1505,7 @@ def _ensure_api_ready(store):
         if not admitted:
             raise BtApiStoreError("store_sdk_lifecycle_transition_in_progress")
         return store._ensure_api_ready_under_activity()
+
 
 def _ensure_api_ready_under_activity(store):
     """Perform API readiness while the caller owns a Store activity lease."""
@@ -1451,7 +1521,8 @@ def _ensure_api_ready_under_activity(store):
             missing_dependency_error_type=BtApiMissingDependencyError,
         )
     api = _ensure_store_api_ready(
-        store, error_type=BtApiStoreError,
+        store,
+        error_type=BtApiStoreError,
         gateway_entrypoint=_legacy_gateway_entrypoint,
         gateway_error_type=LegacyGatewayMigrationRequiredError,
         placeholder_providers=_PLACEHOLDER_PROVIDERS,
@@ -1469,12 +1540,14 @@ def _ensure_api_ready_under_activity(store):
     store._ensure_sdk_event_batch_consumer_claimed()
     return api
 
+
 def _ensure_sdk_event_batch_consumer_claimed(store) -> None:
     """Claim the sole opt-in route before any Store legacy poll can run."""
     if not store._sdk_event_batch_handoff:
         return
     with store._sdk_event_batch_claim_lock:
         store._claim_sdk_event_batch_consumer_locked()
+
 
 def _claim_sdk_event_batch_consumer_locked(store) -> None:
     """Serialize Store-local claim creation and the one-way SDK call."""
@@ -1494,19 +1567,12 @@ def _claim_sdk_event_batch_consumer_locked(store) -> None:
             "poll_event_batch",
             "ack_event_batch",
         )
-        if any(
-            not callable(getattr(store._api, name, None))
-            for name in required_methods
-        ):
-            raise BtApiMissingDependencyError(
-                "bt_api_py event batch handoff contract is required"
-            )
+        if any(not callable(getattr(store._api, name, None)) for name in required_methods):
+            raise BtApiMissingDependencyError("bt_api_py event batch handoff contract is required")
     venue = next(iter(store._sdk_exchanges))
     if coordinator is None:
         coalesce = (
-            store._sdk_coalesce_market_snapshots
-            if store.uses_async_commands
-            else ("orderbook",)
+            store._sdk_coalesce_market_snapshots if store.uses_async_commands else ("orderbook",)
         )
         coordinator = StoreEventBatchCoordinator(
             store._api,
@@ -1528,9 +1594,7 @@ def _claim_sdk_event_batch_consumer_locked(store) -> None:
         except StoreEventBatchError as exc:
             store._command_health["sdk_event_batch_claim_failed"] += 1
             store._shutdown_state = "INCOMPLETE"
-            raise BtApiStoreError(
-                "store_sdk_event_batch_claim_" + exc.code
-            ) from None
+            raise BtApiStoreError("store_sdk_event_batch_claim_" + exc.code) from None
         except BaseException:
             # The SDK call may have claimed before control returned to the
             # Store. Keep its unknown token state and propagate unchanged.
@@ -1541,6 +1605,7 @@ def _claim_sdk_event_batch_consumer_locked(store) -> None:
     if coordinator.state != "claimed":
         raise BtApiStoreError("store_sdk_event_batch_consumer_fail_closed")
 
+
 def _sdk_event_batch_stop_unproven(store) -> bool:
     """Whether an irreversible batch claim still lacks producer-stop proof."""
     coordinator = store._sdk_event_batch_coordinator
@@ -1549,6 +1614,7 @@ def _sdk_event_batch_stop_unproven(store) -> bool:
         and coordinator is not None
         and coordinator.state not in {"new", "claim_blocked"}
     )
+
 
 def _retain_unproven_sdk_event_batch(store) -> None:
     """Keep the route, waker, and lease intact when source stop is unknown."""
@@ -1562,17 +1628,21 @@ def _retain_unproven_sdk_event_batch(store) -> None:
         details={"reason": "event_batch_producer_quiescence_unproven"},
     )
 
+
 def _order_to_payload(store, order) -> Dict[str, Any]:
     """Convert a backtrader order into a generic bt_api_py payload."""
     return _project_order_to_payload(order)
+
 
 def _order_type_to_payload(order) -> str:
     """Return the canonical bt_api_py order type for a backtrader order."""
     return _project_order_type_to_payload(order)
 
+
 def _extract_dataname(data) -> str:
     """Extract a stable symbol name from a data feed."""
     return _project_dataname(data)
+
 
 def _masked_account_id(store) -> str:
     """Return a masked explicitly configured neutral SDK account ID."""
@@ -1586,6 +1656,7 @@ def _masked_account_id(store) -> str:
     if len(account_id) <= 4:
         return "*" * len(account_id)
     return f"{account_id[:2]}***{account_id[-2:]}"
+
 
 def _emit_broker_runtime_event(store, update: Dict[str, Any]):
     """Translate a projected Broker update into Store-owned notifications."""

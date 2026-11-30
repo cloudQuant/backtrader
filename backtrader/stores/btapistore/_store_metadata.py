@@ -7,24 +7,24 @@ from copy import deepcopy
 from decimal import Decimal, InvalidOperation
 from typing import Any, Dict, Optional, Tuple
 
+from ._contract_metadata import bounded_metadata_probe_shutdown_proven
 from ._store_helpers import (
     BtApiMissingDependencyError,
     BtApiStoreError,
-
-
     _contract_mapping,
     _contract_metadata_aliases,
     _run_store_metadata_probe,
     _safe_log,
     _sdk_cross_venue_contracts,
     configure_bounded_metadata_probe_sdk_market_data_only,
-
     verify_bounded_metadata_probe_sdk_market_data_only,
 )
 
+
 def _bounded_metadata_probe_shutdown_proven(health: Any) -> bool:
     """Return whether a one-shot probe has no live Store work left behind."""
-    return _bounded_metadata_probe_shutdown_proven(health)
+    return bounded_metadata_probe_shutdown_proven(health)
+
 
 def _configure_bounded_metadata_probe_sdk_market_data_only(store) -> None:
     """Require the SDK assembly to apply the probe's zero-write settings."""
@@ -33,6 +33,7 @@ def _configure_bounded_metadata_probe_sdk_market_data_only(store) -> None:
         error_type=BtApiStoreError,
         safe_log=_safe_log,
     )
+
 
 def _verify_bounded_metadata_probe_sdk_market_data_only(store) -> None:
     """Require public SDK state after every probe lifecycle transition."""
@@ -43,6 +44,7 @@ def _verify_bounded_metadata_probe_sdk_market_data_only(store) -> None:
         safe_log=_safe_log,
     )
 
+
 def run_bounded_read_only_metadata_probe(
     store,
     *,
@@ -51,9 +53,13 @@ def run_bounded_read_only_metadata_probe(
 ) -> Dict[str, Any]:
     """Delegate Store-bound metadata probing to the lifecycle bridge."""
     return _run_store_metadata_probe(
-        store, datanames=datanames, timeout_seconds=timeout_seconds,
-        error_type=BtApiStoreError, safe_log=_safe_log,
+        store,
+        datanames=datanames,
+        timeout_seconds=timeout_seconds,
+        error_type=BtApiStoreError,
+        safe_log=_safe_log,
     )
+
 
 def get_contract_metadata(store, dataname: Optional[str] = None):
     """Return configured or SDK-normalized metadata; missing SDK contracts fail closed."""
@@ -76,10 +82,9 @@ def get_contract_metadata(store, dataname: Optional[str] = None):
         return value
 
     if not store._sdk_mode:
-        raise BtApiStoreError(
-            "provider-neutral InstrumentSpec contract unavailable"
-        )
+        raise BtApiStoreError("provider-neutral InstrumentSpec contract unavailable")
     return store.get_symbol_info(str(dataname))
+
 
 def get_instrument_spec(store, dataname: str):
     """Return typed SDK instrument rules as a Backtrader-compatible mapping."""
@@ -87,9 +92,7 @@ def get_instrument_spec(store, dataname: str):
     if store._service_read_only:
         return store.get_contract_metadata(dataname)
     if not store._sdk_mode or not callable(getattr(api, "get_instrument_spec", None)):
-        raise BtApiStoreError(
-            "The configured SDK facade has no typed InstrumentSpec contract"
-        )
+        raise BtApiStoreError("The configured SDK facade has no typed InstrumentSpec contract")
     metadata = _contract_mapping(
         api.get_instrument_spec(store._sdk_exchange(dataname), dataname),
         "InstrumentSpec",
@@ -99,6 +102,7 @@ def get_instrument_spec(store, dataname: str):
     legacy_instrument_spec_fields(metadata)
     store._contract_metadata_cache.store_normalized(dataname, metadata)
     return deepcopy(metadata)
+
 
 def get_typed_instrument_spec(store, dataname: str):
     """Return the public SDK ``InstrumentSpec`` without compatibility aliases.
@@ -112,9 +116,11 @@ def get_typed_instrument_spec(store, dataname: str):
         raise BtApiStoreError("The configured provider has no typed InstrumentSpec contract")
     return api.get_instrument_spec(store._sdk_exchange(dataname), dataname)
 
+
 def get_symbol_info(store, dataname: str):
     """Compatibility alias for :meth:`get_instrument_spec`."""
     return store.get_instrument_spec(dataname)
+
 
 def _funding_cache_key(store, dataname: str) -> Tuple[str, str]:
     """Return the route-qualified identity used by the funding cache."""
@@ -125,6 +131,7 @@ def _funding_cache_key(store, dataname: str) -> Tuple[str, str]:
         route = store._sdk_routes.get(symbol, store.provider)
     return str(route), symbol
 
+
 def _read_funding_snapshot_from_api(store, api: Any, dataname: str) -> Dict[str, Any]:
     """Perform exactly one typed SDK funding read without cache policy."""
     if not store._sdk_mode or not callable(getattr(api, "get_funding_snapshot", None)):
@@ -134,10 +141,12 @@ def _read_funding_snapshot_from_api(store, api: Any, dataname: str) -> Dict[str,
         "FundingSnapshot",
     )
 
+
 def _observe_funding_refresh_error(store, exc: BaseException) -> None:
     """Redact a funding read failure before emitting a finite diagnostic."""
     store.sanitize_exception(exc)
     _safe_log("warning", "btapistore: funding refresh failed")
+
 
 def _validate_funding_snapshot_contract(
     store, snapshot: Mapping[str, Any], now_epoch: float, key: Tuple[str, str]
@@ -156,6 +165,7 @@ def _validate_funding_snapshot_contract(
     except (BtApiStoreError, TypeError, ValueError, InvalidOperation) as exc:
         return store._safe_exception_code(exc, "funding_snapshot_invalid")
     return ""
+
 
 def _close_stale_api_after_funding_timeout(
     store,
@@ -176,9 +186,7 @@ def _close_stale_api_after_funding_timeout(
         return
     if stale_api is not store._api:
         raise BtApiStoreError("The stale funding API is no longer the active Store API")
-    store._assert_sdk_api_lanes_quiescent(
-        stale_api, allow_store_stopping=allow_store_stopping
-    )
+    store._assert_sdk_api_lanes_quiescent(stale_api, allow_store_stopping=allow_store_stopping)
     closed, close_error = store._bounded_sdk_close(
         stale_api,
         store._command_shutdown_timeout if timeout is None else timeout,
@@ -190,21 +198,26 @@ def _close_stale_api_after_funding_timeout(
     store._api = None
     store._sdk_configured = False
 
+
 def _read_funding_snapshot(store, dataname: str) -> Dict[str, Any]:
     """Read one mapping through the controller's serialized transport lane."""
     return store._funding_refresh.read_direct(dataname)
+
 
 def request_funding_refresh(store, dataname: str, *, force: bool = False) -> Dict[str, Any]:
     """Request a coalesced asynchronous funding refresh."""
     return store._funding_refresh.request(dataname, force=force)
 
+
 def enqueue_funding_refresh(store, dataname: str, *, force: bool = False) -> Dict[str, Any]:
     """Compatibility spelling for :meth:`request_funding_refresh`."""
     return store.request_funding_refresh(dataname, force=force)
 
+
 def wait_for_funding_refreshes(store, timeout: Optional[float] = None) -> bool:
     """Wait boundedly for controller-owned funding reads."""
     return store._funding_refresh.wait(timeout)
+
 
 def get_cached_funding_snapshot(
     store,
@@ -220,17 +233,21 @@ def get_cached_funding_snapshot(
         request_refresh=request_refresh,
     )
 
+
 def get_funding_refresh_health(store, dataname: Optional[str] = None) -> Dict[str, Any]:
     """Return the controller's consistent worker, cache, and health view."""
     return store._funding_refresh.get_health(dataname)
+
 
 def get_funding_snapshot(store, dataname: str):
     """Synchronously read funding and preserve the historical Unix-time API."""
     return store._funding_refresh.get_snapshot(dataname)
 
+
 def get_funding_rate(store, dataname: str):
     """Compatibility alias returning the normalized funding snapshot mapping."""
     return store.get_funding_snapshot(dataname)
+
 
 def get_typed_funding_snapshot(store, dataname: str):
     """Read the exact SDK FundingSnapshot through the serialized lane."""
@@ -239,12 +256,11 @@ def get_typed_funding_snapshot(store, dataname: str):
 
     def read_typed_snapshot(api, symbol):
         if not callable(getattr(api, "get_funding_snapshot", None)):
-            raise BtApiStoreError(
-                "The configured provider has no typed FundingSnapshot contract"
-            )
+            raise BtApiStoreError("The configured provider has no typed FundingSnapshot contract")
         return api.get_funding_snapshot(store._sdk_exchange(symbol), symbol)
 
     return store._funding_refresh.read_direct_value(dataname, read_typed_snapshot)
+
 
 def get_fee_schedule(store, dataname: str, account_id: Optional[str] = None):
     """Return account fee rates with explicit availability and freshness."""
@@ -258,6 +274,7 @@ def get_fee_schedule(store, dataname: str, account_id: Optional[str] = None):
         "FeeSchedule",
     )
 
+
 def get_typed_fee_schedule(store, dataname: str, account_id: Optional[str] = None):
     """Return the public SDK account ``FeeSchedule`` without remapping it."""
 
@@ -266,6 +283,7 @@ def get_typed_fee_schedule(store, dataname: str, account_id: Optional[str] = Non
     if not store._sdk_mode or not callable(getattr(api, "get_fee_schedule", None)):
         raise BtApiStoreError("The configured provider has no typed FeeSchedule contract")
     return api.get_fee_schedule(venue, dataname, store._sdk_account_id(venue, account_id))
+
 
 def get_account_config(store, dataname: str):
     """Return routed account mode and explicit trading permission."""
@@ -277,12 +295,14 @@ def get_account_config(store, dataname: str):
         "account configuration",
     )
 
+
 def get_environment_info(store, dataname: str):
     """Return the public SDK's credential-free routed environment proof."""
     api = store._ensure_api_ready()
     if not store._sdk_mode or not hasattr(api, "get_environment_info"):
         raise BtApiStoreError("The provider does not expose environment information")
     return dict(api.get_environment_info(store._sdk_exchange(dataname)))
+
 
 def get_trading_readiness(
     store,
@@ -301,13 +321,17 @@ def get_trading_readiness(
 
     venue = store._sdk_exchange(dataname)
     return read_sdk_trading_readiness(
-        api, venue, dataname, quantity_native,
+        api,
+        venue,
+        dataname,
+        quantity_native,
         margin_mode=margin_mode,
         position_mode=expected_position_mode,
         resolve_account_id=lambda: store._sdk_account_id(venue, account_id),
         contract_mapping=_contract_mapping,
         error_type=BtApiStoreError,
     )
+
 
 def get_order_readiness(
     store,
@@ -325,9 +349,14 @@ def get_order_readiness(
         expected_position_mode=position_mode,
     )
 
+
 def _resolve_sdk_route_name(store, api: Any, exchange_name: str) -> str:
     """Resolve one explicit request to the exact configured live route key."""
-    if type(exchange_name) is not str or not exchange_name or exchange_name != exchange_name.strip():
+    if (
+        type(exchange_name) is not str
+        or not exchange_name
+        or exchange_name != exchange_name.strip()
+    ):
         raise ValueError("exchange_name must be non-empty trimmed text")
     if not store._sdk_mode or store._service_read_only:
         raise BtApiStoreError("route selection requires the unified SDK facade")
@@ -336,6 +365,7 @@ def _resolve_sdk_route_name(store, api: Any, exchange_name: str) -> str:
     from bt_api_py.route_identity_projection import select_exact_live_route
 
     return select_exact_live_route(live_names, exchange_name, error_type=BtApiStoreError)
+
 
 def query_facade(store, exchange_name: str):
     """Return the SDK's neutral query facade for one exact configured route.
@@ -352,14 +382,17 @@ def query_facade(store, exchange_name: str):
             "bt_api_py.query_composition.select_query_facade is required"
         ) from exc
     return select_query_facade(
-        api, selected,
+        api,
+        selected,
         error_type=BtApiStoreError,
         missing_dependency_error_type=BtApiMissingDependencyError,
         safe_exception_code=store._safe_exception_code,
     )
 
-def get_futures_contracts(store, route, exchange_id, product_id, *, environment,
-                          allow_reference=False, **limits):
+
+def get_futures_contracts(
+    store, route, exchange_id, product_id, *, environment, allow_reference=False, **limits
+):
     """Delegate a bounded reference lookup to the configured SDK route.
 
     Each call refreshes; use the combined result for both ranks. The
@@ -367,12 +400,11 @@ def get_futures_contracts(store, route, exchange_id, product_id, *, environment,
     """
     try:
         from bt_api_py.futures_contract_lookup import (
-            FuturesContractLookupUnavailable, lookup_futures_contracts,
+            FuturesContractLookupUnavailable,
+            lookup_futures_contracts,
         )
     except ImportError as exc:
-        raise BtApiMissingDependencyError(
-            "bt_api_py futures contract lookup is required"
-        ) from exc
+        raise BtApiMissingDependencyError("bt_api_py futures contract lookup is required") from exc
     if type(allow_reference) is not bool:
         raise TypeError("allow_reference must be bool")
     if not allow_reference:
@@ -383,9 +415,14 @@ def get_futures_contracts(store, route, exchange_id, product_id, *, environment,
     store._assert_write_route_identity(require_live_route=True, expected_api=api)
     calendar_port = api.futures_expected_calendar(selected)
     result = lookup_futures_contracts(
-        query, calendar_port, route=selected, exchange_id=exchange_id,
-        product_id=product_id, environment=environment,
-        allow_reference=allow_reference, **limits,
+        query,
+        calendar_port,
+        route=selected,
+        exchange_id=exchange_id,
+        product_id=product_id,
+        environment=environment,
+        allow_reference=allow_reference,
+        **limits,
     )
     store._assert_write_route_identity(require_live_route=True, expected_api=api)
     return result

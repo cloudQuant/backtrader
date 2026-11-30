@@ -11,6 +11,7 @@ import datetime as _dt
 from typing import Any, Optional
 
 from ...errors import LiveCompositionError
+from ...dataseries import TimeFrame
 from ...utils import date2num
 from ..livefeed import LiveFeedBase
 from .replay_market_adapter import ReplayMarketTickAdapter
@@ -19,11 +20,17 @@ __all__ = ["ReplayBtApiFeed"]
 
 
 class ReplayBtApiFeed(LiveFeedBase):
-    """Standalone non-live replay feed backed strictly by a ReplayMarketTickPort."""
+    """Replay individual ticks; use Cerebro resampling for higher timeframes.
+
+    Each emitted volume is the SDK's delta volume; replay records with
+    cumulative or unknown volume semantics are rejected instead of being
+    silently converted into zero or cumulative traded volume.
+    """
 
     read_only = True
 
     params = (
+        ("timeframe", TimeFrame.Ticks),
         ("store", None),
         ("provider", "local_replay"),
         ("replay_market_tick_port", None),
@@ -32,10 +39,13 @@ class ReplayBtApiFeed(LiveFeedBase):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        if self.p.store is not None:
-            raise LiveCompositionError(
-                "NON_LIVE_TOOL_CONFLICT", detail="replay_feed_forbids_store"
+        if self.p.timeframe != TimeFrame.Ticks or self.p.compression != 1:
+            raise ValueError(
+                "ReplayBtApiFeed only supports timeframe=Ticks, compression=1; "
+                "resample the feed for larger periods"
             )
+        if self.p.store is not None:
+            raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="replay_feed_forbids_store")
         if self.p.provider != "local_replay":
             raise LiveCompositionError(
                 "NON_LIVE_TOOL_CONFLICT", detail="replay_feed_requires_local_replay_provider"
@@ -62,9 +72,7 @@ class ReplayBtApiFeed(LiveFeedBase):
 
     def start(self) -> None:
         if self.store is not None or getattr(self, "_store", None) is not None:
-            raise LiveCompositionError(
-                "NON_LIVE_TOOL_CONFLICT", detail="replay_feed_forbids_store"
-            )
+            raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="replay_feed_forbids_store")
         super().start()
         self._replay_tick_adapter.start()
         self._replay_started = True
@@ -82,6 +90,8 @@ class ReplayBtApiFeed(LiveFeedBase):
         tick = self._replay_tick_adapter.poll()
         if tick is None:
             return False
+        if getattr(tick, "volume_complete", None) is not True:
+            raise ValueError("ReplayBtApiFeed requires delta-volume replay ticks")
         self._last_tick = tick
         price = float(getattr(tick, "price", getattr(tick, "last_price", 0.0)))
         volume = float(getattr(tick, "volume", 0.0) or 0.0)

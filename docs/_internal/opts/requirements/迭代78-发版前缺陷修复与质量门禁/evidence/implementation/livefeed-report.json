@@ -1,0 +1,53 @@
+{
+  "group": "livefeed",
+  "status": "DEVELOPED_UNREVIEWED",
+  "findings": {
+    "F78-23": "Preserve per-bar health, finality, identity, and selected quality fields in normalized projection. Source stale marks stream recoverably rather than permanently latching local FIFO loss. Record old bar rejection without re-staling an independently recovered stream. Queue overflow remains sticky. Raw/default + same/later batch + overflow regression included.",
+    "F78-24": "ReplayBtApiFeed supports Ticks/compression 1 only by default and rejects other settings; rejects cumulative/unknown volumes rather than silently reporting zero. Explicit resampling documented with EOF watermark limitation; tick/delta and resampling regressions included.",
+    "F78-90": "Implemented bounded Direct simulation range query: caller supplies exact SimulationUtcClosure and CalendarRangePolicy, both scope and artifact-bound; fixed receipt-checked snapshot used for all projection, provider bounds can only contradict declaration; CURRENT and config token checked after query. SDK facade -> BT Store -> Feed; missing declaration stays PARTIAL, bad declaration UNKNOWN, Gateway unchanged. Provenance remains unverified and explicit in returned policy and closure_assumption.",
+    "F78-91": "Barrier rejects open or close outside inclusive low/high; mapping and evidence input, every leg and boundaries checked."
+  },
+  "files": [
+    "backtrader/feeds/btapifeed/_btapi_feed_calendar.py",
+    "backtrader/feeds/btapifeed/_btapi_feed_calendar_methods.py",
+    "backtrader/feeds/btapifeed/_btapi_feed_health.py",
+    "backtrader/feeds/btapifeed/barrier.py",
+    "backtrader/feeds/btapifeed/base_btapi_feed.py",
+    "backtrader/feeds/btapifeed/replay_btapi_feed.py",
+    "backtrader/stores/btapistore/_bar_history_cache.py",
+    "backtrader/stores/btapistore/_live_bar_queue.py",
+    "backtrader/stores/btapistore/_store_market_delivery.py",
+    "backtrader/stores/btapistore/_market_delivery_state.py (shared fix_store)",
+    "backtrader/stores/btapistore/base_btapi_store.py (shared fix_store)",
+    "tests/iteration78/test_livefeed.py",
+    "docs/source/user-guide/data-feeds/replay_btapi_feed.md",
+    "backtrader/stores/btapistore/_store_calendar.py",
+    "docs/source/user-guide/data-feeds/btapi_calendar_ranges.md",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_py/bt_api_py/trading_calendar_direct_range.py",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_py/bt_api_py/trading_calendar_runtime_status.py",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_py/bt_api_py/bt_api.py",
+    "/Users/yunjinqi/Documents/new_projects/bt_api_py/tests/unit/test_iteration78_direct_calendar_range.py"
+  ],
+  "checks": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/iteration78/test_livefeed.py tests/unit/feeds/test_barrier.py tests/unit/feeds/test_btapi_feed_dual_mode_parity.py tests/unit/stores/test_btapistore_seed_live_bars.py",
+      "outcome": "198 passed, 1 warning (pytest asyncio fixture option with plugin autoload disabled); log /tmp/iteration78-implementation/livefeed-regression.log"
+    },
+    {
+      "command": "SDK: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yunjinqi/opt/anaconda3/bin/conda run --no-capture-output -n base python -m pytest -q -o addopts='' tests/unit/test_iteration78_direct_calendar_range.py tests/unit/test_trading_calendar_query_simulation.py tests/unit/test_trading_calendar_range_simulation.py tests/unit/test_trading_calendar_current_query.py",
+      "outcome": "40 passed; two warnings (asyncio config with autoload disabled, Quandl deprecation); includes real synthetic snapshot publication -> SDK -> BT Store -> Feed, proof boundary, long holiday, midnight, empty, stale SHA/config and scope negatives."
+    },
+    {
+      "command": "Backtrader: same interpreter and pytest options, tests/iteration78/test_livefeed.py",
+      "outcome": "43 passed, one asyncio config warning"
+    }
+  ],
+  "limitations": [
+    "Explicit generic Cerebro resampling EOF flush does not prove final bucket watermark coverage; documented.",
+    "Tests offline synthetic; no SIMNOW, package, Windows, or unified acceptance.",
+    "Working tree concurrently modified; shared Store files need combined primary review and commit.",
+    "SimulationUtcClosure/CalendarRangePolicy are explicit unverified caller declarations; direct result is not official venue/source or account evidence.",
+    "CURRENT comparison detects differing before/after identities; it is not a lock or proof CURRENT did not change and revert during the read.",
+    "Unified acceptance, Windows and actual SimNow remain NOT_RUN; cross-repo consumer packaging not checked."
+  ]
+}

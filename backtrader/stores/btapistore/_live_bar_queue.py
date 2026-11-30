@@ -66,9 +66,7 @@ class StoreLiveBarQueue:
             queue = self._queues[symbol]
             return (True, queue.popleft().bar) if queue else (False, None)
 
-    def pop_entry(
-        self, symbol: Any
-    ) -> Tuple[bool, Optional[Any], Optional[int]]:
+    def pop_entry(self, symbol: Any) -> Tuple[bool, Optional[Any], Optional[int]]:
         """Consume a bar with its local Store generation for lifecycle checks."""
         with self._lock:
             queue = self._queues[symbol]
@@ -115,9 +113,7 @@ class StoreLiveBarQueue:
         with self._lock:
             return self._mark_stale_locked(symbol, str(reason))
 
-    def enqueue(
-        self, symbol: Any, bar: Any, *, generation: Optional[int] = None
-    ) -> bool:
+    def enqueue(self, symbol: Any, bar: Any, *, generation: Optional[int] = None) -> bool:
         """Append one bar, accounting for bounded eviction and unsafe input.
 
         ``None`` is reserved for constructor seed bars. Runtime bars carry the
@@ -125,15 +121,10 @@ class StoreLiveBarQueue:
         only entries from that attempt without reconstructing already-consumed
         or overflowed seed data.
         """
-        if generation is not None and (
-            type(generation) is not int or generation < 0
-        ):
+        if generation is not None and (type(generation) is not int or generation < 0):
             raise ValueError("live bar generation must be a non-negative integer")
         with self._lock:
-            if (
-                generation is not None
-                and generation <= self._closed_through_generation
-            ):
+            if generation is not None and generation <= self._closed_through_generation:
                 return False
             queue = self._queues[symbol]
             if len(queue) >= self.capacity:
@@ -145,7 +136,10 @@ class StoreLiveBarQueue:
 
             unhealthy_reason = self._unhealthy_reason(bar)
             if unhealthy_reason is not None:
-                self._mark_stale_locked(symbol, unhealthy_reason)
+                # Source health can later be restored by an attested snapshot;
+                # unlike local FIFO loss it must not become a permanent queue
+                # loss latch. The individual bar retains its own markers.
+                self._on_stale(symbol, unhealthy_reason)
 
             queue.append(_QueuedLiveBar(generation, bar))
             if generation is not None and generation > self._committed_generation:
@@ -162,9 +156,7 @@ class StoreLiveBarQueue:
             for symbol, queue in self._queues.items():
                 self._queues[symbol] = deque(
                     (
-                        _QueuedLiveBar(generation, entry.bar)
-                        if entry.generation is None
-                        else entry
+                        _QueuedLiveBar(generation, entry.bar) if entry.generation is None else entry
                         for entry in queue
                     ),
                     maxlen=self.capacity,
@@ -186,9 +178,7 @@ class StoreLiveBarQueue:
         if type(generation) is not int or generation < 0:
             raise ValueError("live bar generation must be a non-negative integer")
         with self._lock:
-            self._closed_through_generation = max(
-                self._closed_through_generation, generation
-            )
+            self._closed_through_generation = max(self._closed_through_generation, generation)
             symbols = set(self._generation_symbols.pop(generation, set()))
             removed = []
             for symbol, queue in self._queues.items():

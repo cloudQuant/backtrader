@@ -37,9 +37,11 @@ from ...utils.log_message import get_logger
 
 logger = get_logger("backtrader.feeds.btapifeed.base_btapi_feed")
 
+
 def bar_integrity_counts(feed):
     """Counts of dropped bars, including unknown and unfinished finality."""
     return dict(feed._bar_integrity)
+
 
 def tick_ingest_error_counts(feed):
     """Counts of real-time SDK ticks dropped per finite ingestion error code.
@@ -62,9 +64,7 @@ def _record_tick_ingest_error(feed, event, code):
     feed._tick_trade_state = (feed._tick_trade_state[0], code)
     instrument = event.key.instrument
     feed._mark_event_dropped(
-        SimpleNamespace(
-            symbol=instrument.instrument_id, key=event.key, cursor=event.cursor
-        ),
+        SimpleNamespace(symbol=instrument.instrument_id, key=event.key, cursor=event.cursor),
         code.lower(),
     )
     try:
@@ -78,6 +78,7 @@ def _record_tick_ingest_error(feed, event, code):
         )
     except Exception:
         _LOGGING_HEALTH["logging_errors"] += 1
+
 
 def _drop_regressed_tick(feed, tick):
     """Drop one real-time tick whose exchange time went backwards (D62-38).
@@ -103,10 +104,13 @@ def _drop_regressed_tick(feed, tick):
     except Exception:
         _LOGGING_HEALTH["logging_errors"] += 1
 
+
 def _bar_health_failure(bar):
     """Return a finite reason when a bar carries invalid continuity evidence."""
-    getter = bar.get if isinstance(bar, Mapping) else lambda name, default=None: getattr(
-        bar, name, default
+    getter = (
+        bar.get
+        if isinstance(bar, Mapping)
+        else lambda name, default=None: getattr(bar, name, default)
     )
     try:
         stale = getter("stale", _BAR_HEALTH_MISSING)
@@ -162,9 +166,7 @@ def _live_store_health_failure(feed):
         return "store_stream_health_invalid"
 
     stale = health.get("stale", _BAR_HEALTH_MISSING)
-    continuity = health.get(
-        "continuity_status", health.get("continuity", _BAR_HEALTH_MISSING)
-    )
+    continuity = health.get("continuity_status", health.get("continuity", _BAR_HEALTH_MISSING))
     if stale is not _BAR_HEALTH_MISSING and type(stale) is not bool:
         return "store_stream_health_invalid"
     if continuity is not _BAR_HEALTH_MISSING and continuity is not None:
@@ -178,6 +180,7 @@ def _live_store_health_failure(feed):
         return "store_stream_health_invalid"
     return None
 
+
 def _mark_stream_unhealthy(feed, reason):
     """Project a finite Store/bar failure through the existing status path."""
     feed._handle_event_health(
@@ -189,27 +192,32 @@ def _mark_stream_unhealthy(feed, reason):
         )
     )
 
+
 def _recover_live_bar_continuity(feed, bar):
     """Restore a delayed Feed only after an accepted bar attests recovery."""
     if not feed._continuity_degraded:
         return
-    getter = bar.get if isinstance(bar, Mapping) else lambda name, default=None: getattr(
-        bar, name, default
+    getter = (
+        bar.get
+        if isinstance(bar, Mapping)
+        else lambda name, default=None: getattr(bar, name, default)
     )
     continuity = getter("continuity_status", _BAR_HEALTH_MISSING)
     if continuity is _BAR_HEALTH_MISSING:
         continuity = getter("continuity", _BAR_HEALTH_MISSING)
-    if (
-        type(continuity) is str
-        and continuity.strip().lower() in _ATTESTED_CONTINUITY
-    ):
+    if type(continuity) is str and continuity.strip().lower() in _ATTESTED_CONTINUITY:
         feed._continuity_degraded = False
         _safe_log("info", "btapifeed: %s LIVE again", feed._dataname)
 
-def _mark_live_bar_dropped(feed, bar, reason):
+
+def _mark_live_bar_dropped(feed, bar, reason, *, preserve_current_health=False):
     """Optionally close Store accounting for one refused live bar."""
     store = feed.store or getattr(feed, "_store", None)
-    marker = getattr(store, "mark_feed_dropped", None) if store is not None else None
+    marker = None
+    if store is not None and preserve_current_health:
+        marker = getattr(store, "_mark_feed_dropped_preserving_health", None)
+    if not callable(marker) and store is not None:
+        marker = getattr(store, "mark_feed_dropped", None)
     if not callable(marker):
         return
     event = bar
@@ -244,6 +252,7 @@ def _record_line_bar_quality(feed, bar, line_time, source):
         ),
     )
 
+
 def line_bar_quality(feed):
     """Quality of the bar now at ``[0]`` on this feed's lines (iteration 62).
 
@@ -264,6 +273,7 @@ def line_bar_quality(feed):
     line_time, quality = record
     return quality if on_lines == line_time else None
 
+
 #: Upper bound in seconds on how old the close of the current bar may be
 #: for :meth:`valuation_mark`; ``None`` means one bar period plus
 #: ``receive_time_max_age``. A caller may only tighten it.
@@ -276,6 +286,7 @@ valuation_mark_max_age = None
 #: it bar-eligible. Replayed bars and anything built from legacy
 #: (untyped) ticks are never a live mark.
 valuation_mark_sources = frozenset({"provider_bar", "local_aggregation", "market_tick"})
+
 
 def valuation_mark(feed, max_age=None):
     """Price on this feed's lines for strategy valuation (iteration 60, 60.11-A5/F6).
@@ -342,6 +353,7 @@ def valuation_mark(feed, max_age=None):
         refuse("MARK_STALE")
     return price, as_of, source
 
+
 def _now_wall_ns(feed):
     clock = feed.p.clock
     for name in ("time_ns", "wall_time_ns"):
@@ -361,6 +373,7 @@ def _mark_event_dropped(feed, event_data, reason):
     if callable(marker):
         marker(event_data, reason)
 
+
 def _handle_event_health(feed, event_data):
     """Emit feed status transitions and tell callers whether data is unsafe."""
     continuity = _tick_continuity(event_data)
@@ -370,9 +383,7 @@ def _handle_event_health(feed, event_data):
         # (see trade_qualification()). Data defects and provider
         # continuity problems still degrade the feed as before.
         stale = False
-        execution_unavailable = (
-            _tick_value(event_data, "data_quality", default=None) != "GOOD"
-        )
+        execution_unavailable = _tick_value(event_data, "data_quality", default=None) != "GOOD"
     else:
         stale = bool(_tick_value(event_data, "stale", default=False))
         execution_unavailable = getattr(event_data, "execution_eligible", None) is False
@@ -389,9 +400,7 @@ def _handle_event_health(feed, event_data):
         if not feed._continuity_degraded:
             feed.put_notification(
                 feed.DELAYED,
-                stale_reason=_tick_value(
-                    event_data, "stale_reason", default=continuity or "stale"
-                ),
+                stale_reason=_tick_value(event_data, "stale_reason", default=continuity or "stale"),
                 event_id=_tick_value(event_data, "event_id", default=""),
             )
             # A later verified recovery is a fresh LIVE transition.
@@ -409,6 +418,7 @@ def _handle_event_health(feed, event_data):
         feed._mark_live()
         _safe_log("info", "btapifeed: %s LIVE again", feed._dataname)
     return False
+
 
 def _note_stream_recovery(feed):
     """Leave LIVE while the Store's tick channel is in recovery (D62-38 point 7).
@@ -439,6 +449,7 @@ def _note_stream_recovery(feed):
     except Exception:
         _LOGGING_HEALTH["logging_errors"] += 1
 
+
 def _log_degraded(feed, event_data, continuity, stale):
     """Log at a LIVE -> DELAYED transition why the feed left LIVE.
 
@@ -457,11 +468,10 @@ def _log_degraded(feed, event_data, continuity, stale):
         else:
             cause = "data_not_executable"
         flags = _tick_value(event_data, "quality_flags", default=()) or ()
-        feed._warn_delayed(
-            cause, _tick_value(event_data, "stale_reason", default="") or "-", flags
-        )
+        feed._warn_delayed(cause, _tick_value(event_data, "stale_reason", default="") or "-", flags)
     except Exception:
         _LOGGING_HEALTH["logging_errors"] += 1
+
 
 def _warn_delayed(feed, cause, stale_reason, flags):
     """One throttled DELAYED line per feed: cause, reason, quality flags, tick."""
@@ -477,6 +487,7 @@ def _warn_delayed(feed, cause, stale_reason, flags):
         exc_info=False,
     )
 
+
 def get_logging_health(feed):
     """Return the number of feed log-sink failures observed in this process."""
     return dict(_LOGGING_HEALTH)
@@ -488,13 +499,19 @@ def gateway_trade_qualification(feed, *, expected_store, expected_instrument):
     from .gateway_market_adapter import GatewayMarketAdapter
 
     adapter = feed.__dict__.get("_gateway_market_adapter")
-    if (type(adapter) is not GatewayMarketAdapter
-            or not adapter.matches(expected_store, feed, expected_instrument)):
-        return FeedTradeQualification(False, ("GATEWAY_FEED_BINDING_MISMATCH",), False, None, None, None)
+    if type(adapter) is not GatewayMarketAdapter or not adapter.matches(
+        expected_store, feed, expected_instrument
+    ):
+        return FeedTradeQualification(
+            False, ("GATEWAY_FEED_BINDING_MISMATCH",), False, None, None, None
+        )
     result = trade_qualification(feed)
     if not adapter.matches(expected_store, feed, expected_instrument):
-        return replace(result, ok=False, reasons=result.reasons + ("GATEWAY_FEED_BINDING_MISMATCH",))
+        return replace(
+            result, ok=False, reasons=result.reasons + ("GATEWAY_FEED_BINDING_MISMATCH",)
+        )
     return result
+
 
 def trade_qualification(feed, now_monotonic_ns=None):
     """Whether this feed's data may back a live order now (D62-21/27/28).
@@ -553,30 +570,39 @@ def trade_qualification(feed, now_monotonic_ns=None):
         ok=not reasons,
         reasons=tuple(reasons),
         live=live,
-        last_event_time_utc=(
-            qualification.event_time_utc if qualification is not None else None
-        ),
-        last_received_at_utc=(
-            qualification.received_at_utc if qualification is not None else None
-        ),
+        last_event_time_utc=(qualification.event_time_utc if qualification is not None else None),
+        last_received_at_utc=(qualification.received_at_utc if qualification is not None else None),
         receive_age_seconds=receive_age,
     )
+
 
 def _gateway_clock_trade_qualification(feed, adapter, now_monotonic_ns):
     live = bool(feed._session_active and feed._live_notified and not feed._continuity_degraded)
     pair = adapter.latest_realtime()
-    if (not live or pair is None or pair[0] is not feed.__dict__.get("_gateway_last_data_event")
-            or feed._tick_trade_state[1] is not None
-            or not adapter.matches(feed.store, feed, adapter._key.instrument)):
-        return FeedTradeQualification(False, ("GATEWAY_REALTIME_UNAVAILABLE",), live, None, None, None)
+    if (
+        not live
+        or pair is None
+        or pair[0] is not feed.__dict__.get("_gateway_last_data_event")
+        or feed._tick_trade_state[1] is not None
+        or not adapter.matches(feed.store, feed, adapter._key.instrument)
+    ):
+        return FeedTradeQualification(
+            False, ("GATEWAY_REALTIME_UNAVAILABLE",), live, None, None, None
+        )
     qualified = adapter.qualify_latest()
     pair_after = adapter.latest_realtime()
-    if (qualified is None or pair_after is None or pair_after[0] is not pair[0]
-            or pair_after[1] is not pair[1] or not feed._session_active
-            or not feed._live_notified or feed._continuity_degraded
-            or feed.__dict__.get("_gateway_last_data_event") is not pair[0]
-            or feed._tick_trade_state[1] is not None
-            or not adapter.matches(feed.store, feed, adapter._key.instrument)):
+    if (
+        qualified is None
+        or pair_after is None
+        or pair_after[0] is not pair[0]
+        or pair_after[1] is not pair[1]
+        or not feed._session_active
+        or not feed._live_notified
+        or feed._continuity_degraded
+        or feed.__dict__.get("_gateway_last_data_event") is not pair[0]
+        or feed._tick_trade_state[1] is not None
+        or not adapter.matches(feed.store, feed, adapter._key.instrument)
+    ):
         return FeedTradeQualification(False, ("GATEWAY_CLOCK_UNAVAILABLE",), live, None, None, None)
     result, market_ref = qualified
     now = _time.monotonic_ns()
@@ -590,16 +616,28 @@ def _gateway_clock_trade_qualification(feed, adapter, now_monotonic_ns):
         limit = float(feed.p.receive_time_max_age)
         event_time = _as_utc_datetime(result.event_time_utc)
         receive_time = _as_utc_datetime(result.client_received_at_utc)
-        valid = (type(received) is int and type(feed.p.receive_time_max_age) is not bool
-                 and math.isfinite(limit) and 0 <= age <= limit
-                 and now < result.expires_monotonic_ns and event_time is not None
-                 and receive_time is not None)
+        valid = (
+            type(received) is int
+            and type(feed.p.receive_time_max_age) is not bool
+            and math.isfinite(limit)
+            and 0 <= age <= limit
+            and now < result.expires_monotonic_ns
+            and event_time is not None
+            and receive_time is not None
+        )
     except (TypeError, ValueError, OverflowError):
         valid, age, event_time, receive_time = False, None, None, None
-    return FeedTradeQualification(valid, () if valid else ("GATEWAY_CLOCK_EXPIRED",), live,
-                                  event_time, receive_time, age,
-                                  result.expires_monotonic_ns if valid else None,
-                                  market_ref if valid else None)
+    return FeedTradeQualification(
+        valid,
+        () if valid else ("GATEWAY_CLOCK_EXPIRED",),
+        live,
+        event_time,
+        receive_time,
+        age,
+        result.expires_monotonic_ns if valid else None,
+        market_ref if valid else None,
+    )
+
 
 def _publish_bar(feed, bar, *, live_source=False) -> bool:
     if feed._event_profile == "tick":
@@ -616,7 +654,9 @@ def _publish_bar(feed, bar, *, live_source=False) -> bool:
     if health_failure is not None:
         feed._mark_stream_unhealthy(health_failure)
         if live_source:
-            feed._mark_live_bar_dropped(bar, health_failure)
+            # Store readiness was checked above.  This bar's own old health
+            # must not overwrite a later snapshot already accepted by Store.
+            feed._mark_live_bar_dropped(bar, health_failure, preserve_current_health=True)
         return False
 
     final = bar.get("bar_final") if isinstance(bar, Mapping) else getattr(bar, "bar_final", None)
@@ -654,14 +694,13 @@ def _publish_bar(feed, bar, *, live_source=False) -> bool:
         if when == last_when:
             return feed._drop_bar("duplicates" if values == last_values else "revisions_refused")
     feed._last_published_bar = (when, values)
-    feed._valuation_bar = (
-        date2num(when), normalized["close"], feed._get_bucket_end(when), source
-    )
+    feed._valuation_bar = (date2num(when), normalized["close"], feed._get_bucket_end(when), source)
     feed._record_line_bar_quality(bar, date2num(when), source)
     loaded = feed._load_bar(normalized)
     if loaded and live_source:
         feed._recover_live_bar_continuity(bar)
     return loaded
+
 
 def _attach_market_decision_now(feed, tick):
     """Attach caller-owned decision-boundary time to a qualified SDK tick.

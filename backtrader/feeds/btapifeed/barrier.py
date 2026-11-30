@@ -1018,7 +1018,12 @@ class MultiLegBarBarrier:
             return BarBarrierReason.SKIP_INCOMPLETE_MINUTE
         if bar.trade_count is None or bar.trade_count <= 0 or bar.volume <= 0:
             return BarBarrierReason.SKIP_INCOMPLETE_MINUTE
-        if bar.high < bar.low or min(bar.open, bar.high, bar.low, bar.close) <= 0:
+        if (
+            bar.high < bar.low
+            or min(bar.open, bar.high, bar.low, bar.close) <= 0
+            or not bar.low <= bar.open <= bar.high
+            or not bar.low <= bar.close <= bar.high
+        ):
             return BarBarrierReason.INVALID_BAR
         if bar.first_ingest_seq <= 0 or bar.last_ingest_seq <= 0:
             return BarBarrierReason.INVALID_BAR

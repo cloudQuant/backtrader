@@ -1,0 +1,41 @@
+{
+  "group": "store",
+  "status": "implemented_targeted_validation_only",
+  "findings": {
+    "F78-164": "Removed module-level property decorators; each Store wrapper supplies self; fixed stale logging import; tested every group/managed forwarding and unavailable/validation-exception branches.",
+    "F78-165": "Atomically detach exact old SDK token and release outside condition/SDK lock; racing registrar binds new token; preserve uncertain releases. Tested deterministic race, failed replacement, failed unbind and real SDK in-flight callback. Pending token disposals are tracked so lifecycle cannot report cleanup while unbind is in flight.",
+    "F78-166": "Import thread helper from its real owner in both reconciliation coroutines; fake adapter validated in real async invoke and projection.",
+    "F78-167": "Require explicit Store PASS; standalone read-only Store now returns concrete PASS after disconnect; INCOMPLETE/FAIL/exception retain resources and do not close runtime; exercised real SDK clients with and without admission.",
+    "F78-168": "Route order_reconciliation through existing SDK reconciliation adapter; fake async invocation verifies order and account paths, changed-route rejection and failed verification.",
+    "F78-169": "Remove second increment of tick_sdk_dropped; verify increasing, unchanged, reset and orderbook.",
+    "F78-170": "Delegate to non-recursive metadata shutdown helper; tested real Store entrypoint pass, incomplete and active-worker negatives."
+  },
+  "files": [
+    "backtrader/stores/btapistore/base_btapi_store.py",
+    "backtrader/stores/btapistore/_store_execution_bridge.py",
+    "backtrader/stores/btapistore/store_event_notifier.py",
+    "backtrader/stores/btapistore/_store_reconciliation.py",
+    "backtrader/stores/btapistore/_store_execution.py",
+    "backtrader/stores/btapistore/_market_delivery_state.py",
+    "backtrader/stores/btapistore/_store_metadata.py",
+    "backtrader/stores/btapistore/service_readonly_store.py",
+    "backtrader/stores/service_observation.py",
+    "tests/iteration78/test_store_repairs.py"
+  ],
+  "test_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run --no-capture-output -n base python -m pytest -q tests/iteration78/test_store_repairs.py tests/unit/feeds/test_service_readonly_observation.py -o addopts=",
+  "test_result": "25 passed; one warning asyncio plugin config unavailable because plugin autoload disabled; no async tests depend on pytest plugin.",
+  "remaining": "No complete Broker -> command queue -> SDK -> BT consumer fake integration, no full fake metadata lifecycle, no full managed session preflight or group provider dispatch integration. These task-card acceptance scenarios remain to be tested in unified acceptance. No network or actual account used. Setter-only third-party callbacks have no per-registration token; setter unbinding is serialized and assumes setter does not synchronously wait for callback that re-enters notifier.",
+  "ownership_overlap": "base_btapi_store.py and _market_delivery_state.py concurrently modified by livefeed worker on separate functions; require combined inspection and joint commit.",
+  "integration_followup": {
+    "file": "tests/iteration78/test_store_integration.py",
+    "checks": [
+      "Synthetic provider uses SDK ReconciliationRouteComposer, ReconciliationEvidence, handles and signed digests; real Broker account request / order request -> real Store command queue -> SDK CommandOutcomeCoordinator -> SDK snapshot and verifier -> Store retained projection -> Broker poll and apply.",
+      "Negative control revokes provider lease after queue completion; Broker rejects snapshot and does not advance barrier.",
+      "Actual SDK BoundedMetadataProbeService + Store public entry with simulated provider readings and fake start/stop: PASS and INCOMPLETE.",
+      "Actual Store.stop during SDK probe, with only funding-worker join failure injected, returns INCOMPLETE and retains API; write opening remains frozen.",
+      "I78-194 logging import is repaired to _store_helpers; test_managed_and_group_bridge_delegates_store_and_errors causes validation adapter to raise and verifies False without ImportError."
+    ],
+    "tests": "31 passed (includes 6 integration, 16 focused repair and 9 legacy observation); one warning disabled pytest plugin config; log /tmp/iteration78-implementation/store-integration-tests.log",
+    "limits": "LOCAL synthetic provider only: SDK/facade command identity is real but Store active session is manually seeded rather than starting a provider. Metadata success uses stubbed Store start/stop, negative control uses real Store.stop with synthetic stalled funding join. No actual accounts, gateway or remote resources; group session integration and full suite remain open."
+  }
+}

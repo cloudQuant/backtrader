@@ -23,11 +23,11 @@ class StoreMarketDeliveryState:
         self._delivery_id_limit = max(int(delivery_id_limit), 1)
         self._drop_record_limit = max(int(drop_record_limit), 1)
         self._sdk_book_drops: Dict[str, int] = {}
-        self._strategy_delivered_ids: Dict[str, collections.OrderedDict] = (
-            collections.defaultdict(collections.OrderedDict)
+        self._strategy_delivered_ids: Dict[str, collections.OrderedDict] = collections.defaultdict(
+            collections.OrderedDict
         )
-        self._feed_dropped_ids: Dict[str, collections.OrderedDict] = (
-            collections.defaultdict(collections.OrderedDict)
+        self._feed_dropped_ids: Dict[str, collections.OrderedDict] = collections.defaultdict(
+            collections.OrderedDict
         )
         self._market_drop_records: Dict[str, collections.deque] = collections.defaultdict(
             lambda: collections.deque(maxlen=self._drop_record_limit)
@@ -153,7 +153,6 @@ class StoreMarketDeliveryState:
             stream_health[symbol][f"{channel}_sdk_dropped"] += delta
             if channel == "tick":
                 stream_health[symbol]["sdk_tick_dropped"] += delta
-                stream_health[symbol]["tick_sdk_dropped"] += delta
                 state.update(
                     stale=True,
                     stale_reason="sdk_market_stream_overflow",
@@ -184,8 +183,18 @@ class StoreMarketDeliveryState:
         return continuity_ok
 
     def project_polled_event(
-        self, symbol, channel, result, route, is_active, cleanup_unverified,
-        previous_dropped, *, pump_only, record_queue_state, record_drop,
+        self,
+        symbol,
+        channel,
+        result,
+        route,
+        is_active,
+        cleanup_unverified,
+        previous_dropped,
+        *,
+        pump_only,
+        record_queue_state,
+        record_drop,
     ):
         """Project a polled SDK result into this Store's delivery accounting."""
         if result is None:
@@ -345,7 +354,9 @@ class StoreMarketDeliveryState:
         if channel == "tick":
             self._stream_state[symbol]["last_enqueued_event_id"] = event_id
 
-    def mark_feed_dropped(self, event: Any, reason: str, *, stream_generation: int) -> None:
+    def mark_feed_dropped(
+        self, event: Any, reason: str, *, stream_generation: int, mark_stale: bool = True
+    ) -> None:
         """Close a polled event's accounting when the Feed cannot dispatch it."""
         symbol = str(getattr(event, "symbol", "") or "")
         if not symbol:
@@ -369,6 +380,7 @@ class StoreMarketDeliveryState:
             reason,
             stream_generation=stream_generation,
             safety_impact="event_not_visible_to_strategy",
+            mark_stale=mark_stale,
         )
 
     def mark_strategy_delivered(self, event: Any) -> None:
@@ -420,15 +432,12 @@ class StoreMarketDeliveryState:
             state = dict(self._stream_state[symbol])
             book_ingress = counters.get("orderbook_sdk_ingress", 0)
             book_coalesced = counters.get("orderbook_sdk_coalesced", 0)
-            book_dropped = (
-                counters.get("orderbook_store_dropped", 0)
-                + counters.get("orderbook_sdk_dropped", 0)
+            book_dropped = counters.get("orderbook_store_dropped", 0) + counters.get(
+                "orderbook_sdk_dropped", 0
             )
             book_delivered = counters.get("orderbook_strategy_delivered", 0)
             book_inflight = counters.get("orderbook_feed_inflight", 0)
-            book_queue_depth = market_stream_adapter.observed_queue_depth(
-                symbol, "orderbook"
-            )
+            book_queue_depth = market_stream_adapter.observed_queue_depth(symbol, "orderbook")
             (
                 live_bar_queue_depth,
                 live_bar_overflow_count,
@@ -480,10 +489,7 @@ class StoreMarketDeliveryState:
                 {
                     "stream_generation": stream_generation,
                     "tick_queue_overflow_count": int(
-                        self._stream_state[str(dataname)].get(
-                            "tick_queue_overflow_count", 0
-                        )
-                        or 0
+                        self._stream_state[str(dataname)].get("tick_queue_overflow_count", 0) or 0
                     ),
                     "live_bar_queue_depth": 0,
                     "live_bar_queue_capacity": live_bar_queue_size,
@@ -500,8 +506,7 @@ class StoreMarketDeliveryState:
     def is_stream_ready(self, dataname: str, *, live_bar_queue: Any) -> bool:
         key = str(dataname)
         return not bool(
-            self._stream_state[key].get("stale", False)
-            or live_bar_queue.stale_reason(key)
+            self._stream_state[key].get("stale", False) or live_bar_queue.stale_reason(key)
         )
 
     def record_sdk_market_event(

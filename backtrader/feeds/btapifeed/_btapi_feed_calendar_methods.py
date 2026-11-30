@@ -34,6 +34,7 @@ from ...utils.log_message import get_logger
 
 logger = get_logger(__name__)
 
+
 def _calendar_query_scope(feed, overrides):
     """Resolve one exact query scope without deriving it from the symbol."""
     store = feed.store or getattr(feed, "_store", None)
@@ -53,10 +54,7 @@ def _calendar_query_scope(feed, overrides):
                 resolved["route"] = resolver(getattr(feed, "_dataname", None))
             except Exception:
                 resolved["route"] = None
-    if any(
-        resolved[name] is None
-        for name in ("route", "venue", "kind", "product", "contract")
-    ):
+    if any(resolved[name] is None for name in ("route", "venue", "kind", "product", "contract")):
         return None, "CALENDAR_SCOPE_UNAVAILABLE"
     return (
         resolved["route"],
@@ -66,12 +64,11 @@ def _calendar_query_scope(feed, overrides):
         resolved["contract"],
     ), None
 
+
 def _calendar_query(feed, scope, trading_day):
     """Query one exact trading day; failures become finite reason codes."""
     store = feed.store or getattr(feed, "_store", None)
-    query = (
-        getattr(store, "trading_calendar_query", None) if store is not None else None
-    )
+    query = getattr(store, "trading_calendar_query", None) if store is not None else None
     if not callable(query):
         return None, "STORE_UNAVAILABLE"
     route, venue, kind, product, contract = scope
@@ -112,21 +109,32 @@ def _calendar_query(feed, scope, trading_day):
             for item in result.windows:
                 start = _dt.datetime.fromisoformat(item["start_utc"].replace("Z", "+00:00"))
                 end = _dt.datetime.fromisoformat(item["end_utc"].replace("Z", "+00:00"))
-                windows.append(_FeedGatewayWindow(
-                    window_id=item["window_id"], phase=item["phase"], trading_day=trading_day,
-                    start_utc=start, end_utc=end, start_local=start.astimezone(_SHANGHAI),
-                    end_local=end.astimezone(_SHANGHAI),
-                ))
-            return _FeedGatewayQuery(
-                tuple(windows), binding,
-                status="COMPLETE" if result.status == "COMPLETE" else "STALE",
-                reason="EXPLICIT_DATA" if result.status == "COMPLETE" else reason,
-            ), reason
+                windows.append(
+                    _FeedGatewayWindow(
+                        window_id=item["window_id"],
+                        phase=item["phase"],
+                        trading_day=trading_day,
+                        start_utc=start,
+                        end_utc=end,
+                        start_local=start.astimezone(_SHANGHAI),
+                        end_local=end.astimezone(_SHANGHAI),
+                    )
+                )
+            return (
+                _FeedGatewayQuery(
+                    tuple(windows),
+                    binding,
+                    status="COMPLETE" if result.status == "COMPLETE" else "STALE",
+                    reason="EXPLICIT_DATA" if result.status == "COMPLETE" else reason,
+                ),
+                reason,
+            )
         except Exception:
             return None, "READ_UNAVAILABLE"
     if getattr(result, "status", None) != "COMPLETE":
         return None, reason
     return result, reason
+
 
 def _calendar_binding_from(scope, trading_day, result):
     """Capture one Store-validated COMPLETE result as an immutable binding."""
@@ -180,6 +188,7 @@ def _calendar_binding_from(scope, trading_day, result):
         gateway_binding=getattr(result, "gateway_binding", None),
     )
 
+
 def trading_calendar_binding(feed):
     """Return this Feed's current calendar binding without any I/O.
 
@@ -195,6 +204,7 @@ def trading_calendar_binding(feed):
     if state.gateway_binding is not None:
         return replace(state, status="STALE", reason="FRESH_QUERY_REQUIRED", stale=True)
     return state
+
 
 def refresh_trading_calendar(
     feed,
@@ -248,9 +258,7 @@ def refresh_trading_calendar(
         if trading_day is None and same_scope:
             trading_day = current.public.trading_day
         if type(trading_day) is not _dt.date:
-            return FeedTradingCalendarState(
-                status="UNAVAILABLE", reason="TRADING_DAY_REQUIRED"
-            )
+            return FeedTradingCalendarState(status="UNAVAILABLE", reason="TRADING_DAY_REQUIRED")
         if not gateway and same_scope and current.public.trading_day is not None:
             if trading_day == current.public.trading_day and not force:
                 return replace(current.public, reason="SAME_DAY")
@@ -271,20 +279,22 @@ def refresh_trading_calendar(
                     bind_reason = "CALENDAR_ADVANCED"
                 else:
                     bind_reason = "CALENDAR_REFRESHED"
-                binding = replace(
-                    binding, public=replace(binding.public, reason=bind_reason)
-                )
+                binding = replace(binding, public=replace(binding.public, reason=bind_reason))
                 if gateway and binding.gateway_binding.load_status == "STALE":
-                    binding = replace(binding, public=replace(
-                        binding.public, status="STALE", reason="GATEWAY_BINDING_STALE", stale=True
-                    ))
+                    binding = replace(
+                        binding,
+                        public=replace(
+                            binding.public,
+                            status="STALE",
+                            reason="GATEWAY_BINDING_STALE",
+                            stale=True,
+                        ),
+                    )
                 feed._calendar_binding = binding
                 return binding.public
             reason = "CALENDAR_UNAVAILABLE"
         if not gateway and same_scope and current.public.trading_day is not None:
-            stale = replace(
-                current.public, status="STALE", reason=reason, stale=True
-            )
+            stale = replace(current.public, status="STALE", reason=reason, stale=True)
             feed._calendar_binding = replace(current, public=stale)
             return stale
         unavailable = FeedTradingCalendarState(
@@ -292,6 +302,7 @@ def refresh_trading_calendar(
         )
         feed._calendar_binding = _FeedCalendarBinding(unavailable, scope)
         return unavailable
+
 
 def trading_session(
     feed,
@@ -328,9 +339,7 @@ def trading_session(
         if trading_day is not None and trading_day != at:
             return FeedTradingSession("UNKNOWN", "INVALID_QUERY_SCOPE", trading_day)
         trading_day = at
-    if instant is not None and (
-        instant.tzinfo is None or instant.utcoffset() is None
-    ):
+    if instant is not None and (instant.tzinfo is None or instant.utcoffset() is None):
         return FeedTradingSession("UNKNOWN", "INVALID_QUERY_SCOPE", trading_day)
     scope, error = feed._calendar_query_scope(
         {
@@ -412,17 +421,27 @@ def trading_session(
         gateway_binding=binding.gateway_binding,
     )
 
+
 def _gateway_calendar_windows(feed, scope, start_utc, end_utc):
     """Project a single SDK-validated fixed-view range without re-querying days."""
     store = feed.store or getattr(feed, "_store", None)
     reader = getattr(store, "trading_calendar_windows", None)
     if not callable(reader):
-        return FeedTradingWindows("UNKNOWN", "CAPABILITY_UNAVAILABLE", start_utc, end_utc,
-                                  incomplete=True)
+        return FeedTradingWindows(
+            "UNKNOWN", "CAPABILITY_UNAVAILABLE", start_utc, end_utc, incomplete=True
+        )
     route, venue, kind, product, contract = scope
     try:
-        result = reader(route, venue=venue, kind=kind, product=product, contract=contract,
-                        start_utc=start_utc, end_utc=end_utc, mode="SIMULATION_ONLY")
+        result = reader(
+            route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            start_utc=start_utc,
+            end_utc=end_utc,
+            mode="SIMULATION_ONLY",
+        )
         from bt_api_py.gateway_strategy_calendar import GatewayCalendarWindowsResult
 
         if type(result) is not GatewayCalendarWindowsResult:
@@ -433,8 +452,9 @@ def _gateway_calendar_windows(feed, scope, start_utc, end_utc):
             values = dict(result.binding)
             for name in ("bound_trading_day", "coverage_start", "coverage_end"):
                 values[name] = _dt.date.fromisoformat(values[name])
-            binding = FeedGatewayCalendarBinding(registration_id=result.registration_id,
-                                                 service_epoch=result.service_epoch, **values)
+            binding = FeedGatewayCalendarBinding(
+                registration_id=result.registration_id, service_epoch=result.service_epoch, **values
+            )
         policy = None
         if result.policy is not None:
             values = dict(result.policy)
@@ -442,34 +462,55 @@ def _gateway_calendar_windows(feed, scope, start_utc, end_utc):
                 if values[name] is not None:
                     values[name] = _dt.date.fromisoformat(values[name])
             policy = FeedGatewayCalendarRangePolicy(**values)
-        gaps = tuple(FeedTradingWindowGap(_dt.date.fromisoformat(item["trading_day"]), None,
-                                         None, item["reason"]) for item in result.gaps)
+        gaps = tuple(
+            FeedTradingWindowGap(
+                _dt.date.fromisoformat(item["trading_day"]), None, None, item["reason"]
+            )
+            for item in result.gaps
+        )
         windows = []
         for item in result.windows:
             start = _dt.datetime.fromisoformat(item["start_utc"].replace("Z", "+00:00"))
             end = _dt.datetime.fromisoformat(item["end_utc"].replace("Z", "+00:00"))
-            windows.append(_FeedGatewayWindow(
-                window_id=item["window_id"], phase=item["phase"],
-                trading_day=_dt.date.fromisoformat(item["trading_day"]),
-                start_utc=start, end_utc=end, start_local=start.astimezone(_SHANGHAI),
-                end_local=end.astimezone(_SHANGHAI),
-            ))
+            windows.append(
+                _FeedGatewayWindow(
+                    window_id=item["window_id"],
+                    phase=item["phase"],
+                    trading_day=_dt.date.fromisoformat(item["trading_day"]),
+                    start_utc=start,
+                    end_utc=end,
+                    start_local=start.astimezone(_SHANGHAI),
+                    end_local=end.astimezone(_SHANGHAI),
+                )
+            )
         stale = binding is not None and binding.load_status == "STALE"
         status = "UNKNOWN" if result.status != "COMPLETE" else "STALE" if stale else "COMPLETE"
-        reason = (_bounded_calendar_reason(result.reason) if status == "UNKNOWN"
-                  else "GATEWAY_BINDING_STALE" if stale else "EXPLICIT_DATA")
+        reason = (
+            _bounded_calendar_reason(result.reason)
+            if status == "UNKNOWN"
+            else "GATEWAY_BINDING_STALE" if stale else "EXPLICIT_DATA"
+        )
         return FeedTradingWindows(
-            status, reason, start_utc, end_utc, windows=tuple(windows), gaps=gaps,
+            status,
+            reason,
+            start_utc,
+            end_utc,
+            windows=tuple(windows),
+            gaps=gaps,
             calendar_ref=binding.calendar_ref if binding else None,
             publication_id=binding.publication_id if binding else None,
             content_sha256=binding.content_sha256 if binding else None,
             coverage_status=binding.coverage_status if binding else "UNKNOWN",
-            stale=stale, incomplete=result.status != "COMPLETE", gateway_binding=binding,
+            stale=stale,
+            incomplete=result.status != "COMPLETE",
+            gateway_binding=binding,
             gateway_policy=policy,
         )
     except Exception:
-        return FeedTradingWindows("UNKNOWN", "READ_UNAVAILABLE", start_utc, end_utc,
-                                  incomplete=True)
+        return FeedTradingWindows(
+            "UNKNOWN", "READ_UNAVAILABLE", start_utc, end_utc, incomplete=True
+        )
+
 
 def trading_windows(
     feed,
@@ -481,6 +522,8 @@ def trading_windows(
     kind=None,
     product=None,
     contract=None,
+    simulation_closure=None,
+    range_policy=None,
 ):
     """Return published windows intersecting ``[start, end)`` in UTC (D67-11).
 
@@ -490,9 +533,11 @@ def trading_windows(
     declared simulation policy. Windows keep their original half-open
     boundaries and are returned only when they intersect the range.
 
-    Returns a :class:`FeedTradingWindows`: ``COMPLETE`` when every
-    candidate day answered (an empty window tuple does not prove a closed
-    range), ``PARTIAL`` with ``gaps`` for incomplete direct reads,
+    Returns a :class:`FeedTradingWindows`: direct reads without an explicit
+    simulation closure are ``PARTIAL`` because a later trading day may own
+    an earlier night session. With explicit closure and range policy, the SDK
+    may return structurally complete data under that unverified declaration.
+    ``PARTIAL`` also carries ``gaps`` for incomplete direct reads,
     ``STALE`` for an explicitly stale Gateway view, and ``UNKNOWN`` for
     an unanswered Gateway day or unavailable calendar. A concurrent version
     change across days discards the whole read as
@@ -527,23 +572,90 @@ def trading_windows(
     store = feed.store or getattr(feed, "_store", None)
     gateway = bool(getattr(store, "_gateway_mode", False))
     if gateway:
+        if simulation_closure is not None or range_policy is not None:
+            return FeedTradingWindows(
+                "UNKNOWN", "INVALID_QUERY_SCOPE", start_utc, end_utc, incomplete=True
+            )
         return feed._gateway_calendar_windows(scope, start_utc, end_utc)
+    if simulation_closure is not None or range_policy is not None:
+        if simulation_closure is None or range_policy is None:
+            return FeedTradingWindows(
+                "UNKNOWN", "CLOSURE_UNAVAILABLE", start_utc, end_utc, incomplete=True
+            )
+        query = getattr(store, "trading_calendar_range_query", None)
+        if not callable(query):
+            return FeedTradingWindows(
+                "UNKNOWN", "CAPABILITY_UNAVAILABLE", start_utc, end_utc, incomplete=True
+            )
+        try:
+            from bt_api_py.trading_calendar_direct_range import TradingCalendarDirectRange
+            from bt_api_py.trading_calendar_runtime_status import TradingCalendarQueryWindow
+
+            route, venue, kind, product, contract = scope
+            result = query(
+                route,
+                venue=venue,
+                kind=kind,
+                product=product,
+                contract=contract,
+                start_utc=start_utc,
+                end_utc=end_utc,
+                closure=simulation_closure,
+                policy=range_policy,
+                mode="SIMULATION_ONLY",
+            )
+            if type(result) is not TradingCalendarDirectRange or result.status != "COMPLETE":
+                reason = _bounded_calendar_reason(getattr(result, "reason", None))
+                return FeedTradingWindows("UNKNOWN", reason, start_utc, end_utc, incomplete=True)
+            if (
+                result.reason != "EXPLICIT_DATA"
+                or result.environment != "SIMULATION_ONLY"
+                or result.bound != "NOT_BOUND"
+                or result.account_use != "NOT_AUTHORIZED"
+                or result.source_authentication != "NOT_PROVEN"
+                or result.closure_assumption != "CALLER_DECLARED_SIMULATION_ONLY"
+                or type(result.windows) is not tuple
+                or any(
+                    type(w) is not TradingCalendarQueryWindow
+                    or not (w.start_utc < end_utc and w.end_utc > start_utc)
+                    for w in result.windows
+                )
+            ):
+                raise ValueError("invalid direct calendar range")
+            return FeedTradingWindows(
+                "COMPLETE",
+                "EXPLICIT_DATA",
+                start_utc,
+                end_utc,
+                windows=result.windows,
+                calendar_ref=result.calendar_ref,
+                publication_id=result.publication_id,
+                content_sha256=result.content_sha256,
+                coverage_status=result.coverage_status,
+                source_ids=result.source_ids,
+                source_classification=result.source_classification,
+                environment=result.environment,
+                bound=result.bound,
+                account_use=result.account_use,
+                direct_policy=range_policy,
+                closure_assumption=result.closure_assumption,
+            )
+        except Exception:
+            return FeedTradingWindows(
+                "UNKNOWN", "READ_UNAVAILABLE", start_utc, end_utc, incomplete=True
+            )
     first = start_utc.astimezone(_SHANGHAI).date()
     last = (end_utc - _dt.timedelta(microseconds=1)).astimezone(_SHANGHAI).date()
     if (last - first).days + 1 > _CALENDAR_WINDOW_MAX_DAYS:
         return FeedTradingWindows("UNKNOWN", "RANGE_TOO_LARGE", start_utc, end_utc)
     with feed._calendar_lock:
         binding = feed._calendar_binding
-    days = [
-        first + _dt.timedelta(days=offset)
-        for offset in range((last - first).days + 1)
-    ]
+    days = [first + _dt.timedelta(days=offset) for offset in range((last - first).days + 1)]
     cached = (
         binding
         if (
             not gateway
-            and
-            binding.scope == scope
+            and binding.scope == scope
             and binding.public.trading_day in days
             and binding.public.status in ("BOUND", "STALE")
         )
@@ -583,7 +695,10 @@ def trading_windows(
                 continue
             if gateway and result.status != "COMPLETE":
                 return FeedTradingWindows(
-                    "UNKNOWN", result.reason, start_utc, end_utc,
+                    "UNKNOWN",
+                    result.reason,
+                    start_utc,
+                    end_utc,
                     gaps=(FeedTradingWindowGap(day, None, None, result.reason),),
                     calendar_ref=result.calendar_ref,
                     publication_id=result.publication_id,
@@ -594,15 +709,15 @@ def trading_windows(
                     environment=result.environment,
                     bound=result.bound,
                     account_use=result.account_use,
-                    stale=True, incomplete=True, gateway_binding=result.gateway_binding,
+                    stale=True,
+                    incomplete=True,
+                    gateway_binding=result.gateway_binding,
                 )
             try:
                 day_windows = tuple(result.windows)
                 day_source_ids = tuple(result.source_ids)
             except Exception:
-                gaps.append(
-                    FeedTradingWindowGap(day, None, None, "CALENDAR_UNAVAILABLE")
-                )
+                gaps.append(FeedTradingWindowGap(day, None, None, "CALENDAR_UNAVAILABLE"))
                 continue
             day_identity = (
                 result.gateway_binding if gateway else (result.calendar_ref, result.publication_id)
@@ -624,16 +739,12 @@ def trading_windows(
             identity, metadata = day_identity, day_metadata
         elif day_identity != identity:
             # A concurrent CURRENT change must not mix two versions.
-            return FeedTradingWindows(
-                "UNKNOWN", "CONFIGURATION_CHANGED", start_utc, end_utc
-            )
+            return FeedTradingWindows("UNKNOWN", "CONFIGURATION_CHANGED", start_utc, end_utc)
         complete_days += 1
         for window in day_windows:
             if window.start_utc < end_utc and window.end_utc > start_utc:
                 windows.append(window)
-    windows.sort(
-        key=lambda window: (window.start_utc, window.end_utc, window.window_id)
-    )
+    windows.sort(key=lambda window: (window.start_utc, window.end_utc, window.window_id))
     if not complete_days:
         return FeedTradingWindows(
             "UNKNOWN",
@@ -653,9 +764,18 @@ def trading_windows(
         bound,
         account_use,
     ) = metadata
+    # The direct SDK interface only answers queries for a specified trading
+    # day; it does not attest which later days may own a window overlapping
+    # this range.  A successful query of all natural dates is not a closure
+    # proof, including for an empty result or a long holiday.
+    gaps.append(FeedTradingWindowGap(None, start_utc, end_utc, "CLOSURE_UNAVAILABLE"))
     return FeedTradingWindows(
         status="PARTIAL" if gaps else "STALE" if stale and gateway else "COMPLETE",
-        reason="RANGE_PARTIAL" if gaps else "GATEWAY_BINDING_STALE" if stale and gateway else "EXPLICIT_DATA",
+        reason=(
+            "RANGE_PARTIAL"
+            if gaps
+            else "GATEWAY_BINDING_STALE" if stale and gateway else "EXPLICIT_DATA"
+        ),
         start_utc=start_utc,
         end_utc=end_utc,
         windows=tuple(windows),
@@ -674,6 +794,7 @@ def trading_windows(
         incomplete=bool(gaps),
     )
 
+
 def instrument_status_observation(feed, *, timeout_seconds=5.0):
     """Read only this active Gateway binding; the result grants no trading authority.
 
@@ -682,7 +803,10 @@ def instrument_status_observation(feed, *, timeout_seconds=5.0):
     An existing binding that becomes invalid returns SDK UNAVAILABLE.
     """
     from ...stores.btapistore.gateway_instrument_status import (
-        detached_instrument, detached_result, unavailable, validate_timeout,
+        detached_instrument,
+        detached_result,
+        unavailable,
+        validate_timeout,
     )
     from .gateway_market_adapter import GatewayMarketAdapter
     from ...stores.btapistore.base_btapi_store import BaseBtApiStore
@@ -701,10 +825,14 @@ def instrument_status_observation(feed, *, timeout_seconds=5.0):
     store = feed.store
     symbol = feed._dataname
     try:
-        if (not isinstance(store, BaseBtApiStore) or isinstance(store, DirectBtApiStore)
-                or feed._session_active is not True
-                or type(symbol) is not str or symbol not in (key.instrument_id, key.native_symbol)
-                or not adapter.matches(store, feed, key)):
+        if (
+            not isinstance(store, BaseBtApiStore)
+            or isinstance(store, DirectBtApiStore)
+            or feed._session_active is not True
+            or type(symbol) is not str
+            or symbol not in (key.instrument_id, key.native_symbol)
+            or not adapter.matches(store, feed, key)
+        ):
             return unavailable(key)
         config = store.gateway_strategy_config
         route = config.exchange_name
@@ -713,11 +841,16 @@ def instrument_status_observation(feed, *, timeout_seconds=5.0):
             return unavailable(key)
         result = BtApiStore.gateway_instrument_status(store, route, key, timeout_seconds=remaining)
         checked = detached_result(result, key)
-        if (_time.monotonic() >= deadline or feed.store is not store
-                or feed._dataname != symbol or feed._session_active is not True
-                or feed.__dict__.get("_gateway_market_adapter") is not adapter
-                or store.gateway_strategy_config is not config
-                or config.exchange_name != route or not adapter.matches(store, feed, key)):
+        if (
+            _time.monotonic() >= deadline
+            or feed.store is not store
+            or feed._dataname != symbol
+            or feed._session_active is not True
+            or feed.__dict__.get("_gateway_market_adapter") is not adapter
+            or store.gateway_strategy_config is not config
+            or config.exchange_name != route
+            or not adapter.matches(store, feed, key)
+        ):
             return unavailable(key)
         return checked
     except Exception:

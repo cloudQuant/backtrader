@@ -69,12 +69,13 @@ class ServiceReadOnlyStore(LiveStoreBase):
         self._connected = True
         self._stopped = False
 
-    def stop(self) -> None:
+    def stop(self) -> Dict[str, str]:
         if self._stopped:
-            return
+            return {"shutdown_state": "PASS"}
         self._connected = False
         self._read_proxy.disconnect()
         self._stopped = True
+        return {"shutdown_state": "PASS"}
 
     def getbroker(self, *args: Any, **kwargs: Any) -> Any:
         raise LiveCompositionError("NON_LIVE_TOOL_CONFLICT", detail="readonly_store_forbids_broker")

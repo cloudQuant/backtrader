@@ -15,13 +15,32 @@ from threading import RLock
 from types import MappingProxyType
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
-
 _NORMALIZED_BAR_FIELDS = frozenset(
     {"datetime", "open", "high", "low", "close", "volume", "openinterest"}
 )
 _NORMALIZED_BAR_VALUE_FIELDS = _NORMALIZED_BAR_FIELDS - {"datetime"}
 _NORMALIZED_BAR_OPTIONAL_FIELDS = frozenset({"bar_final"})
 _NORMALIZED_BAR_ALLOWED_FIELDS = _NORMALIZED_BAR_FIELDS | _NORMALIZED_BAR_OPTIONAL_FIELDS
+
+# These values belong to the individual event, not to the latest stream
+# snapshot.  Preserve them when stripping provider-specific fields, so a
+# later recovery cannot make a previously queued unhealthy bar look healthy.
+_BAR_EVENT_FIELDS = (
+    "bar_final",
+    "stale",
+    "continuity_status",
+    "continuity",
+    "stale_reason",
+    "bar_complete",
+    "volume_complete",
+    "quality_flags",
+    "bar_source",
+    "event_id",
+    "symbol",
+    "key",
+    "sequence",
+    "snapshot_or_delta",
+)
 
 
 def history_timeframe(timeframe, compression: int) -> Optional[str]:
@@ -85,10 +104,16 @@ class StoreBarHistoryCache:
         """Normalize ordinary bars or deeply preserve explicit raw mappings."""
         if not self._preserve_raw_bars:
             normalized = self._normalize_bar(bar)
-            if isinstance(bar, Mapping) and "bar_final" in bar:
-                # Normalization must not turn a forming bar into an
-                # apparently unqualified legacy bar, or discard finality.
-                normalized["bar_final"] = bar["bar_final"]
+            missing = object()
+            getter = (
+                bar.get
+                if isinstance(bar, Mapping)
+                else lambda name, default: getattr(bar, name, default)
+            )
+            for name in _BAR_EVENT_FIELDS:
+                value = getter(name, missing)
+                if value is not missing:
+                    normalized[name] = deepcopy(value)
             return normalized
         if isinstance(bar, Mapping):
             source = dict(bar)
@@ -98,10 +123,7 @@ class StoreBarHistoryCache:
                 memo = {}
                 copied_observations = MappingProxyType(deepcopy(dict(field_observations), memo))
                 memo[id(field_observations)] = copied_observations
-                return {
-                    deepcopy(key, memo): deepcopy(value, memo)
-                    for key, value in source.items()
-                }
+                return {deepcopy(key, memo): deepcopy(value, memo) for key, value in source.items()}
             return deepcopy(source)
         return deepcopy(bar)
 
@@ -228,7 +250,11 @@ class StoreBarHistoryCache:
         fallback returns already copied local rows and must not be cached again.
         """
         hit, key, default_request, cached = self.lookup(
-            dataname, timeframe, compression, since, limit,
+            dataname,
+            timeframe,
+            compression,
+            since,
+            limit,
         )
         if hit:
             return cached

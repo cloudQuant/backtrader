@@ -30,6 +30,7 @@ from . import _store_metadata as _metadata
 from . import _store_calendar as _calendar
 from . import _store_account_risk as _risk
 
+
 class BaseBtApiStore(LiveStoreBase):
     """Shared base class for ``BtApiStore``, ``DirectBtApiStore``, and ``GatewayBtApiStore``."""
 
@@ -98,8 +99,12 @@ class BaseBtApiStore(LiveStoreBase):
     def _resolve_provider(self, provider):
         return _execution._resolve_provider(self, provider)
 
-    def _configure_execution_routing(self, service_client_config, gateway_client_config, execution_parent_port):
-        return _execution._configure_execution_routing(self, service_client_config, gateway_client_config, execution_parent_port)
+    def _configure_execution_routing(
+        self, service_client_config, gateway_client_config, execution_parent_port
+    ):
+        return _execution._configure_execution_routing(
+            self, service_client_config, gateway_client_config, execution_parent_port
+        )
 
     execution_routing_selection = _execution.execution_routing_selection
 
@@ -132,8 +137,25 @@ class BaseBtApiStore(LiveStoreBase):
 
     gateway_sequence = _execution.gateway_sequence
 
-    def bind_gateway_strategy(self, strategy, *, data_by_ref, sequence=None, orders_by_key=None, page_limit=128, timeout_seconds=1.0):
-        return _execution.bind_gateway_strategy(self, strategy, data_by_ref=data_by_ref, sequence=sequence, orders_by_key=orders_by_key, page_limit=page_limit, timeout_seconds=timeout_seconds)
+    def bind_gateway_strategy(
+        self,
+        strategy,
+        *,
+        data_by_ref,
+        sequence=None,
+        orders_by_key=None,
+        page_limit=128,
+        timeout_seconds=1.0,
+    ):
+        return _execution.bind_gateway_strategy(
+            self,
+            strategy,
+            data_by_ref=data_by_ref,
+            sequence=sequence,
+            orders_by_key=orders_by_key,
+            page_limit=page_limit,
+            timeout_seconds=timeout_seconds,
+        )
 
     def _bind_managed_runtime_api(self, api):
         return _execution._bind_managed_runtime_api(self, api)
@@ -186,7 +208,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _security._safe_exception_code(exc, default)
 
     def _force_sdk_market_data_only(self, reason, *, clear_authorization=False):
-        return _security._force_sdk_market_data_only(self, reason, clear_authorization=clear_authorization)
+        return _security._force_sdk_market_data_only(
+            self, reason, clear_authorization=clear_authorization
+        )
 
     def _prepare_sdk_execution_authorization(self, reason):
         return _execution._prepare_sdk_execution_authorization(self, reason)
@@ -229,7 +253,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _metadata._verify_bounded_metadata_probe_sdk_market_data_only(self)
 
     def run_bounded_read_only_metadata_probe(self, *, datanames, timeout_seconds):
-        return _metadata.run_bounded_read_only_metadata_probe(self, datanames=datanames, timeout_seconds=timeout_seconds)
+        return _metadata.run_bounded_read_only_metadata_probe(
+            self, datanames=datanames, timeout_seconds=timeout_seconds
+        )
 
     def _reset_sdk_stream_generation(self):
         return _lifecycle._reset_sdk_stream_generation(self)
@@ -243,7 +269,7 @@ class BaseBtApiStore(LiveStoreBase):
     def _begin_funding_refresh_generation(self):
         return _lifecycle._begin_funding_refresh_generation(self)
 
-    def freeze_openings(self, reason='shutdown'):
+    def freeze_openings(self, reason="shutdown"):
         return _lifecycle.freeze_openings(self, reason)
 
     def latch_execution_evidence_loss(self, reason):
@@ -278,7 +304,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _lifecycle._unsent_command_completion(command, reason)
 
     def _reject_pending_openings_after_unknown(self, reason, *, reserve_publications=False):
-        return _execution._reject_pending_openings_after_unknown(self, reason, reserve_publications=reserve_publications)
+        return _execution._reject_pending_openings_after_unknown(
+            self, reason, reserve_publications=reserve_publications
+        )
 
     def _latch_risk_state_unknown(self, reason):
         return _execution._latch_risk_state_unknown(self, reason)
@@ -408,7 +436,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _market._assert_market_stream_route_current(self, api)
 
     def _observe_market_stream_queue_depth(self, symbol, channel, depth, clear_unavailable):
-        return _market._observe_market_stream_queue_depth(self, symbol, channel, depth, clear_unavailable)
+        return _market._observe_market_stream_queue_depth(
+            self, symbol, channel, depth, clear_unavailable
+        )
 
     def _project_market_stream_binding_closed(self, symbol, channel):
         return _market._project_market_stream_binding_closed(self, symbol, channel)
@@ -416,10 +446,10 @@ class BaseBtApiStore(LiveStoreBase):
     def _project_market_stream_close_failure(self, symbol, channel, code):
         return _market._project_market_stream_close_failure(self, symbol, channel, code)
 
-    def _start_sdk_market_stream_subscription(self, dataname, channel='tick', depth=None, api=None):
+    def _start_sdk_market_stream_subscription(self, dataname, channel="tick", depth=None, api=None):
         return _market._start_sdk_market_stream_subscription(self, dataname, channel, depth, api)
 
-    def market_stream_identity(self, dataname, channel='tick', depth=None):
+    def market_stream_identity(self, dataname, channel="tick", depth=None):
         return _market.market_stream_identity(self, dataname, channel, depth)
 
     def market_session_resolver(self, dataname):
@@ -428,8 +458,12 @@ class BaseBtApiStore(LiveStoreBase):
     def _record_market_stream_queue_state(self, dataname, channel, result, previous):
         return _market._record_market_stream_queue_state(self, dataname, channel, result, previous)
 
-    def _poll_sdk_market_stream(self, dataname, api=None, *, channel='tick', depth=None, pump_only=False):
-        return _market._poll_sdk_market_stream(self, dataname, api, channel=channel, depth=depth, pump_only=pump_only)
+    def _poll_sdk_market_stream(
+        self, dataname, api=None, *, channel="tick", depth=None, pump_only=False
+    ):
+        return _market._poll_sdk_market_stream(
+            self, dataname, api, channel=channel, depth=depth, pump_only=pump_only
+        )
 
     def tick_stream_recovery_reason(self, dataname):
         return _market.tick_stream_recovery_reason(self, dataname)
@@ -437,7 +471,7 @@ class BaseBtApiStore(LiveStoreBase):
     def _resync_tick_stream(self, symbol, route):
         return _market._resync_tick_stream(self, symbol, route)
 
-    def _sdk_market_stream_queue_depth(self, dataname, channel='tick', depth=None):
+    def _sdk_market_stream_queue_depth(self, dataname, channel="tick", depth=None):
         return _market._sdk_market_stream_queue_depth(self, dataname, channel, depth)
 
     def _close_sdk_market_stream_subscriptions(self):
@@ -453,7 +487,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _market._fetch_service_history(self, dataname, timeframe, compression, since, limit)
 
     def _fetch_sdk_history(self, dataname, timeframe, compression, since, limit, default_request):
-        return _market._fetch_sdk_history(self, dataname, timeframe, compression, since, limit, default_request)
+        return _market._fetch_sdk_history(
+            self, dataname, timeframe, compression, since, limit, default_request
+        )
 
     def fetch_open_orders(self, force=False, raise_errors=False):
         return _market.fetch_open_orders(self, force, raise_errors)
@@ -500,8 +536,12 @@ class BaseBtApiStore(LiveStoreBase):
     def supports_live_orderbook(self, dataname):
         return _market.supports_live_orderbook(self, dataname)
 
-    def accept_market_stream_resync(self, dataname, channel='tick', depth=None, *, acknowledge_data_loss):
-        return _market.accept_market_stream_resync(self, dataname, channel, depth, acknowledge_data_loss=acknowledge_data_loss)
+    def accept_market_stream_resync(
+        self, dataname, channel="tick", depth=None, *, acknowledge_data_loss
+    ):
+        return _market.accept_market_stream_resync(
+            self, dataname, channel, depth, acknowledge_data_loss=acknowledge_data_loss
+        )
 
     def poll_execution_maintenance(self):
         return _delivery.poll_execution_maintenance(self)
@@ -531,13 +571,19 @@ class BaseBtApiStore(LiveStoreBase):
         return _delivery._clear_sdk_updates(self, reason)
 
     def _enqueue_sdk_command(self, command, *, priority_name, emit_event=True):
-        return _execution._enqueue_sdk_command(self, command, priority_name=priority_name, emit_event=emit_event)
+        return _execution._enqueue_sdk_command(
+            self, command, priority_name=priority_name, emit_event=emit_event
+        )
 
     def _is_sdk_market_data_only(self):
         return _execution._is_sdk_market_data_only(self)
 
-    def _reject_market_data_only_command(self, operation, *, bt_order_ref=None, client_order_id=None):
-        return _execution._reject_market_data_only_command(self, operation, bt_order_ref=bt_order_ref, client_order_id=client_order_id)
+    def _reject_market_data_only_command(
+        self, operation, *, bt_order_ref=None, client_order_id=None
+    ):
+        return _execution._reject_market_data_only_command(
+            self, operation, bt_order_ref=bt_order_ref, client_order_id=client_order_id
+        )
 
     def record_market_data_only_broker_rejection(self, operation):
         return _execution.record_market_data_only_broker_rejection(self, operation)
@@ -552,7 +598,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _execution._invoke_sdk_command(self, operation, command)
 
     def subscribe_account_positions(self, account_ref, *, baseline_interval_seconds=10.0):
-        return _account_reads.subscribe_account_positions(self, account_ref, baseline_interval_seconds=baseline_interval_seconds)
+        return _account_reads.subscribe_account_positions(
+            self, account_ref, baseline_interval_seconds=baseline_interval_seconds
+        )
 
     def position_stream_cut_capability(self, account_ref):
         return _account_reads.position_stream_cut_capability(self, account_ref)
@@ -572,10 +620,14 @@ class BaseBtApiStore(LiveStoreBase):
         return _execution._sdk_identity_expectations(self)
 
     def _capture_sdk_identity_binding(self, api, expectations, *, stream_generation):
-        return _execution._capture_sdk_identity_binding(self, api, expectations, stream_generation=stream_generation)
+        return _execution._capture_sdk_identity_binding(
+            self, api, expectations, stream_generation=stream_generation
+        )
 
     def _validate_sdk_identity_binding(self, api, binding, expectations, *, stream_generation):
-        return _execution._validate_sdk_identity_binding(self, api, binding, expectations, stream_generation=stream_generation)
+        return _execution._validate_sdk_identity_binding(
+            self, api, binding, expectations, stream_generation=stream_generation
+        )
 
     def prepare_order_correlation(self, order):
         return _execution.prepare_order_correlation(self, order)
@@ -587,7 +639,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _execution.verify_cancel_response(self, correlation, response)
 
     def _verify_correlated_response(self, correlation, response, expected_operation):
-        return _execution._verify_correlated_response(self, correlation, response, expected_operation)
+        return _execution._verify_correlated_response(
+            self, correlation, response, expected_operation
+        )
 
     def _validate_order_response_route(self):
         return _execution._validate_order_response_route(self)
@@ -652,14 +706,39 @@ class BaseBtApiStore(LiveStoreBase):
     def set_history(self, dataname, bars):
         return _delivery.set_history(self, dataname, bars)
 
-    def emit_runtime_event(self, event_type, *, level='INFO', status='', details=None, order_ref=None, error_code='', error_msg='', **extra):
-        return _execution.emit_runtime_event(self, event_type, level=level, status=status, details=details, order_ref=order_ref, error_code=error_code, error_msg=error_msg, **extra)
+    def emit_runtime_event(
+        self,
+        event_type,
+        *,
+        level="INFO",
+        status="",
+        details=None,
+        order_ref=None,
+        error_code="",
+        error_msg="",
+        **extra,
+    ):
+        return _execution.emit_runtime_event(
+            self,
+            event_type,
+            level=level,
+            status=status,
+            details=details,
+            order_ref=order_ref,
+            error_code=error_code,
+            error_msg=error_msg,
+            **extra,
+        )
 
     def _facade_exchange_names(self, api):
         return _execution._facade_exchange_names(self, api)
 
-    def _assert_write_route_identity(self, *, require_live_route=False, expected_api=_WRITE_ROUTE_API_UNSET):
-        return _execution._assert_write_route_identity(self, require_live_route=require_live_route, expected_api=expected_api)
+    def _assert_write_route_identity(
+        self, *, require_live_route=False, expected_api=_WRITE_ROUTE_API_UNSET
+    ):
+        return _execution._assert_write_route_identity(
+            self, require_live_route=require_live_route, expected_api=expected_api
+        )
 
     def get_contract_metadata(self, dataname=None):
         return _metadata.get_contract_metadata(self, dataname)
@@ -686,10 +765,16 @@ class BaseBtApiStore(LiveStoreBase):
         return _metadata._validate_funding_snapshot_contract(self, snapshot, now_epoch, key)
 
     def _assert_sdk_api_lanes_quiescent(self, expected_api, *, allow_store_stopping=False):
-        return _execution._assert_sdk_api_lanes_quiescent(self, expected_api, allow_store_stopping=allow_store_stopping)
+        return _execution._assert_sdk_api_lanes_quiescent(
+            self, expected_api, allow_store_stopping=allow_store_stopping
+        )
 
-    def _close_stale_api_after_funding_timeout(self, stale_api, *, allow_store_stopping=False, timeout=None):
-        return _metadata._close_stale_api_after_funding_timeout(self, stale_api, allow_store_stopping=allow_store_stopping, timeout=timeout)
+    def _close_stale_api_after_funding_timeout(
+        self, stale_api, *, allow_store_stopping=False, timeout=None
+    ):
+        return _metadata._close_stale_api_after_funding_timeout(
+            self, stale_api, allow_store_stopping=allow_store_stopping, timeout=timeout
+        )
 
     def _read_funding_snapshot(self, dataname):
         return _metadata._read_funding_snapshot(self, dataname)
@@ -704,7 +789,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _metadata.wait_for_funding_refreshes(self, timeout)
 
     def get_cached_funding_snapshot(self, dataname, *, max_age_seconds=None, request_refresh=True):
-        return _metadata.get_cached_funding_snapshot(self, dataname, max_age_seconds=max_age_seconds, request_refresh=request_refresh)
+        return _metadata.get_cached_funding_snapshot(
+            self, dataname, max_age_seconds=max_age_seconds, request_refresh=request_refresh
+        )
 
     def get_funding_refresh_health(self, dataname=None):
         return _metadata.get_funding_refresh_health(self, dataname)
@@ -730,11 +817,30 @@ class BaseBtApiStore(LiveStoreBase):
     def get_environment_info(self, dataname):
         return _metadata.get_environment_info(self, dataname)
 
-    def get_trading_readiness(self, dataname, quantity_native, *, margin_mode='cross', expected_position_mode=None, account_id=None):
-        return _metadata.get_trading_readiness(self, dataname, quantity_native, margin_mode=margin_mode, expected_position_mode=expected_position_mode, account_id=account_id)
+    def get_trading_readiness(
+        self,
+        dataname,
+        quantity_native,
+        *,
+        margin_mode="cross",
+        expected_position_mode=None,
+        account_id=None,
+    ):
+        return _metadata.get_trading_readiness(
+            self,
+            dataname,
+            quantity_native,
+            margin_mode=margin_mode,
+            expected_position_mode=expected_position_mode,
+            account_id=account_id,
+        )
 
-    def get_order_readiness(self, dataname, quantity_native, *, margin_mode='cross', position_mode=None):
-        return _metadata.get_order_readiness(self, dataname, quantity_native, margin_mode=margin_mode, position_mode=position_mode)
+    def get_order_readiness(
+        self, dataname, quantity_native, *, margin_mode="cross", position_mode=None
+    ):
+        return _metadata.get_order_readiness(
+            self, dataname, quantity_native, margin_mode=margin_mode, position_mode=position_mode
+        )
 
     def _resolve_sdk_route_name(self, api, exchange_name):
         return _metadata._resolve_sdk_route_name(self, api, exchange_name)
@@ -742,8 +848,18 @@ class BaseBtApiStore(LiveStoreBase):
     def query_facade(self, exchange_name):
         return _metadata.query_facade(self, exchange_name)
 
-    def get_futures_contracts(self, route, exchange_id, product_id, *, environment, allow_reference=False, **limits):
-        return _metadata.get_futures_contracts(self, route, exchange_id, product_id, environment=environment, allow_reference=allow_reference, **limits)
+    def get_futures_contracts(
+        self, route, exchange_id, product_id, *, environment, allow_reference=False, **limits
+    ):
+        return _metadata.get_futures_contracts(
+            self,
+            route,
+            exchange_id,
+            product_id,
+            environment=environment,
+            allow_reference=allow_reference,
+            **limits,
+        )
 
     def _install_package_calendar_seed(self, config_file):
         return _calendar._install_package_calendar_seed(self, config_file)
@@ -754,17 +870,80 @@ class BaseBtApiStore(LiveStoreBase):
     def trading_calendar_status(self, exchange_name=None):
         return _calendar.trading_calendar_status(self, exchange_name)
 
-    def trading_calendar_query(self, route, *, venue, kind, product, contract, trading_day, mode=None):
-        return _calendar.trading_calendar_query(self, route, venue=venue, kind=kind, product=product, contract=contract, trading_day=trading_day, mode=mode)
+    def trading_calendar_query(
+        self, route, *, venue, kind, product, contract, trading_day, mode=None
+    ):
+        return _calendar.trading_calendar_query(
+            self,
+            route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            trading_day=trading_day,
+            mode=mode,
+        )
 
-    def _gateway_trading_calendar_query(self, route, *, venue, kind, product, contract, trading_day):
-        return _calendar._gateway_trading_calendar_query(self, route, venue=venue, kind=kind, product=product, contract=contract, trading_day=trading_day)
+    def trading_calendar_range_query(
+        self,
+        route,
+        *,
+        venue,
+        kind,
+        product,
+        contract,
+        start_utc,
+        end_utc,
+        closure,
+        policy,
+        mode=None,
+    ):
+        return _calendar.trading_calendar_range_query(
+            self,
+            route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            start_utc=start_utc,
+            end_utc=end_utc,
+            closure=closure,
+            policy=policy,
+            mode=mode,
+        )
 
-    def trading_calendar_windows(self, route, *, venue, kind, product, contract, start_utc, end_utc, mode=None):
-        return _calendar.trading_calendar_windows(self, route, venue=venue, kind=kind, product=product, contract=contract, start_utc=start_utc, end_utc=end_utc, mode=mode)
+    def _gateway_trading_calendar_query(
+        self, route, *, venue, kind, product, contract, trading_day
+    ):
+        return _calendar._gateway_trading_calendar_query(
+            self,
+            route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            trading_day=trading_day,
+        )
+
+    def trading_calendar_windows(
+        self, route, *, venue, kind, product, contract, start_utc, end_utc, mode=None
+    ):
+        return _calendar.trading_calendar_windows(
+            self,
+            route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            contract=contract,
+            start_utc=start_utc,
+            end_utc=end_utc,
+            mode=mode,
+        )
 
     def gateway_instrument_status(self, route, instrument, *, timeout_seconds=5.0):
-        return _calendar.gateway_instrument_status(self, route, instrument, timeout_seconds=timeout_seconds)
+        return _calendar.gateway_instrument_status(
+            self, route, instrument, timeout_seconds=timeout_seconds
+        )
 
     def configure_instrument_status_port(self, port):
         return _calendar.configure_instrument_status_port(self, port)
@@ -775,8 +954,35 @@ class BaseBtApiStore(LiveStoreBase):
     def _attach_configured_instrument_status_ports(self, api):
         return _calendar._attach_configured_instrument_status_ports(self, api)
 
-    def instrument_status(self, route, *, venue, kind, product, instrument, trading_day, session_generation, window_id=None, at=None, observation=None, apply_result=None):
-        return _calendar.instrument_status(self, route, venue=venue, kind=kind, product=product, instrument=instrument, trading_day=trading_day, session_generation=session_generation, window_id=window_id, at=at, observation=observation, apply_result=apply_result)
+    def instrument_status(
+        self,
+        route,
+        *,
+        venue,
+        kind,
+        product,
+        instrument,
+        trading_day,
+        session_generation,
+        window_id=None,
+        at=None,
+        observation=None,
+        apply_result=None,
+    ):
+        return _calendar.instrument_status(
+            self,
+            route,
+            venue=venue,
+            kind=kind,
+            product=product,
+            instrument=instrument,
+            trading_day=trading_day,
+            session_generation=session_generation,
+            window_id=window_id,
+            at=at,
+            observation=observation,
+            apply_result=apply_result,
+        )
 
     def order_capacity_facts(self, exchange_name=None):
         return _calendar.order_capacity_facts(self, exchange_name)
@@ -785,7 +991,12 @@ class BaseBtApiStore(LiveStoreBase):
         return _calendar.get_market_instrument_key(self, dataname)
 
     def evaluate_order_rules(self, order, *, market_instrument_key=None, current_position=None):
-        return _risk.evaluate_order_rules(self, order, market_instrument_key=market_instrument_key, current_position=current_position)
+        return _risk.evaluate_order_rules(
+            self,
+            order,
+            market_instrument_key=market_instrument_key,
+            current_position=current_position,
+        )
 
     def verify_order_rules(self, order, decision):
         return _risk.verify_order_rules(self, order, decision)
@@ -873,7 +1084,9 @@ class BaseBtApiStore(LiveStoreBase):
         return _account_reads.get_symbol_routes(self)
 
     def _sdk_order_request(self, venue, payload, *, correlation, framework_order=None):
-        return _delivery._sdk_order_request(self, venue, payload, correlation=correlation, framework_order=framework_order)
+        return _delivery._sdk_order_request(
+            self, venue, payload, correlation=correlation, framework_order=framework_order
+        )
 
     def _sdk_broker_event(self, venue, event):
         return _delivery._sdk_broker_event(self, venue, event)
@@ -897,8 +1110,25 @@ class BaseBtApiStore(LiveStoreBase):
     def _mark_feed_inflight(self, event):
         return _delivery._mark_feed_inflight(self, event)
 
-    def _record_market_drop(self, event, reason, *, safety_impact='stream_marked_stale', mark_stale=True, symbol=None, kind=None):
-        return _delivery._record_market_drop(self, event, reason, safety_impact=safety_impact, mark_stale=mark_stale, symbol=symbol, kind=kind)
+    def _record_market_drop(
+        self,
+        event,
+        reason,
+        *,
+        safety_impact="stream_marked_stale",
+        mark_stale=True,
+        symbol=None,
+        kind=None,
+    ):
+        return _delivery._record_market_drop(
+            self,
+            event,
+            reason,
+            safety_impact=safety_impact,
+            mark_stale=mark_stale,
+            symbol=symbol,
+            kind=kind,
+        )
 
     def _mark_live_bar_queue_stale(self, symbol, reason):
         return _delivery._mark_live_bar_queue_stale(self, symbol, reason)
@@ -920,6 +1150,10 @@ class BaseBtApiStore(LiveStoreBase):
 
     def mark_feed_dropped(self, event, reason):
         return _delivery.mark_feed_dropped(self, event, reason)
+
+    def _mark_feed_dropped_preserving_health(self, event, reason):
+        """Account for an older rejected bar without undoing newer recovery."""
+        return _delivery.mark_feed_dropped(self, event, reason, mark_stale=False)
 
     def mark_strategy_delivered(self, event):
         return _delivery.mark_strategy_delivered(self, event)
@@ -1013,70 +1247,74 @@ class BaseBtApiStore(LiveStoreBase):
 
     @property
     def managed_execution_active(self):
-        return _managed_bridge.managed_execution_active()
+        return _managed_bridge.managed_execution_active(self)
 
     @property
     def service_execution_group_active(self):
-        return _managed_bridge.service_execution_group_active()
+        return _managed_bridge.service_execution_group_active(self)
 
     def attach_service_execution_group_adapter(self, adapter):
-        return _managed_bridge.attach_service_execution_group_adapter(adapter)
+        return _managed_bridge.attach_service_execution_group_adapter(self, adapter)
 
     def bind_strategy_execution_group(self, strategy, broker):
-        return _managed_bridge.bind_strategy_execution_group(strategy, broker)
+        return _managed_bridge.bind_strategy_execution_group(self, strategy, broker)
 
     def submit_group_order(self, strategy, broker, intent):
-        return _managed_bridge.submit_group_order(strategy, broker, intent)
+        return _managed_bridge.submit_group_order(self, strategy, broker, intent)
 
     def query_group_order(self, strategy, broker, group_id):
-        return _managed_bridge.query_group_order(strategy, broker, group_id)
+        return _managed_bridge.query_group_order(self, strategy, broker, group_id)
 
     def submit_group_roll_exit(self, strategy, broker, group_id, source_leg_id, limit_price):
-        return _managed_bridge.submit_group_roll_exit(strategy, broker, group_id, source_leg_id, limit_price)
+        return _managed_bridge.submit_group_roll_exit(
+            self, strategy, broker, group_id, source_leg_id, limit_price
+        )
 
     def query_group_roll_exit(self, strategy, broker, action_id):
-        return _managed_bridge.query_group_roll_exit(strategy, broker, action_id)
+        return _managed_bridge.query_group_roll_exit(self, strategy, broker, action_id)
 
     def recover_group_order(self, strategy, broker, group_id, cursor=None, *, limit=32):
-        return _managed_bridge.recover_group_order(strategy, broker, group_id, cursor, limit=limit)
+        return _managed_bridge.recover_group_order(
+            self, strategy, broker, group_id, cursor, limit=limit
+        )
 
     def read_group_residuals(self, strategy, broker, cursor=None, *, limit=32):
-        return _managed_bridge.read_group_residuals(strategy, broker, cursor, limit=limit)
+        return _managed_bridge.read_group_residuals(self, strategy, broker, cursor, limit=limit)
 
     def attach_managed_execution_adapter(self, adapter):
-        return _managed_bridge.attach_managed_execution_adapter(adapter)
+        return _managed_bridge.attach_managed_execution_adapter(self, adapter)
 
     def get_strategy_allocation(self, strategy_id):
-        return _managed_bridge.get_strategy_allocation(strategy_id)
+        return _managed_bridge.get_strategy_allocation(self, strategy_id)
 
     def validate_managed_framework_projection(self, response, order):
-        return _managed_bridge.validate_managed_framework_projection(response, order)
+        return _managed_bridge.validate_managed_framework_projection(self, response, order)
 
     def complete_managed_framework_projection(self, response, order):
-        return _managed_bridge.complete_managed_framework_projection(response, order)
+        return _managed_bridge.complete_managed_framework_projection(self, response, order)
 
     def fail_managed_framework_projection(self, response, reason):
-        return _managed_bridge.fail_managed_framework_projection(response, reason)
+        return _managed_bridge.fail_managed_framework_projection(self, response, reason)
 
     @property
     def managed_provider_projection_enabled(self):
-        return _managed_bridge.managed_provider_projection_enabled()
+        return _managed_bridge.managed_provider_projection_enabled(self)
 
     @property
     def managed_provider_projection_blocked(self):
-        return _managed_bridge.managed_provider_projection_blocked()
+        return _managed_bridge.managed_provider_projection_blocked(self)
 
     def prepare_managed_provider_projection(self, update, order):
-        return _managed_bridge.prepare_managed_provider_projection(update, order)
+        return _managed_bridge.prepare_managed_provider_projection(self, update, order)
 
     def validate_managed_provider_projection(self, update, order):
-        return _managed_bridge.validate_managed_provider_projection(update, order)
+        return _managed_bridge.validate_managed_provider_projection(self, update, order)
 
     def complete_managed_provider_projection(self, update, order):
-        return _managed_bridge.complete_managed_provider_projection(update, order)
+        return _managed_bridge.complete_managed_provider_projection(self, update, order)
 
     def fail_managed_provider_projection(self, update, reason):
-        return _managed_bridge.fail_managed_provider_projection(update, reason)
+        return _managed_bridge.fail_managed_provider_projection(self, update, reason)
 
     @staticmethod
     def _incomplete_reconciliation_snapshot(reason):
@@ -1096,10 +1334,35 @@ class BaseBtApiStore(LiveStoreBase):
         return _reconciliation_bridge._reconciliation_facade(self, api, route)
 
     def _prepare_reconciliation_handle(self, facade, *, correlation=None):
-        return _reconciliation_bridge._prepare_reconciliation_handle(self, facade, correlation=correlation)
+        return _reconciliation_bridge._prepare_reconciliation_handle(
+            self, facade, correlation=correlation
+        )
 
-    def _queue_reconciliation_command(self, operation, *, api, route, facade, handle, timeout, local_ref=None, client_order_id=None, correlation=None):
-        return _reconciliation_bridge._queue_reconciliation_command(self, operation, api=api, route=route, facade=facade, handle=handle, timeout=timeout, local_ref=local_ref, client_order_id=client_order_id, correlation=correlation)
+    def _queue_reconciliation_command(
+        self,
+        operation,
+        *,
+        api,
+        route,
+        facade,
+        handle,
+        timeout,
+        local_ref=None,
+        client_order_id=None,
+        correlation=None,
+    ):
+        return _reconciliation_bridge._queue_reconciliation_command(
+            self,
+            operation,
+            api=api,
+            route=route,
+            facade=facade,
+            handle=handle,
+            timeout=timeout,
+            local_ref=local_ref,
+            client_order_id=client_order_id,
+            correlation=correlation,
+        )
 
     def enqueue_order_reconciliation(self, local_ref, *, timeout=5.0):
         return _reconciliation_bridge.enqueue_order_reconciliation(self, local_ref, timeout=timeout)
@@ -1117,7 +1380,36 @@ class BaseBtApiStore(LiveStoreBase):
         return _reconciliation_bridge._invoke_sdk_reconciliation(self, command)
 
     def _project_reconciliation_result_async(self, api, route, facade, handle, result, *, command):
-        return _reconciliation_bridge._project_reconciliation_result_async(self, api, route, facade, handle, result, command=command)
+        return _reconciliation_bridge._project_reconciliation_result_async(
+            self, api, route, facade, handle, result, command=command
+        )
 
-    def _project_reconciliation_result(self, api, route, facade, handle, result, *, verified=None, retain_for_apply=False, order_specific=False, retain_for_order=False, order_local_ref=None, expected_correlation=None):
-        return _reconciliation_bridge._project_reconciliation_result(self, api, route, facade, handle, result, verified=verified, retain_for_apply=retain_for_apply, order_specific=order_specific, retain_for_order=retain_for_order, order_local_ref=order_local_ref, expected_correlation=expected_correlation)
+    def _project_reconciliation_result(
+        self,
+        api,
+        route,
+        facade,
+        handle,
+        result,
+        *,
+        verified=None,
+        retain_for_apply=False,
+        order_specific=False,
+        retain_for_order=False,
+        order_local_ref=None,
+        expected_correlation=None,
+    ):
+        return _reconciliation_bridge._project_reconciliation_result(
+            self,
+            api,
+            route,
+            facade,
+            handle,
+            result,
+            verified=verified,
+            retain_for_apply=retain_for_apply,
+            order_specific=order_specific,
+            retain_for_order=retain_for_order,
+            order_local_ref=order_local_ref,
+            expected_correlation=expected_correlation,
+        )

@@ -3,6 +3,7 @@
 The Store owns attachment and lifecycle; SDK services own provider dispatch,
 durable state and authorization. This bridge starts no service on its own.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -12,7 +13,6 @@ from .managed_execution import ManagedExecutionAdapter, require_managed_executio
 from ...errors import BtApiStoreError
 
 
-@property
 def managed_execution_active(store) -> bool:
     """Return whether this Store has an explicitly attached managed route.
 
@@ -24,7 +24,6 @@ def managed_execution_active(store) -> bool:
     return store._managed_execution_adapter is not None
 
 
-@property
 def service_execution_group_active(store) -> bool:
     """Return whether an explicit Strategy group route is attached."""
 
@@ -178,7 +177,7 @@ def validate_managed_framework_projection(store, response, order) -> bool:
     try:
         return validate(response, order) is True
     except Exception as exc:
-        from .btapistore import _safe_log
+        from ._store_helpers import _safe_log
 
         _safe_log("warning", "btapistore:managed framework projection receipt invalid")
         store.sanitize_exception(exc)
@@ -206,7 +205,6 @@ def fail_managed_framework_projection(store, response, reason) -> None:
             store.sanitize_exception(exc)
 
 
-@property
 def managed_provider_projection_enabled(store) -> bool:
     """True only for a bridge with an explicitly injected source normalizer."""
 
@@ -215,7 +213,6 @@ def managed_provider_projection_enabled(store) -> bool:
     )
 
 
-@property
 def managed_provider_projection_blocked(store) -> bool:
     """Expose only the bridge's process-local fail-closed session latch."""
 
