@@ -682,6 +682,13 @@ class TradeLogger(Observer):
         if not names:
             return set()
         data_datetime = getattr(data, "datetime", None)
+        if data_datetime is None:
+            return set()
+        try:
+            if len(data_datetime) == 0:
+                return set()
+        except TypeError:
+            pass
         converter = getattr(data_datetime, "datetime", None)
         if callable(converter):
             try:

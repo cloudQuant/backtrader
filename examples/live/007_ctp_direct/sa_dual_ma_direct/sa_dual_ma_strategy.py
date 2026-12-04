@@ -92,13 +92,16 @@ class DualMAStrategy(bt.Strategy):
             self.log(f"{tag}order {order.ref} {order.getstatusname()}{waiting}")
             return
         if order.status == order.Partial:
-            self.log(f"order {order.ref} partial {order.executed.size}@{order.executed.price:.2f}")
+            px = f"{order.executed.price:.2f}" if order.executed.price is not None else "N/A"
+            self.log(f"order {order.ref} partial {order.executed.size}@{px}")
             return
         if order.status == order.Completed:
             side = "BUY" if order.isbuy() else "SELL"
+            px = f"{order.executed.price:.2f}" if order.executed.price is not None else "N/A"
+            comm = f"{order.executed.comm:.2f}" if order.executed.comm is not None else "N/A"
             self.log(
-                f"{side} {order.info.get('offset')} EXECUTED: price={order.executed.price:.2f} "
-                f"size={order.executed.size} comm={order.executed.comm:.2f}"
+                f"{side} {order.info.get('offset')} EXECUTED: price={px} "
+                f"size={order.executed.size} comm={comm}"
             )
         else:
             reason = order.info.get("error_code") or ""
