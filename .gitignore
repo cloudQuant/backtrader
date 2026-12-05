@@ -148,6 +148,7 @@ nul
 # JUnit XML, one-shot receipts). It holds hundreds of megabytes of per-run
 # output and must stay out of every commit.
 .codex-tmp/
+.box-agent-scratch/
 .agent/
 .agents/
 .claude/

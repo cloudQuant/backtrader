@@ -133,8 +133,7 @@ bt_api_py 的 SDK 家族职责表（本机为 `/Users/yunjinqi/Documents/new_pro
 
 ## 子代理
 
-用户允许委派时，优先使用 `model="gpt-6.1-terra"`、
-`reasoning_effort="xhigh"`、`fork_turns="none"`，并在任务中提供明确上下文、适用职责资料与写入范围；用户另有指示时从其指示。遵守用户设定的子代理数量上限。主代理模型不因该偏好改变。
+用户允许委派时，优先使用 `model="hy4flash"`（Hy4 flash），不要使用 `deepseek-v4-pro` 作为子代理模型（用户反馈额度消耗过快）；并在任务中提供明确上下文、适用职责资料与写入范围；用户另有指示时从其指示。遵守用户设定的子代理数量上限。主代理模型不因该偏好改变。
 
 ## 开发与验证
 
