@@ -59,18 +59,18 @@ def _sdk_contracts():
     """Load the public SDK contracts only when the optional bridge is enabled."""
 
     try:
-        from bt_api_py.facade_protocol import (
-            FuturesProductKey,
-            MarketInstrumentKey,
-            MarketSessionCalendar,
-            MarketSessionResolution,
-            MarketSessionResolutionStatus,
-            MarketSessionResolver,
-            MarketSessionResolverSelector,
-            MarketSessionSegmentKind,
-            MarketSessionWindow,
-            MarketTickEvent,
-        )
+        import bt_api_py as _sdk
+        from bt_api_base.market_protocol import MarketInstrumentKey
+
+        FuturesProductKey = getattr(_sdk, "FuturesProductKey")
+        MarketSessionCalendar = getattr(_sdk, "MarketSessionCalendar")
+        MarketSessionResolution = getattr(_sdk, "MarketSessionResolution")
+        MarketSessionResolutionStatus = getattr(_sdk, "MarketSessionResolutionStatus")
+        MarketSessionResolver = getattr(_sdk, "MarketSessionResolver")
+        MarketSessionResolverSelector = getattr(_sdk, "MarketSessionResolverSelector")
+        MarketSessionSegmentKind = getattr(_sdk, "MarketSessionSegmentKind")
+        MarketSessionWindow = getattr(_sdk, "MarketSessionWindow")
+        MarketTickEvent = getattr(_sdk, "MarketTickEvent")
     except (ImportError, AttributeError) as exc:
         raise MarketFactorSourceError("MARKET_FACTOR_SOURCE_API_UNAVAILABLE") from exc
     return (

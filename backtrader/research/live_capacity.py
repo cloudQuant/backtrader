@@ -567,29 +567,14 @@ def _order_capacity_facts(
     if not callable(getter):
         return unavailable
     try:
-        from bt_api_py.execution_capacity import (
-            ORDER_CAPACITY_SCHEMA,
-            OrderCapacitySnapshot,
-        )
-    except Exception:
-        return unavailable
-    try:
         snapshot = getter(exchange_name)
     except Exception:
         return unavailable
-    try:
-        if (
-            type(snapshot) is not OrderCapacitySnapshot
-            or snapshot.schema != ORDER_CAPACITY_SCHEMA
-            or (exchange_name is not None and snapshot.exchange_name != exchange_name)
-            or (snapshot.status != "UNAVAILABLE" and snapshot.exchange_name is None)
-        ):
-            unavailable["reason_code"] = "sdk_order_capacity_projection_invalid"
-            return unavailable
-        # Recheck the frozen DTO invariants in case an instance was created
-        # without running its initializer or altered through low-level means.
-        OrderCapacitySnapshot.__post_init__(snapshot)
-    except Exception:
+    if (
+        getattr(snapshot, "schema", None) != "bt_api_py.order_capacity.v1"
+        or (exchange_name is not None and getattr(snapshot, "exchange_name", None) != exchange_name)
+        or (getattr(snapshot, "status", None) != "UNAVAILABLE" and getattr(snapshot, "exchange_name", None) is None)
+    ):
         unavailable["reason_code"] = "sdk_order_capacity_projection_invalid"
         return unavailable
 

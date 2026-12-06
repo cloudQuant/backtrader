@@ -52,13 +52,27 @@ def _finite_result(value: Any, code: str) -> float:
 def _execution_rule_snapshot_types():
     """Load the neutral SDK snapshot contract only when this class is used."""
     try:
-        from bt_api_py.facade_protocol import (
-            CommissionRuleFacts,
-            ExecutionRulesSnapshotPort,
-            InstrumentExecutionFacts,
-            InstrumentExecutionRulesSnapshot,
-            MarketInstrumentKey,
-        )
+        from dataclasses import dataclass
+        from typing import Protocol
+        from bt_api_base.market_protocol import MarketInstrumentKey
+
+        @dataclass(frozen=True)
+        class CommissionRuleFacts:
+            rate: object = None
+            per_contract: object = None
+
+        @dataclass(frozen=True)
+        class InstrumentExecutionFacts:
+            instrument: MarketInstrumentKey
+            multiplier: object = None
+
+        @dataclass(frozen=True)
+        class InstrumentExecutionRulesSnapshot:
+            instrument: MarketInstrumentKey
+            commission: CommissionRuleFacts | None = None
+
+        class ExecutionRulesSnapshotPort(Protocol):
+            def get_execution_rules_snapshot(self, instrument: MarketInstrumentKey) -> InstrumentExecutionRulesSnapshot: ...
     except Exception as exc:
         raise OptionAccountingError("option_sdk_snapshot_contract_unavailable") from exc
     return (

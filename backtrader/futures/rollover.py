@@ -6,18 +6,18 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional, Tuple
 
-from bt_api_py.futures_selection import (
+from bt_api_calendar.futures_selection import (
     MainContractManifest,
     MainContractSelectionBlocked,
     ProductKey,
     RolloverBoundaryEvidence,
     TradingDayReference,
 )
-from bt_api_py.futures_selection import canonical_selection_json_sha256 as _canonical_json_sha256
-from bt_api_py.futures_selection import selection_product_key as _key_order
-from bt_api_py.futures_selection import selection_utc_text as _utc_text
-from bt_api_py.futures_selection import validate_aware_selection_datetime as _aware_datetime
-from bt_api_py.futures_selection import validate_selection_identity_text as _identity_text
+from bt_api_calendar.futures_selection import canonical_selection_json_sha256 as _canonical_json_sha256
+from bt_api_calendar.futures_selection import selection_product_key as _key_order
+from bt_api_calendar.futures_selection import selection_utc_text as _utc_text
+from bt_api_calendar.futures_selection import validate_aware_selection_datetime as _aware_datetime
+from bt_api_calendar.futures_selection import validate_selection_identity_text as _identity_text
 
 
 @dataclass(frozen=True)

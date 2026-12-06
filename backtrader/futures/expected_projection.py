@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Mapping
 
-from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
+from bt_api_calendar.futures_selection import ExchangeTradingCalendar, ProductKey
 
 from .calendar import (
     ExchangeSessionCalendar,
@@ -90,7 +90,7 @@ def build_expected_daytime_calendars(
     """Project an SDK-issued complete calendar snapshot into generic BT DTOs."""
 
     try:
-        from bt_api_py.futures_expected_calendar_contracts import (
+        from bt_api_calendar.futures_expected_calendar_contracts import (
             FuturesExpectedCalendarSnapshot,
         )
     except Exception:

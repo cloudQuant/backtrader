@@ -6,7 +6,7 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping, Optional, Sequence, Tuple
 
-from bt_api_py.futures_selection import (
+from bt_api_calendar.futures_selection import (
     ExchangeTradingCalendar,
     ExchangeTradingDay,
     FuturesContractRecord,

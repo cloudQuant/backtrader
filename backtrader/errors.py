@@ -439,10 +439,10 @@ class LegacyGatewayMigrationRequiredError(BtApiStoreError):
         self.target = str(target)
         super().__init__(
             f"BtApiStore legacy entry point {self.target!r} is retired "
-            f"({self.code}); use bt_api_py.service_runtime.ServiceClientRuntime with a typed "
+            f"({self.code}); use an authenticated session runtime with a typed "
             "ServiceMarketClient, ServiceAccountClient, or ServiceExecutionClient. "
             "For managed Backtrader execution, configure "
-            "bt_api_runtime.backtrader_sessions.execution.ServiceExecutionSession(...) "
+            "a bound ServiceExecutionSessionPort "
             "and then call .run(cerebro). "
             "Keep a matching historical release when no service binding exists."
         )

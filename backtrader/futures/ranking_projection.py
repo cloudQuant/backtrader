@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from types import SimpleNamespace
 from typing import Any, Iterable, Optional, Tuple
 
-from bt_api_py.futures_selection import (
+from bt_api_calendar.futures_selection import (
     FuturesContractRecord,
     MainContractRankingSnapshot,
     ProductKey,
@@ -156,7 +156,7 @@ def aggregate_eod_ranking_snapshot(
     """
 
     try:
-        from bt_api_py.futures_contracts import (
+        from bt_api_calendar.futures_contracts import (
             FuturesAssetType,
             FuturesCatalogDisposition,
             FuturesContractKind,
@@ -165,12 +165,12 @@ def aggregate_eod_ranking_snapshot(
             FuturesVolumeSemantics,
             QuerySnapshotLease,
         )
-        from bt_api_py.futures_eod_projection import (
+        from bt_api_calendar.futures_eod_projection import (
             eod_snapshot_manifest_digest,
             validate_eod_market_binding,
             validate_eod_snapshot_lease,
         )
-        from bt_api_py.futures_market_facade import (
+        from bt_api_calendar.futures_market_facade import (
             FuturesMarketSnapshot,
             FuturesMarketSnapshotFacade,
         )

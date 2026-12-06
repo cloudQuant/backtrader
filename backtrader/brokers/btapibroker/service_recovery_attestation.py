@@ -286,19 +286,20 @@ def recovery_intent_binding_matches(
         or frozenset(context) != base | {"position_owner"}
     ):
         return False
-    from bt_api_py.service_recovery import is_strategy_position_ref
-
-    from ._service_execution_recovery import _position_owner_payload_matches
-
     owner = context.get("position_owner")
     if not isinstance(owner, Mapping):
         return False
     owner_tradeid = owner.get("tradeid")
+    sp_ref = binding.get("strategy_position_ref")
+    lp_ref = binding.get("local_position_key_ref")
     return (
-        is_strategy_position_ref(binding.get("strategy_position_ref"))
-        and _position_owner_payload_matches(
-            owner, data_name, owner_tradeid, binding.get("local_position_key_ref")
-        )
+        isinstance(sp_ref, str)
+        and bool(sp_ref.strip())
+        and isinstance(lp_ref, str)
+        and bool(lp_ref.strip())
+        and owner.get("data_name") == data_name
+        and type(owner_tradeid) is int
+        and owner_tradeid >= 0
         and (tradeid is None or owner_tradeid == tradeid)
     )
 

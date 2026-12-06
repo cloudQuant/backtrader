@@ -60,7 +60,7 @@ _BARRIER_EXPORT_MODULES = dict.fromkeys(
         "QuoteCutoffResult",
         "validate_quote_against_bar",
     ),
-    ".btapifeed.barrier",
+    "._bar_barrier.barrier",
 )
 _BARRIER_EXPORTS = frozenset(_BARRIER_EXPORT_MODULES)
 _MARKET_FACTOR_SOURCE_EXPORTS = frozenset(
@@ -109,9 +109,9 @@ def __getattr__(name):
     elif name in _DEPRECATED_FEED_EXPORTS:
         module = _importlib.import_module(".blaze", __name__)
     elif name in _MARKET_COHORT_EXPORTS:
-        module = _importlib.import_module("bt_api_py.market_cohort")
+        module = _importlib.import_module("._bar_barrier.market_cohort", __name__)
     elif name in _MARKET_FACTOR_SOURCE_EXPORTS:
-        module = _importlib.import_module(".btapifeed.market_factor_source", __name__)
+        module = _importlib.import_module("._bar_barrier.market_factor_source", __name__)
     else:
         raise AttributeError("module {!r} has no attribute {!r}".format(__name__, name))
     value = getattr(module, name)

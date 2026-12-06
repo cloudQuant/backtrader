@@ -1,31 +1,22 @@
-"""Public BtApi Store facade.
+"""Primary ``BtApiStore`` entry point and typed exceptions (I16-S08)."""
 
-The former monolithic implementation has been split into function modules;
-``BtApiStore`` remains the common type used by existing composition callers.
-"""
+from __future__ import annotations
 
 from ...errors import (
     BtApiMissingDependencyError,
     BtApiProviderNotImplementedError,
     BtApiStoreError,
-    LegacyGatewayMigrationRequiredError,
-    LiveCompositionError,
 )
 from .base_btapi_store import BaseBtApiStore
 
 
-# The concrete implementation is exposed by the package after Base is loaded.
-# This alias is deliberately only a type-level public name, not a second class.
 class BtApiStore(BaseBtApiStore):
-    """Compatibility type shell; production uses the explicit mode subclasses."""
+    """Unified isomorphic store supporting both Direct (`BtApi`) and Gateway (`GatewayTradingSession`)."""
 
 
 __all__ = [
-    "BaseBtApiStore",
-    "BtApiStore",
-    "BtApiStoreError",
     "BtApiMissingDependencyError",
     "BtApiProviderNotImplementedError",
-    "LegacyGatewayMigrationRequiredError",
-    "LiveCompositionError",
+    "BtApiStore",
+    "BtApiStoreError",
 ]

@@ -13,7 +13,7 @@ from typing import List as _List
 from typing import Mapping, Optional, Sequence, Tuple, Union
 from typing import cast as _cast
 
-from bt_api_py.futures_selection import ProductKey
+from bt_api_calendar.futures_selection import ProductKey
 
 from .calendar import (
     _MAX_TARGET_PRODUCTS,

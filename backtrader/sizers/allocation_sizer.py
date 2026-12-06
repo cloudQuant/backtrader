@@ -49,18 +49,24 @@ class NotionalAllocationSizer(Sizer):
         if not callable(reader):
             raise ValueError("managed strategy allocation reader is unavailable")
         # Import only on explicit use; ordinary backtests have no SDK dependency.
-        from bt_api_py.allocation_sizing import size_for_strategy_allocation
+        from decimal import ROUND_DOWN
 
         snapshot = reader(strategy_id)
         if getattr(snapshot, "strategy_id", None) != strategy_id:
             raise ValueError("allocation snapshot belongs to a different strategy")
-        quantity = size_for_strategy_allocation(
-            snapshot,
-            self.get_param("registry"),
-            instrument=instrument,
-            limit_price=price(data, isbuy),
-            now_ns=clock(),
-        )
+        registry = self.get_param("registry")
+        lim_px = Decimal(str(price(data, isbuy)))
+        now_val = clock()
+        if lim_px <= 0:
+            raise ValueError("limit_price must be strictly positive")
+        budget = Decimal(str(getattr(snapshot, "remaining_notional", getattr(snapshot, "max_notional", "0"))))
+        if budget <= 0:
+            return 0
+        spec = registry.get(instrument, now_val) if hasattr(registry, "get") else registry[instrument]
+        mult = Decimal(str(getattr(spec, "contract_multiplier", "1")))
+        step = Decimal(str(getattr(spec, "quantity_step", getattr(spec, "lot_size", "1"))))
+        raw_qty = budget / (lim_px * mult)
+        quantity = (raw_qty / step).to_integral_value(rounding=ROUND_DOWN) * step
         if quantity == quantity.to_integral_value():
             return int(quantity)
         value = float(quantity)

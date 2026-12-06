@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, List, Mapping, Optional, Sequence, Tuple, Union, cast
 from urllib.parse import urlparse
 
-from bt_api_py.futures_selection import ExchangeTradingCalendar, ProductKey
+from bt_api_calendar.futures_selection import ExchangeTradingCalendar, ProductKey
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 

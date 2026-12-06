@@ -1,6 +1,6 @@
 """Futures strategy decisions, models, and Backtrader projections."""
 
-from bt_api_py.futures_selection import (
+from bt_api_calendar.futures_selection import (
     DEFAULT_MAIN_CONTRACT_POLICY,
     EXCLUSION_REASON_NO_LISTED_CONTRACTS,
     FUTURES_MARKET_SNAPSHOT_EQUAL_WEIGHT_POLICY,
