@@ -106,10 +106,10 @@ setup(
         # (DirectBtApiStore/Feed/Broker, GatewayBtApiStore/Feed/Broker, btapi_composition)
         # use the unified bt_api_py facade. Iteration-77 live strategy state
         # additionally requires Runtime; core/backtest installations do not.
-        "live": ["cryptography>=3.4", "bt_api_base>=0.16.0.dev0,<2.0.0", "bt_api_py>=0.16.0.dev0,<2.0.0", "bt_api_gateway>=0.16.0.dev0,<2.0.0", "bt-api-run-contracts>=0.3.0,<2.0.0", "bt-api-calendar>=0.1.0,<2.0.0"],
+        "live": ["cryptography>=3.4", "bt_api_base>=1.0.0,<2.0.0", "bt_api_py>=1.0.0,<2.0.0", "bt_api_gateway>=1.0.0,<2.0.0", "bt-api-run-contracts>=1.0.0,<2.0.0", "bt-api-calendar>=1.0.0,<2.0.0"],
         # Optional durable execution primitives used by the strategy-aware
         # journal.  Direct CTP does not need this extra.
-        "execution": ["bt_api_py>=0.16.0.dev0,<2.0.0", "bt_api_execution>=0.2.0,<2.0.0"],
+        "execution": ["bt_api_py>=1.0.0,<2.0.0", "bt_api_execution>=1.0.0,<2.0.0"],
     },  # List of project dependencies
     python_requires=">=3.11",
     classifiers=[

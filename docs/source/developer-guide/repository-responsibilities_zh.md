@@ -1,5 +1,7 @@
 ﻿# 仓库目录与文件职责规范
 
+> 2026-12-06 迭代 16（v2.0）Python 五层无环重构定型：本仓（分发名 `back-trader-python`）位于 L4，对 `bt_api_runtime` 静态与运行期导入清零（通用策略状态持久化下沉至 `bt_api_base.persistence.strategy_state`，期货日历与主力筛选迁入 `bt_api_calendar`）；实盘桥接收敛为正交双轴 `runtime_mode`（`backtest | replay | shadow | paper | live`）× `session_transport`（`direct | gateway`）共 21 个同构模块（单文件 `< 800` 行，总计 `< 15,000` 行），统一消费 `bt_api_base.contracts.UnifiedTradingSessionProtocol`（直连 `BtApi` 或网关 `GatewayTradingSession`），保留 `getposition`（账户总仓）与 `get_strategy_position`（策略归属仓）双语义。下方早期日期条目作为历史演进记录保留。
+
 > 2026-11-30 Python 支持范围更新：本仓当前开发版本及后续版本最低要求 **Python 3.11**，不再支持 3.8–3.10；安装元数据、工具目标与 CI 已同步。历史版本及冻结验收记录保留当时环境，不代表当前支持范围。
 
 > 2026-11-30 最新实施授权：普通回测取消策略目录持久状态；`_strategy_state` 唯一实现迁入 Runtime。使用该状态能力的 Direct/Gateway/管理入口显式要求匹配 Runtime，默认回测仍不依赖 Runtime。BT 保留 Order.ref 的同步投影和交易状态适配；具体合同及当前进度见[策略状态迁移 Runtime 方案](../../_internal/opts/requirements/迭代77-实盘代码分层收敛/策略状态迁移Runtime方案.md)。开发及本地验证已完成，Windows/SimNow 未运行；详见[本轮验收](../../_internal/opts/requirements/迭代77-实盘代码分层收敛/策略状态迁移实施与验收-2026-11-30.md)，旧候选证据不自动沿用。

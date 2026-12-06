@@ -28,15 +28,15 @@ plotting = ["plotly", "bokeh", "dash", "pyecharts"]
 cryptohftdata = ["cryptohftdata>=0.4.0,<1.0.0"]
 live = [
     "cryptography>=3.4",
-    "bt_api_base>=0.16.0.dev0,<2.0.0",
-    "bt_api_py>=0.16.0.dev0,<2.0.0",
-    "bt_api_gateway>=0.16.0.dev0,<2.0.0",
-    "bt-api-run-contracts>=0.3.0,<2.0.0",
-    "bt-api-calendar>=0.1.0,<2.0.0",
+    "bt_api_base>=1.0.0,<2.0.0",
+    "bt_api_py>=1.0.0,<2.0.0",
+    "bt_api_gateway>=1.0.0,<2.0.0",
+    "bt-api-run-contracts>=1.0.0,<2.0.0",
+    "bt-api-calendar>=1.0.0,<2.0.0",
 ]
 execution = [
-    "bt_api_py>=0.16.0.dev0,<2.0.0",
-    "bt_api_execution>=0.2.0,<2.0.0",
+    "bt_api_py>=1.0.0,<2.0.0",
+    "bt_api_execution>=1.0.0,<2.0.0",
 ]
 
 [tool.setuptools.dynamic]
