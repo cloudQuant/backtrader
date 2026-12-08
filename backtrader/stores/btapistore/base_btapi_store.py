@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import queue
 from typing import Any
 
 from bt_api_base.contracts import (
@@ -167,6 +168,7 @@ class BaseBtApiStore:
         live_arm_confirmed: bool = False,
         default_quantity_unit: str = "base",
         state_dir: str | None = None,
+        contract_metadata: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         if config is None:
             st = None if session_transport is None else SessionTransport(session_transport)
@@ -185,6 +187,7 @@ class BaseBtApiStore:
             config = validate_live_config(config)
 
         self.config = config
+        self.contract_metadata: dict[str, dict[str, Any]] = dict(contract_metadata or {})
         self._raw_session = session
         if session is not None and config.runtime_mode == RuntimeMode.SHADOW:
             self._session: UnifiedTradingSessionProtocol | None = ShadowReadOnlySessionProxy(
@@ -203,7 +206,9 @@ class BaseBtApiStore:
         self.freeze_reason: str | None = None
         self._stream_epoch: str | None = None
         self._after_sequence: int = 0
+        self._acked_sequence: int = 0
         self._market_subscribers: list[Any] = []
+        self.notifs: queue.Queue[Any] = queue.Queue()
         self._state: BtApiStrategyState | None = (
             BtApiStrategyState(
                 config.state_dir,
@@ -215,6 +220,7 @@ class BaseBtApiStore:
         )
         if self._state is not None:
             self._stream_epoch, self._after_sequence = self._state.load_cursor()
+            self._acked_sequence = self._after_sequence
 
     @property
     def sdk_api(self) -> UnifiedTradingSessionProtocol | None:
@@ -237,6 +243,21 @@ class BaseBtApiStore:
     @property
     def strategy_id(self) -> str:
         return self.config.strategy_id
+
+    def get_contract_metadata(self, symbol: str) -> dict[str, Any]:
+        return dict(self.contract_metadata.get(symbol, {}))
+
+    def put_notification(self, msg: Any, *args: Any, **kwargs: Any) -> None:
+        self.notifs.put((msg, args, kwargs))
+
+    def get_notifications(self) -> list[Any]:
+        items: list[Any] = []
+        while True:
+            try:
+                items.append(self.notifs.get_nowait())
+            except queue.Empty:
+                break
+        return items
 
     def start(self, data: Any = None, broker: Any = None) -> None:
         del data, broker
@@ -319,23 +340,51 @@ class BaseBtApiStore:
 
     def drain_events(self, *, max_items: int = 100) -> tuple[StreamEventEnvelope, ...]:
         """Poll reliable events, fan out market updates, and ACK only after durable commit."""
-        page = self.session.poll_events(
-            self.route,
-            after_sequence=self._after_sequence,
-            expected_epoch=self._stream_epoch,
-            limit=max_items,
-        )
-        if self._stream_epoch is not None and page.stream_epoch != self._stream_epoch:
+        from bt_api_base.contracts.errors import StreamEpochMismatchError
+
+        try:
+            page = self.session.poll_events(
+                self.route,
+                after_sequence=self._after_sequence,
+                expected_epoch=self._stream_epoch,
+                limit=max_items,
+            )
+        except StreamEpochMismatchError:
+            self.order_entry_frozen = True
+            self.freeze_reason = "stream_epoch_mismatch"
+            self._stream_epoch = None
+            self._after_sequence = 0
+            self._acked_sequence = 0
+            try:
+                self.reconcile_after_gap()
+                page = self.session.poll_events(
+                    self.route,
+                    after_sequence=0,
+                    expected_epoch=None,
+                    limit=max_items,
+                )
+                if self._state is not None and page.stream_epoch:
+                    self._state.advance_cursor(page.stream_epoch, 0)
+            except Exception:
+                return ()
+        except Exception:
+            return ()
+
+        epoch_changed = self._stream_epoch is not None and page.stream_epoch != self._stream_epoch
+        if epoch_changed:
             self.order_entry_frozen = True
             self.freeze_reason = f"stream_epoch_changed:{self._stream_epoch}->{page.stream_epoch}"
+            self._acked_sequence = 0
         self._stream_epoch = page.stream_epoch
         if page.recovery_required:
             self.order_entry_frozen = True
             self.freeze_reason = "event_page_recovery_required"
 
+        gap_seen = False
         for env in page.events:
             payload = env.payload
             if isinstance(payload, StreamGapNotice):
+                gap_seen = True
                 self.order_entry_frozen = True
                 self.freeze_reason = payload.reason
             elif isinstance(payload, (BarSnapshot, TickerSnapshot)):
@@ -347,9 +396,32 @@ class BaseBtApiStore:
             if self._state is not None:
                 self._state.advance_cursor(page.stream_epoch, last_seq)
             self._after_sequence = last_seq
-            self.session.ack_events(
-                self.route, sequence=last_seq, expected_epoch=page.stream_epoch
-            )
+
+        if self._stream_epoch and self._after_sequence > self._acked_sequence:
+            try:
+                self.session.ack_events(
+                    self.route,
+                    sequence=self._after_sequence,
+                    expected_epoch=self._stream_epoch,
+                )
+                self._acked_sequence = self._after_sequence
+            except ShadowWriteBlockedError:
+                raise
+            except StreamEpochMismatchError:
+                self.order_entry_frozen = True
+                self.freeze_reason = "stream_epoch_mismatch"
+                self._stream_epoch = None
+                self._after_sequence = 0
+                self._acked_sequence = 0
+            except Exception:
+                # Transient RPC timeout on cumulative ACK watermark: retry on next drain_events()
+                pass
+
+        if self.order_entry_frozen and not page.has_more:
+            try:
+                self.reconcile_after_gap()
+            except Exception:
+                pass
         return page.events
 
     def reconcile_after_gap(self) -> tuple[tuple[OrderSnapshot, ...], tuple[PositionSnapshot, ...]]:

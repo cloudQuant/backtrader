@@ -1,0 +1,150 @@
+mode: gateway
+workspace:
+  id: binance-demo-workspace
+  name: Binance 模拟交易工作区
+  group: 高频做市与趋势均值策略
+symbols:
+- BTC-USDT
+contracts:
+  BTC-USDT:
+    exchange: BINANCE
+    price_tick: 0.1
+    multiplier: 1.0
+    quantity_unit: base
+    time_in_force: GTC
+run_timeout_seconds: 0
+calendars:
+  root: ../calendars
+feed:
+  timeframe: ticks
+  compression: 1
+  backfill_start: false
+  qcheck: 0.05
+  event_time_max_age: 5.0
+  receive_time_max_age: 5.0
+  incomplete_volume_bars: lines
+  allow_stale_market_feed: true
+strategy_params:
+  symbol: BTC-USDT
+  quote_qty: 0.005
+  max_inventory_btc: 0.025
+  base_half_spread_bps: 4.0
+  vol_spread_mult: 1.5
+  inventory_skew_bps: 6.0
+  requote_drift_bps: 2.5
+  quote_refresh_seconds: 12.0
+  vol_window: 40
+  price_tick: 0.1
+  print_log: true
+trade_logger:
+  enabled: true
+logging:
+  level: INFO
+  other_level: WARNING
+broker:
+  position_mode: net
+gateway_resource_provider: local_files
+gateway_strategy:
+  schema_version: 1
+  exchange_name: BINANCE___SWAP
+  risk:
+    client_config:
+      client_config_schema_version: 1
+      process_role: strategy_client
+      registration:
+        strategy_ref: replace-with-registered-strategy-uuid
+      communication:
+        config_schema_version: 1
+        profiles:
+          risk-transport:
+            backend: zmq
+            config_schema_version: 1
+            endpoints:
+              rpc_connect: tcp://127.0.0.1:12355
+            security_profile_ref: risk-security
+  execution:
+    client_config:
+      client_config_schema_version: 1
+      process_role: strategy_client
+      registration:
+        strategy_ref: replace-with-registered-strategy-uuid
+      communication:
+        config_schema_version: 1
+        profiles:
+          transport:
+            backend: zmq
+            config_schema_version: 1
+            endpoints:
+              rpc_connect: tcp://127.0.0.1:12345
+              market_connect: tcp://127.0.0.1:12346
+            security_profile_ref: security
+          execution-transport:
+            backend: zmq
+            config_schema_version: 1
+            endpoints:
+              rpc_connect: tcp://127.0.0.1:12365
+            security_profile_ref: execution-security
+  client_config:
+    client_config_schema_version: 1
+    process_role: strategy_client
+    registration:
+      strategy_ref: replace-with-registered-strategy-uuid
+    communication:
+      config_schema_version: 1
+      profiles:
+        transport:
+          backend: zmq
+          config_schema_version: 1
+          endpoints:
+            rpc_connect: tcp://127.0.0.1:12345
+            market_connect: tcp://127.0.0.1:12346
+          security_profile_ref: security
+  binding:
+    journal_id: journal
+    account_scope: binance-demo
+    strategy_scope: replace-with-registered-strategy-uuid
+    principal: principal
+  instruments_by_ref:
+    BTC-USDT:
+      provider: binance
+      venue: BINANCE
+      environment: demo
+      product_type: swap
+      instrument_id: BTC-USDT
+      native_symbol: BTCUSDT
+  market_settings:
+    requested_operations:
+    - market.subscribe
+    - market.unsubscribe
+    - market.snapshot
+    - market.head
+    - market.read_after
+    subscriptions:
+      BTC-USDT:
+        key:
+          source_ref: binance-demo-source
+          entitlement_ref: market-entitlement
+          instrument:
+            provider: binance
+            venue: BINANCE
+            environment: demo
+            product_type: swap
+            instrument_id: BTC-USDT
+            native_symbol: BTCUSDT
+          channel: tick
+          depth: null
+          timeframe: null
+        require_source_descriptor: true
+gateway_resource_files:
+  security:
+    server_public_key_file: state/keys/gateway.public
+    client_public_key_file: state/keys/strategy.public
+    client_secret_key_file: state/keys/strategy.secret
+  risk-security:
+    server_public_key_file: state/keys/risk.public
+    client_public_key_file: state/keys/risk-strategy.public
+    client_secret_key_file: state/keys/risk-strategy.secret
+  execution-security:
+    server_public_key_file: state/keys/execution.public
+    client_public_key_file: state/keys/execution-strategy.public
+    client_secret_key_file: state/keys/execution-strategy.secret

@@ -11,6 +11,8 @@ from .btapistore.btapistore import BtApiStore
 class GatewayBtApiStore(BtApiStore):
     """Store bound explicitly to ``session_transport='gateway'`` (`GatewayTradingSession`)."""
 
+    _gateway_mode = True
+
     def __init__(
         self,
         session: Any = None,
@@ -24,6 +26,7 @@ class GatewayBtApiStore(BtApiStore):
         live_arm_confirmed: bool = False,
         default_quantity_unit: str = "base",
         state_dir: str | None = None,
+        contract_metadata: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         if config is not None and config.session_transport != SessionTransport.GATEWAY:
             raise ValueError("GatewayBtApiStore requires session_transport='gateway'")
@@ -39,6 +42,7 @@ class GatewayBtApiStore(BtApiStore):
             live_arm_confirmed=live_arm_confirmed,
             default_quantity_unit=default_quantity_unit,
             state_dir=state_dir,
+            contract_metadata=contract_metadata,
         )
 
 

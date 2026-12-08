@@ -2290,10 +2290,11 @@ class TradeLogger(Observer):
 
     def _current_position_price(self, data, position):
         """Best-effort local mark price for generic position valuation."""
-        try:
-            return float(data.close[0])
-        except Exception:
-            logger.warning("trade_logger:1818 suppressed Exception")
+        if data is not None and len(data) > 0:
+            try:
+                return float(data.close[0])
+            except Exception as exc:
+                logger.debug("Failed to read data.close[0] for position valuation: %s", exc)
 
         # TickBroker and compatible brokers expose this explicit local-cache
         # hook. Do not fall back to a generic broker getter here: live
@@ -2607,7 +2608,13 @@ class TradeLogger(Observer):
             return
 
         is_rejected = str(order.getstatusname()).lower() == "rejected"
-        if is_rejected:
+        err_code_upper = str(log_data.get("error_code") or "").strip().upper()
+        is_benign_post_only = is_rejected and err_code_upper in {
+            "POST_ONLY_WOULD_TAKE",
+            "GTX_ORDER_REJECT",
+            "ORDER_WOULD_IMMEDIATELY_MATCH",
+        }
+        if is_rejected and not is_benign_post_only:
             self._record_report_event("errors")
 
         # Reporting is independent from file logging.  Preserve the existing
@@ -2621,7 +2628,19 @@ class TradeLogger(Observer):
             text_line_factory=lambda: self._format_order_text(order),
         )
 
-        if is_rejected:
+        if is_benign_post_only:
+            self._log_event(
+                "monitor",
+                "post_only_quote_crossed",
+                level="INFO",
+                data_name=log_data.get("data_name"),
+                order_ref=order.ref,
+                error_code=log_data.get("error_code", ""),
+                error_msg=log_data.get("error_msg", ""),
+                status=log_data.get("status"),
+                details={"order_type": log_data.get("order_type")},
+            )
+        elif is_rejected:
             self._log_event(
                 "error",
                 "order_rejected",

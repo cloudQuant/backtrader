@@ -1,0 +1,160 @@
+mode: gateway
+workspace:
+  id: ib-demo-workspace
+  name: IB 盈透多资产模拟工作区
+  group: IDEALPRO外汇与跨市场传导
+symbols:
+- NVDA
+contracts:
+  NVDA:
+    exchange: IB_WEB
+    price_tick: 0.01
+    multiplier: 1.0
+    quantity_unit: base
+    time_in_force: DAY
+run_timeout_seconds: 0
+calendars:
+  root: ../calendars
+feed:
+  timeframe: minutes
+  compression: 1
+  backfill_start: true
+  qcheck: 0.05
+  event_time_max_age: 120.0
+  receive_time_max_age: 120.0
+  incomplete_volume_bars: lines
+  allow_stale_market_feed: true
+strategy_params:
+  target_symbol: NVDA
+  leader_feed_name: FUT:MNQ
+  order_shares: 30
+  beta_nvda_to_mnq: 1.65
+  min_leader_impulse_bps: 12.0
+  min_lag_gap_bps: 8.0
+  max_hold_bars: 6
+  print_log: true
+trade_logger:
+  enabled: true
+logging:
+  level: INFO
+  other_level: WARNING
+broker:
+  position_mode: net
+gateway_resource_provider: local_files
+gateway_strategy:
+  schema_version: 1
+  exchange_name: IB_WEB___STK
+  risk:
+    client_config:
+      client_config_schema_version: 1
+      process_role: strategy_client
+      registration:
+        strategy_ref: replace-with-registered-strategy-uuid
+      communication:
+        config_schema_version: 1
+        profiles:
+          risk-transport:
+            backend: zmq
+            config_schema_version: 1
+            endpoints:
+              rpc_connect: tcp://127.0.0.1:12355
+            security_profile_ref: risk-security
+  execution:
+    client_config:
+      client_config_schema_version: 1
+      process_role: strategy_client
+      registration:
+        strategy_ref: replace-with-registered-strategy-uuid
+      communication:
+        config_schema_version: 1
+        profiles:
+          transport:
+            backend: zmq
+            config_schema_version: 1
+            endpoints:
+              rpc_connect: tcp://127.0.0.1:12345
+              market_connect: tcp://127.0.0.1:12346
+            security_profile_ref: security
+          execution-transport:
+            backend: zmq
+            config_schema_version: 1
+            endpoints:
+              rpc_connect: tcp://127.0.0.1:12365
+            security_profile_ref: execution-security
+  client_config:
+    client_config_schema_version: 1
+    process_role: strategy_client
+    registration:
+      strategy_ref: replace-with-registered-strategy-uuid
+    communication:
+      config_schema_version: 1
+      profiles:
+        transport:
+          backend: zmq
+          config_schema_version: 1
+          endpoints:
+            rpc_connect: tcp://127.0.0.1:12345
+            market_connect: tcp://127.0.0.1:12346
+          security_profile_ref: security
+  binding:
+    journal_id: journal
+    account_scope: ib-stk-demo
+    strategy_scope: replace-with-registered-strategy-uuid
+    principal: principal
+  instruments_by_ref:
+    NVDA:
+      provider: ib_web
+      venue: IB_WEB
+      environment: demo
+      product_type: stk
+      instrument_id: NVDA
+      native_symbol: NVDA
+  market_settings:
+    requested_operations:
+    - market.subscribe
+    - market.unsubscribe
+    - market.snapshot
+    - market.head
+    - market.read_after
+    subscriptions:
+      NVDA:
+        key:
+          source_ref: ib-stk-demo-source
+          entitlement_ref: market-entitlement
+          instrument:
+            provider: ib_web
+            venue: IB_WEB
+            environment: demo
+            product_type: stk
+            instrument_id: NVDA
+            native_symbol: NVDA
+          channel: tick
+          depth: null
+          timeframe: null
+        require_source_descriptor: true
+gateway_resource_files:
+  security:
+    server_public_key_file: state/keys/gateway.public
+    client_public_key_file: state/keys/strategy.public
+    client_secret_key_file: state/keys/strategy.secret
+  risk-security:
+    server_public_key_file: state/keys/risk.public
+    client_public_key_file: state/keys/risk-strategy.public
+    client_secret_key_file: state/keys/risk-strategy.secret
+  execution-security:
+    server_public_key_file: state/keys/execution.public
+    client_public_key_file: state/keys/execution-strategy.public
+    client_secret_key_file: state/keys/execution-strategy.secret
+secondary_routes:
+- route: IB_WEB___FUT
+  account_scope: ib-fut-demo
+  alias_prefix: FUT
+  symbols:
+  - MNQ
+  contracts:
+    MNQ:
+      exchange: CME
+      price_tick: 0.25
+      multiplier: 2.0
+      quantity_unit: contracts
+      time_in_force: DAY

@@ -1,25 +1,26 @@
-"""Run a 007 strategy against a separately operated Gateway.
+"""Run a 007 strategy against an autonomous L3 Gateway + Risk + Execution + Monitor stack (Iteration 16)."""
 
-The installed resource provider owns the private key material and returns an
-already initialized strategy-local GatewayPendingHost and CURVE profiles.  It
-must not create a Gateway, provider, native trading session, or market session.
-"""
 from __future__ import annotations
 
 import argparse
+import contextlib
+import copy
+import datetime
 import json
 import math
+import os
 import re
 import sys
 import threading
 import uuid
 from collections.abc import Mapping
+from dataclasses import dataclass
 from importlib.metadata import entry_points
 from pathlib import Path
+from typing import Any
 
 import yaml
 
-# The shared D67-01 calendar gate lives next to this runner.
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -32,251 +33,499 @@ class GatewayExecutionConfigUnsupported(ValueError):
     """A top-level Execution selection cannot be used by this Gateway runner."""
 
 
-def run_id_from_cli(value):
-    """Canonicalise ``--run-id``; the runtime passes the UUID it registered."""
+@dataclass(frozen=True, slots=True)
+class ParsedInstrumentKey:
+    provider: str
+    venue: str
+    environment: str
+    product_type: str
+    instrument_id: str
+    native_symbol: str
+
+
+@dataclass(frozen=True, slots=True)
+class ParsedSubscription:
+    instrument: ParsedInstrumentKey
+    channel: str
+    require_source_descriptor: bool
+
+
+@dataclass(frozen=True, slots=True)
+class ParsedGatewayStrategyConfig:
+    exchange_name: str
+    account_scope: str
+    strategy_scope: str
+    gateway_rpc_endpoint: str
+    gateway_market_endpoint: str | None
+    risk_rpc_endpoint: str | None
+    execution_rpc_endpoint: str | None
+    instruments_by_ref: dict[str, ParsedInstrumentKey]
+    subscriptions: dict[str, ParsedSubscription]
+    security_profile_refs: tuple[str, ...]
+    calendar_scopes: tuple[dict[str, str], ...]
+
+
+def run_id_from_cli(value: str) -> str:
     try:
         return str(uuid.UUID(value))
     except (AttributeError, TypeError, ValueError):
         raise argparse.ArgumentTypeError("run-id must be a UUID") from None
 
 
-def contract_broker_summary(summary):
-    """Delegate Gateway shutdown normalization to the product Broker contract (T-031/T-041)."""
-    from backtrader.brokers.btapibroker.base_btapi_broker import normalize_shutdown_summary
+def contract_broker_summary(summary: Any) -> dict[str, Any]:
+    from backtrader.brokers.btapibroker.btapi_broker import normalize_shutdown_summary
 
     return normalize_shutdown_summary(summary, mode="gateway")
 
 
-def load_config(path):
+def load_config(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8-sig") as stream:
         value = yaml.safe_load(stream)
-    if type(value) is not dict:
+    if not isinstance(value, dict):
         raise ValueError("CONFIG_INVALID")
     return value
 
 
-def validate_config(config):
+def apply_symbol_overrides(config: dict[str, Any], raw_map: str | None) -> dict[str, Any]:
+    """Optionally remap template contract codes (e.g., ``SA701=SA605,rb2701=rb2605``) in-memory."""
+    mapping_text = (raw_map or os.environ.get("BT_GATEWAY_SYMBOL_MAP", "")).strip()
+    if not mapping_text:
+        return config
+    sym_map: dict[str, str] = {}
+    for item in mapping_text.split(","):
+        if "=" not in item:
+            continue
+        old_s, new_s = (p.strip() for p in item.split("=", 1))
+        if old_s and new_s and old_s != new_s:
+            sym_map[old_s] = new_s
+    if not sym_map:
+        return config
+
+    cfg = copy.deepcopy(config)
+    cfg["symbols"] = [sym_map.get(s, s) for s in cfg.get("symbols", [])]
+    old_contracts = cfg.get("contracts", {})
+    if isinstance(old_contracts, dict):
+        cfg["contracts"] = {sym_map.get(k, k): v for k, v in old_contracts.items()}
+
+    sp = cfg.get("strategy_params")
+    if isinstance(sp, dict):
+        for key in ("symbol", "symbol_a", "symbol_b"):
+            if isinstance(sp.get(key), str) and sp[key] in sym_map:
+                sp[key] = sym_map[sp[key]]
+
+    gs = cfg.get("gateway_strategy")
+    if isinstance(gs, dict):
+        ibr = gs.get("instruments_by_ref")
+        if isinstance(ibr, dict):
+            new_ibr: dict[str, Any] = {}
+            for k, v in ibr.items():
+                nk = sym_map.get(k, k)
+                nv = dict(v) if isinstance(v, dict) else v
+                if isinstance(nv, dict):
+                    nv["instrument_id"] = sym_map.get(str(nv.get("instrument_id", "")), nv.get("instrument_id"))
+                    nv["native_symbol"] = sym_map.get(str(nv.get("native_symbol", "")), nv.get("native_symbol"))
+                new_ibr[nk] = nv
+            gs["instruments_by_ref"] = new_ibr
+        ms = gs.get("market_settings")
+        if isinstance(ms, dict) and isinstance(ms.get("subscriptions"), dict):
+            new_subs: dict[str, Any] = {}
+            for k, v in ms["subscriptions"].items():
+                nk = sym_map.get(k, k)
+                nv = copy.deepcopy(v)
+                inst = nv.get("key", {}).get("instrument")
+                if isinstance(inst, dict):
+                    inst["instrument_id"] = sym_map.get(str(inst.get("instrument_id", "")), inst.get("instrument_id"))
+                    inst["native_symbol"] = sym_map.get(str(inst.get("native_symbol", "")), inst.get("native_symbol"))
+                new_subs[nk] = nv
+            ms["subscriptions"] = new_subs
+    return cfg
+
+
+def _extract_profile_endpoint(section: Mapping[str, Any], key_name: str = "rpc_connect") -> tuple[str | None, str | None]:
+    comm = section.get("client_config", {}).get("communication", {})
+    profiles = comm.get("profiles", {}) if isinstance(comm, Mapping) else {}
+    if not isinstance(profiles, Mapping):
+        return None, None
+    for prof in profiles.values():
+        if not isinstance(prof, Mapping):
+            continue
+        endpoints = prof.get("endpoints", {})
+        if isinstance(endpoints, Mapping) and isinstance(endpoints.get(key_name), str):
+            sec_ref = prof.get("security_profile_ref")
+            return str(endpoints[key_name]), (str(sec_ref) if isinstance(sec_ref, str) else None)
+    return None, None
+
+
+def parse_gateway_strategy_section(raw_gs: Any) -> ParsedGatewayStrategyConfig:
+    if not isinstance(raw_gs, Mapping):
+        raise ValueError("GATEWAY_STRATEGY_REQUIRED")
+    exchange_name = str(raw_gs.get("exchange_name") or "").strip()
+    if "___" not in exchange_name:
+        raise ValueError("EXCHANGE_NAME_INVALID")
+
+    binding = raw_gs.get("binding")
+    if not isinstance(binding, Mapping):
+        raise ValueError("BINDING_INVALID")
+    account_scope = str(binding.get("account_scope") or "account").strip()
+    strategy_scope = str(binding.get("strategy_scope") or "").strip()
+
+    gw_rpc, gw_sec = _extract_profile_endpoint(raw_gs, "rpc_connect")
+    gw_mkt, _ = _extract_profile_endpoint(raw_gs, "market_connect")
+    if not gw_rpc:
+        raise ValueError("GATEWAY_ENDPOINT_REQUIRED")
+
+    sec_refs: list[str] = []
+    if gw_sec:
+        sec_refs.append(gw_sec)
+
+    risk_rpc: str | None = None
+    if "risk" in raw_gs and raw_gs["risk"] is not None:
+        if not isinstance(raw_gs["risk"], Mapping):
+            raise ValueError("RISK_CONFIG_INVALID")
+        risk_rpc, risk_sec = _extract_profile_endpoint(raw_gs["risk"], "rpc_connect")
+        if risk_sec and risk_sec not in sec_refs:
+            sec_refs.append(risk_sec)
+
+    exec_rpc: str | None = None
+    if "execution" in raw_gs and raw_gs["execution"] is not None:
+        if risk_rpc is None:
+            raise ValueError("EXECUTION_REQUIRES_RISK")
+        if not isinstance(raw_gs["execution"], Mapping):
+            raise ValueError("EXECUTION_CONFIG_INVALID")
+        # Find execution profile specifically
+        exec_comm = raw_gs["execution"].get("client_config", {}).get("communication", {})
+        exec_profiles = exec_comm.get("profiles", {}) if isinstance(exec_comm, Mapping) else {}
+        if isinstance(exec_profiles, Mapping):
+            for pname, prof in exec_profiles.items():
+                if not isinstance(prof, Mapping):
+                    continue
+                sec_r = prof.get("security_profile_ref")
+                if isinstance(sec_r, str) and sec_r not in sec_refs:
+                    sec_refs.append(sec_r)
+                if "execution" in str(pname) or sec_r == "execution-security":
+                    ep = prof.get("endpoints", {}).get("rpc_connect")
+                    if isinstance(ep, str):
+                        exec_rpc = ep
+
+    raw_ibr = raw_gs.get("instruments_by_ref")
+    if not isinstance(raw_ibr, Mapping) or not raw_ibr:
+        raise ValueError("INSTRUMENTS_INVALID")
+    instruments_by_ref: dict[str, ParsedInstrumentKey] = {}
+    for ref, item in raw_ibr.items():
+        if not isinstance(item, Mapping):
+            raise ValueError("INSTRUMENTS_INVALID")
+        instruments_by_ref[str(ref)] = ParsedInstrumentKey(
+            provider=str(item.get("provider") or ""),
+            venue=str(item.get("venue") or ""),
+            environment=str(item.get("environment") or ""),
+            product_type=str(item.get("product_type") or ""),
+            instrument_id=str(item.get("instrument_id") or ""),
+            native_symbol=str(item.get("native_symbol") or ""),
+        )
+
+    raw_ms = raw_gs.get("market_settings")
+    if not isinstance(raw_ms, Mapping) or not isinstance(raw_ms.get("subscriptions"), Mapping):
+        raise ValueError("MARKET_SETTINGS_REQUIRED")
+    subscriptions: dict[str, ParsedSubscription] = {}
+    for sub_ref, sub_item in raw_ms["subscriptions"].items():
+        if not isinstance(sub_item, Mapping) or not isinstance(sub_item.get("key"), Mapping):
+            raise ValueError("MARKET_BINDING_INVALID")
+        k_obj = sub_item["key"]
+        inst_raw = k_obj.get("instrument")
+        if not isinstance(inst_raw, Mapping):
+            raise ValueError("MARKET_BINDING_INVALID")
+        inst_key = ParsedInstrumentKey(
+            provider=str(inst_raw.get("provider") or ""),
+            venue=str(inst_raw.get("venue") or ""),
+            environment=str(inst_raw.get("environment") or ""),
+            product_type=str(inst_raw.get("product_type") or ""),
+            instrument_id=str(inst_raw.get("instrument_id") or ""),
+            native_symbol=str(inst_raw.get("native_symbol") or ""),
+        )
+        subscriptions[str(sub_ref)] = ParsedSubscription(
+            instrument=inst_key,
+            channel=str(k_obj.get("channel") or ""),
+            require_source_descriptor=bool(sub_item.get("require_source_descriptor", False)),
+        )
+
+    cal_scopes: list[dict[str, str]] = []
+    cal_settings = raw_gs.get("calendar_settings")
+    if isinstance(cal_settings, Mapping) and isinstance(cal_settings.get("scopes"), list):
+        for sc in cal_settings["scopes"]:
+            if isinstance(sc, Mapping):
+                cal_scopes.append({str(k): str(v) for k, v in sc.items()})
+
+    return ParsedGatewayStrategyConfig(
+        exchange_name=exchange_name,
+        account_scope=account_scope,
+        strategy_scope=strategy_scope,
+        gateway_rpc_endpoint=gw_rpc,
+        gateway_market_endpoint=gw_mkt,
+        risk_rpc_endpoint=risk_rpc,
+        execution_rpc_endpoint=exec_rpc,
+        instruments_by_ref=instruments_by_ref,
+        subscriptions=subscriptions,
+        security_profile_refs=tuple(sec_refs),
+        calendar_scopes=tuple(cal_scopes),
+    )
+
+
+def validate_config(config: dict[str, Any]) -> ParsedGatewayStrategyConfig:
     if any(name in config for name in ("gateway", "ctp", "direct")):
         raise ValueError("LEGACY_CONFIG_UNSUPPORTED")
     if "risk" in config:
-        # Risk is selected only as gateway_strategy.risk (D64-01).
         raise ValueError("RISK_SELECTION_INVALID")
     if "execution" in config:
         raise GatewayExecutionConfigUnsupported("GATEWAY_TOP_LEVEL_EXECUTION_UNSUPPORTED")
-
-    from backtrader.stores.btapistore.btapi_composition import validate_live_config
-
     if config.get("mode") != "gateway":
         raise ValueError("GATEWAY_MODE_REQUIRED")
-    validate_live_config(config)
-
-    from bt_api_py.gateway_strategy_config import parse_gateway_strategy_config
 
     provider = config.get("gateway_resource_provider")
-    if type(provider) is not str or not _REF.fullmatch(provider):
+    if not isinstance(provider, str) or not _REF.fullmatch(provider):
         raise ValueError("RESOURCE_PROVIDER_REQUIRED")
+
     symbols = config.get("symbols")
     contracts = config.get("contracts")
-    if (type(symbols) is not list or not symbols or len(set(symbols)) != len(symbols)
-            or any(type(symbol) is not str or not symbol for symbol in symbols)
-            or type(contracts) is not dict or any(symbol not in contracts for symbol in symbols)):
+    if (
+        not isinstance(symbols, list)
+        or not symbols
+        or len(set(symbols)) != len(symbols)
+        or any(not isinstance(symbol, str) or not symbol for symbol in symbols)
+        or not isinstance(contracts, dict)
+        or any(symbol not in contracts for symbol in symbols)
+    ):
         raise ValueError("CONTRACTS_INVALID")
-    parsed = parse_gateway_strategy_config(config.get("gateway_strategy"))
-    if (getattr(parsed, "execution_selection", None) is not None
-            and getattr(parsed, "risk_selection", None) is None):
-        raise ValueError("EXECUTION_REQUIRES_RISK")
+
+    parsed = parse_gateway_strategy_section(config.get("gateway_strategy"))
     instruments = list(parsed.instruments_by_ref.values())
     if sorted(symbols) != sorted(key.native_symbol for key in instruments):
         raise ValueError("INSTRUMENT_SCOPE_INVALID")
-    market = parsed.market_settings
-    if market is None:
-        raise ValueError("MARKET_SETTINGS_REQUIRED")
+
     for symbol in symbols:
         row = contracts[symbol]
         matches = [key for key in instruments if key.native_symbol == symbol]
-        if (type(row) is not dict or len(matches) != 1 or row.get("exchange") != matches[0].venue
-                or row.get("quantity_unit") not in ("contracts", "lots", "native")
-                or row.get("time_in_force") not in ("GFD", "DAY")
-                or type(row.get("price_tick")) not in (int, float)
-                or not math.isfinite(row["price_tick"]) or row["price_tick"] <= 0):
+        if (
+            not isinstance(row, dict)
+            or len(matches) != 1
+            or row.get("exchange") != matches[0].venue
+            or row.get("quantity_unit") not in ("contracts", "lots", "native")
+            or row.get("time_in_force") not in ("GFD", "DAY")
+            or type(row.get("price_tick")) not in (int, float)
+            or not math.isfinite(row["price_tick"])
+            or row["price_tick"] <= 0
+        ):
             raise ValueError("CONTRACT_RULES_INVALID")
-        subscriptions = [item for item in market.subscriptions.values()
-                         if item.key.instrument == matches[0] and item.key.channel == "tick"
-                         and item.require_source_descriptor]
-        if len(subscriptions) != 1:
+        sub_matches = [
+            item
+            for item in parsed.subscriptions.values()
+            if item.instrument == matches[0]
+            and item.channel == "tick"
+            and item.require_source_descriptor
+        ]
+        if len(sub_matches) != 1:
             raise ValueError("MARKET_BINDING_INVALID")
+
     for name in ("feed", "broker", "strategy_params", "logging", "trade_logger"):
-        if type(config.get(name, {})) is not dict:
+        if not isinstance(config.get(name, {}), dict):
             raise ValueError("CONFIG_SECTION_INVALID")
+
     feed = config.get("feed", {})
     calendar_section = config.get("calendars")
-    if (isinstance(calendar_section, Mapping) and "feed_scope" in calendar_section) or any(
-        "calendar_" + field in feed for field in _CALENDAR_FIELDS
-    ) or any(
-        "calendar_" + field in contracts[symbol]
-        for symbol in symbols for field in _CALENDAR_FIELDS
+    if (
+        (isinstance(calendar_section, Mapping) and "feed_scope" in calendar_section)
+        or any("calendar_" + field in feed for field in _CALENDAR_FIELDS)
+        or any(
+            "calendar_" + field in contracts[symbol]
+            for symbol in symbols
+            for field in _CALENDAR_FIELDS
+        )
     ):
         raise ValueError("CALENDAR_SCOPE_CONFLICT")
     gateway_calendar_scopes(parsed, symbols)
+
     if feed.get("timeframe", "ticks") not in {"ticks", "seconds", "minutes", "days"}:
         raise ValueError("FEED_CONFIG_INVALID")
     if type(feed.get("compression", 1)) is not int or feed.get("compression", 1) <= 0:
         raise ValueError("FEED_CONFIG_INVALID")
     if type(feed.get("backfill_start", False)) is not bool:
         raise ValueError("FEED_CONFIG_INVALID")
-    if type(feed.get("allow_stale_market_feed", False)) is not bool:
-        raise ValueError("FEED_CONFIG_INVALID")
-    for symbol in symbols:
-        row = contracts[symbol]
-        if type(row.get("allow_stale_market_feed", feed.get("allow_stale_market_feed", False))) is not bool:
-            raise ValueError("FEED_CONFIG_INVALID")
-        for key in ("event_time_max_age", "receive_time_max_age"):
-            number = row.get(key, feed.get(key, 2.0))
-            if type(number) not in (int, float) or not math.isfinite(number) or number <= 0:
-                raise ValueError("FEED_CONFIG_INVALID")
-        if row.get("incomplete_volume_bars", feed.get("incomplete_volume_bars", "lines")) not in {"lines", "notify_only"}:
-            raise ValueError("FEED_CONFIG_INVALID")
-        multiplier = row.get("multiplier", 1)
-        if type(multiplier) not in (int, float) or not math.isfinite(multiplier) or multiplier <= 0:
-            raise ValueError("CONTRACT_RULES_INVALID")
-    clock = feed.get("gateway_clock_verification")
-    if clock is not None and clock is not False:
-        allowed = {"servers", "validity_seconds", "max_error_bound_ms", "timeout_seconds",
-                   "refresh_interval_seconds", "max_wall_jump_ns", "max_latency_seconds",
-                   "max_clock_error_ms", "rpc_timeout_seconds"}
-        if type(clock) is not dict or set(clock) - allowed:
-            raise ValueError("CLOCK_CONFIG_INVALID")
-        servers = clock.get("servers")
-        if type(servers) is not list or not servers or any(
-            type(server) is not str or not server or server.strip() != server for server in servers
-        ):
-            raise ValueError("CLOCK_CONFIG_INVALID")
+
     timeout = config.get("run_timeout_seconds", 0)
     if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout < 0:
         raise ValueError("TIMEOUT_INVALID")
     return parsed
 
 
-def gateway_calendar_scopes(parsed, symbols):
-    """Project explicitly declared, exact Gateway calendar scopes to feeds."""
-    settings = parsed.calendar_settings
-    if settings is None:
+def gateway_calendar_scopes(parsed: ParsedGatewayStrategyConfig, symbols: list[str]) -> dict[str, dict[str, str]]:
+    if not parsed.calendar_scopes:
         return {}
     instruments = {key.native_symbol: key for key in parsed.instruments_by_ref.values()}
-    scopes = [dict(scope) for scope in settings.scopes]
-    if len(scopes) != len(symbols):
+    if len(parsed.calendar_scopes) != len(symbols):
         raise ValueError("CALENDAR_SCOPE_INVALID")
-    result = {}
+    result: dict[str, dict[str, str]] = {}
     for symbol in symbols:
         instrument = instruments[symbol]
-        matches = [scope for scope in scopes
-                   if scope["route"] == parsed.exchange_name
-                   and scope["venue"] == instrument.venue
-                   and scope["contract"] == instrument.native_symbol]
+        matches = [
+            scope
+            for scope in parsed.calendar_scopes
+            if scope.get("route") == parsed.exchange_name
+            and scope.get("venue") == instrument.venue
+            and scope.get("contract") == instrument.native_symbol
+        ]
         if len(matches) != 1:
             raise ValueError("CALENDAR_SCOPE_INVALID")
         result[symbol] = {"calendar_" + field: matches[0][field] for field in _CALENDAR_FIELDS}
     return result
 
 
-def configure_run_logging(config, run_dir):
-    """Retain the public example logging controls and redact diagnostics."""
+def configure_run_logging(config: dict[str, Any], run_dir: Path) -> None:
     import logging
-    import sys
 
     from backtrader.utils.redaction import redact_diagnostic
 
     class RedactingFormatter(logging.Formatter):
-        def format(self, record):
+        def format(self, record: logging.LogRecord) -> str:
             return redact_diagnostic(super().format(record))
 
     settings = config.get("logging") or {}
-    if type(settings) is not dict or set(settings) - {"level", "other_level", "file"}:
+    if not isinstance(settings, dict) or set(settings) - {"level", "other_level", "file"}:
         raise ValueError("LOGGING_CONFIG_INVALID")
     levels = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
     level = settings.get("level", "INFO")
     other = settings.get("other_level", "WARNING")
-    if not isinstance(level, str) or level.upper() not in levels or not isinstance(other, str) or other.upper() not in levels:
+    if (
+        not isinstance(level, str)
+        or level.upper() not in levels
+        or not isinstance(other, str)
+        or other.upper() not in levels
+    ):
         raise ValueError("LOGGING_CONFIG_INVALID")
     filename = settings.get("file")
     if filename is None:
-        handler = logging.StreamHandler(sys.stderr)
+        handler: logging.Handler = logging.StreamHandler(sys.stderr)
     elif isinstance(filename, str) and filename.strip():
-        path = Path(filename).expanduser()
-        path = path if path.is_absolute() else run_dir / path
-        path.parent.mkdir(parents=True, exist_ok=True)
-        handler = logging.FileHandler(path, encoding="utf-8")
+        p = Path(filename).expanduser()
+        p = p if p.is_absolute() else run_dir / p
+        p.parent.mkdir(parents=True, exist_ok=True)
+        handler = logging.FileHandler(p, encoding="utf-8")
     else:
         raise ValueError("LOGGING_CONFIG_INVALID")
     handler.setFormatter(RedactingFormatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
     logging.getLogger().addHandler(handler)
     logging.getLogger().setLevel(other.upper())
     logging.getLogger("bt_api_ctp").setLevel(level.upper())
-    # backtrader's library root logger sets propagate=False by default; attach the
-    # same redacting handler so gateway reconnect/lifecycle warnings are visible.
     bt_logger = logging.getLogger("backtrader")
     bt_logger.addHandler(handler)
     bt_logger.setLevel(other.upper())
 
 
-def resolve_resources(name, *, config, run_dir, first_init, upgrade_state, security_files):
-    """Resolve only explicitly installed trusted code; never import a YAML path."""
+def resolve_resources(
+    name: str,
+    *,
+    config: ParsedGatewayStrategyConfig,
+    run_dir: Path,
+    first_init: bool,
+    upgrade_state: bool,
+    security_files: Any,
+    auto_init: bool = False,
+):
     if name == "local_files":
         from gateway_local_resources import load_local_resources
 
-        return load_local_resources(config, strategy_dir=run_dir, first_init=first_init,
-                                    upgrade_state=upgrade_state, security_files=security_files)
+        return load_local_resources(
+            config,
+            strategy_dir=run_dir,
+            first_init=first_init,
+            upgrade_state=upgrade_state,
+            security_files=security_files,
+            auto_init=auto_init,
+        )
     if upgrade_state:
         raise RuntimeError("EXTERNAL_PROVIDER_UPGRADE_UNSUPPORTED")
     discovered = entry_points()
-    matches = list(discovered.select(group=_RESOURCE_GROUP, name=name)) if hasattr(discovered, "select") else [
-        item for item in discovered.get(_RESOURCE_GROUP, ()) if item.name == name
-    ]
+    matches = (
+        list(discovered.select(group=_RESOURCE_GROUP, name=name))
+        if hasattr(discovered, "select")
+        else [item for item in discovered.get(_RESOURCE_GROUP, ()) if item.name == name]
+    )
     if len(matches) != 1:
         raise RuntimeError("RESOURCE_PROVIDER_UNAVAILABLE")
     provider = matches[0].load()
     if not callable(provider):
         raise RuntimeError("RESOURCE_PROVIDER_INVALID")
     result = provider(config=config, strategy_dir=run_dir, first_init=first_init)
-    if type(result) is not tuple or len(result) != 2:
+    if not isinstance(result, tuple) or len(result) != 2:
         raise RuntimeError("RESOURCE_PROVIDER_INVALID")
     return result
 
 
-def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
+def _run_facts_for_broker(broker: Any) -> dict[str, Any]:
+    store = getattr(broker, "store", None)
+    reasons: list[str] = []
+    if getattr(store, "order_entry_frozen", False):
+        reasons.append("stream_frozen")
+    return {
+        "write_block_reasons": reasons,
+        "unknown_unresolved_count": int(getattr(broker, "unknown_order_count", lambda: 0)()),
+        "active_order_count": int(getattr(broker, "active_order_count", lambda: 0)()),
+        "last_error_code": getattr(broker, "_last_error_code", None),
+    }
+
+
+def _run_data_state_for_feeds(feeds: list[Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for idx, f in enumerate(feeds):
+        is_live = bool(getattr(f, "_live_notified", False))
+        out.append({"index": idx, "state": "LIVE" if is_live else "WARMUP"})
+    return out
+
+
+def main(strategy: Any, title: str, run_dir: str | Path, argv: list[str] | None = None, *, _retained_wait=None) -> int:
     parser = argparse.ArgumentParser(description=f"Run {title} using an independent Gateway")
     parser.add_argument("--config", default="config.yaml")
     parser.add_argument("--dry-run", action="store_true", help="validate public config offline")
     parser.add_argument("--first-init", action="store_true", help="initialize local identity only, then stop")
     parser.add_argument("--upgrade-state", action="store_true", help="explicitly upgrade local state, then stop")
+    parser.add_argument("--auto-init", action="store_true", help="initialize local state identity if missing")
     parser.add_argument("--run-seconds", type=float, default=None)
-    parser.add_argument("--run-id", type=run_id_from_cli, default=None,
-                        help="run UUID (default: generated; bt_api_runtime passes its own)")
-    parser.add_argument("--heartbeat-interval", type=float, default=None,
-                        help="heartbeat interval seconds (default: 1.0; runtime passes it)")
-    parser.add_argument("--stop-request-file", default=None,
-                        help="opt-in runtime stop-request file (bt_api_runtime passes it)")
+    parser.add_argument("--run-id", type=run_id_from_cli, default=None)
+    parser.add_argument("--heartbeat-interval", type=float, default=None)
+    parser.add_argument("--stop-request-file", default=None)
+    parser.add_argument("--gateway-endpoint", default=None)
+    parser.add_argument("--risk-endpoint", default=None)
+    parser.add_argument("--execution-endpoint", default=None)
+    parser.add_argument("--monitor-endpoint", default=None)
+    parser.add_argument("--symbol-map", default=None)
+    parser.add_argument("--write-enabled", dest="write_enabled", action="store_true", default=True)
+    parser.add_argument("--read-only", dest="write_enabled", action="store_false")
     args = parser.parse_args(argv)
+
     run_dir = Path(run_dir).resolve()
     path = Path(args.config).expanduser()
     path = path if path.is_absolute() else run_dir / path
     try:
-        config = load_config(path)
+        raw_config = load_config(path)
+        config = apply_symbol_overrides(raw_config, args.symbol_map)
         parsed = validate_config(config)
         if config["gateway_resource_provider"] == "local_files":
             from gateway_local_resources import validate_security_file_config
 
             validate_security_file_config(parsed, config.get("gateway_resource_files"), run_dir)
     except GatewayExecutionConfigUnsupported:
-        print(json.dumps({"status": "BLOCKED", "error_code": "GATEWAY_TOP_LEVEL_EXECUTION_UNSUPPORTED",
-                          "message": "Top-level execution configuration is unsupported by this Gateway runner."}))
+        print(
+            json.dumps(
+                {
+                    "status": "BLOCKED",
+                    "error_code": "GATEWAY_TOP_LEVEL_EXECUTION_UNSUPPORTED",
+                    "message": "Top-level execution configuration is unsupported by this Gateway runner.",
+                }
+            )
+        )
         return 2
     except Exception:
         print(json.dumps({"status": "BLOCKED", "error_code": "GATEWAY_CONFIG_INVALID"}))
         return 2
-    # D67-01 calendar gate, shared with the 11 direct entries: a Gateway live
-    # start without a declared calendars.root is refused before resources,
-    # Store or Broker work; --dry-run only reports the configuration problem.
+
     from calendar_gate import CalendarGateRefusal, check_gateway_calendar
 
     try:
@@ -291,21 +540,26 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
             calendar_status = "package_seed_declared_not_bound"
         else:
             calendar_status = "external_directory_configured_not_bound"
-        print(json.dumps({"status": "PASS", "mode": "offline_config_validation",
-                          "strategy": strategy.__name__, "symbols": config["symbols"],
-                          "calendar": calendar_status}))
+        print(
+            json.dumps(
+                {
+                    "status": "PASS",
+                    "mode": "offline_config_validation",
+                    "strategy": strategy.__name__,
+                    "symbols": config["symbols"],
+                    "calendar": calendar_status,
+                }
+            )
+        )
         return 0
     if gate.code is not None:
         print(json.dumps({"status": "BLOCKED", "error_code": gate.code}))
         return 2
 
-    if (getattr(parsed, "execution_selection", None) is not None
-            and args.stop_request_file is not None and args.run_id is None):
+    if parsed.execution_rpc_endpoint is not None and args.stop_request_file is not None and args.run_id is None:
         print(json.dumps({"status": "BLOCKED", "error_code": "stop_request_requires_run_id"}))
         return 2
-    run_id = args.run_id
-    if getattr(parsed, "execution_selection", None) is not None:
-        run_id = run_id or str(uuid.uuid4())
+    run_id = args.run_id or str(uuid.uuid4())
 
     try:
         configure_run_logging(config, run_dir)
@@ -315,12 +569,16 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
 
     from gateway_runner_lifecycle import RunnerLifecycle
 
-    # A provider may read locally protected key files but no key or provider
-    # configuration is ever printed or passed in command-line arguments.
     try:
-        host, profiles = resolve_resources(config["gateway_resource_provider"],
-            config=parsed, run_dir=run_dir, first_init=args.first_init,
-            upgrade_state=args.upgrade_state, security_files=config.get("gateway_resource_files"))
+        host_res, profiles = resolve_resources(
+            config["gateway_resource_provider"],
+            config=parsed,
+            run_dir=run_dir,
+            first_init=args.first_init,
+            upgrade_state=args.upgrade_state,
+            security_files=config.get("gateway_resource_files"),
+            auto_init=args.auto_init,
+        )
     except Exception as exc:
         from gateway_local_resources import ResourceSetupRequired
 
@@ -330,94 +588,192 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
         print(json.dumps({"status": "BLOCKED", "error_code": "GATEWAY_RESOURCES_UNAVAILABLE"}))
         return 2
 
-    lifecycle = RunnerLifecycle(host, profiles)
+    lifecycle = RunnerLifecycle(host_res, profiles)
     stage = "setup"
-    failure = None
+    failure: BaseException | None = None
     error_code = "GATEWAY_RUN_FAILED"
     conclusion = None
     cleanup_confirmed = False
 
-    def diagnostic(payload):
-        try:
-            print(json.dumps(payload))
-        except BaseException:
-            pass
+    def diagnostic(payload: dict[str, Any]) -> None:
+        with contextlib.suppress(BaseException):
+            print(json.dumps(payload), flush=True)
 
     try:
         try:
             import backtrader as bt
-            from bt_api_runtime.run_control import (
-                DEFAULT_HEARTBEAT_INTERVAL_S, RunStatusWriter, compute_stop_budget, stop_on_terminate,
-            )
-            from backtrader.brokers.btapibroker.run_status import (
-                get_run_data_state, get_run_facts, get_run_stop_parameters,
-            )
             from backtrader.brokers.btapi_state import load_identity
-            from backtrader.stores.btapistore.btapi_composition import create_gateway_store
+            from backtrader.stores.gateway_btapi_store import GatewayBtApiStore
+            from bt_api_base.wire import RpcRequestFrame
+            from bt_api_execution import ExecutionServiceClient
+            from bt_api_gateway import GatewayTradingSession
+            from bt_api_runtime.composition_root import RemoteRiskAdmissionClient
+            from bt_api_runtime.run_control import (
+                DEFAULT_HEARTBEAT_INTERVAL_S,
+                RunStatusWriter,
+                compute_stop_budget,
+                stop_on_terminate,
+            )
+            from bt_api_transport_zmq.rpc_transport import ZmqRpcClientRuntime
+
+            strategy_uuid = getattr(host_res, "strategy_uuid", None) or load_identity(run_dir).strategy_uuid
+            gw_ep = args.gateway_endpoint or os.environ.get("BT_GATEWAY_ENDPOINT") or parsed.gateway_rpc_endpoint
+            risk_ep = args.risk_endpoint or os.environ.get("BT_RISK_ENDPOINT") or parsed.risk_rpc_endpoint
+            exec_ep = args.execution_endpoint or os.environ.get("BT_EXECUTION_ENDPOINT") or parsed.execution_rpc_endpoint
+            mon_ep = args.monitor_endpoint or os.environ.get("BT_MONITOR_ENDPOINT")
+
+            stage = "session"
+            gw_session = GatewayTradingSession.connect(
+                gw_ep,
+                strategy_id=strategy_uuid,
+                caller_identity=f"007-{run_dir.name}",
+                timeout_ms=10000,
+            )
+            lifecycle.extra_closables.append(gw_session)
+
+            risk_client: RemoteRiskAdmissionClient | None = None
+            if risk_ep:
+                risk_client = RemoteRiskAdmissionClient(risk_ep, caller_identity=f"007-{run_dir.name}")
+                lifecycle.extra_closables.append(risk_client)
+
+            exec_client: ExecutionServiceClient | None = None
+            if exec_ep:
+                exec_client = ExecutionServiceClient.from_endpoint(
+                    exec_ep, caller_identity=f"007-{run_dir.name}"
+                )
+                lifecycle.extra_closables.append(exec_client)
+                # Verify Execution service connectivity at startup
+                exec_client.health()
+
+            mon_client: ZmqRpcClientRuntime | None = None
+            if mon_ep:
+                mon_client = ZmqRpcClientRuntime(mon_ep)
+                lifecycle.extra_closables.append(mon_client)
+                with contextlib.suppress(Exception):
+                    mon_client.call(
+                        RpcRequestFrame(
+                            request_id=f"mon-start-{uuid.uuid4().hex[:8]}",
+                            operation="monitor.ingest_telemetry",
+                            caller_identity=run_dir.name,
+                            scope="monitor.write",
+                            payload={
+                                "metric": "bt_strategy_started",
+                                "value": 1.0,
+                                "route": parsed.exchange_name,
+                                "component": run_dir.name,
+                            },
+                            timeout_ms=2000,
+                        )
+                    )
 
             instruments = {key.native_symbol: key for key in parsed.instruments_by_ref.values()}
             contracts = config["contracts"]
-            metadata = {symbol: {"instrument_key": instruments[symbol], "exchange_name": parsed.exchange_name,
-                                 "quantity_unit": contracts[symbol]["quantity_unit"],
-                                 "time_in_force": contracts[symbol]["time_in_force"],
-                                 "price_tick": contracts[symbol]["price_tick"],
-                                 "multiplier": contracts[symbol].get("multiplier", 1)}
-                        for symbol in config["symbols"]}
+            metadata = {
+                symbol: {
+                    "instrument_key": instruments[symbol],
+                    "exchange": contracts[symbol]["exchange"],
+                    "exchange_name": parsed.exchange_name,
+                    "quantity_unit": "lots" if contracts[symbol]["quantity_unit"] in ("lots", "contracts", "native") else "lots",
+                    "time_in_force": contracts[symbol]["time_in_force"],
+                    "price_tick": contracts[symbol]["price_tick"],
+                    "multiplier": contracts[symbol].get("multiplier", 1),
+                }
+                for symbol in config["symbols"]
+            }
+
             stage = "store"
-            # Compose via the single Gateway composition root (returns GatewayBtApiStore).
-            store = create_gateway_store(
-                config={"mode": "gateway", "gateway_strategy": config["gateway_strategy"]},
-                gateway_host=host,
-                gateway_security_profiles=profiles,
-                expected_run_id=run_id,
+            store = GatewayBtApiStore(
+                session=gw_session,
+                runtime_mode="paper",
+                route=parsed.exchange_name,
+                account_id=parsed.account_scope,
+                strategy_id=strategy_uuid,
+                write_enabled=bool(args.write_enabled),
+                default_quantity_unit="lots",
+                state_dir=str(run_dir),
                 contract_metadata=metadata,
             )
             lifecycle.store = store
+
             stage = "broker"
-            broker = store.getbroker(**config.get("broker", {}))
+            broker = store.getbroker(risk_port=risk_client, **config.get("broker", {}))
+            if exec_client is not None:
+                broker.attach_service_execution_session(exec_client)
             lifecycle.broker = broker
             for symbol, row in contracts.items():
                 if symbol in instruments:
-                    broker.setcommission(commission=0.0, margin=1.0, mult=float(row.get("multiplier", 1)), name=symbol)
-            cerebro = bt.Cerebro(stdstats=False)
+                    broker.setcommission(
+                        commission=0.0,
+                        margin=1.0,
+                        mult=float(row.get("multiplier", 1)),
+                        name=symbol,
+                    )
+
+            cerebro = bt.Cerebro(stdstats=False, quicknotify=True)
             lifecycle.cerebro = cerebro
             cerebro.setbroker(broker)
+
             feed_defaults = dict(config.get("feed", {}))
-            timeframe = {"ticks": bt.TimeFrame.Ticks, "seconds": bt.TimeFrame.Seconds,
-                         "minutes": bt.TimeFrame.Minutes, "days": bt.TimeFrame.Days}
+            timeframe_map = {
+                "ticks": bt.TimeFrame.Ticks,
+                "seconds": bt.TimeFrame.Seconds,
+                "minutes": bt.TimeFrame.Minutes,
+                "days": bt.TimeFrame.Days,
+            }
             feeds = []
-            # Only explicitly declared Gateway scopes are projected. The local
-            # calendars.root declaration is not a source or authority for this read.
             calendar_scopes = gateway_calendar_scopes(parsed, config["symbols"])
             stage = "feed"
             for symbol in config["symbols"]:
                 options = dict(feed_defaults)
                 options.update(calendar_scopes.get(symbol, {}))
-                for key in ("event_time_max_age", "receive_time_max_age", "incomplete_volume_bars",
-                            "allow_stale_market_feed"):
+                for key in (
+                    "event_time_max_age",
+                    "receive_time_max_age",
+                    "incomplete_volume_bars",
+                    "allow_stale_market_feed",
+                ):
                     if key in contracts[symbol]:
                         options[key] = contracts[symbol][key]
-                frame = timeframe[options.pop("timeframe", "ticks")]
+                frame = timeframe_map[options.pop("timeframe", "ticks")]
                 compression = options.pop("compression", 1)
                 options.setdefault("backfill_start", False)
+                options.setdefault("prime_live_ticker", True)
                 options.setdefault("price_tick", contracts[symbol]["price_tick"])
-                data = store.getdata(dataname=symbol, timeframe=frame, compression=compression, **options)
+                data = store.getdata(
+                    dataname=symbol,
+                    symbol=symbol,
+                    timeframe=frame,
+                    compression=compression,
+                    **options,
+                )
                 cerebro.adddata(data, name=symbol)
                 feeds.append(data)
+
             cerebro.addstrategy(strategy, **config.get("strategy_params", {}))
             logger_config = dict(config.get("trade_logger") or {})
             if logger_config.pop("enabled", True):
-                import datetime
-
                 stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
                 log_dir = (path.parent / "logs" / path.stem / stamp).resolve()
-                for key in ("log_orders", "log_trades", "log_positions", "log_signals", "log_errors",
-                            "log_value", "log_system", "log_position_snapshot"):
+                for key in (
+                    "log_orders",
+                    "log_trades",
+                    "log_positions",
+                    "log_signals",
+                    "log_errors",
+                    "log_value",
+                    "log_system",
+                    "log_position_snapshot",
+                ):
                     logger_config.setdefault(key, True)
                 logger_config.setdefault("log_format", "json")
                 logger_config.setdefault("log_to_console", False)
                 cerebro.addobserver(bt.observers.TradeLogger, log_dir=str(log_dir), **logger_config)
-            seconds = args.run_seconds if args.run_seconds is not None else float(config.get("run_timeout_seconds", 0))
+
+            seconds = (
+                args.run_seconds
+                if args.run_seconds is not None
+                else float(config.get("run_timeout_seconds", 0))
+            )
             if not math.isfinite(seconds) or seconds < 0:
                 raise ValueError("TIMEOUT_INVALID")
 
@@ -427,50 +783,81 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
                 if args.run_id is None:
                     error_code = "stop_request_requires_run_id"
                     raise ValueError(error_code)
-                try:
-                    stop_request_strategy_uuid = load_identity(run_dir).strategy_uuid
-                except Exception:
-                    error_code = "stop_request_identity_unavailable"
-                    raise
+                stop_request_strategy_uuid: str | None = strategy_uuid
             else:
                 stop_request_strategy_uuid = None
+
             termination = stop_on_terminate(
-                cerebro, stop_request_file=stop_request_file,
+                cerebro,
+                stop_request_file=stop_request_file,
                 stop_request_strategy_uuid=stop_request_strategy_uuid,
                 stop_request_run_id=args.run_id,
             )
             lifecycle.termination = termination
+
             stage = "status_writer"
             contract = RunStatusWriter(
-                run_dir, run_id=run_id,
-                heartbeat_interval_s=(DEFAULT_HEARTBEAT_INTERVAL_S
-                    if args.heartbeat_interval is None else args.heartbeat_interval),
-                facts_provider=lambda: get_run_facts(broker),
-                data_state_provider=lambda: get_run_data_state(feeds),
-                stop_budget=compute_stop_budget(**get_run_stop_parameters(broker)),
+                run_dir,
+                run_id=run_id,
+                strategy_uuid=strategy_uuid,
+                heartbeat_interval_s=(
+                    DEFAULT_HEARTBEAT_INTERVAL_S
+                    if args.heartbeat_interval is None
+                    else args.heartbeat_interval
+                ),
+                facts_provider=lambda: _run_facts_for_broker(broker),
+                data_state_provider=lambda: _run_data_state_for_feeds(feeds),
+                stop_budget=compute_stop_budget(),
                 stop_request_provider=termination.request_state,
             )
             lifecycle.contract = contract
             contract.start()
 
             class RunProgress(bt.Analyzer):
-                params = (("contract", None),)
+                params = (("contract", None), ("mon_client", None), ("unit_name", ""), ("route", ""))
 
                 def start(self):
                     self.p.contract.set_phase("LIVE")
 
                 def next(self):
                     self.p.contract.loop_progress()
+                    mc = self.p.mon_client
+                    if mc is not None:
+                        with contextlib.suppress(Exception):
+                            mc.call(
+                                RpcRequestFrame(
+                                    request_id=f"mon-hb-{uuid.uuid4().hex[:8]}",
+                                    operation="monitor.ingest_telemetry",
+                                    caller_identity=self.p.unit_name,
+                                    scope="monitor.write",
+                                    payload={
+                                        "metric": "bt_strategy_bar_progress",
+                                        "value": 1.0,
+                                        "route": self.p.route,
+                                        "component": self.p.unit_name,
+                                    },
+                                    timeout_ms=1000,
+                                )
+                            )
 
             stage = "analyzer"
-            cerebro.addanalyzer(RunProgress, contract=contract)
-            # Distinguish run() failures before Cerebro's own cleanup boundary.
+            cerebro.addanalyzer(
+                RunProgress,
+                contract=contract,
+                mon_client=mon_client,
+                unit_name=run_dir.name,
+                route=parsed.exchange_name,
+            )
+
             runstrategies = getattr(cerebro, "runstrategies", None)
             if callable(runstrategies):
-                def tracked_runstrategies(*args, **kwargs):
+
+                def tracked_runstrategies(*r_args, **r_kwargs):
                     lifecycle.runstrategies_entered = True
-                    return runstrategies(*args, **kwargs)
+                    return runstrategies(*r_args, **r_kwargs)
+
                 cerebro.runstrategies = tracked_runstrategies
+
             stage = "run"
             lifecycle.install_signal_guard()
             with termination:
@@ -482,20 +869,21 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
                 cerebro.run()
         except BaseException as exc:
             failure = exc
-            try:
+            with contextlib.suppress(BaseException):
                 import logging
 
-                exc_code = getattr(exc, "code", None)
                 logging.getLogger("bt_api_ctp").warning(
-                    "gateway runner failed: stage=%s exc=%s code=%s",
+                    "gateway runner failed: stage=%s exc=%s",
                     stage,
                     type(exc).__name__,
-                    exc_code if type(exc_code) is str and len(exc_code) <= 64 else None,
                 )
-            except BaseException:
-                pass
-            diagnostic({"status": "CRASHED" if stage == "run" else "BLOCKED",
-                        "stage": stage, "error_code": error_code})
+            diagnostic(
+                {
+                    "status": "CRASHED" if stage == "run" else "BLOCKED",
+                    "stage": stage,
+                    "error_code": error_code,
+                }
+            )
         finally:
             cleanup_confirmed = lifecycle.prepare_cleanup()
             if not cleanup_confirmed:
@@ -508,7 +896,7 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
             if not cleanup_confirmed:
                 failure = failure or RuntimeError("GATEWAY_CLEANUP_UNCERTAIN")
             try:
-                if cleanup_confirmed:
+                if cleanup_confirmed and lifecycle.broker is not None:
                     summary = lifecycle.broker.get_shutdown_summary()
             except BaseException as exc:
                 if isinstance(exc, (KeyboardInterrupt, SystemExit)) and not isinstance(
@@ -517,10 +905,8 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
                     failure = exc
                 else:
                     failure = failure or RuntimeError("GATEWAY_SUMMARY_FAILED")
-                diagnostic({"status": "CRASHED", "stage": "summary",
-                            "error_code": "GATEWAY_SUMMARY_FAILED"})
+                diagnostic({"status": "CRASHED", "stage": "summary", "error_code": "GATEWAY_SUMMARY_FAILED"})
             try:
-                # Never pass arbitrary exception text or codes into the status writer.
                 conclusion = lifecycle.contract.finish(
                     broker_summary=summary,
                     exception=RuntimeError("GATEWAY_RUN_FAILED") if failure is not None else None,
@@ -532,13 +918,11 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
                     failure = exc
                 else:
                     failure = failure or RuntimeError("GATEWAY_FINISH_FAILED")
-                diagnostic({"status": "CRASHED", "stage": "finish",
-                            "error_code": "GATEWAY_FINISH_FAILED"})
+                diagnostic({"status": "CRASHED", "stage": "finish", "error_code": "GATEWAY_FINISH_FAILED"})
             finally:
-                try:
+                with contextlib.suppress(BaseException):
                     lifecycle.contract.stop_heartbeat()
-                except BaseException:
-                    pass
+
         if isinstance(failure, KeyboardInterrupt):
             raise KeyboardInterrupt() from None
         if isinstance(failure, SystemExit):
@@ -548,8 +932,7 @@ def main(strategy, title, run_dir, argv=None, *, _retained_wait=None):
             return 1 if stage == "run" else 2
         if conclusion is None:
             return 2
-        print(json.dumps({"status": conclusion.outcome, "mode": "gateway",
-                          "exit_code": conclusion.exit_code}))
+        print(json.dumps({"status": conclusion.outcome, "mode": "gateway", "exit_code": conclusion.exit_code}), flush=True)
         return conclusion.exit_code
     finally:
         if not cleanup_confirmed:
