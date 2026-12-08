@@ -282,10 +282,6 @@ class ComboRightStrategy(bt.Strategy):
         if self.position:
             return
 
-        max_shift = int(self.p.shift) + max(int(self.p.p2), int(self.p.p3), int(self.p.p4)) * 4
-        if len(self.data) <= max_shift:
-            return
-
         signal = self._supervisor()
         if signal > 0 or signal < 0:
             self.signal_count += 1
@@ -531,30 +527,30 @@ def test_308_0307_1148_combo_right() -> None:
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
     # Guarding len(data) > max_shift prevents perceptron wraparound into future tail prices.
-    assert metrics.get('bar_num') == 6119, f"bar_num: expected=6119, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6044, f"bar_num: expected=6044, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 1315, f"buy_count: expected=1315, got={metrics.get('buy_count')!r}"
-    assert metrics.get('sell_count') == 1099, f"sell_count: expected=1099, got={metrics.get('sell_count')!r}"
+    assert metrics.get('sell_count') == 1098, f"sell_count: expected=1098, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 1197, f"win_count: expected=1197, got={metrics.get('win_count')!r}"
-    assert metrics.get('loss_count') == 1216, f"loss_count: expected=1216, got={metrics.get('loss_count')!r}"
-    assert metrics.get('total_trades') == 2414, f"total_trades: expected=2414, got={metrics.get('total_trades')!r}"
-    assert metrics.get('trade_count') == 2413, f"trade_count: expected=2413, got={metrics.get('trade_count')!r}"
+    assert metrics.get('loss_count') == 1215, f"loss_count: expected=1215, got={metrics.get('loss_count')!r}"
+    assert metrics.get('total_trades') == 2413, f"total_trades: expected=2413, got={metrics.get('total_trades')!r}"
+    assert metrics.get('trade_count') == 2412, f"trade_count: expected=2412, got={metrics.get('trade_count')!r}"
     assert metrics.get('won') == 1197, f"won: expected=1197, got={metrics.get('won')!r}"
-    assert metrics.get('lost') == 1216, f"lost: expected=1216, got={metrics.get('lost')!r}"
+    assert metrics.get('lost') == 1215, f"lost: expected=1215, got={metrics.get('lost')!r}"
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
-    _close(metrics.get('signal_count'), 2414.0, tol=2.414000e-03, key='signal_count')
+    _close(metrics.get('signal_count'), 2413.0, tol=2.413000e-03, key='signal_count')
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_cash'), 1000904.0990000032, tol=1.000904e+00, key='final_cash')
-    _close(metrics.get('final_value'), 1000904.1000000032, tol=1.000904e+00, key='final_value')
-    _close(metrics.get('net_pnl'), 904.1000000032363, tol=9.041000e-04, key='net_pnl')
-    _close(metrics.get('total_return_pct'), 0.09041000000031829, tol=1.000000e-06, key='total_return_pct')
-    _close(metrics.get('win_rate'), 49.58574979287489, tol=4.958575e-05, key='win_rate')
-    _close(metrics.get('profit_factor'), 1.0092971867007672, tol=1.009297e-06, key='profit_factor')
+    _close(metrics.get('final_cash'), 1000956.1990000033, tol=1.000956e+00, key='final_cash')
+    _close(metrics.get('final_value'), 1000956.2000000033, tol=1.000956e+00, key='final_value')
+    _close(metrics.get('net_pnl'), 956.2000000033295, tol=9.562000e-04, key='net_pnl')
+    _close(metrics.get('total_return_pct'), 0.09562000000034043, tol=1.000000e-06, key='total_return_pct')
+    _close(metrics.get('win_rate'), 49.60629921259843, tol=4.960630e-05, key='win_rate')
+    _close(metrics.get('profit_factor'), 1.0098354212321858, tol=1.009835e-06, key='profit_factor')
     _close(metrics.get('open_position_size'), 0.1, tol=1.000000e-06, key='open_position_size')
     _close(metrics.get('open_position_price'), 5175.81, tol=5.175810e-03, key='open_position_price')
-    _close(metrics.get('max_drawdown'), 0.6500472676701626, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('sharpe_ratio'), 1.132493692231939, tol=1.132494e-06, key='sharpe_ratio')
-    _close(metrics.get('annual_return_pct'), 5.496217083834499, tol=5.496217e-06, key='annual_return_pct')
-    _close(metrics.get('sqn'), 0.14610825365746724, tol=1.000000e-06, key='sqn')
+    _close(metrics.get('max_drawdown'), 0.6500136030402784, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('sharpe_ratio'), 1.196424481946632, tol=1.196424e-06, key='sharpe_ratio')
+    _close(metrics.get('annual_return_pct'), 5.821839002698634, tol=5.821839e-06, key='annual_return_pct')
+    _close(metrics.get('sqn'), 0.15448989854527195, tol=1.000000e-06, key='sqn')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (
         _total_trades

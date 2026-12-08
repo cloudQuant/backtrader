@@ -173,8 +173,6 @@ class ETurboFxStrategy(bt.Strategy):
             return
 
         n = int(self.p.n)
-        if len(self.data) <= n:
-            return
 
         up_1, dn_1, up_2, dn_2 = self._signal_counts()
         open_buy = up_1 == n and up_2 == n - 1
@@ -475,7 +473,7 @@ def test_282_0283_1153_e_turbofx() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "no metrics captured during run"
 
-    assert metrics.get('bar_num') == 6129, f"bar_num: expected=6129, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6125, f"bar_num: expected=6125, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 88, f"buy_count: expected=88, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 102, f"sell_count: expected=102, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 91, f"win_count: expected=91, got={metrics.get('win_count')!r}"

@@ -501,7 +501,7 @@ def test_208_0207_1160_up3x1() -> None:
     results = cerebro.run(runonce=True)
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
-    assert metrics.get('bar_num') == 6010, f"bar_num: expected=6010, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6001, f"bar_num: expected=6001, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 33, f"buy_count: expected=33, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 35, f"sell_count: expected=35, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 28, f"win_count: expected=28, got={metrics.get('win_count')!r}"

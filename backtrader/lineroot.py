@@ -116,6 +116,8 @@ class LineRoot(LineRootMixin, metabase.BaseMixin):
         to not wait for all indicators to produce a value
 
         """
+        if getattr(self, "_ltype", None) == LineRoot.StratType:
+            self._user_minperiod = max(1, int(minperiod))
         self._minperiod = minperiod
 
     # Update minimum period, minimum period may have been calculated elsewhere, compare with existing minimum period, choose the largest one as minimum period
@@ -640,6 +642,11 @@ class LineMultiple(LineRoot):
         """
         The passed minperiod is fed to the lines
         """
+        if getattr(self, "_ltype", None) == LineRoot.StratType:
+            cur = getattr(self, "_user_minperiod", None)
+            base = 1 if cur is None else cur
+            self._user_minperiod = base + max(1, int(minperiod)) - 1
+
         has_child_iterators = False
         try:
             has_child_iterators = any(self._lineiterators.values())
@@ -667,6 +674,10 @@ class LineMultiple(LineRoot):
         """
         The passed minperiod is fed to the lines
         """
+        if getattr(self, "_ltype", None) == LineRoot.StratType:
+            cur = getattr(self, "_user_minperiod", None)
+            base = 1 if cur is None else cur
+            self._user_minperiod = max(1, base + int(minperiod))
         for line in self.lines:
             line.incminperiod(minperiod)
 

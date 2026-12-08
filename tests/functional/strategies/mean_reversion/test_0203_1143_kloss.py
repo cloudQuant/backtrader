@@ -596,7 +596,7 @@ def test_204_0203_1143_kloss() -> None:
     results = cerebro.run(runonce=True)
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
-    assert metrics.get('bar_num') == 6119, f"bar_num: expected=6119, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6109, f"bar_num: expected=6109, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 6, f"buy_count: expected=6, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 9, f"sell_count: expected=9, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 8, f"win_count: expected=8, got={metrics.get('win_count')!r}"

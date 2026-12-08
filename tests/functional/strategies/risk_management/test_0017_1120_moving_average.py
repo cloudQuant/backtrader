@@ -452,7 +452,7 @@ def test_17_0017_1120_moving_average() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
-    assert metrics.get('bar_num') == 6118, f"bar_num: expected=6118, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6110, f"bar_num: expected=6110, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 224, f"buy_count: expected=224, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 145, f"sell_count: expected=145, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 101, f"win_count: expected=101, got={metrics.get('win_count')!r}"

@@ -619,7 +619,7 @@ def test_206_0205_1149_terminator_v2_0() -> None:
     results = cerebro.run(runonce=True)
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
-    assert metrics.get('bar_num') == 6104, f"bar_num: expected=6104, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6100, f"bar_num: expected=6100, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 816, f"buy_count: expected=816, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 858, f"sell_count: expected=858, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 822, f"win_count: expected=822, got={metrics.get('win_count')!r}"
@@ -630,15 +630,15 @@ def test_206_0205_1149_terminator_v2_0() -> None:
     assert metrics.get('lost') == 348, f"lost: expected=348, got={metrics.get('lost')!r}"
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_value'), 896124.2000000059, tol=8.961242e-01, key='final_value')
-    _close(metrics.get('net_pnl'), -103875.79999999411, tol=1.038758e-01, key='net_pnl')
-    _close(metrics.get('total_return_pct'), -10.387579999999408, tol=1.038758e-05, key='total_return_pct')
+    _close(metrics.get('final_value'), 896134.1000000058, tol=8.961341e-01, key='final_value')
+    _close(metrics.get('net_pnl'), -103865.8999999942, tol=1.038659e-01, key='net_pnl')
+    _close(metrics.get('total_return_pct'), -10.38658999999942, tol=1.038659e-05, key='total_return_pct')
     _close(metrics.get('win_rate'), 70.19641332194705, tol=7.019641e-05, key='win_rate')
-    _close(metrics.get('profit_factor'), 0.5978772137840811, tol=1.000000e-06, key='profit_factor')
-    _close(metrics.get('max_drawdown'), 21.59681571055866, tol=2.159682e-05, key='max_drawdown')
-    _close(metrics.get('sharpe_ratio'), -5.089458975437574, tol=5.089459e-06, key='sharpe_ratio')
-    _close(metrics.get('annual_return_pct'), -99.84869194597185, tol=9.984869e-05, key='annual_return_pct')
-    _close(metrics.get('sqn'), -0.5790842414252243, tol=1.000000e-06, key='sqn')
+    _close(metrics.get('profit_factor'), 0.5979155368147129, tol=1.000000e-06, key='profit_factor')
+    _close(metrics.get('max_drawdown'), 21.59660971061403, tol=2.159661e-05, key='max_drawdown')
+    _close(metrics.get('sharpe_ratio'), -5.088957854457073, tol=5.088958e-06, key='sharpe_ratio')
+    _close(metrics.get('annual_return_pct'), -99.8485929444002, tol=9.984859e-05, key='annual_return_pct')
+    _close(metrics.get('sqn'), -0.5790290271702976, tol=1.000000e-06, key='sqn')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (
         _total_trades

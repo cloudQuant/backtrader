@@ -1169,6 +1169,37 @@ class Strategy(StrategyBase):
         # Set strategy minimum period to max of indicator and data minperiods
         self._minperiod = max(minperiods or [self._minperiod])
 
+        # Propagate ONLY explicit user-declared strategy minimum period
+        # (from Strategy.setminperiod / addminperiod / incminperiod) to self._minperiod
+        # and to the specific data feed slot that clocks this strategy.
+        user_mp = getattr(self, "_user_minperiod", None)
+        if user_mp is not None and user_mp > 1:
+            if user_mp > self._minperiod:
+                self._minperiod = user_mp
+            if self._minperiods:
+                clock = getattr(self, "_clock", None)
+                if isinstance(clock, LineSeriesStub):
+                    clock = clock.lines[0]
+                clock_idx = None
+                if clock is None or "MinimalClock" in type(clock).__name__:
+                    clock_idx = 0
+                elif _first_data_owner_by_id is not None and id(clock) in _first_data_owner_by_id:
+                    owner_feed = _first_data_owner_by_id[id(clock)]
+                    for idx, d in enumerate(self.datas):
+                        if d is owner_feed:
+                            clock_idx = idx
+                            break
+                else:
+                    for idx, d in enumerate(self.datas):
+                        if d is clock or (
+                            hasattr(d, "lines") and any(clock is line for line in d.lines)
+                        ):
+                            clock_idx = idx
+                            break
+                if clock_idx is not None and clock_idx < len(self._minperiods):
+                    if user_mp > self._minperiods[clock_idx]:
+                        self._minperiods[clock_idx] = user_mp
+
         # Update _minperiods for strategy-owned LineActions, but only for their
         # associated data. For multi-data strategies, LineActions minperiod
         # should only affect the source data that clocks the expression.

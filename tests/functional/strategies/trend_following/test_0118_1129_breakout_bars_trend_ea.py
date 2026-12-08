@@ -540,7 +540,7 @@ def test_118_0118_1129_breakout_bars_trend_ea() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
-    assert metrics.get('bar_num') == 6129, f"bar_num: expected=6129, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6127, f"bar_num: expected=6127, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 24, f"buy_count: expected=24, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 28, f"sell_count: expected=28, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 21, f"win_count: expected=21, got={metrics.get('win_count')!r}"

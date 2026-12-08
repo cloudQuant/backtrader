@@ -480,7 +480,7 @@ def test_205_0204_1146_t3ma_mtc() -> None:
     results = cerebro.run(runonce=True)
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
-    assert metrics.get('bar_num') == 6093, f"bar_num: expected=6093, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6081, f"bar_num: expected=6081, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 86, f"buy_count: expected=86, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 84, f"sell_count: expected=84, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 101, f"win_count: expected=101, got={metrics.get('win_count')!r}"

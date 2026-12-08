@@ -448,7 +448,7 @@ def test_203_0202_1134_bobsley_ea() -> None:
     results = cerebro.run(runonce=True)
     metrics = _extract_metrics_compat(results[0], cerebro, inputs, config)
 
-    assert metrics.get('bar_num') == 6054, f"bar_num: expected=6054, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6049, f"bar_num: expected=6049, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 148, f"buy_count: expected=148, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 155, f"sell_count: expected=155, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 131, f"win_count: expected=131, got={metrics.get('win_count')!r}"

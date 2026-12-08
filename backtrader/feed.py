@@ -143,9 +143,10 @@ class AbstractDataBase(dataseries.OHLCDateTime):
 
         # CRITICAL FIX: Mark all lines as belonging to a data feed
         # This must be done AFTER _init_postinit to ensure lines are fully initialized
-        # This allows LineSeries.__getitem__ and LineBuffer.__getitem__ to correctly
-        # raise IndexError when accessing out-of-range indices
-        # This is essential for expire_order_close() to detect insufficient data
+        # This allows LineSeries.__getitem__ and LineBuffer.__getitem__ to enforce
+        # both forward out-of-range checks (for expire_order_close()) and R71-095
+        # reverse historical underflow checks (current_idx + ago < 0 -> IndexError,
+        # preventing preload=True negative-index wraparound to future tail bars).
         if hasattr(self, "lines") and self.lines is not None:
             try:
                 for line in self.lines:

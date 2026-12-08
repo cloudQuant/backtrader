@@ -697,7 +697,7 @@ def test_5_0005_opening_closing_on_time_v2() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
-    assert metrics.get('bar_num') == 5930, f"bar_num: expected=5930, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 5928, f"bar_num: expected=5928, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 49, f"buy_count: expected=49, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 15, f"sell_count: expected=15, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 38, f"win_count: expected=38, got={metrics.get('win_count')!r}"
@@ -713,7 +713,7 @@ def test_5_0005_opening_closing_on_time_v2() -> None:
     _close(metrics.get('net_pnl'), 3121.0000000004657, tol=3.121000e-03, key='net_pnl')
     _close(metrics.get('total_return_pct'), 0.31210000000003735, tol=1.000000e-06, key='total_return_pct')
     _close(metrics.get('win_rate'), 59.375, tol=5.937500e-05, key='win_rate')
-    _close(metrics.get('profit_factor'), 1.1717005006326768, tol=1.071701e-06, key='profit_factor')
+    _close(metrics.get('profit_factor'), 1.1717005006326768, tol=1.171701e-06, key='profit_factor')
     _close(metrics.get('open_position_size'), 0.0, tol=1.000000e-06, key='open_position_size')
     _close(metrics.get('open_position_price'), 0.0, tol=1.000000e-06, key='open_position_price')
     _close(metrics.get('max_drawdown'), 0.5928999999999651, tol=1.000000e-06, key='max_drawdown')

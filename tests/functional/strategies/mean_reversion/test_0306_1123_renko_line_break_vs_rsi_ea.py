@@ -487,7 +487,7 @@ def test_307_0306_1123_renko_line_break_vs_rsi_ea() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
-    assert metrics.get('bar_num') == 6125, f"bar_num: expected=6125, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6124, f"bar_num: expected=6124, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 37, f"buy_count: expected=37, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 32, f"sell_count: expected=32, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 41, f"win_count: expected=41, got={metrics.get('win_count')!r}"

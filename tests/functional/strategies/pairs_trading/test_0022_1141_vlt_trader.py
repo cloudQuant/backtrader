@@ -144,8 +144,6 @@ class VltTraderStrategy(bt.Strategy):
             True if the prior bar's range is below the minimum of the preceding
             ``period`` bars and the bar before it was not already contracted.
         """
-        if len(self.data) <= int(self.p.period) + 2:
-            return False
         current_range = float(self.data.high[-1]) - float(self.data.low[-1])
         prior_ranges = [float(self.data.high[-i]) - float(self.data.low[-i]) for i in range(2, int(self.p.period) + 2)]
         min_prior = min(prior_ranges)
@@ -535,7 +533,7 @@ def test_22_0022_1141_vlt_trader() -> None:
     assert metrics is not None, "no metrics captured during run"
 
     # Guarding len(data) > period + 2 prevents early-bar wraparound into future tail prices.
-    assert metrics.get('bar_num') == 6129, f"bar_num: expected=6129, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6116, f"bar_num: expected=6116, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 0, f"buy_count: expected=0, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 1, f"sell_count: expected=1, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 0, f"win_count: expected=0, got={metrics.get('win_count')!r}"

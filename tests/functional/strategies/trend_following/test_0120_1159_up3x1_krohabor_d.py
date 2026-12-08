@@ -533,7 +533,7 @@ def test_120_0120_1159_up3x1_krohabor_d() -> None:
     metrics = captured.get("metrics")
     assert metrics is not None, "extract_metrics() was not called"
 
-    assert metrics.get('bar_num') == 6010, f"bar_num: expected=6010, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6001, f"bar_num: expected=6001, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 19, f"buy_count: expected=19, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 16, f"sell_count: expected=16, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 19, f"win_count: expected=19, got={metrics.get('win_count')!r}"

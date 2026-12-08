@@ -200,7 +200,7 @@ def test_168_0169_0769_doubleup() -> None:
     trade_analysis = strat.analyzers.trade.get_analysis()
     total_trades = trade_analysis.get("total", {}).get("closed", 0)
 
-    assert strat.bar_num == 6096
+    assert strat.bar_num == 6093
     assert strat.buy_count == 72
     assert strat.sell_count == 65
     assert strat.win_count == 129

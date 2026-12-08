@@ -218,9 +218,6 @@ class TradeChannelStrategy(bt.Strategy):
         if self._check_stop():
             return
 
-        if len(self.data) <= int(self.p.channel_period) + 1:
-            return
-
         resist, resist_prev, support, support_prev, pivot, close_prev, high_prev, low_prev = self._channel_values()
         atr_prev = float(self.atr[-1])
 
@@ -476,7 +473,7 @@ def test_122_0122_1165_tradechannel() -> None:
     assert metrics is not None, "extract_metrics() was not called"
 
     # Guarding len(data) > channel_period + 1 prevents early-bar wraparound into future tail prices.
-    assert metrics.get('bar_num') == 6125, f"bar_num: expected=6125, got={metrics.get('bar_num')!r}"
+    assert metrics.get('bar_num') == 6107, f"bar_num: expected=6107, got={metrics.get('bar_num')!r}"
     assert metrics.get('buy_count') == 231, f"buy_count: expected=231, got={metrics.get('buy_count')!r}"
     assert metrics.get('sell_count') == 182, f"sell_count: expected=182, got={metrics.get('sell_count')!r}"
     assert metrics.get('win_count') == 362, f"win_count: expected=362, got={metrics.get('win_count')!r}"
@@ -488,18 +485,18 @@ def test_122_0122_1165_tradechannel() -> None:
     _close(metrics.get('bars'), 6129.0, tol=6.129000e-03, key='bars')
     _close(metrics.get('signal_count'), 413.0, tol=4.130000e-04, key='signal_count')
     _close(metrics.get('initial_cash'), 1000000.0, tol=1.000000e+00, key='initial_cash')
-    _close(metrics.get('final_cash'), 1009763.6890000001, tol=1.009764e+00, key='final_cash')
-    _close(metrics.get('final_value'), 1009763.6900000002, tol=1.009764e+00, key='final_value')
-    _close(metrics.get('net_pnl'), 9763.690000000177, tol=9.763690e-03, key='net_pnl')
-    _close(metrics.get('total_return_pct'), 0.9763690000000214, tol=1.000000e-06, key='total_return_pct')
+    _close(metrics.get('final_cash'), 1009748.689, tol=1.009749e+00, key='final_cash')
+    _close(metrics.get('final_value'), 1009748.6900000001, tol=1.009749e+00, key='final_value')
+    _close(metrics.get('net_pnl'), 9748.69000000006, tol=9.748690e-03, key='net_pnl')
+    _close(metrics.get('total_return_pct'), 0.9748690000000115, tol=1.000000e-06, key='total_return_pct')
     _close(metrics.get('win_rate'), 87.65133171912834, tol=8.765133e-05, key='win_rate')
-    _close(metrics.get('profit_factor'), 1.371478036388869, tol=1.371478e-06, key='profit_factor')
+    _close(metrics.get('profit_factor'), 1.3707828986449515, tol=1.370783e-06, key='profit_factor')
     _close(metrics.get('open_position_size'), -0.1, tol=1.000000e-06, key='open_position_size')
     _close(metrics.get('open_position_price'), 5052.9, tol=5.052900e-03, key='open_position_price')
-    _close(metrics.get('max_drawdown'), 0.558435268232133, tol=1.000000e-06, key='max_drawdown')
-    _close(metrics.get('sharpe_ratio'), 10.084980588838548, tol=1.008498e-05, key='sharpe_ratio')
-    _close(metrics.get('annual_return_pct'), 77.76200328987781, tol=7.776200e-05, key='annual_return_pct')
-    _close(metrics.get('sqn'), 1.664673219010349, tol=1.664673e-06, key='sqn')
+    _close(metrics.get('max_drawdown'), 0.5584435453595605, tol=1.000000e-06, key='max_drawdown')
+    _close(metrics.get('sharpe_ratio'), 10.069477313005386, tol=1.006948e-05, key='sharpe_ratio')
+    _close(metrics.get('annual_return_pct'), 77.60572591409145, tol=7.760573e-05, key='annual_return_pct')
+    _close(metrics.get('sqn'), 1.662286553396079, tol=1.662287e-06, key='sqn')
     _total_trades = metrics.get("total_trades") or metrics.get("trade_num") or metrics.get("trade_count") or 0
     _activity = (
         _total_trades
