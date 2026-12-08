@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import time
 from collections import deque
 from decimal import Decimal
 from typing import Any
@@ -29,6 +30,11 @@ from .order_translator import (
     build_close_plan_request,
     build_order_request,
     map_snapshot_to_bt_status,
+    record_fill_progress_on_order,
+)
+
+_TERMINAL_BT_STATUSES = frozenset(
+    {Order.Completed, Order.Canceled, Order.Rejected, Order.Expired}
 )
 
 
@@ -117,14 +123,19 @@ class BaseBtApiBroker(BrokerBase):
         *,
         risk_port: RiskAdmissionPort | None = None,
         position_mode: str = "net",
+        account_cache_ttl: float = 1.0,
+        strategy_position_cache_ttl: float = 0.5,
         **kwargs: Any,
     ) -> None:
-        # Filter non-BrokerBase kwargs gracefully
-        known = {"commission"}
-        super().__init__(**{k: v for k, v in kwargs.items() if k in known})
+        super().__init__(**{k: v for k, v in kwargs.items() if k == "commission"})
         self.store = store
         self._risk_port = risk_port
         self._position_mode = position_mode
+        self._account_cache_ttl = max(0.0, float(account_cache_ttl))
+        self._strategy_pos_cache_ttl = max(0.0, float(strategy_position_cache_ttl))
+        self._account_cached_at = 0.0
+        self._strategy_pos_cache: dict[str, tuple[float, tuple[PositionSnapshot, ...]]] = {}
+        self._trade_positions: dict[tuple[str, Any], Position] = {}
         self._live_started = False
         self._startup_ready = False
         self._service_execution_session: Any = None
@@ -143,6 +154,10 @@ class BaseBtApiBroker(BrokerBase):
     def _is_market_data_only(self) -> bool:
         return not self.store.config.allows_external_writes
 
+    def _invalidate_caches(self) -> None:
+        self._account_cached_at = 0.0
+        self._strategy_pos_cache.clear()
+
     def attach_service_execution_session(self, session: Any) -> None:
         self._service_execution_session = session
 
@@ -157,8 +172,18 @@ class BaseBtApiBroker(BrokerBase):
         self.store.start(broker=self)
         self._live_started = True
         self._startup_ready = True
+        self._invalidate_caches()
         try:
             self.startingcash = self.getcash()
+        except Exception:
+            pass
+        try:
+            init_pos = self.store.get_verified_strategy_positions()
+            self._strategy_pos_cache[self.store.strategy_id] = (time.monotonic(), init_pos)
+            for sym in {s.symbol for s in init_pos}:
+                pos = _position_from_snapshots(init_pos, sym)
+                if pos.size:
+                    self._trade_positions[(sym, 0)] = pos
         except Exception:
             pass
         try:
@@ -183,17 +208,22 @@ class BaseBtApiBroker(BrokerBase):
                 bt_status=map_snapshot_to_bt_status(snap),
                 filled_quantity=snap.filled_quantity,
                 avg_fill_price=snap.avg_fill_price,
+                comminfo=self.getcommissioninfo(snap.symbol),
+                _accounted_filled_qty=snap.filled_quantity,
+                _accounted_notional=(
+                    snap.filled_quantity * snap.avg_fill_price
+                    if snap.avg_fill_price is not None
+                    else Decimal("0")
+                ),
             )
-            rec.addinfo(
-                restored=True,
-                offset=snap.position_effect.value.lower(),
-            )
+            rec.addinfo(restored=True, offset=snap.position_effect.value.lower())
             self._records_by_coid[coid] = rec
             self._records_by_ref[rec.bt_ref] = rec
             self._restored_orders.append(rec)
 
     def stop(self) -> None:
         self._live_started = False
+        self._invalidate_caches()
         self.store.stop()
         super().stop()
 
@@ -205,10 +235,22 @@ class BaseBtApiBroker(BrokerBase):
                 rec.owner = strategy
         return taken
 
+    def _refresh_account_summary_cached(self) -> None:
+        now = time.monotonic()
+        if (
+            self._live_started
+            and self._account_cached_at > 0.0
+            and (now - self._account_cached_at) < self._account_cache_ttl
+        ):
+            return
+        summary = self.store.session.get_account_summary(self.store.route)
+        self._cash = float(summary.available_margin)
+        self._value = float(summary.equity)
+        self._account_cached_at = time.monotonic()
+
     def getcash(self) -> float:
         try:
-            summary = self.store.session.get_account_summary(self.store.route)
-            self._cash = float(summary.available_margin)
+            self._refresh_account_summary_cached()
         except Exception:
             if not self._live_started:
                 raise
@@ -217,15 +259,25 @@ class BaseBtApiBroker(BrokerBase):
     def getvalue(self, datas: Any = None) -> float:
         del datas
         try:
-            summary = self.store.session.get_account_summary(self.store.route)
-            self._value = float(summary.equity)
+            self._refresh_account_summary_cached()
         except Exception:
             if not self._live_started:
                 raise
         return self._value
 
+    def _get_strategy_snapshots_cached(
+        self, strategy_id: str | None = None
+    ) -> tuple[PositionSnapshot, ...]:
+        sid = strategy_id or self.store.strategy_id
+        now = time.monotonic()
+        cached = self._strategy_pos_cache.get(sid)
+        if cached is not None and (now - cached[0]) < self._strategy_pos_cache_ttl:
+            return cached[1]
+        snaps = self.store.get_verified_strategy_positions(strategy_id=sid)
+        self._strategy_pos_cache[sid] = (time.monotonic(), snaps)
+        return snaps
+
     def getposition(self, data: Any = None, side: str | None = None, clone: bool = True) -> Position:
-        """Return **account-wide** total position (including unassigned / other-strategy fills)."""
         del clone
         if data is None:
             return Position(size=0, price=0.0)
@@ -241,19 +293,16 @@ class BaseBtApiBroker(BrokerBase):
         side: str | None = None,
         strategy_id: str | None = None,
     ) -> Position:
-        """Return **strategy-attributed** position strictly isolated to ``strategy_id``."""
         target_data = strategy_or_data if data is None else data
         symbol = _symbol_for_data(target_data)
-        snaps = self.store.get_verified_strategy_positions(strategy_id=strategy_id)
+        snaps = self._get_strategy_snapshots_cached(strategy_id=strategy_id)
         return _position_from_snapshots(snaps, symbol, side=side)
 
     def get_closable(self, data: Any, side: str) -> dict[str, Any]:
-        """Return explicit today/yesterday closable view from verified strategy positions."""
         symbol = _symbol_for_data(data)
-        norm_side = str(side).strip().lower()
-        target_pos_side = "LONG" if norm_side == "long" else "SHORT"
+        target_pos_side = "LONG" if str(side).strip().lower() == "long" else "SHORT"
         try:
-            snaps = self.store.get_verified_strategy_positions()
+            snaps = self._get_strategy_snapshots_cached()
         except Exception as exc:
             raise RuntimeError(f"STRATEGY_CLOSABLE_UNAVAILABLE: {exc}") from exc
 
@@ -268,35 +317,29 @@ class BaseBtApiBroker(BrokerBase):
             if not venue and ext.get("exchange"):
                 venue = str(ext["exchange"])
             td_qty = Decimal(str(ext.get("today_qty", snap.quantity)))
-            yd_qty = Decimal(str(ext.get("yesterday_qty", max(Decimal("0"), snap.quantity - td_qty))))
+            yd_qty = Decimal(
+                str(ext.get("yesterday_qty", max(Decimal("0"), snap.quantity - td_qty)))
+            )
             today_total += max(Decimal("0"), td_qty)
             yesterday_total += max(Decimal("0"), yd_qty)
 
-        td_val: int | float = (
-            int(today_total.to_integral_value())
-            if today_total == today_total.to_integral_value()
-            else float(today_total)
-        )
-        yd_val: int | float = (
-            int(yesterday_total.to_integral_value())
-            if yesterday_total == yesterday_total.to_integral_value()
-            else float(yesterday_total)
-        )
-        total_dec = today_total + yesterday_total
-        tot_val: int | float = (
-            int(total_dec.to_integral_value())
-            if total_dec == total_dec.to_integral_value()
-            else float(total_dec)
-        )
+        def _num(val: Decimal) -> int | float:
+            return int(val.to_integral_value()) if val == val.to_integral_value() else float(val)
+
         return {
             "venue": venue,
-            "closable_today": td_val,
-            "closable_yesterday": yd_val,
-            "closable": tot_val,
+            "closable_today": _num(today_total),
+            "closable_yesterday": _num(yesterday_total),
+            "closable": _num(today_total + yesterday_total),
         }
 
     def get_cached_report_state(self) -> dict[str, Any]:
-        return {"cash": self._cash or None, "value": self._value or None, "positions": {}}
+        positions: dict[str, Position] = {}
+        cached = self._strategy_pos_cache.get(self.store.strategy_id)
+        if cached is not None:
+            for sym in sorted({s.symbol for s in cached[1]}):
+                positions[sym] = _position_from_snapshots(cached[1], sym)
+        return {"cash": self._cash or None, "value": self._value or None, "positions": positions}
 
     def active_order_count(self) -> int:
         return sum(1 for rec in self._records_by_ref.values() if rec.alive())
@@ -305,16 +348,37 @@ class BaseBtApiBroker(BrokerBase):
         return sum(1 for rec in self._records_by_ref.values() if rec.execution_unknown)
 
     def get_shutdown_summary(self) -> dict[str, Any]:
-        working = self.active_order_count() > 0
-        unknown = self.unknown_order_count() > 0
         return {
             "status": "STOPPED",
-            "working_orders_unresolved": working,
+            "working_orders_unresolved": self.active_order_count() > 0,
             "write_in_flight_unresolved": False,
-            "unknown_unresolved": unknown,
+            "unknown_unresolved": self.unknown_order_count() > 0,
             "startup_rejected": not self._startup_ready,
             "rejection_code": self._last_error_code if not self._startup_ready else None,
         }
+
+    def _record_fill(self, record: LiveOrderRecord) -> None:
+        comminfo = record.comminfo or self.getcommissioninfo(record.data or record.symbol)
+        record_fill_progress_on_order(record, self._trade_positions, comminfo)
+
+    def _maybe_settle_risk(self, record: LiveOrderRecord) -> None:
+        if (
+            record.risk_settled
+            or self._risk_port is None
+            or record.bt_status not in _TERMINAL_BT_STATUSES
+        ):
+            return
+        record.risk_settled = True
+        try:
+            settle_rsv = getattr(self._risk_port, "settle_reservation", None)
+            if record.risk_reservation_id and callable(settle_rsv):
+                settle_rsv(record.risk_reservation_id)
+                return
+            settle_intent = getattr(self._risk_port, "settle_by_intent", None)
+            if record.client_order_id and callable(settle_intent):
+                settle_intent(record.client_order_id)
+        except Exception:
+            pass
 
     def _submit_common(
         self,
@@ -340,14 +404,10 @@ class BaseBtApiBroker(BrokerBase):
         coid = client_order_id or f"{self.store.strategy_id}-ord-{self._seq}"
         meta = getattr(self.store, "contract_metadata", {}).get(symbol, {})
         q_unit: QuantityUnit = (
-            quantity_unit
-            or meta.get("quantity_unit")
-            or self.store.config.default_quantity_unit
+            quantity_unit or meta.get("quantity_unit") or self.store.config.default_quantity_unit
         )  # type: ignore[assignment]
         tif_val = kwargs.pop("time_in_force", meta.get("time_in_force", "GTC"))
-        venue_ext: dict[str, Any] = {}
-        if meta.get("exchange"):
-            venue_ext["exchange"] = str(meta["exchange"])
+        venue_ext = {"exchange": str(meta["exchange"])} if meta.get("exchange") else {}
 
         req = build_order_request(
             symbol=symbol,
@@ -395,6 +455,8 @@ class BaseBtApiBroker(BrokerBase):
             risk_reservation_id = decision.reservation_id
 
         outcome = self.store.place_order(req)
+        self._invalidate_caches()
+        risk_already_released = False
         if (
             risk_reservation_id is not None
             and self._risk_port is not None
@@ -403,6 +465,7 @@ class BaseBtApiBroker(BrokerBase):
             self._risk_port.release_reservation(
                 risk_reservation_id, status=WriteStatus.DEFINITE_REJECT
             )
+            risk_already_released = True
 
         bt_cls = BuyOrder if is_buy else SellOrder
         try:
@@ -430,7 +493,14 @@ class BaseBtApiBroker(BrokerBase):
             bt_order=bt_order,
             owner=owner,
             data=data if not isinstance(data, str) else None,
-            exectype=Order.Limit if exectype is None and req.price is not None else (exectype or Order.Market),
+            exectype=(
+                Order.Limit
+                if exectype is None and req.price is not None
+                else (exectype or Order.Market)
+            ),
+            comminfo=self.getcommissioninfo(data if not isinstance(data, str) else symbol),
+            risk_reservation_id=risk_reservation_id,
+            risk_settled=risk_already_released,
         )
         record.addinfo(
             offset=offset or req.position_effect.value.lower(),
@@ -443,6 +513,13 @@ class BaseBtApiBroker(BrokerBase):
         if outcome.status == WriteStatus.EXECUTION_UNKNOWN or outcome.execution_unknown:
             record.execution_unknown = True
             record.bt_status = Order.Submitted
+            if risk_reservation_id is not None and self._risk_port is not None:
+                try:
+                    self._risk_port.release_reservation(
+                        risk_reservation_id, status=WriteStatus.EXECUTION_UNKNOWN
+                    )
+                except Exception:
+                    pass
             self.event_trajectory.append(
                 {"kind": "WRITE_UNKNOWN", "client_order_id": coid, "symbol": symbol}
             )
@@ -466,6 +543,7 @@ class BaseBtApiBroker(BrokerBase):
                 record.filled_quantity = outcome.order.filled_quantity
                 record.avg_fill_price = outcome.order.avg_fill_price
                 record.bt_status = map_snapshot_to_bt_status(outcome.order)
+                self._record_fill(record)
             else:
                 record.bt_status = Order.Accepted
             self.event_trajectory.append(
@@ -477,9 +555,10 @@ class BaseBtApiBroker(BrokerBase):
                 }
             )
 
+        self._maybe_settle_risk(record)
         self._records_by_coid[coid] = record
         self._records_by_ref[bt_ref] = record
-        self.notifs.append(record)
+        self.notifs.append(record.clone_for_notification())
         return record
 
     def buy(
@@ -547,6 +626,7 @@ class BaseBtApiBroker(BrokerBase):
             strategy_id=self.store.strategy_id,
         )
         res = self.store.submit_close_plan(plan)
+        self._invalidate_caches()
         self.event_trajectory.append(
             {
                 "kind": "CLOSE_PLAN",
@@ -560,7 +640,7 @@ class BaseBtApiBroker(BrokerBase):
 
     def cancel(self, order: LiveOrderRecord | Any) -> Any:
         record = (
-            order
+            self._records_by_ref.get(order.bt_ref, order)
             if isinstance(order, LiveOrderRecord)
             else self._records_by_ref.get(int(getattr(order, "ref", -1)))
         )
@@ -568,8 +648,10 @@ class BaseBtApiBroker(BrokerBase):
             raise KeyError("Order is not tracked by BtApiBroker")
         req = build_cancel_request(record, strategy_id=self.store.strategy_id)
         outcome = self.store.cancel_order(req)
+        self._invalidate_caches()
         if outcome.status == WriteStatus.SENT:
             record.bt_status = Order.Canceled
+            self._maybe_settle_risk(record)
         elif outcome.execution_unknown:
             record.execution_unknown = True
         self.event_trajectory.append(
@@ -579,15 +661,16 @@ class BaseBtApiBroker(BrokerBase):
                 "status": outcome.status.value,
             }
         )
-        self.notifs.append(record)
+        self.notifs.append(record.clone_for_notification())
         return outcome
 
     def next(self) -> None:
-        """Process one deterministic poll->notify->commit->ACK cycle."""
         envelopes = self.store.drain_events()
+        saw_order_or_fill = False
         for env in envelopes:
             payload = env.payload
             if isinstance(payload, OrderSnapshot):
+                saw_order_or_fill = True
                 rec = (
                     self._records_by_coid.get(payload.client_order_id)
                     if payload.client_order_id
@@ -595,12 +678,25 @@ class BaseBtApiBroker(BrokerBase):
                 )
                 bt_st = map_snapshot_to_bt_status(payload)
                 if rec is not None:
+                    prev_st, prev_qty, prev_unk = rec.bt_status, rec.filled_quantity, rec.execution_unknown
                     rec.venue_order_id = payload.order_id
                     rec.filled_quantity = payload.filled_quantity
-                    rec.avg_fill_price = payload.avg_fill_price
+                    if payload.avg_fill_price is not None:
+                        rec.avg_fill_price = payload.avg_fill_price
                     rec.bt_status = bt_st
                     rec.execution_unknown = False
-                    self.notifs.append(rec)
+                    reject_reason = getattr(payload, "reject_reason", None)
+                    if reject_reason:
+                        rec.addinfo(error_msg=str(reject_reason))
+                    self._record_fill(rec)
+                    self._maybe_settle_risk(rec)
+                    if (
+                        bt_st != prev_st
+                        or payload.filled_quantity != prev_qty
+                        or prev_unk
+                        or rec._pending_exbits
+                    ):
+                        self.notifs.append(rec.clone_for_notification())
                 self.event_trajectory.append(
                     {
                         "kind": "ORDER_EVENT",
@@ -611,13 +707,16 @@ class BaseBtApiBroker(BrokerBase):
                     }
                 )
             elif isinstance(payload, FillSnapshot):
+                saw_order_or_fill = True
                 rec = (
                     self._records_by_coid.get(payload.client_order_id)
                     if payload.client_order_id
                     else None
                 )
-                if rec is not None and rec.avg_fill_price is None:
-                    rec.avg_fill_price = payload.price
+                if rec is not None:
+                    rec._last_fill_price = payload.price
+                    if rec.avg_fill_price is None:
+                        rec.avg_fill_price = payload.price
                 self.event_trajectory.append(
                     {
                         "kind": "FILL_EVENT",
@@ -627,6 +726,10 @@ class BaseBtApiBroker(BrokerBase):
                         "price": str(payload.price),
                     }
                 )
+            elif isinstance(payload, PositionSnapshot):
+                saw_order_or_fill = True
+        if saw_order_or_fill:
+            self._invalidate_caches()
 
     def get_notification(self) -> Any:
         return self.notifs.popleft() if self.notifs else None

@@ -1729,6 +1729,19 @@ class TradeLogger(Observer):
         payload.update(fields)
         return payload
 
+    @classmethod
+    def _sanitize_json_floats(cls, value):
+        """Recursively replace non-finite floats (NaN/Inf) with None for strict RFC-8259 JSON."""
+        if isinstance(value, float):
+            return value if math.isfinite(value) else None
+        if isinstance(value, Mapping):
+            return {k: cls._sanitize_json_floats(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [cls._sanitize_json_floats(v) for v in value]
+        if isinstance(value, tuple):
+            return [cls._sanitize_json_floats(v) for v in value]
+        return value
+
     def _emit_payload(self, logger, payload, text_line=None, text_line_factory=None):
         """Write a structured payload, building specialized text only on demand."""
         if logger is None:
@@ -1751,7 +1764,10 @@ class TradeLogger(Observer):
                     unavailable[field] = reasons[metric]
             if unavailable:
                 payload["strategy_financial_unavailable"] = unavailable
-            logger.info(json.dumps(payload, ensure_ascii=False, default=str))
+            payload = self._sanitize_json_floats(payload)
+            logger.info(
+                json.dumps(payload, ensure_ascii=False, allow_nan=False, default=str)
+            )
             return
 
         if text_line_factory is not None:
@@ -3007,13 +3023,27 @@ class TradeLogger(Observer):
         if cached is not None and cached[0] == key:
             return cached[1]
         try:
-            size = (
-                owner.get_strategy_position(data, side="long").size
-                - owner.get_strategy_position(data, side="short").size
-            )
-            position = Position(size=size, price=float("nan") if size else 0.0)
+            long_pos = owner.get_strategy_position(data, side="long")
+            short_pos = owner.get_strategy_position(data, side="short")
+            size = long_pos.size - short_pos.size
+            if not size:
+                price = 0.0
+            elif long_pos.size and not short_pos.size:
+                price = float(getattr(long_pos, "price", float("nan")))
+            elif short_pos.size and not long_pos.size:
+                price = float(getattr(short_pos, "price", float("nan")))
+            else:
+                lp = float(getattr(long_pos, "price", float("nan")))
+                sp = float(getattr(short_pos, "price", float("nan")))
+                gross = abs(float(long_pos.size)) + abs(float(short_pos.size))
+                price = (
+                    (abs(float(long_pos.size)) * lp + abs(float(short_pos.size)) * sp) / gross
+                    if gross > 0
+                    else 0.0
+                )
+            position = Position(size=size, price=price)
             self._gateway_position_unavailable = None
-        except RuntimeError as exc:
+        except (RuntimeError, TimeoutError, OSError) as exc:
             position = None
             reason = str(exc)
             if self.__dict__.get("_gateway_position_unavailable") != reason:
@@ -3415,10 +3445,15 @@ class TradeLogger(Observer):
                     for key, value in contract_fields.items()
                     if key != "current_price"
                 }
+                pos_price = (
+                    round(float(position.price), 4)
+                    if isinstance(position.price, (int, float)) and math.isfinite(position.price)
+                    else None
+                )
                 snapshot["positions"][data_name] = {
                     "size": position.size,
-                    "price": round(position.price, 4),
-                    "value": round(market_value, 8),
+                    "price": pos_price,
+                    "value": round(market_value, 8) if math.isfinite(market_value) else None,
                     "current_price": current_price,
                     **snapshot_fields,
                 }

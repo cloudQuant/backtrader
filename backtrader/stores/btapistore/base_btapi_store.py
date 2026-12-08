@@ -417,7 +417,7 @@ class BaseBtApiStore:
                 # Transient RPC timeout on cumulative ACK watermark: retry on next drain_events()
                 pass
 
-        if self.order_entry_frozen and not page.has_more:
+        if self.order_entry_frozen and not gap_seen and not page.has_more:
             try:
                 self.reconcile_after_gap()
             except Exception:

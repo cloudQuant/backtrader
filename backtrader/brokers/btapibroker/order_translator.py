@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+import math
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
@@ -19,7 +21,8 @@ from bt_api_base.contracts import (
     TimeInForce,
 )
 
-from ...order import Order
+from ...order import Order, OrderExecutionBit
+from ...position import Position, trade_key_from_order
 from ...utils import AutoOrderedDict
 
 
@@ -50,8 +53,13 @@ class _LiveExecutedView:
     remsize: float = 0.0
     dt: float = 0.0
     exbits: tuple[Any, ...] = ()
+    _pending_holder: list[Any] | None = None
 
     def iterpending(self):
+        if self._pending_holder:
+            items = tuple(self._pending_holder)
+            self._pending_holder.clear()
+            return iter(items)
         return iter(())
 
 
@@ -68,7 +76,7 @@ _STATUS_NAMES: dict[int, str] = {
 }
 
 
-@dataclass
+@dataclass(eq=False)
 class LiveOrderRecord:
     """Broker-side tracking record bridging a Backtrader Order interface to L0 order state."""
 
@@ -105,6 +113,24 @@ class LiveOrderRecord:
     comminfo: Any = None
     p: _LiveOrderParams = field(default_factory=_LiveOrderParams)
     info: AutoOrderedDict = field(default_factory=AutoOrderedDict)
+    risk_reservation_id: str | None = None
+    risk_settled: bool = False
+    _accounted_filled_qty: Decimal = Decimal("0")
+    _accounted_notional: Decimal = Decimal("0")
+    _last_fill_price: Decimal | None = None
+    _total_commission: float = 0.0
+    _executed_dt: float = 0.0
+    _all_exbits: list[Any] = field(default_factory=list)
+    _pending_exbits: list[Any] = field(default_factory=list)
+
+    def __eq__(self, other: object) -> bool:
+        return other is not None and getattr(other, "ref", None) == self.bt_ref
+
+    def __ne__(self, other: object) -> bool:
+        return not self.__eq__(other)
+
+    def __hash__(self) -> int:
+        return hash(self.bt_ref)
 
     @property
     def ref(self) -> int:
@@ -135,16 +161,34 @@ class LiveOrderRecord:
         px = (
             float(self.avg_fill_price)
             if self.avg_fill_price is not None
-            else (float(self.price) if self.price is not None and f_qty > 0 else None)
+            else (
+                float(self._last_fill_price)
+                if self._last_fill_price is not None and f_qty > 0
+                else (float(self.price) if self.price is not None and f_qty > 0 else None)
+            )
         )
         rem = max(0.0, float(self.quantity - self.filled_quantity))
+        pnl_total = sum(float(getattr(b, "pnl", 0.0) or 0.0) for b in self._all_exbits)
         return _LiveExecutedView(
             size=signed_fill if f_qty > 0 else 0.0,
             price=px,
-            comm=0.0,
+            comm=self._total_commission,
             value=(f_qty * px) if (px is not None and f_qty > 0) else 0.0,
+            pnl=pnl_total,
             remsize=rem,
+            dt=self._executed_dt,
+            exbits=tuple(self._all_exbits),
+            _pending_holder=self._pending_exbits,
         )
+
+    def clone_for_notification(self) -> LiveOrderRecord:
+        """Create a point-in-time notification snapshot carrying newly pending execution bits."""
+        snap = copy.copy(self)
+        snap.info = copy.copy(self.info)
+        snap._all_exbits = list(self._all_exbits)
+        snap._pending_exbits = list(self._pending_exbits)
+        self._pending_exbits.clear()
+        return snap
 
     def getstatusname(self, status: int | None = None) -> str:
         st = self.bt_status if status is None else status
@@ -167,6 +211,80 @@ class LiveOrderRecord:
     def addinfo(self, **kwargs: Any) -> None:
         for k, v in kwargs.items():
             self.info[k] = v
+
+
+def record_fill_progress_on_order(
+    record: LiveOrderRecord,
+    trade_positions: dict[tuple[str, Any], Position],
+    comminfo: Any,
+) -> None:
+    """Append an incremental ``OrderExecutionBit`` whenever ``filled_quantity`` advances."""
+    delta_qty = record.filled_quantity - record._accounted_filled_qty
+    if delta_qty <= 0:
+        return
+    if record.avg_fill_price is not None:
+        total_notional = record.filled_quantity * record.avg_fill_price
+        inc_notional = total_notional - record._accounted_notional
+        exec_px_dec = (
+            (inc_notional / delta_qty)
+            if record._accounted_filled_qty > 0 and inc_notional > 0
+            else record.avg_fill_price
+        )
+    elif record._last_fill_price is not None:
+        exec_px_dec = record._last_fill_price
+    elif record.price is not None:
+        exec_px_dec = record.price
+    else:
+        fallback_px = 0.0
+        if record.data is not None and hasattr(record.data, "close"):
+            try:
+                if len(record.data) > 0:
+                    fallback_px = float(record.data.close[0])
+            except Exception:
+                fallback_px = 0.0
+        exec_px_dec = Decimal(str(fallback_px if math.isfinite(fallback_px) else 0.0))
+
+    record._accounted_filled_qty = record.filled_quantity
+    record._accounted_notional += delta_qty * exec_px_dec
+    record.comminfo = comminfo
+    exec_px = float(exec_px_dec)
+    signed_delta = float(delta_qty) if record.side == OrderSide.BUY else -float(delta_qty)
+
+    tkey = (record.symbol, trade_key_from_order(record))
+    pos = trade_positions.get(tkey)
+    if pos is None:
+        pos = Position()
+        trade_positions[tkey] = pos
+    prev_price = pos.price
+    psize, pprice, opened, closed = pos.update(signed_delta, exec_px)
+    openedvalue = comminfo.getvaluesize(opened, exec_px) if opened else 0.0
+    closedvalue = comminfo.getvaluesize(closed, exec_px) if closed else 0.0
+    pnl = comminfo.profitandloss(-closed, prev_price, exec_px) if closed else 0.0
+
+    dt_val = 0.0
+    if record.data is not None and hasattr(record.data, "datetime"):
+        try:
+            if len(record.data) > 0:
+                dt_val = float(record.data.datetime[0])
+        except Exception:
+            dt_val = 0.0
+    record._executed_dt = dt_val
+    exbit = OrderExecutionBit(
+        dt=dt_val,
+        size=signed_delta,
+        price=exec_px,
+        closed=closed,
+        closedvalue=closedvalue,
+        closedcomm=0.0,
+        opened=opened,
+        openedvalue=openedvalue,
+        openedcomm=0.0,
+        pnl=pnl,
+        psize=psize,
+        pprice=pprice,
+    )
+    record._all_exbits.append(exbit)
+    record._pending_exbits.append(exbit)
 
 
 _OFFSET_MAP: dict[str, PositionEffect] = {
@@ -324,6 +442,7 @@ __all__ = [
     "build_close_plan_request",
     "build_order_request",
     "map_snapshot_to_bt_status",
+    "record_fill_progress_on_order",
     "resolve_position_effect",
     "resolve_time_in_force",
 ]
