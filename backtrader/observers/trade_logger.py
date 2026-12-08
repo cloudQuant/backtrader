@@ -32,6 +32,7 @@ import collections
 import copy
 import json
 import logging
+from logging.handlers import RotatingFileHandler
 import math
 import os
 import stat
@@ -53,6 +54,7 @@ logger = get_logger(__name__)
 
 # Shanghai timezone (UTC+8) used for all log timestamps
 _SHANGHAI_TZ = timezone(timedelta(hours=8))
+_UNSET = object()
 
 # The report is deliberately an in-memory observer product.  It must stay
 # independent from the file/MySQL logging switches below so a caller can keep
@@ -322,6 +324,15 @@ class TradeLogger(Observer):
         "log_position_snapshot": True,
         "snapshot_file": "current_position.yaml",
         "snapshot_interval": 1,
+        "snapshot_on_change_only": False,
+        # Opt-in live-mode file rotation & periodic channel throttling.
+        # Defaults preserve 100% legacy backtest behavior.
+        "max_file_bytes": 0,
+        "backup_count": 1,
+        "position_log_on_change_only": False,
+        "position_heartbeat_seconds": 0.0,
+        "value_log_interval_seconds": 0.0,
+        "bar_log_min_interval_seconds": 0.0,
         # An opt-in, separate file avoids changing the established legacy
         # snapshot output while allowing live users to retain the account
         # state observed before the first strategy bar.
@@ -372,6 +383,12 @@ class TradeLogger(Observer):
         self._error_logger = None
         self._mysql_conn = None
         self._last_position_state = {}
+        self._last_logged_position_sig = _UNSET
+        self._last_position_heartbeat_mono = None
+        self._last_logged_cash_sig = _UNSET
+        self._last_value_log_mono = None
+        self._last_bar_log_mono = {}
+        self._last_saved_snapshot_sig = _UNSET
         self._position_snapshot_callback_count = 0
         self._position_snapshot_last_callback = None
         self._run_id = self._generate_run_id()
@@ -1200,6 +1217,12 @@ class TradeLogger(Observer):
     def start(self):
         """Called at the start of the backtest/live run."""
         self._validate_snapshot_interval(getattr(self.p, "snapshot_interval", 1))
+        self._last_logged_position_sig = _UNSET
+        self._last_position_heartbeat_mono = None
+        self._last_logged_cash_sig = _UNSET
+        self._last_value_log_mono = None
+        self._last_bar_log_mono = {}
+        self._last_saved_snapshot_sig = _UNSET
         self._position_snapshot_callback_count = 0
         self._position_snapshot_last_callback = None
         self._indicator_scan_cache = None
@@ -1556,8 +1579,24 @@ class TradeLogger(Observer):
         logger.propagate = False
         self._close_logger_handlers(logger)
 
-        # File handler - write to file
-        file_handler = logging.FileHandler(file_path, encoding="utf-8")
+        # File handler - support optional bounded rotation in live runs
+        try:
+            max_bytes = int(getattr(self.p, "max_file_bytes", 0) or 0)
+        except (TypeError, ValueError):
+            max_bytes = 0
+        if max_bytes > 0:
+            try:
+                backup_count = max(0, int(getattr(self.p, "backup_count", 1) or 0))
+            except (TypeError, ValueError):
+                backup_count = 1
+            file_handler = RotatingFileHandler(
+                file_path,
+                maxBytes=max_bytes,
+                backupCount=backup_count,
+                encoding="utf-8",
+            )
+        else:
+            file_handler = logging.FileHandler(file_path, encoding="utf-8")
         file_handler.setLevel(logging.INFO)
         file_handler.setFormatter(logging.Formatter("%(message)s"))
         logger.addHandler(file_handler)
@@ -2306,9 +2345,11 @@ class TradeLogger(Observer):
 
     def _current_position_price(self, data, position):
         """Best-effort local mark price for generic position valuation."""
-        if data is not None and len(data) > 0:
+        if data is not None and hasattr(data, "close"):
             try:
-                return float(data.close[0])
+                has_bar = len(data) > 0 if hasattr(data, "__len__") else True
+                if has_bar:
+                    return float(data.close[0])
             except Exception as exc:
                 logger.debug("Failed to read data.close[0] for position valuation: %s", exc)
 
@@ -2485,6 +2526,28 @@ class TradeLogger(Observer):
         multiplier = fields.get("multiplier", 1.0)
         return float(position.size) * float(current_price or 0.0) * float(multiplier or 1.0)
 
+    def _should_emit_bar_log(self, key):
+        """Return True when bar file emission is due for ``key``."""
+        try:
+            min_interval = float(getattr(self.p, "bar_log_min_interval_seconds", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            min_interval = 0.0
+        if min_interval <= 0.0:
+            return True
+        bar_log_mono = self.__dict__.get("_last_bar_log_mono")
+        if not isinstance(bar_log_mono, dict):
+            bar_log_mono = {}
+            self._last_bar_log_mono = bar_log_mono
+        norm_key = str(key or "")
+        now_mono = time.monotonic()
+        prev_mono = bar_log_mono.get(norm_key)
+        if prev_mono is not None and (now_mono - prev_mono) < min_interval:
+            return False
+        if norm_key not in bar_log_mono and len(bar_log_mono) >= 1024:
+            bar_log_mono.pop(next(iter(bar_log_mono)), None)
+        bar_log_mono[norm_key] = now_mono
+        return True
+
     def _log_bar_snapshots(self):
         """Log per-bar OHLC snapshots during regular backtests."""
         if not self._bar_logger:
@@ -2496,12 +2559,16 @@ class TradeLogger(Observer):
         if not hasattr(self._owner, "datas") or not self._owner.datas:
             return
 
-        broker_value = self._get_broker_value()
-        broker_cash = self._get_broker_cash()
+        broker_totals = None
 
         for data in self._owner.datas:
             try:
                 data_name = getattr(data, "_name", str(data))
+                if not self._should_emit_bar_log(data_name):
+                    continue
+                if broker_totals is None:
+                    broker_totals = (self._get_broker_value(), self._get_broker_cash())
+                broker_value, broker_cash = broker_totals
                 log_data = {
                     "log_time": self._log_time_str(),
                     "event_type": "bar",
@@ -2552,6 +2619,22 @@ class TradeLogger(Observer):
             raise ValueError("snapshot_interval must be a positive integer")
         return value
 
+    def _current_nonzero_position_sig(self):
+        """Return a tuple signature of active non-zero positions for change detection."""
+        items = []
+        for data in self._iter_position_datas():
+            position = self._position_to_log(data)
+            if position is None or position.size == 0:
+                continue
+            data_name = getattr(data, "_name", str(data))
+            pos_price = (
+                round(float(position.price), 4)
+                if isinstance(position.price, (int, float)) and math.isfinite(position.price)
+                else None
+            )
+            items.append((data_name, position.size, pos_price))
+        return tuple(items)
+
     def _maybe_save_position_snapshot(self):
         """Refresh the YAML snapshot on its configured callback cadence.
 
@@ -2567,6 +2650,21 @@ class TradeLogger(Observer):
         interval = self._validate_snapshot_interval(getattr(self.p, "snapshot_interval", 1))
         callback_count = self._position_snapshot_callback_count
         last_callback = self._position_snapshot_last_callback
+
+        if bool(getattr(self.p, "snapshot_on_change_only", False)):
+            cur_sig = self._current_nonzero_position_sig()
+            prev_sig = self.__dict__.get("_last_saved_snapshot_sig", _UNSET)
+            sig_changed = prev_sig is _UNSET or cur_sig != prev_sig
+            interval_due = (
+                bool(cur_sig)
+                and (last_callback is None or callback_count - last_callback >= interval)
+            )
+            if sig_changed or interval_due:
+                self._save_position_snapshot()
+                self._last_saved_snapshot_sig = cur_sig
+                self._position_snapshot_last_callback = callback_count
+            return
+
         if last_callback is None or callback_count - last_callback >= interval:
             self._save_position_snapshot()
             self._position_snapshot_last_callback = callback_count
@@ -2842,6 +2940,14 @@ class TradeLogger(Observer):
         if not self.p.log_bars or not self._bar_logger:
             return
 
+        bar_key = (
+            (bar.get("symbol") or bar.get("data_name"))
+            if isinstance(bar, Mapping)
+            else (getattr(bar, "symbol", None) or getattr(bar, "_name", None))
+        )
+        if not self._should_emit_bar_log(bar_key):
+            return
+
         try:
             if hasattr(bar, "to_dict") and callable(bar.to_dict):
                 bar_dict = bar.to_dict()
@@ -2979,8 +3085,23 @@ class TradeLogger(Observer):
         if not hasattr(self, "_owner") or self._owner is None:
             return
 
-        broker_value = self._get_broker_value()
         broker_cash = self._get_broker_cash()
+        cash_sig = round(broker_cash, 4) if math.isfinite(broker_cash) else None
+        try:
+            min_interval = float(getattr(self.p, "value_log_interval_seconds", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            min_interval = 0.0
+        if min_interval > 0.0:
+            now_mono = time.monotonic()
+            prev_cash = self.__dict__.get("_last_logged_cash_sig", _UNSET)
+            prev_mono = self.__dict__.get("_last_value_log_mono")
+            cash_changed = prev_cash is _UNSET or cash_sig != prev_cash
+            if not cash_changed and prev_mono is not None and (now_mono - prev_mono) < min_interval:
+                return
+            self._last_logged_cash_sig = cash_sig
+            self._last_value_log_mono = now_mono
+
+        broker_value = self._get_broker_value()
 
         log_data = {
             "log_time": self._log_time_str(),
@@ -3019,8 +3140,9 @@ class TradeLogger(Observer):
 
         # One read per feed and bar serves both the position log and the snapshot.
         cached = self.__dict__.get("_gateway_position_read")
-        key = (id(data), len(data))
-        if cached is not None and cached[0] == key:
+        data_len = len(data) if hasattr(data, "__len__") else 0
+        key = (id(data), data_len) if data_len > 0 else None
+        if key is not None and cached is not None and cached[0] == key:
             return cached[1]
         try:
             long_pos = owner.get_strategy_position(data, side="long")
@@ -3068,14 +3190,44 @@ class TradeLogger(Observer):
         if not position_datas:
             return
 
-        broker_value = self._get_broker_value()
-        broker_cash = self._get_broker_cash()
-
+        resolved_positions = []
+        sig_items = []
         for data in position_datas:
             position = self._position_to_log(data)
             if position is None:
                 continue
             data_name = getattr(data, "_name", str(data))
+            pos_price = getattr(position, "price", 0.0)
+            price_sig = (
+                round(float(pos_price), 6)
+                if isinstance(pos_price, (int, float)) and math.isfinite(pos_price)
+                else None
+            )
+            sig_items.append((data_name, position.size, price_sig))
+            resolved_positions.append((data, position, data_name))
+
+        if not resolved_positions:
+            return
+
+        if bool(getattr(self.p, "position_log_on_change_only", False)):
+            cur_sig = tuple(sig_items)
+            prev_sig = self.__dict__.get("_last_logged_position_sig", _UNSET)
+            now_mono = time.monotonic()
+            try:
+                hb_sec = float(getattr(self.p, "position_heartbeat_seconds", 0.0) or 0.0)
+            except (TypeError, ValueError):
+                hb_sec = 0.0
+            if prev_sig is not _UNSET and cur_sig == prev_sig:
+                prev_mono = self.__dict__.get("_last_position_heartbeat_mono")
+                if hb_sec <= 0.0 or (prev_mono is not None and (now_mono - prev_mono) < hb_sec):
+                    return
+            self._last_logged_position_sig = cur_sig
+            self._last_position_heartbeat_mono = now_mono
+
+        broker_value = self._get_broker_value()
+        broker_cash = self._get_broker_cash()
+
+        for data, position, data_name in resolved_positions:
             contract_fields = self._position_contract_fields(data, position, data_name)
             market_value = (
                 float(position.size)

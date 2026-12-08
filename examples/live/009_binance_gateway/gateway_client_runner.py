@@ -385,6 +385,7 @@ def validate_config(config: dict[str, Any]) -> ParsedGatewayStrategyConfig:
 
 def configure_run_logging(config: dict[str, Any], run_dir: Path) -> None:
     import logging
+    from logging.handlers import RotatingFileHandler
 
     from backtrader.utils.redaction import redact_diagnostic
 
@@ -393,16 +394,23 @@ def configure_run_logging(config: dict[str, Any], run_dir: Path) -> None:
             return redact_diagnostic(super().format(record))
 
     settings = config.get("logging") or {}
-    if not isinstance(settings, dict) or set(settings) - {"level", "other_level", "file"}:
+    allowed_keys = {"level", "other_level", "file", "max_bytes", "backup_count"}
+    if not isinstance(settings, dict) or set(settings) - allowed_keys:
         raise ValueError("LOGGING_CONFIG_INVALID")
     levels = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
     level = settings.get("level", "INFO")
     other = settings.get("other_level", "WARNING")
+    max_bytes = settings.get("max_bytes", 4 * 1024 * 1024)
+    backup_count = settings.get("backup_count", 1)
     if (
         not isinstance(level, str)
         or level.upper() not in levels
         or not isinstance(other, str)
         or other.upper() not in levels
+        or type(max_bytes) is not int
+        or max_bytes < 0
+        or type(backup_count) is not int
+        or backup_count < 0
     ):
         raise ValueError("LOGGING_CONFIG_INVALID")
     filename = settings.get("file")
@@ -412,7 +420,12 @@ def configure_run_logging(config: dict[str, Any], run_dir: Path) -> None:
         p = Path(filename).expanduser()
         p = p if p.is_absolute() else run_dir / p
         p.parent.mkdir(parents=True, exist_ok=True)
-        handler = logging.FileHandler(p, encoding="utf-8")
+        if max_bytes > 0:
+            handler = RotatingFileHandler(
+                p, maxBytes=max_bytes, backupCount=backup_count, encoding="utf-8"
+            )
+        else:
+            handler = logging.FileHandler(p, encoding="utf-8")
     else:
         raise ValueError("LOGGING_CONFIG_INVALID")
     handler.setFormatter(RedactingFormatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
@@ -892,9 +905,21 @@ def main(
                     "log_errors",
                     "log_value",
                     "log_system",
+                    "log_monitoring",
+                    "log_bars",
                     "log_position_snapshot",
                 ):
                     logger_config.setdefault(key, True)
+                logger_config.setdefault("log_indicators", False)
+                logger_config.setdefault("log_ticks", False)
+                logger_config.setdefault("position_log_on_change_only", True)
+                logger_config.setdefault("position_heartbeat_seconds", 60.0)
+                logger_config.setdefault("value_log_interval_seconds", 60.0)
+                logger_config.setdefault("bar_log_min_interval_seconds", 30.0)
+                logger_config.setdefault("snapshot_on_change_only", True)
+                logger_config.setdefault("snapshot_interval", 120)
+                logger_config.setdefault("max_file_bytes", 2 * 1024 * 1024)
+                logger_config.setdefault("backup_count", 1)
                 logger_config.setdefault("log_format", "json")
                 logger_config.setdefault("log_to_console", False)
                 cerebro.addobserver(bt.observers.TradeLogger, log_dir=str(log_dir), **logger_config)
