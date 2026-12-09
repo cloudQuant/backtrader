@@ -1328,6 +1328,17 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         line_buf = d_dict.get("_line_buf")
         if isinstance(line_buf, bytearray):
             line_buf.clear()
+        inst_id = str(getattr(self, "instrument_id", "") or getattr(self, "_name", "UNKNOWN"))
+        p_inst = d_dict.get("_params_instance")
+        if p_inst is not None:
+            dn_val = getattr(p_inst, "dataname", None)
+            if dn_val is not None and not isinstance(dn_val, (str, bytes, int, float)):
+                try:
+                    setattr(p_inst, "dataname", f"<archived:{inst_id}>")
+                except (AttributeError, TypeError):
+                    pass
+        if "_dataname" in d_dict and not isinstance(d_dict["_dataname"], (str, type(None))):
+            d_dict["_dataname"] = f"<archived:{inst_id}>"
 
     def _seal_archived(self, *, archived_at: float, reason: str) -> None:
         """Execute Tier-1 in-place archival sealing on a managed dynamic Data feed (§6.3)."""
@@ -1372,6 +1383,10 @@ class AbstractDataBase(dataseries.OHLCDateTime):
             "_peeked_bar",
             "_pool",
             "_dynamic_scope",
+            "_non_param_kwargs",
+            "_init_kwargs",
+            "_init_args",
+            "_factor_research_datetime_hint",
         }
         for key in list(d_dict.keys()):
             if key in _PRESERVED_IDENTITY_ATTRS:

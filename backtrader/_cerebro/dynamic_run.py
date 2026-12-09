@@ -6,6 +6,7 @@ import bisect
 import collections
 import itertools
 import math
+import weakref
 from dataclasses import dataclass
 from typing import Any, Deque, Dict, List, Optional, Set, Tuple, Union, cast
 
@@ -38,7 +39,14 @@ from ..feeds.dynamic_types import (
 )
 from ..lineiterator import LineIterator, _line_like_source_clock
 from ..order import BuyOrder, Order, OrderData, SellOrder
-from ..trade import Trade
+from ..position import (
+    POSITION_SIDE_LONG,
+    POSITION_SIDE_SHORT,
+    normalize_position_offset,
+    normalize_position_side,
+    signed_position_size,
+)
+from ..trade import Trade, TradeHistory
 from ..utils.trade_economics import (
     availability,
     notification_copy,
@@ -48,6 +56,7 @@ from .dynamic_preflight import DynamicUniverseConfig
 from .dynamic_scope import DynamicIndicatorScope
 
 _EPS = 1e-12
+_ASSET_CLASS_VALUES = frozenset(a.value for a in AssetClass)
 
 
 class _FeedLookaheadCursor:
@@ -192,85 +201,76 @@ def _advance_strategy_datetime_line(strat: Any, dt_num: float) -> None:
     strat._dlens = [len(d) for d in strat.datas]  # pylint: disable=protected-access
 
 
-def _emit_safe_rejected_order(
+def _emit_safe_rejected_order(  # pylint: disable=too-many-arguments
     *,
     broker: Any,
     strat: Any,
     data: Any,
     isbuy: bool,
-    size: float,
+    size: Optional[float],
     price: Optional[float],
     engine_dt_num: float,
     reason: str,
     tradeid: int = 0,
+    position_side: Optional[str] = None,
+    offset: Optional[str] = None,
 ) -> Order:
     """Create a terminal Rejected Order using engine_dt_num without reading data.lines."""
     order_cls = BuyOrder if isbuy else SellOrder
     safe_px = float(price) if (price is not None and not math.isnan(float(price))) else 0.0
-    eff_size = abs(float(size)) if size else 1.0
+    eff_size = abs(float(size)) if (size is not None and float(size) != 0.0) else 1.0
 
-    stub_needed = (
-        data is None
-        or (callable(getattr(data, "is_archived", None)) and data.is_archived())
-        or getattr(data, "_is_archived_dynamic_data", False)
-        or len(data) == 0
+    # Always construct rejections via line-free OrderData initialization so neither
+    # archived feeds, 0-bar WARMING feeds, nor unaligned feeds touch data.lines.
+    order = order_cls.__new__(order_cls)
+    params_cls = getattr(order_cls, "_params", None)
+    order.p = params_cls() if params_cls is not None else type("P", (), {})()
+    order.p.owner = strat
+    order.p.data = data
+    order.p.size = eff_size if isbuy else -eff_size
+    order.p.price = safe_px
+    order.p.pricelimit = None
+    order.p.exectype = Order.Market
+    order.p.valid = None
+    order.p.tradeid = int(tradeid or 0)
+    order.p.oco = None
+    order.p.trailamount = None
+    order.p.trailpercent = None
+    order.p.parent = None
+    order.p.transmit = True
+    order.p.simulated = False
+    order.p.histnotify = False
+    order.ref = next(Order.refbasis)
+    order.broker = broker
+    order.info = collections.OrderedDict()
+    order.comminfo = None
+    order.triggered = False
+    order.pannotated = None
+    order.dteos = 0.0
+    order.created = OrderData(
+        dt=float(engine_dt_num),
+        size=eff_size if isbuy else -eff_size,
+        price=safe_px,
+        pricelimit=None,
+        pclose=safe_px,
     )
-    if stub_needed:
-        order = order_cls.__new__(order_cls)
-        params_cls = getattr(order_cls, "_params", None)
-        order.p = params_cls() if params_cls is not None else type("P", (), {})()
-        order.p.owner = strat
-        order.p.data = data
-        order.p.size = eff_size if isbuy else -eff_size
-        order.p.price = safe_px
-        order.p.pricelimit = None
-        order.p.exectype = Order.Market
-        order.p.valid = None
-        order.p.tradeid = tradeid
-        order.p.oco = None
-        order.p.trailamount = None
-        order.p.trailpercent = None
-        order.p.parent = None
-        order.p.transmit = True
-        order.p.simulated = False
-        order.p.histnotify = False
-        order.ref = next(Order.refbasis)
-        order.broker = broker
-        order.info = collections.OrderedDict()
-        order.comminfo = None
-        order.triggered = False
-        order.pannotated = None
-        order.dteos = 0.0
-        order.created = OrderData(
-            dt=float(engine_dt_num),
-            size=eff_size if isbuy else -eff_size,
-            price=safe_px,
-            pricelimit=None,
-            pclose=safe_px,
-        )
-        order.executed = OrderData(remsize=eff_size if isbuy else -eff_size)
-        order.position = 0
-        order.status = Order.Created
-    else:
-        order = order_cls(
-            owner=strat,
-            data=data,
-            size=eff_size,
-            price=price,
-            exectype=Order.Market,
-            tradeid=tradeid,
-            simulated=False,
-        )
-        order.created.dt = float(engine_dt_num)
+    order.executed = OrderData(remsize=eff_size if isbuy else -eff_size)
+    order.position = 0
+    order.status = Order.Created
 
+    if position_side is not None:
+        order.addinfo(position_side=position_side)
+    if offset is not None:
+        order.addinfo(offset=offset)
     order.addinfo(rejection_reason=reason)
-    order.reject(broker=broker)
+    order.broker = broker
+    order.status = Order.Rejected
     order.executed.dt = float(engine_dt_num)
     broker.notify(order)
     return order
 
 
-class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
+class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too-many-public-methods
     """Runtime coordinator for dynamic Data lifecycle, union event clock, and 6-stage loop."""
 
     def __init__(  # pylint: disable=protected-access
@@ -291,6 +291,8 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         self.fixed_window_budget = int(config.fixed_window_budget)
         self.run_id: str = str(getattr(cerebro, "_last_run_id", "") or "run")
 
+        self._prev_dynamic_mode_active = bool(getattr(self.broker, "_dynamic_mode_active", False))
+        self.broker._dynamic_mode_active = True  # pylint: disable=protected-access
         self._catalog_cursor: CatalogEventCursor = self.catalog.new_event_cursor()
         self._settlement_cursor = _SettlementCursor(config.settlement_events)
         self._active_index = ActiveInstrumentIndex()
@@ -309,6 +311,11 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         self._managed_by_data_id: Dict[int, ManagedInstrumentRecord] = {}
         self._scheduled_ids: List[str] = []
         self._draining_ids: Set[str] = set()
+        self._leg_locked_tradeid: Dict[Union[str, Tuple[str, str]], int] = {}
+        self._live_leg_orders: Dict[Union[str, Tuple[str, str]], Dict[int, Any]] = (
+            collections.defaultdict(dict)
+        )
+        self._archived_shell_weakrefs: Dict[str, Any] = {}
 
         max_fixed_id = max((int(getattr(d, "_id", 0) or 0) for d in self._fixed_datas), default=0)
         self._feed_id_seq = itertools.count(max_fixed_id + 1000)
@@ -320,6 +327,17 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         self._nextstart_delivered: bool = False
         self._closed: bool = False
         self._settled_history: Dict[str, SettlementEvent] = {}
+
+    @property
+    def archived_shell_count(self) -> int:
+        """Number of sealed ARCHIVED Data shells still alive in Python memory."""
+        alive = 0
+        for inst_id, wref in list(self._archived_shell_weakrefs.items()):
+            if wref() is None:
+                self._archived_shell_weakrefs.pop(inst_id, None)
+            else:
+                alive += 1
+        return alive
 
     def get_active_datas(self) -> Tuple[Any, ...]:
         """Return frozen sorted tuple of ACTIVE dynamic Data feeds for the current step."""
@@ -349,6 +367,10 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             raise UnknownInstrumentError(
                 f"Instrument {instrument_id!r} is REGISTERED (not yet activated at current time)"
             )
+        if rec.scope is None:
+            raise UnknownInstrumentError(
+                f"Instrument {instrument_id!r} is ARCHIVED (indicator scope released)"
+            )
         return rec.scope.indicators_container
 
     def select_active_data(
@@ -371,6 +393,491 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             strike_max=strike_max,
         )
 
+    def _resolve_leg_and_side(
+        self, inst_id: str, raw_position_side: Any
+    ) -> Tuple[Union[str, Tuple[str, str]], Optional[str], Optional[str]]:
+        if self.broker._is_dual_side_mode():  # pylint: disable=protected-access
+            try:
+                side = normalize_position_side(raw_position_side)
+            except ValueError:
+                return inst_id, None, "invalid_dual_side_position_side"
+            if side is None:
+                return inst_id, None, "missing_dual_side_position_side"
+            return (inst_id, side), side, None
+        return inst_id, None, None
+
+    def _current_leg_signed_pos(self, data: Any, side: Optional[str]) -> float:
+        if data is None:
+            return 0.0
+        if self.broker._is_dual_side_mode():  # pylint: disable=protected-access
+            if side is None:
+                return 0.0
+            leg_store = self.broker._get_leg_store(side)  # pylint: disable=protected-access
+            pos = leg_store.get(data)
+            return float(signed_position_size(side, pos.size)) if (pos and pos.size) else 0.0
+        pos = self.broker.positions.get(data)
+        return float(pos.size) if (pos and pos.size) else 0.0
+
+    def _open_trade_tid_for_leg(self, data: Any, side: Optional[str]) -> Optional[int]:
+        if data is None:
+            return None
+        by_key = self.strat._trades.get(data)  # pylint: disable=protected-access
+        if not by_key:
+            return None
+        dual_side = self.broker._is_dual_side_mode()  # pylint: disable=protected-access
+        for tkey, tr_list in by_key.items():
+            if dual_side:
+                key_side = tkey[1] if isinstance(tkey, tuple) and len(tkey) >= 2 else None
+                if key_side != side:
+                    continue
+            for tr in tr_list:
+                if tr.status == Trade.Open and tr.size != 0:
+                    raw_tid = tkey[0] if isinstance(tkey, tuple) else tkey
+                    return int(raw_tid)
+        return None
+
+    def _refresh_leg_lock(
+        self,
+        rec: ManagedInstrumentRecord,
+        leg_key: Union[str, Tuple[str, str]],
+        side: Optional[str],
+    ) -> Optional[int]:
+        live_map = self._live_leg_orders.get(leg_key)
+        if live_map:
+            for oref, ord_obj in list(live_map.items()):
+                if not ord_obj.alive():
+                    del live_map[oref]
+            if not live_map:
+                self._live_leg_orders.pop(leg_key, None)
+
+        open_tid = self._open_trade_tid_for_leg(rec.data, side)
+        if open_tid is not None:
+            self._leg_locked_tradeid[leg_key] = open_tid
+            return open_tid
+
+        cur_pos = self._current_leg_signed_pos(rec.data, side)
+        if abs(cur_pos) > _EPS or bool(self._live_leg_orders.get(leg_key)):
+            return self._leg_locked_tradeid.get(leg_key)
+
+        self._leg_locked_tradeid.pop(leg_key, None)
+        return None
+
+    def _evaluate_order_admission(  # pylint: disable=too-many-arguments,too-many-return-statements,too-many-branches
+        self,
+        *,
+        data: Any,
+        isbuy: bool,
+        size: Optional[float],
+        tradeid: int,
+        raw_position_side: Any,
+        raw_offset: Any,
+        extra_kwargs: Dict[str, Any],
+        require_explicit_size: bool,
+    ) -> Optional[str]:
+        if getattr(data, "_is_archived_dynamic_data", False) or (
+            callable(getattr(data, "is_archived", None)) and data.is_archived()
+        ):
+            return "instrument_archived"
+
+        rec = self._managed_by_data_id.get(id(data))
+        if rec is None:
+            return "unregistered_dynamic_data"
+
+        if rec.status in (
+            InstrumentStatus.REGISTERED,
+            InstrumentStatus.WARMING,
+            InstrumentStatus.ARCHIVED,
+        ):
+            return f"instrument_not_active:{rec.status.value}"
+
+        if rec.order_entry_closed:
+            return "instrument_order_entry_closed"
+
+        if (
+            rec.meta.last_trade_at is not None
+            and self.current_dt_num
+            > coerce_timestamp_num(rec.meta.last_trade_at, "last_trade_at") + _EPS
+        ):
+            return "past_last_trade_at"
+
+        if len(data) == 0:
+            return "dynamic_feed_has_no_loaded_bar"
+
+        dual_side = self.broker._is_dual_side_mode()  # pylint: disable=protected-access
+        leg_key, side, side_err = self._resolve_leg_and_side(rec.instrument_id, raw_position_side)
+        if side_err is not None:
+            if rec.status == InstrumentStatus.DRAINING:
+                return "draining_reduce_only_violation"
+            return None
+
+        locked_tid = self._refresh_leg_lock(rec, leg_key, side)
+        req_tid = int(tradeid or 0)
+        if locked_tid is not None and req_tid != int(locked_tid):
+            return "cross_tradeid_conflict"
+
+        is_reduce_only = bool(extra_kwargs.get("reduce_only", False))
+        if rec.status == InstrumentStatus.DRAINING:
+            if not self.retirement_policy.allow_reduce_only_in_draining:
+                return "draining_order_entry_closed"
+            cur_pos = self._current_leg_signed_pos(data, side)
+            if abs(cur_pos) <= _EPS:
+                return "draining_no_position_to_reduce"
+            if dual_side:
+                try:
+                    norm_off = normalize_position_offset(raw_offset)
+                except ValueError:
+                    norm_off = None
+                if norm_off not in {"close", "close_today", "close_yesterday"}:
+                    return "draining_reduce_only_violation"
+                if (side == POSITION_SIDE_LONG and isbuy) or (
+                    side == POSITION_SIDE_SHORT and not isbuy
+                ):
+                    return "draining_reduce_only_violation"
+            else:
+                if not is_reduce_only:
+                    return "draining_reduce_only_required"
+                if (cur_pos > 0 and isbuy) or (cur_pos < 0 and not isbuy):
+                    return "draining_reduce_only_wrong_direction"
+
+            if size is None:
+                if require_explicit_size:
+                    return "draining_reduce_only_explicit_size_required"
+                return "draining_reduce_only_explicit_size_required"
+            req_abs = abs(float(size))
+            if req_abs <= _EPS or req_abs > abs(cur_pos) + _EPS:
+                return "draining_reduce_only_exceeds_position"
+        elif is_reduce_only:
+            cur_pos = self._current_leg_signed_pos(data, side)
+            if abs(cur_pos) <= _EPS or (cur_pos > 0 and isbuy) or (cur_pos < 0 and not isbuy):
+                return "reduce_only_violation"
+            if size is not None and abs(float(size)) > abs(cur_pos) + _EPS:
+                return "reduce_only_exceeds_position"
+
+        return None
+
+    def precheck_strategy_order(  # pylint: disable=too-many-arguments
+        self,
+        strat: Any,
+        *,
+        data: Any,
+        isbuy: bool,
+        size: Optional[float],
+        price: Optional[float],
+        tradeid: int,
+        kwargs: Dict[str, Any],
+    ) -> Optional[Order]:
+        """Pre-sizing gate invoked by Strategy.buy/sell before getsizing or OrderBase.__init__."""
+        raw_side = kwargs.get("position_side")
+        raw_off = kwargs.get("offset")
+        reason = self._evaluate_order_admission(
+            data=data,
+            isbuy=isbuy,
+            size=size,
+            tradeid=tradeid,
+            raw_position_side=raw_side,
+            raw_offset=raw_off,
+            extra_kwargs=kwargs,
+            require_explicit_size=False,
+        )
+        if reason is None:
+            return None
+        norm_side: Optional[str] = None
+        try:
+            norm_side = normalize_position_side(raw_side)
+        except ValueError:
+            norm_side = None
+        return _emit_safe_rejected_order(
+            broker=self.broker,
+            strat=strat,
+            data=data,
+            isbuy=isbuy,
+            size=size,
+            price=price,
+            engine_dt_num=self.current_dt_num,
+            reason=reason,
+            tradeid=tradeid,
+            position_side=norm_side,
+        )
+
+    def precheck_broker_order(  # pylint: disable=too-many-arguments
+        self,
+        broker: Any,
+        *,
+        owner: Any,
+        data: Any,
+        isbuy: bool,
+        size: Optional[float],
+        price: Optional[float],
+        tradeid: int,
+        position_side: Optional[str],
+        offset: Optional[str],
+        order_kwargs: Dict[str, Any],
+    ) -> Optional[Order]:
+        """Pre-_ocoize gate invoked at the top of BackBroker.buy/sell."""
+        reason = self._evaluate_order_admission(
+            data=data,
+            isbuy=isbuy,
+            size=size,
+            tradeid=tradeid,
+            raw_position_side=position_side,
+            raw_offset=offset,
+            extra_kwargs=order_kwargs,
+            require_explicit_size=True,
+        )
+        if reason is None:
+            return None
+        return _emit_safe_rejected_order(
+            broker=broker,
+            strat=owner if owner is not None else self.strat,
+            data=data,
+            isbuy=isbuy,
+            size=size,
+            price=price,
+            engine_dt_num=self.current_dt_num,
+            reason=reason,
+            tradeid=tradeid,
+            position_side=position_side,
+            offset=offset,
+        )
+
+    def prepare_strategy_close(  # pylint: disable=too-many-return-statements
+        self,
+        strat: Any,
+        *,
+        data: Any,
+        size: Optional[float],
+        kwargs: Dict[str, Any],
+    ) -> Tuple[bool, Optional[Order], Dict[str, Any]]:
+        """Pre-check Strategy.close on a managed dynamic feed before reading positions/lines."""
+        local_kw = dict(kwargs)
+        req_tid = int(local_kw.get("tradeid", 0) or 0)
+        price = local_kw.get("price")
+
+        if getattr(data, "_is_archived_dynamic_data", False) or (
+            callable(getattr(data, "is_archived", None)) and data.is_archived()
+        ):
+            rej = _emit_safe_rejected_order(
+                broker=self.broker,
+                strat=strat,
+                data=data,
+                isbuy=False,
+                size=size,
+                price=price,
+                engine_dt_num=self.current_dt_num,
+                reason="instrument_archived",
+                tradeid=req_tid,
+            )
+            return False, rej, local_kw
+
+        rec = self._managed_by_data_id.get(id(data))
+        if rec is None:
+            rej = _emit_safe_rejected_order(
+                broker=self.broker,
+                strat=strat,
+                data=data,
+                isbuy=False,
+                size=size,
+                price=price,
+                engine_dt_num=self.current_dt_num,
+                reason="unregistered_dynamic_data",
+                tradeid=req_tid,
+            )
+            return False, rej, local_kw
+
+        if rec.status in (
+            InstrumentStatus.REGISTERED,
+            InstrumentStatus.WARMING,
+            InstrumentStatus.ARCHIVED,
+        ):
+            rej = _emit_safe_rejected_order(
+                broker=self.broker,
+                strat=strat,
+                data=data,
+                isbuy=False,
+                size=size,
+                price=price,
+                engine_dt_num=self.current_dt_num,
+                reason=f"instrument_not_active:{rec.status.value}",
+                tradeid=req_tid,
+            )
+            return False, rej, local_kw
+
+        if rec.order_entry_closed or (
+            rec.meta.last_trade_at is not None
+            and self.current_dt_num
+            > coerce_timestamp_num(rec.meta.last_trade_at, "last_trade_at") + _EPS
+        ):
+            rej = _emit_safe_rejected_order(
+                broker=self.broker,
+                strat=strat,
+                data=data,
+                isbuy=False,
+                size=size,
+                price=price,
+                engine_dt_num=self.current_dt_num,
+                reason="instrument_order_entry_closed",
+                tradeid=req_tid,
+            )
+            return False, rej, local_kw
+
+        if (
+            rec.status == InstrumentStatus.DRAINING
+            and not self.retirement_policy.allow_reduce_only_in_draining
+        ):
+            rej = _emit_safe_rejected_order(
+                broker=self.broker,
+                strat=strat,
+                data=data,
+                isbuy=False,
+                size=size,
+                price=price,
+                engine_dt_num=self.current_dt_num,
+                reason="draining_order_entry_closed",
+                tradeid=req_tid,
+            )
+            return False, rej, local_kw
+
+        raw_side = local_kw.get("position_side")
+        leg_key, side, side_err = self._resolve_leg_and_side(rec.instrument_id, raw_side)
+        if side_err is None:
+            locked_tid = self._refresh_leg_lock(rec, leg_key, side)
+            if locked_tid is not None and req_tid != int(locked_tid):
+                cur_pos = self._current_leg_signed_pos(data, side)
+                rej = _emit_safe_rejected_order(
+                    broker=self.broker,
+                    strat=strat,
+                    data=data,
+                    isbuy=cur_pos < 0,
+                    size=size if size is not None else abs(cur_pos),
+                    price=price,
+                    engine_dt_num=self.current_dt_num,
+                    reason="cross_tradeid_conflict",
+                    tradeid=req_tid,
+                    position_side=side,
+                )
+                return False, rej, local_kw
+            cur_pos = self._current_leg_signed_pos(data, side)
+            if rec.status == InstrumentStatus.DRAINING:
+                if abs(cur_pos) <= _EPS:
+                    rej = _emit_safe_rejected_order(
+                        broker=self.broker,
+                        strat=strat,
+                        data=data,
+                        isbuy=False,
+                        size=size,
+                        price=price,
+                        engine_dt_num=self.current_dt_num,
+                        reason="draining_no_position_to_reduce",
+                        tradeid=req_tid,
+                        position_side=side,
+                    )
+                    return False, rej, local_kw
+                if size is not None and abs(float(size)) > abs(cur_pos) + _EPS:
+                    rej = _emit_safe_rejected_order(
+                        broker=self.broker,
+                        strat=strat,
+                        data=data,
+                        isbuy=cur_pos < 0,
+                        size=size,
+                        price=price,
+                        engine_dt_num=self.current_dt_num,
+                        reason="draining_reduce_only_exceeds_position",
+                        tradeid=req_tid,
+                        position_side=side,
+                    )
+                    return False, rej, local_kw
+                if not self.broker._is_dual_side_mode():  # pylint: disable=protected-access
+                    local_kw.setdefault("reduce_only", True)
+
+        return True, None, local_kw
+
+    def register_admitted_order(self, order: Order) -> None:
+        """Record an admitted order against its leg-level active tradeid lock."""
+        if order is None or not order.alive():
+            return
+        rec = self._managed_by_data_id.get(id(order.data))
+        if rec is None:
+            return
+        raw_side = getattr(order.info, "position_side", None)
+        leg_key, _side, side_err = self._resolve_leg_and_side(rec.instrument_id, raw_side)
+        if side_err is not None:
+            return
+        req_tid = int(getattr(order, "tradeid", 0) or 0)
+        self._leg_locked_tradeid.setdefault(leg_key, req_tid)
+        self._live_leg_orders[leg_key][int(order.ref)] = order
+        if rec.status == InstrumentStatus.DRAINING:
+            order.addinfo(reduce_only=True)
+
+    def validate_submitted_order_in_batch(  # pylint: disable=too-many-return-statements
+        self, order: Order, trial_position: Any
+    ) -> Optional[str]:
+        """Second-layer check inside BackBroker.check_submitted against running trial_position."""
+        rec = self._managed_by_data_id.get(id(order.data))
+        if rec is None:
+            return "unregistered_dynamic_data"
+        if rec.status == InstrumentStatus.ARCHIVED or rec.order_entry_closed:
+            return "instrument_order_entry_closed"
+
+        raw_side = getattr(order.info, "position_side", None)
+        leg_key, side, side_err = self._resolve_leg_and_side(rec.instrument_id, raw_side)
+        if side_err is None:
+            locked_tid = self._refresh_leg_lock(rec, leg_key, side)
+            req_tid = int(getattr(order, "tradeid", 0) or 0)
+            if locked_tid is not None and req_tid != int(locked_tid):
+                return "cross_tradeid_conflict"
+
+        is_reduce_only = bool(getattr(order.info, "reduce_only", False))
+        if is_reduce_only:
+            rem = float(order.executed.remsize or order.size or 0.0)
+            t_pos = float(trial_position.size or 0.0)
+            if abs(t_pos) <= _EPS:
+                return "reduce_only_position_already_flat"
+            if (t_pos > 0 and rem > 0) or (t_pos < 0 and rem < 0):
+                return "reduce_only_wrong_direction"
+            if abs(rem) > abs(t_pos) + _EPS:
+                clamped = -t_pos
+                order.executed.remsize = clamped
+                order.created.size = clamped
+                order.size = clamped
+                order.p.size = clamped
+                order.addinfo(reduce_only_clamped_at_submit=True)
+
+        return None
+
+    def inspect_order_before_fill(  # pylint: disable=too-many-return-statements
+        self, order: Order, *, raw_size: float, current_signed_pos: float
+    ) -> Tuple[str, float, str]:
+        """Third-layer check inside BackBroker._execute immediately before each fill."""
+        rec = self._managed_by_data_id.get(id(order.data))
+        if rec is None:
+            return "reject", 0.0, "unregistered_dynamic_data"
+        if rec.status == InstrumentStatus.ARCHIVED or rec.order_entry_closed:
+            return "cancel", 0.0, "instrument_order_entry_closed"
+
+        raw_side = getattr(order.info, "position_side", None)
+        leg_key, side, side_err = self._resolve_leg_and_side(rec.instrument_id, raw_side)
+        if side_err is None:
+            open_tid = self._open_trade_tid_for_leg(rec.data, side)
+            locked_tid = open_tid if open_tid is not None else self._leg_locked_tradeid.get(leg_key)
+            req_tid = int(getattr(order, "tradeid", 0) or 0)
+            if locked_tid is not None and req_tid != int(locked_tid):
+                return "reject", 0.0, "cross_tradeid_conflict"
+
+        # Orders placed while ACTIVE can still fill during [order_cutoff_at, last_trade_at]
+        # until Stage 4b sweeps remaining open orders; orders tagged reduce_only never reverse.
+        is_reduce_only = bool(getattr(order.info, "reduce_only", False))
+        if is_reduce_only:
+            if abs(current_signed_pos) <= _EPS:
+                return "cancel", 0.0, "reduce_only_position_already_flat"
+            if (current_signed_pos > 0 and raw_size > 0) or (
+                current_signed_pos < 0 and raw_size < 0
+            ):
+                return "cancel", 0.0, "reduce_only_wrong_direction"
+            if abs(raw_size) > abs(current_signed_pos) + _EPS:
+                return "clamp", -current_signed_pos, "reduce_only_clamped_excess"
+
+        return "ok", raw_size, ""
+
     def submit_strategy_instrument_order(
         self,
         strat: Any,
@@ -389,20 +896,25 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         tradeid = int(kwargs.get("tradeid", 0) or 0)
         isbuy = action != "sell"
 
-        if rec is None:
+        if rec is None or rec.data is None:
+            reason = (
+                "instrument_archived"
+                if (rec is not None and rec.status == InstrumentStatus.ARCHIVED)
+                else "instrument_registered_not_active"
+            )
             return _emit_safe_rejected_order(
                 broker=self.broker,
                 strat=strat,
                 data=None,
                 isbuy=isbuy,
-                size=float(size or 1.0),
+                size=size,
                 price=price,
                 engine_dt_num=self.current_dt_num,
-                reason="instrument_registered_not_active",
+                reason=reason,
                 tradeid=tradeid,
             )
 
-        if rec.status == InstrumentStatus.ACTIVE and not rec.order_entry_closed:
+        if rec.status in (InstrumentStatus.ACTIVE, InstrumentStatus.DRAINING):
             if action == "buy":
                 return strat.buy(data=rec.data, size=size, **kwargs)
             if action == "sell":
@@ -411,20 +923,12 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                 return strat.close(data=rec.data, size=size, **kwargs)
             raise ValueError(f"Unsupported action {action!r}")
 
-        if (
-            rec.status == InstrumentStatus.DRAINING
-            and not rec.order_entry_closed
-            and self.retirement_policy.allow_reduce_only_in_draining
-            and action == "close"
-        ):
-            return strat.close(data=rec.data, size=size, **kwargs)
-
         return _emit_safe_rejected_order(
             broker=self.broker,
             strat=strat,
             data=rec.data,
             isbuy=isbuy,
-            size=float(size or 1.0),
+            size=size,
             price=price,
             engine_dt_num=self.current_dt_num,
             reason=f"instrument_not_tradable:{rec.status.value}",
@@ -495,11 +999,20 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
 
     def close_all(self, *, failed: bool = False) -> None:  # pylint: disable=too-many-branches
         """Deterministically close all opened dynamic feeds, shard pools, and scopes."""
-        _ = failed
         if self._closed:
             return
         self._closed = True
         first_err: Optional[BaseException] = None
+
+        try:
+            self.broker._dynamic_mode_active = (  # pylint: disable=protected-access
+                self._prev_dynamic_mode_active
+            )
+            if failed:
+                self.broker._active_position_datas.clear()  # pylint: disable=protected-access
+        except BaseException as exc:  # pylint: disable=broad-exception-caught
+            if first_err is None:
+                first_err = exc
 
         for rec in list(self._managed_by_id.values()):
             if rec.scope is not None:
@@ -527,6 +1040,9 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             except BaseException as exc:  # pylint: disable=broad-exception-caught
                 if first_err is None:
                     first_err = exc
+
+        self._live_leg_orders.clear()
+        self._leg_locked_tradeid.clear()
 
         if first_err is not None:
             raise first_err
@@ -611,6 +1127,13 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                 f"exhausted at {t_end:.8f}"
             )
 
+        for rem_sev in self._settlement_cursor.remaining_events():
+            rem_rec = self._managed_by_id.get(rem_sev.instrument_id)
+            if rem_rec is None and not self.catalog.has_instrument(rem_sev.instrument_id):
+                raise SettlementError(
+                    f"SettlementEvent references unknown instrument {rem_sev.instrument_id!r}"
+                )
+
         for inst_id, rec in self._managed_by_id.items():
             if rec.status == InstrumentStatus.ARCHIVED:
                 continue
@@ -674,6 +1197,8 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                             ev.row_index, at_num=t
                         )
                     )
+                    if rec.data is not None:
+                        rec.data.commission_template_key = rec.meta.commission_template_key
             elif ev.kind == EVENT_KIND_ORDER_CUTOFF:
                 rec = self._managed_by_id.get(ev.instrument_id)
                 if rec is None or rec.status in (
@@ -747,6 +1272,8 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             )
 
         feed.instrument_id = inst_id
+        feed.symbol = meta.symbol
+        feed.commission_template_key = meta.commission_template_key
         feed.asset_class = AssetClass(meta.asset_class).value
         feed._name = inst_id  # pylint: disable=protected-access
         feed._is_managed_dynamic_data = True  # pylint: disable=protected-access
@@ -905,7 +1432,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         notifs = self.broker.notifs
         while notifs:
             order = notifs.popleft()
-            owner = order.owner if order.owner is not None else self.strat
+            owner = getattr(order, "owner", None) or self.strat
             owner._addnotification(order, quicknotify=False)  # pylint: disable=protected-access
 
     def _expire_open_orders_for_data(self, target_data: Any, t: float) -> None:
@@ -939,7 +1466,53 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         self.broker._ococheck(order)  # pylint: disable=protected-access
         self.broker._bracketize(order, cancel=True)  # pylint: disable=protected-access
 
-    def _execute_settlement_event(self, sev: SettlementEvent, t: float) -> None:
+    def _broker_long_short_sizes(self, data: Any) -> Tuple[float, float]:
+        if data is None:
+            return 0.0, 0.0
+        if self.broker._is_dual_side_mode():  # pylint: disable=protected-access
+            lpos = self.broker.long_positions.get(data)
+            spos = self.broker.short_positions.get(data)
+            b_long = abs(float(lpos.size)) if (lpos is not None and lpos.size) else 0.0
+            b_short = abs(float(spos.size)) if (spos is not None and spos.size) else 0.0
+            return b_long, b_short
+        pos = self.broker.positions.get(data)
+        sz = float(pos.size) if (pos is not None and pos.size) else 0.0
+        return (sz if sz > 0 else 0.0), (abs(sz) if sz < 0 else 0.0)
+
+    def _open_trade_long_short_sizes(self, data: Any) -> Tuple[float, float]:
+        if data is None:
+            return 0.0, 0.0
+        by_key = self.strat._trades.get(data)  # pylint: disable=protected-access
+        if not by_key:
+            return 0.0, 0.0
+        t_long = 0.0
+        t_short = 0.0
+        for tr_list in by_key.values():
+            for tr in tr_list:
+                if tr.status == Trade.Open and tr.size != 0:
+                    sz = float(tr.size)
+                    if sz > 0:
+                        t_long += sz
+                    else:
+                        t_short += abs(sz)
+        return t_long, t_short
+
+    def _assert_independent_long_short_leg_parity(
+        self, rec: ManagedInstrumentRecord, *, stage: str
+    ) -> Tuple[float, float]:
+        b_long, b_short = self._broker_long_short_sizes(rec.data)
+        t_long, t_short = self._open_trade_long_short_sizes(rec.data)
+        if abs(b_long - t_long) > 1e-9 or abs(b_short - t_short) > 1e-9:
+            raise SettlementError(
+                f"Independent leg parity mismatch on {rec.instrument_id!r} at {stage}: "
+                f"broker=(long={b_long}, short={b_short}) vs "
+                f"open_trades=(long={t_long}, short={t_short})"
+            )
+        return b_long, b_short
+
+    def _execute_settlement_event(  # pylint: disable=too-many-locals,too-many-branches,too-many-statements
+        self, sev: SettlementEvent, t: float
+    ) -> None:
         inst_id = sev.instrument_id
         s_px = float(sev.underlying_settlement_price)
         if not math.isfinite(s_px):
@@ -957,6 +1530,10 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
 
         rec = self._managed_by_id.get(inst_id)
         if rec is None:
+            if not self.catalog.has_instrument(inst_id):
+                raise SettlementError(f"SettlementEvent references unknown instrument {inst_id!r}")
+            return
+        if rec.status == InstrumentStatus.ARCHIVED or rec.data is None:
             return
         if rec.status in (InstrumentStatus.WARMING, InstrumentStatus.ACTIVE):
             self._enter_draining(rec, at=t, reason="settlement_due")
@@ -966,6 +1543,17 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
 
         opt_type = rec.meta.option_type
         strike = float(rec.meta.strike)
+        mult = float(rec.meta.multiplier)
+        if rec.meta.asset_class == AssetClass.OPTION:
+            if opt_type not in (OptionType.CALL, OptionType.PUT):
+                raise SettlementError(
+                    f"Option {inst_id!r} missing valid option_type for settlement"
+                )
+            if not math.isfinite(strike) or mult <= 0.0:
+                raise SettlementError(
+                    f"Option {inst_id!r} has invalid strike={strike!r} or multiplier={mult!r}"
+                )
+
         if opt_type == OptionType.CALL:
             payoff_unit = max(0.0, s_px - strike)
         elif opt_type == OptionType.PUT:
@@ -973,42 +1561,57 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         else:
             payoff_unit = max(0.0, s_px)
 
-        pos = self.broker.getposition(rec.data)
-        settled_long = 0.0
-        settled_short = 0.0
-        gross_delta = 0.0
-        settle_comm = 0.0
-        net_delta = 0.0
-        closed_refs: Tuple[int, ...] = ()
-        if pos.size != 0:
-            size_val = float(pos.size)
-            settled_long = size_val if size_val > 0 else 0.0
-            settled_short = abs(size_val) if size_val < 0 else 0.0
-            mult = float(rec.meta.multiplier)
-            gross_delta = size_val * payoff_unit * mult
-            comminfo = self.broker.getcommissioninfo(rec.data)
-            if sev.settle_commission_per_contract > 0.0:
-                settle_comm = abs(size_val) * float(sev.settle_commission_per_contract)
-            elif isinstance(comminfo, BacktestOptionCommInfo):
-                settle_comm = float(comminfo.getcommission(size_val, payoff_unit, role="settle"))
-            net_delta = gross_delta - settle_comm
+        settled_long, settled_short = self._assert_independent_long_short_leg_parity(
+            rec, stage="pre_settlement"
+        )
+        comminfo = self.broker.getcommissioninfo(rec.data)
 
+        def _calc_leg_comm(leg_abs_size: float) -> float:
+            if leg_abs_size <= _EPS:
+                return 0.0
+            if sev.settle_commission_per_contract > 0.0:
+                return leg_abs_size * float(sev.settle_commission_per_contract)
+            if isinstance(comminfo, BacktestOptionCommInfo):
+                return float(comminfo.getcommission(leg_abs_size, payoff_unit, role="settle"))
+            return 0.0
+
+        long_gross = settled_long * payoff_unit * mult
+        short_gross = -settled_short * payoff_unit * mult
+        long_comm = _calc_leg_comm(settled_long)
+        short_comm = _calc_leg_comm(settled_short)
+        gross_delta = long_gross + short_gross
+        settle_comm = long_comm + short_comm
+        net_delta = gross_delta - settle_comm
+
+        res_map = self.broker._reserved_option_margin  # pylint: disable=protected-access
+        released_margin = float(res_map.pop(rec.data, 0.0)) + float(
+            res_map.pop((rec.data, POSITION_SIDE_SHORT), 0.0)
+        )
+
+        closed_refs: Tuple[int, ...] = ()
+        if settled_long > _EPS or settled_short > _EPS or released_margin > _EPS:
             self.broker._cash += net_delta  # pylint: disable=protected-access
-            open_price = float(pos.price)
-            pos.fix(0, 0.0)
             self.broker.positions.pop(rec.data, None)
             self.broker.long_positions.pop(rec.data, None)
             self.broker.short_positions.pop(rec.data, None)
+            self.broker._update_active_position_index(rec.data)  # pylint: disable=protected-access
             self.broker._get_value()  # pylint: disable=protected-access
 
             closed_refs = self._close_settled_strategy_trades(
                 rec=rec,
                 at_dt=t,
                 payoff_unit=payoff_unit,
-                open_price=open_price,
                 multiplier=mult,
-                settle_comm=settle_comm,
+                settled_long=settled_long,
+                settled_short=settled_short,
+                long_comm=long_comm,
+                short_comm=short_comm,
             )
+
+        self._assert_independent_long_short_leg_parity(rec, stage="post_settlement")
+        self._leg_locked_tradeid.pop(inst_id, None)
+        self._leg_locked_tradeid.pop((inst_id, POSITION_SIDE_LONG), None)
+        self._leg_locked_tradeid.pop((inst_id, POSITION_SIDE_SHORT), None)
 
         outcome = SettlementOutcome(
             instrument_id=inst_id,
@@ -1019,7 +1622,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             gross_cash_delta=gross_delta,
             settle_commission=settle_comm,
             net_cash_delta=net_delta,
-            released_margin=0.0,
+            released_margin=released_margin,
             closed_trade_refs=closed_refs,
         )
         archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
@@ -1032,7 +1635,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                 underlying_price=s_px,
                 strike=strike,
                 option_type=opt_str,
-                multiplier=float(rec.meta.multiplier),
+                multiplier=mult,
                 outcome=outcome,
             )
         rec.settled = True
@@ -1045,33 +1648,39 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             settlement=outcome,
         )
 
-    def _close_settled_strategy_trades(  # pylint: disable=too-many-arguments
+    def _close_settled_strategy_trades(  # pylint: disable=too-many-arguments,too-many-locals
         self,
         *,
         rec: ManagedInstrumentRecord,
         at_dt: float,
         payoff_unit: float,
-        open_price: float,
         multiplier: float,
-        settle_comm: float,
+        settled_long: float,
+        settled_short: float,
+        long_comm: float,
+        short_comm: float,
     ) -> Tuple[int, ...]:
-        _ = (open_price, multiplier)
         by_key = self.strat._trades.get(rec.data)  # pylint: disable=protected-access
         if not by_key:
             return ()
         closed_refs: List[int] = []
+        archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
         for _tkey, trade_list in by_key.items():
             for tr in trade_list:
                 if tr.status == Trade.Open and tr.size != 0:
-                    pnl = (
-                        float(tr.size)
-                        * (payoff_unit - float(tr.price))
-                        * float(rec.meta.multiplier)
-                    )
+                    old_size = float(tr.size)
+                    tr_abs = abs(old_size)
+                    if old_size > 0 and settled_long > _EPS:
+                        tr_comm = long_comm * (tr_abs / settled_long)
+                    elif old_size < 0 and settled_short > _EPS:
+                        tr_comm = short_comm * (tr_abs / settled_short)
+                    else:
+                        tr_comm = 0.0
+                    pnl = old_size * (payoff_unit - float(tr.price)) * multiplier
                     tr.size = 0.0
                     tr.value = 0.0
                     tr.pnl += pnl
-                    tr.commission += settle_comm
+                    tr.commission += tr_comm
                     tr.pnlcomm = tr.pnl - tr.commission
                     tr.isopen = False
                     tr.justopened = False
@@ -1080,7 +1689,20 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                     tr.dtclose = float(at_dt)
                     tr.barclose = len(self.strat)
                     tr.barlen = max(0, tr.barclose - tr.baropen)
-                    archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
+                    if tr.historyon:
+                        histentry = TradeHistory(
+                            tr.status,
+                            float(at_dt),
+                            tr.barlen,
+                            tr.size,
+                            tr.price,
+                            tr.value,
+                            tr.pnl,
+                            tr.pnlcomm,
+                            getattr(rec.data, "_tz", None),
+                        )
+                        histentry.doupdate(None, -old_size, payoff_unit, tr_comm)
+                        tr.history.append(histentry)
                     if archive_mgr is not None:
                         tr._archive_last_event_seq = (  # pylint: disable=protected-access
                             archive_mgr.record_trade_transition(
@@ -1271,24 +1893,16 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         return False
 
     def _has_nonzero_broker_position(self, data: Any) -> bool:
-        if self.broker._is_dual_side_mode():  # pylint: disable=protected-access
-            lpos = self.broker.long_positions.get(data)
-            spos = self.broker.short_positions.get(data)
-            return bool((lpos and lpos.size) or (spos and spos.size))
-        pos = self.broker.positions.get(data)
-        return bool(pos and pos.size)
+        b_long, b_short = self._broker_long_short_sizes(data)
+        return (b_long > _EPS) or (b_short > _EPS)
 
     def _has_open_strategy_trades(self, data: Any) -> bool:
-        by_key = self.strat._trades.get(data)  # pylint: disable=protected-access
-        if not by_key:
-            return False
-        for trade_list in by_key.values():
-            for tr in trade_list:
-                if tr.status == Trade.Open and tr.size != 0:
-                    return True
-        return False
+        t_long, t_short = self._open_trade_long_short_sizes(data)
+        return (t_long > _EPS) or (t_short > _EPS)
 
-    def _try_archive_draining_record(self, rec: ManagedInstrumentRecord, t: float) -> None:
+    def _try_archive_draining_record(  # pylint: disable=too-many-branches,too-many-statements
+        self, rec: ManagedInstrumentRecord, t: float
+    ) -> None:
         inst_id = rec.instrument_id
         data = rec.data
 
@@ -1305,6 +1919,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         if self._settlement_cursor.has_pending_for(inst_id, after_dt=t):
             return
 
+        self._assert_independent_long_short_leg_parity(rec, stage="archive_checkpoint")
         has_pos = self._has_nonzero_broker_position(data)
         has_open_trade = self._has_open_strategy_trades(data)
         if has_pos or has_open_trade:
@@ -1319,6 +1934,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         if archive_mgr is not None and archive_mgr.pending_flush_rows > 0:
             archive_mgr.flush_pending_batch()
 
+        self._archived_shell_weakrefs[inst_id] = weakref.ref(data)
         rec.scope.clear_all()
         release_fn = getattr(self.feed_factory, "release_feed", None)
         if callable(release_fn):
@@ -1330,6 +1946,14 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         reason = "never_activated_cutoff" if rec.never_activated else "retired_and_archived"
         data._seal_archived(archived_at=t, reason=reason)  # pylint: disable=protected-access
 
+        for leg_k in (
+            inst_id,
+            (inst_id, POSITION_SIDE_LONG),
+            (inst_id, POSITION_SIDE_SHORT),
+        ):
+            self._leg_locked_tradeid.pop(leg_k, None)
+            self._live_leg_orders.pop(leg_k, None)
+
         if archive_mgr is not None:
             archive_mgr.reclaim_committed(strategy=self.strat, broker=self.broker)
             if not self._has_open_strategy_trades(data):
@@ -1338,7 +1962,21 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         self.broker.positions.pop(data, None)
         self.broker.long_positions.pop(data, None)
         self.broker.short_positions.pop(data, None)
+        self.broker._active_position_datas.discard(data)  # pylint: disable=protected-access
+        self.broker._reserved_option_margin.pop(data, None)  # pylint: disable=protected-access
+        self.broker._reserved_option_margin.pop(  # pylint: disable=protected-access
+            (data, POSITION_SIDE_SHORT), None
+        )
         self.broker.d_credit.pop(data, None)
+        self.broker.d_credit.pop((data, POSITION_SIDE_LONG), None)
+        self.broker.d_credit.pop((data, POSITION_SIDE_SHORT), None)
+
+        if (
+            inst_id in self.broker.comminfo
+            and inst_id != rec.meta.commission_template_key
+            and inst_id not in _ASSET_CLASS_VALUES
+        ):
+            self.broker.comminfo.pop(inst_id, None)
 
         rec.status = InstrumentStatus.ARCHIVED
         rec.archived_at = t

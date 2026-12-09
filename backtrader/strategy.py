@@ -4083,6 +4083,20 @@ class Strategy(StrategyBase):
                     "No data feed available. In channel mode, pass a data "
                     "object explicitly or use self.get_hft_data(symbol)"
                 )
+        if getattr(data, "_is_managed_dynamic_data", False):
+            dyn_engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+            if dyn_engine is not None:
+                rej_order = dyn_engine.precheck_strategy_order(
+                    self,
+                    data=data,
+                    isbuy=True,
+                    size=size,
+                    price=price,
+                    tradeid=tradeid,
+                    kwargs=kwargs,
+                )
+                if rej_order is not None:
+                    return rej_order
         # Use the provided size, otherwise calculate via getsizer
         size = size if size is not None else self.getsizing(data, isbuy=True)
         # If size is non-zero, submit the order
@@ -4103,20 +4117,25 @@ class Strategy(StrategyBase):
                 transmit=transmit,
                 **kwargs,
             )
+            if order is not None and order.status == Order.Rejected:
+                return order
             # Auto-notify signal to TradeLogger observers
             signal_price = price
             if signal_price is None:
-                try:
-                    signal_price = (
-                        data.close[0]
-                        if hasattr(data, "close") and hasattr(data.close, "__getitem__")
-                        else 0
-                    )
-                except (IndexError, TypeError, ValueError):
-                    # Pure event feeds hold no bar lines; order submission in
-                    # notify_tick/notify_orderbook still carries a price through
-                    # the broker model.
+                if getattr(data, "_is_archived_dynamic_data", False):
                     signal_price = 0
+                else:
+                    try:
+                        signal_price = (
+                            data.close[0]
+                            if hasattr(data, "close") and hasattr(data.close, "__getitem__")
+                            else 0
+                        )
+                    except (IndexError, TypeError, ValueError, RuntimeError):
+                        # Pure event feeds hold no bar lines; order submission in
+                        # notify_tick/notify_orderbook still carries a price through
+                        # the broker model.
+                        signal_price = 0
             self._notify_signal_to_observers("buy", abs(size), signal_price, data)
             return order
 
@@ -4156,6 +4175,20 @@ class Strategy(StrategyBase):
                     "No data feed available. In channel mode, pass a data "
                     "object explicitly or use self.get_hft_data(symbol)"
                 )
+        if getattr(data, "_is_managed_dynamic_data", False):
+            dyn_engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+            if dyn_engine is not None:
+                rej_order = dyn_engine.precheck_strategy_order(
+                    self,
+                    data=data,
+                    isbuy=False,
+                    size=size,
+                    price=price,
+                    tradeid=tradeid,
+                    kwargs=kwargs,
+                )
+                if rej_order is not None:
+                    return rej_order
         size = size if size is not None else self.getsizing(data, isbuy=False)
         if size:
             order = self.broker.sell(
@@ -4174,20 +4207,25 @@ class Strategy(StrategyBase):
                 transmit=transmit,
                 **kwargs,
             )
+            if order is not None and order.status == Order.Rejected:
+                return order
             # Auto-notify signal to TradeLogger observers
             signal_price = price
             if signal_price is None:
-                try:
-                    signal_price = (
-                        data.close[0]
-                        if hasattr(data, "close") and hasattr(data.close, "__getitem__")
-                        else 0
-                    )
-                except (IndexError, TypeError, ValueError):
-                    # Pure event feeds hold no bar lines; order submission in
-                    # notify_tick/notify_orderbook still carries a price through
-                    # the broker model.
+                if getattr(data, "_is_archived_dynamic_data", False):
                     signal_price = 0
+                else:
+                    try:
+                        signal_price = (
+                            data.close[0]
+                            if hasattr(data, "close") and hasattr(data.close, "__getitem__")
+                            else 0
+                        )
+                    except (IndexError, TypeError, ValueError, RuntimeError):
+                        # Pure event feeds hold no bar lines; order submission in
+                        # notify_tick/notify_orderbook still carries a price through
+                        # the broker model.
+                        signal_price = 0
             self._notify_signal_to_observers("sell", abs(size), signal_price, data)
             return order
 
@@ -4235,6 +4273,14 @@ class Strategy(StrategyBase):
             data = self.getdatabyname(data)
         elif data is None:
             data = self.data
+        if getattr(data, "_is_managed_dynamic_data", False):
+            dyn_engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+            if dyn_engine is not None:
+                ok, rej_order, kwargs = dyn_engine.prepare_strategy_close(
+                    self, data=data, size=size, kwargs=kwargs
+                )
+                if not ok:
+                    return rej_order
         self._gateway_helper_offset(kwargs, "close")
         position_side = kwargs.pop("position_side", None)
         position_side = normalize_position_side(position_side)

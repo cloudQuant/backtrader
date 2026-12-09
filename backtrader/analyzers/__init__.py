@@ -35,6 +35,7 @@ Example:
 from .annualreturn import *
 from .calmar import *
 from .drawdown import *
+from .dynamic_positions import *
 from .leverage import *
 from .logreturnsrolling import *
 from .periodstats import *

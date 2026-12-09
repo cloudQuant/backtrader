@@ -260,9 +260,19 @@ class BrokerBase(BrokerAliasMixin, ParameterizedBase):
         Returns:
             CommInfoBase: The commission info for the data, or the default.
         """
+        comminfo = self.comminfo
+        if getattr(data, "_is_managed_dynamic_data", False):
+            for key in (
+                getattr(data, "instrument_id", None),
+                getattr(data, "commission_template_key", None),
+                getattr(data, "asset_class", None),
+            ):
+                if key is not None and key != "" and key in comminfo:
+                    return comminfo[key]
+            return comminfo[None]
+
         # PERFORMANCE OPTIMIZATION: Use getattr instead of hasattr+access
         # Called 2.1M+ times, avoid double attribute lookup
-        comminfo = self.comminfo
         lookup_keys = self._commission_lookup_keys
         if lookup_keys is _DEFAULT_COMMISSION_LOOKUP_KEYS:
             lookup_keys = self._cached_commission_lookup_keys(data)

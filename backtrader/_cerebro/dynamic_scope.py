@@ -424,6 +424,9 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
     def build_context(self) -> Iterator["DynamicIndicatorScope"]:
         """Activate isolated LineIterator OwnerContext and zero-overhead stage-1 build switch."""
         strat = self.strategy
+        strat_dict = getattr(strat, "__dict__", None)
+        had_strat_owner = isinstance(strat_dict, dict) and ("_owner" in strat_dict)
+        prev_strat_owner = strat_dict.get("_owner") if isinstance(strat_dict, dict) else None
         strat_mp_before = (
             strat._minperiod,  # pylint: disable=protected-access
             getattr(strat, "_user_minperiod", None),
@@ -442,6 +445,11 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
         finally:
             _lineroot._DYNAMIC_BUILD_ACTIVE = prev_active  # pylint: disable=protected-access
             _lineroot._DYNAMIC_OPERAND_WRAPPER = prev_wrapper  # pylint: disable=protected-access
+            if isinstance(strat_dict, dict):
+                if had_strat_owner:
+                    strat_dict["_owner"] = prev_strat_owner
+                elif strat_dict.get("_owner") is self:
+                    strat_dict.pop("_owner", None)
 
         strat_mp_after = (
             strat._minperiod,  # pylint: disable=protected-access
@@ -761,4 +769,13 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
         self._lineiterators.clear()
         self._fixed_line_views.clear()
         self._fixed_data_views.clear()
+        self._fixed_line_to_dt.clear()
         self.indicators_container = {}
+        self.datas = []
+        self.ddatas.clear()
+        self.dnames.clear()
+        self.data = None
+        self.data0 = None
+        self._clock = None
+        self.dynamic_data = None
+        self.strategy = None

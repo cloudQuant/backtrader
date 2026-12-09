@@ -2950,7 +2950,7 @@ class MultiCoupler(LineIterator):
             self.lines[i][0] = self.dvals[i]
 
 
-_MULTICOUPLER_CLASS_CACHE = {}
+_MULTICOUPLER_CLASS_CACHE: dict = {}
 
 
 def LinesCoupler(cdata, clock=None, **kwargs):

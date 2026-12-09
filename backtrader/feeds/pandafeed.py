@@ -415,7 +415,9 @@ class PandasData(DataBase):
         self._dt_dtnum = None
         self._colmapping = None
         self._loaditems = None
+        self._coldtime = None
         self._df_len = 0
+        self.__dict__.pop("_factor_research_datetime_hint", None)
         inst_id = str(getattr(self, "instrument_id", "") or getattr(self, "_name", "UNKNOWN"))
         if getattr(self, "p", None) is not None:
             dataname_val = getattr(self.p, "dataname", None)

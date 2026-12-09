@@ -382,6 +382,9 @@ class BackBroker(BrokerBase):
         self.orders = []
         self._active_orders_by_ref = {}
         self._archive_manager = None
+        self._dynamic_mode_active = False
+        self._active_position_datas = set()
+        self._reserved_option_margin = {}
         self._unrealized = 0.0
         self._leverage = 1.0
         self._valuemktlever = 0.0
@@ -441,6 +444,8 @@ class BackBroker(BrokerBase):
         self._toactivate = collections.deque()  # to activate in next cycle
         # Position
         self.positions = collections.defaultdict(Position)
+        self._active_position_datas = set()
+        self._reserved_option_margin = {}
         self.last_step_valuation_items = 0
         self._no_open_positions = True
         self.long_positions = collections.defaultdict(Position)
@@ -709,9 +714,25 @@ class BackBroker(BrokerBase):
         net_pos.adjbase = long_pos.adjbase if long_pos.size else short_pos.adjbase
         return net_pos
 
+    def _update_active_position_index(self, data):
+        data_key = self._position_storage_key(data)
+        if self._is_dual_side_mode():
+            lpos = self.long_positions.get(data_key)
+            spos = self.short_positions.get(data_key)
+            has_pos = bool((lpos and lpos.size) or (spos and spos.size))
+        else:
+            pos = self.positions.get(data_key)
+            has_pos = bool(pos and pos.size)
+        if has_pos:
+            self._active_position_datas.add(data_key)
+        else:
+            self._active_position_datas.discard(data_key)
+
     def _iter_dual_side_positions(self, datas=None):
         if datas is not None:
             iterable = datas
+        elif self._dynamic_mode_active:
+            iterable = tuple(self._active_position_datas)
         else:
             iterable = set(self.long_positions) | set(self.short_positions) | set(self.positions)
         for data in iterable:
@@ -912,6 +933,18 @@ class BackBroker(BrokerBase):
 
     getcash = get_cash
 
+    def get_reserved_margin(self):
+        """Return total seller option margin currently reserved on open short legs."""
+        return float(sum(self._reserved_option_margin.values()))
+
+    getreservedmargin = get_reserved_margin
+
+    def get_available_cash(self):
+        """Return cash available after subtracting reserved seller option margin."""
+        return float(self.get_cash()) - self.get_reserved_margin()
+
+    getavailablecash = get_available_cash
+
     __getattribute__ = object.__getattribute__
 
     def set_cash(self, cash):
@@ -1022,9 +1055,12 @@ class BackBroker(BrokerBase):
         valued_items = 0
         data_iterable = list(datas) if datas is not None else None
         single_data_request = data_iterable is not None and len(data_iterable) == 1
-        for data in data_iterable or (
-            set(self.long_positions) | set(self.short_positions) | set(self.positions)
-        ):
+        default_iter = (
+            tuple(self._active_position_datas)
+            if self._dynamic_mode_active
+            else (set(self.long_positions) | set(self.short_positions) | set(self.positions))
+        )
+        for data in data_iterable if data_iterable is not None else default_iter:
             data_key = self._position_storage_key(data)
             long_position = self.long_positions.get(data_key)
             short_position = self.short_positions.get(data_key)
@@ -1104,8 +1140,10 @@ class BackBroker(BrokerBase):
         pos_value_unlever = 0.0
         unrealized = 0.0
         valued_items = 0
-        # If datas is None, loop through self.positions; if datas is not None, loop through datas
-        for data in datas or positions:
+        default_net_iter = (
+            tuple(self._active_position_datas) if self._dynamic_mode_active else positions
+        )
+        for data in datas if datas is not None else default_net_iter:
             # Get data position without mutating defaultdict on unheld/archived feeds
             position = positions.get(data)
             if not position:
@@ -1180,11 +1218,14 @@ class BackBroker(BrokerBase):
             self._cash += c
 
         if datas is None and not self._fundhist and not dual_side_mode:
-            has_position = False
-            for pos in positions.values():
-                if pos:
-                    has_position = True
-                    break
+            if self._dynamic_mode_active:
+                has_position = bool(self._active_position_datas)
+            else:
+                has_position = False
+                for pos in positions.values():
+                    if pos:
+                        has_position = True
+                        break
             if not has_position:
                 self.last_step_valuation_items = 0
                 self._value = self._cash
@@ -1306,10 +1347,22 @@ class BackBroker(BrokerBase):
 
     def get_cached_report_state(self):
         """Return the broker's already-computed state without recalculation."""
-        positions = dict(self.positions)
+        if self._dynamic_mode_active:
+            positions = {
+                d: self.positions[d]
+                for d in tuple(self._active_position_datas)
+                if d in self.positions and self.positions[d].size
+            }
+        else:
+            positions = dict(self.positions)
         position_legs = {}
         if self._is_dual_side_mode():
-            for data in set(self.long_positions) | set(self.short_positions):
+            dual_datas = (
+                tuple(self._active_position_datas)
+                if self._dynamic_mode_active
+                else (set(self.long_positions) | set(self.short_positions))
+            )
+            for data in dual_datas:
                 positions[data] = self._sync_net_position(data)
                 position_legs[data] = {
                     "long": self.long_positions.get(data),
@@ -1444,6 +1497,8 @@ class BackBroker(BrokerBase):
         cash = self._cash
         # Position
         positions: dict = {}
+        trial_reserved_margin = dict(self._reserved_option_margin)
+        dyn_engine = getattr(getattr(self, "cerebro", None), "_active_dynamic_engine", None)
         # When submitted is not empty
         while self.submitted:
             # Remove leftmost order and get it
@@ -1454,6 +1509,16 @@ class BackBroker(BrokerBase):
             # Get position
             preview_key = self._preview_position_key(order)
             position = positions.setdefault(preview_key, self._clone_position_for_order(order))
+            if dyn_engine is not None and getattr(order.data, "_is_managed_dynamic_data", False):
+                reject_reason = dyn_engine.validate_submitted_order_in_batch(order, position)
+                if reject_reason is not None:
+                    order.addinfo(rejection_reason=reject_reason)
+                    order.reject()
+                    self._log_order_rejected(order, reject_reason)
+                    self.notify(order)
+                    self._ococheck(order)
+                    self._bracketize(order, cancel=True)
+                    continue
             try:
                 self._validate_close_quantity(order, position)
             except ValueError:
@@ -1466,11 +1531,18 @@ class BackBroker(BrokerBase):
             # pseudo-execute the order to get the remaining cash after exec
             # Cash obtained after assuming order execution
             trial_position = position.clone()
-            trial_cash = self._execute(order, cash=cash, position=trial_position)
+            candidate_margin = dict(trial_reserved_margin)
+            trial_cash = self._execute(
+                order,
+                cash=cash,
+                position=trial_position,
+                reserved_margin_map=candidate_margin,
+            )
             # If remaining cash is greater than 0, call submit_accept to accept order
             if trial_cash >= 0.0:
                 cash = trial_cash
                 positions[preview_key] = trial_position
+                trial_reserved_margin = candidate_margin
                 self.submit_accept(order)
                 continue
             # If cash is less than 0, insufficient margin, notify order status, call _ococheck and _bracketize
@@ -1635,6 +1707,24 @@ class BackBroker(BrokerBase):
             Order: The submitted buy order
         """
         position_side, offset, order_kwargs = self._normalize_order_meta(True, kwargs)
+        dyn_engine = None
+        if getattr(data, "_is_managed_dynamic_data", False):
+            dyn_engine = getattr(getattr(self, "cerebro", None), "_active_dynamic_engine", None)
+            if dyn_engine is not None:
+                rej_order = dyn_engine.precheck_broker_order(
+                    self,
+                    owner=owner,
+                    data=data,
+                    isbuy=True,
+                    size=size,
+                    price=price,
+                    tradeid=tradeid,
+                    position_side=position_side,
+                    offset=offset,
+                    order_kwargs=order_kwargs,
+                )
+                if rej_order is not None:
+                    return rej_order
         order = BuyOrder(
             owner=owner,
             data=data,
@@ -1656,7 +1746,10 @@ class BackBroker(BrokerBase):
         )
         self._ocoize(order, oco)
 
-        return self.submit(order, check=_checksubmit)
+        submitted_order = self.submit(order, check=_checksubmit)
+        if dyn_engine is not None and submitted_order is not None:
+            dyn_engine.register_admitted_order(submitted_order)
+        return submitted_order
 
     def sell(
         self,
@@ -1701,6 +1794,24 @@ class BackBroker(BrokerBase):
             Order: The submitted sell order
         """
         position_side, offset, order_kwargs = self._normalize_order_meta(False, kwargs)
+        dyn_engine = None
+        if getattr(data, "_is_managed_dynamic_data", False):
+            dyn_engine = getattr(getattr(self, "cerebro", None), "_active_dynamic_engine", None)
+            if dyn_engine is not None:
+                rej_order = dyn_engine.precheck_broker_order(
+                    self,
+                    owner=owner,
+                    data=data,
+                    isbuy=False,
+                    size=size,
+                    price=price,
+                    tradeid=tradeid,
+                    position_side=position_side,
+                    offset=offset,
+                    order_kwargs=order_kwargs,
+                )
+                if rej_order is not None:
+                    return rej_order
         order = SellOrder(
             owner=owner,
             data=data,
@@ -1722,7 +1833,10 @@ class BackBroker(BrokerBase):
         )
         self._ocoize(order, oco)
 
-        return self.submit(order, check=_checksubmit)
+        submitted_order = self.submit(order, check=_checksubmit)
+        if dyn_engine is not None and submitted_order is not None:
+            dyn_engine.register_admitted_order(submitted_order)
+        return submitted_order
 
     @staticmethod
     def _cashadjust(comminfo, size, previous, current, basis):
@@ -1739,7 +1853,16 @@ class BackBroker(BrokerBase):
         return 0.0
 
     # Execute order
-    def _execute(self, order, ago=None, price=None, cash=None, position=None, dtcoc=None):
+    def _execute(
+        self,
+        order,
+        ago=None,
+        price=None,
+        cash=None,
+        position=None,
+        dtcoc=None,
+        reserved_margin_map=None,
+    ):
         if self._is_dual_side_mode():
             return self._execute_dual_side(
                 order,
@@ -1748,6 +1871,7 @@ class BackBroker(BrokerBase):
                 cash=cash,
                 position=position,
                 dtcoc=dtcoc,
+                reserved_margin_map=reserved_margin_map,
             )
         # ago = None is used a flag for pseudo execution
         # If ago is not None and price is None, do nothing and return
@@ -1765,11 +1889,14 @@ class BackBroker(BrokerBase):
                 size = -size
 
         # Get comminfo object for the data
-        # Get commission info class
         comminfo = self.getcommissioninfo(order.data)
+        if bool(getattr(comminfo, "_requires_shortcash", False)) and not self._shortcash:
+            from backtrader.errors import DynamicModeConfigurationError
 
-        # Check if something has to be compensated
-        # If data's _compensate is not None, get _compensate's commission info class, otherwise use data's
+            raise DynamicModeConfigurationError(
+                "BacktestOptionCommInfo requires BackBroker(shortcash=True)"
+            )
+
         if order.data._compensate is not None:
             data = order.data._compensate
             cinfocomp = self.getcommissioninfo(data)  # for actual commission
@@ -1777,38 +1904,61 @@ class BackBroker(BrokerBase):
             data = order.data
             cinfocomp = comminfo
 
-        # Adjust position with operation size
-        # If ago is not None, get position, position average price, update position related info, and calculate pnl and cash
+        eff_margin_map = (
+            reserved_margin_map if reserved_margin_map is not None else self._reserved_option_margin
+        )
+        clamped_excess = False
+
         if ago is not None:
-            # Real execution with date
+            existing_pos = (
+                self.positions.get(data)
+                if getattr(data, "_is_managed_dynamic_data", False)
+                else self.positions[data]
+            )
+            cur_signed_size = float(existing_pos.size) if existing_pos is not None else 0.0
+            if getattr(data, "_is_managed_dynamic_data", False):
+                dyn_engine = getattr(getattr(self, "cerebro", None), "_active_dynamic_engine", None)
+                if dyn_engine is not None:
+                    action, adj_size, reason = dyn_engine.inspect_order_before_fill(
+                        order, raw_size=size, current_signed_pos=cur_signed_size
+                    )
+                    if action == "reject":
+                        order.addinfo(rejection_reason=reason)
+                        order.reject()
+                        order.executed.dt = dtcoc or data.datetime[ago]
+                        self._log_order_rejected(order, reason)
+                        self.notify(order)
+                        self._ococheck(order)
+                        self._bracketize(order, cancel=True)
+                        return None
+                    if action == "cancel":
+                        order.addinfo(cancel_reason=reason)
+                        order.cancel()
+                        order.executed.dt = dtcoc or data.datetime[ago]
+                        self._log_order_canceled(order)
+                        self.notify(order)
+                        self._ococheck(order)
+                        self._bracketize(order, cancel=True)
+                        return None
+                    if action == "clamp":
+                        clamped_excess = True
+                        size = adj_size
             position = self.positions[data]
+            old_signed_pos_size = float(position.size or 0.0)
             pprice_orig = position.price
-
             psize, pprice, opened, closed = position.pseudoupdate(size, price)
-
-            # if part/all of a position has been closed, then there has been
-            # a profitandloss ... record it
             pnl = comminfo.profitandloss(-closed, pprice_orig, price)
             cash = self._cash
-        # If ago is None
         else:
-            # pnl = 0
             pnl = 0
-            # If cheat_on_open is False
+            old_signed_pos_size = float(position.size or 0.0)
             if not self.get_param("coo"):
-                # Price
                 price = pprice_orig = order.created.price
-            # If cheat_on_open = True
             else:
-                # When doing cheat on open, the price to be considered for a
-                # market order is the opening price and not the default closing
-                # price with which the order was created
-                # If it's a market order, price equals the day's opening price, otherwise equals the created price
                 if order.exectype == Order.Market:
                     price = pprice_orig = order.data.open[0]
                 else:
                     price = pprice_orig = order.created.price
-            # Update position size and price
             psize, pprice, opened, closed = position.update(size, price)
 
         # Premium options require a separately evidenced seller margin and a
@@ -1824,12 +1974,8 @@ class BackBroker(BrokerBase):
             self._bracketize(order, cancel=True)
             return None
 
-        # "Closing" totally or partially is possible. Cash may be re-injected
-        # If closed
+        margin_leg_key = data
         if closed:
-            # Adjust to returned value for closed items & acquired opened items
-            # If shortcash is True, closing value is calculated using comminfo.getvaluesize,
-            # If shortcash is False, closing value is calculated using comminfo.getoperationcost
             if self._shortcash:
                 closedvalue = comminfo.getvaluesize(-closed, pprice_orig)
             else:
@@ -1838,114 +1984,102 @@ class BackBroker(BrokerBase):
                 else:
                     closedvalue = comminfo.getoperationcost(closed, pprice_orig)
 
-            # If closedvalue > 0, calculate closecash after adjusting for leverage
             closecash = closedvalue
             if closedvalue > 0:  # long position closed
                 closecash /= comminfo.get_leverage()  # inc cash with lever
-            # If stocklike, cash equals cash plus closecash plus pnl
-            # If stocklike is False, cash equals cash + closecash
             cash += closecash + pnl * comminfo.stocklike
-            # Calculate and subtract commission
-            # Commission when closing position
             closedcomm = self._getcommission_role(
                 comminfo,
                 closed,
                 price,
                 self._close_commission_role(getattr(order.info, "offset", None)),
             )
-            # Cash equals cash minus closing commission
             cash -= closedcomm
-            # If ago is not None
+            if closed > 0 and old_signed_pos_size < 0 and margin_leg_key in eff_margin_map:
+                old_short_abs = abs(old_signed_pos_size)
+                old_leg_m = float(eff_margin_map.get(margin_leg_key, 0.0))
+                rel_ratio = (
+                    1.0 if old_short_abs <= 1e-12 else min(1.0, abs(float(closed)) / old_short_abs)
+                )
+                new_leg_m = (
+                    0.0 if rel_ratio >= 1.0 - 1e-12 else max(0.0, old_leg_m * (1.0 - rel_ratio))
+                )
+                if new_leg_m <= 1e-12:
+                    eff_margin_map.pop(margin_leg_key, None)
+                else:
+                    eff_margin_map[margin_leg_key] = new_leg_m
             if ago is not None:
-                # Cashadjust closed contracts: prev close vs exec price
-                # The operation can inject or take cash out
-                # Adjust cash and update
                 cash += self._cashadjust(comminfo, -closed, position.adjbase, price, pprice_orig)
-
-                # Update system cash
                 self._cash = cash
-        # If not closed
         else:
             closedvalue = closedcomm = 0.0
 
-        # If opened
         popened = opened
         if opened:
-            # Calculate opening value
             if self._shortcash:
                 openedvalue = comminfo.getvaluesize(opened, price)
             else:
                 openedvalue = comminfo.getoperationcost(opened, price)
 
-            # Calculate cash used for opening
             opencash = openedvalue
             if openedvalue > 0:  # long position being opened
                 opencash /= comminfo.get_leverage()  # dec cash with level
-            # Subtract cash obtained after opening
             cash -= opencash  # original behavior
-            # Commission for opening
             openedcomm = self._getcommission_role(cinfocomp, opened, price, "open")
-            # Cash obtained after subtracting opening commission
             cash -= openedcomm
-            # If cash is less than 0, opening position is not possible
-            if cash < 0.0:
-                # execution is not possible - nullify
+
+            added_seller_margin = 0.0
+            uncredited_premium = 0.0
+            if opened < 0 and bool(getattr(comminfo, "_is_backtest_option_comminfo", False)):
+                added_seller_margin = abs(float(opened)) * float(
+                    comminfo.seller_margin_per_contract(price)
+                )
+                if not bool(comminfo.get_param("credit_premium_toward_margin")):
+                    uncredited_premium = abs(float(openedvalue))
+            total_reserved_after = float(sum(eff_margin_map.values())) + added_seller_margin
+            avail_after = cash - total_reserved_after - uncredited_premium
+
+            if cash < 0.0 or avail_after < -1e-12:
                 opened = 0
                 openedvalue = openedcomm = 0.0
-
-            # If ago is not None
-            elif ago is not None:  # real execution
-                # If absolute position size is greater than absolute opening size
-                if abs(psize) > abs(opened):
-                    # some futures were opened - adjust the cash of the
-                    # previously existing futures to the operation price and
-                    # use that as new adjustment base, because it already is
-                    # for the new futures At the end of the cycle the
-                    # adjustment to the close price will be done for all open
-                    # futures from a common base price with regard to the
-                    # close price
-                    # Size to adjust
-                    adjsize = psize - opened
-                    # Adjust cash
-                    cash += self._cashadjust(
-                        comminfo, adjsize, position.adjbase, price, pprice_orig
+                if ago is None:
+                    return min(-1.0, avail_after)
+            else:
+                if added_seller_margin > 0.0:
+                    eff_margin_map[margin_leg_key] = (
+                        float(eff_margin_map.get(margin_leg_key, 0.0)) + added_seller_margin
                     )
-                    cash += self._cashadjust_rebase(
-                        comminfo, adjsize, pprice_orig, psize, pprice, price
-                    )
-
-                # record adjust price base for end of bar cash adjustment
-                # Update position adjbase price
-                position.adjbase = price
-
-                # update system cash - checking if opened is still != 0
-                self._cash = cash
-        # If opened is False
+                if ago is not None:  # real execution
+                    if abs(psize) > abs(opened):
+                        adjsize = psize - opened
+                        cash += self._cashadjust(
+                            comminfo, adjsize, position.adjbase, price, pprice_orig
+                        )
+                        cash += self._cashadjust_rebase(
+                            comminfo, adjsize, pprice_orig, psize, pprice, price
+                        )
+                    position.adjbase = price
+                    self._cash = cash
         else:
             openedvalue = openedcomm = 0.0
+            if ago is None and eff_margin_map:
+                avail_close = cash - float(sum(eff_margin_map.values()))
+                if avail_close < -1e-12:
+                    return avail_close
 
-        # If ago equals None, return cash
         if ago is None:
-            # return cash from pseudo-execution
             return cash
-        # Order execution size
-        execsize = closed + opened
-        # If order execution size is greater than 0
-        if execsize:
-            # Confirm the operation to the comminfo object
-            comminfo.confirmexec(execsize, price)
 
-            # do a real position update if something was executed
-            # Update position
+        execsize = closed + opened
+        if execsize:
+            comminfo.confirmexec(execsize, price)
             position.update(execsize, price, data.datetime.datetime())
             if not position.size and getattr(data, "_is_managed_dynamic_data", False):
                 self.positions.pop(data, None)
-            # If closed and transferring interest to pnl, closing commission includes interest charges
+            self._update_active_position_index(data)
             if closed and self._int2pnl:  # Assign accumulated interest data
                 closedcomm += self.d_credit.pop(data, 0.0)
 
-            # Execute and notify the order
-            # Execute order and notify order
             order.execute(
                 dtcoc or data.datetime[ago],
                 execsize,
@@ -1975,17 +2109,32 @@ class BackBroker(BrokerBase):
 
             self.notify(order)
             self._ococheck(order)
+            if clamped_excess and order.alive():
+                order.addinfo(cancel_reason="reduce_only_clamped_excess")
+                order.cancel()
+                order.executed.dt = dtcoc or data.datetime[ago]
+                self._log_order_canceled(order)
+                self.notify(order)
+                self._ococheck(order)
+                self._bracketize(order, cancel=True)
 
-        # If opened but insufficient cash, will indicate margin
         if popened and not opened:
-            # opened was not executed - not enough cash
             order.margin()
             self._log_order_margin(order, "insufficient cash or margin at execution")
             self.notify(order)
             self._ococheck(order)
             self._bracketize(order, cancel=True)
 
-    def _execute_dual_side(self, order, ago=None, price=None, cash=None, position=None, dtcoc=None):
+    def _execute_dual_side(
+        self,
+        order,
+        ago=None,
+        price=None,
+        cash=None,
+        position=None,
+        dtcoc=None,
+        reserved_margin_map=None,
+    ):
         if ago is not None and price is None:
             return None
 
@@ -1997,6 +2146,12 @@ class BackBroker(BrokerBase):
                 size = -size
 
         comminfo = self.getcommissioninfo(order.data)
+        if bool(getattr(comminfo, "_requires_shortcash", False)) and not self._shortcash:
+            from backtrader.errors import DynamicModeConfigurationError
+
+            raise DynamicModeConfigurationError(
+                "BacktestOptionCommInfo requires BackBroker(shortcash=True)"
+            )
         if order.data._compensate is not None:
             data = order.data._compensate
             cinfocomp = self.getcommissioninfo(data)
@@ -2004,9 +2159,48 @@ class BackBroker(BrokerBase):
             data = order.data
             cinfocomp = comminfo
 
+        eff_margin_map = (
+            reserved_margin_map if reserved_margin_map is not None else self._reserved_option_margin
+        )
+        clamped_excess = False
         position_side = normalize_position_side(getattr(order.info, "position_side", None))
         actual_leg_position = None
         if ago is not None:
+            if getattr(data, "_is_managed_dynamic_data", False):
+                existing_leg = self._get_leg_store(position_side).get(
+                    self._position_storage_key(data)
+                )
+                cur_signed = (
+                    float(self._make_signed_position(position_side, existing_leg).size)
+                    if existing_leg is not None
+                    else 0.0
+                )
+                dyn_engine = getattr(getattr(self, "cerebro", None), "_active_dynamic_engine", None)
+                if dyn_engine is not None:
+                    action, adj_size, reason = dyn_engine.inspect_order_before_fill(
+                        order, raw_size=size, current_signed_pos=cur_signed
+                    )
+                    if action == "reject":
+                        order.addinfo(rejection_reason=reason)
+                        order.reject()
+                        order.executed.dt = dtcoc or data.datetime[ago]
+                        self._log_order_rejected(order, reason)
+                        self.notify(order)
+                        self._ococheck(order)
+                        self._bracketize(order, cancel=True)
+                        return None
+                    if action == "cancel":
+                        order.addinfo(cancel_reason=reason)
+                        order.cancel()
+                        order.executed.dt = dtcoc or data.datetime[ago]
+                        self._log_order_canceled(order)
+                        self.notify(order)
+                        self._ococheck(order)
+                        self._bracketize(order, cancel=True)
+                        return None
+                    if action == "clamp":
+                        clamped_excess = True
+                        size = adj_size
             actual_leg_position = self._get_leg_position(data, position_side)
             signed_position = self._make_signed_position(position_side, actual_leg_position)
         else:
@@ -2025,6 +2219,7 @@ class BackBroker(BrokerBase):
                 self._bracketize(order, cancel=True)
                 return None
 
+        old_signed_pos_size = float(signed_position.size or 0.0)
         if ago is not None:
             pprice_orig = signed_position.price
             psize, pprice, opened, closed = signed_position.pseudoupdate(size, price)
@@ -2051,6 +2246,7 @@ class BackBroker(BrokerBase):
             self._bracketize(order, cancel=True)
             return None
 
+        margin_leg_key = (self._position_storage_key(data), POSITION_SIDE_SHORT)
         if closed:
             if self._shortcash:
                 closedvalue = comminfo.getvaluesize(-closed, pprice_orig)
@@ -2071,6 +2267,19 @@ class BackBroker(BrokerBase):
                 self._close_commission_role(getattr(order.info, "offset", None)),
             )
             cash -= closedcomm
+            if closed > 0 and old_signed_pos_size < 0 and margin_leg_key in eff_margin_map:
+                old_short_abs = abs(old_signed_pos_size)
+                old_leg_m = float(eff_margin_map.get(margin_leg_key, 0.0))
+                rel_ratio = (
+                    1.0 if old_short_abs <= 1e-12 else min(1.0, abs(float(closed)) / old_short_abs)
+                )
+                new_leg_m = (
+                    0.0 if rel_ratio >= 1.0 - 1e-12 else max(0.0, old_leg_m * (1.0 - rel_ratio))
+                )
+                if new_leg_m <= 1e-12:
+                    eff_margin_map.pop(margin_leg_key, None)
+                else:
+                    eff_margin_map[margin_leg_key] = new_leg_m
             if ago is not None:
                 cash += self._cashadjust(
                     comminfo, -closed, signed_position.adjbase, price, pprice_orig
@@ -2092,22 +2301,45 @@ class BackBroker(BrokerBase):
             cash -= opencash
             openedcomm = self._getcommission_role(cinfocomp, opened, price, "open")
             cash -= openedcomm
-            if cash < 0.0:
+
+            added_seller_margin = 0.0
+            uncredited_premium = 0.0
+            if opened < 0 and bool(getattr(comminfo, "_is_backtest_option_comminfo", False)):
+                added_seller_margin = abs(float(opened)) * float(
+                    comminfo.seller_margin_per_contract(price)
+                )
+                if not bool(comminfo.get_param("credit_premium_toward_margin")):
+                    uncredited_premium = abs(float(openedvalue))
+            total_reserved_after = float(sum(eff_margin_map.values())) + added_seller_margin
+            avail_after = cash - total_reserved_after - uncredited_premium
+
+            if cash < 0.0 or avail_after < -1e-12:
                 opened = 0
                 openedvalue = openedcomm = 0.0
-            elif ago is not None:
-                if abs(psize) > abs(opened):
-                    adjsize = psize - opened
-                    cash += self._cashadjust(
-                        comminfo, adjsize, signed_position.adjbase, price, pprice_orig
+                if ago is None:
+                    return min(-1.0, avail_after)
+            else:
+                if added_seller_margin > 0.0:
+                    eff_margin_map[margin_leg_key] = (
+                        float(eff_margin_map.get(margin_leg_key, 0.0)) + added_seller_margin
                     )
-                    cash += self._cashadjust_rebase(
-                        comminfo, adjsize, pprice_orig, psize, pprice, price
-                    )
-                signed_position.adjbase = price
-                self._cash = cash
+                if ago is not None:
+                    if abs(psize) > abs(opened):
+                        adjsize = psize - opened
+                        cash += self._cashadjust(
+                            comminfo, adjsize, signed_position.adjbase, price, pprice_orig
+                        )
+                        cash += self._cashadjust_rebase(
+                            comminfo, adjsize, pprice_orig, psize, pprice, price
+                        )
+                    signed_position.adjbase = price
+                    self._cash = cash
         else:
             openedvalue = openedcomm = 0.0
+            if ago is None and eff_margin_map:
+                avail_close = cash - float(sum(eff_margin_map.values()))
+                if avail_close < -1e-12:
+                    return avail_close
 
         if ago is None:
             return cash
@@ -2126,6 +2358,7 @@ class BackBroker(BrokerBase):
                 ):
                     self._get_leg_store(position_side).pop(self._position_storage_key(data), None)
                 self._sync_net_position(data)
+            self._update_active_position_index(data)
 
             order.execute(
                 dtcoc or data.datetime[ago],
@@ -2155,6 +2388,14 @@ class BackBroker(BrokerBase):
             )
             self.notify(order)
             self._ococheck(order)
+            if clamped_excess and order.alive():
+                order.addinfo(cancel_reason="reduce_only_clamped_excess")
+                order.cancel()
+                order.executed.dt = dtcoc or data.datetime[ago]
+                self._log_order_canceled(order)
+                self.notify(order)
+                self._ococheck(order)
+                self._bracketize(order, cancel=True)
 
         if popened and not opened:
             order.margin()
@@ -2644,8 +2885,13 @@ class BackBroker(BrokerBase):
                     credit += dcredit
                     pos.datetime = dt0
         elif not no_open_positions:
-            for data, pos in self.positions.items():
-                if pos.size:
+            pos_items = (
+                ((d, self.positions.get(d)) for d in tuple(self._active_position_datas))
+                if self._dynamic_mode_active
+                else self.positions.items()
+            )
+            for data, pos in pos_items:
+                if pos is not None and pos.size:
                     has_position = True
                     comminfo = getcommissioninfo(data)
                     dt0 = data.datetime.datetime()
@@ -2704,13 +2950,23 @@ class BackBroker(BrokerBase):
                         signed_position.price,
                     )
                     pos.adjbase = close0
-            for data in set(self.long_positions) | set(self.short_positions) | set(self.positions):
+            sync_datas = (
+                tuple(self._active_position_datas)
+                if self._dynamic_mode_active
+                else (set(self.long_positions) | set(self.short_positions) | set(self.positions))
+            )
+            for data in sync_datas:
                 self._sync_net_position(data)
         else:
             if has_position or pending_processed or self._userhist:
-                for data, pos in self.positions.items():
+                adj_items = (
+                    ((d, self.positions.get(d)) for d in tuple(self._active_position_datas))
+                    if self._dynamic_mode_active
+                    else self.positions.items()
+                )
+                for data, pos in adj_items:
                     # futures change cash every bar
-                    if pos.size:
+                    if pos is not None and pos.size:
                         comminfo = getcommissioninfo(data)
                         close0 = data.close[0]
                         cash += self._cashadjust(comminfo, pos.size, pos.adjbase, close0, pos.price)
@@ -2720,7 +2976,9 @@ class BackBroker(BrokerBase):
         self._cash = cash
 
         if not has_position and (pending_processed or self._userhist):
-            if dual_side_mode:
+            if self._dynamic_mode_active:
+                has_position = bool(self._active_position_datas)
+            elif dual_side_mode:
                 for _data, _position_side, pos in self._iter_dual_side_positions():
                     if pos.size:
                         has_position = True
@@ -2735,6 +2993,7 @@ class BackBroker(BrokerBase):
             self._no_open_positions = not has_position
 
         if not has_position and not self._cash_addition and not self._fundhist:
+            self.last_step_valuation_items = 0
             self._value = self._cash
             self._fundval = (
                 self._value / self._fundshares
