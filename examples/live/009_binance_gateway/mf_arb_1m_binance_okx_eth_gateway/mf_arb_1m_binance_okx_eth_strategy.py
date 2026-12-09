@@ -110,6 +110,8 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
                 self.pending_by_symbol[symbol].discard(order.ref)
 
     def is_live_ready(self) -> bool:
+        if any(getattr(d, "_in_warmup", False) for d in self.datas):
+            return False
         if not self.datas:
             return False
         for d in self.datas:

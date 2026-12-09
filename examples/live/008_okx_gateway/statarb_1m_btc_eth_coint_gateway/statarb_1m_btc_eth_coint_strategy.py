@@ -121,6 +121,8 @@ class StatArbBtcEthCointStrategy(bt.Strategy):
         if not self.datas:
             return False
         for d in self.datas:
+            if getattr(d, "_in_warmup", False):
+                return False
             q = getattr(d, "_queue", None)
             if q is not None and len(q) > 0:
                 return False

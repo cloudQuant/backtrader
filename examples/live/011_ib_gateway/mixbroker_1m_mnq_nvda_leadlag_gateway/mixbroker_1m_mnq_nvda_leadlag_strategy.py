@@ -58,6 +58,8 @@ class MixBroker1mMnqNvdaLeadLagStrategy(bt.Strategy):
         return self.datas[0]
 
     def is_live_ready(self) -> bool:
+        if any(getattr(d, "_in_warmup", False) for d in self.datas):
+            return False
         for d in (self.d_nvda, self.d_mnq):
             q = getattr(d, "_queue", None)
             if q is not None and len(q) > 0:

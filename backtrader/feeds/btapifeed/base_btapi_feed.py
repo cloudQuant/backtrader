@@ -1,9 +1,10 @@
-"""Isomorphic Backtrader live & historical backfill feed over ``UnifiedTradingSessionProtocol`` (I16-S08)."""
+"""Isomorphic Backtrader live & historical backfill feed over ``UnifiedTradingSessionProtocol`` (I16-S08 / Iter 25)."""
 
 from __future__ import annotations
 
 import time
 from collections import deque
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -22,6 +23,11 @@ class _LiveTickEvent:
     volume: float
     timestamp: float
     datetime: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class _WarmupBarItem:
+    bar: BarSnapshot
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +57,7 @@ class BaseBtApiFeed(DataBase):
     )
 
     def __init__(self, store: Any = None, **kwargs: Any) -> None:
+        self._explicit_timeframe_label = "timeframe_label" in kwargs
         self._extra_options: dict[str, Any] = {}
         known_keys = set(self.params._getkeys())
         clean_kwargs: dict[str, Any] = {}
@@ -61,10 +68,13 @@ class BaseBtApiFeed(DataBase):
                 self._extra_options[k] = v
         super().__init__(**clean_kwargs)
         self.store = store
-        self._queue: deque[BarSnapshot | tuple[BarSnapshot, TickerSnapshot | None]] = deque()
+        self._queue: deque[_WarmupBarItem | BarSnapshot | tuple[BarSnapshot, TickerSnapshot | None]] = deque()
         self._pending_ticks: deque[_LiveTickEvent] = deque()
         self._last_open_time_utc: datetime | None = None
         self._live_notified = False
+        self._in_warmup = False
+        self._had_warmup = False
+        self._primed_live = False
         self._active_bucket: dict[str, Any] | None = None
         self._wall_clock_utc: Any = None
         self.latest_ticker: TickerSnapshot | None = None
@@ -75,6 +85,16 @@ class BaseBtApiFeed(DataBase):
     def symbol_code(self) -> str:
         sym = getattr(self.p, "symbol", "") or getattr(self.p, "dataname", "")
         return str(sym)
+
+    def _resolved_timeframe_label(self) -> str:
+        if self._explicit_timeframe_label:
+            return str(getattr(self.p, "timeframe_label", "1m"))
+        comp = max(1, int(getattr(self, "_compression", 1) or 1))
+        if self._timeframe == TimeFrame.Seconds:
+            return f"{comp}s"
+        if self._timeframe == TimeFrame.Minutes:
+            return f"{comp}m"
+        return str(getattr(self.p, "timeframe_label", "1m"))
 
     def _now_wall_utc(self) -> datetime:
         fn = getattr(self, "_wall_clock_utc", None)
@@ -116,19 +136,34 @@ class BaseBtApiFeed(DataBase):
             return True
         return False
 
+    def enqueue_warmup_bars(self, bars: Sequence[BarSnapshot]) -> int:
+        """Enqueue historical backfill bars without premature ``LIVE`` status notification."""
+        added = 0
+        for bar in bars:
+            if bar.symbol != self.symbol_code:
+                continue
+            if (
+                self._last_open_time_utc is not None
+                and bar.open_time_utc <= self._last_open_time_utc
+            ):
+                continue
+            self._last_open_time_utc = bar.open_time_utc
+            self._queue.append(_WarmupBarItem(bar=bar))
+            added += 1
+        if added > 0 and self.islive():
+            self._in_warmup = True
+            self._had_warmup = True
+        return added
+
     def start(self) -> None:
         super().start()
         self._live_notified = False
+        self._in_warmup = False
+        self._had_warmup = False
+        self._primed_live = False
         self._active_bucket = None
         if self.store is not None:
             self.store.start(data=self)
-            if bool(getattr(self.p, "prime_live_ticker", False)) and self.islive() and self.symbol_code:
-                try:
-                    tk = self.store.session.get_ticker(self.store.route, self.symbol_code)
-                    if tk.last_price is not None and tk.last_price > 0:
-                        self.push_market_payload(tk)
-                except Exception:
-                    pass
             limit = int(getattr(self.p, "backfill_limit", 0))
             do_backfill = bool(getattr(self.p, "backfill_start", True))
             if do_backfill and limit > 0 and self.symbol_code:
@@ -143,18 +178,35 @@ class BaseBtApiFeed(DataBase):
                         bars = self.store.session.get_bars(
                             self.store.route,
                             self.symbol_code,
-                            str(getattr(self.p, "timeframe_label", "1m")),
+                            self._resolved_timeframe_label(),
                             limit=limit,
                         )
-                        for b in bars:
-                            self.push_market_payload(b)
+                        self.enqueue_warmup_bars(bars)
                     except Exception:
                         pass
+            if bool(getattr(self.p, "prime_live_ticker", False)) and self.islive() and self.symbol_code:
+                try:
+                    tk = self.store.session.get_ticker(self.store.route, self.symbol_code)
+                    if tk.last_price is not None and tk.last_price > 0:
+                        self.latest_ticker = tk
+                        self._primed_live = True
+                        if not self._had_warmup:
+                            self.push_market_payload(tk)
+                except Exception:
+                    pass
 
     def islive(self) -> bool:
         return not bool(getattr(self.p, "historical_only", False))
 
+    def _end_warmup_if_drained(self) -> None:
+        if not self._queue or not isinstance(self._queue[0], _WarmupBarItem):
+            if self._in_warmup:
+                self._in_warmup = False
+            if self._had_warmup or self._primed_live:
+                self._emit_live_status_once()
+
     def haslivedata(self) -> bool:
+        self._end_warmup_if_drained()
         self._flush_expired_bucket()
         return bool(self._queue or self._pending_ticks)
 
@@ -166,7 +218,7 @@ class BaseBtApiFeed(DataBase):
             time.sleep(min(qwait, 0.05))
 
     def _emit_live_status_once(self) -> None:
-        if not self._live_notified and self.islive():
+        if not self._live_notified and self.islive() and not self._in_warmup:
             self._live_notified = True
             self.put_notification(self.LIVE)
 
@@ -302,6 +354,7 @@ class BaseBtApiFeed(DataBase):
 
     def _check(self, forcedata: Any = None) -> None:
         del forcedata
+        self._end_warmup_if_drained()
         if self.store is not None and not self._queue:
             self.store.drain_events()
         self._flush_expired_bucket()
@@ -309,6 +362,7 @@ class BaseBtApiFeed(DataBase):
             self._dispatch_tick_to_cerebro(self._pending_ticks.popleft())
 
     def _load(self) -> bool | None:
+        self._end_warmup_if_drained()
         if not self._queue and self.store is not None:
             self.store.drain_events()
         self._flush_expired_bucket()
@@ -318,9 +372,16 @@ class BaseBtApiFeed(DataBase):
             return False if bool(getattr(self.p, "historical_only", False)) else None
 
         item = self._queue.popleft()
-        if isinstance(item, tuple):
+        if isinstance(item, _WarmupBarItem):
+            self._in_warmup = self.islive()
+            bar, raw_tick = item.bar, None
+        elif isinstance(item, tuple):
+            self._in_warmup = False
+            self._emit_live_status_once()
             bar, raw_tick = item
         else:
+            self._in_warmup = False
+            self._emit_live_status_once()
             bar, raw_tick = item, None
 
         self.lines.datetime[0] = date2num(bar.open_time_utc)

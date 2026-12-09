@@ -57,6 +57,8 @@ class MeanRev1mGbpUsdBollingerRsiStrategy(bt.Strategy):
         return self.datas[0]
 
     def is_live_ready(self) -> bool:
+        if any(getattr(d, "_in_warmup", False) for d in self.datas):
+            return False
         q = getattr(self.data_feed, "_queue", None)
         min_b = max(int(self.p.bb_period), int(self.p.rsi_period)) + 2
         return not (q is not None and len(q) > 0) and len(self.data_feed) >= min_b

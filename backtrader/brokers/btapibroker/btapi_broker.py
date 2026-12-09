@@ -167,6 +167,36 @@ class BaseBtApiBroker(BrokerBase):
     def attach_risk_port(self, risk_port: RiskAdmissionPort | None) -> None:
         self._risk_port = risk_port
 
+    def setcommission(
+        self,
+        commission: float = 0.0,
+        margin: float | None = None,
+        mult: float = 1.0,
+        commtype: Any = None,
+        percabs: bool = True,
+        stocklike: bool = False,
+        interest: float = 0.0,
+        interest_long: bool = False,
+        leverage: float = 1.0,
+        automargin: bool | float = False,
+        name: str | None = None,
+    ) -> None:
+        if margin == 1.0 and not automargin and not stocklike:
+            automargin = -1.0
+        super().setcommission(
+            commission=commission,
+            margin=margin,
+            mult=mult,
+            commtype=commtype,
+            percabs=percabs,
+            stocklike=stocklike,
+            interest=interest,
+            interest_long=interest_long,
+            leverage=leverage,
+            automargin=automargin,
+            name=name,
+        )
+
     def start(self) -> None:
         super().start()
         self.store.start(broker=self)
@@ -399,6 +429,8 @@ class BaseBtApiBroker(BrokerBase):
         client_order_id: str | None = None,
         **kwargs: Any,
     ) -> LiveOrderRecord:
+        if not isinstance(data, str) and bool(getattr(data, "_in_warmup", False)):
+            raise RuntimeError("WARMUP_ORDER_BLOCKED: live order submission refused during warmup")
         self._seq += 1
         symbol = _symbol_for_data(data)
         coid = client_order_id or f"{self.store.strategy_id}-ord-{self._seq}"

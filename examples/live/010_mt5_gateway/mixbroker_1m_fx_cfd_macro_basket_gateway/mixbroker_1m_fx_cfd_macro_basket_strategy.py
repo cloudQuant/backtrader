@@ -60,6 +60,8 @@ class MixBroker1mFxCfdMacroBasketStrategy(bt.Strategy):
         return self.datas[0]
 
     def is_live_ready(self) -> bool:
+        if any(getattr(d, "_in_warmup", False) for d in self.datas):
+            return False
         min_b = int(self.p.roc_period) + 2
         for d in (self.d_eu, self.d_uj, self.d_sp, self.d_au):
             q = getattr(d, "_queue", None)

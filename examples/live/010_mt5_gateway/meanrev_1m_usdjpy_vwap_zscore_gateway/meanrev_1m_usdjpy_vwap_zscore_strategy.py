@@ -55,6 +55,8 @@ class MeanRev1mUsdJpyVwapZscoreStrategy(bt.Strategy):
         return self.datas[0]
 
     def is_live_ready(self) -> bool:
+        if any(getattr(d, "_in_warmup", False) for d in self.datas):
+            return False
         q = getattr(self.data_feed, "_queue", None)
         return not (q is not None and len(q) > 0) and len(self.tp_vol_hist) >= int(self.p.vwap_window)
 

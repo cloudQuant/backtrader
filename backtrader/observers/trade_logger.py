@@ -2672,12 +2672,17 @@ class TradeLogger(Observer):
     def next(self):
         """Called on every bar - log positions and indicators."""
         self._ensure_loggers_initialized()
+        owner = getattr(self, "_owner", None)
+        if owner is not None and any(
+            bool(getattr(d, "_in_warmup", False)) for d in (getattr(owner, "datas", ()) or ())
+        ):
+            self.lines.dummy[0] = 0
+            return
         # In a regular Cerebro run, an observer step is one real bar unless a
         # feed already dispatched that same bar to ``notify_bar_event``.  In a
         # channel-only run Cerebro invokes ``_next`` for every event, including
         # ticks/order books/funding; channel bars are counted exclusively by
         # ``notify_bar_event`` so they are neither misclassified nor doubled.
-        owner = getattr(self, "_owner", None)
         if owner is None or (
             bool(getattr(owner, "datas", ())) and not self._consume_dispatched_line_bar(owner)
         ):

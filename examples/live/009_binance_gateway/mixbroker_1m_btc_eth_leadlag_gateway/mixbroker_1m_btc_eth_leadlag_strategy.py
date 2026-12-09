@@ -97,6 +97,8 @@ class MixBtcEthLeadLagStrategy(bt.Strategy):
                 self.resting_entry_order = None
 
     def is_live_ready(self) -> bool:
+        if any(getattr(d, "_in_warmup", False) for d in self.datas):
+            return False
         for d in (self.btc_data, self.eth_data):
             q = getattr(d, "_queue", None)
             if q is not None and len(q) > 0:

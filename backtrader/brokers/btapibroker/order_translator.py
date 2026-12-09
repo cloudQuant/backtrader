@@ -169,11 +169,12 @@ class LiveOrderRecord:
         )
         rem = max(0.0, float(self.quantity - self.filled_quantity))
         pnl_total = sum(float(getattr(b, "pnl", 0.0) or 0.0) for b in self._all_exbits)
+        mult = float(getattr(self.comminfo, "_mult", 1.0) or 1.0) if self.comminfo is not None else 1.0
         return _LiveExecutedView(
             size=signed_fill if f_qty > 0 else 0.0,
             price=px,
             comm=self._total_commission,
-            value=(f_qty * px) if (px is not None and f_qty > 0) else 0.0,
+            value=(f_qty * px * mult) if (px is not None and f_qty > 0) else 0.0,
             pnl=pnl_total,
             remsize=rem,
             dt=self._executed_dt,
@@ -257,8 +258,19 @@ def record_fill_progress_on_order(
         trade_positions[tkey] = pos
     prev_price = pos.price
     psize, pprice, opened, closed = pos.update(signed_delta, exec_px)
-    openedvalue = comminfo.getvaluesize(opened, exec_px) if opened else 0.0
-    closedvalue = comminfo.getvaluesize(closed, exec_px) if closed else 0.0
+    mult = float(getattr(comminfo, "_mult", 1.0) or 1.0) if comminfo is not None else 1.0
+    is_unit_margin_placeholder = (
+        comminfo is not None
+        and not bool(getattr(comminfo, "_stocklike", True))
+        and not bool(getattr(comminfo, "_automargin", False))
+        and getattr(comminfo, "_margin", None) == 1.0
+    )
+    if is_unit_margin_placeholder:
+        openedvalue = abs(opened) * exec_px * mult if opened else 0.0
+        closedvalue = abs(closed) * exec_px * mult if closed else 0.0
+    else:
+        openedvalue = comminfo.getvaluesize(opened, exec_px) if opened else 0.0
+        closedvalue = comminfo.getvaluesize(closed, exec_px) if closed else 0.0
     pnl = comminfo.profitandloss(-closed, prev_price, exec_px) if closed else 0.0
 
     dt_val = 0.0
