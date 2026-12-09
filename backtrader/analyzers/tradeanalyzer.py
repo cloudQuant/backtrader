@@ -179,6 +179,19 @@ class TradeAnalyzer(Analyzer):
         self._update_length_won_lost(trades, trade, res)
         self._update_length_long_short(trades, trade, res)
 
+    def evict_archived_trade_refs(self, trade_refs) -> int:
+        """Evict archived closed trade refs with no pending fee corrections in archive mode."""
+        buckets = self.__dict__.get("_closed_buckets")
+        unknown_refs = self.__dict__.get("_unknown_trade_refs")
+        evicted = 0
+        for tref in trade_refs:
+            if buckets is not None and tref in buckets:
+                buckets.pop(tref, None)
+                evicted += 1
+            if unknown_refs is not None and tref in unknown_refs:
+                unknown_refs.discard(tref)
+        return evicted
+
     def notify_fee_correction(self, order, trade, delta, currency):
         """Apply a late provider fee (iteration 60, F5) to closed-trade stats.
 

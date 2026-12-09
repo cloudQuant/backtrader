@@ -664,16 +664,18 @@ class RegistryMixin:
                 "No run_id is available yet; pass run_id explicitly or execute cerebro.run() first"
             )
         writer = getattr(self, "_active_history_writer", None)
-        if writer is not None:
+        flush_cb = None
+        if writer is not None and not getattr(writer, "closed", True):
             flush_fn = getattr(writer, "flush_for_inproc_reader", None)
             if callable(flush_fn):
-                flush_fn()
+                flush_cb = flush_fn
         from ..history_archive.reader import HistoryReader
 
-        role = "inproc_reader" if writer is not None and not writer.closed else "standalone_reader"
+        role = "inproc_reader" if flush_cb is not None else "standalone_reader"
         return HistoryReader(
             policy.db_path,
             run_id=target_run_id,
             policy=policy,
             role=role,
+            inproc_flush_callback=flush_cb,
         )

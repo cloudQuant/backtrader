@@ -19,8 +19,10 @@ Example:
     >>> trade.pnlcomm  # PnL minus commission
 """
 
+import collections
 import itertools
 import math
+from typing import Any, List, Union
 
 from .utils import AutoOrderedDict
 from .utils.date import num2date
@@ -116,6 +118,93 @@ class TradeHistory(AutoOrderedDict):
     def datetime(self, tz=None, naive=True):
         """Returns a datetime for the time the update event happened"""
         return num2date(self.status.dt, tz or self.status.tz, naive)
+
+
+class _BoundedTradeHistoryView:
+    """Bounded Trade.history view that guards against truncated prefix impersonation.
+
+    When trimmed_count == 0, acts identically to a list of TradeHistory entries.
+    Once trimmed_count > 0 (after SQLite COMMIT trims earlier history updates),
+    len(), full iteration, and subscripting deterministically raise
+    ArchivedHistoryAccessError directing callers to HistoryReader.iter_trade_history().
+    """
+
+    __slots__ = ("_entries", "trimmed_count", "total_appended")
+
+    def __init__(self, initial_entries=()) -> None:
+        self._entries: collections.deque = collections.deque(initial_entries)
+        self.trimmed_count: int = 0
+        self.total_appended: int = len(self._entries)
+
+    @property
+    def retained_count(self) -> int:
+        """Number of TradeHistory entries currently retained in RAM."""
+        return len(self._entries)
+
+    def append(self, entry: TradeHistory) -> None:
+        """Append a new TradeHistory step."""
+        self._entries.append(entry)
+        self.total_appended += 1
+
+    def peek_latest(self):
+        """Internal helper returning the latest retained TradeHistory entry or None."""
+        return self._entries[-1] if self._entries else None
+
+    def trim_committed(self, committed_step_exclusive: int) -> int:
+        """Pop committed TradeHistory steps from the left up to committed_step_exclusive."""
+        target = min(int(committed_step_exclusive), self.total_appended)
+        popped = 0
+        while self.trimmed_count < target and self._entries:
+            self._entries.popleft()
+            self.trimmed_count += 1
+            popped += 1
+        return popped
+
+    def _guard_untrimmed(self, op_name: str) -> None:
+        if self.trimmed_count > 0:
+            from .history_archive.errors import ArchivedHistoryAccessError
+
+            raise ArchivedHistoryAccessError(
+                f"Trade.history {op_name} is unavailable after {self.trimmed_count} early "
+                "updates were archived to SQLite; use HistoryReader.iter_trade_history() "
+                "for the complete history"
+            )
+
+    def __bool__(self) -> bool:
+        return self.total_appended > 0
+
+    def __len__(self) -> int:
+        self._guard_untrimmed("len()")
+        return len(self._entries)
+
+    def __iter__(self):
+        self._guard_untrimmed("iteration")
+        return iter(self._entries)
+
+    def __reversed__(self):
+        self._guard_untrimmed("reversed()")
+        return reversed(self._entries)
+
+    def __contains__(self, item) -> bool:
+        self._guard_untrimmed("membership check")
+        return item in self._entries
+
+    def __getitem__(self, index):
+        self._guard_untrimmed("indexing")
+        if isinstance(index, slice):
+            return list(self._entries)[index]
+        return self._entries[index]
+
+    def __repr__(self) -> str:
+        if self.trimmed_count > 0:
+            return (
+                f"<_BoundedTradeHistoryView trimmed={self.trimmed_count} "
+                f"retained={len(self._entries)} total={self.total_appended}>"
+            )
+        return repr(list(self._entries))
+
+    def __str__(self) -> str:
+        return self.__repr__()
 
 
 # Trade class
@@ -265,9 +354,21 @@ class Trade:
         self.barlen = 0
 
         self.historyon = historyon
-        self.history = []
+        self.history: Union[List[Any], _BoundedTradeHistoryView] = []
+        self.trade_instance_id = f"trd_{self.ref}"
+        self._history_step_seq = 0
 
         self.status = self.Created
+
+    def enable_bounded_history(self, trade_instance_id=None) -> _BoundedTradeHistoryView:
+        """Install _BoundedTradeHistoryView on self.history for SQLite archive mode."""
+        if trade_instance_id is not None:
+            self.trade_instance_id = str(trade_instance_id)
+        if isinstance(self.history, _BoundedTradeHistoryView):
+            return self.history
+        view = _BoundedTradeHistoryView(self.history)
+        self.history = view
+        return view
 
     def __repr__(self):
         try:

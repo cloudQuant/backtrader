@@ -2255,8 +2255,12 @@ class Strategy(StrategyBase):
     def clear(self):
         """Clear pending orders and trades.
 
-        Moves pending orders to _orders list and clears pending trades.
+        Moves pending orders to _orders list (or hands off to archive manager) and clears pending trades.
         """
+        archive_mgr = getattr(self, "_archive_manager", None)
+        if archive_mgr is not None:
+            archive_mgr.on_strategy_clear(self)
+            return
         self._orders.extend(self._orderspending)
         self._orderspending = []
         self._tradespending = []
@@ -3094,19 +3098,32 @@ class Strategy(StrategyBase):
         """Add order notification and process trade updates.
 
         Args:
-            order: The order that has been updated
+            order: The order (or _SpilledNotifRef) that has been updated
             quicknotify: If True, immediately process notification without queueing
         """
+        archive_mgr = getattr(self, "_archive_manager", None)
         broker = getattr(self, "broker", None)
-        validate = getattr(broker, "_gateway_validate_notification_entry", None)
-        if callable(validate):
-            if id(self) in (getattr(broker, "_gateway_notification_bindings", None) or {}):
-                validate(self, order)
-            else:
-                validate(self)
-        # If not simulated trading, add order to pending orders
-        if not order.p.simulated:
-            self._orderspending.append(order)
+        if archive_mgr is not None and order.__class__.__name__ == "_SpilledNotifRef":
+            if not order.simulated:
+                self._orderspending.append(order)
+            if not order.has_fills:
+                return
+            replayed = archive_mgr.reconstruct_single_spilled_view(
+                order, strategy=self, broker=broker
+            )
+            if replayed is None:
+                return
+            order = replayed
+        else:
+            validate = getattr(broker, "_gateway_validate_notification_entry", None)
+            if callable(validate):
+                if id(self) in (getattr(broker, "_gateway_notification_bindings", None) or {}):
+                    validate(self, order)
+                else:
+                    validate(self)
+            # If not simulated trading, add order to pending orders
+            if not order.p.simulated:
+                self._orderspending.append(order)
         self._apply_fee_corrections(order)
         recovery_info = getattr(order, "info", None)
         recovery_receipt = (
@@ -3182,15 +3199,21 @@ class Strategy(StrategyBase):
         datatrades = self._trades[tradedata][tradekey]
         if not datatrades:
             trade = Trade(data=tradedata, tradeid=tradekey, historyon=self._tradehistoryon)
+            if archive_mgr is not None:
+                trade.trade_instance_id = f"{archive_mgr.run_id}:trd_{trade.ref}"
+                if self._tradehistoryon:
+                    trade.enable_bounded_history(trade.trade_instance_id)
             datatrades.append(trade)
         else:
             trade = datatrades[-1]
         _mark_trade_economics(trade, order)
+        bit_base_p1 = int(getattr(order.executed, "p1", 0) or 0)
         # Loop through order execution bits
-        for exbit in order.executed.iterpending():
+        for bit_offset, exbit in enumerate(order.executed.iterpending()):
             # If execution bit is None, break loop
             if exbit is None:
                 break
+            cur_bit_seq = bit_base_p1 + bit_offset
             # If execution bit indicates closed position
             if exbit.closed:
                 # Update trade
@@ -3204,6 +3227,13 @@ class Strategy(StrategyBase):
                     comminfo=order.comminfo,
                 )
                 self._order_last_trade()[order.ref] = trade
+                if archive_mgr is not None:
+                    trade._archive_last_event_seq = archive_mgr.record_trade_transition(
+                        strategy=self,
+                        trade=trade,
+                        order=order,
+                        bit_seq=cur_bit_seq,
+                    )
                 # If trade is closed
                 if trade.isclosed:
                     # Copy trade and add to _tradespending
@@ -3218,6 +3248,10 @@ class Strategy(StrategyBase):
                 # If trade is closed, create new trade and save to datatrades
                 if trade.isclosed:
                     trade = Trade(data=tradedata, tradeid=tradekey, historyon=self._tradehistoryon)
+                    if archive_mgr is not None:
+                        trade.trade_instance_id = f"{archive_mgr.run_id}:trd_{trade.ref}"
+                        if self._tradehistoryon:
+                            trade.enable_bounded_history(trade.trade_instance_id)
                     datatrades.append(trade)
                     _mark_trade_economics(trade, order)
                 # Update trade
@@ -3231,6 +3265,13 @@ class Strategy(StrategyBase):
                     comminfo=order.comminfo,
                 )
                 self._order_last_trade()[order.ref] = trade
+                if archive_mgr is not None:
+                    trade._archive_last_event_seq = archive_mgr.record_trade_transition(
+                        strategy=self,
+                        trade=trade,
+                        order=order,
+                        bit_seq=cur_bit_seq,
+                    )
 
                 # This extra check covers the case in which different tradeid
                 # orders have put the position down to 0 and the next order
@@ -3488,17 +3529,49 @@ class Strategy(StrategyBase):
         ):
             return
 
-        # Loop through pending orders
-        for order in procorders:
-            order = _order_notification_view(order)
-            # If order execution type is not Historical or histnotify, notify order
-            if order.exectype != order.Historical or order.histnotify:
-                self.notify_order(order)
-            # Notify order to analyzers (both user and slave analyzers)
-            for analyzer in all_analyzers:
-                analyzer._notify_order(order)
-            # Notify order to observers (e.g., TradeLogger)
-            self._notify_order_to_observers(order)
+        archive_mgr = getattr(self, "_archive_manager", None)
+        if archive_mgr is None:
+            # Loop through pending orders
+            for order in procorders:
+                order = _order_notification_view(order)
+                # If order execution type is not Historical or histnotify, notify order
+                if order.exectype != order.Historical or order.histnotify:
+                    self.notify_order(order)
+                # Notify order to analyzers (both user and slave analyzers)
+                for analyzer in all_analyzers:
+                    analyzer._notify_order(order)
+                # Notify order to observers (e.g., TradeLogger)
+                self._notify_order_to_observers(order)
+        else:
+            spilled_buf = []
+            broker_ref = getattr(self, "broker", None)
+
+            def _deliver_one_order(ord_obj):
+                ord_view = _order_notification_view(ord_obj)
+                if ord_view.exectype != ord_view.Historical or ord_view.histnotify:
+                    self.notify_order(ord_view)
+                for analyzer in all_analyzers:
+                    analyzer._notify_order(ord_view)
+                self._notify_order_to_observers(ord_view)
+
+            for item in procorders:
+                if item.__class__.__name__ == "_SpilledNotifRef":
+                    spilled_buf.append(item)
+                    continue
+                if spilled_buf:
+                    for rep_view in archive_mgr.reconstruct_spilled_microbatches(
+                        spilled_buf, strategy=self, broker=broker_ref
+                    ):
+                        _deliver_one_order(rep_view)
+                    spilled_buf.clear()
+                archive_mgr.on_callback_delivery_check(item)
+                _deliver_one_order(item)
+            if spilled_buf:
+                for rep_view in archive_mgr.reconstruct_spilled_microbatches(
+                    spilled_buf, strategy=self, broker=broker_ref
+                ):
+                    _deliver_one_order(rep_view)
+                spilled_buf.clear()
         # Loop through pending trades, notify, and notify analyzers
         for trade in proctrades:
             unknown_economics = not all(_trade_economic_availability(trade))

@@ -87,6 +87,10 @@ INIT_DDL_STATEMENTS: Tuple[str, ...] = (
     ON order_events (run_id, instrument_id, event_seq)
     """,
     """
+    CREATE INDEX IF NOT EXISTS idx_order_events_inst_ref_seq
+    ON order_events (run_id, instrument_id, order_ref, event_seq)
+    """,
+    """
     CREATE INDEX IF NOT EXISTS idx_order_events_status_dt_seq
     ON order_events (run_id, status, event_dt, event_seq)
     """,

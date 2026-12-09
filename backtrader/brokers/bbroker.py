@@ -380,6 +380,8 @@ class BackBroker(BrokerBase):
         self._toactivate: collections.deque = collections.deque()
         self.pending: collections.deque = collections.deque()
         self.orders = []
+        self._active_orders_by_ref = {}
+        self._archive_manager = None
         self._unrealized = 0.0
         self._leverage = 1.0
         self._valuemktlever = 0.0
@@ -433,6 +435,7 @@ class BackBroker(BrokerBase):
         self._unrealized = 0.0  # no open position
         # Orders
         self.orders = []  # will only be appending
+        self._active_orders_by_ref = {}
         # Double-ended queue
         self.pending = collections.deque()  # popleft and append(right)
         self._toactivate = collections.deque()  # to activate in next cycle
@@ -1328,6 +1331,19 @@ class BackBroker(BrokerBase):
         Returns:
             Order.Status: The current status of the order
         """
+        if self._archive_manager is not None:
+            ref = (
+                order
+                if (isinstance(order, int) and not isinstance(order, bool))
+                else getattr(order, "ref", None)
+            )
+            if ref is not None:
+                active_ord = self._active_orders_by_ref.get(int(ref))
+                if active_ord is not None:
+                    return active_ord.status
+                archived_st = self._archive_manager.lookup_order_status(int(ref))
+                if archived_st is not None:
+                    return archived_st
         try:
             o = self.orders[self.orders.index(order)]
         except ValueError:
@@ -1396,14 +1412,16 @@ class BackBroker(BrokerBase):
             Order: The transmitted order
         """
         self._freeze_position_mode("first order submission")
+        if self._archive_manager is not None:
+            self._archive_manager.on_broker_order_admitted(order, self)
         # If check is True and checksubmit is True
         if check and self._checksubmit:
             # Orderssubmit
             order.submit()
             # Append order to submitted
             self.submitted.append(order)
-            # Append order to orders
-            self.orders.append(order)
+            if self._archive_manager is None:
+                self.orders.append(order)
             # Notify order
             self.notify(order)
         # If either check or checksubmit is False, append order to submit_accept
@@ -1468,6 +1486,8 @@ class BackBroker(BrokerBase):
         Args:
             order: Order to accept
         """
+        if self._archive_manager is not None:
+            self._archive_manager.on_broker_order_admitted(order, self)
         order.pannotated = None
         # Order submit
         order.submit()
@@ -1506,6 +1526,8 @@ class BackBroker(BrokerBase):
             pc.popleft()  # remove parent
             for o in pc:  # activate children
                 self._toactivate.append(o)
+            if not pc:
+                del self._pchildren[pref]
 
     def _ococheck(self, order):
         """Check and handle OCO (One-Cancels-Other) order relationships.
@@ -1514,8 +1536,8 @@ class BackBroker(BrokerBase):
             order: Order to check for OCO relationships
         """
         # ocoref = self._ocos[order.ref] or order.ref  # a parent or self
-        parentref = self._ocos[order.ref]
-        ocoref = self._ocos.get(parentref, None)
+        parentref = self._ocos.get(order.ref)
+        ocoref = self._ocos.get(parentref, None) if parentref is not None else None
         ocol = self._ocol.pop(ocoref, None)
         if ocol:
             for queue in (self.pending, self.submitted):
@@ -1526,6 +1548,7 @@ class BackBroker(BrokerBase):
                         o.cancel()
                         self._log_order_canceled(o)
                         self.notify(o)
+                        self._bracketize(o, cancel=True)
 
     def _ocoize(self, order, oco):
         """Set up OCO (One-Cancels-Other) relationship for an order.
@@ -2146,7 +2169,10 @@ class BackBroker(BrokerBase):
         Args:
             order: Order to create notification for
         """
-        self.notifs.append(order.clone())
+        if self._archive_manager is not None:
+            self.notifs.append(self._archive_manager.on_broker_notify(order, self))
+        else:
+            self.notifs.append(order.clone())
 
     # Try to execute historical
     def _try_exec_historical(self, order):
@@ -2557,6 +2583,18 @@ class BackBroker(BrokerBase):
                 uhist[0] = uhorder = next(uhorders, None)
 
     def next(self):
+        """Process broker operations for the current time step."""
+        archive_mgr = self._archive_manager
+        if archive_mgr is None:
+            return self._next_impl()
+        prev_phase = archive_mgr.current_phase
+        archive_mgr.set_phase("match")
+        try:
+            return self._next_impl()
+        finally:
+            archive_mgr.set_phase(prev_phase)
+
+    def _next_impl(self):
         """Process broker operations for the current time step.
 
         This method:

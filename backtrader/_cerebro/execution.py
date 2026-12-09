@@ -415,6 +415,27 @@ class ExecutionMixin:
             "writers": [],
             "timers": [],
         }
+        archive_mgr = None
+        history_policy = getattr(self, "_history_policy", None)
+        if history_policy is not None:
+            import uuid as _uuid
+            from ..history_archive.manager import HistoryArchiveManager
+            from ..history_archive.types import RunArchiveStatus
+
+            run_id_val = getattr(self, "_last_run_id", None) or _uuid.uuid4().hex
+            self._last_run_id = run_id_val
+            archive_mgr = HistoryArchiveManager(policy=history_policy, run_id=run_id_val)
+            try:
+                archive_mgr.start_transaction_zero()
+            except BaseException:
+                self._last_run_archive_status = RunArchiveStatus.UNVERIFIABLE_DB
+                self._active_history_writer = None
+                raise
+            self._last_run_archive_status = RunArchiveStatus.INCOMPLETE
+            self._active_history_writer = archive_mgr
+            self._broker._archive_manager = archive_mgr
+            archive_mgr.set_phase("submit")
+
         startup_token = _STARTUP_ATTEMPTS.set(startup_attempts)
         try:
             # Start stores/broker/feeds, apply fund + order history, write headers
@@ -473,6 +494,9 @@ class ExecutionMixin:
                 context_getter = getattr(self._broker, "get_context", None)
                 if callable(context_getter):
                     strat.context = context_getter()
+                if archive_mgr is not None:
+                    strat._archive_manager = archive_mgr
+                    strat._run_id = archive_mgr.run_id
                 runstrats.append(strat)
             # Get timezone info, if tz is integer, get tz at that index; otherwise use tzparse
             tz = self.p.tz
@@ -481,6 +505,12 @@ class ExecutionMixin:
             else:
                 tz = tzparse(tz)
         except BaseException as startup_error:
+            if archive_mgr is not None:
+                try:
+                    archive_mgr.abort_on_failure(startup_error)
+                finally:
+                    self._broker._archive_manager = None
+                    self._active_history_writer = None
             try:
                 self._cleanup_startup_attempts(startup_attempts, startup_error, predata)
             except BaseException as cleanup_error:
@@ -566,6 +596,12 @@ class ExecutionMixin:
                     else:
                         self._timers.append(timer)
             except BaseException as startup_error:
+                if archive_mgr is not None:
+                    try:
+                        archive_mgr.abort_on_failure(startup_error)
+                    finally:
+                        self._broker._archive_manager = None
+                        self._active_history_writer = None
                 try:
                     self._cleanup_startup_attempts(startup_attempts, startup_error, predata)
                 except BaseException as cleanup_error:
@@ -666,6 +702,35 @@ class ExecutionMixin:
                         self._factor_research_run_failed = True
                 finally:
                     self._active_dynamic_engine = None
+            if archive_mgr is not None:
+                from ..history_archive.types import RunArchiveStatus
+
+                try:
+                    if run_exception is None:
+                        stopped_early = bool(self._event_stop) or bool(
+                            getattr(self, "_public_stop_requested", False)
+                        )
+                        final_st = (
+                            RunArchiveStatus.STOPPED
+                            if stopped_early
+                            else RunArchiveStatus.COMPLETED
+                        )
+                        archive_mgr.finalize_run(
+                            strategy=runstrats[0] if runstrats else None,
+                            broker=self._broker,
+                            final_status=final_st,
+                        )
+                        self._last_run_archive_status = final_st
+                    else:
+                        archive_mgr.abort_on_failure(run_exception)
+                        self._last_run_archive_status = RunArchiveStatus.INCOMPLETE
+                except BaseException as exc:
+                    if run_exception is None:
+                        run_exception = exc
+                        self._factor_research_run_failed = True
+                finally:
+                    self._broker._archive_manager = None
+                    self._active_history_writer = None
             # Retain the first failure while still attempting each cleanup.
             components = [self._broker]
             if not predata:

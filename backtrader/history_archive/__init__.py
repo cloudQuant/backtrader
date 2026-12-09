@@ -8,6 +8,8 @@ from .errors import (
     HistoryCursorError,
     UnverifiableHistoryDatabaseError,
 )
+from .manager import HistoryArchiveManager, _ReplayedOrderView, _SpilledNotifRef
+from .reader import HistoryReader
 from .schema import (
     INIT_DDL_STATEMENTS,
     compute_filter_sha256,
@@ -32,6 +34,7 @@ from .types import (
     TradeHistoryRecord,
     TradeRecord,
 )
+from .writer import HistoryArchiveWriter
 
 __all__ = [
     "ArchivedHistoryAccessError",
@@ -39,8 +42,11 @@ __all__ = [
     "DataEventRecord",
     "FillRecord",
     "HistoryArchiveError",
+    "HistoryArchiveManager",
+    "HistoryArchiveWriter",
     "HistoryCursorError",
     "HistoryPolicy",
+    "HistoryReader",
     "INIT_DDL_STATEMENTS",
     "OrderEventRecord",
     "OrderSnapshotRecord",
@@ -51,6 +57,8 @@ __all__ = [
     "TradeHistoryRecord",
     "TradeRecord",
     "UnverifiableHistoryDatabaseError",
+    "_ReplayedOrderView",
+    "_SpilledNotifRef",
     "compute_filter_sha256",
     "configure_sqlite_connection",
     "decode_cursor_token",

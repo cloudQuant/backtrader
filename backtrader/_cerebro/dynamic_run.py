@@ -452,6 +452,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         settlement: Optional[SettlementOutcome] = None,
         never_activated: bool = False,
     ) -> DataLifecycleEvent:
+        archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
         ev = DataLifecycleEvent(
             run_id=self.run_id,
             event_seq=next(self._event_seq),
@@ -463,6 +464,9 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             settlement=settlement,
             never_activated=never_activated,
         )
+        if archive_mgr is not None:
+            settle_id = f"{self.run_id}:settle:{instrument_id}" if settlement is not None else ""
+            archive_mgr.record_data_lifecycle_event(ev, settlement_id=settle_id)
         self._pending_data_events.append(ev)
         return ev
 
@@ -1018,6 +1022,19 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
             released_margin=0.0,
             closed_trade_refs=closed_refs,
         )
+        archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
+        if archive_mgr is not None:
+            opt_str = rec.meta.option_type.value if rec.meta.option_type is not None else ""
+            archive_mgr.record_settlement(
+                settlement_id=f"{self.run_id}:settle:{inst_id}",
+                instrument_id=inst_id,
+                at=float(t),
+                underlying_price=s_px,
+                strike=strike,
+                option_type=opt_str,
+                multiplier=float(rec.meta.multiplier),
+                outcome=outcome,
+            )
         rec.settled = True
         self._enqueue_lifecycle_event(
             instrument_id=inst_id,
@@ -1063,6 +1080,17 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                     tr.dtclose = float(at_dt)
                     tr.barclose = len(self.strat)
                     tr.barlen = max(0, tr.barclose - tr.baropen)
+                    archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
+                    if archive_mgr is not None:
+                        tr._archive_last_event_seq = (  # pylint: disable=protected-access
+                            archive_mgr.record_trade_transition(
+                                strategy=self.strat,
+                                trade=tr,
+                                order=None,
+                                bit_seq=None,
+                                closed_via_settlement=True,
+                            )
+                        )
                     closed_refs.append(int(tr.ref))
                     self.strat._tradespending.append(  # pylint: disable=protected-access
                         notification_copy(tr)
@@ -1167,16 +1195,39 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
         return minperstatus
 
     def _deliver_pure_event_notifications(self, strat: Any) -> None:
+        archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
         all_analyzers = list(strat.analyzers) + list(
             strat._slave_analyzers  # pylint: disable=protected-access
         )
-        for order in strat._orderspending:  # pylint: disable=protected-access
-            ord_view = order_notification_view(order)
+
+        def _deliver_ord(raw_ord: Any) -> None:
+            ord_view = order_notification_view(raw_ord)
             if ord_view.exectype != ord_view.Historical or ord_view.histnotify:
                 strat.notify_order(ord_view)
             for analyzer in all_analyzers:
                 analyzer._notify_order(ord_view)  # pylint: disable=protected-access
             strat._notify_order_to_observers(ord_view)  # pylint: disable=protected-access
+
+        spilled_buf: List[Any] = []
+        for item in strat._orderspending:  # pylint: disable=protected-access
+            if archive_mgr is not None and item.__class__.__name__ == "_SpilledNotifRef":
+                spilled_buf.append(item)
+                continue
+            if spilled_buf and archive_mgr is not None:
+                for rep in archive_mgr.reconstruct_spilled_microbatches(
+                    spilled_buf, strategy=strat, broker=self.broker
+                ):
+                    _deliver_ord(rep)
+                spilled_buf.clear()
+            if archive_mgr is not None:
+                archive_mgr.on_callback_delivery_check(item)
+            _deliver_ord(item)
+        if spilled_buf and archive_mgr is not None:
+            for rep in archive_mgr.reconstruct_spilled_microbatches(
+                spilled_buf, strategy=strat, broker=self.broker
+            ):
+                _deliver_ord(rep)
+            spilled_buf.clear()
 
         for trade in strat._tradespending:  # pylint: disable=protected-access
             unknown_econ = not all(availability(trade))
@@ -1264,6 +1315,10 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
                 )
             return
 
+        archive_mgr = getattr(self.cerebro, "_active_history_writer", None)
+        if archive_mgr is not None and archive_mgr.pending_flush_rows > 0:
+            archive_mgr.flush_pending_batch()
+
         rec.scope.clear_all()
         release_fn = getattr(self.feed_factory, "release_feed", None)
         if callable(release_fn):
@@ -1274,6 +1329,11 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes
 
         reason = "never_activated_cutoff" if rec.never_activated else "retired_and_archived"
         data._seal_archived(archived_at=t, reason=reason)  # pylint: disable=protected-access
+
+        if archive_mgr is not None:
+            archive_mgr.reclaim_committed(strategy=self.strat, broker=self.broker)
+            if not self._has_open_strategy_trades(data):
+                self.strat._trades.pop(data, None)  # pylint: disable=protected-access
 
         self.broker.positions.pop(data, None)
         self.broker.long_positions.pop(data, None)

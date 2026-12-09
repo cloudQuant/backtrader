@@ -96,15 +96,29 @@ def order_notification_view(order):
     # OrderData.clone shares execution bits with the live order. Copy each
     # bit before hiding account-denominated placeholders from callbacks, so
     # Strategy bookkeeping and later fills keep their numeric internal state.
-    bits = []
-    for bit in order.executed.exbits:
-        visible = copy(bit)
-        if not commission:
-            visible.closedcomm = visible.openedcomm = visible.comm = None
-        if not pnl:
-            visible.pnl = None
-        bits.append(visible)
-    snapshot.executed.exbits = type(order.executed.exbits)(bits)
+    exbits = order.executed.exbits
+    clone_window = getattr(exbits, "clone_visible_window", None)
+    if callable(clone_window):
+        (
+            snapshot.executed.exbits,
+            snapshot.executed.p1,
+            snapshot.executed.p2,
+        ) = clone_window(
+            order.executed.p1,
+            order.executed.p2,
+            mask_comm=not commission,
+            mask_pnl=not pnl,
+        )
+    else:
+        bits = []
+        for bit in exbits:
+            visible = copy(bit)
+            if not commission:
+                visible.closedcomm = visible.openedcomm = visible.comm = None
+            if not pnl:
+                visible.pnl = None
+            bits.append(visible)
+        snapshot.executed.exbits = type(exbits)(bits)
     if not commission:
         snapshot.executed.comm = None
     if not pnl:

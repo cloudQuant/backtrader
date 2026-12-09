@@ -20,9 +20,10 @@ import datetime
 import itertools
 import os
 import threading
+import weakref
 from copy import copy
 from numbers import Real
-from typing import Optional
+from typing import Any, Optional
 
 from .utils import TIME_MAX, AutoOrderedDict
 from .utils.py3 import iteritems, range
@@ -177,6 +178,174 @@ class OrderExecutionBit:
         )
 
 
+class _BoundedExBitRing:
+    """Shared bounded ring of OrderExecutionBits leased by id(OrderData) identity.
+
+    Never keys leases by Order (because Order.__eq__/__hash__ collapse by order.ref).
+    Each OrderData clone registers an independent (weakref, p1) lease keyed by id(clone_od).
+    Prefix [base_offset, safe_seq) is popped only after SQLite COMMIT and once no active
+    lease has p1 < safe_seq.
+    """
+
+    __slots__ = (
+        "_buf",
+        "base_offset",
+        "total_appended",
+        "committed_bit_end",
+        "max_items",
+        "_leases",
+        "_live_owner_ref",
+    )
+
+    def __init__(self, initial_bits=(), *, live_owner=None, max_items: int = 8192) -> None:
+        self._buf: collections.deque = collections.deque(initial_bits)
+        self.base_offset: int = 0
+        self.total_appended: int = len(self._buf)
+        self.committed_bit_end: int = 0
+        self.max_items: int = max(1, int(max_items))
+        self._leases: dict = {}
+        self._live_owner_ref = weakref.ref(live_owner) if live_owner is not None else None
+
+    @property
+    def retained_count(self) -> int:
+        """Number of OrderExecutionBit objects currently retained in memory."""
+        return len(self._buf)
+
+    @property
+    def active_lease_count(self) -> int:
+        """Number of currently active OrderData clone leases."""
+        return len(self._leases)
+
+    def set_live_owner(self, live_owner) -> None:
+        """Bind weak reference to the canonical live Order.executed OrderData."""
+        self._live_owner_ref = weakref.ref(live_owner) if live_owner is not None else None
+
+    def append(self, exbit: OrderExecutionBit) -> None:
+        """Append a newly executed bit and advance monotonic total_appended."""
+        self._buf.append(exbit)
+        self.total_appended += 1
+
+    def register_lease(self, clone_order_data: "OrderData") -> int:
+        """Register an independent consumption lease keyed strictly by id(clone_order_data)."""
+        oid = id(clone_order_data)
+        p1 = int(clone_order_data.p1)
+
+        def _on_gc(_ref, key=oid, leases=self._leases):
+            leases.pop(key, None)
+
+        self._leases[oid] = (weakref.ref(clone_order_data, _on_gc), p1)
+        return oid
+
+    def release_lease(self, clone_order_data: "OrderData") -> bool:
+        """Explicitly release the consumption lease held by clone_order_data."""
+        return self._leases.pop(id(clone_order_data), None) is not None
+
+    def mark_committed(self, bit_end_exclusive: int) -> int:
+        """Advance durable committed bit watermark and trim eligible prefix."""
+        if bit_end_exclusive > self.committed_bit_end:
+            self.committed_bit_end = int(bit_end_exclusive)
+        return self.trim_committed()
+
+    def trim_committed(self) -> int:
+        """Pop committed bits from left up to min(committed_bit_end, live_p2, min_lease_p1)."""
+        safe_seq = min(self.committed_bit_end, self.total_appended)
+        if self._live_owner_ref is not None:
+            live_od = self._live_owner_ref()
+            if live_od is not None:
+                safe_seq = min(safe_seq, int(live_od.p2))
+            else:
+                self._live_owner_ref = None
+
+        stale_keys = []
+        for oid, (wref, lease_p1) in self._leases.items():
+            if wref() is None:
+                stale_keys.append(oid)
+            elif lease_p1 < safe_seq:
+                safe_seq = lease_p1
+        for oid in stale_keys:
+            self._leases.pop(oid, None)
+
+        popped = 0
+        while self.base_offset < safe_seq and self._buf:
+            self._buf.popleft()
+            self.base_offset += 1
+            popped += 1
+        return popped
+
+    def get_bit_at_abs(self, abs_seq: int) -> OrderExecutionBit:
+        """Read bit by absolute monotonic bit_seq if still retained."""
+        idx = int(abs_seq)
+        if idx < self.base_offset or idx >= self.total_appended:
+            from .history_archive.errors import ArchivedHistoryAccessError
+
+            raise ArchivedHistoryAccessError(
+                f"OrderExecutionBit seq={idx} has been archived (base_offset={self.base_offset}, "
+                f"total={self.total_appended}); query HistoryReader.iter_fills() instead"
+            )
+        return self._buf[idx - self.base_offset]
+
+    def iter_window(self, p1: int, p2: int):
+        """Return iterator over absolute [p1, p2) window for OrderData.iterpending()."""
+        start = int(p1)
+        end = int(p2)
+        if end <= start or end <= self.base_offset:
+            return iter(())
+        if start < self.base_offset:
+            from .history_archive.errors import ArchivedHistoryAccessError
+
+            raise ArchivedHistoryAccessError(
+                f"Pending execution window [{start}, {end}) precedes archived base_offset="
+                f"{self.base_offset}; query HistoryReader.iter_fills() instead"
+            )
+        rel_start = start - self.base_offset
+        rel_end = min(len(self._buf), end - self.base_offset)
+        if rel_end <= rel_start:
+            return iter(())
+        return itertools.islice(self._buf, rel_start, rel_end)
+
+    def clone_visible_window(
+        self, p1: int, p2: int, *, mask_comm: bool = False, mask_pnl: bool = False
+    ):
+        """Materialize a detached deque for [p1, p2) used by order_notification_view."""
+        bits = []
+        for bit in self.iter_window(p1, p2):
+            visible = copy(bit)
+            if mask_comm:
+                visible.closedcomm = visible.openedcomm = visible.comm = None
+            if mask_pnl:
+                visible.pnl = None
+            bits.append(visible)
+        return collections.deque(bits), 0, len(bits)
+
+    def __len__(self) -> int:
+        return self.total_appended
+
+    def __bool__(self) -> bool:
+        return self.total_appended > 0
+
+    def __getitem__(self, key):
+        if self.base_offset > 0:
+            from .history_archive.errors import ArchivedHistoryAccessError
+
+            raise ArchivedHistoryAccessError(
+                f"Direct indexing exbits[{key!r}] is disabled after prefix archiving "
+                f"(base_offset={self.base_offset}); use order.executed.iterpending() or "
+                "HistoryReader.iter_fills()"
+            )
+        return self._buf[key]
+
+    def __iter__(self):
+        if self.base_offset > 0:
+            from .history_archive.errors import ArchivedHistoryAccessError
+
+            raise ArchivedHistoryAccessError(
+                f"Full iteration over exbits is disabled after prefix archiving "
+                f"(base_offset={self.base_offset}); use order.executed.iterpending() or "
+                "HistoryReader.iter_fills()"
+            )
+        return iter(self._buf)
+
+
 # Store actual order information for creation and execution. When creating, it requests creation; when executing, it produces the final result
 class OrderData:
     """
@@ -282,8 +451,23 @@ class OrderData:
         self.margin = None
         self.pnl = 0.0
 
-        self.psize = 0
-        self.pprice = 0
+        self.psize: Any = 0
+        self.pprice: Any = 0
+
+    def enable_bounded_ring(self, max_items: int = 8192) -> _BoundedExBitRing:
+        """Convert exbits into a shared _BoundedExBitRing bound to this canonical OrderData."""
+        if isinstance(self.exbits, _BoundedExBitRing):
+            self.exbits.set_live_owner(self)
+            return self.exbits
+        ring = _BoundedExBitRing(self.exbits, live_owner=self, max_items=max_items)
+        self.exbits = ring
+        return ring
+
+    def release_pending_lease(self) -> bool:
+        """Explicitly release this OrderData clone's lease on its _BoundedExBitRing."""
+        if isinstance(self.exbits, _BoundedExBitRing):
+            return self.exbits.release_lease(self)
+        return False
 
     # Set plimit property
 
@@ -391,6 +575,8 @@ class OrderData:
         Returns:
             iterator: Iterator over pending OrderExecutionBit objects.
         """
+        if isinstance(self.exbits, _BoundedExBitRing):
+            return self.exbits.iter_window(self.p1, self.p2)
         return itertools.islice(self.exbits, self.p1, self.p2)
 
     # Mark which pending order execution information
@@ -399,18 +585,21 @@ class OrderData:
 
         Rebuilds the indices to mark which exbits are pending in clone.
         """
-        # rebuild the indices to mark which exbits are pending in clone
-        self.p1, self.p2 = self.p2, len(self.exbits)
+        total_len = getattr(self.exbits, "total_appended", None)
+        end_pos = len(self.exbits) if total_len is None else total_len
+        self.p1, self.p2 = self.p2, end_pos
 
     # Clone the object
     def clone(self):
-        """Clone the OrderData object.
+        """Clone the OrderData object and register an independent id(OrderData) lease.
 
         Returns:
             OrderData: A cloned copy with marked pending bits.
         """
         self.markpending()
         obj = copy(self)
+        if isinstance(self.exbits, _BoundedExBitRing):
+            self.exbits.register_lease(obj)
         return obj
 
 
