@@ -486,6 +486,10 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
         product_id = self._str_pool[self._underlying_idx[row_idx]] or sym_str
         return resolver.resolve_trading_day(ts, product_id=product_id, strict=strict)
 
+    def has_instrument(self, instrument_id: str) -> bool:
+        """True iff instrument_id is registered in this catalog (at any known_at)."""
+        return isinstance(instrument_id, str) and instrument_id in self._id_to_row
+
     def is_known_at(self, instrument_id: str, at: TimestampInput) -> bool:
         """Strategy-view visibility check: True iff instrument exists and known_at <= at."""
         if not isinstance(instrument_id, str) or not instrument_id:

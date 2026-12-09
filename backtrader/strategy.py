@@ -229,6 +229,7 @@ class Strategy(StrategyBase):
 
     # Class-level storage for strategies
     _indcol: dict = {}
+    _archive_manager = None
 
     @classmethod
     def _create_strategy_safely(cls, *args, **kwargs):
@@ -350,6 +351,7 @@ class Strategy(StrategyBase):
         instance._orderspending = []
         instance._trades = collections.defaultdict(AutoDictList)
         instance._tradespending = []
+        instance._archive_manager = None
 
         return instance
 
@@ -2257,7 +2259,7 @@ class Strategy(StrategyBase):
 
         Moves pending orders to _orders list (or hands off to archive manager) and clears pending trades.
         """
-        archive_mgr = getattr(self, "_archive_manager", None)
+        archive_mgr = self._archive_manager
         if archive_mgr is not None:
             archive_mgr.on_strategy_clear(self)
             return
@@ -3101,8 +3103,8 @@ class Strategy(StrategyBase):
             order: The order (or _SpilledNotifRef) that has been updated
             quicknotify: If True, immediately process notification without queueing
         """
-        archive_mgr = getattr(self, "_archive_manager", None)
-        broker = getattr(self, "broker", None)
+        archive_mgr = self._archive_manager
+        broker = self.broker
         if archive_mgr is not None and order.__class__.__name__ == "_SpilledNotifRef":
             if not order.simulated:
                 self._orderspending.append(order)
@@ -3529,7 +3531,7 @@ class Strategy(StrategyBase):
         ):
             return
 
-        archive_mgr = getattr(self, "_archive_manager", None)
+        archive_mgr = self._archive_manager
         if archive_mgr is None:
             # Loop through pending orders
             for order in procorders:

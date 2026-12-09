@@ -382,6 +382,7 @@ class BackBroker(BrokerBase):
         self.orders = []
         self._active_orders_by_ref = {}
         self._archive_manager = None
+        self._in_match_phase_wrap = False
         self._dynamic_mode_active = False
         self._active_position_datas = set()
         self._reserved_option_margin = {}
@@ -2824,18 +2825,6 @@ class BackBroker(BrokerBase):
                 uhist[0] = uhorder = next(uhorders, None)
 
     def next(self):
-        """Process broker operations for the current time step."""
-        archive_mgr = self._archive_manager
-        if archive_mgr is None:
-            return self._next_impl()
-        prev_phase = archive_mgr.current_phase
-        archive_mgr.set_phase("match")
-        try:
-            return self._next_impl()
-        finally:
-            archive_mgr.set_phase(prev_phase)
-
-    def _next_impl(self):
         """Process broker operations for the current time step.
 
         This method:
@@ -2846,6 +2835,16 @@ class BackBroker(BrokerBase):
         - Executes pending orders
         - Adjusts cash for mark-to-market
         """
+        archive_mgr = self._archive_manager
+        if archive_mgr is not None and not self._in_match_phase_wrap:
+            prev_phase = archive_mgr.current_phase
+            archive_mgr.set_phase("match")
+            self._in_match_phase_wrap = True
+            try:
+                return self.next()
+            finally:
+                self._in_match_phase_wrap = False
+                archive_mgr.set_phase(prev_phase)
         getcommissioninfo = self.getcommissioninfo
         d_credit = self.d_credit
         pending = self.pending
