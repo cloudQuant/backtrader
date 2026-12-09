@@ -289,7 +289,9 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
         self._emitted_bits_by_order: Dict[int, int] = {}
         self._flushed_bits_in_pending: List[Tuple[int, int]] = []
         self._committed_bits_by_order: Dict[int, int] = {}
-        self._fill_event_seq_map: Dict[Tuple[int, int], int] = {}
+        self._fill_event_seq_map: "collections.OrderedDict[Tuple[int, int], int]" = (
+            collections.OrderedDict()
+        )
         self._oco_members_by_leader: Dict[int, Set[int]] = collections.defaultdict(set)
         self._bracket_members_by_leader: Dict[int, Set[int]] = collections.defaultdict(set)
 
@@ -298,8 +300,10 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
         self._cleared_terminal_orders: Dict[int, int] = {}  # order_ref -> terminal_event_seq
         self._terminal_order_seqs: Dict[int, int] = {}  # order_ref -> terminal_event_seq
         self._cleared_closed_trades: Deque[Tuple[int, Any, Any, Any]] = collections.deque()
+        self._queued_closed_trade_ids: Set[int] = set()
         self._pending_th_steps: List[Tuple[Any, int]] = []  # (Trade, exclusive_step)
         self._committed_th_steps: Dict[int, Tuple[Any, int]] = {}
+        self._last_reclaimed_seq: int = 0
 
         # Live notification clone & phase watermarks (for AC52-31 & B4..B6)
         self.current_phase: str = "init"
@@ -578,6 +582,8 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
                 )
                 self._pending_fills.append(fill_rec)
                 self._fill_event_seq_map[(oref, bit_seq)] = ev_seq
+                if len(self._fill_event_seq_map) > 8192:
+                    self._fill_event_seq_map.popitem(last=False)
                 self._bump_pending(1, 320)
             self._emitted_bits_by_order[oref] = cur_total_bits
             self._flushed_bits_in_pending.append((oref, cur_total_bits))
@@ -907,17 +913,20 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
             return pending_st
         return self.writer.query_latest_order_status(ref)
 
-    def on_strategy_clear(self, strategy: Any) -> None:
+    def on_strategy_clear(self, strategy: Any) -> None:  # pylint: disable=too-many-branches
         """Archive-aware Strategy.clear() hook: hold uncommitted items, reclaim committed ones."""
         broker = getattr(strategy, "broker", None)
         committed_seq = self.writer.last_committed_seq
+        has_immediately_reclaimable = False
 
+        item = None
         for item in strategy._orderspending:  # pylint: disable=protected-access
             if isinstance(item, _SpilledNotifRef):
                 if item.order_ref in self._terminal_order_seqs:
-                    self._cleared_terminal_orders[item.order_ref] = self._terminal_order_seqs[
-                        item.order_ref
-                    ]
+                    t_seq = self._terminal_order_seqs[item.order_ref]
+                    self._cleared_terminal_orders[item.order_ref] = t_seq
+                    if t_seq <= committed_seq:
+                        has_immediately_reclaimable = True
                 continue
 
             if hasattr(item, "_archive_event_seq"):
@@ -925,6 +934,8 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
                 ev_seq = int(item._archive_event_seq)  # pylint: disable=protected-access
                 if ev_seq > committed_seq:
                     self._uncommitted_notif_clones.append((ev_seq, item))
+                else:
+                    has_immediately_reclaimable = True
 
             oref = int(item.ref)
             if int(item.status) in _TERMINAL_ORDER_STATUSES or oref in self._terminal_order_seqs:
@@ -932,23 +943,40 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
                     oref, int(getattr(item, "_archive_event_seq", self._max_generated_seq))
                 )
                 self._cleared_terminal_orders[oref] = t_seq
+                if t_seq <= committed_seq:
+                    has_immediately_reclaimable = True
+        item = None  # Drop local reference so already-committed clone leases GC immediately
 
         strategy._orderspending = []  # pylint: disable=protected-access
         strategy._tradespending = []  # pylint: disable=protected-access
 
-        # Scan Strategy._trades for newly closed trades awaiting commit reclaim
-        already_queued_trade_ids = {id(tr) for _, tr, _, _ in self._cleared_closed_trades}
-        for data_key, by_tkey in list(strategy._trades.items()):  # pylint: disable=protected-access
-            for tkey, tr_list in list(by_tkey.items()):
-                for tr in tr_list:
-                    if tr.status == Trade.Closed and id(tr) not in already_queued_trade_ids:
+        # Inspect tail of each Strategy._trades bucket for newly closed trades in O(1) amortized
+        queued_ids = self._queued_closed_trade_ids
+        for data_key, by_tkey in strategy._trades.items():  # pylint: disable=protected-access
+            for tkey, tr_list in by_tkey.items():
+                if not tr_list:
+                    continue
+                newly_closed: List[Tuple[int, Any, Any, Any]] = []
+                for tr in reversed(tr_list):
+                    tr_id = id(tr)
+                    if tr_id in queued_ids:
+                        break
+                    if tr.status == Trade.Closed:
                         close_seq = int(
                             getattr(tr, "_archive_last_event_seq", self._max_generated_seq)
                         )
-                        self._cleared_closed_trades.append((close_seq, tr, data_key, tkey))
+                        queued_ids.add(tr_id)
+                        newly_closed.append((close_seq, tr, data_key, tkey))
+                        if close_seq <= committed_seq:
+                            has_immediately_reclaimable = True
+                for entry in reversed(newly_closed):
+                    self._cleared_closed_trades.append(entry)
 
-        self._maybe_segmented_flush()
-        if broker is not None:
+        flushed = self._maybe_segmented_flush()
+        now_committed = self.writer.last_committed_seq
+        if broker is not None and (
+            flushed or has_immediately_reclaimable or now_committed > self._last_reclaimed_seq
+        ):
             self.reclaim_committed(strategy=strategy, broker=broker)
 
     def _has_pending_fee_correction(self, strategy: Any, order: Any) -> bool:
@@ -1080,32 +1108,39 @@ class HistoryArchiveManager:  # pylint: disable=too-many-instance-attributes,too
             if fee_applied is not None:
                 fee_applied.pop(oref, None)
 
-        # Bound _fill_event_seq_map to active orders only
-        if len(self._fill_event_seq_map) > 2048:
-            self._fill_event_seq_map = {
-                k: v for k, v in self._fill_event_seq_map.items() if k[0] in active_map
-            }
-
-        # 5. Reclaim closed committed Trades & evict TradeAnalyzer buckets
+        # 5. Reclaim closed committed Trades & evict TradeAnalyzer buckets in O(batch)
         referenced_fee_trade_ids = {id(tr) for tr in fee_trades.values()} if fee_trades else set()
         kept_closed: Deque[Tuple[int, Any, Any, Any]] = collections.deque()
         evicted_trade_refs: List[int] = []
+        evicted_ids_by_bucket: Dict[Tuple[int, Any], Tuple[Any, Any, Set[int]]] = {}
         while self._cleared_closed_trades:
             c_seq, tr_obj, data_key, tkey = self._cleared_closed_trades.popleft()
-            if c_seq > committed_seq or id(tr_obj) in referenced_fee_trade_ids:
+            tr_id = id(tr_obj)
+            if c_seq > committed_seq or tr_id in referenced_fee_trade_ids:
                 kept_closed.append((c_seq, tr_obj, data_key, tkey))
                 continue
+            self._queued_closed_trade_ids.discard(tr_id)
+            b_key = (id(data_key), tkey)
+            bucket_entry = evicted_ids_by_bucket.get(b_key)
+            if bucket_entry is None:
+                evicted_ids_by_bucket[b_key] = (data_key, tkey, {tr_id})
+            else:
+                bucket_entry[2].add(tr_id)
+            evicted_trade_refs.append(int(tr_obj.ref))
+        self._cleared_closed_trades = kept_closed
+
+        for _b_key, (data_key, tkey, ev_id_set) in evicted_ids_by_bucket.items():
             by_tkey = strategy._trades.get(data_key)  # pylint: disable=protected-access
             if by_tkey is not None:
                 tr_list = by_tkey.get(tkey)
                 if tr_list is not None:
-                    by_tkey[tkey] = [t for t in tr_list if t is not tr_obj]
+                    by_tkey[tkey] = [t for t in tr_list if id(t) not in ev_id_set]
                     if not by_tkey[tkey]:
                         by_tkey.pop(tkey, None)
                 if not by_tkey and getattr(data_key, "_is_archived_dynamic_data", False):
                     strategy._trades.pop(data_key, None)  # pylint: disable=protected-access
-            evicted_trade_refs.append(int(tr_obj.ref))
-        self._cleared_closed_trades = kept_closed
+
+        self._last_reclaimed_seq = committed_seq
 
         if evicted_trade_refs:
             all_analyzers = list(getattr(strategy, "analyzers", ())) + list(

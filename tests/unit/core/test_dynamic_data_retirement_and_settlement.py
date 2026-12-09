@@ -888,3 +888,64 @@ def test_shared_symbol_comminfo_isolation_and_fault_cleanup(tmp_path: Path) -> N
     assert meta_info.status.value == "INCOMPLETE"
     assert int(meta_info.last_committed_seq) >= 1
     reader.close()
+
+
+def test_cutoff_sweeps_open_bracket_and_oco_orders_cleanly(tmp_path: Path) -> None:
+    """AC52-12 & B6: Stage 4b last_trade_at cutoff sweeps open bracket & OCO groups with 0 residuals."""
+    dts = _dates(5)
+    master_df = _make_daily_df(dts, [100.0] * 5)
+    dyn_df = _make_daily_df(dts[:3], [100.0, 100.0, 100.0])
+
+    meta = InstrumentMetadata(
+        instrument_id="STK_CUTOFF_GRP",
+        symbol="SCG",
+        venue="SSE",
+        asset_class=AssetClass.STOCK,
+        known_at=dts[0],
+        effective_at=dts[0],
+        activation_at=dts[0],
+        order_cutoff_at=dts[1],
+        last_trade_at=dts[2],
+    )
+
+    class _CutoffBracketOcoStrat(bt.Strategy):
+        def __init__(self) -> None:
+            self.placed = False
+            self.statuses: List[str] = []
+
+        def notify_order(self, order: Any) -> None:
+            self.statuses.append(order.getstatusname())
+
+        def next(self) -> None:
+            if not self.placed and self.active_datas:
+                self.placed = True
+                d = self.active_datas[0]
+                self.buy_bracket(
+                    data=d,
+                    size=1,
+                    exectype=bt.Order.Limit,
+                    price=80.0,
+                    limitprice=120.0,
+                    stopprice=70.0,
+                )
+                o1 = self.buy(data=d, size=1, exectype=bt.Order.Limit, price=81.0)
+                self.buy(data=d, size=1, exectype=bt.Order.Limit, price=82.0, oco=o1)
+
+    db_path = tmp_path / "cutoff_grp.sqlite"
+    cerebro = bt.Cerebro(preload=False, runonce=False, exactbars=1, stdstats=False)
+    cerebro.adddata(bt.feeds.PandasData(dataname=master_df), name="MASTER")
+    cerebro.addstrategy(_CutoffBracketOcoStrat)
+    cerebro.configure_history_policy(HistoryPolicy(db_path=str(db_path)))
+    cerebro.add_dynamic_universe(
+        catalog=InstrumentCatalog([meta]),
+        feed_factory=lambda _m: bt.feeds.PandasData(dataname=dyn_df.copy()),
+    )
+    strat = cerebro.run()[0]
+    broker = cerebro.broker
+    assert "Expired" in strat.statuses
+    assert "Canceled" in strat.statuses
+    assert not broker._pchildren  # pylint: disable=protected-access
+    assert not broker._toactivate  # pylint: disable=protected-access
+    assert not broker._ocol  # pylint: disable=protected-access
+    assert not broker._ocos  # pylint: disable=protected-access
+    assert not broker._active_orders_by_ref  # pylint: disable=protected-access

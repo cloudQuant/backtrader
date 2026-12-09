@@ -1350,8 +1350,33 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         self.stop()
         self._release_subclass_buffers()
 
+        old_lines = getattr(self, "lines", None)
+        if old_lines is not None and not isinstance(old_lines, _ArchivedLinesSentinel):
+            raw_lines = getattr(old_lines, "lines", None)
+            if isinstance(raw_lines, (list, tuple)):
+                for ln in raw_lines:
+                    ln_dict = getattr(ln, "__dict__", None)
+                    if isinstance(ln_dict, dict):
+                        ln_dict["_owner"] = None
+                        ln_dict["_clock"] = None
+                        ln_dict.pop("_owning_feed", None)
+                        b_list = ln_dict.get("bindings")
+                        if isinstance(b_list, list):
+                            b_list.clear()
+                        ln_dict.pop("lines", None)
+            ol_dict = getattr(old_lines, "__dict__", None)
+            if isinstance(ol_dict, dict):
+                ol_dict.pop("_owner_ref", None)
+
         d_dict = self.__dict__
+        for p_key in ("p", "params", "_params_instance"):
+            p_obj = d_dict.get(p_key)
+            p_dict = getattr(p_obj, "__dict__", None)
+            if isinstance(p_dict, dict):
+                p_dict.pop("params", None)
+
         explicit_drop_keys = {
+            "_owner_ref",
             "close",
             "open",
             "high",

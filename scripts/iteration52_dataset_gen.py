@@ -599,16 +599,27 @@ def generate_b3_minute_stress_dataset(  # pylint: disable=too-many-locals
             mfh.write(buf)
             total_bytes += len(buf)
 
+        with open(master_path, "ab") as mfh_tail:
+            # Final session-close master boundary so Day-20 post-close 13:29:30 cohort retires cleanly
+            end_close_ts = (day_dts[-1][-1] + datetime.timedelta(minutes=1)).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+            tail_row = f"{end_close_ts},104.00,104.20,103.80,104.00,1000,0\n".encode("ascii")
+            mfh_tail.write(tail_row)
+            total_bytes += len(tail_row)
+
     metas: List[InstrumentMetadata] = []
     file_count = 1
+    half_cohort = max(1, listings_per_day // 2)
     for d_idx in range(listing_days):
         shard_path = str(shard_dir / f"b3_day_{d_idx:02d}.csv")
         file_count += 1
         offset = 0
         act_dt = day_dts[d_idx][0]
         end_day_idx = d_idx + duration_days - 1
-        cutoff_dt = day_dts[end_day_idx][-2]
-        last_dt = day_dts[end_day_idx][-1]
+        cutoff_dt_a = day_dts[end_day_idx][-2]
+        last_dt_a = day_dts[end_day_idx][-1]
+        post_close_dt_b = day_dts[end_day_idx][-1] + datetime.timedelta(seconds=30)
 
         cohort_ts: List[str] = []
         for sub_d in range(d_idx, end_day_idx + 1):
@@ -631,6 +642,12 @@ def generate_b3_minute_stress_dataset(  # pylint: disable=too-many-locals
                 sfh.write(buf)
                 offset += len(buf)
                 total_bytes += len(buf)
+                if l_idx < half_cohort:
+                    eff_cutoff = cutoff_dt_a
+                    eff_last = last_dt_a
+                else:
+                    eff_cutoff = post_close_dt_b
+                    eff_last = post_close_dt_b
                 metas.append(
                     InstrumentMetadata(
                         instrument_id=inst_id,
@@ -640,9 +657,9 @@ def generate_b3_minute_stress_dataset(  # pylint: disable=too-many-locals
                         known_at=act_dt,
                         effective_at=act_dt,
                         activation_at=act_dt,
-                        order_cutoff_at=cutoff_dt,
-                        last_trade_at=last_dt,
-                        expiry_at=last_dt,
+                        order_cutoff_at=eff_cutoff,
+                        last_trade_at=eff_last,
+                        expiry_at=eff_last,
                         source=SourceLocator(
                             layout=SourceLayout.SHARD_BYTE_RANGE,
                             path=shard_path,

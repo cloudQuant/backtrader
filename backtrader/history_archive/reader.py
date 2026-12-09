@@ -400,7 +400,7 @@ class HistoryReader:  # pylint: disable=too-many-instance-attributes,too-many-pu
         sql = cte_sql + f"""
             SELECT oe.*
             FROM latest_per_order lpo
-            JOIN order_events oe
+            CROSS JOIN order_events oe
               ON oe.run_id = ? AND oe.event_seq = lpo.max_seq
             WHERE {" AND ".join(where_clauses)}
             LIMIT ?
@@ -739,7 +739,7 @@ class HistoryReader:  # pylint: disable=too-many-instance-attributes,too-many-pu
                 )
                 SELECT tr.*
                 FROM latest_per_trade lpt
-                JOIN trades tr
+                CROSS JOIN trades tr
                   ON tr.run_id = ? AND tr.event_seq = lpt.max_seq
                 WHERE {" AND ".join(where_outer)}
                 LIMIT ?

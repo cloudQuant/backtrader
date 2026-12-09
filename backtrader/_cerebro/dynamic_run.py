@@ -309,6 +309,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
 
         self._managed_by_id: Dict[str, ManagedInstrumentRecord] = {}
         self._managed_by_data_id: Dict[int, ManagedInstrumentRecord] = {}
+        self._archived_ids: Set[str] = set()
         self._scheduled_ids: List[str] = []
         self._draining_ids: Set[str] = set()
         self._leg_locked_tradeid: Dict[Union[str, Tuple[str, str]], int] = {}
@@ -353,6 +354,8 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
         """Return InstrumentStatus visible to Strategy at current_dt_num (known_at <= t)."""
         if not self.catalog.is_known_at(instrument_id, self.current_dt_num):
             return InstrumentStatus.UNKNOWN
+        if instrument_id in self._archived_ids:
+            return InstrumentStatus.ARCHIVED
         rec = self._managed_by_id.get(instrument_id)
         if rec is None:
             return InstrumentStatus.REGISTERED
@@ -362,6 +365,10 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
         """Return the indicator container built for an activated instrument."""
         if not self.catalog.is_known_at(instrument_id, self.current_dt_num):
             raise UnknownInstrumentError(instrument_id)
+        if instrument_id in self._archived_ids:
+            raise UnknownInstrumentError(
+                f"Instrument {instrument_id!r} is ARCHIVED (indicator scope released)"
+            )
         rec = self._managed_by_id.get(instrument_id)
         if rec is None:
             raise UnknownInstrumentError(
@@ -899,7 +906,10 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
         if rec is None or rec.data is None:
             reason = (
                 "instrument_archived"
-                if (rec is not None and rec.status == InstrumentStatus.ARCHIVED)
+                if (
+                    instrument_id in self._archived_ids
+                    or (rec is not None and rec.status == InstrumentStatus.ARCHIVED)
+                )
                 else "instrument_registered_not_active"
             )
             return _emit_safe_rejected_order(
@@ -1258,7 +1268,7 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
             row_index, at_num=t
         )
         inst_id = meta.instrument_id
-        if inst_id in self._managed_by_id:
+        if inst_id in self._managed_by_id or inst_id in self._archived_ids:
             return
 
         feed = self.feed_factory(meta)
@@ -1436,25 +1446,23 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
             owner._addnotification(order, quicknotify=False)  # pylint: disable=protected-access
 
     def _expire_open_orders_for_data(self, target_data: Any, t: float) -> None:
-        to_act = self.broker._toactivate  # pylint: disable=protected-access
-        if to_act:
-            kept_act: Deque[Any] = collections.deque()
-            while to_act:
-                ord_item = to_act.popleft()
-                if ord_item is not None and ord_item.data is target_data:
-                    self._terminate_cutoff_order(ord_item, t)
-                else:
-                    kept_act.append(ord_item)
-            self.broker._toactivate = kept_act  # pylint: disable=protected-access
-
-        for queue in (self.broker.submitted, self.broker.pending):
-            if not queue:
-                continue
-            for idx in range(len(queue) - 1, -1, -1):
-                ord_item = queue[idx]
-                if ord_item is not None and ord_item.data is target_data:
-                    del queue[idx]
-                    self._terminate_cutoff_order(ord_item, t)
+        for queue in (
+            self.broker._toactivate,  # pylint: disable=protected-access
+            self.broker.submitted,
+            self.broker.pending,
+        ):
+            while queue:
+                matched_idx: Optional[int] = None
+                matched_ord: Any = None
+                for idx, ord_item in enumerate(queue):
+                    if ord_item is not None and ord_item.data is target_data:
+                        matched_idx = idx
+                        matched_ord = ord_item
+                        break
+                if matched_idx is None:
+                    break
+                del queue[matched_idx]
+                self._terminate_cutoff_order(matched_ord, t)
 
     def _terminate_cutoff_order(self, order: Any, t: float) -> None:
         if self.retirement_policy.cutoff_open_order_terminal_status == "Expired":
@@ -1528,6 +1536,8 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
             )
         self._settled_history[inst_id] = sev
 
+        if inst_id in self._archived_ids:
+            return
         rec = self._managed_by_id.get(inst_id)
         if rec is None:
             if not self.catalog.has_instrument(inst_id):
@@ -1934,7 +1944,8 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
         if archive_mgr is not None and archive_mgr.pending_flush_rows > 0:
             archive_mgr.flush_pending_batch()
 
-        self._archived_shell_weakrefs[inst_id] = weakref.ref(data)
+        sh_map = self._archived_shell_weakrefs
+        sh_map[inst_id] = weakref.ref(data, lambda _w, k=inst_id, m=sh_map: m.pop(k, None))
         rec.scope.clear_all()
         release_fn = getattr(self.feed_factory, "release_feed", None)
         if callable(release_fn):
@@ -1987,7 +1998,10 @@ class DynamicUniverseEngine:  # pylint: disable=too-many-instance-attributes,too
             self._scheduled_ids.pop(pos)
 
         self._managed_by_data_id.pop(id(data), None)
+        self._managed_by_id.pop(inst_id, None)
+        self._archived_ids.add(inst_id)
         rec.data = None
+        rec.meta = cast(Any, None)
         rec.cursor = cast(Any, None)
         rec.scope = cast(Any, None)
 

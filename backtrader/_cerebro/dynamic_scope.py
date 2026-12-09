@@ -472,18 +472,17 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
         registered_iters: Set[int] = set()
         all_registered_inds: List[Any] = []
 
-        def _mark_iters(it: Any) -> None:
+        mark_stack: List[Any] = [self]
+        while mark_stack:
+            it = mark_stack.pop()
             iid = id(it)
             if iid in registered_iters:
-                return
+                continue
             registered_iters.add(iid)
             if it is not self:
                 all_registered_inds.append(it)
             for children in getattr(it, "_lineiterators", {}).values():
-                for child in children:
-                    _mark_iters(child)
-
-        _mark_iters(self)
+                mark_stack.extend(children)
 
         visited: Set[int] = set()
         ordered: List[LineActions] = []
@@ -573,11 +572,18 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
                 if nid not in registered_iters:
                     ordered.append(node)
 
-        _visit(container, 1)
-        for ind in all_registered_inds:
-            ind_mp = max(1, int(getattr(ind, "_minperiod", 1) or 1))
-            for d in getattr(ind, "datas", ()) or ():
-                _visit(d, ind_mp)
+        try:
+            _visit(container, 1)
+            for ind in all_registered_inds:
+                ind_mp = max(1, int(getattr(ind, "_minperiod", 1) or 1))
+                for d in getattr(ind, "datas", ()) or ():
+                    _visit(d, ind_mp)
+        finally:
+
+            def _noop_visit(node: Any = None, consumer_req: int = 1) -> None:
+                _ = (node, consumer_req)
+
+            _visit = _noop_visit
 
         return ordered, required_minbuffer
 
@@ -619,18 +625,15 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
 
     def _pin_dynamic_clocks(self) -> None:
         seen: Set[int] = set()
-
-        def _pin(it: Any) -> None:
+        pin_stack: List[Any] = list(self._lineiterators[LineIterator.IndType])
+        while pin_stack:
+            it = pin_stack.pop()
             iid = id(it)
             if iid in seen:
-                return
+                continue
             seen.add(iid)
             it._clock = self.dynamic_data  # pylint: disable=protected-access
-            for child in getattr(it, "_lineiterators", {}).get(LineIterator.IndType, ()):
-                _pin(child)
-
-        for top_ind in self._lineiterators[LineIterator.IndType]:
-            _pin(top_ind)
+            pin_stack.extend(getattr(it, "_lineiterators", {}).get(LineIterator.IndType, ()))
 
     def _stage2_local(self) -> None:
         saved_guard = getattr(LineIterator, "_stage2_guard", None)
@@ -763,8 +766,128 @@ class DynamicIndicatorScope(LineIterator):  # pylint: disable=too-many-instance-
         return all(view.is_fixed_source_ready() for view in self._fixed_line_views.values())
 
     def clear_all(self) -> None:
-        """Detach shared bindings and break internal references upon archival."""
+        """Detach shared bindings and break internal reference cycles upon archival."""
         self.detach_shared_bindings()
+
+        seen_iters: Set[int] = set()
+
+        strat_ref = self.strategy
+        fixed_ids = self._fixed_feed_ids
+
+        break_stack: List[Any] = list(self._lineiterators.get(LineIterator.IndType, ()))
+        break_stack.append(self)
+        while break_stack:
+            it_obj = break_stack.pop()
+            if it_obj is None or it_obj is strat_ref or id(it_obj) in fixed_ids:
+                continue
+            if isinstance(it_obj, AbstractDataBase):
+                continue
+            oid = id(it_obj)
+            if oid in seen_iters:
+                continue
+            seen_iters.add(oid)
+            sub_iters = getattr(it_obj, "_lineiterators", None)
+            if isinstance(sub_iters, dict):
+                for children in list(sub_iters.values()):
+                    break_stack.extend(children)
+                sub_iters.clear()
+            lines_container = getattr(it_obj, "lines", None)
+            if lines_container is not None:
+                raw_lines = getattr(lines_container, "lines", None)
+                if isinstance(raw_lines, (list, tuple)):
+                    for ln in raw_lines:
+                        ln_dict = getattr(ln, "__dict__", None)
+                        if isinstance(ln_dict, dict):
+                            ln_dict["_owner"] = None
+                            ln_dict["_clock"] = None
+                            ln_dict.pop("_owning_feed", None)
+                            b_list = ln_dict.get("bindings")
+                            if isinstance(b_list, list):
+                                b_list.clear()
+                            ln_dict.pop("lines", None)
+                lc_dict = getattr(lines_container, "__dict__", None)
+                if isinstance(lc_dict, dict):
+                    lc_dict.pop("_owner_ref", None)
+            it_dict = getattr(it_obj, "__dict__", None)
+            if isinstance(it_dict, dict):
+                it_dict.pop("_owner_ref", None)
+                for p_key in ("p", "params", "_params_instance"):
+                    p_obj = it_dict.pop(p_key, None)
+                    p_dict = getattr(p_obj, "__dict__", None)
+                    if isinstance(p_dict, dict):
+                        p_dict.pop("params", None)
+                        p_dict.pop("_param_manager", None)
+                it_dict.pop("_param_manager", None)
+                if it_obj is not self:
+                    for drop_k in (
+                        "datas",
+                        "ddatas",
+                        "dnames",
+                        "data",
+                        "data0",
+                        "data1",
+                        "_clock",
+                        "_owner",
+                        "_lineaction_datas",
+                    ):
+                        it_dict.pop(drop_k, None)
+
+        for la in self._top_lineactions:
+            la_dict = getattr(la, "__dict__", None)
+            if isinstance(la_dict, dict):
+                for drop_k in (
+                    "_owner_ref",
+                    "_owner",
+                    "_clock",
+                    "a",
+                    "b",
+                    "cond",
+                    "_parent_a",
+                    "_parent_b",
+                ):
+                    la_dict.pop(drop_k, None)
+                for p_key in ("p", "params", "_params_instance"):
+                    p_obj = la_dict.pop(p_key, None)
+                    p_dict = getattr(p_obj, "__dict__", None)
+                    if isinstance(p_dict, dict):
+                        p_dict.pop("params", None)
+                        p_dict.pop("_param_manager", None)
+                la_dict.pop("_param_manager", None)
+                b_list = la_dict.get("bindings")
+                if isinstance(b_list, list):
+                    b_list.clear()
+                la_dict.pop("lines", None)
+
+        for view in self._fixed_line_views.values():
+            v_dict = getattr(view, "__dict__", None)
+            if isinstance(v_dict, dict):
+                v_dict.pop("_owner_ref", None)
+                for p_key in ("p", "params", "_params_instance"):
+                    p_obj = v_dict.pop(p_key, None)
+                    p_dict = getattr(p_obj, "__dict__", None)
+                    if isinstance(p_dict, dict):
+                        p_dict.pop("params", None)
+                        p_dict.pop("_param_manager", None)
+                v_dict.pop("_param_manager", None)
+            view.bindings.clear()
+            view._target_line = None  # pylint: disable=protected-access
+            view._fixed_dt_line = None  # pylint: disable=protected-access
+            object.__setattr__(view, "_scope", None)
+            view._owner = None  # pylint: disable=protected-access
+            view._clock = None  # pylint: disable=protected-access
+            view.lines.clear()
+
+        for dview in self._fixed_data_views.values():
+            dv_dict = getattr(dview, "__dict__", None)
+            if isinstance(dv_dict, dict):
+                for p_key in ("p", "params", "_params_instance"):
+                    p_obj = dv_dict.get(p_key)
+                    p_dict = getattr(p_obj, "__dict__", None)
+                    if isinstance(p_dict, dict):
+                        p_dict.pop("params", None)
+                        p_dict.pop("_param_manager", None)
+                dv_dict.clear()
+
         self._top_lineactions.clear()
         self._lineiterators.clear()
         self._fixed_line_views.clear()
