@@ -2015,6 +2015,15 @@ class Strategy(StrategyBase):
             and self._notify_cashvalue_default
             and self._notify_fund_default
         )
+        if self.__dict__.get("account_book") is not None and (
+            getattr(self.cerebro, "_dynamic_universe_config", None) is not None
+            or getattr(self.cerebro, "_history_policy", None) is not None
+        ):
+            from .data_lifecycle.errors import DynamicModeConfigurationError
+
+            raise DynamicModeConfigurationError(
+                "account_book is not supported when dynamic universe or history archive policy is configured"
+            )
         self._fast_simple_next = (
             len(self.datas) == 1
             and len(self._minperiods) == 1
@@ -2024,6 +2033,8 @@ class Strategy(StrategyBase):
             and self._skip_empty_notify
             and not self._has_analyzers
             and not self._has_observers
+            and getattr(self.cerebro, "_dynamic_universe_config", None) is None
+            and getattr(self.cerebro, "_history_policy", None) is None
         )
         self._fast_simple_clock_update = (
             self._fast_simple_next
@@ -5008,6 +5019,150 @@ class Strategy(StrategyBase):
         if hasattr(self._sizer, "broker") and self._sizer.broker is None:
             self._sizer.set(self, self.broker)
         return self._sizer.getsizing(data, isbuy)
+
+    # ========== Iteration 52: Dynamic Data Lifecycle & Strict Ordering API ==========
+
+    @property
+    def run_id(self) -> str:
+        """Return the current backtest run_id when running under dynamic/archive mode."""
+        own_id = self.__dict__.get("_run_id")
+        if isinstance(own_id, str) and own_id:
+            return own_id
+        cerebro_id = getattr(self.cerebro, "_last_run_id", None)
+        return cerebro_id if isinstance(cerebro_id, str) else ""
+
+    @property
+    def active_datas(self) -> tuple:
+        """Return immutable sorted tuple of ACTIVE dynamic Data feeds eligible for new entries."""
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is not None:
+            return engine.get_active_datas()
+        return self.__dict__.get("_active_dynamic_datas", ())
+
+    def build_dynamic_indicators(self, data):
+        """Build per-instrument Indicators inside DynamicIndicatorScope upon activation."""
+        _ = data
+        return {}
+
+    def notify_data_state(self, event) -> None:
+        """Receive immutable DataLifecycleEvent transitions for managed dynamic instruments."""
+        _ = event
+
+    def get_dynamic_indicators(self, instrument_id: str):
+        """Return the indicator container built by build_dynamic_indicators for instrument_id."""
+        from .data_lifecycle.errors import UnknownInstrumentError
+
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            raise UnknownInstrumentError(str(instrument_id))
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            raise UnknownInstrumentError(instrument_id)
+        return engine.get_dynamic_indicators(instrument_id)
+
+    def get_dynamic_data_status(self, instrument_id: str):
+        """Return the strategy-visible InstrumentStatus at current time t (known_at <= t)."""
+        from .data_lifecycle.types import InstrumentStatus
+
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            return InstrumentStatus.UNKNOWN
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            return InstrumentStatus.UNKNOWN
+        return engine.get_strategy_visible_status(instrument_id)
+
+    def get_active_data(self, instrument_id: str):
+        """Read-only probe returning DataBase only when instrument_id is ACTIVE (else None).
+
+        WARNING: Do NOT pass the return value directly to ``self.buy(data=...)`` because
+        ``None`` defaults to ``self.datas[0]``. Use :meth:`require_active_data` or
+        :meth:`buy_instrument` / :meth:`sell_instrument` / :meth:`close_instrument`.
+        """
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            return None
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            return None
+        return engine.get_active_data(instrument_id)
+
+    def require_active_data(self, instrument_id: str):
+        """Return ACTIVE DataBase for instrument_id or raise InactiveInstrumentError."""
+        from .data_lifecycle.errors import InactiveInstrumentError
+        from .data_lifecycle.types import InstrumentStatus
+
+        status = self.get_dynamic_data_status(instrument_id)
+        if status == InstrumentStatus.ACTIVE:
+            data = self.get_active_data(instrument_id)
+            if data is not None:
+                return data
+        raise InactiveInstrumentError(str(instrument_id), status.value)
+
+    def select_active_data(
+        self,
+        *,
+        asset_class=None,
+        underlying=None,
+        expiry_ym=None,
+        option_type=None,
+        strike_min=None,
+        strike_max=None,
+    ) -> tuple:
+        """Query ordered ACTIVE dynamic Data feeds without scanning the full catalog or I/O."""
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            return ()
+        return engine.select_active_data(
+            asset_class=asset_class,
+            underlying=underlying,
+            expiry_ym=expiry_ym,
+            option_type=option_type,
+            strike_min=strike_min,
+            strike_max=strike_max,
+        )
+
+    def buy_instrument(self, instrument_id: str, size=None, **kwargs) -> Optional[Order]:
+        """Submit a buy order strictly targeting managed dynamic instrument_id (never Data0)."""
+        from .data_lifecycle.errors import UnknownInstrumentError
+
+        if "data" in kwargs:
+            raise TypeError("buy_instrument() does not accept a 'data' keyword argument")
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            raise UnknownInstrumentError(str(instrument_id))
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            raise UnknownInstrumentError(instrument_id)
+        return engine.submit_strategy_instrument_order(
+            self, "buy", instrument_id, size=size, **kwargs
+        )
+
+    def sell_instrument(self, instrument_id: str, size=None, **kwargs) -> Optional[Order]:
+        """Submit a sell order strictly targeting managed dynamic instrument_id (never Data0)."""
+        from .data_lifecycle.errors import UnknownInstrumentError
+
+        if "data" in kwargs:
+            raise TypeError("sell_instrument() does not accept a 'data' keyword argument")
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            raise UnknownInstrumentError(str(instrument_id))
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            raise UnknownInstrumentError(instrument_id)
+        return engine.submit_strategy_instrument_order(
+            self, "sell", instrument_id, size=size, **kwargs
+        )
+
+    def close_instrument(self, instrument_id: str, size=None, **kwargs) -> Optional[Order]:
+        """Submit a close order strictly targeting managed dynamic instrument_id (never Data0)."""
+        from .data_lifecycle.errors import UnknownInstrumentError
+
+        if "data" in kwargs:
+            raise TypeError("close_instrument() does not accept a 'data' keyword argument")
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            raise UnknownInstrumentError(str(instrument_id))
+        engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        if engine is None:
+            raise UnknownInstrumentError(instrument_id)
+        return engine.submit_strategy_instrument_order(
+            self, "close", instrument_id, size=size, **kwargs
+        )
 
 
 # Keep the framework implementation identity separate from the mutable class

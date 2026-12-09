@@ -74,6 +74,16 @@ def bind_account_book(strategy, view, *, require_empty=False, owner=None):
     A claimed binding may not be replaced by another owner.  ``require_empty``
     also refuses an existing borrowed view.
     """
+    cerebro = getattr(strategy, "cerebro", None)
+    if cerebro is not None and (
+        getattr(cerebro, "_dynamic_universe_config", None) is not None
+        or getattr(cerebro, "_history_policy", None) is not None
+    ):
+        from .data_lifecycle.errors import DynamicModeConfigurationError
+
+        raise DynamicModeConfigurationError(
+            "account_book is not supported when dynamic universe or history archive policy is configured"
+        )
     with FINANCIAL_SCOPE_LOCK:
         namespace = object.__getattribute__(strategy, "__dict__")
         current = namespace.get("account_book")

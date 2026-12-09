@@ -533,6 +533,11 @@ class Cerebro(
         self._pretimers = []  # Pre-run timers
         self._ohistory = []  # Order history
         self._fhistory = None  # Fund history
+        self._history_policy = None
+        self._dynamic_universe_config = None
+        self._last_run_id = None
+        self._active_history_writer = None
+        self._active_dynamic_engine = None
 
         # Override parameters from kwargs
         pkeys = self.params._getkeys()
@@ -748,6 +753,8 @@ class Cerebro(
         rv.pop("_external_channel_token", None)
         rv.pop("_external_channel_runstrats", None)
         rv.pop("_external_channel_closing", None)
+        rv.pop("_active_history_writer", None)
+        rv.pop("_active_dynamic_engine", None)
         # Iteration 29: propagate only opt-in configuration, never handlers.
         logging_config = _get_logging_config_snapshot()
         if logging_config is not None:
@@ -771,6 +778,8 @@ class Cerebro(
         self._external_channel_token = None
         self._external_channel_runstrats = None
         self._external_channel_closing = False
+        self._active_history_writer = None
+        self._active_dynamic_engine = None
         _restore_logging_config(logging_config)
 
     # Core method for backtesting. Any passed kwargs affect cerebro standard parameters.
@@ -864,6 +873,9 @@ class Cerebro(
                 "ITER75_CHANNEL_RUN_ENTRY_REMOVED: use Store/Feed/Broker with "
                 "ordinary Cerebro.run() instead of run(channel=...)"
             )
+
+        if self._history_policy is not None or self._dynamic_universe_config is not None:
+            return self._run_with_dynamic_or_history_preflight(kwargs)
 
         # If no data, return empty list immediately
         if not self.datas:

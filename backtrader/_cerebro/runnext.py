@@ -659,6 +659,8 @@ class RunNextMixin:
             data0_direct_load = None
             if (
                 not live_bar_cohort
+                and getattr(self, "_dynamic_universe_config", None) is None
+                and getattr(self, "_history_policy", None) is None
                 and single_data
                 and not has_qcheck
                 and single_default_haslivedata

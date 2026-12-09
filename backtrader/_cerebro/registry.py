@@ -603,3 +603,77 @@ class RegistryMixin:
             if t.params.strats:
                 for strat in runstrats:
                     strat.notify_timer(t, t.lastwhen, *t.args, **timer_kwargs)
+
+    def configure_history_policy(self, policy):
+        """Configure bounded SQLite WAL order/fill/trade history archiving (Iteration 52)."""
+        from ..history_archive.types import HistoryPolicy
+
+        if self._run_active:
+            raise RuntimeError("cannot configure history policy during an active run")
+        if not isinstance(policy, HistoryPolicy):
+            raise TypeError("policy must be a HistoryPolicy instance")
+        self._history_policy = policy
+        return policy
+
+    def add_dynamic_universe(
+        self,
+        *,
+        catalog,
+        feed_factory,
+        retirement_policy=None,
+        fixed_window_budget: int = 64,
+        settlement_events=(),
+    ):
+        """Configure event-driven dynamic Data lifecycle management (Iteration 52)."""
+        from ..data_lifecycle.preflight import DynamicUniverseConfig
+        from ..data_lifecycle.types import RetirementPolicy
+
+        if self._run_active:
+            raise RuntimeError("cannot configure dynamic universe during an active run")
+        effective_retirement = (
+            RetirementPolicy() if retirement_policy is None else retirement_policy
+        )
+        cfg = DynamicUniverseConfig(
+            catalog=catalog,
+            feed_factory=feed_factory,
+            retirement_policy=effective_retirement,
+            fixed_window_budget=fixed_window_budget,
+            settlement_events=settlement_events,
+        )
+        self._dynamic_universe_config = cfg
+        return cfg
+
+    @property
+    def last_run_id(self):
+        """Return the unique run_id of the most recent dynamic/archive run, or None."""
+        return getattr(self, "_last_run_id", None)
+
+    def get_history_reader(self, run_id=None):
+        """Open a read-only HistoryReader bound to the configured history archive DB."""
+        from ..data_lifecycle.errors import DynamicModeConfigurationError
+        from ..history_archive.errors import HistoryArchiveError
+
+        policy = getattr(self, "_history_policy", None)
+        if policy is None:
+            raise DynamicModeConfigurationError(
+                "configure_history_policy() has not been configured on this Cerebro"
+            )
+        target_run_id = run_id if run_id is not None else getattr(self, "_last_run_id", None)
+        if not target_run_id:
+            raise HistoryArchiveError(
+                "No run_id is available yet; pass run_id explicitly or execute cerebro.run() first"
+            )
+        writer = getattr(self, "_active_history_writer", None)
+        if writer is not None:
+            flush_fn = getattr(writer, "flush_for_inproc_reader", None)
+            if callable(flush_fn):
+                flush_fn()
+        from ..history_archive.reader import HistoryReader
+
+        role = "inproc_reader" if writer is not None and not writer.closed else "standalone_reader"
+        return HistoryReader(
+            policy.db_path,
+            run_id=target_run_id,
+            policy=policy,
+            role=role,
+        )

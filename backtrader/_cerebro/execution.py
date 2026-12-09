@@ -780,3 +780,59 @@ class ExecutionMixin:
     def _disable_runonce(self):
         """API for lineiterators to disable runonce (see HeikinAshi)"""
         self._dorunonce = False
+
+    def _run_with_dynamic_or_history_preflight(self, kwargs):
+        """Execute Cerebro.run() under Iteration 52 effective-mode preflight and param isolation."""
+        import uuid
+
+        from .. import indicator, linebuffer
+        from ..data_lifecycle.preflight import (
+            merge_and_snapshot_run_kwargs,
+            restore_run_kwargs_snapshot,
+            validate_effective_run_config,
+        )
+        from ..strategy import Strategy
+
+        param_snapshot = merge_and_snapshot_run_kwargs(self, kwargs)
+        try:
+            validate_effective_run_config(self)
+            with self._runstop_lock:
+                if self._public_stop_requested:
+                    return []
+
+            run_id = uuid.uuid4().hex
+            self._last_run_id = run_id
+
+            linebuffer.LineActions.cleancache()
+            indicator.Indicator.cleancache()
+            linebuffer.LineActions.usecache(self.p.objcache)
+            indicator.Indicator.usecache(self.p.objcache)
+
+            self._resolve_run_flags()
+            runstrats_list: List[Any] = []
+            self.runstrats = runstrats_list
+            added_default_strategy = False
+            if not self.strats:
+                self.addstrategy(Strategy)
+                added_default_strategy = True
+
+            try:
+                iterstrats = itertools.product(*self.strats)
+                for iterstrat in iterstrats:
+                    with self._runstop_lock:
+                        stopped = self._event_stop and (
+                            bool(self.runstrats) or self._public_stop_requested
+                        )
+                    if stopped:
+                        break
+                    runstrat = self.runstrategies(iterstrat)
+                    for strat in runstrat:
+                        if not getattr(strat, "_run_id", None):
+                            strat._run_id = run_id
+                    self.runstrats.append(runstrat)
+                return self.runstrats[0] if self.runstrats else []
+            finally:
+                if added_default_strategy:
+                    self.strats.clear()
+        finally:
+            restore_run_kwargs_snapshot(self, param_snapshot)
