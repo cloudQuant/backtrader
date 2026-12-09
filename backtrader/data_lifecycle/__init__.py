@@ -2,6 +2,27 @@
 
 from __future__ import annotations
 
+from .catalog import (
+    EVENT_KIND_ACTIVATE,
+    EVENT_KIND_AMEND_EFFECTIVE,
+    EVENT_KIND_LAST_TRADE,
+    EVENT_KIND_ORDER_CUTOFF,
+    ActiveInstrumentIndex,
+    CatalogEventCursor,
+    CatalogLifecycleEvent,
+    InstrumentCatalog,
+    SessionTradingDayResolver,
+)
+from .dataset_gen import (
+    GeneratedDatasetBundle,
+    generate_b0_smoke_dataset,
+    generate_b1_catalog_scaling_dataset,
+    generate_b2_ten_year_daily_dataset,
+    generate_b3_minute_stress_dataset,
+    generate_single_feed_order_stress_dataset,
+    generate_weekday_sessions,
+    write_constant_streaming_csv,
+)
 from .errors import (
     ArchivedDataAccessError,
     CrossDynamicDependencyError,
@@ -17,6 +38,15 @@ from .errors import (
     SettlementError,
     UnknownInstrumentError,
     UnsupportedAnalyzerError,
+)
+from .feeds import (
+    FeedReadMetrics,
+    ParsedBarRow,
+    ShardHandlePool,
+    StreamingCSVFeedFactory,
+    StreamingShardByteRangeCSVData,
+    StreamingSingleFileCSVData,
+    compute_file_sha256,
 )
 from .option_comminfo import BacktestOptionCommInfo
 from .preflight import (
@@ -46,11 +76,14 @@ from .types import (
 )
 
 __all__ = [
+    "ActiveInstrumentIndex",
     "ArchivedDataAccessError",
     "AssetClass",
     "BENCHMARK_PROFILE_BUDGETS",
     "BacktestOptionCommInfo",
     "BenchmarkProfileBudget",
+    "CatalogEventCursor",
+    "CatalogLifecycleEvent",
     "CrossDynamicDependencyError",
     "CrossTradeIdConflictError",
     "DataLifecycleEvent",
@@ -58,28 +91,49 @@ __all__ = [
     "DynamicDataLifecycleError",
     "DynamicModeConfigurationError",
     "DynamicUniverseConfig",
+    "EVENT_KIND_ACTIVATE",
+    "EVENT_KIND_AMEND_EFFECTIVE",
+    "EVENT_KIND_LAST_TRADE",
+    "EVENT_KIND_ORDER_CUTOFF",
+    "FeedReadMetrics",
     "FixedWindowBudgetExceededError",
+    "GeneratedDatasetBundle",
     "InactiveInstrumentError",
+    "InstrumentCatalog",
     "InstrumentMetadata",
     "InstrumentStatus",
     "MasterClockCoverageError",
     "MissingMasterClockError",
     "OptionCalibrationSnapshot",
     "OptionType",
+    "ParsedBarRow",
     "PendingDrainLimitExceededError",
     "RetirementPolicy",
     "SettlementError",
     "SettlementEvent",
     "SettlementOutcome",
+    "SessionTradingDayResolver",
+    "ShardHandlePool",
     "SourceLayout",
     "SourceLocator",
+    "StreamingCSVFeedFactory",
+    "StreamingShardByteRangeCSVData",
+    "StreamingSingleFileCSVData",
     "TermsAmendment",
     "UnknownInstrumentError",
     "UnsupportedAnalyzerError",
     "coerce_optional_timestamp_num",
     "coerce_timestamp_num",
+    "compute_file_sha256",
     "compute_option_calibration_reference",
+    "generate_b0_smoke_dataset",
+    "generate_b1_catalog_scaling_dataset",
+    "generate_b2_ten_year_daily_dataset",
+    "generate_b3_minute_stress_dataset",
+    "generate_single_feed_order_stress_dataset",
+    "generate_weekday_sessions",
     "merge_and_snapshot_run_kwargs",
     "restore_run_kwargs_snapshot",
     "validate_effective_run_config",
+    "write_constant_streaming_csv",
 ]
