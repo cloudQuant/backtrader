@@ -81,7 +81,7 @@ class PresentationMixin:
             getattr(self, "_dynamic_universe_config", None) is not None
             or getattr(self, "_history_policy", None) is not None
         ):
-            from ..data_lifecycle.errors import DynamicModeConfigurationError
+            from ..errors import DynamicModeConfigurationError
 
             raise DynamicModeConfigurationError(
                 "cerebro.plot() is not supported when dynamic universe or history archive policy is configured"

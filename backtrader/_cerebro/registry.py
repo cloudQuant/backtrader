@@ -625,8 +625,8 @@ class RegistryMixin:
         settlement_events=(),
     ):
         """Configure event-driven dynamic Data lifecycle management (Iteration 52)."""
-        from ..data_lifecycle.preflight import DynamicUniverseConfig
-        from ..data_lifecycle.types import RetirementPolicy
+        from ..feeds.dynamic_types import RetirementPolicy
+        from .dynamic_preflight import DynamicUniverseConfig
 
         if self._run_active:
             raise RuntimeError("cannot configure dynamic universe during an active run")
@@ -650,7 +650,7 @@ class RegistryMixin:
 
     def get_history_reader(self, run_id=None):
         """Open a read-only HistoryReader bound to the configured history archive DB."""
-        from ..data_lifecycle.errors import DynamicModeConfigurationError
+        from ..errors import DynamicModeConfigurationError
         from ..history_archive.errors import HistoryArchiveError
 
         policy = getattr(self, "_history_policy", None)

@@ -446,6 +446,11 @@ class RunNextMixin:
         4. **Strategy dispatch**: timers fired, broker notified, strategies
            receive ``_next()`` / ``_next_open()``.
         """
+        if getattr(self, "_dynamic_universe_config", None) is not None:
+            from .dynamic_run import run_dynamic_universe_loop
+
+            run_dynamic_universe_loop(self, runstrats)
+            return
         cohort_waker = None
         cohort_waker_bindings = []
         winddown_armed = False

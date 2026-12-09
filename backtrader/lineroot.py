@@ -31,6 +31,11 @@ from .utils.py3 import range
 
 logger = get_logger(__name__)
 
+# Zero-overhead fast-path toggle: False during static runs and all bar-by-bar execution;
+# True strictly inside DynamicIndicatorScope.build_context() when building a dynamic subgraph.
+_DYNAMIC_BUILD_ACTIVE = False
+_DYNAMIC_OPERAND_WRAPPER = None
+
 
 class LineRootMixin:
     """Mixin to provide LineRoot functionality without metaclass"""
@@ -86,6 +91,15 @@ class LineRoot(LineRootMixin, metabase.BaseMixin):
 
     # Decide which operation algorithm to call based on line operation state
     def _operation(self, other, operation, r=False, intify=False):
+        if _DYNAMIC_BUILD_ACTIVE:
+            wrapper = _DYNAMIC_OPERAND_WRAPPER
+            if wrapper is not None:
+                lhs = wrapper(self)
+                rhs = wrapper(other)
+                if lhs is not self:
+                    return lhs._operation_stage1(rhs, operation, r=r, intify=intify)
+                other = rhs
+            return self._operation_stage1(other, operation, r=r, intify=intify)
         if self._opstage == 1:
             return self._operation_stage1(other, operation, r=r, intify=intify)
 
@@ -93,6 +107,13 @@ class LineRoot(LineRootMixin, metabase.BaseMixin):
 
     # Self operation
     def _operationown(self, operation):
+        if _DYNAMIC_BUILD_ACTIVE:
+            wrapper = _DYNAMIC_OPERAND_WRAPPER
+            if wrapper is not None:
+                lhs = wrapper(self)
+                if lhs is not self:
+                    return lhs._operationown_stage1(operation)
+            return self._operationown_stage1(operation)
         if self._opstage == 1:
             return self._operationown_stage1(operation)
 

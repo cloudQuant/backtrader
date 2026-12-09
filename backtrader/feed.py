@@ -30,6 +30,8 @@ import os.path
 
 from . import dataseries, metabase
 from .dataseries import SimpleFilterWrapper, TimeFrame
+from .errors import ArchivedDataAccessError
+from .linebuffer import LineBuffer
 from .resamplerfilter import Replayer, Resampler
 from .tradingcal import PandasMarketCalendar
 from .utils import date2num, num2date, time2num, tzparse
@@ -41,6 +43,135 @@ logger = get_logger(__name__)
 
 _INF = float("inf")
 _NEG_INF = float("-inf")
+
+_PRESERVED_IDENTITY_ATTRS = frozenset(
+    {
+        "instrument_id",
+        "_name",
+        "_id",
+        "asset_class",
+        "archived_at",
+        "archived_reason",
+        "_is_managed_dynamic_data",
+        "_is_archived_dynamic_data",
+        "lines",
+        "p",
+        "params",
+        "_params_instance",
+    }
+)
+
+
+class _ArchivedLineSentinel:
+    """Zero-buffer read-only line sentinel raising ArchivedDataAccessError on market access."""
+
+    __slots__ = ("_instrument_id", "_line_name")
+
+    def __init__(self, instrument_id: str, line_name: str = "line") -> None:
+        self._instrument_id = instrument_id
+        self._line_name = line_name
+
+    def _raise_archived(self):
+        raise ArchivedDataAccessError(self._instrument_id)
+
+    def __getitem__(self, ago):
+        _ = ago
+        return self._raise_archived()
+
+    def __setitem__(self, ago, value) -> None:
+        _ = (ago, value)
+        self._raise_archived()
+
+    def __call__(self, *args, **kwargs):
+        _ = (args, kwargs)
+        return self._raise_archived()
+
+    def get(self, *args, **kwargs):
+        """Reject slice reads on archived data."""
+        _ = (args, kwargs)
+        return self._raise_archived()
+
+    @property
+    def array(self):
+        """Reject raw buffer reads on archived data."""
+        return self._raise_archived()
+
+    def datetime(self, *args, **kwargs):
+        """Reject datetime conversion on archived data."""
+        _ = (args, kwargs)
+        return self._raise_archived()
+
+    def date(self, *args, **kwargs):
+        """Reject date conversion on archived data."""
+        _ = (args, kwargs)
+        return self._raise_archived()
+
+    def time(self, *args, **kwargs):
+        """Reject time conversion on archived data."""
+        _ = (args, kwargs)
+        return self._raise_archived()
+
+    def __len__(self) -> int:
+        return 0
+
+    def buflen(self) -> int:
+        """Zero retained buffer length after archival sealing."""
+        return 0
+
+
+class _ArchivedLinesSentinel:
+    """Zero-buffer Lines replacement installed onto an ARCHIVED dynamic Data shell."""
+
+    __slots__ = ("_instrument_id", "_line_sentinel")
+
+    def __init__(self, instrument_id: str) -> None:
+        self._instrument_id = instrument_id
+        self._line_sentinel = _ArchivedLineSentinel(instrument_id)
+
+    def __bool__(self) -> bool:
+        return False
+
+    def __len__(self) -> int:
+        return 0
+
+    def size(self) -> int:
+        """Zero active lines on archived shell."""
+        return 0
+
+    def fullsize(self) -> int:
+        """Zero full lines on archived shell."""
+        return 0
+
+    def itersize(self):
+        """Return empty iterator."""
+        return iter(())
+
+    def __iter__(self):
+        return iter(())
+
+    def __getitem__(self, idx) -> _ArchivedLineSentinel:
+        _ = idx
+        return self._line_sentinel
+
+    def __getattr__(self, name: str):
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return _ArchivedLineSentinel(self._instrument_id, name)
+
+
+def _contains_linebuffer_ref(value, _depth: int = 0) -> bool:
+    if isinstance(value, LineBuffer):
+        return True
+    if _depth >= 3:
+        return False
+    if isinstance(value, (list, tuple, set)):
+        return any(_contains_linebuffer_ref(item, _depth + 1) for item in value)
+    if isinstance(value, dict):
+        return any(
+            _contains_linebuffer_ref(k, _depth + 1) or _contains_linebuffer_ref(v, _depth + 1)
+            for k, v in value.items()
+        )
+    return False
 
 
 # Refactor: Remove metaclass, use normal class and initialization method
@@ -287,6 +418,11 @@ class AbstractDataBase(dataseries.OHLCDateTime):
 
     # Whether started
     _started = False
+
+    # Dynamic lifecycle defaults on all Data feeds
+    has_fresh_bar_at_step = True
+    _is_managed_dynamic_data = False
+    _is_archived_dynamic_data = False
 
     def _start_finish(self):
         # A live feed (for example) may have learnt something about the
@@ -1153,6 +1289,119 @@ class AbstractDataBase(dataseries.OHLCDateTime):
         """
         self.addfilter(Replayer, **kwargs)
 
+    def is_archived(self) -> bool:
+        """Return True if this Data feed has been sealed into an ARCHIVED shell."""
+        return bool(getattr(self, "_is_archived_dynamic_data", False))
+
+    def peek_next_dt(self):
+        """Return next unconsumed bar ordinal timestamp without advancing QBuffer cursors."""
+        if self.is_archived():
+            return None
+        snapshots = [
+            (line, tuple(line.array), int(line._idx), int(line.lencount)) for line in self.lines
+        ]
+        loaded = bool(self.load())
+        if not loaded:
+            loaded = bool(self._last())
+        if not loaded:
+            return None
+        bar_vals = [line[0] for line in self.itersize()]
+        dt_f = float(self.lines.datetime[0])
+        for line, saved_arr, saved_idx, saved_len in snapshots:
+            line.array.clear()
+            line.array.extend(saved_arr)
+            line._idx = saved_idx
+            line.lencount = saved_len
+        self._barstash.appendleft(bar_vals)
+        return dt_f
+
+    def _release_subclass_buffers(self) -> None:
+        """Hook for subclasses to release owned file handles, byte buffers, or DataFrames."""
+        d_dict = self.__dict__
+        for queue_attr in ("_barstack", "_barstash", "notifs"):
+            q = d_dict.get(queue_attr)
+            if q is not None and callable(getattr(q, "clear", None)):
+                q.clear()
+        resume_map = d_dict.get("_barstack_resume")
+        if isinstance(resume_map, dict):
+            resume_map.clear()
+        line_buf = d_dict.get("_line_buf")
+        if isinstance(line_buf, bytearray):
+            line_buf.clear()
+
+    def _seal_archived(self, *, archived_at: float, reason: str) -> None:
+        """Execute Tier-1 in-place archival sealing on a managed dynamic Data feed (§6.3)."""
+        inst_id = str(getattr(self, "instrument_id", "") or getattr(self, "_name", "UNKNOWN"))
+        asset_cls = str(getattr(self, "asset_class", ""))
+        data_name = str(getattr(self, "_name", inst_id))
+        data_id = getattr(self, "_id", None)
+
+        self.stop()
+        self._release_subclass_buffers()
+
+        d_dict = self.__dict__
+        explicit_drop_keys = {
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume",
+            "openinterest",
+            "datetime",
+            "_tick_line_cache",
+            "_tick_last_line",
+            "_tick_cache",
+            "_tick_alias0",
+            "tick_last",
+            "tick_open",
+            "tick_high",
+            "tick_low",
+            "tick_close",
+            "tick_volume",
+            "tick_openinterest",
+            "_line0_cache",
+            "_datetime_line",
+            "_load_forward_lines",
+            "_cached_first_line",
+            "_calendar",
+            "_filters",
+            "_ffilters",
+            "_store",
+            "_feed",
+            "_env",
+            "_peeked_bar",
+            "_pool",
+            "_dynamic_scope",
+        }
+        for key in list(d_dict.keys()):
+            if key in _PRESERVED_IDENTITY_ATTRS:
+                continue
+            if (
+                key in explicit_drop_keys
+                or key.startswith("tick_")
+                or key.startswith("data0")
+                or _contains_linebuffer_ref(d_dict[key])
+            ):
+                d_dict.pop(key, None)
+
+        object.__setattr__(self, "lines", _ArchivedLinesSentinel(inst_id))
+        object.__setattr__(self, "instrument_id", inst_id)
+        object.__setattr__(self, "_name", data_name)
+        if data_id is not None:
+            object.__setattr__(self, "_id", data_id)
+        object.__setattr__(self, "asset_class", asset_cls)
+        object.__setattr__(self, "archived_at", float(archived_at))
+        object.__setattr__(self, "archived_reason", str(reason))
+        object.__setattr__(self, "has_fresh_bar_at_step", False)
+        object.__setattr__(self, "_is_managed_dynamic_data", True)
+        object.__setattr__(self, "_is_archived_dynamic_data", True)
+
+        leaked_keys = [k for k, v in self.__dict__.items() if _contains_linebuffer_ref(v)]
+        if leaked_keys:
+            raise AssertionError(
+                f"_seal_archived({inst_id!r}) left LineBuffer references in keys: {leaked_keys}"
+            )
+
     @classmethod
     def _gettuple(cls):
         """For compatibility, provide _gettuple method"""
@@ -1408,6 +1657,15 @@ class CSVDataBase(DataBase):
         line = line.rstrip("\n")
         linetokens = line.split(self.separator)
         return self._loadline(linetokens)
+
+    def _release_subclass_buffers(self) -> None:
+        super()._release_subclass_buffers()
+        if self.f is not None and callable(getattr(self.f, "close", None)):
+            try:
+                self.f.close()
+            except OSError:
+                pass
+        self.f = None
 
     # Get next line of data
     def _getnextline(self):

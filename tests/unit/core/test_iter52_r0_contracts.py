@@ -14,22 +14,24 @@ import pytest
 
 import backtrader as bt
 from backtrader.account_book import bind_account_book
-from backtrader.data_lifecycle import (
-    BENCHMARK_PROFILE_BUDGETS,
-    AssetClass,
-    BacktestOptionCommInfo,
+from backtrader.commissions import BacktestOptionCommInfo
+from backtrader.errors import (
     DynamicModeConfigurationError,
     InactiveInstrumentError,
+    MissingMasterClockError,
+    UnknownInstrumentError,
+    UnsupportedAnalyzerError,
+)
+from backtrader.feeds import (
+    BENCHMARK_PROFILE_BUDGETS,
+    AssetClass,
     InstrumentMetadata,
     InstrumentStatus,
-    MissingMasterClockError,
     OptionType,
     RetirementPolicy,
     SettlementEvent,
     SourceLayout,
     SourceLocator,
-    UnknownInstrumentError,
-    UnsupportedAnalyzerError,
     compute_option_calibration_reference,
 )
 from backtrader.history_archive import (

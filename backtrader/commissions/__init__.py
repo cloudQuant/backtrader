@@ -13,15 +13,17 @@ Classes:
     CommInfoStocks: Stock commission scheme.
     CommInfoStocksPerc: Stocks with percentage commission.
     CommInfoStocksFixed: Stocks with fixed commission.
+    BacktestOptionCommInfo: Cash-settled option commission & seller margin model.
 
 Example:
     Setting commission scheme:
     >>> cerebro = bt.Cerebro()
     >>> comminfo = bt.commissions.CommInfoStocks(commission=0.001)
-    >>> cerebro.broker.addcommissioninfo(cominfo)
+    >>> cerebro.broker.addcommissioninfo(comminfo)
 """
 
 from ..comminfo import CommInfoBase
+from .backtest_option import BacktestOptionCommInfo
 from .option_premium import OptionAccountingError, OptionPremiumCommInfo
 
 
@@ -90,6 +92,7 @@ __all__ = [
     "CommInfoStocks",
     "CommInfoStocksPerc",
     "CommInfoStocksFixed",
+    "BacktestOptionCommInfo",
     "OptionPremiumCommInfo",
     "OptionAccountingError",
 ]

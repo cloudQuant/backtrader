@@ -2019,7 +2019,7 @@ class Strategy(StrategyBase):
             getattr(self.cerebro, "_dynamic_universe_config", None) is not None
             or getattr(self.cerebro, "_history_policy", None) is not None
         ):
-            from .data_lifecycle.errors import DynamicModeConfigurationError
+            from .errors import DynamicModeConfigurationError
 
             raise DynamicModeConfigurationError(
                 "account_book is not supported when dynamic universe or history archive policy is configured"
@@ -3474,11 +3474,14 @@ class Strategy(StrategyBase):
                 and type(self).notify_fund is Strategy.notify_fund
             )
 
+        dynamic_engine = getattr(self.cerebro, "_active_dynamic_engine", None)
+        has_dyn_events = dynamic_engine is not None and dynamic_engine.has_pending_data_events()
         if (
             not quicknotify_enabled
             and not qorders
             and not procorders
             and not proctrades
+            and not has_dyn_events
             and not all_analyzers
             and notify_cashvalue_default
             and notify_fund_default
@@ -3508,6 +3511,8 @@ class Strategy(StrategyBase):
             self._notify_trade_to_observers(
                 _trade_notification_copy(trade) if unknown_economics else trade
             )
+        if dynamic_engine is not None:
+            dynamic_engine.deliver_pending_data_events(self)
         # If qorders is not empty, return after processing orders
         if qorders:
             return  # cash is notified regularly
@@ -5050,7 +5055,7 @@ class Strategy(StrategyBase):
 
     def get_dynamic_indicators(self, instrument_id: str):
         """Return the indicator container built by build_dynamic_indicators for instrument_id."""
-        from .data_lifecycle.errors import UnknownInstrumentError
+        from .errors import UnknownInstrumentError
 
         if not isinstance(instrument_id, str) or not instrument_id.strip():
             raise UnknownInstrumentError(str(instrument_id))
@@ -5061,7 +5066,7 @@ class Strategy(StrategyBase):
 
     def get_dynamic_data_status(self, instrument_id: str):
         """Return the strategy-visible InstrumentStatus at current time t (known_at <= t)."""
-        from .data_lifecycle.types import InstrumentStatus
+        from .feeds.dynamic_types import InstrumentStatus
 
         if not isinstance(instrument_id, str) or not instrument_id.strip():
             return InstrumentStatus.UNKNOWN
@@ -5086,8 +5091,8 @@ class Strategy(StrategyBase):
 
     def require_active_data(self, instrument_id: str):
         """Return ACTIVE DataBase for instrument_id or raise InactiveInstrumentError."""
-        from .data_lifecycle.errors import InactiveInstrumentError
-        from .data_lifecycle.types import InstrumentStatus
+        from .errors import InactiveInstrumentError
+        from .feeds.dynamic_types import InstrumentStatus
 
         status = self.get_dynamic_data_status(instrument_id)
         if status == InstrumentStatus.ACTIVE:
@@ -5121,7 +5126,7 @@ class Strategy(StrategyBase):
 
     def buy_instrument(self, instrument_id: str, size=None, **kwargs) -> Optional[Order]:
         """Submit a buy order strictly targeting managed dynamic instrument_id (never Data0)."""
-        from .data_lifecycle.errors import UnknownInstrumentError
+        from .errors import UnknownInstrumentError
 
         if "data" in kwargs:
             raise TypeError("buy_instrument() does not accept a 'data' keyword argument")
@@ -5136,7 +5141,7 @@ class Strategy(StrategyBase):
 
     def sell_instrument(self, instrument_id: str, size=None, **kwargs) -> Optional[Order]:
         """Submit a sell order strictly targeting managed dynamic instrument_id (never Data0)."""
-        from .data_lifecycle.errors import UnknownInstrumentError
+        from .errors import UnknownInstrumentError
 
         if "data" in kwargs:
             raise TypeError("sell_instrument() does not accept a 'data' keyword argument")
@@ -5151,7 +5156,7 @@ class Strategy(StrategyBase):
 
     def close_instrument(self, instrument_id: str, size=None, **kwargs) -> Optional[Order]:
         """Submit a close order strictly targeting managed dynamic instrument_id (never Data0)."""
-        from .data_lifecycle.errors import UnknownInstrumentError
+        from .errors import UnknownInstrumentError
 
         if "data" in kwargs:
             raise TypeError("close_instrument() does not accept a 'data' keyword argument")

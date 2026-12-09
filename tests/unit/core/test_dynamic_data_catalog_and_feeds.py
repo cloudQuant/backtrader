@@ -12,14 +12,13 @@ from pathlib import Path
 
 import pytest
 
-from backtrader.data_lifecycle import (
+from backtrader.errors import DataSourceCorruptionError, DynamicDataLifecycleError
+from backtrader.feeds import (
     EVENT_KIND_ACTIVATE,
     EVENT_KIND_LAST_TRADE,
     EVENT_KIND_ORDER_CUTOFF,
     ActiveInstrumentIndex,
     AssetClass,
-    DataSourceCorruptionError,
-    DynamicDataLifecycleError,
     InstrumentCatalog,
     InstrumentMetadata,
     OptionType,
@@ -28,6 +27,8 @@ from backtrader.data_lifecycle import (
     SourceLocator,
     StreamingCSVFeedFactory,
     TermsAmendment,
+)
+from scripts.iteration52_dataset_gen import (
     generate_b0_smoke_dataset,
     generate_b2_ten_year_daily_dataset,
     generate_weekday_sessions,

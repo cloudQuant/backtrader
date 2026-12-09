@@ -209,8 +209,8 @@ def __getattr__(name):
         module = _import_module(".talib", __name__)
         globals()[name] = module
         return module
-    if name in {"data_lifecycle", "history_archive"}:
-        module = _import_module(f".{name}", __name__)
+    if name == "history_archive":
+        module = _import_module(".history_archive", __name__)
         globals()[name] = module
         return module
     if name == "ServiceReadProxy":
@@ -222,6 +222,4 @@ def __getattr__(name):
 
 def __dir__():
     """Include lazily provided public attributes in interactive discovery."""
-    return sorted(
-        set(globals()) | {"talib", "ServiceReadProxy", "data_lifecycle", "history_archive"}
-    )
+    return sorted(set(globals()) | {"talib", "ServiceReadProxy", "history_archive"})

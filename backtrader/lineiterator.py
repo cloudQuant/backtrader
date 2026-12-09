@@ -17,6 +17,7 @@ import collections
 import sys
 from numbers import Number
 
+from . import lineroot as _lineroot
 from . import metabase
 from .dataseries import DataSeries
 from .linebuffer import (
@@ -465,6 +466,10 @@ class LineIteratorMixin:
         Returns:
             tuple: (created_object, remaining_args, kwargs)
         """
+        if _lineroot._DYNAMIC_BUILD_ACTIVE and _lineroot._DYNAMIC_OPERAND_WRAPPER is not None:
+            wrapper = _lineroot._DYNAMIC_OPERAND_WRAPPER
+            args = tuple(wrapper(arg) for arg in args)
+
         # Process data arguments before creating instance
         mindatas = getattr(cls, "_mindatas", 1)
         lastarg = 0
@@ -1358,6 +1363,9 @@ class LineIterator(LineIteratorMixin, LineSeries):
             kwargs = self._init_kwargs
         if hasattr(self, "_init_args") and not args:
             args = self._init_args
+        if _lineroot._DYNAMIC_BUILD_ACTIVE and _lineroot._DYNAMIC_OPERAND_WRAPPER is not None:
+            wrapper = _lineroot._DYNAMIC_OPERAND_WRAPPER
+            args = tuple(wrapper(arg) for arg in args)
 
         # CRITICAL FIX: Initialize error tracking before anything else
         self._next_errors = []
@@ -2942,6 +2950,9 @@ class MultiCoupler(LineIterator):
             self.lines[i][0] = self.dvals[i]
 
 
+_MULTICOUPLER_CLASS_CACHE = {}
+
+
 def LinesCoupler(cdata, clock=None, **kwargs):
     """Create a coupler for line(s) to synchronize data from different sources.
 
@@ -2956,28 +2967,35 @@ def LinesCoupler(cdata, clock=None, **kwargs):
     Returns:
         SingleCoupler or MultiCoupler: A coupler instance for the data source.
     """
+    if _lineroot._DYNAMIC_BUILD_ACTIVE and _lineroot._DYNAMIC_OPERAND_WRAPPER is not None:
+        cdata = _lineroot._DYNAMIC_OPERAND_WRAPPER(cdata)
+
     # If single line, return SingleCoupler
     if isinstance(cdata, LineSingle):
         return SingleCoupler(cdata, clock)  # return for single line
 
-    # If not single line, proceed below
-    cdatacls = cdata.__class__  # Copy important structures before creation
-    try:
-        LinesCoupler.counter += 1  # counter for unique class name
-    except AttributeError:
-        LinesCoupler.counter = 0
-
-    # Prepare a MultiCoupler subclass
-    # Prepare MultiCoupler subclass and transfer cdatacls information to it
-    nclsname = str("LinesCoupler_%d" % LinesCoupler.counter)
-    ncls = type(nclsname, (MultiCoupler,), {})
-    thismod = sys.modules[LinesCoupler.__module__]
-    setattr(thismod, ncls.__name__, ncls)
-    # Replace lines etc. to get a sensible clone
-    ncls.lines = cdatacls.lines
-    ncls.params = cdatacls.params
-    ncls.plotinfo = cdatacls.plotinfo
-    ncls.plotlines = cdatacls.plotlines
+    # Reuse MultiCoupler subclass by line/param signature to prevent unbounded
+    # LinesCoupler_N class injection into sys.modules across 100k dynamic contracts.
+    schema_source = getattr(cdata, "_target_series", cdata)
+    cdatacls = schema_source.__class__
+    line_names = getattr(cdatacls.lines, "_getlines", lambda: ())()
+    extra_lines = getattr(cdatacls.lines, "_getlinesextra", lambda: 0)()
+    cache_key = (cdatacls, line_names, extra_lines, getattr(cdatacls, "params", None))
+    ncls = _MULTICOUPLER_CLASS_CACHE.get(cache_key)
+    if ncls is None:
+        try:
+            LinesCoupler.counter += 1
+        except AttributeError:
+            LinesCoupler.counter = 0
+        nclsname = str("LinesCoupler_%d" % LinesCoupler.counter)
+        ncls = type(nclsname, (MultiCoupler,), {})
+        thismod = sys.modules[LinesCoupler.__module__]
+        setattr(thismod, ncls.__name__, ncls)
+        ncls.lines = cdatacls.lines
+        ncls.params = cdatacls.params
+        ncls.plotinfo = cdatacls.plotinfo
+        ncls.plotlines = cdatacls.plotlines
+        _MULTICOUPLER_CLASS_CACHE[cache_key] = ncls
     # Instantiate the MultiCoupler subclass
     obj = ncls(cdata, **kwargs)  # instantiate
     # The clock is set here to avoid it being interpreted as a data by the

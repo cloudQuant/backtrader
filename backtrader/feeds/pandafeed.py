@@ -84,6 +84,23 @@ class PandasDirectData(DataBase):
         # reset the iterator on each start
         self._rows = self.p.dataname.itertuples()
 
+    def _release_subclass_buffers(self):
+        """Detach PandasDirectData iterator and DataFrame references upon archival."""
+        super()._release_subclass_buffers()
+        self._rows = None
+        inst_id = str(getattr(self, "instrument_id", "") or getattr(self, "_name", "UNKNOWN"))
+        if getattr(self, "p", None) is not None:
+            dataname_val = getattr(self.p, "dataname", None)
+            if dataname_val is not None and not isinstance(dataname_val, (str, bytes, int, float)):
+                try:
+                    setattr(self.p, "dataname", f"<archived:{inst_id}>")
+                except (AttributeError, TypeError):
+                    pass
+        if "_dataname" in self.__dict__ and not isinstance(
+            self.__dict__["_dataname"], (str, type(None))
+        ):
+            self.__dict__["_dataname"] = f"<archived:{inst_id}>"
+
     def _load(self):
         # Try to get next row, return False if error
         try:
@@ -365,6 +382,52 @@ class PandasData(DataBase):
         except Exception as e:
             logger.warning("Failed to pre-compute datetime numbers: %s", e)
             self._dt_dtnum = None
+
+    def peek_next_dt(self):
+        """Return next unconsumed row's ordinal timestamp without mutating QBuffers."""
+        if (
+            self._dt_dtnum is not None
+            and not self._filters
+            and not self._barstack
+            and not self._barstash
+            and not getattr(self, "_tzinput", None)
+        ):
+            eps = 1e-12
+            next_idx = (-1 if self._idx is None else int(self._idx)) + 1
+            fromdate = float(getattr(self, "fromdate", float("-inf")))
+            todate = float(getattr(self, "todate", float("inf")))
+            while next_idx < self._df_len:
+                cand = float(self._dt_dtnum[next_idx])
+                if cand < fromdate - eps:
+                    self._idx = next_idx
+                    next_idx += 1
+                    continue
+                if cand > todate + eps:
+                    return None
+                return cand
+            return None
+        return super().peek_next_dt()
+
+    def _release_subclass_buffers(self):
+        """Detach DataFrame, numpy buffers, and precomputed timestamps upon archival."""
+        super()._release_subclass_buffers()
+        self._df_values = None
+        self._dt_dtnum = None
+        self._colmapping = None
+        self._loaditems = None
+        self._df_len = 0
+        inst_id = str(getattr(self, "instrument_id", "") or getattr(self, "_name", "UNKNOWN"))
+        if getattr(self, "p", None) is not None:
+            dataname_val = getattr(self.p, "dataname", None)
+            if dataname_val is not None and not isinstance(dataname_val, (str, bytes, int, float)):
+                try:
+                    setattr(self.p, "dataname", f"<archived:{inst_id}>")
+                except (AttributeError, TypeError):
+                    pass
+        if "_dataname" in self.__dict__ and not isinstance(
+            self.__dict__["_dataname"], (str, type(None))
+        ):
+            self.__dict__["_dataname"] = f"<archived:{inst_id}>"
 
     def _load(self):
         # Load one row at a time, _idx increments by 1 each time

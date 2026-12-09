@@ -11,15 +11,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from .catalog import InstrumentCatalog
-from .feeds import compute_file_sha256
-from .types import (
+from backtrader.feeds import (
     AssetClass,
+    InstrumentCatalog,
     InstrumentMetadata,
     OptionType,
     SettlementEvent,
     SourceLayout,
     SourceLocator,
+    compute_file_sha256,
 )
 
 CSV_HEADER_BYTES = b"datetime,open,high,low,close,volume,openinterest\n"
@@ -146,7 +146,6 @@ def generate_b0_smoke_dataset(
             fh.write(CSV_HEADER_BYTES)
             total_bytes += len(CSV_HEADER_BYTES)
             for b_i, s_idx in enumerate(range(start_idx, end_idx + 1)):
-                # Include a deliberate missing-bar gap on every 7th contract's middle bar (AC52-05)
                 if idx % 7 == 3 and b_i == bars_per_instrument // 2:
                     continue
                 d = sessions[s_idx]
@@ -263,7 +262,6 @@ def generate_b1_catalog_scaling_dataset(  # pylint: disable=too-many-locals
             mfh.write(line)
             total_bytes += len(line)
 
-    # Write 1,000 active contracts across 10 shard files (100 contracts per shard)
     active_metas: List[InstrumentMetadata] = []
     contracts_per_shard = 100
     num_shards = (active_count + contracts_per_shard - 1) // contracts_per_shard
@@ -386,10 +384,7 @@ def generate_b2_ten_year_daily_dataset(  # pylint: disable=too-many-locals
     shards_bucket_sessions: int = 50,
     cash_settled_option_count: int = 120,
 ) -> GeneratedDatasetBundle:
-    """Generate B2 10-year synthetic weekday dataset (2,608 sessions, 100k contracts).
-
-    Explicitly labeled ``evidence_mode='expected_rule_derived'`` per Iteration 52 §9.1.
-    """
+    """Generate B2 10-year synthetic weekday dataset (2,608 sessions, 100k contracts)."""
     t0 = time.perf_counter()
     root = Path(output_dir)
     shard_dir = root / "shards"
@@ -460,7 +455,6 @@ def generate_b2_ten_year_daily_dataset(  # pylint: disable=too-many-locals
                         ).encode("ascii")
                     )
 
-                # Independent 40-contract single-file subset to verify single-file FD reclamation
                 if c_num < 40:
                     sf_path = str(single_dir / f"{inst_id}.csv")
                     with open(sf_path, "wb") as sffh:
@@ -616,7 +610,6 @@ def generate_b3_minute_stress_dataset(  # pylint: disable=too-many-locals
         cutoff_dt = day_dts[end_day_idx][-2]
         last_dt = day_dts[end_day_idx][-1]
 
-        # Prebuild common timestamp sequence for this cohort's 5-day window (1,200 bars)
         cohort_ts: List[str] = []
         for sub_d in range(d_idx, end_day_idx + 1):
             cohort_ts.extend(day_ts_strs[sub_d])
@@ -720,7 +713,7 @@ def generate_single_feed_order_stress_dataset(
     mbytes = json.dumps(manifest_payload, indent=2, sort_keys=True).encode("utf-8")
     Path(manifest_path).write_bytes(mbytes)
     return GeneratedDatasetBundle(
-        profile=profile,
+        profile="B4" if profile == "B4" else profile,
         output_dir=str(root),
         master_csv_path=csv_path,
         manifest_path=manifest_path,

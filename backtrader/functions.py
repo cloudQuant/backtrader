@@ -140,7 +140,10 @@ class Logic(LineActions):
                 except Exception as e:
                     logger.debug("Logic operand _next() failed: %s", e)
 
-        self.advance()
+        if self.mode == self.QBuffer:
+            self.forward()
+        else:
+            self.advance()
         self.next()
         for binding in self.bindings:
             binding[0] = self[0]

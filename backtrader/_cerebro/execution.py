@@ -656,6 +656,16 @@ class ExecutionMixin:
                     except BaseException:
                         pass
         finally:
+            active_dynamic_engine = getattr(self, "_active_dynamic_engine", None)
+            if active_dynamic_engine is not None:
+                try:
+                    active_dynamic_engine.close_all(failed=run_exception is not None)
+                except BaseException as exc:
+                    if run_exception is None:
+                        run_exception = exc
+                        self._factor_research_run_failed = True
+                finally:
+                    self._active_dynamic_engine = None
             # Retain the first failure while still attempting each cleanup.
             components = [self._broker]
             if not predata:
@@ -786,12 +796,12 @@ class ExecutionMixin:
         import uuid
 
         from .. import indicator, linebuffer
-        from ..data_lifecycle.preflight import (
+        from ..strategy import Strategy
+        from .dynamic_preflight import (
             merge_and_snapshot_run_kwargs,
             restore_run_kwargs_snapshot,
             validate_effective_run_config,
         )
-        from ..strategy import Strategy
 
         param_snapshot = merge_and_snapshot_run_kwargs(self, kwargs)
         try:

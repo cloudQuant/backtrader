@@ -6,12 +6,13 @@ import io
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Optional, Sequence, Tuple
 
-from .errors import (
+from ..errors import (
     DynamicModeConfigurationError,
     MissingMasterClockError,
     UnsupportedAnalyzerError,
 )
-from .types import InstrumentMetadata, RetirementPolicy, SettlementEvent
+from ..feeds.catalog import InstrumentCatalog
+from ..feeds.dynamic_types import InstrumentMetadata, RetirementPolicy, SettlementEvent
 
 _UNSUPPORTED_DYNAMIC_ANALYZER_NAMES = frozenset(
     {
@@ -36,7 +37,7 @@ _UNSUPPORTED_DYNAMIC_OBSERVER_NAMES = frozenset(
 class DynamicUniverseConfig:
     """Declarative configuration registered via Cerebro.add_dynamic_universe()."""
 
-    catalog: Any
+    catalog: InstrumentCatalog
     feed_factory: Callable[[InstrumentMetadata], Any]
     retirement_policy: RetirementPolicy
     fixed_window_budget: int = 64
@@ -45,6 +46,8 @@ class DynamicUniverseConfig:
     def __post_init__(self) -> None:
         if self.catalog is None:
             raise ValueError("catalog cannot be None")
+        if not isinstance(self.catalog, InstrumentCatalog):
+            object.__setattr__(self, "catalog", InstrumentCatalog(self.catalog))
         if not callable(self.feed_factory):
             raise TypeError("feed_factory must be callable")
         if not isinstance(self.retirement_policy, RetirementPolicy):
@@ -203,7 +206,6 @@ def validate_effective_run_config(  # pylint: disable=too-many-branches,protecte
             "add_order_history / set_fund_history are not supported"
         )
 
-    # Check BacktestOptionCommInfo shortcash requirement
     comminfo_map: Dict[Any, Any] = getattr(broker, "comminfo", {}) or {}
     if any(bool(getattr(ci, "_requires_shortcash", False)) for ci in comminfo_map.values() if ci):
         if broker.get_param("shortcash") is not True:

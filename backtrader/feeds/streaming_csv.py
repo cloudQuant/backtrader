@@ -11,10 +11,10 @@ from dataclasses import dataclass
 from typing import Any, BinaryIO, Dict, List, Optional, Tuple
 
 from ..dataseries import TimeFrame
+from ..errors import DataSourceCorruptionError, DynamicModeConfigurationError
 from ..feed import DataBase
 from ..utils import date2num
-from .errors import DataSourceCorruptionError, DynamicModeConfigurationError
-from .types import AssetClass, InstrumentMetadata, SourceLayout, SourceLocator
+from .dynamic_types import AssetClass, InstrumentMetadata, SourceLayout, SourceLocator
 
 
 @dataclass
@@ -85,7 +85,7 @@ def _parse_csv_bar_line(
 
     Expected columns:
     ``datetime,open,high,low,close,volume[,openinterest[,suspended]]``
-    If ``suspended`` is ``1`` / ``true`` / ``halt`` / ``suspended``, returns ``(None, True)``
+    If ``suspended`` is ``1`` / ``true`` / ``halt`` / ``suspended``, returns ``(row, True)``
     together with validated timestamp checked by the caller.
     """
     stripped = raw_line.strip()
@@ -290,6 +290,11 @@ class _StreamingManagedCSVBase(DataBase):  # pylint: disable=too-many-instance-a
 
     def _close_underlying_handle(self) -> None:
         """Release any owned file descriptor or byte buffer."""
+
+    def _release_subclass_buffers(self) -> None:
+        super()._release_subclass_buffers()
+        self._peeked_bar = None
+        self._close_underlying_handle()
 
     def _ensure_peeked_bar(self) -> Optional[ParsedBarRow]:
         if self._peeked_bar is not None:

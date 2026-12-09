@@ -3,10 +3,13 @@
 
 This module provides data feed implementations for various data sources
 including CSV files, pandas DataFrames, Yahoo Finance, Quandl, InfluxDB,
-and the unified bt_api_py live interface.
+lazy streaming dynamic CSV/shard feeds, InstrumentCatalog, and the unified
+bt_api_py live interface.
 
 Data Feed Types:
     - CSV Feeds: GenericCSVData, BTCSV, MT4CSV, SierraChart, VChartCSV
+    - Dynamic Lifecycle: InstrumentCatalog, StreamingSingleFileCSVData,
+      StreamingShardByteRangeCSVData, StreamingCSVFeedFactory
     - Pandas: PandasData for pandas DataFrame integration
     - Online: Yahoo Finance, Quandl, BtApiFeed
     - Utilities: Chainer, RollOver for data manipulation
@@ -63,6 +66,62 @@ _BARRIER_EXPORT_MODULES = dict.fromkeys(
     "._bar_barrier.barrier",
 )
 _BARRIER_EXPORTS = frozenset(_BARRIER_EXPORT_MODULES)
+
+_DYNAMIC_LIFECYCLE_EXPORT_MODULES = {
+    **dict.fromkeys(
+        (
+            "AssetClass",
+            "BENCHMARK_PROFILE_BUDGETS",
+            "BenchmarkProfileBudget",
+            "DataLifecycleEvent",
+            "FeedFactoryCallable",
+            "InstrumentMetadata",
+            "InstrumentStatus",
+            "OptionCalibrationSnapshot",
+            "OptionType",
+            "RetirementPolicy",
+            "SettlementEvent",
+            "SettlementEventSequence",
+            "SettlementOutcome",
+            "SourceLayout",
+            "SourceLocator",
+            "TermsAmendment",
+            "TimestampInput",
+            "coerce_optional_timestamp_num",
+            "coerce_timestamp_num",
+            "compute_option_calibration_reference",
+        ),
+        ".dynamic_types",
+    ),
+    **dict.fromkeys(
+        (
+            "EVENT_KIND_ACTIVATE",
+            "EVENT_KIND_AMEND_EFFECTIVE",
+            "EVENT_KIND_LAST_TRADE",
+            "EVENT_KIND_ORDER_CUTOFF",
+            "ActiveInstrumentIndex",
+            "CatalogEventCursor",
+            "CatalogLifecycleEvent",
+            "InstrumentCatalog",
+            "SessionTradingDayResolver",
+        ),
+        ".catalog",
+    ),
+    **dict.fromkeys(
+        (
+            "FeedReadMetrics",
+            "ParsedBarRow",
+            "ShardHandlePool",
+            "StreamingCSVFeedFactory",
+            "StreamingShardByteRangeCSVData",
+            "StreamingSingleFileCSVData",
+            "compute_file_sha256",
+        ),
+        ".streaming_csv",
+    ),
+}
+_DYNAMIC_LIFECYCLE_EXPORTS = frozenset(_DYNAMIC_LIFECYCLE_EXPORT_MODULES)
+
 _MARKET_FACTOR_SOURCE_EXPORTS = frozenset(
     {
         "MarketFactorSourceBinding",
@@ -106,6 +165,8 @@ def __getattr__(name):
         module = _importlib.import_module(_OPTIONAL_FEED_EXPORT_MODULES[name], __name__)
     elif name in _BARRIER_EXPORT_MODULES:
         module = _importlib.import_module(_BARRIER_EXPORT_MODULES[name], __name__)
+    elif name in _DYNAMIC_LIFECYCLE_EXPORT_MODULES:
+        module = _importlib.import_module(_DYNAMIC_LIFECYCLE_EXPORT_MODULES[name], __name__)
     elif name in _DEPRECATED_FEED_EXPORTS:
         module = _importlib.import_module(".blaze", __name__)
     elif name in _MARKET_COHORT_EXPORTS:
@@ -126,6 +187,7 @@ def __dir__():
         | _MARKET_COHORT_EXPORTS
         | _OPTIONAL_FEED_EXPORTS
         | _BARRIER_EXPORTS
+        | _DYNAMIC_LIFECYCLE_EXPORTS
         | _DEPRECATED_FEED_EXPORTS
     )
 
@@ -138,4 +200,5 @@ __all__ = sorted(
     | _MARKET_FACTOR_SOURCE_EXPORTS
     | _OPTIONAL_FEED_EXPORTS
     | _BARRIER_EXPORTS
+    | _DYNAMIC_LIFECYCLE_EXPORTS
 )

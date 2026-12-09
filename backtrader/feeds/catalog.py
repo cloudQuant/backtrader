@@ -9,9 +9,9 @@ import math
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
+from ..errors import DynamicDataLifecycleError, UnknownInstrumentError
 from ..utils import date2num, num2date
-from .errors import DynamicDataLifecycleError, UnknownInstrumentError
-from .types import (
+from .dynamic_types import (
     AssetClass,
     InstrumentMetadata,
     OptionType,
@@ -132,7 +132,6 @@ class SessionTradingDayResolver:
                 self._windows_by_product.get(product_id, ()) if product_id else self._all_windows
             )
             eps = 1e-9
-            # Binary search by window end or scan near bisect point
             idx = bisect.bisect_left(candidates, (dt_num + eps, float("inf"), datetime.date.max))
             for pos in range(max(0, idx - 4), min(len(candidates), idx + 2)):
                 s_num, e_num, t_day = candidates[pos]
@@ -211,7 +210,6 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
             prev_id = inst_id
             unsorted_ids.append(inst_id)
 
-            # Store 0 when symbol == instrument_id to avoid duplicating 100k unique strings
             u_symbol.append(0 if meta.symbol == inst_id else self._intern(meta.symbol))
             u_venue.append(self._intern(meta.venue))
             u_underlying.append(self._intern(meta.underlying_id))
@@ -276,7 +274,6 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
                 u_src_byte_start.append(0)
                 u_src_byte_end.append(-1)
 
-        # Release temporary string-intern lookup table once columnar ingestion finishes
         self._str_to_idx.clear()
 
         n = len(unsorted_ids)
@@ -377,7 +374,6 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
             else:
                 self._calendars[cal_id] = SessionTradingDayResolver(cal_obj)
 
-        # Build static pre-sorted columnar event index without allocating 300k Python tuples
         self._event_at = array.array("d")
         self._event_kind = array.array("B")
         self._event_row = array.array("I")
@@ -394,9 +390,6 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
         return idx
 
     def _build_static_event_index(self) -> None:  # pylint: disable=too-many-branches
-        # Emit raw events in strictly non-decreasing (kind, row_idx, amend_idx) order so
-        # Python's stable Timsort on key=raw_at.__getitem__ yields canonical
-        # (at, kind, row_idx, amend_idx) ordering with zero Python tuple allocations.
         raw_at = array.array("d")
         raw_kind = array.array("B")
         raw_row = array.array("I")
@@ -406,21 +399,18 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
         for amend_idx, (row_idx, amend) in enumerate(self._all_amendments):
             amend_global_by_row.setdefault(row_idx, []).append((amend_idx, amend))
 
-        # Kind 1: EVENT_KIND_ACTIVATE
         for row_idx in range(self._size):
             raw_at.append(self._activation_at[row_idx])
             raw_kind.append(EVENT_KIND_ACTIVATE)
             raw_row.append(row_idx)
             raw_amend.append(-1)
 
-        # Kind 2: EVENT_KIND_AMEND_EFFECTIVE (already ordered by row_idx, then amend_idx)
         for amend_idx, (row_idx, amend) in enumerate(self._all_amendments):
             raw_at.append(coerce_timestamp_num(amend.effective_at, "effective_at"))
             raw_kind.append(EVENT_KIND_AMEND_EFFECTIVE)
             raw_row.append(row_idx)
             raw_amend.append(amend_idx)
 
-        # Kind 3: EVENT_KIND_ORDER_CUTOFF
         for row_idx in range(self._size):
             cutoff = self._order_cutoff_at[row_idx]
             if not math.isnan(cutoff):
@@ -439,7 +429,6 @@ class InstrumentCatalog:  # pylint: disable=too-many-instance-attributes
                         raw_row.append(row_idx)
                         raw_amend.append(amend_idx)
 
-        # Kind 4: EVENT_KIND_LAST_TRADE
         for row_idx in range(self._size):
             last_trade = self._last_trade_at[row_idx]
             if not math.isnan(last_trade):
@@ -662,7 +651,6 @@ class ActiveInstrumentIndex:
             bkey = (meta.underlying_id, meta.expiry_ym, opt_type)
             bucket = self._option_buckets.setdefault(bkey, [])
             entry = (float(meta.strike), inst_id, data)
-            # Compare only (strike, inst_id) so DataBase never participates in tuple comparison
             keys_view = [(item[0], item[1]) for item in bucket]
             ins_pos = bisect.bisect_left(keys_view, (entry[0], entry[1]))
             bucket.insert(ins_pos, entry)
@@ -728,7 +716,6 @@ class ActiveInstrumentIndex:
         asset_filter = None if asset_class is None else AssetClass(asset_class)
         opt_filter = None if option_type is None else OptionType(option_type)
 
-        # Fast path 1: exact or partial option-chain bucket lookup
         has_chain_dim = any(
             v is not None for v in (underlying, expiry_ym, opt_filter, strike_min, strike_max)
         )
@@ -758,7 +745,6 @@ class ActiveInstrumentIndex:
             matched.sort(key=lambda item: (item[0], item[1]))
             return tuple(item[2] for item in matched)
 
-        # Fast path 2: filter over active subset only (never full catalog)
         candidate_ids: Sequence[str] = (
             self._by_asset.get(asset_filter, ()) if asset_filter is not None else self._sorted_ids
         )

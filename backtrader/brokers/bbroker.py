@@ -375,6 +375,7 @@ class BackBroker(BrokerBase):
         self.notifs: collections.deque = collections.deque()
         self.d_credit = collections.defaultdict(float)
         self.positions = collections.defaultdict(Position)
+        self.last_step_valuation_items = 0
         self._no_open_positions = True
         self._toactivate: collections.deque = collections.deque()
         self.pending: collections.deque = collections.deque()
@@ -437,6 +438,7 @@ class BackBroker(BrokerBase):
         self._toactivate = collections.deque()  # to activate in next cycle
         # Position
         self.positions = collections.defaultdict(Position)
+        self.last_step_valuation_items = 0
         self._no_open_positions = True
         self.long_positions = collections.defaultdict(Position)
         self.short_positions = collections.defaultdict(Position)
@@ -676,6 +678,16 @@ class BackBroker(BrokerBase):
 
     def _sync_net_position(self, data):
         data_key = self._position_storage_key(data)
+        if getattr(data, "_is_managed_dynamic_data", False):
+            long_existing = self.long_positions.get(data_key)
+            short_existing = self.short_positions.get(data_key)
+            long_size = long_existing.size if long_existing is not None else 0.0
+            short_size = short_existing.size if short_existing is not None else 0.0
+            if not long_size and not short_size:
+                self.long_positions.pop(data_key, None)
+                self.short_positions.pop(data_key, None)
+                self.positions.pop(data_key, None)
+                return Position()
         long_pos = self.long_positions[data_key]
         short_pos = self.short_positions[data_key]
         net_pos = self.positions[data_key]
@@ -705,8 +717,8 @@ class BackBroker(BrokerBase):
                 (POSITION_SIDE_LONG, self.long_positions),
                 (POSITION_SIDE_SHORT, self.short_positions),
             ):
-                position = store[data_key]
-                if position.size:
+                position = store.get(data_key)
+                if position is not None and position.size:
                     yield data_key, position_side, position
 
     def _preview_position_key(self, order):
@@ -1004,18 +1016,23 @@ class BackBroker(BrokerBase):
         pos_value = 0.0
         pos_value_unlever = 0.0
         unrealized = 0.0
+        valued_items = 0
         data_iterable = list(datas) if datas is not None else None
         single_data_request = data_iterable is not None and len(data_iterable) == 1
         for data in data_iterable or (
             set(self.long_positions) | set(self.short_positions) | set(self.positions)
         ):
-            long_position = self.long_positions[self._position_storage_key(data)]
-            short_position = self.short_positions[self._position_storage_key(data)]
-            if not long_position.size and not short_position.size:
+            data_key = self._position_storage_key(data)
+            long_position = self.long_positions.get(data_key)
+            short_position = self.short_positions.get(data_key)
+            long_size = long_position.size if long_position is not None else 0.0
+            short_size = short_position.size if short_position is not None else 0.0
+            if not long_size and not short_size:
                 if single_data_request:
                     return 0.0, pos_value, unrealized, pos_value_unlever
                 continue
 
+            valued_items += 1
             comminfo = getcommissioninfo(data)
             close0 = data.close[0]
             leverage = comminfo.get_leverage()
@@ -1028,7 +1045,7 @@ class BackBroker(BrokerBase):
                 (POSITION_SIDE_LONG, long_position),
                 (POSITION_SIDE_SHORT, short_position),
             ):
-                if not leg_position.size:
+                if leg_position is None or not leg_position.size:
                     continue
 
                 signed_position = self._make_signed_position(_position_side, leg_position)
@@ -1069,6 +1086,8 @@ class BackBroker(BrokerBase):
             pos_value += data_value
             unrealized += data_unrealized
             pos_value_unlever += data_value_unlever
+        if datas is None:
+            self.last_step_valuation_items = valued_items
         return None, pos_value, unrealized, pos_value_unlever
 
     def _get_value_net(self, datas, lever, shortcash, positions, getcommissioninfo):
@@ -1081,16 +1100,18 @@ class BackBroker(BrokerBase):
         pos_value = 0.0
         pos_value_unlever = 0.0
         unrealized = 0.0
+        valued_items = 0
         # If datas is None, loop through self.positions; if datas is not None, loop through datas
         for data in datas or positions:
-            # Get commission related info
-            comminfo = getcommissioninfo(data)
-            # Get data position
-            position = positions[data]
+            # Get data position without mutating defaultdict on unheld/archived feeds
+            position = positions.get(data)
             if not position:
                 if datas and len(datas) == 1:
                     return 0.0, pos_value, unrealized, pos_value_unlever
                 continue
+            valued_items += 1
+            # Get commission related info
+            comminfo = getcommissioninfo(data)
             close0 = data.close[0]
             # use valuesize:  returns raw value, rather than negative adj val
             # If shortcash is False, use comminfo.getvalue to get data value
@@ -1129,6 +1150,8 @@ class BackBroker(BrokerBase):
                 pos_value_unlever += dunrealized
             else:
                 pos_value_unlever += dvalue
+        if datas is None:
+            self.last_step_valuation_items = valued_items
         return None, pos_value, unrealized, pos_value_unlever
 
     def _get_value(self, datas=None, lever=False):
@@ -1160,6 +1183,7 @@ class BackBroker(BrokerBase):
                     has_position = True
                     break
             if not has_position:
+                self.last_step_valuation_items = 0
                 self._value = self._cash
                 self._fundval = (
                     self._value / self._fundshares
@@ -1262,12 +1286,19 @@ class BackBroker(BrokerBase):
         Returns:
             Position: Current position instance for the data feed
         """
+        is_dynamic = bool(getattr(data, "_is_managed_dynamic_data", False))
         if side is not None:
             if not self._is_dual_side_mode():
                 raise ValueError("side-specific getposition() is only available in dual_side mode")
+            if is_dynamic:
+                existing_leg = self._get_leg_store(side).get(self._position_storage_key(data))
+                return existing_leg if existing_leg is not None else Position()
             return self._get_leg_position(data, side)
         if self._is_dual_side_mode():
             return self._sync_net_position(data)
+        if is_dynamic:
+            existing = self.positions.get(data)
+            return existing if existing is not None else Position()
         return self.positions[data]
 
     def get_cached_report_state(self):
@@ -1884,6 +1915,8 @@ class BackBroker(BrokerBase):
             # do a real position update if something was executed
             # Update position
             position.update(execsize, price, data.datetime.datetime())
+            if not position.size and getattr(data, "_is_managed_dynamic_data", False):
+                self.positions.pop(data, None)
             # If closed and transferring interest to pnl, closing commission includes interest charges
             if closed and self._int2pnl:  # Assign accumulated interest data
                 closedcomm += self.d_credit.pop(data, 0.0)
@@ -2065,6 +2098,10 @@ class BackBroker(BrokerBase):
 
             if actual_leg_position is not None:
                 self._apply_signed_position(position_side, actual_leg_position, signed_position)
+                if not actual_leg_position.size and getattr(
+                    data, "_is_managed_dynamic_data", False
+                ):
+                    self._get_leg_store(position_side).pop(self._position_storage_key(data), None)
                 self._sync_net_position(data)
 
             order.execute(
@@ -2152,12 +2189,13 @@ class BackBroker(BrokerBase):
         # don't use "len" -> in replay the close can be reached with same len
         # If current time is greater than order creation time
         if dt0 > order.created.dt:  # can only execute after creation time
+            is_terminal_bar = bool(getattr(order.data, "_is_terminal_trade_bar", False))
             # or (self.get_param('eosbar') and dt0 == order.dteos):
             # If current time is greater than or equal to order's end of day time
-            if dt0 >= order.dteos:
+            if dt0 >= order.dteos or is_terminal_bar:
                 # past the end of session or right at it and eosbar is True
                 # If order.pannotated is a price and dt0 is greater than end of day time, set ago to -1, execution price equals previous close price
-                if order.pannotated is not None and dt0 > order.dteos:
+                if not is_terminal_bar and order.pannotated is not None and dt0 > order.dteos:
                     ago = -1
                     execprice = order.pannotated
                 # Otherwise, ago equals 0, execution price equals pclose
@@ -2363,6 +2401,8 @@ class BackBroker(BrokerBase):
     def _try_exec(self, order):
         # Data that generated the order
         data = order.data
+        if getattr(data, "has_fresh_bar_at_step", True) is False:
+            return
         # Get open, high, low, close prices respectively, use tick data if available
         popen = getattr(data, "tick_open", None)
         if popen is None:

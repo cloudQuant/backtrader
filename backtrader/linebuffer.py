@@ -41,6 +41,7 @@ import operator
 from contextvars import ContextVar
 from itertools import islice, repeat
 
+from . import lineroot as _lineroot
 from . import metabase
 from .lineroot import LineRoot, LineRootMixin, LineSingle
 from .utils import num2date
@@ -1195,7 +1196,10 @@ class LineBuffer(LineSingle, LineRootMixin):
         """
         if ago is None:
             return self[0]
-        return LineDelay(self, ago)
+        target = self
+        if _lineroot._DYNAMIC_BUILD_ACTIVE and _lineroot._DYNAMIC_OPERAND_WRAPPER is not None:
+            target = _lineroot._DYNAMIC_OPERAND_WRAPPER(self)
+        return LineDelay(target, ago)
 
     def _makeoperation(self, other, operation, r=False, _ownerskip=None, original_other=None):
         # Only set parent_a/parent_b to LineActions instances (LinesOperation, _LineDelay, etc.).
@@ -1601,6 +1605,9 @@ class LineActions(LineBuffer, LineActionsMixin, metabase.ParamsMixin):
 
     def __new__(cls, *args, **kwargs):
         """Handle data processing for indicators and other LineActions objects"""
+        if _lineroot._DYNAMIC_BUILD_ACTIVE and _lineroot._DYNAMIC_OPERAND_WRAPPER is not None:
+            wrapper = _lineroot._DYNAMIC_OPERAND_WRAPPER
+            args = tuple(wrapper(arg) for arg in args)
 
         # Create the instance using the normal Python object creation
         instance = super().__new__(cls)
@@ -2947,8 +2954,11 @@ class LinesOperation(LineActions):
         for operand in self._next_operands:
             self._next_operand_if_due(operand)
 
-        # Advance the line buffer
-        self.advance()
+        # Advance the line buffer (use forward() in QBuffer mode so the bounded deque shifts)
+        if self.mode == self.QBuffer:
+            self.forward()
+        else:
+            self.advance()
         # Call next() to compute the value
         self.next()
         # Update bindings so bound lines get the computed value

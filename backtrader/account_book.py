@@ -79,7 +79,7 @@ def bind_account_book(strategy, view, *, require_empty=False, owner=None):
         getattr(cerebro, "_dynamic_universe_config", None) is not None
         or getattr(cerebro, "_history_policy", None) is not None
     ):
-        from .data_lifecycle.errors import DynamicModeConfigurationError
+        from .errors import DynamicModeConfigurationError
 
         raise DynamicModeConfigurationError(
             "account_book is not supported when dynamic universe or history archive policy is configured"
