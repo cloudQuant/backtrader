@@ -37,15 +37,45 @@ class BtApiStrategyState:
         os.makedirs(self.paths.logs_dir, mode=0o700, exist_ok=True)
         self._cursor_path = os.path.join(self.paths.state_dir, "stream_cursor.json")
         self._unknown_path = os.path.join(self.paths.state_dir, "unknown_orders.json")
+        self._audit_path = os.path.join(self.paths.state_dir, "audit.log")
+        self._local_seq: int | None = None
+        self._audit_max_bytes = 2 * 1024 * 1024
+        self._audit_backup_count = 2
 
-    def advance_cursor(self, stream_epoch: str, sequence: int) -> int:
+    def _rotate_audit_if_needed(self) -> None:
+        try:
+            if not os.path.isfile(self._audit_path):
+                return
+            if os.path.getsize(self._audit_path) < self._audit_max_bytes:
+                return
+            for idx in range(self._audit_backup_count, 0, -1):
+                src = self._audit_path if idx == 1 else f"{self._audit_path}.{idx - 1}"
+                dst = f"{self._audit_path}.{idx}"
+                if os.path.isfile(src):
+                    try:
+                        os.replace(src, dst)
+                    except OSError:
+                        pass
+        except OSError:
+            pass
+
+    def advance_cursor(
+        self,
+        stream_epoch: str,
+        sequence: int,
+        *,
+        write_audit: bool = False,
+    ) -> int:
         with coordinated(self.paths):
-            prev_local = 0
-            if os.path.exists(self._cursor_path):
-                doc = read_json(self._cursor_path)
-                if isinstance(doc, dict):
-                    prev_local = int(doc.get("local_sequence", 0))
-            nxt = prev_local + 1
+            if self._local_seq is None:
+                prev_local = 0
+                if os.path.exists(self._cursor_path):
+                    doc = read_json(self._cursor_path)
+                    if isinstance(doc, dict):
+                        prev_local = int(doc.get("local_sequence", 0))
+                self._local_seq = prev_local
+            nxt = self._local_seq + 1
+            self._local_seq = nxt
             atomic_write_json(
                 self._cursor_path,
                 {
@@ -56,14 +86,16 @@ class BtApiStrategyState:
                     "local_sequence": nxt,
                 },
             )
-            append_audit(
-                self.paths.strategy_dir,
-                {
-                    "event": "stream_cursor_committed",
-                    "stream_epoch": stream_epoch,
-                    "sequence": int(sequence),
-                },
-            )
+            if write_audit:
+                self._rotate_audit_if_needed()
+                append_audit(
+                    self.paths.strategy_dir,
+                    {
+                        "event": "stream_cursor_committed",
+                        "stream_epoch": stream_epoch,
+                        "sequence": int(sequence),
+                    },
+                )
             return nxt
 
     def load_cursor(self) -> tuple[str | None, int]:
@@ -72,6 +104,7 @@ class BtApiStrategyState:
         doc = read_json(self._cursor_path)
         if not isinstance(doc, dict):
             return None, 0
+        self._local_seq = int(doc.get("local_sequence", 0))
         epoch = doc.get("stream_epoch")
         return (str(epoch) if isinstance(epoch, str) else None), int(doc.get("acked_sequence", 0))
 
@@ -84,6 +117,7 @@ class BtApiStrategyState:
                 "status": "EXECUTION_UNKNOWN",
             }
             atomic_write_json(self._unknown_path, orders)
+            self._rotate_audit_if_needed()
             append_audit(
                 self.paths.strategy_dir,
                 {

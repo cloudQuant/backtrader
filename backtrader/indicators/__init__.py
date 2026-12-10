@@ -36,8 +36,7 @@ if _os.environ.get("BACKTRADER_LIGHT_IMPORT", "").strip().lower() in {
     from .mabase import MovAv as MovAv
     from .mabase import MovingAverage as MovingAverage
     from .mabase import MovingAverageBase as MovingAverageBase
-    from .basicops import Highest as Highest
-    from .basicops import Lowest as Lowest
+    from .basicops import *
     from .sma import SMA as SMA
     from .sma import MovingAverageSimple as MovingAverageSimple
     from .smma import SmoothedMovingAverage as SmoothedMovingAverage
@@ -63,6 +62,99 @@ if _os.environ.get("BACKTRADER_LIGHT_IMPORT", "").strip().lower() in {
     ADX = AverageDirectionalMovementIndex
     MinusDI = MinusDirectionalIndicator
     PlusDI = PlusDirectionalIndicator
+
+    # Iteration 26 WP26-01: lazy indicator resolver under BACKTRADER_LIGHT_IMPORT=1
+    _LIGHT_INDICATOR_SUBMODULES = {
+        "MACD": ".macd",
+        "MACDHisto": ".macd",
+        "MACDHistogram": ".macd",
+        "DirectionalMovementIndex": ".directionalmove",
+        "DMI": ".directionalmove",
+        "DirectionalMovement": ".directionalmove",
+        "DM": ".directionalmove",
+        "AverageDirectionalMovementIndexRating": ".directionalmove",
+        "ADXR": ".directionalmove",
+        "SuperTrend": ".supertrend",
+        "WMA": ".wma",
+        "WeightedMovingAverage": ".wma",
+        "DEMA": ".dema",
+        "KAMA": ".kama",
+        "HMA": ".hma",
+        "ZLEMA": ".zlema",
+        "DMA": ".dma",
+        "CCI": ".cci",
+        "CommodityChannelIndex": ".cci",
+        "Stochastic": ".stochastic",
+        "StochasticFull": ".stochastic",
+        "StochasticFast": ".stochastic",
+        "ParabolicSAR": ".psar",
+        "PSAR": ".psar",
+        "Momentum": ".momentum",
+        "MomentumOscillator": ".momentum",
+        "ROC": ".momentum",
+        "RateOfChange": ".momentum",
+        "RateOfChange100": ".momentum",
+        "PercentChange": ".percentchange",
+        "PctChange": ".percentchange",
+        "PercentRank": ".percentrank",
+        "Ichimoku": ".ichimoku",
+        "Vortex": ".vortex",
+        "WilliamsR": ".williams",
+        "UltimateOscillator": ".ultimateoscillator",
+        "TRIX": ".trix",
+        "TSI": ".tsi",
+        "AroonUp": ".aroon",
+        "AroonDown": ".aroon",
+        "AroonUpDown": ".aroon",
+        "AroonOscillator": ".aroon",
+        "MoneyFlowIndicator": ".moneyflow",
+        "MFI": ".moneyflow",
+        "Envelope": ".envelope",
+        "HeikinAshi": ".heikinashi",
+        "PivotPoint": ".pivotpoint",
+        "DonchianChannels": ".channels_ext",
+        "KeltnerChannels": ".channels_ext",
+        "KeltnerChannel": ".channels_ext",
+    }
+
+    def __getattr__(name: str):
+        from importlib import import_module as _imp
+
+        sub = _LIGHT_INDICATOR_SUBMODULES.get(name)
+        if sub is not None:
+            mod = _imp(sub, __name__)
+            if hasattr(mod, name):
+                val = getattr(mod, name)
+                globals()[name] = val
+                return val
+        for cand in (
+            ".macd",
+            ".directionalmove",
+            ".supertrend",
+            ".channels_ext",
+            ".trend_ext",
+            ".stochastic",
+            ".momentum",
+            ".wma",
+            ".dema",
+            ".kama",
+            ".hma",
+            ".cci",
+            ".psar",
+            ".ichimoku",
+            ".vortex",
+            ".williams",
+            ".moneyflow",
+            ".envelope",
+            ".oscillator",
+            ".aroon",
+        ):
+            mod = _imp(cand, __name__)
+            if hasattr(mod, name):
+                val = getattr(mod, name)
+                globals()[name] = val
+                return val
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 else:
     # The modules below should/must define __all__ with the Indicator objects
     # of prepend an "_" (underscore) to private classes/variables

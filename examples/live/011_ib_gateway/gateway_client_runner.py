@@ -681,7 +681,6 @@ def main(
             from backtrader.brokers.btapi_state import load_identity
             from backtrader.stores.gateway_btapi_store import GatewayBtApiStore
             from bt_api_base.wire import RpcRequestFrame
-            from bt_api_execution import ExecutionServiceClient
             from bt_api_gateway import GatewayTradingSession
             from bt_api_runtime.composition_root import RemoteRiskAdmissionClient
             from bt_api_runtime.run_control import (
@@ -712,8 +711,11 @@ def main(
                 risk_client = RemoteRiskAdmissionClient(risk_ep, caller_identity=f"011-{run_dir.name}")
                 lifecycle.extra_closables.append(risk_client)
 
-            exec_client: ExecutionServiceClient | None = None
-            if exec_ep:
+            exec_client: Any = None
+            lazy_exec = os.environ.get("BT_LAZY_EXEC_CLIENT", "0").strip().lower() in {"1", "true", "yes"}
+            if exec_ep and (not lazy_exec or bool(config.get("execution_required"))):
+                from bt_api_execution import ExecutionServiceClient
+
                 exec_client = ExecutionServiceClient.from_endpoint(
                     exec_ep, caller_identity=f"011-{run_dir.name}"
                 )
@@ -987,6 +989,12 @@ def main(
             lifecycle.contract = contract
             contract.start()
 
+            import time as _mon_time
+
+            _telemetry_interval_s = max(
+                1.0, float(os.environ.get("BT_TELEMETRY_INTERVAL_S", "10.0") or "10.0")
+            )
+
             class RunProgress(bt.Analyzer):
                 params = (
                     ("contract", None),
@@ -997,31 +1005,47 @@ def main(
                 )
 
                 def start(self):
+                    self._pending_bars = 0
+                    self._last_mon_flush = _mon_time.monotonic()
                     self.p.contract.set_phase("LIVE")
+
+                def _flush_telemetry(self, *, force: bool = False) -> None:
+                    mc = self.p.mon_client
+                    if mc is None or self._pending_bars <= 0:
+                        return
+                    now_m = _mon_time.monotonic()
+                    if not force and (now_m - self._last_mon_flush) < _telemetry_interval_s:
+                        return
+                    val = float(self._pending_bars)
+                    self._pending_bars = 0
+                    self._last_mon_flush = now_m
+                    with contextlib.suppress(Exception):
+                        mc.call(
+                            RpcRequestFrame(
+                                request_id=f"mon-hb-{uuid.uuid4().hex[:8]}",
+                                operation="monitor.ingest_telemetry",
+                                caller_identity=self.p.unit_name,
+                                scope="monitor.write",
+                                payload={
+                                    "metric": "bt_strategy_bar_progress",
+                                    "value": val,
+                                    "route": self.p.route,
+                                    "component": self.p.unit_name,
+                                },
+                                timeout_ms=500,
+                            )
+                        )
 
                 def next(self):
                     for sb in self.p.sec_brokers:
                         with contextlib.suppress(Exception):
                             sb.next()
                     self.p.contract.loop_progress()
-                    mc = self.p.mon_client
-                    if mc is not None:
-                        with contextlib.suppress(Exception):
-                            mc.call(
-                                RpcRequestFrame(
-                                    request_id=f"mon-hb-{uuid.uuid4().hex[:8]}",
-                                    operation="monitor.ingest_telemetry",
-                                    caller_identity=self.p.unit_name,
-                                    scope="monitor.write",
-                                    payload={
-                                        "metric": "bt_strategy_bar_progress",
-                                        "value": 1.0,
-                                        "route": self.p.route,
-                                        "component": self.p.unit_name,
-                                    },
-                                    timeout_ms=1000,
-                                )
-                            )
+                    self._pending_bars += 1
+                    self._flush_telemetry(force=False)
+
+                def stop(self):
+                    self._flush_telemetry(force=True)
 
             stage = "analyzer"
             cerebro.addanalyzer(

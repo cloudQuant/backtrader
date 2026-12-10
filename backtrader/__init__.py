@@ -66,6 +66,7 @@ if _LIGHT_IMPORT:
     from . import observers as obs
     from . import observers as observers
     from . import stores as stores
+    from .analyzer import *
     from .broker import *
     from .cerebro import *
     from .comminfo import *
@@ -217,6 +218,29 @@ def __getattr__(name):
         module = _import_module(".stores.btapistore.service_read_proxy", __name__)
         globals()[name] = module.ServiceReadProxy
         return module.ServiceReadProxy
+    if _LIGHT_IMPORT:
+        _lazy_submods = {
+            "analyzers": ".analyzers",
+            "commissions": ".commissions",
+            "comms": ".commissions",
+            "filters": ".filters",
+            "signals": ".signals",
+            "sizers": ".sizers",
+            "utils": ".utils",
+            "writer": ".writer",
+        }
+        if name in _lazy_submods:
+            module = _import_module(_lazy_submods[name], __name__)
+            globals()[name] = module
+            return module
+        if name == "Store":
+            module = _import_module(".store", __name__)
+            globals()[name] = module.Store
+            return module.Store
+        if name == "Sizer":
+            module = _import_module(".sizer", __name__)
+            globals()[name] = module.Sizer
+            return module.Sizer
     raise AttributeError("module %r has no attribute %r" % (__name__, name))
 
 

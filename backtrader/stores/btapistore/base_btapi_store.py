@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import queue
+import time
 from typing import Any
 
 from bt_api_base.contracts import (
@@ -208,6 +210,13 @@ class BaseBtApiStore:
         self._after_sequence: int = 0
         self._acked_sequence: int = 0
         self._market_subscribers: list[Any] = []
+        self._subscribed_symbols: set[str] = set()
+        self._cursor_dirty: bool = False
+        self._last_cursor_flush_at: float = 0.0
+        self._cursor_flush_interval_s: float = max(
+            0.0, float(os.environ.get("BT_CURSOR_FLUSH_INTERVAL_S", "10.0") or "10.0")
+        )
+        self._supports_extended_poll: bool | None = None
         self.notifs: queue.Queue[Any] = queue.Queue()
         self._state: BtApiStrategyState | None = (
             BtApiStrategyState(
@@ -266,8 +275,32 @@ class BaseBtApiStore:
             self._started = True
             self.is_connected = self._session is not None
 
+    def _flush_cursor_if_dirty(self) -> None:
+        if self._cursor_dirty and self._state is not None and self._stream_epoch:
+            try:
+                self._state.advance_cursor(self._stream_epoch, self._after_sequence)
+                self._cursor_dirty = False
+                self._last_cursor_flush_at = time.monotonic()
+            except Exception:
+                pass
+
     def stop(self) -> None:
         if self._started:
+            self._flush_cursor_if_dirty()
+            if (
+                self._session is not None
+                and self._stream_epoch
+                and self._after_sequence > self._acked_sequence
+            ):
+                try:
+                    self._session.ack_events(
+                        self.route,
+                        sequence=self._after_sequence,
+                        expected_epoch=self._stream_epoch,
+                    )
+                    self._acked_sequence = self._after_sequence
+                except Exception:
+                    pass
             ProcessModeFence.release(self.config)
             self._started = False
             self.is_connected = False
@@ -277,6 +310,25 @@ class BaseBtApiStore:
     def register_feed(self, feed: Any) -> None:
         if feed not in self._market_subscribers:
             self._market_subscribers.append(feed)
+        sym = getattr(feed, "_symbol", None) or getattr(feed, "_dataname", None)
+        if isinstance(sym, str) and sym:
+            self._subscribed_symbols.add(sym)
+            reg_fn = getattr(self._session, "register_subscription_symbols", None)
+            if callable(reg_fn):
+                try:
+                    reg_fn(self.route, self._subscribed_symbols)
+                except Exception:
+                    pass
+
+    def wait_for_event(self, timeout_s: float) -> bool:
+        """Wait for an asynchronous push wakeup if the underlying session supports it."""
+        waiter = getattr(self._session, "wait_for_push_event", None)
+        if callable(waiter):
+            try:
+                return bool(waiter(self.route, timeout_s=timeout_s))
+            except Exception:
+                return False
+        return False
 
     def _require_writable(self) -> None:
         if self.config.runtime_mode == RuntimeMode.SHADOW:
@@ -338,33 +390,75 @@ class BaseBtApiStore:
             self.route, strategy_id=self.strategy_id
         ).unwrap_verified()
 
+    def _poll_session_page(self, *, after_sequence: int, expected_epoch: str | None, limit: int) -> tuple[EventPage, bool]:
+        """Poll session with piggybacked ACK and symbol filter when supported."""
+        piggy_ack = (
+            self._after_sequence
+            if (
+                expected_epoch is not None
+                and self._stream_epoch == expected_epoch
+                and self._after_sequence > self._acked_sequence
+            )
+            else None
+        )
+        if self._supports_extended_poll is not False:
+            try:
+                syms = tuple(sorted(self._subscribed_symbols)) if self._subscribed_symbols else None
+                bar_only = bool(self._market_subscribers) and all(
+                    int(getattr(f, "_timeframe", 0) or 0) >= 4 for f in self._market_subscribers
+                )
+                page = self.session.poll_events(
+                    self.route,
+                    after_sequence=after_sequence,
+                    expected_epoch=expected_epoch,
+                    limit=limit,
+                    ack_sequence=piggy_ack,
+                    symbols=syms,
+                    coalesce_public_ticks=bar_only,
+                )
+                self._supports_extended_poll = True
+                if piggy_ack is not None and page.stream_epoch == expected_epoch:
+                    self._acked_sequence = max(self._acked_sequence, piggy_ack)
+                return page, True
+            except TypeError:
+                self._supports_extended_poll = False
+        page = self.session.poll_events(
+            self.route,
+            after_sequence=after_sequence,
+            expected_epoch=expected_epoch,
+            limit=limit,
+        )
+        return page, False
+
     def drain_events(self, *, max_items: int = 100) -> tuple[StreamEventEnvelope, ...]:
-        """Poll reliable events, fan out market updates, and ACK only after durable commit."""
+        """Poll reliable events, fan out market updates, and persist cursors by event tier."""
         from bt_api_base.contracts.errors import StreamEpochMismatchError
 
+        epoch_mismatch_recovered = False
         try:
-            page = self.session.poll_events(
-                self.route,
+            page, piggy_supported = self._poll_session_page(
                 after_sequence=self._after_sequence,
                 expected_epoch=self._stream_epoch,
                 limit=max_items,
             )
         except StreamEpochMismatchError:
+            epoch_mismatch_recovered = True
             self.order_entry_frozen = True
             self.freeze_reason = "stream_epoch_mismatch"
             self._stream_epoch = None
             self._after_sequence = 0
             self._acked_sequence = 0
+            self._cursor_dirty = False
             try:
                 self.reconcile_after_gap()
-                page = self.session.poll_events(
-                    self.route,
+                page, piggy_supported = self._poll_session_page(
                     after_sequence=0,
                     expected_epoch=None,
                     limit=max_items,
                 )
                 if self._state is not None and page.stream_epoch:
                     self._state.advance_cursor(page.stream_epoch, 0)
+                    self._last_cursor_flush_at = time.monotonic()
             except Exception:
                 return ()
         except Exception:
@@ -381,23 +475,57 @@ class BaseBtApiStore:
             self.freeze_reason = "event_page_recovery_required"
 
         gap_seen = False
+        has_private_event = False
         for env in page.events:
             payload = env.payload
             if isinstance(payload, StreamGapNotice):
                 gap_seen = True
+                has_private_event = True
                 self.order_entry_frozen = True
                 self.freeze_reason = payload.reason
             elif isinstance(payload, (BarSnapshot, TickerSnapshot)):
                 for feed in self._market_subscribers:
                     feed.push_market_payload(payload)
+            elif not isinstance(payload, OrderBookSnapshot):
+                has_private_event = True
 
+        now_m = time.monotonic()
         if page.events:
-            last_seq = page.events[-1].sequence
-            if self._state is not None:
-                self._state.advance_cursor(page.stream_epoch, last_seq)
+            last_seq = max(page.events[-1].sequence, page.next_after_sequence)
             self._after_sequence = last_seq
+            self._cursor_dirty = True
+        elif piggy_supported and not epoch_mismatch_recovered and page.next_after_sequence > self._after_sequence:
+            self._after_sequence = page.next_after_sequence
+            self._cursor_dirty = True
 
-        if self._stream_epoch and self._after_sequence > self._acked_sequence:
+        # Tiered cursor durability (WP26-02): persist immediately on private order/fill/gap
+        # events or epoch transitions; batch public market-data cursor writes every N seconds.
+        must_persist_cursor = (
+            self._cursor_dirty
+            and self._state is not None
+            and self._stream_epoch is not None
+            and (
+                has_private_event
+                or epoch_changed
+                or page.recovery_required
+                or self._cursor_flush_interval_s <= 0.0
+                or (now_m - self._last_cursor_flush_at) >= self._cursor_flush_interval_s
+            )
+        )
+        if must_persist_cursor:
+            self._state.advance_cursor(self._stream_epoch, self._after_sequence)
+            self._cursor_dirty = False
+            self._last_cursor_flush_at = now_m
+
+        # Piggybacked ACK eliminates separate ack_events RPCs on normal poll loops; still
+        # send immediate explicit ACK when legacy sessions do not support piggybacking or
+        # when private/recovery events require immediate server-side watermark advancement.
+        need_explicit_ack = (
+            self._stream_epoch is not None
+            and self._after_sequence > self._acked_sequence
+            and (not piggy_supported or has_private_event or page.recovery_required)
+        )
+        if need_explicit_ack:
             try:
                 self.session.ack_events(
                     self.route,

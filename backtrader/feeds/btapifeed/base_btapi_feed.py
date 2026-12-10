@@ -213,9 +213,19 @@ class BaseBtApiFeed(DataBase):
     def do_qcheck(self, onoff: bool, qlapse: float) -> None:
         if not onoff or self.haslivedata():
             return
-        qwait = max(0.0, float(getattr(self.p, "qcheck", 0.05) or 0.05) - float(qlapse or 0.0))
+        raw_qcheck = float(getattr(self.p, "qcheck", 0.05) or 0.05)
+        # Iteration 26 WP26-03: event-driven ZMQ SUB wakeup cuts tick latency from ~25-50ms
+        # down to <1.5ms while keeping idle poll frequency low.
+        sess = getattr(self.store, "sdk_api", None) if self.store is not None else None
+        if sess is not None and bool(getattr(sess, "has_push_wakeup", False)):
+            wait_cap = 0.25 if self._timeframe == TimeFrame.Minutes else 0.15
+            wait_s = max(0.005, min(wait_cap, max(raw_qcheck, wait_cap) - float(qlapse or 0.0)))
+            self.store.wait_for_event(wait_s)
+            return
+        qwait = max(0.0, raw_qcheck - float(qlapse or 0.0))
         if qwait > 0:
-            time.sleep(min(qwait, 0.05))
+            cap = 0.20 if (self._timeframe == TimeFrame.Minutes and raw_qcheck >= 0.05) else 0.05
+            time.sleep(min(qwait, cap))
 
     def _emit_live_status_once(self) -> None:
         if not self._live_notified and self.islive() and not self._in_warmup:

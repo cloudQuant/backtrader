@@ -145,7 +145,7 @@ class BaseBtApiBroker(BrokerBase):
         self._records_by_ref: dict[int, LiveOrderRecord] = {}
         self._restored_orders: list[LiveOrderRecord] = []
         self.notifs: deque[Any] = deque()
-        self.event_trajectory: list[dict[str, Any]] = []
+        self.event_trajectory: deque[dict[str, Any]] = deque(maxlen=512)
         self.startingcash: float = 0.0
         self._cash = 0.0
         self._value = 0.0
@@ -590,8 +590,20 @@ class BaseBtApiBroker(BrokerBase):
         self._maybe_settle_risk(record)
         self._records_by_coid[coid] = record
         self._records_by_ref[bt_ref] = record
+        if len(self._records_by_coid) > 1280:
+            self._prune_terminal_records()
         self.notifs.append(record.clone_for_notification())
         return record
+
+    def _prune_terminal_records(self, max_terminal: int = 1024) -> None:
+        term = [
+            (k, r)
+            for k, r in self._records_by_coid.items()
+            if r.bt_status in _TERMINAL_BT_STATUSES and not r.execution_unknown
+        ]
+        for k, r in term[: max(0, len(term) - max_terminal)]:
+            self._records_by_coid.pop(k, None)
+            self._records_by_ref.pop(r.bt_ref, None)
 
     def buy(
         self,
