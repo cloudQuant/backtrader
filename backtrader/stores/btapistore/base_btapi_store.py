@@ -307,6 +307,13 @@ class BaseBtApiStore:
             if self._session is not None:
                 self._session.close()
 
+    def _is_bar_only_subscribers(self) -> bool:
+        return bool(self._market_subscribers) and all(
+            int(getattr(f, "_timeframe", 0) or 0) >= 4
+            and not bool(getattr(getattr(f, "_extra_options", None), "get", lambda *_: False)("intrabar_tick_wakeup", False))
+            for f in self._market_subscribers
+        )
+
     def register_feed(self, feed: Any) -> None:
         if feed not in self._market_subscribers:
             self._market_subscribers.append(feed)
@@ -315,8 +322,14 @@ class BaseBtApiStore:
             self._subscribed_symbols.add(sym)
             reg_fn = getattr(self._session, "register_subscription_symbols", None)
             if callable(reg_fn):
+                bar_only = self._is_bar_only_subscribers()
                 try:
-                    reg_fn(self.route, self._subscribed_symbols)
+                    reg_fn(self.route, self._subscribed_symbols, bar_only=bar_only)
+                except TypeError:
+                    try:
+                        reg_fn(self.route, self._subscribed_symbols)
+                    except Exception:
+                        pass
                 except Exception:
                     pass
 
@@ -404,9 +417,7 @@ class BaseBtApiStore:
         if self._supports_extended_poll is not False:
             try:
                 syms = tuple(sorted(self._subscribed_symbols)) if self._subscribed_symbols else None
-                bar_only = bool(self._market_subscribers) and all(
-                    int(getattr(f, "_timeframe", 0) or 0) >= 4 for f in self._market_subscribers
-                )
+                bar_only = self._is_bar_only_subscribers()
                 page = self.session.poll_events(
                     self.route,
                     after_sequence=after_sequence,

@@ -218,7 +218,8 @@ class BaseBtApiFeed(DataBase):
         # down to <1.5ms while keeping idle poll frequency low.
         sess = getattr(self.store, "sdk_api", None) if self.store is not None else None
         if sess is not None and bool(getattr(sess, "has_push_wakeup", False)):
-            wait_cap = 0.25 if self._timeframe == TimeFrame.Minutes else 0.15
+            is_bar_tf = int(getattr(self, "_timeframe", 0) or 0) >= int(TimeFrame.Minutes)
+            wait_cap = 0.90 if is_bar_tf else 0.15
             wait_s = max(0.005, min(wait_cap, max(raw_qcheck, wait_cap) - float(qlapse or 0.0)))
             self.store.wait_for_event(wait_s)
             return

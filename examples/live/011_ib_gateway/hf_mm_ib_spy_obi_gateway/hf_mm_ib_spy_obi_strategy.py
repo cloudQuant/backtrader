@@ -87,6 +87,13 @@ class HfMmIbSpyObiStrategy(bt.Strategy):
                 self.active_bid_order = None
             if self.active_ask_order is not None and order.ref == self.active_ask_order.ref:
                 self.active_ask_order = None
+            if len(self._last_order_status) > 512:
+                keep_refs = {
+                    o.ref for o in (self.active_bid_order, self.active_ask_order) if o is not None
+                }
+                for k in list(self._last_order_status.keys())[:-256]:
+                    if k not in keep_refs:
+                        self._last_order_status.pop(k, None)
 
     def get_net_position(self) -> float:
         now_m = time.monotonic()

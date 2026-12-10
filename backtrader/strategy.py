@@ -686,9 +686,32 @@ class Strategy(StrategyBase):
             for itcls in self._lineiterators:
                 for it in self._lineiterators[itcls]:
                     it.qbuffer(savemem=1)
-        # If savemem == 0, no action needed
+        # If savemem == 0, optionally apply bounded live QBuffer via BT_LIVE_QBUFFER_SIZE
+        # (only when at least one feed is live; zero impact on offline backtests).
         else:
-            pass
+            import os as _os
+
+            raw_qb = _os.environ.get("BT_LIVE_QBUFFER_SIZE", "0").strip()
+            try:
+                qbuf_size = max(0, int(raw_qb)) if raw_qb else 0
+            except ValueError:
+                qbuf_size = 0
+            is_live_run = any(
+                callable(getattr(d, "islive", None)) and bool(d.islive()) for d in self.datas
+            )
+            if qbuf_size > 0 and is_live_run:
+                for data in self.datas:
+                    data.qbuffer(replaying=replaying)
+                    for line in data.lines:
+                        line.minbuffer(qbuf_size)
+                for line in self.lines:
+                    line.qbuffer(savemem=1)
+                    line.minbuffer(qbuf_size)
+                for itcls in self._lineiterators:
+                    for it in self._lineiterators[itcls]:
+                        it.qbuffer(savemem=1)
+                        for line in getattr(it, "lines", ()):
+                            line.minbuffer(qbuf_size)
 
     def _iter_strategy_lineactions(self):
         """Yield LineActions stored as strategy attributes."""
@@ -2254,6 +2277,63 @@ class Strategy(StrategyBase):
         """
         self._tradehistoryon = onoff
 
+    def _resolved_live_history_cap(self):
+        """Return bounded live history cap for _orders/_trades (0 = unbounded backtest mode)."""
+        cap = self.__dict__.get("_live_order_history_cap")
+        if cap is None:
+            import os as _os
+
+            raw = _os.environ.get("BT_LIVE_ORDER_HISTORY_CAP", "0").strip()
+            try:
+                cap = max(0, int(raw)) if raw else 0
+            except ValueError:
+                cap = 0
+            self.__dict__["_live_order_history_cap"] = cap
+        return cap
+
+    def _prune_live_orders_and_maps(self, cap):
+        """Retain all alive orders plus at most the newest ``cap`` terminal orders."""
+        if cap <= 0:
+            return
+        orders = self._orders
+        if len(orders) > cap + 64:
+            alive = []
+            terminal = []
+            for o in orders:
+                try:
+                    is_alive = bool(o.alive())
+                except Exception:
+                    is_alive = False
+                if is_alive:
+                    alive.append(o)
+                else:
+                    terminal.append(o)
+            if len(terminal) > cap:
+                terminal = terminal[-cap:]
+            self._orders = alive + terminal
+        fc_trades = self.__dict__.get("_fee_correction_trades")
+        if isinstance(fc_trades, dict) and len(fc_trades) > cap * 2:
+            keep = {}
+            closed_items = []
+            for ref, trd in fc_trades.items():
+                if not getattr(trd, "isclosed", True):
+                    keep[ref] = trd
+                else:
+                    closed_items.append((ref, trd))
+            for ref, trd in closed_items[-cap:]:
+                keep[ref] = trd
+            self.__dict__["_fee_correction_trades"] = keep
+        fc_applied = self.__dict__.get("_fee_corrections_applied")
+        if isinstance(fc_applied, dict) and len(fc_applied) > cap * 2:
+            keep_refs = list(fc_applied.keys())[-cap:]
+            self.__dict__["_fee_corrections_applied"] = {r: fc_applied[r] for r in keep_refs}
+        last_st = self.__dict__.get("_last_order_status")
+        if isinstance(last_st, dict) and len(last_st) > cap * 2:
+            pending_refs = self.__dict__.get("pending_orders") or {}
+            for k in list(last_st.keys())[:-cap]:
+                if k not in pending_refs:
+                    last_st.pop(k, None)
+
     def clear(self):
         """Clear pending orders and trades.
 
@@ -2266,6 +2346,9 @@ class Strategy(StrategyBase):
         self._orders.extend(self._orderspending)
         self._orderspending = []
         self._tradespending = []
+        cap = self._resolved_live_history_cap()
+        if cap > 0:
+            self._prune_live_orders_and_maps(cap)
 
     @staticmethod
     def _service_recovery_trade_float_hex(value, *, positive=False, nonzero=False):
@@ -3255,6 +3338,13 @@ class Strategy(StrategyBase):
                         if self._tradehistoryon:
                             trade.enable_bounded_history(trade.trade_instance_id)
                     datatrades.append(trade)
+                    _trade_cap = self._resolved_live_history_cap()
+                    if _trade_cap > 0 and len(datatrades) > _trade_cap + 32:
+                        _open = [t for t in datatrades[:-1] if not getattr(t, "isclosed", True)]
+                        _closed = [t for t in datatrades[:-1] if getattr(t, "isclosed", True)]
+                        if len(_closed) > _trade_cap:
+                            _closed = _closed[-_trade_cap:]
+                        datatrades[:] = _open + _closed + [datatrades[-1]]
                     _mark_trade_economics(trade, order)
                 # Update trade
                 trade.update(

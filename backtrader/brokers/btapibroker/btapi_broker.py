@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 from collections import deque
 from decimal import Decimal
@@ -143,6 +144,8 @@ class BaseBtApiBroker(BrokerBase):
         self._seq = 0
         self._records_by_coid: dict[str, LiveOrderRecord] = {}
         self._records_by_ref: dict[int, LiveOrderRecord] = {}
+        _cap_raw = os.environ.get("BT_LIVE_ORDER_HISTORY_CAP", "").strip()
+        self._max_terminal_records = max(128, int(_cap_raw)) if _cap_raw.isdigit() and int(_cap_raw) > 0 else 1024
         self._restored_orders: list[LiveOrderRecord] = []
         self.notifs: deque[Any] = deque()
         self.event_trajectory: deque[dict[str, Any]] = deque(maxlen=512)
@@ -590,8 +593,8 @@ class BaseBtApiBroker(BrokerBase):
         self._maybe_settle_risk(record)
         self._records_by_coid[coid] = record
         self._records_by_ref[bt_ref] = record
-        if len(self._records_by_coid) > 1280:
-            self._prune_terminal_records()
+        if len(self._records_by_coid) > self._max_terminal_records + 128:
+            self._prune_terminal_records(max_terminal=self._max_terminal_records)
         self.notifs.append(record.clone_for_notification())
         return record
 

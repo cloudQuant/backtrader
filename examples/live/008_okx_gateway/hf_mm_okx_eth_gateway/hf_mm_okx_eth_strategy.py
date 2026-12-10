@@ -124,6 +124,11 @@ class HfMarketMakingEthStrategy(bt.Strategy):
             self.pending_submitted_at.pop(order.ref, None)
             if symbol in self.pending_by_symbol:
                 self.pending_by_symbol[symbol].discard(order.ref)
+            if len(self._last_order_status) > 512:
+                active_refs = set(self.pending_orders.keys())
+                for k in list(self._last_order_status.keys())[:-256]:
+                    if k not in active_refs:
+                        self._last_order_status.pop(k, None)
 
     def is_live_ready(self) -> bool:
         if not self.datas:

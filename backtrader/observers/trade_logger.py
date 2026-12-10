@@ -332,6 +332,8 @@ class TradeLogger(Observer):
         "position_log_on_change_only": False,
         "position_heartbeat_seconds": 0.0,
         "value_log_interval_seconds": 0.0,
+        "value_log_min_interval_seconds": 0.0,
+        "snapshot_min_interval_seconds": 0.0,
         "bar_log_min_interval_seconds": 0.0,
         # An opt-in, separate file avoids changing the established legacy
         # snapshot output while allowing live users to retain the account
@@ -2652,6 +2654,16 @@ class TradeLogger(Observer):
         last_callback = self._position_snapshot_last_callback
 
         if bool(getattr(self.p, "snapshot_on_change_only", False)):
+            min_snap_s = float(getattr(self.p, "snapshot_min_interval_seconds", 0.0) or 0.0)
+            if min_snap_s <= 0.0:
+                raw_snap_s = os.environ.get("BT_TRADELOGGER_SNAPSHOT_INTERVAL_S", "").strip()
+                if raw_snap_s:
+                    try:
+                        min_snap_s = max(0.0, float(raw_snap_s))
+                    except ValueError:
+                        min_snap_s = 0.0
+            now_snap_mono = time.monotonic()
+            prev_snap_mono = self.__dict__.get("_last_snapshot_mono")
             cur_sig = self._current_nonzero_position_sig()
             prev_sig = self.__dict__.get("_last_saved_snapshot_sig", _UNSET)
             sig_changed = prev_sig is _UNSET or cur_sig != prev_sig
@@ -2660,8 +2672,16 @@ class TradeLogger(Observer):
                 and (last_callback is None or callback_count - last_callback >= interval)
             )
             if sig_changed or interval_due:
+                if (
+                    min_snap_s > 0.0
+                    and prev_snap_mono is not None
+                    and prev_sig is not _UNSET
+                    and (now_snap_mono - prev_snap_mono) < min_snap_s
+                ):
+                    return
                 self._save_position_snapshot()
                 self._last_saved_snapshot_sig = cur_sig
+                self._last_snapshot_mono = now_snap_mono
                 self._position_snapshot_last_callback = callback_count
             return
 
@@ -3096,12 +3116,25 @@ class TradeLogger(Observer):
             min_interval = float(getattr(self.p, "value_log_interval_seconds", 0.0) or 0.0)
         except (TypeError, ValueError):
             min_interval = 0.0
-        if min_interval > 0.0:
+        try:
+            hard_min_interval = float(getattr(self.p, "value_log_min_interval_seconds", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            hard_min_interval = 0.0
+        if hard_min_interval <= 0.0:
+            raw_vmin = os.environ.get("BT_TRADELOGGER_VALUE_INTERVAL_S", "").strip()
+            if raw_vmin:
+                try:
+                    hard_min_interval = max(0.0, float(raw_vmin))
+                except ValueError:
+                    hard_min_interval = 0.0
+        if min_interval > 0.0 or hard_min_interval > 0.0:
             now_mono = time.monotonic()
             prev_cash = self.__dict__.get("_last_logged_cash_sig", _UNSET)
             prev_mono = self.__dict__.get("_last_value_log_mono")
+            if hard_min_interval > 0.0 and prev_mono is not None and (now_mono - prev_mono) < hard_min_interval:
+                return
             cash_changed = prev_cash is _UNSET or cash_sig != prev_cash
-            if not cash_changed and prev_mono is not None and (now_mono - prev_mono) < min_interval:
+            if min_interval > 0.0 and not cash_changed and prev_mono is not None and (now_mono - prev_mono) < min_interval:
                 return
             self._last_logged_cash_sig = cash_sig
             self._last_value_log_mono = now_mono
