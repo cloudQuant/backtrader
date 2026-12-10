@@ -294,6 +294,11 @@ class BaseBtApiFeed(DataBase):
                     )
                 )
                 cur = self._active_bucket
+                if cur is not None and b_start < cur["bucket_start"]:
+                    # CR28-26: ignore out-of-order late ticks belonging to an older bar bucket.
+                    return
+                if self._last_open_time_utc is not None and b_start_utc <= self._last_open_time_utc:
+                    return
                 if cur is not None and b_start > cur["bucket_start"]:
                     closed_bar = BarSnapshot(
                         route=payload.route,
@@ -367,7 +372,11 @@ class BaseBtApiFeed(DataBase):
         del forcedata
         self._end_warmup_if_drained()
         if self.store is not None and not self._queue:
-            self.store.drain_events()
+            poller = getattr(self.store, "poll_market_events", None)
+            if callable(poller):
+                poller()
+            else:
+                self.store.drain_events()
         self._flush_expired_bucket()
         while self._pending_ticks and len(self) > 0:
             self._dispatch_tick_to_cerebro(self._pending_ticks.popleft())
@@ -375,7 +384,11 @@ class BaseBtApiFeed(DataBase):
     def _load(self) -> bool | None:
         self._end_warmup_if_drained()
         if not self._queue and self.store is not None:
-            self.store.drain_events()
+            poller = getattr(self.store, "poll_market_events", None)
+            if callable(poller):
+                poller()
+            else:
+                self.store.drain_events()
         self._flush_expired_bucket()
         while self._pending_ticks and len(self) > 0:
             self._dispatch_tick_to_cerebro(self._pending_ticks.popleft())

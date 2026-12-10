@@ -27,9 +27,13 @@ from ...position import Position
 from ...stores.btapistore.base_btapi_store import BaseBtApiStore
 from .order_translator import (
     LiveOrderRecord,
+    allocate_bt_order_ref,
+    apply_cancel_outcome,
     build_cancel_request,
     build_close_plan_request,
     build_order_request,
+    estimate_order_notional,
+    is_definite_pre_send_error,
     map_snapshot_to_bt_status,
     record_fill_progress_on_order,
 )
@@ -149,6 +153,8 @@ class BaseBtApiBroker(BrokerBase):
         self._restored_orders: list[LiveOrderRecord] = []
         self.notifs: deque[Any] = deque()
         self.event_trajectory: deque[dict[str, Any]] = deque(maxlen=512)
+        self._seen_fill_ids: set[str] = set()
+        self._seen_fill_order: deque[str] = deque()
         self.startingcash: float = 0.0
         self._cash = 0.0
         self._value = 0.0
@@ -229,7 +235,7 @@ class BaseBtApiBroker(BrokerBase):
                 continue
             self._seq += 1
             rec = LiveOrderRecord(
-                bt_ref=self._seq,
+                bt_ref=allocate_bt_order_ref(),
                 symbol=snap.symbol,
                 side=snap.side,
                 order_type=snap.order_type,
@@ -263,9 +269,15 @@ class BaseBtApiBroker(BrokerBase):
     def take_over_restored_orders(self, strategy: Any = None) -> list[LiveOrderRecord]:
         taken = list(self._restored_orders)
         self._restored_orders.clear()
+        datas = tuple(getattr(strategy, "datas", ()) or ()) if strategy is not None else ()
         for rec in taken:
             if strategy is not None:
                 rec.owner = strategy
+                if rec.data is None and datas:
+                    rec.data = next(
+                        (d for d in datas if getattr(d, "symbol_code", None) == rec.symbol or getattr(d, "_name", None) == rec.symbol),
+                        datas[0],
+                    )
         return taken
 
     def _refresh_account_summary_cached(self) -> None:
@@ -475,7 +487,7 @@ class BaseBtApiBroker(BrokerBase):
                     }
                 ).encode("ascii")
             ).hexdigest()
-            notional = (req.quantity * req.price) if req.price is not None else None
+            notional = estimate_order_notional(req, data, self.store, meta)
             decision = self._risk_port.reserve_order(
                 route=self.store.route,
                 account_id=self.store.account_id,
@@ -489,7 +501,16 @@ class BaseBtApiBroker(BrokerBase):
                 raise RuntimeError(f"RISK_ADMISSION_DENIED: {decision.reason or 'denied'}")
             risk_reservation_id = decision.reservation_id
 
-        outcome = self.store.place_order(req)
+        try:
+            outcome = self.store.place_order(req)
+        except Exception as exc:
+            if risk_reservation_id is not None and self._risk_port is not None:
+                st = WriteStatus.DEFINITE_REJECT if is_definite_pre_send_error(exc) else WriteStatus.EXECUTION_UNKNOWN
+                try:
+                    self._risk_port.release_reservation(risk_reservation_id, status=st)
+                except Exception:
+                    pass
+            raise
         self._invalidate_caches()
         risk_already_released = False
         if (
@@ -514,7 +535,7 @@ class BaseBtApiBroker(BrokerBase):
             bt_ref = int(getattr(bt_order, "ref", self._seq))
         except Exception:
             bt_order = None
-            bt_ref = self._seq
+            bt_ref = allocate_bt_order_ref()
 
         record = LiveOrderRecord(
             bt_ref=bt_ref,
@@ -696,38 +717,32 @@ class BaseBtApiBroker(BrokerBase):
         req = build_cancel_request(record, strategy_id=self.store.strategy_id)
         outcome = self.store.cancel_order(req)
         self._invalidate_caches()
-        if outcome.status == WriteStatus.SENT:
-            record.bt_status = Order.Canceled
-            self._maybe_settle_risk(record)
-        elif outcome.execution_unknown:
-            record.execution_unknown = True
+        apply_cancel_outcome(
+            record, outcome, self._trade_positions,
+            record.comminfo or self.getcommissioninfo(record.data or record.symbol),
+            self._maybe_settle_risk,
+        )
         self.event_trajectory.append(
-            {
-                "kind": "CANCEL",
-                "client_order_id": record.client_order_id,
-                "status": outcome.status.value,
-            }
+            {"kind": "CANCEL", "client_order_id": record.client_order_id, "status": outcome.status.value}
         )
         self.notifs.append(record.clone_for_notification())
         return outcome
 
     def next(self) -> None:
-        envelopes = self.store.drain_events()
+        drain_fn = getattr(self.store, "drain_broker_events", None)
+        envelopes = drain_fn() if callable(drain_fn) else self.store.drain_events()
         saw_order_or_fill = False
         for env in envelopes:
             payload = env.payload
             if isinstance(payload, OrderSnapshot):
                 saw_order_or_fill = True
-                rec = (
-                    self._records_by_coid.get(payload.client_order_id)
-                    if payload.client_order_id
-                    else None
-                )
+                rec = self._records_by_coid.get(payload.client_order_id) if payload.client_order_id else None
                 bt_st = map_snapshot_to_bt_status(payload)
                 if rec is not None:
                     prev_st, prev_qty, prev_unk = rec.bt_status, rec.filled_quantity, rec.execution_unknown
                     rec.venue_order_id = payload.order_id
-                    rec.filled_quantity = payload.filled_quantity
+                    if payload.filled_quantity > rec.filled_quantity:
+                        rec.filled_quantity = payload.filled_quantity
                     if payload.avg_fill_price is not None:
                         rec.avg_fill_price = payload.avg_fill_price
                     rec.bt_status = bt_st
@@ -737,46 +752,37 @@ class BaseBtApiBroker(BrokerBase):
                         rec.addinfo(error_msg=str(reject_reason))
                     self._record_fill(rec)
                     self._maybe_settle_risk(rec)
-                    if (
-                        bt_st != prev_st
-                        or payload.filled_quantity != prev_qty
-                        or prev_unk
-                        or rec._pending_exbits
-                    ):
+                    if bt_st != prev_st or rec.filled_quantity != prev_qty or prev_unk or rec._pending_exbits:
                         self.notifs.append(rec.clone_for_notification())
                 self.event_trajectory.append(
-                    {
-                        "kind": "ORDER_EVENT",
-                        "symbol": payload.symbol,
-                        "client_order_id": payload.client_order_id,
-                        "status": payload.status.value,
-                        "filled_quantity": str(payload.filled_quantity),
-                    }
+                    {"kind": "ORDER_EVENT", "symbol": payload.symbol, "client_order_id": payload.client_order_id,
+                     "status": payload.status.value, "filled_quantity": str(payload.filled_quantity)}
                 )
             elif isinstance(payload, FillSnapshot):
+                fid = str(getattr(payload, "fill_id", "") or "") or f"{env.stream_epoch}:{env.sequence}"
+                if fid in self._seen_fill_ids:
+                    continue
+                self._seen_fill_ids.add(fid)
+                self._seen_fill_order.append(fid)
+                if len(self._seen_fill_order) > 2048:
+                    self._seen_fill_ids.discard(self._seen_fill_order.popleft())
                 saw_order_or_fill = True
-                rec = (
-                    self._records_by_coid.get(payload.client_order_id)
-                    if payload.client_order_id
-                    else None
-                )
+                rec = self._records_by_coid.get(payload.client_order_id) if payload.client_order_id else None
                 if rec is not None:
                     rec._last_fill_price = payload.price
                     if rec.avg_fill_price is None:
                         rec.avg_fill_price = payload.price
                 self.event_trajectory.append(
-                    {
-                        "kind": "FILL_EVENT",
-                        "symbol": payload.symbol,
-                        "client_order_id": payload.client_order_id,
-                        "quantity": str(payload.quantity),
-                        "price": str(payload.price),
-                    }
+                    {"kind": "FILL_EVENT", "symbol": payload.symbol, "client_order_id": payload.client_order_id,
+                     "quantity": str(payload.quantity), "price": str(payload.price)}
                 )
             elif isinstance(payload, PositionSnapshot):
                 saw_order_or_fill = True
         if saw_order_or_fill:
             self._invalidate_caches()
+        commit_fn = getattr(self.store, "commit_broker_events", None)
+        if envelopes and callable(commit_fn):
+            commit_fn(envelopes)
 
     def get_notification(self) -> Any:
         return self.notifs.popleft() if self.notifs else None

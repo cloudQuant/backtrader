@@ -28,7 +28,11 @@ class LocalStrategyResource:
     strategy_uuid: str
 
 
-def ensure_local_strategy_identity(strategy_dir: Path) -> str:
+def ensure_local_strategy_identity(
+    strategy_dir: Path,
+    *,
+    strategy_uuid: str | None = None,
+) -> str:
     """Ensure ``<strategy_dir>/state/identity.json`` and companion files exist."""
     strategy_dir = Path(strategy_dir).resolve()
     paths = StatePaths(strategy_dir)
@@ -36,7 +40,7 @@ def ensure_local_strategy_identity(strategy_dir: Path) -> str:
     if os.path.exists(paths.identity):
         ident = load_identity(strategy_dir, expected_mode="gateway")
         return str(ident.strategy_uuid)
-    ident = initialize_identity(strategy_dir, mode="gateway")
+    ident = initialize_identity(strategy_dir, mode="gateway", strategy_uuid=strategy_uuid)
     return str(ident.strategy_uuid)
 
 

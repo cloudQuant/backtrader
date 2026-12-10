@@ -3767,7 +3767,7 @@ class TradeLogger(Observer):
             "dtopen": dtopen,
             "dtclose": dtclose if trade.isclosed else None,
             "ref": trade.ref,
-            "data_name": trade.data._name,
+            "data_name": getattr(getattr(trade, "data", None), "_name", None) or getattr(getattr(trade, "data", None), "symbol_code", "") or "UNKNOWN",
             "size": trade.size,
             "price": trade.price,
             "value": trade.value,
@@ -3804,7 +3804,7 @@ class TradeLogger(Observer):
         return (
             f"{log_time} | {status} | "
             f"datetime={event_time} | dtopen={dtopen or ''} | "
-            f"dtclose={dtclose or ''} | ref={trade.ref} | data={trade.data._name} | "
+            f"dtclose={dtclose or ''} | ref={trade.ref} | data={getattr(getattr(trade, 'data', None), '_name', None) or getattr(getattr(trade, 'data', None), 'symbol_code', '') or 'UNKNOWN'} | "
             f"size={trade.size} | price={trade.price:.4f} | value={trade.value:.4f} | "
             f"commission={commission} | pnl={pnl} | pnlcomm={pnlcomm}"
         )

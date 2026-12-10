@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import queue
 import time
+from collections import deque
 from typing import Any
 
 from bt_api_base.contracts import (
@@ -208,7 +209,10 @@ class BaseBtApiStore:
         self.freeze_reason: str | None = None
         self._stream_epoch: str | None = None
         self._after_sequence: int = 0
+        self._projected_sequence: int = 0
         self._acked_sequence: int = 0
+        self._pending_broker_events: deque[StreamEventEnvelope] = deque()
+        self._buffered_broker_keys: set[tuple[str, int]] = set()
         self._market_subscribers: list[Any] = []
         self._subscribed_symbols: set[str] = set()
         self._cursor_dirty: bool = False
@@ -229,6 +233,7 @@ class BaseBtApiStore:
         )
         if self._state is not None:
             self._stream_epoch, self._after_sequence = self._state.load_cursor()
+            self._projected_sequence = self._after_sequence
             self._acked_sequence = self._after_sequence
 
     @property
@@ -275,11 +280,20 @@ class BaseBtApiStore:
             self._started = True
             self.is_connected = self._session is not None
 
+    def _committable_sequence(self) -> int:
+        """Highest continuous sequence that does not cross any unprojected private event (CR28-01)."""
+        if not self._pending_broker_events:
+            return self._after_sequence
+        first_pending = int(self._pending_broker_events[0].sequence)
+        return max(self._projected_sequence, min(self._after_sequence, first_pending - 1))
+
     def _flush_cursor_if_dirty(self) -> None:
-        if self._cursor_dirty and self._state is not None and self._stream_epoch:
+        safe_seq = self._committable_sequence()
+        if self._cursor_dirty and self._state is not None and self._stream_epoch and safe_seq >= 0:
             try:
-                self._state.advance_cursor(self._stream_epoch, self._after_sequence)
-                self._cursor_dirty = False
+                self._state.advance_cursor(self._stream_epoch, safe_seq)
+                self._projected_sequence = max(self._projected_sequence, safe_seq)
+                self._cursor_dirty = bool(self._pending_broker_events)
                 self._last_cursor_flush_at = time.monotonic()
             except Exception:
                 pass
@@ -287,18 +301,19 @@ class BaseBtApiStore:
     def stop(self) -> None:
         if self._started:
             self._flush_cursor_if_dirty()
+            safe_seq = self._committable_sequence()
             if (
                 self._session is not None
                 and self._stream_epoch
-                and self._after_sequence > self._acked_sequence
+                and safe_seq > self._acked_sequence
             ):
                 try:
                     self._session.ack_events(
                         self.route,
-                        sequence=self._after_sequence,
+                        sequence=safe_seq,
                         expected_epoch=self._stream_epoch,
                     )
-                    self._acked_sequence = self._after_sequence
+                    self._acked_sequence = safe_seq
                 except Exception:
                     pass
             ProcessModeFence.release(self.config)
@@ -404,13 +419,14 @@ class BaseBtApiStore:
         ).unwrap_verified()
 
     def _poll_session_page(self, *, after_sequence: int, expected_epoch: str | None, limit: int) -> tuple[EventPage, bool]:
-        """Poll session with piggybacked ACK and symbol filter when supported."""
+        """Poll session with piggybacked ACK (strictly <= projected watermark) and symbol filter."""
+        safe_ack = self._committable_sequence()
         piggy_ack = (
-            self._after_sequence
+            safe_ack
             if (
                 expected_epoch is not None
                 and self._stream_epoch == expected_epoch
-                and self._after_sequence > self._acked_sequence
+                and safe_ack > self._acked_sequence
             )
             else None
         )
@@ -441,8 +457,103 @@ class BaseBtApiStore:
         )
         return page, False
 
-    def drain_events(self, *, max_items: int = 100) -> tuple[StreamEventEnvelope, ...]:
-        """Poll reliable events, fan out market updates, and persist cursors by event tier."""
+    def _ack_and_persist_watermark(
+        self,
+        *,
+        safe_seq: int,
+        force_persist: bool,
+        force_ack: bool,
+        piggy_supported: bool,
+    ) -> None:
+        from bt_api_base.contracts.errors import StreamEpochMismatchError
+
+        now_m = time.monotonic()
+        if safe_seq > self._projected_sequence:
+            self._projected_sequence = safe_seq
+            self._cursor_dirty = True
+        must_persist = (
+            self._state is not None
+            and self._stream_epoch is not None
+            and (self._cursor_dirty or force_persist)
+            and (
+                force_persist
+                or self._cursor_flush_interval_s <= 0.0
+                or (now_m - self._last_cursor_flush_at) >= self._cursor_flush_interval_s
+            )
+        )
+        if must_persist and self._state is not None and self._stream_epoch is not None:
+            self._state.advance_cursor(self._stream_epoch, self._projected_sequence)
+            self._cursor_dirty = bool(self._pending_broker_events)
+            self._last_cursor_flush_at = now_m
+
+        need_explicit_ack = (
+            self._stream_epoch is not None
+            and self._projected_sequence > self._acked_sequence
+            and (not piggy_supported or force_ack)
+        )
+        if need_explicit_ack and self._stream_epoch is not None:
+            try:
+                self.session.ack_events(
+                    self.route,
+                    sequence=self._projected_sequence,
+                    expected_epoch=self._stream_epoch,
+                )
+                self._acked_sequence = self._projected_sequence
+            except ShadowWriteBlockedError:
+                raise
+            except StreamEpochMismatchError:
+                self.order_entry_frozen = True
+                self.freeze_reason = "stream_epoch_mismatch"
+                self._stream_epoch = None
+                self._after_sequence = 0
+                self._projected_sequence = 0
+                self._acked_sequence = 0
+                self._pending_broker_events.clear()
+                self._buffered_broker_keys.clear()
+            except Exception:
+                # Transient RPC timeout on cumulative ACK watermark: retry on next poll/commit
+                pass
+
+    def poll_market_events(self, *, max_items: int = 100) -> tuple[StreamEventEnvelope, ...]:
+        """Feed-side poll: fans out market payloads and buffers private events without ACKing them."""
+        return self.drain_events(max_items=max_items, consume_broker_events=False)
+
+    def drain_broker_events(self, *, max_items: int = 100) -> tuple[StreamEventEnvelope, ...]:
+        """Broker-side poll: pulls fresh events and returns buffered private envelopes pending commit."""
+        self.drain_events(max_items=max_items, consume_broker_events=False)
+        return tuple(self._pending_broker_events)
+
+    def commit_broker_events(
+        self,
+        envelopes: tuple[StreamEventEnvelope, ...] | list[StreamEventEnvelope],
+    ) -> None:
+        """Advance projected/persisted/ACKed watermarks only after Broker finishes projecting."""
+        if not envelopes:
+            return
+        committed_keys = {(str(e.stream_epoch), int(e.sequence)) for e in envelopes}
+        while self._pending_broker_events:
+            head = self._pending_broker_events[0]
+            hkey = (str(head.stream_epoch), int(head.sequence))
+            if hkey in committed_keys:
+                self._pending_broker_events.popleft()
+                self._buffered_broker_keys.discard(hkey)
+            else:
+                break
+        safe_seq = self._committable_sequence()
+        self._ack_and_persist_watermark(
+            safe_seq=safe_seq,
+            force_persist=True,
+            force_ack=True,
+            piggy_supported=bool(self._supports_extended_poll),
+        )
+
+    def drain_events(
+        self,
+        *,
+        max_items: int = 100,
+        consume_broker_events: bool = True,
+    ) -> tuple[StreamEventEnvelope, ...]:
+        """Poll reliable events, fan out market updates, and enforce 3-cursor durability (CR28-01)."""
         from bt_api_base.contracts.errors import StreamEpochMismatchError
 
         epoch_mismatch_recovered = False
@@ -458,8 +569,11 @@ class BaseBtApiStore:
             self.freeze_reason = "stream_epoch_mismatch"
             self._stream_epoch = None
             self._after_sequence = 0
+            self._projected_sequence = 0
             self._acked_sequence = 0
             self._cursor_dirty = False
+            self._pending_broker_events.clear()
+            self._buffered_broker_keys.clear()
             try:
                 self.reconcile_after_gap()
                 page, piggy_supported = self._poll_session_page(
@@ -479,7 +593,10 @@ class BaseBtApiStore:
         if epoch_changed:
             self.order_entry_frozen = True
             self.freeze_reason = f"stream_epoch_changed:{self._stream_epoch}->{page.stream_epoch}"
+            self._projected_sequence = 0
             self._acked_sequence = 0
+            self._pending_broker_events.clear()
+            self._buffered_broker_keys.clear()
         self._stream_epoch = page.stream_epoch
         if page.recovery_required:
             self.order_entry_frozen = True
@@ -487,6 +604,7 @@ class BaseBtApiStore:
 
         gap_seen = False
         has_private_event = False
+        market_envelopes: list[StreamEventEnvelope] = []
         for env in page.events:
             payload = env.payload
             if isinstance(payload, StreamGapNotice):
@@ -495,73 +613,67 @@ class BaseBtApiStore:
                 self.order_entry_frozen = True
                 self.freeze_reason = payload.reason
             elif isinstance(payload, (BarSnapshot, TickerSnapshot)):
+                market_envelopes.append(env)
                 for feed in self._market_subscribers:
                     feed.push_market_payload(payload)
-            elif not isinstance(payload, OrderBookSnapshot):
+            elif isinstance(payload, OrderBookSnapshot):
+                market_envelopes.append(env)
+            else:
                 has_private_event = True
+                bkey = (str(env.stream_epoch), int(env.sequence))
+                if bkey not in self._buffered_broker_keys:
+                    self._buffered_broker_keys.add(bkey)
+                    self._pending_broker_events.append(env)
 
-        now_m = time.monotonic()
         if page.events:
-            last_seq = max(page.events[-1].sequence, page.next_after_sequence)
-            self._after_sequence = last_seq
+            last_seq = max(int(page.events[-1].sequence), int(page.next_after_sequence))
+            self._after_sequence = max(self._after_sequence, last_seq)
             self._cursor_dirty = True
         elif piggy_supported and not epoch_mismatch_recovered and page.next_after_sequence > self._after_sequence:
-            self._after_sequence = page.next_after_sequence
+            self._after_sequence = int(page.next_after_sequence)
             self._cursor_dirty = True
 
-        # Tiered cursor durability (WP26-02): persist immediately on private order/fill/gap
-        # events or epoch transitions; batch public market-data cursor writes every N seconds.
-        must_persist_cursor = (
-            self._cursor_dirty
-            and self._state is not None
-            and self._stream_epoch is not None
-            and (
-                has_private_event
-                or epoch_changed
-                or page.recovery_required
-                or self._cursor_flush_interval_s <= 0.0
-                or (now_m - self._last_cursor_flush_at) >= self._cursor_flush_interval_s
+        if not consume_broker_events:
+            safe_seq = self._committable_sequence()
+            self._ack_and_persist_watermark(
+                safe_seq=safe_seq,
+                force_persist=bool(epoch_changed or (gap_seen and not self._pending_broker_events)),
+                force_ack=bool((gap_seen or page.recovery_required) and not self._pending_broker_events),
+                piggy_supported=piggy_supported,
             )
-        )
-        if must_persist_cursor:
-            self._state.advance_cursor(self._stream_epoch, self._after_sequence)
-            self._cursor_dirty = False
-            self._last_cursor_flush_at = now_m
+            if self.order_entry_frozen and not gap_seen and not page.has_more and not self._pending_broker_events:
+                try:
+                    self.reconcile_after_gap()
+                except Exception:
+                    pass
+            return tuple(market_envelopes)
 
-        # Piggybacked ACK eliminates separate ack_events RPCs on normal poll loops; still
-        # send immediate explicit ACK when legacy sessions do not support piggybacking or
-        # when private/recovery events require immediate server-side watermark advancement.
-        need_explicit_ack = (
-            self._stream_epoch is not None
-            and self._after_sequence > self._acked_sequence
-            and (not piggy_supported or has_private_event or page.recovery_required)
-        )
-        if need_explicit_ack:
-            try:
-                self.session.ack_events(
-                    self.route,
-                    sequence=self._after_sequence,
-                    expected_epoch=self._stream_epoch,
-                )
-                self._acked_sequence = self._after_sequence
-            except ShadowWriteBlockedError:
-                raise
-            except StreamEpochMismatchError:
-                self.order_entry_frozen = True
-                self.freeze_reason = "stream_epoch_mismatch"
-                self._stream_epoch = None
-                self._after_sequence = 0
-                self._acked_sequence = 0
-            except Exception:
-                # Transient RPC timeout on cumulative ACK watermark: retry on next drain_events()
-                pass
+        # Direct caller consuming all events (backward-compatible drain_events() contract).
+        pending_broker = list(self._pending_broker_events)
+        self._pending_broker_events.clear()
+        self._buffered_broker_keys.clear()
+        combined: list[StreamEventEnvelope] = list(pending_broker)
+        seen_keys = {(str(e.stream_epoch), int(e.sequence)) for e in combined}
+        for env in page.events:
+            ekey = (str(env.stream_epoch), int(env.sequence))
+            if ekey not in seen_keys:
+                seen_keys.add(ekey)
+                combined.append(env)
+        combined.sort(key=lambda e: int(e.sequence))
 
+        had_private = bool(pending_broker) or has_private_event
+        self._ack_and_persist_watermark(
+            safe_seq=self._after_sequence,
+            force_persist=bool(had_private or epoch_changed or page.recovery_required),
+            force_ack=bool(had_private or page.recovery_required),
+            piggy_supported=piggy_supported,
+        )
         if self.order_entry_frozen and not gap_seen and not page.has_more:
             try:
                 self.reconcile_after_gap()
             except Exception:
                 pass
-        return page.events
+        return tuple(combined)
 
     def reconcile_after_gap(self) -> tuple[tuple[OrderSnapshot, ...], tuple[PositionSnapshot, ...]]:
         """Verify complete open-order & strategy-position snapshots before unfreezing writes."""

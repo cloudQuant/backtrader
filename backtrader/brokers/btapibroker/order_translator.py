@@ -21,7 +21,7 @@ from bt_api_base.contracts import (
     TimeInForce,
 )
 
-from ...order import Order, OrderExecutionBit
+from ...order import _ORDER_REF_LOCK, Order, OrderBase, OrderExecutionBit
 from ...position import Position, trade_key_from_order
 from ...utils import AutoOrderedDict
 
@@ -448,11 +448,121 @@ def map_snapshot_to_bt_status(snap: OrderSnapshot) -> int:
     return mapping.get(snap.status, Order.Submitted)
 
 
+def allocate_bt_order_ref() -> int:
+    """Allocate a globally unique Backtrader order ref from ``OrderBase.refbasis`` (CR28-27)."""
+    with _ORDER_REF_LOCK:
+        return int(next(OrderBase.refbasis))
+
+
+def estimate_order_notional(
+    req: OrderRequest,
+    data: Any,
+    store: Any,
+    meta: dict[str, Any] | None = None,
+) -> Decimal | None:
+    """Estimate order notional in account quote/contract units for Risk admission (CR28-05)."""
+    ref_px = req.price
+    if ref_px is None or ref_px <= 0:
+        tk = getattr(data, "latest_ticker", None) if not isinstance(data, str) else None
+        if tk is not None:
+            cand = (
+                getattr(tk, "ask_price", None)
+                if req.side == OrderSide.BUY
+                else getattr(tk, "bid_price", None)
+            ) or getattr(tk, "last_price", None)
+            if cand is not None and _to_decimal(cand) > 0:
+                ref_px = _to_decimal(cand)
+        if (ref_px is None or ref_px <= 0) and not isinstance(data, str) and hasattr(data, "close"):
+            try:
+                if len(data) > 0:
+                    c0 = float(data.close[0])
+                    if math.isfinite(c0) and c0 > 0:
+                        ref_px = Decimal(str(c0))
+            except Exception:
+                pass
+        if (ref_px is None or ref_px <= 0) and store is not None:
+            try:
+                tk2 = store.session.get_ticker(store.route, req.symbol)
+                cand2 = (
+                    getattr(tk2, "ask_price", None)
+                    if req.side == OrderSide.BUY
+                    else getattr(tk2, "bid_price", None)
+                ) or getattr(tk2, "last_price", None)
+                if cand2 is not None and _to_decimal(cand2) > 0:
+                    ref_px = _to_decimal(cand2)
+            except Exception:
+                pass
+    if ref_px is None or ref_px <= 0:
+        return None
+    mult = Decimal("1")
+    if meta and req.quantity_unit in ("contracts", "lots"):
+        raw_m = meta.get("multiplier")
+        if raw_m is not None:
+            try:
+                m_dec = _to_decimal(raw_m)
+                if m_dec > 0:
+                    mult = m_dec
+            except Exception:
+                pass
+    return abs(req.quantity) * ref_px * mult
+
+
+def is_definite_pre_send_error(exc: BaseException) -> bool:
+    """Return True only when exception proves order never reached the transport/venue (CR28-27)."""
+    name = type(exc).__name__
+    return isinstance(exc, (ValueError, TypeError)) or name in {
+        "LiveCompositionError",
+        "ShadowWriteBlockedError",
+        "WriteAdmissionDeniedError",
+        "ExplicitCloseOffsetRequiredError",
+        "CapabilityNotSupportedError",
+        "BtApiConfigurationError",
+    }
+
+
+def apply_cancel_outcome(
+    record: LiveOrderRecord,
+    outcome: Any,
+    trade_positions: dict[tuple[str, Any], Position],
+    comminfo: Any,
+    settle_cb: Any,
+) -> None:
+    """Update order state on cancel response without confusing SENT ack with terminal Canceled (CR28-27)."""
+    from bt_api_base.contracts import WriteStatus
+
+    if outcome.execution_unknown or outcome.status == WriteStatus.EXECUTION_UNKNOWN:
+        record.execution_unknown = True
+        return
+    if outcome.status == WriteStatus.SENT:
+        snap = getattr(outcome, "order", None)
+        if snap is not None:
+            record.venue_order_id = snap.order_id or record.venue_order_id
+            if snap.filled_quantity > record.filled_quantity:
+                record.filled_quantity = snap.filled_quantity
+                if snap.avg_fill_price is not None:
+                    record.avg_fill_price = snap.avg_fill_price
+                record_fill_progress_on_order(record, trade_positions, comminfo)
+            if snap.status in {
+                OrderLifecycleStatus.CANCELED,
+                OrderLifecycleStatus.EXPIRED,
+                OrderLifecycleStatus.FILLED,
+                OrderLifecycleStatus.REJECTED,
+            }:
+                record.bt_status = map_snapshot_to_bt_status(snap)
+                settle_cb(record)
+                return
+        record.addinfo(cancel_requested=True)
+
+
 __all__ = [
     "LiveOrderRecord",
+    "allocate_bt_order_ref",
+    "apply_cancel_outcome",
     "build_cancel_request",
     "build_close_plan_request",
     "build_order_request",
+    "estimate_order_notional",
+    "is_definite_pre_send_error",
     "map_snapshot_to_bt_status",
     "record_fill_progress_on_order",
     "resolve_position_effect",
