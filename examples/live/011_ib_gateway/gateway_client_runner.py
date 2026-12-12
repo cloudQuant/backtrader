@@ -880,7 +880,20 @@ def main(
                     contract_metadata=sec_meta,
                 )
                 lifecycle.secondary_stores.append(sec_store)
-                sec_broker = sec_store.getbroker(risk_port=risk_client)
+                sec_broker = sec_store.getbroker(
+                    risk_port=risk_client, **config.get("broker", {})
+                )
+                for s in sec_cfg.symbols:
+                    mult_val = float(sec_cfg.contracts[s].get("multiplier", 1))
+                    sec_broker.setcommission(
+                        commission=0.0, margin=1.0, mult=mult_val, name=s
+                    )
+                    sec_broker.setcommission(
+                        commission=0.0,
+                        margin=1.0,
+                        mult=mult_val,
+                        name=f"{alias_prefix}:{s}",
+                    )
                 sec_broker.start()
                 lifecycle.secondary_brokers.append(sec_broker)
                 all_brokers.append(sec_broker)
@@ -1037,9 +1050,6 @@ def main(
                         )
 
                 def next(self):
-                    for sb in self.p.sec_brokers:
-                        with contextlib.suppress(Exception):
-                            sb.next()
                     self.p.contract.loop_progress()
                     self._pending_bars += 1
                     self._flush_telemetry(force=False)

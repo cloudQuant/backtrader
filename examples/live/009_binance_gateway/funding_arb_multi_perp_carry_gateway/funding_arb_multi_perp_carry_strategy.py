@@ -23,6 +23,12 @@ from typing import Any
 import backtrader as bt
 
 
+from backtrader.utils.two_leg_rollback import (
+    TwoLegRollbackCoordinator,
+    is_order_accepted_or_filled,
+)
+
+
 def _quantize_lot(qty: float, lot_step: float) -> float:
     if lot_step <= 0:
         return round(qty, 4)
@@ -60,6 +66,7 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
         self._refusal_backoff_until: dict[str, float] = {}
         self._pos_backoff_until: dict[str, float] = {}
         self._last_submit_at: dict[str, float] = {}
+        self._rollback = TwoLegRollbackCoordinator(self)
 
         self.lot_steps: dict[str, float] = {
             "BTC-USDT": 0.001,
@@ -81,9 +88,11 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
         if callable(take_over):
             for rec in take_over(self):
                 sym = str(getattr(rec, "symbol", "") or "")
-                self.pending_orders[rec.ref] = rec
-                if sym:
-                    self.pending_by_symbol.setdefault(sym, set()).add(rec.ref)
+                self._rollback.register_order(
+                    rec,
+                    key=sym or f"restored:{rec.ref}",
+                    broker=getattr(rec, "broker", None) or self.broker,
+                )
 
     def notify_order(self, order: Any) -> None:
         prev = self._last_order_status.get(order.ref)
@@ -106,6 +115,7 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
                 self.p.reject_backoff_seconds
             )
         if not order.alive():
+            self._rollback.on_notify_order(order)
             self.pending_orders.pop(order.ref, None)
             if symbol in self.pending_by_symbol:
                 self.pending_by_symbol[symbol].discard(order.ref)
@@ -134,6 +144,8 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
         return self.datas[0]
 
     def has_any_pending(self) -> bool:
+        if self._rollback.has_pending_rollback():
+            return True
         for sym, refs in list(self.pending_by_symbol.items()):
             alive = {r for r in refs if r in self.pending_orders and self.pending_orders[r].alive()}
             self.pending_by_symbol[sym] = alive
@@ -177,17 +189,26 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
         return self.funding_rates
 
     def _submit_market(
-        self, symbol: str, side: str, qty: float, tag: str, *, close_only: bool = False
+        self,
+        symbol: str,
+        side: str,
+        qty: float,
+        tag: str,
+        *,
+        close_only: bool = False,
+        bypass_cooldown: bool = False,
     ) -> Any:
         now_m = time.monotonic()
-        if (
-            not self.p.enable_trading
-            or qty <= 0
-            or now_m < self._refusal_backoff_until.get(symbol, 0.0)
-        ):
+        if not self.p.enable_trading or qty <= 0:
+            return None
+        if not bypass_cooldown and now_m < self._refusal_backoff_until.get(symbol, 0.0):
             return None
         cooldown = float(self.p.order_cooldown_seconds or 0.0)
-        if cooldown > 0 and (now_m - self._last_submit_at.get(symbol, 0.0)) < cooldown:
+        if (
+            not bypass_cooldown
+            and cooldown > 0
+            and (now_m - self._last_submit_at.get(symbol, 0.0)) < cooldown
+        ):
             return None
         data = self.resolve_data(symbol)
         try:
@@ -200,19 +221,24 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
                 reduce_only=close_only,
                 signal_tag=tag,
             )
-            if order is not None:
-                self._last_submit_at[symbol] = now_m
-                self.signal_count += 1
-                if order.alive():
-                    self.pending_orders[order.ref] = order
-                    self.pending_by_symbol.setdefault(symbol, set()).add(order.ref)
+            if not is_order_accepted_or_filled(order):
+                self._refusal_backoff_until[symbol] = now_m + float(self.p.reject_backoff_seconds)
+                return None
+            self._last_submit_at[symbol] = now_m
+            self.signal_count += 1
+            self._rollback.register_order(
+                order,
+                key=symbol,
+                broker=self.broker,
+                submitted_at=now_m,
+            )
             return order
         except Exception as exc:
             self.log(f"{tag}: {side.upper()} {symbol} failed ({exc})")
             self._refusal_backoff_until[symbol] = now_m + float(self.p.reject_backoff_seconds)
             return None
 
-    def _flatten_all(self, reason: str) -> None:
+    def _flatten_all(self, reason: str, *, bypass_cooldown: bool = False) -> None:
         for s in self.p.symbols:
             pos = self.get_net_position(s)
             if abs(pos) > 1e-6:
@@ -222,6 +248,7 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
                     round(abs(pos), 4),
                     f"multi_perp_carry_close_{s}_{reason}",
                     close_only=True,
+                    bypass_cooldown=bypass_cooldown,
                 )
         self.short_symbol = None
         self.long_symbol = None
@@ -294,12 +321,19 @@ class FundingArbMultiPerpCarryStrategy(bt.Strategy):
                     top_long, "buy", long_qty, f"multi_perp_carry_long_{top_long}"
                 )
                 if o_long is None:
-                    self._submit_market(
-                        top_short,
-                        "buy",
-                        short_qty,
-                        "multi_perp_carry_rollback",
-                        close_only=True,
+                    self._rollback.rollback_leg1(
+                        o_short,
+                        leg_key=top_short,
+                        requested_qty=short_qty,
+                        broker=self.broker,
+                        submit_close_fn=lambda q, _s=top_short: self._submit_market(
+                            _s,
+                            "buy",
+                            round(q, 4),
+                            f"multi_perp_carry_rollback_{_s}",
+                            close_only=True,
+                            bypass_cooldown=True,
+                        ),
                     )
                 else:
                     self.short_symbol = top_short

@@ -19,6 +19,10 @@ import time
 from typing import Any
 
 import backtrader as bt
+from backtrader.utils.two_leg_rollback import (
+    TwoLegRollbackCoordinator,
+    is_order_accepted_or_filled,
+)
 
 
 class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
@@ -58,6 +62,7 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         self._refusal_backoff_until: dict[str, float] = {}
         self._pos_backoff_until: dict[str, float] = {}
         self._last_submit_at: dict[str, float] = {}
+        self._rollback = TwoLegRollbackCoordinator(self)
 
         self.bn_data = self.resolve_data(self.p.symbol)
         self.okx_data = self.resolve_data(self.p.okx_feed_name)
@@ -72,16 +77,27 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         if self.p.print_log:
             print(f"[{self.__class__.__name__}] {message}", flush=True)
 
+    def _okx_pending_key(self) -> str:
+        return f"{self.p.secondary_route}:{self.p.okx_feed_name}"
+
     def start(self) -> None:
         take_over = getattr(self.broker, "take_over_restored_orders", None)
         if callable(take_over):
             now_m = time.monotonic()
             for rec in take_over(self):
                 sym = str(getattr(rec, "symbol", "") or "")
-                self.pending_orders[rec.ref] = rec
-                self.pending_submitted_at[rec.ref] = now_m
-                if sym:
-                    self.pending_by_symbol.setdefault(sym, set()).add(rec.ref)
+                route = str(getattr(rec, "route", "") or "")
+                key = (
+                    self._okx_pending_key()
+                    if route == self.p.secondary_route
+                    else (sym or f"restored:{rec.ref}")
+                )
+                self._rollback.register_order(
+                    rec,
+                    key=key,
+                    broker=getattr(rec, "broker", None) or self.broker,
+                    submitted_at=now_m,
+                )
 
     def notify_order(self, order: Any) -> None:
         prev = self._last_order_status.get(order.ref)
@@ -92,18 +108,27 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         symbol = str(
             getattr(ord_data, "_name", None) or getattr(order, "symbol", None) or "UNKNOWN"
         )
+        route = str(getattr(order, "route", "") or "")
+        is_sec = route == self.p.secondary_route or symbol == self.p.okx_feed_name
         if order.status in (bt.Order.Submitted, bt.Order.Accepted):
             return
         if order.status in (bt.Order.Partial, bt.Order.Completed):
             self.completed_orders += 1
-            self._pos_backoff_until.pop(symbol, None)
-            self.get_net_position(symbol)
+            if is_sec:
+                ckey = f"{self.p.secondary_route}:{self.p.symbol}"
+                self._pos_backoff_until.pop(ckey, None)
+                self._secondary_net_position()
+            else:
+                self._pos_backoff_until.pop(symbol, None)
+                self.get_net_position(symbol)
             self.log(f"order {order.ref} {order.getstatusname()} {symbol}")
         elif order.status == bt.Order.Rejected:
-            self._refusal_backoff_until[symbol] = time.monotonic() + float(
+            bkey = self._okx_pending_key() if is_sec else symbol
+            self._refusal_backoff_until[bkey] = time.monotonic() + float(
                 self.p.reject_backoff_seconds
             )
         if not order.alive():
+            self._rollback.on_notify_order(order)
             self.pending_orders.pop(order.ref, None)
             self.pending_submitted_at.pop(order.ref, None)
             if symbol in self.pending_by_symbol:
@@ -153,6 +178,13 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         self.pending_by_symbol[symbol] = alive_refs
         return bool(alive_refs)
 
+    def has_any_pair_pending(self) -> bool:
+        return (
+            self._rollback.has_pending_rollback()
+            or self.has_pending_for(self.p.symbol)
+            or self.has_pending_for(self._okx_pending_key())
+        )
+
     def get_net_position(
         self, symbol: str, *, target_broker: Any = None, cache_key: str | None = None
     ) -> float:
@@ -173,7 +205,9 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
             self._pos_backoff_until[ckey] = now_m + float(self.p.position_read_backoff_seconds)
             return float(self.position_cache.get(ckey, 0.0))
 
-    def _can_submit(self, key: str) -> bool:
+    def _can_submit(self, key: str, *, bypass_cooldown: bool = False) -> bool:
+        if bypass_cooldown:
+            return True
         now_m = time.monotonic()
         if now_m < self._refusal_backoff_until.get(key, 0.0):
             return False
@@ -189,8 +223,13 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         signal_tag: str,
         offset: str = "auto",
         reduce_only: bool = False,
+        bypass_cooldown: bool = False,
     ) -> Any:
-        if not self.p.enable_trading or size <= 0 or not self._can_submit(symbol):
+        if (
+            not self.p.enable_trading
+            or size <= 0
+            or not self._can_submit(symbol, bypass_cooldown=bypass_cooldown)
+        ):
             return None
         data = self.resolve_data(symbol)
         now_m = time.monotonic()
@@ -208,13 +247,17 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
             self.log(f"{signal_tag}: {side.upper()} {symbol} failed ({exc})")
             self._refusal_backoff_until[symbol] = now_m + float(self.p.reject_backoff_seconds)
             return None
-        if order is not None:
-            self._last_submit_at[symbol] = now_m
-            self.signal_count += 1
-            if order.alive():
-                self.pending_orders[order.ref] = order
-                self.pending_submitted_at[order.ref] = now_m
-                self.pending_by_symbol.setdefault(symbol, set()).add(order.ref)
+        if not is_order_accepted_or_filled(order):
+            self._refusal_backoff_until[symbol] = now_m + float(self.p.reject_backoff_seconds)
+            return None
+        self._last_submit_at[symbol] = now_m
+        self.signal_count += 1
+        self._rollback.register_order(
+            order,
+            key=symbol,
+            broker=self.broker,
+            submitted_at=now_m,
+        )
         return order
 
     def submit_secondary_order(
@@ -224,11 +267,17 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         size: int,
         signal_tag: str,
         offset: str = "auto",
+        bypass_cooldown: bool = False,
     ) -> Any:
         sec_brokers = getattr(self.broker, "secondary_brokers", {}) or {}
         sec_brk = sec_brokers.get(self.p.secondary_route)
-        key = f"{self.p.secondary_route}:{self.p.okx_feed_name}"
-        if sec_brk is None or not self.p.enable_trading or size <= 0 or not self._can_submit(key):
+        key = self._okx_pending_key()
+        if (
+            sec_brk is None
+            or not self.p.enable_trading
+            or size <= 0
+            or not self._can_submit(key, bypass_cooldown=bypass_cooldown)
+        ):
             return None
         data = self.resolve_data(self.p.okx_feed_name)
         now_m = time.monotonic()
@@ -242,8 +291,17 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
                 offset=offset,
                 signal_tag=signal_tag,
             )
+            if not is_order_accepted_or_filled(rec):
+                self._refusal_backoff_until[key] = now_m + float(self.p.reject_backoff_seconds)
+                return None
             self._last_submit_at[key] = now_m
             self.signal_count += 1
+            self._rollback.register_order(
+                rec,
+                key=key,
+                broker=sec_brk,
+                submitted_at=now_m,
+            )
             return rec
         except Exception as exc:
             self.log(f"{signal_tag}: OKX secondary {side.upper()} failed ({exc})")
@@ -261,7 +319,7 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
             cache_key=f"{self.p.secondary_route}:{self.p.symbol}",
         )
 
-    def _close_both_legs(self, reason: str) -> None:
+    def _close_both_legs(self, reason: str, *, bypass_cooldown: bool = False) -> None:
         bn_pos = self.get_net_position(self.p.symbol)
         okx_pos = self._secondary_net_position()
         if abs(bn_pos) > 1e-6:
@@ -272,6 +330,7 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
                 signal_tag=f"mf_arb_close_bn_{reason}",
                 offset="close",
                 reduce_only=True,
+                bypass_cooldown=bypass_cooldown,
             )
         if abs(okx_pos) > 0:
             self.submit_secondary_order(
@@ -279,6 +338,7 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
                 size=int(round(abs(okx_pos))),
                 signal_tag=f"mf_arb_close_okx_{reason}",
                 offset="close",
+                bypass_cooldown=bypass_cooldown,
             )
         self.armed_direction = 0
 
@@ -291,7 +351,11 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
             return
         spread_bps = math.log(c_okx / c_bn) * 10000.0
         self.spread_bps_hist.append(spread_bps)
-        if not self.is_live_ready() or len(self.spread_bps_hist) < int(self.p.min_warmup_bars):
+        if (
+            not self.is_live_ready()
+            or len(self.spread_bps_hist) < int(self.p.min_warmup_bars)
+            or self.has_any_pair_pending()
+        ):
             return
 
         self.live_bars_seen += 1
@@ -345,7 +409,7 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
         self._try_execute_armed_intrabar()
 
     def _try_execute_armed_intrabar(self) -> None:
-        if self.armed_direction == 0 or self.has_pending_for(self.p.symbol):
+        if self.armed_direction == 0 or self.has_any_pair_pending():
             return
         if abs(self.get_net_position(self.p.symbol)) > 1e-6:
             self.armed_direction = 0
@@ -377,7 +441,22 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
                     offset="open",
                 )
                 if o_okx is None:
-                    self._close_both_legs("rollback")
+                    self.armed_direction = 0
+                    self._rollback.rollback_leg1(
+                        o_bn,
+                        leg_key=self.p.symbol,
+                        requested_qty=eth_qty,
+                        broker=self.broker,
+                        submit_close_fn=lambda q: self.submit_order(
+                            symbol=self.p.symbol,
+                            side="sell",
+                            size=round(q, 4),
+                            signal_tag="mf_arb_rollback_bn",
+                            offset="close",
+                            reduce_only=True,
+                            bypass_cooldown=True,
+                        ),
+                    )
                 else:
                     self.entry_bar_index = self.live_bars_seen
                     self.armed_direction = 0
@@ -400,7 +479,22 @@ class MfArb1mBinanceOkxEthStrategy(bt.Strategy):
                     offset="open",
                 )
                 if o_okx is None:
-                    self._close_both_legs("rollback")
+                    self.armed_direction = 0
+                    self._rollback.rollback_leg1(
+                        o_bn,
+                        leg_key=self.p.symbol,
+                        requested_qty=eth_qty,
+                        broker=self.broker,
+                        submit_close_fn=lambda q: self.submit_order(
+                            symbol=self.p.symbol,
+                            side="buy",
+                            size=round(q, 4),
+                            signal_tag="mf_arb_rollback_bn",
+                            offset="close",
+                            reduce_only=True,
+                            bypass_cooldown=True,
+                        ),
+                    )
                 else:
                     self.entry_bar_index = self.live_bars_seen
                     self.armed_direction = 0

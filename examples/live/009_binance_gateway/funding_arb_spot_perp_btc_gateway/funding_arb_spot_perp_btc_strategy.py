@@ -21,6 +21,10 @@ import time
 from typing import Any
 
 import backtrader as bt
+from backtrader.utils.two_leg_rollback import (
+    TwoLegRollbackCoordinator,
+    is_order_accepted_or_filled,
+)
 
 
 class FundingArbSpotPerpBtcStrategy(bt.Strategy):
@@ -58,6 +62,7 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
         self._refusal_backoff_until: dict[str, float] = {}
         self._pos_backoff_until: dict[str, float] = {}
         self._last_submit_at: dict[str, float] = {}
+        self._rollback = TwoLegRollbackCoordinator(self)
 
         self.perp_data = self.resolve_data(self.p.symbol)
         self.spot_data = self.resolve_data(self.p.spot_feed_name)
@@ -74,7 +79,7 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
         take_over = getattr(self.broker, "take_over_restored_orders", None)
         if callable(take_over):
             for rec in take_over(self):
-                sym = str(getattr(rec, "symbol", "") or "")
+                sym = str(getattr(getattr(rec, "data", None), "_name", None) or getattr(rec, "symbol", "") or "")
                 self.pending_orders[rec.ref] = rec
                 if sym:
                     self.pending_by_symbol.setdefault(sym, set()).add(rec.ref)
@@ -103,6 +108,7 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
             self.pending_orders.pop(order.ref, None)
             if symbol in self.pending_by_symbol:
                 self.pending_by_symbol[symbol].discard(order.ref)
+            self._rollback.on_notify_order(order)
 
     def is_live_ready(self) -> bool:
         if not self.datas:
@@ -196,7 +202,9 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
                         self.latest_funding_rate = float(doc[self.p.symbol])
         return self.latest_funding_rate
 
-    def _can_submit(self, key: str) -> bool:
+    def _can_submit(self, key: str, *, bypass_cooldown: bool = False) -> bool:
+        if bypass_cooldown:
+            return True
         now_m = time.monotonic()
         if now_m < self._refusal_backoff_until.get(key, 0.0):
             return False
@@ -204,9 +212,19 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
         return not (cooldown > 0 and (now_m - self._last_submit_at.get(key, 0.0)) < cooldown)
 
     def _submit_perp_order(
-        self, side: str, qty: float, tag: str, *, close_only: bool = False
+        self,
+        side: str,
+        qty: float,
+        tag: str,
+        *,
+        close_only: bool = False,
+        bypass_cooldown: bool = False,
     ) -> Any:
-        if not self.p.enable_trading or qty <= 0 or not self._can_submit(self.p.symbol):
+        if (
+            not self.p.enable_trading
+            or qty <= 0
+            or not self._can_submit(self.p.symbol, bypass_cooldown=bypass_cooldown)
+        ):
             return None
         now_m = time.monotonic()
         try:
@@ -219,13 +237,6 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
                 reduce_only=close_only,
                 signal_tag=tag,
             )
-            if order is not None:
-                self._last_submit_at[self.p.symbol] = now_m
-                self.signal_count += 1
-                if order.alive():
-                    self.pending_orders[order.ref] = order
-                    self.pending_by_symbol.setdefault(self.p.symbol, set()).add(order.ref)
-            return order
         except Exception as exc:
             self.log(f"{tag}: PERP {side.upper()} failed ({exc})")
             self._refusal_backoff_until[self.p.symbol] = now_m + float(
@@ -233,13 +244,37 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
             )
             return None
 
+        if not is_order_accepted_or_filled(order):
+            self._refusal_backoff_until[self.p.symbol] = now_m + float(
+                self.p.reject_backoff_seconds
+            )
+            return None
+
+        self._last_submit_at[self.p.symbol] = now_m
+        self.signal_count += 1
+        self._rollback.register_order(
+            order, key=self.p.symbol, broker=self.broker, submitted_at=now_m
+        )
+        return order
+
     def _submit_spot_order(
-        self, side: str, qty: float, tag: str, *, close_only: bool = False
+        self,
+        side: str,
+        qty: float,
+        tag: str,
+        *,
+        close_only: bool = False,
+        bypass_cooldown: bool = False,
     ) -> Any:
         sec_brokers = getattr(self.broker, "secondary_brokers", {}) or {}
         spot_brk = sec_brokers.get(self.p.spot_route)
         key = f"{self.p.spot_route}:{self.p.spot_feed_name}"
-        if spot_brk is None or not self.p.enable_trading or qty <= 0 or not self._can_submit(key):
+        if (
+            spot_brk is None
+            or not self.p.enable_trading
+            or qty <= 0
+            or not self._can_submit(key, bypass_cooldown=bypass_cooldown)
+        ):
             return None
         now_m = time.monotonic()
         try:
@@ -250,18 +285,27 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
                 size=round(float(qty), 4),
                 exectype=bt.Order.Market,
                 offset="close" if close_only else "open",
+                reduce_only=close_only,
                 signal_tag=tag,
             )
-            self._last_submit_at[key] = now_m
-            self.signal_count += 1
-            self.log(f"submit_spot {side.upper()} {self.p.spot_feed_name} size={qty} tag={tag}")
-            return rec
         except Exception as exc:
             self.log(f"{tag}: SPOT {side.upper()} failed ({exc})")
             self._refusal_backoff_until[key] = now_m + float(self.p.reject_backoff_seconds)
             return None
 
-    def _unwind_cash_and_carry(self, reason: str) -> None:
+        if not is_order_accepted_or_filled(rec):
+            self._refusal_backoff_until[key] = now_m + float(self.p.reject_backoff_seconds)
+            return None
+
+        self._last_submit_at[key] = now_m
+        self.signal_count += 1
+        self._rollback.register_order(
+            rec, key=self.p.spot_feed_name, broker=spot_brk, submitted_at=now_m
+        )
+        self.log(f"submit_spot {side.upper()} {self.p.spot_feed_name} size={qty} tag={tag}")
+        return rec
+
+    def _unwind_cash_and_carry(self, reason: str, *, bypass_cooldown: bool = False) -> None:
         perp_pos = self.get_net_position(self.p.symbol)
         spot_pos = self._spot_net_position()
         if abs(perp_pos) > 1e-6:
@@ -270,6 +314,7 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
                 round(abs(perp_pos), 4),
                 f"funding_spot_perp_close_perp_{reason}",
                 close_only=True,
+                bypass_cooldown=bypass_cooldown,
             )
         if spot_pos > 1e-6:
             self._submit_spot_order(
@@ -277,6 +322,7 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
                 round(spot_pos, 4),
                 f"funding_spot_perp_close_spot_{reason}",
                 close_only=True,
+                bypass_cooldown=bypass_cooldown,
             )
         self.carry_active = False
 
@@ -295,7 +341,11 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
         self._evaluate_funding_carry()
 
     def _evaluate_funding_carry(self) -> None:
-        if self.has_pending_for(self.p.symbol):
+        if (
+            self._rollback.has_pending_rollback()
+            or self.has_pending_for(self.p.symbol)
+            or self.has_pending_for(self.p.spot_feed_name)
+        ):
             return
         bid_perp, ask_perp, mid_perp = self.get_bbo(self.perp_data)
         bid_spot, ask_spot, mid_spot = self.get_bbo(self.spot_data)
@@ -348,11 +398,21 @@ class FundingArbSpotPerpBtcStrategy(bt.Strategy):
                     "sell", target_qty, "funding_spot_perp_open_perp_short"
                 )
                 if o_perp is None:
-                    self._submit_spot_order(
-                        "sell",
-                        target_qty,
-                        "funding_spot_perp_rollback_spot",
-                        close_only=True,
+                    spot_brk = (getattr(self.broker, "secondary_brokers", {}) or {}).get(
+                        self.p.spot_route
+                    )
+                    self._rollback.rollback_leg1(
+                        o_spot,
+                        leg_key=self.p.spot_feed_name,
+                        requested_qty=target_qty,
+                        broker=spot_brk,
+                        submit_close_fn=lambda q: self._submit_spot_order(
+                            "sell",
+                            round(q, 4),
+                            "funding_spot_perp_rollback_spot",
+                            close_only=True,
+                            bypass_cooldown=True,
+                        ),
                     )
                 else:
                     self.carry_active = True

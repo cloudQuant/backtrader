@@ -19,6 +19,10 @@ import time
 from typing import Any
 
 import backtrader as bt
+from backtrader.utils.two_leg_rollback import (
+    TwoLegRollbackCoordinator,
+    is_order_accepted_or_filled,
+)
 
 
 def _round_to_tick(price: float, price_tick: float) -> float:
@@ -67,6 +71,7 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
         self._refusal_backoff_until: dict[str, float] = {}
         self._pos_backoff_until: dict[str, float] = {}
         self._last_submit_at: dict[str, float] = {}
+        self._rollback = TwoLegRollbackCoordinator(self)
 
         self.bn_data = self.resolve_data(self.p.symbol)
         self.okx_data = self.resolve_data(self.p.okx_feed_name)
@@ -85,7 +90,7 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
         if callable(take_over):
             now_m = time.monotonic()
             for rec in take_over(self):
-                sym = str(getattr(rec, "symbol", "") or "")
+                sym = str(getattr(getattr(rec, "data", None), "_name", None) or getattr(rec, "symbol", "") or "")
                 self.pending_orders[rec.ref] = rec
                 self.pending_submitted_at[rec.ref] = now_m
                 if sym:
@@ -129,6 +134,7 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
             self.pending_submitted_at.pop(order.ref, None)
             if symbol in self.pending_by_symbol:
                 self.pending_by_symbol[symbol].discard(order.ref)
+            self._rollback.on_notify_order(order)
 
     def is_live_ready(self) -> bool:
         if not self.datas:
@@ -216,11 +222,13 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
                 continue
             if (now_m - self.pending_submitted_at.get(ref, now_m)) >= max_age:
                 with contextlib.suppress(Exception):
-                    self.cancel(order)
+                    self._rollback.cancel_order(order)
                     canceled += 1
         return canceled
 
-    def _can_submit(self, key: str) -> bool:
+    def _can_submit(self, key: str, *, bypass_cooldown: bool = False) -> bool:
+        if bypass_cooldown:
+            return True
         now_m = time.monotonic()
         if now_m < self._refusal_backoff_until.get(key, 0.0):
             return False
@@ -241,8 +249,13 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
         offset: str = "auto",
         post_only: bool = False,
         reduce_only: bool = False,
+        bypass_cooldown: bool = False,
     ) -> Any:
-        if not self.p.enable_trading or size <= 0 or not self._can_submit(symbol):
+        if (
+            not self.p.enable_trading
+            or size <= 0
+            or not self._can_submit(symbol, bypass_cooldown=bypass_cooldown)
+        ):
             return None
         data = self.resolve_data(symbol)
         ptick = float(self.p.price_tick)
@@ -266,14 +279,16 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
             self._refusal_backoff_until[symbol] = now_m + float(self.p.reject_backoff_seconds)
             return None
 
-        if order is not None:
-            self._last_submit_at[symbol] = now_m
-            self.signal_count += 1
-            if order.alive():
-                self.pending_orders[order.ref] = order
-                self.pending_submitted_at[order.ref] = now_m
-                self.pending_by_symbol.setdefault(symbol, set()).add(order.ref)
-            self.log(f"submit {side.upper()} {symbol} size={size} tag={signal_tag} ref={order.ref}")
+        if not is_order_accepted_or_filled(order):
+            self._refusal_backoff_until[symbol] = now_m + float(self.p.reject_backoff_seconds)
+            return None
+
+        self._last_submit_at[symbol] = now_m
+        self.signal_count += 1
+        self._rollback.register_order(
+            order, key=symbol, broker=self.broker, submitted_at=now_m
+        )
+        self.log(f"submit {side.upper()} {symbol} size={size} tag={signal_tag} ref={order.ref}")
         return order
 
     def submit_secondary_order(
@@ -287,13 +302,15 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
         exectype: int = bt.Order.Market,
         price: float | None = None,
         offset: str = "auto",
+        reduce_only: bool = False,
+        bypass_cooldown: bool = False,
     ) -> Any:
         sec_brokers = getattr(self.broker, "secondary_brokers", {}) or {}
         sec_brk = sec_brokers.get(route)
         if sec_brk is None or not self.p.enable_trading or size <= 0:
             return None
         key = f"{route}:{feed_name}"
-        if not self._can_submit(key):
+        if not self._can_submit(key, bypass_cooldown=bypass_cooldown):
             return None
         data = self.resolve_data(feed_name)
         now_m = time.monotonic()
@@ -306,18 +323,27 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
                 price=price,
                 exectype=exectype,
                 offset=offset,
+                reduce_only=reduce_only,
                 signal_tag=signal_tag,
             )
-            self._last_submit_at[key] = now_m
-            self.signal_count += 1
-            self.log(
-                f"submit_secondary [{route}] {side.upper()} {feed_name} size={size} tag={signal_tag}"
-            )
-            return rec
         except Exception as exc:
             self.log(f"{signal_tag}: secondary [{route}] {side.upper()} failed ({exc})")
             self._refusal_backoff_until[key] = now_m + float(self.p.reject_backoff_seconds)
             return None
+
+        if not is_order_accepted_or_filled(rec):
+            self._refusal_backoff_until[key] = now_m + float(self.p.reject_backoff_seconds)
+            return None
+
+        self._last_submit_at[key] = now_m
+        self.signal_count += 1
+        self._rollback.register_order(
+            rec, key=feed_name, broker=sec_brk, submitted_at=now_m
+        )
+        self.log(
+            f"submit_secondary [{route}] {side.upper()} {feed_name} size={size} tag={signal_tag}"
+        )
+        return rec
 
     def _secondary_net_position(self) -> float:
         sec_brokers = getattr(self.broker, "secondary_brokers", {}) or {}
@@ -343,7 +369,7 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
         self._evaluate_arbitrage()
 
     def _evaluate_arbitrage(self) -> None:
-        self.cancel_stale_orders(symbol=self.p.symbol)
+        self.cancel_stale_orders()
         bid_bn, ask_bn, mid_bn = self.get_bbo(self.bn_data)
         bid_okx, ask_okx, mid_okx = self.get_bbo(self.okx_data)
         if mid_bn <= 0 or mid_okx <= 0:
@@ -390,7 +416,11 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
             if (n_b % 2 == 1)
             else 0.5 * (sorted_basis[n_b // 2 - 1] + sorted_basis[n_b // 2])
         )
-        if self.has_pending_for(self.p.symbol):
+        if (
+            self._rollback.has_pending_rollback()
+            or self.has_pending_for(self.p.symbol)
+            or self.has_pending_for(self.p.okx_feed_name)
+        ):
             return
 
         bn_btc_pos = self.get_net_position(self.p.symbol)
@@ -422,6 +452,7 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
                     size=int(round(abs(okx_contracts_pos))),
                     signal_tag="hf_arb_repair_flatten_okx",
                     offset="close",
+                    reduce_only=True,
                 )
                 self.arb_direction = 0
                 return
@@ -465,6 +496,7 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
                         size=int(round(abs(okx_contracts_pos))),
                         signal_tag=f"hf_arb_exit_okx_{reason}",
                         offset="close",
+                        reduce_only=True,
                     )
                 self.arb_direction = 0
                 self.opened_at_mono = 0.0
@@ -488,13 +520,20 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
                     offset="open",
                 )
                 if o_okx is None:
-                    self.submit_order(
-                        symbol=self.p.symbol,
-                        side="sell",
-                        size=target_btc,
-                        signal_tag="hf_arb_rollback_bn",
-                        offset="close",
-                        reduce_only=True,
+                    self._rollback.rollback_leg1(
+                        o_bn,
+                        leg_key=self.p.symbol,
+                        requested_qty=target_btc,
+                        broker=self.broker,
+                        submit_close_fn=lambda q: self.submit_order(
+                            symbol=self.p.symbol,
+                            side="sell",
+                            size=round(q, 4),
+                            signal_tag="hf_arb_rollback_bn",
+                            offset="close",
+                            reduce_only=True,
+                            bypass_cooldown=True,
+                        ),
                     )
                 else:
                     self.arb_direction = 1
@@ -518,13 +557,20 @@ class HfArbBinanceOkxBtcStrategy(bt.Strategy):
                     offset="open",
                 )
                 if o_okx is None:
-                    self.submit_order(
-                        symbol=self.p.symbol,
-                        side="buy",
-                        size=target_btc,
-                        signal_tag="hf_arb_rollback_bn",
-                        offset="close",
-                        reduce_only=True,
+                    self._rollback.rollback_leg1(
+                        o_bn,
+                        leg_key=self.p.symbol,
+                        requested_qty=target_btc,
+                        broker=self.broker,
+                        submit_close_fn=lambda q: self.submit_order(
+                            symbol=self.p.symbol,
+                            side="buy",
+                            size=round(q, 4),
+                            signal_tag="hf_arb_rollback_bn",
+                            offset="close",
+                            reduce_only=True,
+                            bypass_cooldown=True,
+                        ),
                     )
                 else:
                     self.arb_direction = -1
